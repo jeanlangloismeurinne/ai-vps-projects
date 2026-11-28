@@ -15,7 +15,7 @@ ni n'écrit rien du reste du système. Ce qu'il fait et ce qui le garde : `ARCHI
 
 - Bénéfice publié ou ajusté : arbitré le 2026-11-23, PUBLIÉ ; le retraitement (plus-values sur participations
   d'Alphabet et d'Amazon en 2026…) est en roadmap avec ses raisons dans `00-REPRISE-CAC40.md`.
-- Titres sans plancher (18) : règle gardée, raison distinguée (récent / bénéfices en recul), codée le 2026-11-28, non déployée.
+- Titres sans plancher (18) : règle gardée, raison distinguée (récent / bénéfices en recul), codée le 2026-11-28, DÉPLOYÉE le 2026-11-28.
 - Émetteurs étrangers (20-F) : bénéfice annuel seulement, l'état retarde jusqu'à un an (ASML).
 - Le consensus à terme n'a d'historique qu'à partir du 2026-11-22 (photo hebdomadaire).
 - Extension au CAC 40 : version 1 livrée le 2026-11-22 (`00-REPRISE-CAC40.md`, même dossier).

@@ -69,7 +69,7 @@ des tables `nasdaq_*`. Ce qui existe et ce qui le garde : `ARCHITECTURE.md` § �
 - **Revue Euronext du 10/12/2026** (effet 21/12) : relever la composition et mettre à jour `CAC40` + `CAC40_AS_OF`.
 - Résidu connu : TotalEnergies 2020 (−0,029 $ au lieu de −2,90 $, aucun chiffre sain pour le démentir ; perte dans
   les deux cas, sans effet).
-- **Table des bénéfices 2010-2020 : LIVRÉE et INTÉGRÉE (2026-11-28), PAS ENCORE DÉPLOYÉE.** `table_2010/releves.json` :
+- **Table des bénéfices 2010-2020 : LIVRÉE, INTÉGRÉE et DÉPLOYÉE (2026-11-28, commit c91e48e, refresh Nasdaq + CAC 40 rejoué).** `table_2010/releves.json` :
   40 sociétés × 11 ans = 440 lignes, 431 relevées, 9 nulles documentées (ENX 2010-2013, FGR 2010-2012/2014/2015).
   `europe.py` la lit (`src = "table"`, `filed` = date de publication pour les divisions) ; priorité ESEF > table >
   Yahoo, écart > 5 % signalé, la table remplace un chiffre ESEF en erreur d'échelle (RNO, ACA). `verifier.py`
@@ -88,7 +88,7 @@ des tables `nasdaq_*`. Ce qui existe et ce qui le garde : `ARCHITECTURE.md` § �
   cours à 34× ; LIN 17× ; GILD 27× — fusions). Percée inchangée (2,0 %). **ARBITRÉ le 2026-11-28 : garder la
   règle**, distinguer seulement la raison affichée (« titre trop récent » / « bénéfices en recul sur la plupart des 10
   ans »). CODÉ et COMMITÉ le même jour dans `own_floor` (`why`, 36 mois de bénéfices exploitables = seuil), check + mutation ;
-  PAS ENCORE DÉPLOYÉ (rebuild sur autorisation).
+  DÉPLOYÉ le 2026-11-28.
 - **Titres cycliques — question ouverte** (2026-11-23). Mesuré (16 semi-conducteurs Nasdaq, règle ci-dessus) : le
   plancher ne casse pas (percé 1 %) mais il est lointain (cours à 2,5× contre 1,8× pour les autres) et oscille
   avec le cycle, parce que la moyenne 3 ans tombe sur un sommet ou un creux. Base « moyenne réelle sur 10 ans » :
