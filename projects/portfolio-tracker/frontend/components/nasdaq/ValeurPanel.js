@@ -12,8 +12,7 @@ const num = (x, d = 1) => x == null ? '—' : x.toLocaleString('fr-FR', { minimu
 const money = (x, sym = '$') => x == null ? '—' : `${x.toLocaleString('fr-FR', { maximumFractionDigits: x < 10 ? 2 : 0 })} ${sym}`
 // Ce que l'écran écrit d'un marché vient de l'API (`valeur.MARKETS`) ; à défaut, le Nasdaq.
 export const NASDAQ_LABELS = { symbol: '$', ref: 'S&P 500', infl: 'inflation américaine', source: 'comptes SEC', periods: ['3y', '5y', '10y', '2010'] }
-// Nom du multiple appliqué : propre au titre (Nasdaq) ou provisoire et commun (CAC 40, `MARKETS.cac40.fixed_mult`).
-export const multName = (d) => d?.mult_kind === 'provisoire' ? 'multiple provisoire' : 'multiple des pires jours'
+export const multName = () => 'multiple des pires jours'
 // Pourquoi un titre n'a pas de plancher, en minuscules, pour la carte et la liste.
 export const noFloor = (v) => v?.note ? 'valeur indisponible' : `pas de plancher${v?.why ? ` (${v.why})` : ''}`
 const monthFr = (m) => m ? `${m.slice(5)}/${m.slice(0, 4)}` : ''
@@ -303,7 +302,7 @@ export default function ValeurPanel({ ticker, name, market = 'nasdaq' }) {
             ? <span className="text-red-400">L'état actuel est inférieur de plus de 10 % au meilleur état des 10 ans : le plancher est caduc.</span>
             : 'Le plancher est valide : les bénéfices tiennent.'}
         </p>
-        {d.ratio != null && <p className="text-sm text-gray-300">{d.mult_kind === 'provisoire' ? `Payé ${num(d.price / d.floor * d.mult)} fois son bénéfice moyen 3 ans, pour un multiple provisoire de ${num(d.mult)}.` : d.ratio < 1 ? 'Le titre est payé aujourd\'hui moins cher que ses pires jours de la décennie.' : `Le titre est payé ${times(d.ratio)} ce qu'il valait lors de ses pires jours de la décennie (marge de 20 % comprise).`}</p>}
+        {d.ratio != null && <p className="text-sm text-gray-300">{d.ratio < 1 ? 'Le titre est payé aujourd\'hui moins cher que ses pires jours de la décennie.' : `Le titre est payé ${times(d.ratio)} ce qu'il valait lors de ses pires jours de la décennie (marge de 20 % comprise).`}</p>}
         {L.floor_note && <p className="text-xs text-gray-500">{L.floor_note}</p>}
         <p className="text-sm text-gray-300">Position dans le cycle : {d.cycle?.x != null
           ? <>bénéfices actuels = <b className="text-white">{times(d.cycle.x)}</b> leur moyenne de cycle (10 derniers exercices, chacun en monnaie d'aujourd'hui : {usd(d.cycle.avg)} par action). Éclairage seul : n'entre dans aucun calcul.</>
@@ -312,7 +311,7 @@ export default function ValeurPanel({ ticker, name, market = 'nasdaq' }) {
         <FloorChart s={d.series} i0={i0} sym={L.symbol} />
         <h4 className="text-sm font-semibold text-white pt-1">Combien de fois le plancher</h4>
         <RatioChart s={d.series} i0={i0} />
-        <p className="text-xs text-gray-500">Le rapport se lit sans l'effet de la croissance qui écrase les écarts sur la courbe du cours. Zone verte : sous le plancher. {d.mult_kind === 'provisoire' ? 'Avec le multiple provisoire de 8, sur les 40 titres du CAC 40 depuis 2023, le cours est passé sous son plancher 9 % des mois.' : "Avec le multiple des pires jours, sur 76 titres du Nasdaq de 2010 à 2026, le cours est passé sous son plancher 2 % des mois ; aujourd'hui il vaut 1,7 fois son plancher en médiane."}</p>
+        <p className="text-xs text-gray-500">Le rapport se lit sans l'effet de la croissance qui écrase les écarts sur la courbe du cours. Zone verte : sous le plancher. {!eu && "Avec le multiple des pires jours, sur 76 titres du Nasdaq de 2010 à 2026, le cours est passé sous son plancher 2 % des mois ; aujourd'hui il vaut 1,7 fois son plancher en médiane."}</p>
       </section>
 
       <section className="space-y-2">
