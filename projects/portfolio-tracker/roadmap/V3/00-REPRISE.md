@@ -2,7 +2,7 @@
 id: reprise-cartes-provenance
 status: prompt-de-reprise
 created: 2026-08-19
-updated: 2026-11-28 (M2 et M3 ACCEPTÉS — B6 et les pièces réelles à l'écran reportées ; M4 ouvert, 3a tranchée, questions 1-2 en discussion) — historique des mises à jour : `git log` de ce fichier
+updated: 2026-11-28 (M2 et M3 ACCEPTÉS — B6 et les pièces réelles à l'écran reportées ; M4 ouvert, questions 1-3 tranchées ; prochain pas : construction hors ligne) — historique des mises à jour : `git log` de ce fichier
 project: portfolio-tracker
 role: >
   Prompt de reprise du chantier V3. Ne porte que l'ÉTAT, le PROCHAIN PAS et les pointeurs. Récit →
@@ -25,9 +25,9 @@ avant) ; dossier archivé : `roadmap/archive/V3-M3-base-connaissance.md`.
 **M2 ACCEPTÉ le 2026-11-28** (utilisateur) ; l'évaluation réelle d'une source (B6, payante) est une
 ligne d'acceptation de M6 (`07-avant-comite.md` § « À l'ouverture de M6 ») ; dossier archivé :
 `roadmap/archive/V3-M2-collecte-sources.md`. **M4 « Comptes et segments » OUVERT le 2026-11-28** : `M4-comptes-segments.md` (tri, acceptation
-C1-C12, **question 3 tranchée (a)** le 2026-11-28 : données structurées seulement, SpaceX reçoit son
-trimestre et le manque nommé ; **questions 1 (famille de comptes : la déclarer ou laisser le système
-décider de la structure ?) et 2 (reclassements par émetteur) en discussion**). Prochain pas : arbitrages, puis construction hors ligne (société fictive) ; la suite de B13 et l'option C y sont
+C1-C12, **questions 1-3 tranchées le 2026-11-28** : famille de comptes déterminée par le système depuis les
+comptes publiés ; règle générale pour les titres de participation, seule l'exception RVMD reste ;
+données structurées seulement, SpaceX reçoit son trimestre et le manque nommé). Prochain pas : **construction hors ligne** (société fictive) ; la suite de B13 et l'option C y sont
 reprises (C8).
 
 **Où on en est (2026-11-22)** — **M2, M3, le déclencheur et l'écran de l'étude sont EN PRODUCTION**

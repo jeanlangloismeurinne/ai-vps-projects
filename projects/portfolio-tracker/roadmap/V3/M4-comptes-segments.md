@@ -1,6 +1,6 @@
 ---
 id: m4-comptes-segments
-status: ouvert le 2026-11-28 — tri et acceptation écrits AVANT la construction ; question 3 tranchée (a) le 2026-11-28 ; questions 1 et 2 en discussion
+status: ouvert le 2026-11-28 — tri et acceptation écrits AVANT la construction ; questions 1, 2 et 3 tranchées le 2026-11-28 ; prochain pas : construction hors ligne
 created: 2026-11-28
 project: portfolio-tracker
 role: >
@@ -52,7 +52,7 @@ plus aucun lecteur ne l'appelle.
 | Ce que l'ancien système contient | Où | Décision |
 |---|---|---|
 | La reconstitution des comptes au gabarit (fonction pure, `companyfacts` → cinq exercices, douze mois, bilan, états des cases, bouclage, tolérance en un seul endroit) | `knowledge/socle_comptes.py` + gabarit `socle_comptes.yaml` 1.1.0 | **Repris derrière le contrat** (au registre, `reprises`) : déjà pur, sans base ni réseau, sans nom de société dans le code, éprouvé (`check_socle_comptes`, négatif, fixtures réelles NVDA, RVMD, MSFT, JPM). Le gabarit devient le référentiel de M4. Il part dans le module quand l'ancien enchaînement ne l'appelle plus (22 importeurs). |
-| Les reclassements propres à un émetteur (trois concepts, NVDA et RVMD, rangés par numéro SEC) | `knowledge/socle_comptes_emetteurs.yaml` | **À trancher** (question 2) : donnée par émetteur, rangée par l'identité maison et motivée, ou règle générale. |
+| Les reclassements propres à un émetteur (trois concepts, NVDA et RVMD, rangés par numéro SEC) | `knowledge/socle_comptes_emetteurs.yaml` | **Tranché le 2026-11-28** (question 2) : les deux reclassements NVDA (titres de participation) sont **remplacés par une règle générale** et supprimés ; celui de RVMD (financement contre redevances futures) **reste une exception** motivée, rangée par l'identité maison, affichée à l'écran. |
 | Les ratios maison (capital employé, résultat d'exploitation après impôt, rentabilité du capital, conversion sur trois ans, capital par point de croissance, pente des rendements), recalculés à chaque lecture | `knowledge/ratios_maison.py` | **Repris tel quel derrière le contrat** : pur, conventions écrites en tête, version entrée dans l'empreinte. |
 | Les quatre ratios de l'ancien flux (rentabilité, conversion, intensité des investissements, levier) écrits en base | `knowledge/financials_feed.py` (POST manuel `knowledge_v2`) | **Laissé, puis supprimé** : chemin parallèle et plus ancien que les ratios maison ; deux définitions d'un même ratio, c'est une de trop. Supprimé avec sa route à l'acceptation de M4 si plus aucun lecteur (à vérifier par grep à ce moment). |
 | Le catalogue de 33 postes US-GAAP écrit dans le code, le choix du concept le plus frais, l'écriture des faits bruts | `knowledge/edgar_feed.py` | **Laissé** : remplacé par le gabarit de M4 (en donnée) et par la collecte de M2 (le document `companyfacts` est déjà rangé brut pour les trois dossiers). Sa résolution symbole → numéro SEC sert la note flash : elle reste à l'ancien code (M2 a la sienne, B10). |
@@ -62,7 +62,7 @@ plus aucun lecteur ne l'appelle.
 | La publication de la reconstitution comme document dans `knowledge_entries` | `knowledge/socle_feed.py` | **Laissé** : remplacé par les tables de M4 (préfixe `comptes_`) ; l'ancien enchaînement continue de lire sa table. |
 | La ventilation publiée (relevé par axe × ligne × membre × période, raccordé au total ; axes en donnée ; seuil d'acquisition significative) et le lecteur XBRL pur | `knowledge/ventilation.py`, `ventilation_xbrl.py`, `ventilation_publiee.yaml`, `contracts/ventilation_schema.py` | **Repris derrière le contrat**. Deux noms d'axe écrits dans le code (`ventilation.py:639,642`) passent au référentiel (charte 5). |
 | La récupération des fichiers XBRL d'un dépôt (index, instance, étiquettes) et la publication de la ventilation | `knowledge/ventilation_feed.py` | **Laissé** : remplacé par une demande à M2. **M2 n'a aujourd'hui aucun genre pour l'instance XBRL détaillée d'un rapport** (`companyfacts` n'a pas les dimensions) : M4 déclare le besoin, un genre s'ajoute au référentiel de M2 et à son adaptateur — donnée, pas code (B1 de M2). |
-| La famille de comptes déduite de l'archétype du titre (rentable, pré-revenus → industrielle ; financière → bancaire, sans gabarit, refusée) | `ventilation_feed._famille_du_titre`, `frameworks/modele_entreprise.yaml` | **Repris en idée** ; où se déclare la famille : question 1 (l'archétype est une propriété de l'ancien enchaînement). Une famille sans gabarit est une indisponibilité nommée, comme aujourd'hui. |
+| La famille de comptes déduite de l'archétype du titre (rentable, pré-revenus → industrielle ; financière → bancaire, sans gabarit, refusée) | `ventilation_feed._famille_du_titre`, `frameworks/modele_entreprise.yaml` | **Repris en idée, autrement** (question 1, tranchée le 2026-11-28) : la famille n'est plus déduite de l'archétype ni déclarée à la main ; le système la **détermine depuis les comptes publiés** (seuils en référentiel, code d'activité du registre en recoupement), l'inscrit sur la fiche, signée et motivée ; l'utilisateur corrige par une révision qui l'emporte. Une famille sans gabarit est une indisponibilité nommée, comme aujourd'hui. |
 | Les changements de découpage et de périmètre (régimes, transitions typées, série cohérente, acquisition significative ; règles par libellé ou symbole interdites) | `knowledge/perimetre.py` | **Repris derrière le contrat** (déjà cité en exemple au registre). |
 | L'assemblage pour l'architecte, les règles de structure du modèle, unités des formules | `modele_entreprise/*` | **Laissé** : trié à l'ouverture de M6-M7. |
 
@@ -98,14 +98,16 @@ Tout est gratuit (données SEC, code).
 | C6 | **Deux découpages superposés** (un secteur opérationnel et une ventilation par produit, comme Apple ou Microsoft) sont rendus séparément, jamais additionnés. | société fictive (dette reprise de l'ancien plan) |
 | C7 | **Le périmètre** : un changement de découpage et une acquisition significative sont typés ; la série comparable servie dit ce qu'elle exclut ; aucune règle par libellé ou par symbole. | société fictive ; réel NVDA (fixture `perimetre/nvda_reel.json`) |
 | C8 | **Les demandes au fil du dossier** (§2) : pour NVDA et RVMD, M4 demande les comptes intermédiaires depuis la clôture et l'instance détaillée du rapport ; la collecte est suivie par le chef de dossier ; les fiches de l'ancien système qui citent les dépôts ainsi collectés sont retrouvées par `controle_ancien_systeme.sh` sans `--en-memoire`, chaque écart expliqué (ligne de base du 2026-11-22 : 41 fiches non demandées). Ce que M4 a demandé et quand est journalisé (option C). | société fictive ; base ; **réel** |
-| C9 | **Une famille sans gabarit** (une banque) : indisponibilité nommée « famille sans gabarit », jamais des comptes industriels ; **une société sans kit** suit le gabarit généraliste. | société fictive ; fixture réelle JPM |
+| C9 | **La famille de comptes est déterminée par le système** depuis les comptes publiés (seuils en référentiel ; code d'activité du registre en recoupement), inscrite sur la fiche avec son motif ; votre correction l'emporte. Une famille sans gabarit (une banque) : indisponibilité nommée « famille sans gabarit », jamais des comptes industriels ; une société sans signe particulier suit le gabarit généraliste. | société fictive ; fixture réelle JPM (→ bancaire) ; **réel** NVDA, RVMD, SpaceX (→ généraliste) |
+| C9 bis | **Les titres de participation sortent du capital employé par une règle générale** : où que la société les range, ils en sortent, sauf s'ils sont déjà compris dans une ligne de placements (lu dans l'arbre de calcul de l'instance détaillée du rapport) ; aucun reclassement par société pour eux. Les exceptions qui restent (RVMD) portent un motif et une pièce, sont refusées sans eux, et s'affichent. | société fictive ; **réel** : NVDA mêmes participations qu'avant (12 886 et 22 251 M$ au 25/01/2026) ; MSFT aucun double comptage |
 | C10 | **Une société sans données structurées suffisantes** (SpaceX : un trimestre, pas d'exercice) traverse sans plantage : ce qui existe est reconstitué, ce qui manque est nommé avec sa raison (selon la question 3). | société fictive ; **réel** SpaceX |
 | C11 | **L'écran** montre, par émetteur, les comptes (états des cases, bouclage), les ratios, la ventilation, le périmètre, ce qui manque et les demandes faites. | réel |
 | C12 | **Rien d'autre ne casse** : suite complète, seul rouge connu inchangé ; l'ancien enchaînement tourne tel quel. | réel |
 
 ## 4. Questions pour l'utilisateur
 
-1. **Où se déclare la famille de comptes d'un émetteur ?** L'ancien code la déduisait de l'archétype du
+1. **Tranchée le 2026-11-28** (recommandation révisée après la question de l'utilisateur « faut-il déclarer une famille ou laisser le système définir la bonne structure ? ») : la structure publiée est lue telle quelle ; la GRILLE d'analyse (famille) est choisie par le système depuis les comptes eux-mêmes, inscrite et motivée sur la fiche, corrigeable — rien à déclarer. Énoncé initial :
+   **Où se déclare la famille de comptes d'un émetteur ?** L'ancien code la déduisait de l'archétype du
    titre (une notion de l'ancien enchaînement). *Ce que ferait un vrai fonds* : la société est rangée
    dans un secteur à son entrée, depuis la classification officielle, et c'est ce secteur qui choisit
    l'analyste et ses gabarits.
@@ -114,7 +116,8 @@ Tout est gratuit (données SEC, code).
      corrigez par une révision qui l'emporte (même logique que l'identité, #147). Sans code, la famille
      généraliste.
    - (b) Vous la choisissez à la main à chaque entrée.
-2. **Les reclassements propres à un émetteur** (aujourd'hui trois concepts, NVDA et RVMD : par exemple
+2. **Tranchée le 2026-11-28** : règle générale pour les titres de participation (les deux reclassements NVDA disparaissent : écrits le 2026-10-04/11 avec le gabarit, #115-#116, pas des rustines, mais remplaçables — ils n'existaient que pour éviter un double comptage chez Microsoft, que l'arbre de calcul de l'instance détaillée permet d'éviter en général) ; RVMD reste une exception (même concept, autre économie : seul le contrat le dit), et la ligne du gabarit devient générique, « autres financements portant intérêt ». Enjeu mesuré le 2026-11-28 : rendement du capital employé NVDA 165 % avec, ~128 % sans (exercice clos le 25/01/2026). Énoncé initial :
+   **Les reclassements propres à un émetteur** (aujourd'hui trois concepts, NVDA et RVMD : par exemple
    des redevances à payer de RVMD). *Ce que ferait un vrai fonds* : l'analyste note les particularités de
    présentation d'une société, avec leur raison ; c'est une donnée du dossier, pas une règle générale.
    - (a, recommandé) Gardés en donnée de M4, rangés par l'identité maison, chacun avec son motif et la
