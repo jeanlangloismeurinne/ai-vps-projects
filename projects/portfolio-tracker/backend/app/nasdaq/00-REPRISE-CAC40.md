@@ -80,7 +80,7 @@ des tables `nasdaq_*`. Ce qui existe et ce qui le garde : `ARCHITECTURE.md` § �
   **Points douteux restants** : ENX 2020 (table 4,51 contre ESEF 4,13) ; Eiffage (nulls, comparatifs 2012 = 2,53 et
   2015 = 3,31 disponibles) ; Bouygues 2016 base 2,11 contre dilué 2,10 ; sources miroirs non vérifiées comme dépôts
   d'origine. **Mise en prod** : rebuild, puis `refresh_eu` (repeuple les données), puis `grep` de la constante dans le
-  conteneur. Nettoyage facultatif : branches mortes `mult_kind === 'provisoire'` dans `ValeurPanel.js` (l. 15-16,
+  conteneur. Nettoyage des branches mortes `mult_kind` de `ValeurPanel.js` : FAIT et déployé (578b50c). (anciennes l. 15-16,
   306, 315).
 - **Nasdaq, titres sans plancher (mesuré le 2026-11-28, `own_floor`)** : 18 titres. 8 récents ou en pertes (APP,
   ARM, CEG, DASH, DDOG, HOOD, MRVL, PLTR) : aucun changement si l'on gardait les mois caducs. 10 à bénéfices en recul
