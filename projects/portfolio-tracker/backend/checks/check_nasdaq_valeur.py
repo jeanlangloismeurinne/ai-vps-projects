@@ -138,8 +138,13 @@ check("rien de l'avenir : changer les cours APRÈS t ne bouge pas le plancher de
 pc = pg[:i] + [pg[i] * 0.1] + pg[i + 1:]
 ow3 = safe(V.own_floor, eg, pc, flat) or {"floor": [None] * N}
 check("le cours du jour n'entre pas dans son propre plancher", ow3["floor"][i] == ow["floor"][i])
-check("moins de 3 ans de multiples : pas de plancher, et la raison est dite",
-      ow["floor"][40] is None and "moins de 3 ans" in (ow["why"][40] or ""))
+check("titre récent (moins de 3 ans de bénéfices) : pas de plancher, raison « titre trop récent »",
+      ow["floor"][40] is None and "titre trop récent" in (ow["why"][40] or ""))
+eg2 = [1.0 * 1.01 ** j for j in range(N)]
+ed = [eg2[j] * (0.3 if j >= 30 else 1) for j in range(N)]
+od = safe(V.own_floor, ed, pg, flat) or {"floor": [0] * N, "why": [""] * N}
+check("bénéfices en recul sur la plupart des 10 ans (historique long) : pas de plancher, raison « bénéfices en recul »",
+      od["floor"][150] is None and "bénéfices en recul" in (od["why"][150] or "") and "trop récent" not in (od["why"][150] or ""))
 check("avec 36 multiples précédents : plancher", ow["floor"][24 + 36] is not None)
 check("avec 35 multiples précédents : pas de plancher", ow["floor"][24 + 35] is None)
 eb = eg[:100] + [eg[100] * 0.3] * 30 + eg[130:]

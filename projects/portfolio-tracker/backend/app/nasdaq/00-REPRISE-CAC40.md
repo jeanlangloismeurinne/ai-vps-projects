@@ -89,8 +89,10 @@ des tables `nasdaq_*`. Ce qui existe et ce qui le garde : `ARCHITECTURE.md` § �
 - **Nasdaq, titres sans plancher (mesuré le 2026-11-28, `own_floor`)** : 18 titres. 8 récents ou en pertes (APP,
   ARM, CEG, DASH, DDOG, HOOD, MRVL, PLTR) : aucun changement si l'on gardait les mois caducs. 10 à bénéfices en recul
   (AMD, EBAY, GILD, KDP, LIN, MDLZ, PANW, STX, WDC, WMT) : un plancher apparaîtrait mais souvent absurde (KDP ×0,8 →
-  cours à 34× ; LIN 17× ; GILD 27× — fusions). Percée inchangée (2,0 %). Recommandé, en attente d'arbitrage : garder
-  la règle, distinguer la raison affichée (« titre trop récent » / « bénéfices en recul sur la plupart des 10 ans »).
+  cours à 34× ; LIN 17× ; GILD 27× — fusions). Percée inchangée (2,0 %). **ARBITRÉ le 2026-11-28 : garder la
+  règle**, distinguer seulement la raison affichée (« titre trop récent » / « bénéfices en recul sur la plupart des 10
+  ans »). CODÉ le même jour dans `own_floor` (`why`, 36 mois de bénéfices exploitables = seuil), check + mutation ;
+  PAS ENCORE DÉPLOYÉ (rebuild sur autorisation).
 - **Titres cycliques — question ouverte** (2026-11-23). Mesuré (16 semi-conducteurs Nasdaq, règle ci-dessus) : le
   plancher ne casse pas (percé 1 %) mais il est lointain (cours à 2,5× contre 1,8× pour les autres) et oscille
   avec le cycle, parce que la moyenne 3 ans tombe sur un sommet ou un creux. Base « moyenne réelle sur 10 ans » :

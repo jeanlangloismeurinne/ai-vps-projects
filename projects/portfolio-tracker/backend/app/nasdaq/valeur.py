@@ -158,7 +158,7 @@ OWN_SENS = (0.7, 0.9)  # sensibilité affichée : la même règle avec ces marge
 def own_floor(e: list, p: list, cpi: list) -> dict:
     """Plancher PROPRE AU TITRE (arbitré le 2026-11-23, remplace le multiple de 15) : à t, 5ᵉ centile de ses multiples
     cours ÷ moyenne 3 ans des 120 mois PRÉCÉDENTS (t exclu, rien de l'avenir ; mois à état dégradé ou à moyenne ≤ 0
-    exclus) × 0,8, fois la moyenne 3 ans de t. Moins de `OWN_MIN` multiples : pas de plancher, et `why` le dit."""
+    exclus) × 0,8, fois la moyenne 3 ans de t. Moins de `OWN_MIN` multiples : pas de plancher, et `why` dit pourquoi (titre trop récent, ou bénéfices en recul)."""
     n = len(p)
     a3 = [_a3(e, i) for i in range(n)]
     real = [a3[i] / cpi[i] if a3[i] is not None and a3[i] > 0 and cpi[i] else None for i in range(n)]
@@ -176,7 +176,11 @@ def own_floor(e: list, p: list, cpi: list) -> dict:
             out["why"].append("bénéfice moyen sur 3 ans négatif, nul ou inconnu")
         elif len(ms) < OWN_MIN:
             out["mult"].append(None), out["floor"].append(None), out["ratio"].append(None)
-            out["why"].append(f"moins de {OWN_MIN // 12} ans de multiples sur les 10 dernières années ({len(ms)} mois)")
+            known = sum(1 for x in real[max(0, i - OWN_WINDOW):i] if x is not None)
+            out["why"].append(
+                f"titre trop récent (moins de {OWN_MIN // 12} ans de bénéfices exploitables sur les 10 dernières années)"
+                if known < OWN_MIN else
+                f"bénéfices en recul sur la plupart des 10 dernières années ({len(ms)} mois à état non dégradé)")
         else:
             k = float(np.percentile(ms, OWN_PCT)) * OWN_MARGIN
             out["mult"].append(k), out["floor"].append(k * a3[i])
