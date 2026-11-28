@@ -67,8 +67,14 @@ MODULES: tuple[Module, ...] = (
     ),
     Module(
         nom="comptes",
-        rend="Les besoins initiaux de documents du module des comptes (M4, pas encore ouvert) : ce "
-             "qu'il demande pour ouvrir un dossier, en donnée.",
+        rend="Les comptes d'un émetteur au gabarit de sa famille de comptes (déterminée par le "
+             "système, corrigeable) : chaque case avec son état et son origine, les bouclages, les "
+             "reclassements appliqués, ce qui manque nommé ; les ratios maison recalculés à la "
+             "lecture ; et ses besoins initiaux de documents.",
+        prefixe_tables="comptes_",
+        # Reprises derrière le contrat (tri de M4, 2026-11-28) : la reconstitution au gabarit et les
+        # ratios maison, purs ; ils partent dans le module quand l'ancien enchaînement ne les appelle plus.
+        reprises=("app.knowledge.socle_comptes", "app.knowledge.ratios_maison"),
     ),
     Module(
         nom="etude",

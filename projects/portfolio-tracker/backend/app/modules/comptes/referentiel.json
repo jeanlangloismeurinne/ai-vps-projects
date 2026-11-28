@@ -1,8 +1,55 @@
 {
-  "version": "1.0.0",
+  "version": "1.1.0",
   "_besoins_initiaux": "Ce que le module des comptes (M4) demande pour OUVRIR un dossier, dans le vocabulaire des genres de la collecte (M2). Arbitrage du 2026-11-21 : pour initialiser, le dernier rapport annuel et les données comptables structurées qui l'accompagnent ; le reste (trimestriels depuis la clôture, exercices antérieurs) sera demandé par M4 au fil de son travail, quand il saura ce qui lui manque. Un genre « depuis » une date porte son champ `depuis` (date ISO).",
   "besoins_initiaux": [
     {"genre": "derniers_comptes_annuels"},
     {"genre": "donnees_comptables_structurees"}
-  ]
+  ],
+
+  "_familles": "La famille de comptes d'un émetteur choisit sa GRILLE d'analyse (son gabarit). Arbitrage du 2026-11-28 (question 1) : le système la DÉTERMINE depuis les comptes publiés, l'inscrit avec son motif, et votre correction l'emporte ; rien à déclarer. Chaque famille autre que celle par défaut porte un INDICE lu au dernier bilan déposé : la somme des concepts de `concepts` rapportée au concept `rapporte_a` ; au-dessus du `seuil`, l'émetteur est de cette famille (la première atteinte dans l'ordre de la liste). Les seuils sont économiques, pas calés sur une société : une entreprise non financière n'a ni dépôts de clientèle ni provisions techniques. `codes_activite` : plages du code d'activité du registre (SIC), en RECOUPEMENT seulement — un désaccord est dit dans le motif, il ne change pas la famille. Une famille dont `gabarit` est null n'a pas de grille : ses comptes sont une indisponibilité nommée, jamais des comptes industriels.",
+  "familles": {
+    "par_defaut": "generaliste",
+    "liste": [
+      {
+        "id": "bancaire",
+        "libelle": "Banque",
+        "gabarit": null,
+        "indice": {"libelle": "dépôts de la clientèle", "concepts": ["Deposits"], "rapporte_a": "Assets", "seuil": 0.2},
+        "codes_activite": [[6000, 6199]]
+      },
+      {
+        "id": "assurance",
+        "libelle": "Assurance",
+        "gabarit": null,
+        "indice": {"libelle": "provisions techniques", "concepts": ["LiabilityForFuturePolicyBenefits", "LiabilityForUnpaidClaimsAndClaimsAdjustmentExpense"], "rapporte_a": "Assets", "seuil": 0.2},
+        "codes_activite": [[6300, 6411]]
+      },
+      {
+        "id": "generaliste",
+        "libelle": "Généraliste (industrie, services, technologie, santé)",
+        "gabarit": "gabarit_generaliste.yaml"
+      }
+    ]
+  },
+
+  "_exceptions": "Les reclassements propres à un émetteur qui RESTENT après l'arbitrage du 2026-11-28 (question 2) : le même concept déposé veut dire, chez lui, autre chose qu'ailleurs, et seul un contrat le dit. Rangés par l'identité MAISON (celle de la fiche, M1), chacun avec la ligne du gabarit qu'il alimente, ses concepts, son motif et sa pièce : refusés sans eux, affichés à l'écran. Une règle générale les remplace dès qu'elle existe (principe 4).",
+  "exceptions": [
+    {
+      "emetteur": "RVMD",
+      "ligne": "autres_financements_portant_interet",
+      "concepts": ["AccruedRoyaltiesCurrentAndNoncurrent"],
+      "motif": "Accord avec Royalty Pharma (2025) : les fonds reçus contre une part des redevances futures sont comptabilisés comme une dette (cession de revenus futurs, ASC 470-10), qui porte des intérêts non décaissés capitalisés — 24,2 M$ en 2025 (PaidInKindInterest). Convention maison : un financement qui porte intérêt est de la dette. Chez un industriel, le même concept désigne des redevances dues à un concédant : un passif d'exploitation.",
+      "piece": "https://www.sec.gov/Archives/edgar/data/1628171/000119312526071563/0001193125-26-071563-index.htm"
+    }
+  ],
+
+  "_manques": "Ce que M4 nomme quand il ne peut pas reconstituer, et le genre de document de la collecte (M2) qui le comblerait. `genre` null : aucune collecte ne le comble dans cette version (données structurées seulement, arbitrage du 2026-11-28, question 3 : les comptes qui n'existent qu'en texte attendent le lot de ressaisie).",
+  "manques": {
+    "famille_sans_gabarit": {"libelle": "famille de comptes sans gabarit", "genre": null},
+    "sans_donnees_structurees": {"libelle": "aucune donnée comptable structurée", "genre": "donnees_comptables_structurees"},
+    "sans_exercice": {"libelle": "comptes annuels : aucune donnée structurée, comptes publiés en texte à ressaisir", "genre": null},
+    "exercices_incomplets": {"libelle": "moins d'exercices clos que le gabarit n'en demande dans les données structurées", "genre": null},
+    "douze_mois": {"libelle": "douze derniers mois non reconstitués", "genre": "comptes_intermediaires"},
+    "dernier_bilan": {"libelle": "aucun bilan déposé", "genre": "donnees_comptables_structurees"}
+  }
 }

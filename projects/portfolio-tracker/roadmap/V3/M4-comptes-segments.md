@@ -1,6 +1,6 @@
 ---
 id: m4-comptes-segments
-status: ouvert le 2026-11-28 — tri et acceptation écrits AVANT la construction ; questions 1, 2 et 3 tranchées le 2026-11-28 ; prochain pas : construction hors ligne
+status: ouvert le 2026-11-28 — questions 1-3 tranchées ; lot 1 construit hors ligne le 2026-11-28 (§5) ; prochain pas : lot 2, règle générale des titres de participation
 created: 2026-11-28
 project: portfolio-tracker
 role: >
@@ -134,3 +134,29 @@ Tout est gratuit (données SEC, code).
      NVDA et RVMD — débrayable vers la règle simple.
    - (b) La ressaisie dans M4 dès maintenant (SpaceX complet, mais un modèle ou un relevé de tableaux
      à écrire et à éprouver avant d'avoir passé NVDA et RVMD).
+
+## 5. Construction, lot par lot
+
+| Lot | Contenu | Acceptation | État |
+|---|---|---|---|
+| 1 | Contrat 2.0.0, famille de comptes déterminée par le système, comptes au gabarit généraliste 2.0.0 (reconstitution reprise), exceptions (RVMD), ratios recalculés à la lecture, manques nommés avec leur genre | C1, C2 (fictive + fixtures NVDA/RVMD), C4, C9 (hors réel), exceptions de C9 bis, C10 (fictive) | **construit hors ligne le 2026-11-28** : `check_comptes.py` 56 ok, `negatif_comptes.sh` 29/29 |
+| 2 | Règle générale des titres de participation, lue dans l'arbre de calcul de l'instance détaillée du rapport ; le genre de document correspondant ajouté au référentiel de M2 | C9 bis | à faire |
+| 3 | Ventilation et périmètre repris derrière le contrat ; deux découpages superposés | C5, C6, C7 | à faire |
+| 4 | Demandes au fil du dossier, journal des demandes (option C), pas du chef de dossier | C8 | à faire |
+| 5 | Rangement en base (migration 066, préfixe `comptes_`), écran, passage réel NVDA, RVMD, SpaceX, contrôle par l'ancien système | C2 réel, C3, C10 réel, C11, C12 | à faire |
+
+**Constaté en construisant le lot 1 (2026-11-28)** — à reprendre au lot 2 :
+- L'arbre de calcul du rapport annuel NVIDIA clos le 25/01/2026 (`nvda-20260125_cal.xml`, gratuit) montre
+  une présentation CHANGÉE par rapport aux 10-Q où l'ancien reclassement avait été écrit : les titres non
+  courants ont une ligne propre au bilan (`EquitySecuritiesFVNINoncurrent`, absent de la fixture
+  d'octobre) ; les titres cotés courants sont fondus avec les placements dans une ligne propre à la
+  société (`nvda_MarketableSecuritiesAndEquitySecuritiesFVNI`), absente des données structurées. La
+  règle générale doit donc lire l'arbre (bilan ET annexes), pas seulement le nom des concepts ; sans
+  arbre, le côté prudent est de ne rien séparer (capital employé plus grand, rendement plus bas), et
+  c'est ce que fait le lot 1.
+- Le code d'activité du registre n'est porté ni par la fiche (M1) ni par la collecte (M2) : le
+  recoupement de la famille est prêt dans le cœur, il attend sa donnée (à ajouter à l'identité complétée
+  depuis le registre, #147, au lot 5).
+- La fixture JPM de l'ancien système était restreinte aux concepts de l'ancien gabarit (sans dépôts de
+  clientèle) : une fixture tronquée fait d'une banque une société « généraliste ». Nouvelle fixture
+  `checks/fixtures/comptes/JPM_famille.json` (dépôts relevés sur le réel le 2026-11-28).

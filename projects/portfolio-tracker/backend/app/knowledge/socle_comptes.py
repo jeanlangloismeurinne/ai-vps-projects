@@ -493,14 +493,17 @@ def _resoudre(gabarit: Gabarit, periode: Periode, cellules: dict[str, Cellule]) 
 
 
 def reconstituer(faits: dict[str, list[dict[str, Any]]], gabarit: Optional[Gabarit] = None,
-                 *, reclassements: tuple[Reclassement, ...] = ()) -> SocleComptes:
+                 *, reclassements: tuple[Reclassement, ...] = (),
+                 periodes: Optional[tuple[list[Periode], list[str]]] = None) -> SocleComptes:
     """Les comptes de l'émetteur au format maison, à partir de l'inventaire `companyfacts`. Pure.
 
     `reclassements` : ceux de CET émetteur (`charger_reclassements`) — ils donnent leur recette aux
-    lignes `recettes_par_emetteur`, qui sinon restent comptées zéro."""
+    lignes `recettes_par_emetteur`, qui sinon restent comptées zéro.
+    `periodes` : (périodes, refus) déjà choisis par l'appelant (le module des comptes, M4, y ajoute le
+    dernier bilan d'une société qui n'a encore aucun exercice) ; par défaut `periodes_du_socle`."""
     gabarit = gabarit or charger_gabarit()
     propres = {r.ligne: r for r in reclassements}
-    periodes, refus = periodes_du_socle(faits, gabarit)
+    periodes, refus = periodes if periodes is not None else periodes_du_socle(faits, gabarit)
     cellules: dict[tuple[str, str], Cellule] = {}
     controles: list[Controle] = []
     for periode in periodes:

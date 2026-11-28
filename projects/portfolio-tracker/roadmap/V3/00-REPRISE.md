@@ -2,7 +2,7 @@
 id: reprise-cartes-provenance
 status: prompt-de-reprise
 created: 2026-08-19
-updated: 2026-11-28 (M2 et M3 ACCEPTÉS — B6 et les pièces réelles à l'écran reportées ; M4 ouvert, questions 1-3 tranchées ; prochain pas : construction hors ligne) — historique des mises à jour : `git log` de ce fichier
+updated: 2026-11-28 (M2 et M3 ACCEPTÉS ; M4 ouvert, questions 1-3 tranchées, lot 1 construit hors ligne ; prochain pas : lot 2, titres de participation) — historique des mises à jour : `git log` de ce fichier
 project: portfolio-tracker
 role: >
   Prompt de reprise du chantier V3. Ne porte que l'ÉTAT, le PROCHAIN PAS et les pointeurs. Récit →
@@ -27,8 +27,13 @@ ligne d'acceptation de M6 (`07-avant-comite.md` § « À l'ouverture de M6 ») ;
 `roadmap/archive/V3-M2-collecte-sources.md`. **M4 « Comptes et segments » OUVERT le 2026-11-28** : `M4-comptes-segments.md` (tri, acceptation
 C1-C12, **questions 1-3 tranchées le 2026-11-28** : famille de comptes déterminée par le système depuis les
 comptes publiés ; règle générale pour les titres de participation, seule l'exception RVMD reste ;
-données structurées seulement, SpaceX reçoit son trimestre et le manque nommé). Prochain pas : **construction hors ligne** (société fictive) ; la suite de B13 et l'option C y sont
-reprises (C8).
+données structurées seulement, SpaceX reçoit son trimestre et le manque nommé). **Lot 1 construit hors ligne le
+2026-11-28** (contrat 2.0.0 : famille de comptes déterminée par le système, comptes au gabarit généraliste 2.0.0,
+exception RVMD, ratios recalculés à la lecture, manques nommés ; `check_comptes.py` 56 ok, `negatif_comptes.sh`
+29/29 ; rien en base ni à l'écran, rien à déployer). Prochain pas : **lot 2, règle générale des titres de
+participation** sur l'arbre de calcul du rapport (la présentation NVIDIA a changé au rapport annuel clos le
+25/01/2026 : `M4-comptes-segments.md` §5). Puis ventilation/périmètre, demandes au fil du dossier (suite de B13,
+option C : C8), base + écran + réel.
 
 **Où on en est (2026-11-22)** — **M2, M3, le déclencheur et l'écran de l'étude sont EN PRODUCTION**
 (migrations 064 puis 065 appliquées le 2026-11-22 ; backend et frontend reconstruits, commit `401d2a1` ;
