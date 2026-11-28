@@ -21,6 +21,7 @@ import time
 import urllib.error
 import urllib.request
 from datetime import datetime, timezone
+from pathlib import Path
 
 import pandas as pd
 
@@ -182,6 +183,39 @@ def adjust_esef(points: list[dict], splits: list) -> list[dict]:
     n'en subit aucune. Cas réel du sondage : Air Liquide 2022, 5,27 € publiés, 4,36 € chez Yahoo — les attributions
     gratuites de 2024 et 2026 (×1,1²)."""
     return V.adjust_splits(points, splits)
+
+
+TABLE = Path(__file__).parent / "table_2010" / "releves.json"
+# Historique à écarter avant d'en tirer un multiple : Yahoo fige le cours de Stellantis à 6,54 € de 2015-06 à 2020-12.
+PRICE_FROM = {"STLAP.PA": "2021-01"}
+
+
+def trim_prices(symbol: str, pr: dict | None) -> dict | None:
+    """Retire les mois de cours antérieurs à `PRICE_FROM[symbol]` (série Yahoo reconnue fausse)."""
+    if not pr or symbol not in PRICE_FROM:
+        return pr
+    cut = PRICE_FROM[symbol]
+    return {**pr, "p": pr["p"][pr["p"].index >= cut], "tr": pr["tr"][pr["tr"].index >= cut]}
+
+
+def table_points(rows: list[dict] | None) -> list[dict]:
+    """Relevé manuel des BPA publiés à l'époque (`table_2010/releves.json`, une ligne par exercice, source citée) →
+    points au format ESEF : `filed` = date de publication du document lu (mois → fin de mois), pour les divisions
+    d'actions (`adjust_esef`). Une ligne sans BPA (`eps` nul) n'est pas un point ; un comparatif (`from_comparative`) en est un, daté du
+    document qui le porte."""
+    out = []
+    for r in rows or []:
+        if r.get("eps") is None:
+            continue
+        pub = r["published"] if len(r["published"]) == 10 else (pd.Period(r["published"], "M").end_time.strftime("%Y-%m-%d"))
+        out.append({"end": r["fy_end"], "v": float(r["eps"]), "cur": r["cur"], "src": "table", "own": True, "filed": pub})
+    return out
+
+
+def with_table(esef: list[dict], table: list[dict]) -> tuple[list[dict], list[str]]:
+    """L'ESEF prime sur le relevé (comptes déposés à l'ESMA) ; le relevé comble les exercices sans ESEF et remplace un
+    chiffre ESEF en erreur d'échelle. Un écart de plus de 5 % entre les deux se signale (même règle que `merge`)."""
+    return merge(esef, table)
 
 
 def yahoo_points(annual: dict, cur: str) -> list[dict]:
@@ -366,17 +400,24 @@ class Fx:
         return (num if isinstance(num, float) else V._fx_at(num, month)) / V._fx_at(den, month)
 
 
+TABLE_ROWS: dict = json.loads(TABLE.read_text()) if TABLE.exists() else {}
+
+
 def build(symbol: str, pr: dict | None, esef_cached: dict | None, fx: Fx) -> tuple[dict, str | None, dict]:
     """Tout le calcul d'un titre, sans base : → (payload, note, consensus en euros). Sert au rafraîchissement et au
     passage à blanc."""
     name, _isin, lei = UNIVERSE.get(symbol, (symbol, None, None))
+    pr = trim_prices(symbol, pr)
     payload: dict = {"market": MARKET, "name": name}
     esef = _esef_sync(lei, esef_cached) if lei else {"ids": [], "filings": []}
     payload["esef"] = esef
     yh = _yahoo_eu_sync(symbol)
     es = adjust_esef(first_published(esef["filings"]), pr["splits"] if pr else [])
+    tb = adjust_esef(table_points(TABLE_ROWS.get(symbol)), pr["splits"] if pr else [])
+    es, warn_tb = with_table(es, tb)
     ys = yahoo_points(yh.get("annual") or {}, yh.get("fin_cur") or "EUR")
     pts, warn = merge(es, ys)
+    warn = warn_tb + warn
     pts, warn_out = drop_outliers(pts)
     warn += warn_out
     ttm = to_ttm(pts, fx)
@@ -392,7 +433,7 @@ def build(symbol: str, pr: dict | None, esef_cached: dict | None, fx: Fx) -> tup
         payload.update(m=months, p=[float(x) for x in pr["p"].values],
                        tr=[None if x != x else float(x) for x in pr["tr"].values], e=e,
                        check={**chk, "trailing_yahoo": yh.get("trailing_eps")},
-                       sources={"esef": sum(p["src"] == "esef" for p in pts), "yahoo": sum(p["src"] == "yahoo" for p in pts),
+                       sources={"esef": sum(p["src"] == "esef" for p in pts), "table": sum(p["src"] == "table" for p in pts), "yahoo": sum(p["src"] == "yahoo" for p in pts),
                                 "last": pts[-1]["end"][:4]},
                        warn=warn)
         notes = []

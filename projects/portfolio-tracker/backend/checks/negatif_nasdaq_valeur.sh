@@ -50,7 +50,6 @@ mutations=(
   "$VA¦out[\"mid\"].append(a3[i] * k if k else None)¦out[\"mid\"].append(a3[i] * 15 if k else None)¦plancher central = moyenne des états à t, t-12, t-24 × multiple des pires jours"
   "$VA¦out[\"ghost\"].append(best * cpi[i] * k if best and k else None)¦out[\"ghost\"].append(best * cpi[i] * 0.1 if best and k else None)¦fantôme = meilleur état réel indexé × le même multiple (au-dessus du plancher quand l'état se dégrade)"
   "$VA¦\"ratio\": pe / k if pe and k else None}¦\"ratio\": pe / 15 if pe and k else None}¦rapport au plancher = PER à terme / multiple des pires jours"
-  "$VA¦k = (fixed if ok else None) if fixed else own[\"mult\"][i]¦k = (15 if ok else None) if fixed else own[\"mult\"][i]¦multiple provisoire fixe : plancher = moyenne 3 ans × 8, bande 7 à 9"
   "$VA¦else own[\"why\"][i]))¦else None))¦sans multiple des pires jours : la raison est portée par la série"
 )
 

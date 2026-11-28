@@ -7,6 +7,8 @@ début N+1, ou document de référence / rapport annuel / URD de l'exercice N).
 
 ## Règles (strictes)
 
+0. **Ne lance AUCUN sous-agent** : fais toi-même les recherches, une société après l'autre. Clefs du JSON = symboles Yahoo (AC.PA, MT.AS…).
+
 1. **Le chiffre de l'exercice N vient du document de l'exercice N**, jamais du comparatif d'un document
    ultérieur (un comparatif est retraité : divisions, attributions gratuites, normes). Si seul un comparatif
    est trouvable, prends-le mais mets `"from_comparative": true` et le document d'où il vient.

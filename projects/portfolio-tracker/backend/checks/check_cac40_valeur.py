@@ -7,8 +7,11 @@ que Yahoo affiche 4,36 € pour 2022 quand le rapport annuel publiait 5,27 €. 
 publication retombe sur Yahoo ; ajuster toutes les divisions (ou aucune) fabrique un écart, donc un faux « caduc ».
 """
 import json
+import math
 import sys
 from pathlib import Path
+
+import pandas as pd
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 from app.nasdaq import europe as E  # noqa: E402
@@ -125,6 +128,61 @@ cc3 = safe(E.cross_check, [], ys, default={}) or {}
 check("contrôle croisé : sans exercice commun, impossible mais pas masqué (Puma)",
       cc3.get("ok") is None and V.usable({"m": [], "check": cc3}) is True)
 
+# ── relevé manuel des BPA publiés à l'époque (`table_2010/releves.json`, source citée ligne à ligne) ──
+rows = E.TABLE_ROWS
+check("relevé : 40 sociétés, ni Stellantis (cours Yahoo figé) ni Unibail (cours depuis 2023)",
+      len(rows) == 40 and "STLAP.PA" not in rows and "URW.PA" not in rows)
+check("relevé : chaque société porte onze exercices, 2010 à 2020",
+      all(sorted(r["fy_end"][:4] for r in v) == [str(y) for y in range(2010, 2021)] for v in rows.values()))
+tp = safe(E.table_points, rows.get("ENX.PA"), default=[]) or []
+check("relevé : Euronext, coté depuis 2014 (4 lignes nulles), donne 7 points", len(tp) == 7 and min(p["end"] for p in tp) == "2014-12-31")
+tr_ = safe(E.table_points, rows.get("RI.PA"), default=[]) or []
+check("relevé : une publication au mois (« 2017-09 ») prend la fin du mois",
+      any(p["end"] == "2017-06-30" and p["filed"] == "2017-09-30" for p in tr_))
+tds = safe(E.table_points, rows.get("DSY.PA"), default=[]) or []
+dsy = by_end(safe(E.adjust_esef, tds, [("2021-06-01", 5.0)], default=[]) or [])
+check("relevé : Dassault 2020 (1,86 publié en février 2021, avant la division par 5 de juin) = 0,37 comme l'ESEF",
+      abs(dsy.get("2020-12-31", {}).get("v", 0) - 0.372) < 1e-9)
+aca = safe(E.table_points, rows.get("ACA.PA"), default=[]) or []
+check("relevé : un comparatif (Crédit Agricole 2015) est un point, daté de son document",
+      any(p["end"] == "2015-12-31" and p["filed"] == "2017-02-17" for p in aca))
+tbl_pts = [{"end": "2019-12-31", "v": 1.482, "cur": "EUR", "src": "table", "filed": "2020-02-20"},
+           {"end": "2018-12-31", "v": 1.2, "cur": "EUR", "src": "table", "filed": "2019-02-20"}]
+esef_pts = [{"end": "2019-12-31", "v": 1482000.0, "cur": "EUR", "src": "esef", "filed": "2020-04-30"},
+            {"end": "2020-12-31", "v": 0.804, "cur": "EUR", "src": "esef", "filed": "2021-04-30"}]
+wt, wwarn = safe(E.with_table, esef_pts, tbl_pts, default=([], [])) or ([], [])
+wm = by_end(wt)
+check("relevé : comble l'exercice que l'ESEF n'a pas (2018)", wm.get("2018-12-31", {}).get("src") == "table")
+check("relevé : remplace un chiffre ESEF en erreur d'échelle (Crédit Agricole 2019 : 1 482 000 contre 1,482), et le dit",
+      wm.get("2019-12-31", {}).get("src") == "table" and any("2019" in w and "échelle" in w for w in wwarn))
+check("relevé : l'ESEF garde la main sur l'exercice qu'il porte proprement (2020)", wm.get("2020-12-31", {}).get("src") == "esef")
+wt2, wwarn2 = safe(E.with_table, [{"end": "2018-12-31", "v": 1.5, "cur": "EUR", "src": "esef", "filed": "2019-04-30"}], tbl_pts[1:], default=([], [])) or ([], [])
+check("relevé : l'ESEF prime sur le relevé, un écart de plus de 5 % se signale",
+      by_end(wt2).get("2018-12-31", {}).get("src") == "esef" and len(wwarn2) == 1)
+# build() de bout en bout, sans réseau : l'ESEF et Yahoo sont remplacés par des réponses vides, seul le relevé parle
+_sav = (E._esef_sync, E._yahoo_eu_sync)
+E._esef_sync = lambda lei, cached: {"ids": [], "filings": []}
+E._yahoo_eu_sync = lambda sym: {"annual": {}, "fin_cur": "EUR"}
+_mo = [f"{2009 + i // 12}-{i % 12 + 1:02d}" for i in range(12 * 17)]
+_pb = {"p": pd.Series([50.0 + i * 0.1 for i in range(len(_mo))], index=_mo), "tr": pd.Series([50.0 + i * 0.1 for i in range(len(_mo))], index=_mo), "splits": []}
+try:
+    _pay, _note, _ = E.build("AI.PA", _pb, None, lambda cur, month: 1.0)
+except Exception as _ex:  # noqa: BLE001
+    _pay, _note = {}, f"{type(_ex).__name__}: {_ex}"
+finally:
+    E._esef_sync, E._yahoo_eu_sync = _sav
+check("build : Air Liquide sans ESEF ni Yahoo vit du relevé (11 exercices), la source est comptée",
+      (_pay.get("sources") or {}).get("table") == 11 and (_pay.get("sources") or {}).get("esef") == 0)
+check("build : l'état des bénéfices (e) est rempli à partir de 2011 grâce au relevé",
+      _pay.get("e") and any(x is not None for x in _pay["e"]) and _pay["e"][_mo.index("2011-06")] == 4.97)
+
+_ix = ["2020-11", "2020-12", "2021-01", "2021-02"]
+_pr = {"p": pd.Series([6.54, 6.54, 9.0, 9.5], index=_ix), "tr": pd.Series([6.54, 6.54, 9.0, 9.5], index=_ix), "splits": []}
+_st = safe(E.trim_prices, "STLAP.PA", _pr, default={"p": _pr["p"]}) or {"p": _pr["p"]}
+check("Stellantis : l'historique de cours commence en 2021-01 (cours Yahoo figés à 6,54 avant)",
+      list(_st["p"].index) == ["2021-01", "2021-02"] and list(_st["tr"].index) == ["2021-01", "2021-02"])
+check("un autre titre garde tout son historique de cours", len(safe(E.trim_prices, "AI.PA", _pr, default={"p": []})["p"]) == 4)
+
 # ── change : un BPA en dollars passe en euros, sinon il tombe ──
 usd = safe(E.to_ttm, [{"end": "2024-12-31", "v": 2.0, "cur": "USD", "src": "esef"}], lambda c, m: 0.9 if c == "USD" else None, default=[]) or []
 check("BPA en dollars converti au change du mois de clôture", len(usd) == 1 and abs(usd[0]["ttm"] - 1.8) < 1e-9)
@@ -144,13 +202,28 @@ d = {"ticker": "X", "m": [f"{2020 + i // 12}-{i % 12 + 1:02d}" for i in range(n)
      "cpi": [100 * 1.002 ** i for i in range(n)], "sp": [1000 * 1.008 ** i for i in range(n)]}
 s_eu = safe(V.summary, d, None, "cac40", default={}) or {}
 s_us = safe(V.summary, d, None, default={}) or {}
-check("CAC 40 : « 10 ans » rend « historique insuffisant », pas un départ décalé",
-      (s_eu.get("periods") or {}).get("10y", {}).get("ok") is False
-      and "historique insuffisant" in (s_eu.get("periods") or {}).get("10y", {}).get("reason", ""))
+check("CAC 40 : « 10 ans » avec 6 ans de données dit la durée réelle (5,9 ans), sans prétendre à 10",
+      (s_eu.get("periods") or {}).get("10y", {}).get("years", 99) < 6)
 check("CAC 40 : 5 ans se décompose", (s_eu.get("periods") or {}).get("5y", {}).get("ok") is True)
-check("CAC 40 : plancher provisoire au multiple fixe de 8, dit comme tel",
-      s_eu.get("mult") == 8 and s_eu.get("mult_kind") == "provisoire" and s_eu.get("floor") is not None
-      and abs(s_eu["floor"] - 8 * (d["e"][-1] + d["e"][-13] + d["e"][-25]) / 3) < 1e-9)
+d50 = {k: (v[:50] if isinstance(v, list) else v) for k, v in d.items()}
+s_eu50 = safe(V.summary, d50, None, "cac40", default={}) or {}
+check("CAC 40 : avec 4 ans de données, pas de plancher : « titre trop récent », plus de multiple provisoire",
+      s_eu50.get("floor") is None and s_eu50.get("mult") is None and "mult_kind" not in s_eu50
+      and "titre trop récent" in (s_eu50.get("why") or ""))
+check("CAC 40 : avec 6 ans de données, plancher propre au titre (jamais le multiple fixe de 8)",
+      s_eu.get("floor") is not None and s_eu.get("mult") not in (None, 8) and "mult_kind" not in s_eu)
+n2 = 170
+d2 = {"ticker": "Y", "m": [f"{2012 + i // 12}-{i % 12 + 1:02d}" for i in range(n2)], "p": [20 * 1.008 ** i * (1 + 0.1 * math.sin(i / 5)) for i in range(n2)],
+      "tr": [20 * 1.01 ** i for i in range(n2)], "e": [1.0 * 1.004 ** i for i in range(n2)],
+      "cpi": [100 * 1.002 ** i for i in range(n2)], "sp": [1000 * 1.008 ** i for i in range(n2)]}
+s_eu2 = safe(V.summary, d2, None, "cac40", default={}) or {}
+check("CAC 40 : avec 14 ans de bénéfices, plancher propre au titre (multiple des pires jours)",
+      s_eu2.get("floor") is not None and s_eu2.get("mult") not in (None, 8) and "mult_kind" not in s_eu2)
+check("CAC 40 : « 10 ans » se décompose avec 10 ans de bénéfices", (s_eu2.get("periods") or {}).get("10y", {}).get("ok") is True)
+check("CAC 40 : position dans le cycle affichée avec 10 ans de bénéfices", (s_eu2.get("cycle") or {}).get("x") is not None)
+check("CAC 40 : « depuis 2010 » reste « historique insuffisant » (le relevé ne couvre pas 2010 à l'écran)",
+      (s_eu2.get("periods") or {}).get("2010", {}).get("ok") is False
+      and "historique insuffisant" in (s_eu2.get("periods") or {}).get("2010", {}).get("reason", ""))
 check("CAC 40 : position dans le cycle non affichée faute de 10 ans, raison dite",
       (s_eu.get("cycle") or {}).get("x") is None and "10 ans" in ((s_eu.get("cycle") or {}).get("why") or ""))
 check("Nasdaq : « 10 ans » reste calculé", (s_us.get("periods") or {}).get("10y", {}).get("ok") is True)

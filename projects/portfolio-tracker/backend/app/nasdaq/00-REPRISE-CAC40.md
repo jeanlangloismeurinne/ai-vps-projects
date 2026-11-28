@@ -39,10 +39,8 @@ des tables `nasdaq_*`. Ce qui existe et ce qui le garde : `ARCHITECTURE.md` § �
   disparu partout (plancher, fantôme, PER à terme).
 - **Bande** = sensibilité de la marge : 0,7 et 0,9 au lieu de 0,8 (`OWN_SENS`). **PER à terme ÷ ce multiple.**
   Fantôme = meilleur état réel des 10 ans × le même multiple. « Caduc » inchangé (il juge les bénéfices).
-- **CAC 40 : multiple provisoire FIXE de 8** (`MARKETS.cac40.fixed_mult`, `mult_kind = "provisoire"`), bande 7-9,
-  à retirer quand la table 2010-2019 existera. Choisi sur la mesure : multiples du CAC 40 depuis 2023 (40 titres,
-  1 538 mois), 5ᵉ centile 7,1, 10ᵉ 8,4 ; percé 8,7 % des mois à 8 (16 % à 10, 39 % à 15). Banques, automobile,
-  acier et pétrole s'y paient durablement moins : c'est ce que le multiple propre corrigera.
+- **CAC 40 : même multiple propre que le Nasdaq** (2026-11-28) : `fixed_mult` (provisoire ×8) retiré, 10 ans ouverts
+  (`periods` 3y/5y/10y). Avant 2020 : bénéfices de la table (`table_2010/`), puis ESEF > table > Yahoo.
 - **Position dans le cycle** : bénéfice 12 mois ÷ moyenne des 10 derniers exercices en monnaie d'aujourd'hui, sur la
   fiche, éclairage seul. CAC 40 : « non affichée — moins de 10 ans de bénéfices ».
 - Garde : `check_nasdaq_valeur.py` 46 ok + 36/36 mutations ; `check_cac40_valeur.py` 44 ok + 30/30. Suite 7 167
@@ -71,27 +69,25 @@ des tables `nasdaq_*`. Ce qui existe et ce qui le garde : `ARCHITECTURE.md` § �
 - **Revue Euronext du 10/12/2026** (effet 21/12) : relever la composition et mettre à jour `CAC40` + `CAC40_AS_OF`.
 - Résidu connu : TotalEnergies 2020 (−0,029 $ au lieu de −2,90 $, aucun chiffre sain pour le démentir ; perte dans
   les deux cas, sans effet).
-- La table manuelle des bénéfices 2010-2019 (chiffre publié à l'époque, avec source et date) → 10 ans. **Elle
-  conditionne aussi le multiple des pires jours** : à sa livraison, retirer `fixed_mult` du CAC 40.
-  **EN COURS (2026-11-28), relevé délégué à Sonnet, interrompu par le plafond de dépense mensuel de l'organisation.**
-  Dossier `table_2010/` : `CONSIGNE.md` (règles données aux agents), `releves.json` (9/41 sociétés × 2010-2020 :
-  AI, MC, CA, DG, VIE, TTE, STMPA, MRN, PUM — 99 lignes, 0 trou), `verifier.py releves.json esef_reference.json`
-  (nombre dans l'extrait, source non agrégatrice, 2020 contre l'ESEF). Contrôle : 2020 = ESEF sur 6/6 comparables ;
-  écarts expliqués : TTE 2020 −2,90 $ (corrige le résidu ESEF −0,029), STMPA 2020 1,20 $ US GAAP contre 0,76 $ IFRS.
-  Restent 32 sociétés (lots de la consigne : AC AIR MT CS BNP EN BVI CAP / ACA BN DSY FGR ENGI EL ERF /
-  ENX RMS KER LR OR ML ORA RI / PUB RNO SAF SGO SAN SU GLE STLAP / HO). URW exclu (cours Yahoo depuis 2023-04).
-  Coût mesuré : ≈ 170 k jetons Sonnet par société ; consigne à durcir : « ne lance pas de sous-agent » (les lots en
-  ont lancé un par société). **Stellantis : cours Yahoo figé à 6,54 € de 2015-06 à 2020-12** (75 mois) → couper
-  son historique avant 2021-01 avant tout multiple propre (sinon ces faux cours entrent dans le 5ᵉ centile) ; le
-  relevé PSA est alors inutile. Intégration prévue : `europe.py` lit `table_2010/releves.json` comme une source
-  (`src = "table"`, `filed` = date de publication pour les divisions), l'ESEF prime de 2020 ; puis `"10y"` dans
-  `MARKETS.cac40.periods` et retrait de `fixed_mult` (arbitré le 2026-11-23) une fois la table complète.
+- **Table des bénéfices 2010-2020 : LIVRÉE et INTÉGRÉE (2026-11-28), PAS ENCORE DÉPLOYÉE.** `table_2010/releves.json` :
+  40 sociétés × 11 ans = 440 lignes, 431 relevées, 9 nulles documentées (ENX 2010-2013, FGR 2010-2012/2014/2015).
+  `europe.py` la lit (`src = "table"`, `filed` = date de publication pour les divisions) ; priorité ESEF > table >
+  Yahoo, écart > 5 % signalé, la table remplace un chiffre ESEF en erreur d'échelle (RNO, ACA). `verifier.py`
+  (nombre dans l'extrait, `computed_from` pour une somme de lignes publiées : Safran 2016/2017). Contrôle des lots
+  refait par programme, pas sur le rapport des agents. Stellantis : cours coupés avant 2021-01 (`PRICE_FROM`, cours
+  Yahoo figés à 6,54 €), pas de relevé. URW exclu. Gardes : `check_cac40_valeur.py` 63 ok + 34/34 mutations ;
+  `check_nasdaq_valeur.py` 45 ok + 37/37. Construction réelle vérifiée sur AI, DSY, ACA, KER, EL, STLAP.
+  **Points douteux restants** : ENX 2020 (table 4,51 contre ESEF 4,13) ; Eiffage (nulls, comparatifs 2012 = 2,53 et
+  2015 = 3,31 disponibles) ; Bouygues 2016 base 2,11 contre dilué 2,10 ; sources miroirs non vérifiées comme dépôts
+  d'origine. **Mise en prod** : rebuild, puis `refresh_eu` (repeuple les données), puis `grep` de la constante dans le
+  conteneur. Nettoyage facultatif : branches mortes `mult_kind === 'provisoire'` dans `ValeurPanel.js` (l. 15-16,
+  306, 315).
 - **Nasdaq, titres sans plancher (mesuré le 2026-11-28, `own_floor`)** : 18 titres. 8 récents ou en pertes (APP,
   ARM, CEG, DASH, DDOG, HOOD, MRVL, PLTR) : aucun changement si l'on gardait les mois caducs. 10 à bénéfices en recul
   (AMD, EBAY, GILD, KDP, LIN, MDLZ, PANW, STX, WDC, WMT) : un plancher apparaîtrait mais souvent absurde (KDP ×0,8 →
   cours à 34× ; LIN 17× ; GILD 27× — fusions). Percée inchangée (2,0 %). **ARBITRÉ le 2026-11-28 : garder la
   règle**, distinguer seulement la raison affichée (« titre trop récent » / « bénéfices en recul sur la plupart des 10
-  ans »). CODÉ le même jour dans `own_floor` (`why`, 36 mois de bénéfices exploitables = seuil), check + mutation ;
+  ans »). CODÉ et COMMITÉ le même jour dans `own_floor` (`why`, 36 mois de bénéfices exploitables = seuil), check + mutation ;
   PAS ENCORE DÉPLOYÉ (rebuild sur autorisation).
 - **Titres cycliques — question ouverte** (2026-11-23). Mesuré (16 semi-conducteurs Nasdaq, règle ci-dessus) : le
   plancher ne casse pas (percé 1 %) mais il est lointain (cours à 2,5× contre 1,8× pour les autres) et oscille
@@ -106,7 +102,7 @@ des tables `nasdaq_*`. Ce qui existe et ce qui le garde : `ARCHITECTURE.md` § �
   moyenne 3 ans. Définition : bénéfice des 12 derniers mois ÷ moyenne réelle des 10 dernières années (chaque
   exercice ÷ inflation, remis en monnaie d'aujourd'hui), affiché « bénéfices actuels = N× leur moyenne de cycle »
   sur la fiche ; éclairage seulement, n'entre dans aucun calcul. Sans 10 ans de bénéfices : non affiché, raison
-  dite (CAC 40 jusqu'à la table). Moyenne ≤ 0 : « pas de moyenne de cycle (pertes) ».
+  dite (CAC 40 : possible désormais, table 2010-2020). Moyenne ≤ 0 : « pas de moyenne de cycle (pertes) ».
   **ROADMAP** : base du plancher dont la longueur dépend de la cyclicité MESURÉE du titre — après le retraitement
   ou la table 2010-2019, qui rendront la mesure de cyclicité propre.
 - **Retraitement du bénéfice → ROADMAP** (arbitré le 2026-11-23 : on reste au bénéfice PUBLIÉ). Signaler les

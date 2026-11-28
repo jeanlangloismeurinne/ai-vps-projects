@@ -103,20 +103,8 @@ check("ratio = cours / plancher central", fl["ratio"][-1] is not None and abs(fl
 check("bande = la même règle avec une marge de 0,7 et de 0,9 au lieu de 0,8",
       fl["lo"][-1] is not None and abs(fl["lo"][-1] - k_own * a3 * 0.7 / 0.8) < 1e-9
       and abs(fl["hi"][-1] - k_own * a3 * 0.9 / 0.8) < 1e-9)
-flx = V.floor_series(e, p, cpi, 8)
-check("multiple provisoire fixe : plancher = moyenne 3 ans × 8, bande 7 à 9",
-      flx["mid"][-1] is not None and abs(flx["mid"][-1] - 8 * a3) < 1e-9
-      and abs(flx["lo"][-1] - 7 * a3) < 1e-9 and abs(flx["hi"][-1] - 9 * a3) < 1e-9)
-check("multiple provisoire : plancher dès 24 mois, sans attendre 3 ans de multiples", flx["mid"][30] is not None and fl["mid"][30] is None)
 check("sans multiple des pires jours : la raison est portée par la série", "moins de 3 ans" in (fl["why"][30] or ""))
 check("état qui progresse : plancher valide", fl["degraded"][-1] is False)
-e4 = e[:60] + [e[59] * 0.5] * 12
-fl4 = V.floor_series(e4, p, cpi, 8)
-check("bénéfices divisés par deux : plancher caduc", fl4["degraded"][-1] is True)
-check("fantôme = meilleur état réel indexé × le même multiple (au-dessus du plancher quand l'état se dégrade)",
-      fl4["ghost"][-1] is not None and fl4["ghost"][-1] > fl4["mid"][-1])
-check("avant 24 mois d'historique : pas de plancher", flx["mid"][10] is None)
-
 # ── plancher propre au titre : 5ᵉ centile de ses multiples des 120 mois PRÉCÉDENTS × 0,8 (arbitré le 2026-11-23) ──
 import numpy as np  # noqa: E402
 
@@ -157,6 +145,13 @@ el = [-1.0] * N
 check("bénéfice moyen négatif : pas de plancher, raison dite",
       (safe(V.own_floor, el, pg, flat) or {"floor": [0], "why": [""]})["floor"][-1] is None)
 
+eh = eg[:150] + [eg[149] * 0.5] * 50
+fl4 = safe(V.floor_series, eh, pg, flat) or {"degraded": [False], "ghost": [None], "mid": [None]}
+check("bénéfices divisés par deux : plancher caduc", fl4["degraded"][-1] is True)
+check("fantôme = meilleur état réel indexé × le même multiple (au-dessus du plancher quand l'état se dégrade)",
+      fl4["ghost"][-1] is not None and fl4["mid"][-1] is not None and fl4["ghost"][-1] > fl4["mid"][-1])
+check("avant 24 mois d'historique : pas de plancher", ow["floor"][10] is None and "inconnu" in (ow["why"][10] or ""))
+
 # ── position dans le cycle : bénéfice 12 mois ÷ moyenne des 10 derniers exercices en monnaie d'aujourd'hui ──
 cy = safe(V.cycle_position, [2.0] * 120, [100.0] * 120) or {"x": None}
 check("bénéfices constants et prix stables : position = 1", cy["x"] is not None and abs(cy["x"] - 1) < 1e-9)
@@ -181,7 +176,7 @@ check("fourchette : l'analyste le plus optimiste donne le PER le plus bas",
       abs(s["forward"]["pe_lo"] - p[-1] / 4.0) < 1e-9 and abs(s["forward"]["pe_hi"] - p[-1] / 1.0) < 1e-9)
 check("rapport au plancher = PER à terme / multiple des pires jours",
       s["forward"].get("ratio") is not None and abs(s["forward"]["ratio"] - p[-1] / 2.0 / k_own) < 1e-9)
-check("le résumé dit quel multiple il applique (propre au titre)", s.get("mult") == k_own and s.get("mult_kind") == "propre")
+check("le résumé dit quel multiple il applique (propre au titre)", s.get("mult") == k_own and "mult_kind" not in s)
 
 # ── contrôle croisé : un bénéfice désavoué par Yahoo ne s'affiche pas ──
 check("contrôle croisé en défaut : analyse masquée", V.usable({"m": [], "check": {"ok": False}}) is False)

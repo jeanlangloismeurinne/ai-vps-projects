@@ -3,8 +3,7 @@
 Détenteur unique des formules (les écrans ne font que dessiner) :
   état à t      = bénéfice dilué par action des 12 derniers mois CONNU à t (date de dépôt SEC), ramené
                   au nombre d'actions d'aujourd'hui (divisions postérieures au dépôt) et en dollars ;
-  plancher à t  = moyenne de l'état à t, t-12, t-24 mois × multiple des pires jours du titre (`own_floor`), ou
-                  × un multiple provisoire fixe pour un marché sans 10 ans d'historique (`MARKETS[…]["fixed_mult"]`) ;
+  plancher à t  = moyenne de l'état à t, t-12, t-24 mois × multiple des pires jours du titre (`own_floor`) ;
                   le prix est brut, non ajusté des dividendes (un cours ajusté abaisse le passé et fabrique des percées) ;
   fantôme       = meilleur état réel (moyenne 3 ans ÷ inflation) des 120 derniers mois × inflation × le même multiple ;
   caduc         = moyenne 3 ans ≤ 0, ou état réel < 90 % du meilleur des 10 ans ;
@@ -48,12 +47,11 @@ MARKETS = {
     "cac40": {"macro": "valeur_cac40", "currency": "EUR", "symbol": "€", "ref": "S&P 500 en euros",
               "home": "CAC 40", "home_note": "lu sur le fonds indiciel Amundi CAC 40, frais de gestion déduits",
               "infl": "inflation française", "source": "comptes ESEF, Yahoo en repli",
-              "periods": ("3y", "5y"), "no_history": "historique insuffisant : bénéfices publiés depuis 2020 seulement",
-              "fixed_mult": 8,
-              "floor_note": "Multiple provisoire de 8, le même pour tous : il faut 10 ans de bénéfices pour mesurer le "
-                            "multiple des pires jours de chaque titre, et les comptes ESEF ne remontent qu'à 2020. "
-                            "8 est le bas des multiples observés sur le CAC 40 depuis 2023 (9 % des mois en dessous) ; "
-                            "les banques, l'automobile, l'acier et le pétrole s'y paient durablement moins."},
+              "periods": ("3y", "5y", "10y"), "no_history": "historique insuffisant : bénéfices relevés depuis 2010 seulement",
+              "floor_note": "Multiple des pires jours : le prix le plus bas que le marché ait payé pour ce titre sur les "
+                            "10 dernières années (5ᵉ centile de ses multiples cours ÷ bénéfice moyen 3 ans), moins 20 %. "
+                            "Sous le plancher, le titre est payé aussi peu que ses pires jours de la décennie. Bénéfices "
+                            "d'avant 2020 : relevés dans les rapports annuels de l'époque."},
 }
 
 state: dict = {"running": False, "error": None, "done": 0, "total": 0, "finished_at": None}
@@ -201,14 +199,13 @@ def cycle_position(e: list, cpi: list) -> dict:
     return {"x": e[n] / avg, "avg": avg, "why": None}
 
 
-def floor_series(e: list, p: list, cpi: list, fixed: float | None = None) -> dict:
-    """Plancher central = moyenne 3 ans × multiple des pires jours (`own_floor`), ou × `fixed` (multiple provisoire
-    d'un marché sans 10 ans d'historique). Bande = sensibilité de la marge (`OWN_SENS` au lieu de 0,8). Fantôme =
+def floor_series(e: list, p: list, cpi: list) -> dict:
+    """Plancher central = moyenne 3 ans × multiple des pires jours (`own_floor`). Bande = sensibilité de la marge (`OWN_SENS` au lieu de 0,8). Fantôme =
     meilleur état réel des 10 ans, indexé, × le même multiple. Caduc : inchangé (il juge les bénéfices, pas le prix)."""
     n = len(p)
     a3 = [_a3(e, i) for i in range(n)]
     real = [a3[i] / cpi[i] if a3[i] is not None and a3[i] > 0 and cpi[i] else None for i in range(n)]
-    own = None if fixed else own_floor(e, p, cpi)
+    own = own_floor(e, p, cpi)
     lo_k, hi_k = OWN_SENS[0] / OWN_MARGIN, OWN_SENS[1] / OWN_MARGIN
     out = {m: [] for m in ("lo", "mid", "hi", "ghost", "ratio", "mult", "why")}
     out["degraded"] = []
@@ -216,7 +213,7 @@ def floor_series(e: list, p: list, cpi: list, fixed: float | None = None) -> dic
         win = [r for r in real[max(0, i - BEST_WINDOW + 1):i + 1] if r is not None]
         best = max(win) if win else None
         ok = a3[i] is not None and a3[i] > 0
-        k = (fixed if ok else None) if fixed else own["mult"][i]
+        k = own["mult"][i]
         out["mult"].append(k)
         out["why"].append(None if k else ("bénéfice moyen sur 3 ans négatif, nul ou inconnu" if not ok else own["why"][i]))
         out["lo"].append(a3[i] * k * lo_k if k else None)
@@ -294,13 +291,12 @@ def cumulative(d: dict, period: str) -> dict:
 
 def summary(d: dict, fwd: dict | None, market: str = "nasdaq") -> dict:
     mk = MARKETS[market]
-    fl = floor_series(d["e"], d["p"], d["cpi"], mk.get("fixed_mult"))
+    fl = floor_series(d["e"], d["p"], d["cpi"])
     n = len(d["m"]) - 1
     k = fl["mult"][n]
     s = {"ticker": d["ticker"], "as_of": d["m"][n], "price": d["p"][n],
          "ratio": fl["ratio"][n], "degraded": fl["degraded"][n], "floor": fl["mid"][n],
          "floor_lo": fl["lo"][n], "floor_hi": fl["hi"][n], "mult": k, "why": fl["why"][n],
-         "mult_kind": "provisoire" if mk.get("fixed_mult") else "propre",
          "cycle": cycle_position(d["e"], d["cpi"]),
          "eps_ttm": d["e"][n], "pe_ttm": d["p"][n] / d["e"][n] if d["e"][n] and d["e"][n] > 0 else None,
          "check": d.get("check"),
@@ -631,7 +627,7 @@ async def read_one(ticker: str, period: str = "10y") -> dict | None:
         return item
     s = summary(d, _fwd_in(fwd.get(ticker), MARKETS[market]["currency"]), market)
     s["period"] = s.pop("periods")[period]
-    fl = floor_series(d["e"], d["p"], d["cpi"], MARKETS[market].get("fixed_mult"))
+    fl = floor_series(d["e"], d["p"], d["cpi"])
     item.update(s)
     item["series"] = {"m": d["m"], "p": d["p"], **fl}
     item["cumul"] = cumulative(d, period)

@@ -33,7 +33,11 @@ for sym, rows in d.items():
             continue
         tot["found"] += 1
         ex = (r.get("excerpt") or "").replace(" ", " ").replace(" ", " ")
-        if not any(f in ex for f in forms(r["eps"])):
+        cf = r.get("computed_from")
+        if cf:  # somme arithmétique de deux lignes publiées (ex. poursuivies + abandonnées) : les deux doivent figurer dans l'extrait
+            if abs(sum(cf) - r["eps"]) > 0.005 or not all(any(f in ex for f in forms(x)) for x in cf):
+                probs.append(f"{r['fy_end'][:4]} somme {cf} ≠ {r['eps']} ou parties absentes de l'extrait")
+        elif not any(f in ex for f in forms(r["eps"])):
             probs.append(f"{r['fy_end'][:4]} {r['eps']} absent de l'extrait « {ex[:80]} »")
         u = (r.get("url") or "").lower()
         if not u or (any(b in u for b in BAD) and not u.endswith(".pdf")):
