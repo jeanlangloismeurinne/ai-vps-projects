@@ -61,7 +61,7 @@ mutations=(
 # [B6] l'évaluateur qui plante fait tomber le passage.
 "$C¦        except Exception as exc:  # noqa: BLE001 — l'évaluateur qui plante laisse la source à évaluer¦        except ZeroDivisionError as exc:¦[B6] un évaluateur qui plante"
 # [B6] une source déjà évaluée est réévaluée à chaque passage.
-"$C¦        if s[\"statut\"] != A_EVALUER:¦        if False:¦[B6]"
+"$C¦        if s[\"statut\"] != A_EVALUER or (emetteur is not None and s[\"emetteur\"] != emetteur):¦        if emetteur is not None and s[\"emetteur\"] != emetteur:¦[B6]"
 # [B7] les pages des autres sociétés ne sont plus admises.
 "$C¦    if autres:¦    if False:¦[B7] la page de relations investisseurs d'une autre société"
 # [B7] la société elle-même est admise comme une autre.
@@ -106,6 +106,19 @@ mutations=(
 "$AD¦    if lu.contenu[:5] == b\"%PDF-\" or tm == \"application/pdf\":¦    if False:¦[B11]"
 # [B11] la priorité des raisons met l'injoignable devant l'illisible.
 "$REF¦\"homonyme\", \"illisible\", \"apercu\", \"trop_volumineux\", \"injoignable\",¦\"homonyme\", \"injoignable\", \"illisible\", \"apercu\", \"trop_volumineux\",¦[B11] un document vide"
+# ── [B12] (M4, lot 2) les données détaillées d'un rapport ──
+# le schéma (qui embarque les arbres de calcul chez certaines sociétés) n'est plus pris.
+"$SECJ¦    \"calcul\": [\"_cal.xml\", \".xsd\"],¦    \"calcul\": [\"_cal.xml\"],¦[B12] l'instance, le fichier de calcul et le schéma"
+# les étiquettes et les pages sont prises aussi.
+"$SEC¦        choisis = instances + sorted(n for n in noms if n.endswith(tuple(regle[\"calcul\"])))¦        choisis = instances + sorted(n for n in noms if n != instances[0])¦[B12] l'instance, le fichier de calcul et le schéma"
+# un amendement sans données détaillées fait tomber la demande.
+"$SEC¦            return Trouvaille()      # un dépôt sans données détaillées (un amendement de texte) : rien à ranger¦            return Trouvaille(raison=\"illisible\", detail=\"aucune instance\")¦[B12] un amendement sans données détaillées est passé"
+# la seconde collecte relit tout.
+"$SEC¦        if rangees:¦        if False:¦[B12] collecté deux fois, rangé une fois"
+# rien de collecté passe pour une réponse vide au lieu d'un « rien publié ».
+"$SEC¦        if not t.trouves:¦        if False:¦[B12] aucun dépôt choisi n'a de données détaillées"
+# l'index en erreur passe pour un dépôt sans données.
+"$SEC¦            return Trouvaille(raison=\"injoignable\", detail=f\"index du dépôt {acc} : réponse {lu.statut}\")¦            return Trouvaille()¦[B12] l'index injoignable deux fois"
 )
 source "$(dirname "$0")/_negatif.sh"
 run_mutations

@@ -17,6 +17,13 @@ base, sans réseau, sans dépense. Acceptation : `roadmap/V3/M4-comptes-segments
   [X1]  les exceptions : appliquées à leur émetteur seul (RVMD), avec motif et pièce ; refusées sans
   [C10] une société sans exercice (un trimestre) reçoit son dernier bilan et le manque nommé ; sans
         données structurées : le manque et le genre de document qui le comble
+  [P]   (lot 2, C9 bis) la règle générale des titres de participation, lue dans les données détaillées
+        d'un rapport : NVDA réel (12 886 courants, 22 251 + 4 840 non courants au 25/01/2026, 3 387 au
+        26/01/2025, 381 non rapprochés nommés) ; MSFT réel (tout est déjà dans les placements ou la
+        trésorerie : rien séparé, aucun double comptage) ; formes fictives : ligne propre, emplacement
+        standard, ligne de placements déclinée par instrument, emplacement inconnu, plus que le solde,
+        ligne lue par une autre ligne du gabarit, total non rapproché, rapport illisible, instant sans
+        rapport ; aucune exception par société vers ces lignes
 
 La société, ses comptes et ses documents sont fictifs.
 """
@@ -131,6 +138,80 @@ def avec_concept(faits, concept, part):
     return f
 
 
+# ── Les données détaillées d'un rapport fictif (instance + arbre de calcul) ───────────────────────
+
+_NS = ('xmlns="http://www.xbrl.org/2003/instance" xmlns:us-gaap="http://fasb.org/us-gaap/2025" '
+       'xmlns:xbrldi="http://xbrl.org/2006/xbrldi" xmlns:fic="http://fictive.example/2025"')
+
+
+def _qn(nom):
+    return nom if ":" in nom else f"us-gaap:{nom}"
+
+
+def rapport_fictif(instants, arbre, valeurs, declines=(), *, document="doc-rapport-fictif",
+                   depot="0000000000-26-000001", publie_le="2026-02-20", instance=True):
+    """`arbre` : parent → enfants (le bilan) ; `valeurs` : concept → montant (M) à chaque instant, ou
+    {instant: montant} ; `declines` : (concept, montant, [(axe, membre)…]) à chaque instant."""
+    ctx, faits, n = [], [], 0
+    for inst in instants:
+        ctx.append(f'<context id="c-{inst}"><entity><identifier scheme="x">0</identifier></entity>'
+                   f'<period><instant>{inst}</instant></period></context>')
+        for concept, v in valeurs.items():
+            v = v.get(inst) if isinstance(v, dict) else v
+            if v is not None:
+                faits.append(f'<{_qn(concept)} contextRef="c-{inst}" unitRef="usd" decimals="-6">'
+                             f'{int(v * M)}</{_qn(concept)}>')
+        for concept, v, axes in declines:
+            n += 1
+            seg = "".join(f'<xbrldi:explicitMember dimension="{_qn(a)}">{_qn(m)}</xbrldi:explicitMember>'
+                          for a, m in axes)
+            ctx.append(f'<context id="d-{n}"><entity><identifier scheme="x">0</identifier><segment>{seg}'
+                       f'</segment></entity><period><instant>{inst}</instant></period></context>')
+            faits.append(f'<{_qn(concept)} contextRef="d-{n}" unitRef="usd" decimals="-6">{int(v * M)}'
+                         f'</{_qn(concept)}>')
+    ins = (f'<?xml version="1.0"?><xbrl {_NS}>' + "".join(ctx) +
+           '<unit id="usd"><measure>iso4217:USD</measure></unit>' + "".join(faits) + "</xbrl>")
+    locs, arcs = set(), []
+    for parent, enfants in arbre.items():
+        for e in enfants:
+            locs |= {parent, e}
+            arcs.append(f'<link:calculationArc xlink:type="arc" xlink:from="l_{parent}" xlink:to="l_{e}" '
+                        f'weight="1"/>')
+    cal = ('<?xml version="1.0"?><link:linkbase xmlns:link="http://www.xbrl.org/2003/linkbase" '
+           'xmlns:xlink="http://www.w3.org/1999/xlink"><link:calculationLink xlink:type="extended" '
+           'xlink:role="http://fictive.example/role/BilanFictif">' +
+           "".join(f'<link:loc xlink:type="locator" xlink:label="l_{c}" xlink:href="f.xsd#'
+                   f'{_qn(c).replace(":", "_")}"/>' for c in sorted(locs)) + "".join(arcs) +
+           "</link:calculationLink></link:linkbase>")
+    fichiers = {"fictif_cal.xml": cal.encode()}
+    if instance:
+        fichiers["fictif_htm.xml"] = ins.encode()
+    return {"document": document, "depot": depot, "publie_le": publie_le, "fichiers": fichiers}
+
+
+INSTANTS_FICTIFS = [f"{a}-12-31" for a in range(2020, 2026)] + ["2026-06-30"]
+
+
+def bilan_fictif(instant_actif=None, *, autres_nc=None, autres_c=None, en_plus=None, declines=(),
+                 courant_en_plus=None, instants=None):
+    """Le bilan de la société fictive à chaque instant : actif = actif courant + autres actifs non
+    courants (+ lignes `en_plus`) ; actif courant = trésorerie + autres actifs courants (+
+    `courant_en_plus`). Les montants suivent `societe_fictive`."""
+    instants = instants or INSTANTS_FICTIFS
+    an = {f"{2020 + i}-12-31": i for i in range(6)}
+    actif = {i: 2000 + 200 * k for i, k in an.items()} | {"2026-06-30": 3050}
+    ac = {i: 800 + 50 * k for i, k in an.items()} | {"2026-06-30": 900}
+    tr = {i: 300 + 20 * k for i, k in an.items()} | {"2026-06-30": 380}
+    en_plus, courant_en_plus = en_plus or {}, courant_en_plus or {}
+    valeurs = {"Assets": actif, "AssetsCurrent": ac, "CashAndCashEquivalentsAtCarryingValue": tr,
+               "OtherAssetsCurrent": {i: ac[i] - tr[i] - sum(courant_en_plus.values()) for i in actif},
+               "OtherAssetsNoncurrent": {i: actif[i] - ac[i] - sum(en_plus.values()) for i in actif},
+               **en_plus, **courant_en_plus}
+    arbre = {"Assets": ["AssetsCurrent", "OtherAssetsNoncurrent", *en_plus],
+             "AssetsCurrent": ["CashAndCashEquivalentsAtCarryingValue", "OtherAssetsCurrent", *courant_en_plus]}
+    return rapport_fictif(instants, arbre, valeurs, declines)
+
+
 def fixture(nom):
     return json.loads((FIXTURES / nom).read_text(encoding="utf-8"))["faits"]
 
@@ -149,6 +230,9 @@ def _concepts_du_vocabulaire() -> set[str]:
             out |= {c for l in g.lignes.values() for r in l.recettes for c in r}
     for e in ref.get("exceptions") or ():
         out |= set(e["concepts"])
+    t = ref["titres_de_participation"]
+    out |= set(t["concepts"]) | {t["axe_emplacement"]} | set(t["axes_instrument"]) | set(t["membres_titres"])
+    out |= set(t["membres_emplacement"]) | {c for v in t["membres_emplacement"].values() for c in v}
     return out
 
 
@@ -249,7 +333,14 @@ def main() -> int:
             "[C2] le solde d'une équation est calculé par différence, visible", str(autres))
     b.check(c.bouclages and all(x.statut == "ok" for x in c.bouclages), "[C2] des comptes cohérents bouclent",
             str([x for x in c.bouclages if x.statut != "ok"][:2]))
-    b.check(not c.manques, "[C2] rien ne manque à la société fictive complète", str(c.manques))
+    b.check([m.objet for m in c.manques] == ["titres_non_lus"] and
+            c.manques[0].genre == "donnees_detaillees_du_rapport",
+            "[P] sans données détaillées, les titres de participation non lus sont un manque nommé, avec le genre",
+            str(c.manques))
+    complet, exc = essai(C.etablir_comptes, societe_fictive(), emetteur=EMETTEUR, document=DOC,
+                         rapports=[bilan_fictif()])
+    b.check(complet is not None and not complet.manques,
+            "[C2] rien ne manque à la société fictive complète", str(exc or complet.manques))
 
     actif = [2000 + 200 * i for i in range(6)]
     faux = actif[:-1] + [actif[-1] + 10]
@@ -375,7 +466,8 @@ def main() -> int:
             "[C10] un seul trimestre : le dernier bilan est reconstitué", str(exc or (q.etat, q.periodes)))
     ta = q.case("total_actif", "B2026-06-30") if q else None
     b.check(ta is not None and ta.valeur == 5000 * M, "[C10] ce qui existe est rendu", str(ta))
-    b.check(q is not None and [m.objet for m in q.manques] == ["sans_exercice"] and not q.manques[0].genre,
+    b.check(q is not None and [m.objet for m in q.manques] == ["sans_exercice", "titres_non_lus"]
+            and not q.manques[0].genre,
             "[C10] le manque est nommé : comptes annuels à ressaisir, aucune collecte ne le comble",
             str(q and q.manques))
     vide, exc = essai(C.etablir_comptes, {}, emetteur=EMETTEUR, document=DOC)
@@ -385,14 +477,196 @@ def main() -> int:
             "[C10] sans données structurées : le manque et le genre de document qui le comble",
             str(exc or (vide.etat, vide.manques)))
     deux, _ = essai(C.etablir_comptes, societe_fictive(annees=range(2024, 2027)), emetteur=EMETTEUR, document=DOC)
-    b.check(deux is not None and [m.objet for m in deux.manques] == ["exercices_incomplets"],
+    b.check(deux is not None and [m.objet for m in deux.manques] == ["exercices_incomplets", "titres_non_lus"],
             "[C10] moins de cinq exercices : le manque est nommé", str(deux and deux.manques))
+
+    verifier_titres(b)
 
     # Les besoins initiaux restent ceux de l'arbitrage du 2026-11-21.
     b.check([x["genre"] for x in C.besoins_initiaux()] == ["derniers_comptes_annuels",
                                                            "donnees_comptables_structurees"],
             "[K11] les besoins initiaux sont inchangés")
     return b.summary()
+
+
+def _rel(c, instant):
+    return sorted(((p.ligne_du_bilan, round(p.montant / M), p.decision, p.vers) for p in c.participations
+                   if p.instant == instant), key=str) if c else None
+
+
+def _v(c, ligne, periode):
+    x = c.case(ligne, periode) if c else None
+    return (x.etat, None if x.valeur is None else round(x.valeur / M)) if x else None
+
+
+def verifier_titres(b):
+    """[P] la règle générale des titres de participation (lot 2, C9 bis)."""
+    def reel(nom):
+        r = json.loads((FIXTURES / "comptes" / f"{nom}_rapport_detaille.json").read_text(encoding="utf-8"))
+        r["fichiers"] = {k: v.encode() for k, v in r["fichiers"].items()}
+        return r
+
+    # NVDA réel : le rapport annuel clos le 25/01/2026
+    nv, exc = essai(C.etablir_comptes, fixture("socle_comptes/NVDA.json"), emetteur="NVDA", document="doc-NVDA",
+                    rapports=[reel("NVDA")])
+    b.check(_rel(nv, "2026-01-25") == sorted([
+        ("EquitySecuritiesFVNINoncurrent", 22251, "separe", "participations"),
+        ("MarketableSecuritiesAndEquitySecuritiesFVNI", 12886, "separe", "participations_courantes"),
+        ("OtherAssetsNoncurrent", 4840, "separe", "participations")], key=str),
+        "[P] NVDA réel au 25/01/2026 : 12 886 courants (fondus aux placements), 22 251 (ligne propre) et "
+        "4 840 (autres actifs non courants)", str(exc or _rel(nv, "2026-01-25")))
+    b.check(_v(nv, "participations_courantes", "B2026-01-25") == ("depose", 12886) and
+            _v(nv, "participations", "B2026-01-25") == ("par_somme", 27091) and
+            _v(nv, "autres_actifs_courants", "B2026-01-25") == ("par_difference", 3180),
+            "[P] NVDA réel : les cases reçoivent les titres, le solde courant retombe sur les charges payées "
+            "d'avance (3 180)", str([_v(nv, l, "B2026-01-25") for l in
+                                      ("participations_courantes", "participations", "autres_actifs_courants")]))
+    case = nv.case("participations", "B2026-01-25") if nv else None
+    b.check(case is not None and len(case.origines) == 2 and all(
+        o["document"] == "doc-NVDA-rapport-detaille" and o["accn"] == "0001045810-26-000021" and o["concept"]
+        and o["end"] == "2026-01-25" and "axes" in o for o in case.origines),
+            "[P] NVDA réel : chaque titre séparé dit son origine (document du rapport, dépôt, concept, axes)",
+            str(case and case.origines))
+    b.check(_rel(nv, "2025-01-26") == sorted([("EquitySecuritiesFVNINoncurrent", 3387, "separe", "participations"),
+                                              ("", 381, "non_rapproche", "")], key=str) and
+            _v(nv, "participations", "B2025-01-26") == ("depose", 3387),
+            "[P] NVDA réel au 26/01/2025 : 3 387 séparés ; 381 déclarés sans emplacement nommés, non séparés",
+            str(_rel(nv, "2025-01-26")))
+    b.check(nv is not None and not [x for x in nv.bouclages if x.statut == "ecart"] and
+            {m.objet for m in nv.manques} == {"titres_non_lus", "titres_non_localises"} and
+            "2026-07-26" in next(m.detail for m in nv.manques if m.objet == "titres_non_lus") and
+            "381 M" in next(m.detail for m in nv.manques if m.objet == "titres_non_localises"),
+            "[P] NVDA réel : aucun écart ; les bilans sans rapport et les 381 sont des manques nommés",
+            str(nv and nv.manques))
+    b.check(nv is not None and [(x.ligne, x.origine) for x in nv.classements] ==
+            [("participations", "regle_generale"), ("participations_courantes", "regle_generale")],
+            "[P] NVDA réel : les classements viennent de la règle générale, aucun de l'exception",
+            str(nv and nv.classements))
+    sans, _ = essai(C.etablir_comptes, fixture("socle_comptes/NVDA.json"), emetteur="NVDA", document="d")
+    rs = lambda c: {x["id"]: x["valeur"] for x in C.ratios(c)["synthese"]} if c else {}
+    b.check(sans is not None and nv is not None and
+            _v(sans, "capital_employe", "B2026-01-25")[1] - _v(nv, "capital_employe", "B2026-01-25")[1] == 39977
+            and rs(nv)["capital_par_point_de_croissance"] < rs(sans)["capital_par_point_de_croissance"],
+            "[P] NVDA réel : le capital employé perd exactement les 39 977 séparés, les ratios suivent",
+            str((_v(sans, "capital_employe", "B2026-01-25"), _v(nv, "capital_employe", "B2026-01-25"))))
+
+    # MSFT réel : tout est déjà hors du capital (placements, trésorerie) — aucun double comptage
+    ms, exc = essai(C.etablir_comptes, fixture("socle_comptes/MSFT.json"), emetteur="MSFT", document="doc-MSFT",
+                    rapports=[reel("MSFT")])
+    b.check(_rel(ms, "2026-06-30") == sorted([
+        ("CashAndCashEquivalentsAtCarryingValue", 1616, "deja_hors", ""),
+        ("LongTermInvestments", 27240, "deja_hors", "")], key=str) and
+            _v(ms, "participations", "B2026-06-30") == ("compte_zero", None) and
+            _v(ms, "participations_courantes", "B2026-06-30") == ("compte_zero", None),
+            "[P] MSFT réel : 27 240 dans les placements, 1 616 dans la trésorerie, déjà hors du capital ; rien "
+            "n'est séparé", str(exc or _rel(ms, "2026-06-30")))
+    b.check(ms is not None and not ms.classements and
+            "titres_non_localises" not in {m.objet for m in ms.manques},
+            "[P] MSFT réel : aucun classement, aucun titre non rapproché (les 12 000 et 12 400 sont dans les "
+            "placements)", str(ms and (ms.classements, ms.manques)))
+
+    # Formes fictives (principe 4 : d'autres formes que NVDA et MSFT)
+    def fic(rapport, faits=None):
+        return essai(C.etablir_comptes, faits or societe_fictive(), emetteur=EMETTEUR, document=DOC,
+                     rapports=[rapport])
+
+    fin = "2025-12-31"
+    c, exc = fic(bilan_fictif(en_plus={"EquityMethodInvestments": 300}))
+    b.check(_rel(c, fin) == [("EquityMethodInvestments", 300, "separe", "participations")] and
+            _v(c, "participations", "B" + fin) == ("depose", 300) and
+            _v(c, "autres_actifs_non_courants", "B" + fin) == ("par_difference", 1650),
+            "[P] une ligne propre au bilan (mises en équivalence) : séparée, le solde diminue d'autant",
+            str(exc or (_rel(c, fin), _v(c, "participations", "B" + fin))))
+    loc = ("BalanceSheetLocationAxis", "OtherCurrentAssetsMember")
+    c, exc = fic(bilan_fictif(declines=[("EquitySecuritiesFvNi", 100, [loc])]))
+    b.check(_rel(c, fin) == [("OtherAssetsCurrent", 100, "separe", "participations_courantes")] and
+            _v(c, "autres_actifs_courants", "B" + fin) == ("par_difference", 550),
+            "[P] un emplacement standard (autres actifs courants) : séparés vers les participations courantes",
+            str(exc or _rel(c, fin)))
+    c, exc = fic(bilan_fictif(declines=[("EquitySecuritiesFvNi", 100, [loc]),
+                                        ("EquitySecuritiesFvNiCurrentAndNoncurrent", 100, [loc])]))
+    b.check(_rel(c, fin) == [("OtherAssetsCurrent", 100, "separe", "participations_courantes")],
+            "[P] deux concepts de titres au même emplacement : le plus grand, jamais leur somme",
+            str(exc or _rel(c, fin)))
+    propre = ("BalanceSheetLocationAxis", "fic:TitresEtPlacementsMember")
+    r = bilan_fictif(courant_en_plus={"fic:TitresEtPlacements": 250},
+                     declines=[("EquitySecuritiesFvNiCurrentAndNoncurrent", 90, [propre]),
+                               ("fic:TitresEtPlacements", 250, [propre])])
+    c, exc = fic(r)
+    b.check(_rel(c, fin) == [("TitresEtPlacements", 90, "separe", "participations_courantes")],
+            "[P] un emplacement propre à la société, déclaré par sa ligne pour toute sa valeur : reconnu",
+            str(exc or _rel(c, fin)))
+    faits = avec_concept(societe_fictive(), "ShortTermInvestments", 0.05)
+    instr = ("FinancialInstrumentAxis", "EquitySecuritiesMember")
+    r = bilan_fictif(courant_en_plus={"ShortTermInvestments": 150},
+                     declines=[("ShortTermInvestments", 80, [instr])], instants=[fin])
+    c, exc = fic(r, faits)
+    b.check(_rel(c, fin) == [("ShortTermInvestments", 80, "deja_hors", "")] and
+            _v(c, "participations_courantes", "B" + fin) == ("compte_zero", None),
+            "[P] une ligne de placements déclinée par instrument : déjà hors du capital, rien n'est séparé",
+            str(exc or _rel(c, fin)))
+    inconnu = ("BalanceSheetLocationAxis", "fic:EmplacementInconnuMember")
+    c, exc = fic(bilan_fictif(declines=[("EquitySecuritiesFvNi", 70, [inconnu])]))
+    b.check(_rel(c, fin) == [("", 70, "non_localise", "")] and
+            _v(c, "participations_courantes", "B" + fin) == ("compte_zero", None) and
+            "titres_non_localises" in {m.objet for m in c.manques},
+            "[P] un emplacement qui ne désigne aucune ligne : rien n'est séparé, le manque est nommé",
+            str(exc or (_rel(c, fin), c and c.manques)))
+    c, exc = fic(bilan_fictif(declines=[("EquitySecuritiesFvNi", 700, [loc])]))
+    b.check(_rel(c, fin) == [("OtherAssetsCurrent", 700, "refuse", "")] and
+            _v(c, "participations_courantes", "B" + fin) == ("compte_zero", None) and
+            _v(c, "autres_actifs_courants", "B" + fin) == ("par_difference", 650),
+            "[P] plus que le solde qui les contiendrait : refusé (double comptage), rien n'est séparé",
+            str(exc or _rel(c, fin)))
+    faits = avec_concept(societe_fictive(), "IntangibleAssetsNetExcludingGoodwill", 0.1)
+    ailleurs = ("BalanceSheetLocationAxis", "fic:IncorporelsMember")
+    r = bilan_fictif(en_plus={"IntangibleAssetsNetExcludingGoodwill": 300},
+                     declines=[("EquitySecuritiesFvNi", 40, [ailleurs]),
+                               ("IntangibleAssetsNetExcludingGoodwill", 300, [ailleurs])], instants=[fin])
+    c, exc = fic(r, faits)
+    b.check(_rel(c, fin) == [("IntangibleAssetsNetExcludingGoodwill", 40, "range_ailleurs", "")] and
+            _v(c, "participations", "B" + fin) == ("compte_zero", None),
+            "[P] dans une ligne lue par une autre ligne du gabarit : rien n'est séparé, c'est dit",
+            str(exc or _rel(c, fin)))
+    c, exc = fic(bilan_fictif(en_plus={"EquityMethodInvestments": 300},
+                              declines=[("EquitySecuritiesWithoutReadilyDeterminableFairValueAmount", 300, []),
+                                        ("EquitySecuritiesFvNi", 55, [("FinancialInstrumentAxis",
+                                                                       "fic:CoteesMember")])]))
+    b.check(_rel(c, fin) == sorted([("EquityMethodInvestments", 300, "separe", "participations"),
+                                    ("", 55, "non_rapproche", "")], key=str),
+            "[P] un total de titres sans emplacement : expliqué par un relevé (300) il se tait ; inexpliqué (55), "
+            "il est nommé à vérifier", str(exc or _rel(c, fin)))
+    c, exc = fic(bilan_fictif(en_plus={"EquityMethodInvestments": 300}, instants=["2025-12-31"]))
+    b.check(c is not None and _v(c, "participations", "B2025-12-31") == ("depose", 300) and
+            _v(c, "participations", "B2024-12-31") == ("compte_zero", None) and
+            "2024-12-31" in next((m.detail for m in c.manques if m.objet == "titres_non_lus"), ""),
+            "[P] un instant sans rapport n'est pas touché, et il est nommé (avec la non-homogénéité des ratios)",
+            str(exc or (c and c.manques)))
+    c, exc = fic(bilan_fictif(en_plus={"EquityMethodInvestments": 300}) | {"fichiers": {
+        "fictif_cal.xml": bilan_fictif()["fichiers"]["fictif_cal.xml"]}})
+    b.check(c is not None and not c.participations and "illisible" in next(
+        (m.detail for m in c.manques if m.objet == "titres_non_lus"), ""),
+            "[P] un rapport sans instance : illisible, nommé, rien n'est séparé", str(exc or (c and c.manques)))
+    vieux = bilan_fictif(en_plus={"EquityMethodInvestments": 100}, instants=[fin]) | {"publie_le": "2025-02-20",
+                                                                                     "depot": "ancien"}
+    c, exc = essai(C.etablir_comptes, societe_fictive(), emetteur=EMETTEUR, document=DOC,
+                   rapports=[vieux, bilan_fictif(en_plus={"EquityMethodInvestments": 300}, instants=[fin])])
+    b.check(_v(c, "participations", "B" + fin) == ("depose", 300),
+            "[P] deux rapports couvrent le même bilan : le plus récent fait foi", str(exc or _rel(c, fin)))
+
+    # Aucune exception par société vers les lignes de la règle
+    ref_exc = copy.deepcopy(CC.referentiel())
+    ref_exc["exceptions"].append({"emetteur": EMETTEUR, "ligne": "participations", "concepts": ["FictiveX"],
+                                  "motif": "une exception de titres de participation pour une seule société, interdite",
+                                  "piece": "https://example.invalid/piece"})
+    origine = CC.referentiel
+    CC.referentiel = lambda: ref_exc
+    try:
+        _, exc = essai(C.etablir_comptes, societe_fictive(), emetteur=EMETTEUR, document=DOC)
+        b.check(isinstance(exc, C.ReferentielInvalide),
+                "[P] une exception par société vers une ligne de titres de participation est refusée", repr(exc))
+    finally:
+        CC.referentiel = origine
 
 
 if __name__ == "__main__":

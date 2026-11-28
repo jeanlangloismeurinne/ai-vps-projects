@@ -44,7 +44,7 @@ def _type_media(nom_fichier: str) -> str:
     n = nom_fichier.lower()
     if n.endswith((".htm", ".html")):
         return "text/html"
-    if n.endswith(".xml"):
+    if n.endswith((".xml", ".xsd")):
         return "application/xml"
     if n.endswith(".txt"):
         return "text/plain"
@@ -167,6 +167,9 @@ class RegistreSec:
             if sous.raison:
                 return sous          # un dépôt choisi illisible : la demande le dit, rien de partiel
             t.trouves.extend(sous.trouves)
+        if not t.trouves:
+            return Trouvaille(raison="rien_publie", detail=f"aucun des {len(choisis)} dépôts choisis n'a de "
+                                                           "données détaillées")
         return t
 
     def _lignes(self, depots: Mapping[str, Any]) -> list[dict[str, str]]:
@@ -237,6 +240,9 @@ class RegistreSec:
                 return Trouvaille(raison="illisible", detail=f"{ligne['form']} {acc} : {pourquoi}")
             return Trouvaille(trouves=[Trouve(Provenance(adresse=url, partie=partie, **base), lu.contenu, tm)])
 
+        if regle["lecture"] == "donnees_detaillees":
+            return await self._lire_detail(appel, numero, dossier, acc, base)
+
         # « soumission » : le dépôt complet, découpé en documents ; on garde le formulaire et les
         # pièces jointes que le référentiel nomme, chacun tel quel.
         url = ref["adresses"]["soumission"].format(numero=int(numero), dossier=dossier, accession=acc)
@@ -267,6 +273,43 @@ class RegistreSec:
             t.trouves.append(Trouve(Provenance(adresse=url, partie=partie, **base), contenu, tm))
         if not any(x.provenance.partie == ligne["form"].upper() for x in t.trouves):
             return Trouvaille(raison="illisible", detail=f"{ligne['form']} {acc} : formulaire absent de la soumission")
+        return t
+
+    async def _lire_detail(self, appel: Appel, numero: str, dossier: str, acc: str,
+                           base: Mapping[str, Any]) -> Trouvaille:
+        """Les données détaillées d'un dépôt : l'instance et les fichiers qui portent les arbres de
+        calcul, chacun rangé tel quel comme une partie du dépôt. Sans instance : illisible."""
+        ref = _ref()
+        regle = ref["donnees_detaillees"]
+        prefixe = regle["prefixe_partie"]
+        url_index = ref["adresses"]["index"].format(numero=int(numero), dossier=dossier)
+        rangees = {p: e for p, e in (await appel.deja(acc)).items() if p.startswith(prefixe)}
+        if rangees:
+            return Trouvaille(trouves=[Trouve(Provenance(adresse=url_index, partie=p, **base), None, "", e)
+                                       for p, e in sorted(rangees.items())])
+        lu = await lire_avec_reprise(appel.transport, url_index)
+        if lu.statut != 200:
+            return Trouvaille(raison="injoignable", detail=f"index du dépôt {acc} : réponse {lu.statut}")
+        index = _json(lu)
+        noms = [str(i.get("name") or "") for i in (((index or {}).get("directory") or {}).get("item") or [])]
+        instances = [n for n in noms if n.endswith(regle["instance"])] or [
+            n for n in noms if n.lower().endswith(".xml") and not n.endswith(tuple(regle["exclus"]))]
+        if not instances:
+            return Trouvaille()      # un dépôt sans données détaillées (un amendement de texte) : rien à ranger
+        if len(instances) != 1:
+            return Trouvaille(raison="illisible", detail=f"dépôt {acc} : {len(instances)} instance(s) dans l'index")
+        choisis = instances + sorted(n for n in noms if n.endswith(tuple(regle["calcul"])))
+        t = Trouvaille()
+        for nom in choisis:
+            url = ref["adresses"]["document"].format(numero=int(numero), dossier=dossier, document=nom)
+            lu = await lire_avec_reprise(appel.transport, url)
+            if lu.statut != 200:
+                return Trouvaille(raison="injoignable", detail=f"{nom} ({acc}) : réponse {lu.statut}")
+            tm = _type_media(nom)
+            pourquoi = lisible(Lu(200, lu.contenu, tm), ref["formats_lus"])
+            if pourquoi:
+                return Trouvaille(raison="illisible", detail=f"{nom} ({acc}) : {pourquoi}")
+            t.trouves.append(Trouve(Provenance(adresse=url, partie=prefixe + nom, **base), lu.contenu, tm))
         return t
 
     async def _donnees(self, appel: Appel, numero: str) -> Trouvaille:

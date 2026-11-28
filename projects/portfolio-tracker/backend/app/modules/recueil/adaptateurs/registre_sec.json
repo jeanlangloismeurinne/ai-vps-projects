@@ -1,5 +1,5 @@
 {
-  "version": "1.0.0",
+  "version": "1.1.0",
   "_lisez_moi": "Référentiel de l'adaptateur « registre de la SEC » : le seul endroit où s'écrivent les noms de formulaires et les adresses du registre. Ajouter un genre ou un formulaire ne touche que ce fichier (B1).",
   "registre": "sec",
   "libelle": "registre de la SEC (États-Unis)",
@@ -64,7 +64,8 @@
     "depots": "https://data.sec.gov/submissions/CIK{numero10}.json",
     "document": "https://www.sec.gov/Archives/edgar/data/{numero}/{dossier}/{document}",
     "soumission": "https://www.sec.gov/Archives/edgar/data/{numero}/{dossier}/{accession}.txt",
-    "donnees": "https://data.sec.gov/api/xbrl/companyfacts/CIK{numero10}.json"
+    "donnees": "https://data.sec.gov/api/xbrl/companyfacts/CIK{numero10}.json",
+    "index": "https://www.sec.gov/Archives/edgar/data/{numero}/{dossier}/index.json"
   },
   "places": {
     "Nasdaq": "NASDAQ",
@@ -116,7 +117,23 @@
     },
     "donnees_comptables_structurees": {
       "lecture": "donnees"
+    },
+    "donnees_detaillees_du_rapport": {
+      "formulaires": [
+        "10-K",
+        "20-F",
+        "40-F",
+        "10-Q"
+      ],
+      "lecture": "donnees_detaillees"
     }
+  },
+  "_donnees_detaillees": "Les fichiers d'un dépôt qui portent ses données détaillées, lus dans l'index du dépôt : l'instance extraite par le registre (suffixe `instance` ; à défaut, un fichier XML qui n'est aucun des `exclus`), et chaque fichier qui peut porter des arbres de calcul (`calcul` : le fichier de calcul, ou le schéma qui les embarque). Mesuré le 2026-11-28 : NVIDIA a un fichier de calcul, Microsoft les range dans son schéma ; le paquet zippé du registre n'a pas l'instance extraite.",
+  "donnees_detaillees": {
+    "instance": "_htm.xml",
+    "exclus": ["_cal.xml", "_def.xml", "_lab.xml", "_pre.xml", "FilingSummary.xml"],
+    "calcul": ["_cal.xml", ".xsd"],
+    "prefixe_partie": "XBRL "
   },
   "formats_lus": [
     "text/",

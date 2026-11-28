@@ -1,5 +1,5 @@
 {
-  "version": "1.0.0",
+  "version": "1.1.0",
   "genres": {
     "derniers_comptes_annuels": {
       "libelle": "Les derniers comptes annuels audités publiés par la société.",
@@ -29,6 +29,11 @@
     "presentation_aux_investisseurs": {
       "libelle": "Les présentations faites aux investisseurs, publiées depuis une date.",
       "nature": "interpretation",
+      "etendue": "depuis"
+    },
+    "donnees_detaillees_du_rapport": {
+      "libelle": "Les données détaillées des rapports périodiques publiés depuis une date (faits avec leurs axes, arbres de calcul de la société), rendues brutes ; leur lecture n'est pas la collecte.",
+      "nature": "mesure",
       "etendue": "depuis"
     },
     "page_web": {

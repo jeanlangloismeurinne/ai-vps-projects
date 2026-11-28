@@ -1,6 +1,6 @@
 ---
 id: m4-comptes-segments
-status: ouvert le 2026-11-28 — questions 1-3 tranchées ; lot 1 construit hors ligne le 2026-11-28 (§5) ; prochain pas : lot 2, règle générale des titres de participation
+status: ouvert le 2026-11-28 — questions 1-3 tranchées ; lots 1 et 2 construits hors ligne le 2026-11-28 (§5) ; prochain pas : lot 3, ventilation et périmètre
 created: 2026-11-28
 project: portfolio-tracker
 role: >
@@ -99,7 +99,7 @@ Tout est gratuit (données SEC, code).
 | C7 | **Le périmètre** : un changement de découpage et une acquisition significative sont typés ; la série comparable servie dit ce qu'elle exclut ; aucune règle par libellé ou par symbole. | société fictive ; réel NVDA (fixture `perimetre/nvda_reel.json`) |
 | C8 | **Les demandes au fil du dossier** (§2) : pour NVDA et RVMD, M4 demande les comptes intermédiaires depuis la clôture et l'instance détaillée du rapport ; la collecte est suivie par le chef de dossier ; les fiches de l'ancien système qui citent les dépôts ainsi collectés sont retrouvées par `controle_ancien_systeme.sh` sans `--en-memoire`, chaque écart expliqué (ligne de base du 2026-11-22 : 41 fiches non demandées). Ce que M4 a demandé et quand est journalisé (option C). | société fictive ; base ; **réel** |
 | C9 | **La famille de comptes est déterminée par le système** depuis les comptes publiés (seuils en référentiel ; code d'activité du registre en recoupement), inscrite sur la fiche avec son motif ; votre correction l'emporte. Une famille sans gabarit (une banque) : indisponibilité nommée « famille sans gabarit », jamais des comptes industriels ; une société sans signe particulier suit le gabarit généraliste. | société fictive ; fixture réelle JPM (→ bancaire) ; **réel** NVDA, RVMD, SpaceX (→ généraliste) |
-| C9 bis | **Les titres de participation sortent du capital employé par une règle générale** : où que la société les range, ils en sortent, sauf s'ils sont déjà compris dans une ligne de placements (lu dans l'arbre de calcul de l'instance détaillée du rapport) ; aucun reclassement par société pour eux. Les exceptions qui restent (RVMD) portent un motif et une pièce, sont refusées sans eux, et s'affichent. | société fictive ; **réel** : NVDA mêmes participations qu'avant (12 886 et 22 251 M$ au 25/01/2026) ; MSFT aucun double comptage |
+| C9 bis | **Les titres de participation sortent du capital employé par une règle générale** : où que la société les range, ils en sortent, sauf s'ils sont déjà compris dans une ligne de placements (lu dans l'arbre de calcul de l'instance détaillée du rapport) ; aucun reclassement par société pour eux. Les exceptions qui restent (RVMD) portent un motif et une pièce, sont refusées sans eux, et s'affichent. | société fictive ; **réel** : NVDA 12 886 courants, 22 251 + 4 840 non courants au 25/01/2026 (corrigé le 2026-11-28 par la lecture du rapport : les 4 840 de titres cotés rangés dans les autres actifs non courants échappaient à l'ancien reclassement) ; MSFT aucun double comptage |
 | C10 | **Une société sans données structurées suffisantes** (SpaceX : un trimestre, pas d'exercice) traverse sans plantage : ce qui existe est reconstitué, ce qui manque est nommé avec sa raison (selon la question 3). | société fictive ; **réel** SpaceX |
 | C11 | **L'écran** montre, par émetteur, les comptes (états des cases, bouclage), les ratios, la ventilation, le périmètre, ce qui manque et les demandes faites. | réel |
 | C12 | **Rien d'autre ne casse** : suite complète, seul rouge connu inchangé ; l'ancien enchaînement tourne tel quel. | réel |
@@ -140,7 +140,7 @@ Tout est gratuit (données SEC, code).
 | Lot | Contenu | Acceptation | État |
 |---|---|---|---|
 | 1 | Contrat 2.0.0, famille de comptes déterminée par le système, comptes au gabarit généraliste 2.0.0 (reconstitution reprise), exceptions (RVMD), ratios recalculés à la lecture, manques nommés avec leur genre | C1, C2 (fictive + fixtures NVDA/RVMD), C4, C9 (hors réel), exceptions de C9 bis, C10 (fictive) | **construit hors ligne le 2026-11-28** : `check_comptes.py` 56 ok, `negatif_comptes.sh` 29/29 |
-| 2 | Règle générale des titres de participation, lue dans l'arbre de calcul de l'instance détaillée du rapport ; le genre de document correspondant ajouté au référentiel de M2 | C9 bis | à faire |
+| 2 | Règle générale des titres de participation, lue dans l'arbre de calcul de l'instance détaillée du rapport ; le genre de document correspondant ajouté au référentiel de M2 | C9 bis | **construit hors ligne le 2026-11-28** : contrat 2.1.0, `check_comptes.py` 83 ok, `negatif_comptes.sh` 54/54 ; M2 genre `donnees_detaillees_du_rapport`, `check_recueil.py` 68 ok, `negatif_recueil.sh` 49/49 |
 | 3 | Ventilation et périmètre repris derrière le contrat ; deux découpages superposés | C5, C6, C7 | à faire |
 | 4 | Demandes au fil du dossier, journal des demandes (option C), pas du chef de dossier | C8 | à faire |
 | 5 | Rangement en base (migration 066, préfixe `comptes_`), écran, passage réel NVDA, RVMD, SpaceX, contrôle par l'ancien système | C2 réel, C3, C10 réel, C11, C12 | à faire |
@@ -160,3 +160,17 @@ Tout est gratuit (données SEC, code).
 - La fixture JPM de l'ancien système était restreinte aux concepts de l'ancien gabarit (sans dépôts de
   clientèle) : une fixture tronquée fait d'une banque une société « généraliste ». Nouvelle fixture
   `checks/fixtures/comptes/JPM_famille.json` (dépôts relevés sur le réel le 2026-11-28).
+
+**Constaté en construisant le lot 2 (2026-11-28)** :
+- L'emplacement des titres ne se lit pas dans l'arbre de calcul seul : NVIDIA le dit par l'axe
+  « emplacement au bilan » (titres cotés fondus aux placements, et 4 840 M$ dans les autres actifs non
+  courants), Microsoft par la ligne de placements déclinée par instrument (27 240 M$ dans les placements,
+  1 616 M$ dans la trésorerie). La règle lit les trois formes (ligne propre, emplacement, instrument).
+- Effet NVDA au 25/01/2026 : capital employé 123 474 → 83 497 M$ (−39 977).
+- 381 M$ de titres cotés NVDA au 26/01/2025 sont déclarés sans emplacement : nommés « à vérifier »,
+  non séparés.
+- Le paquet zippé du registre n'a pas l'instance extraite, et Microsoft range ses arbres de calcul dans
+  son schéma (pas de fichier de calcul) : la collecte prend l'instance + fichier de calcul + schéma,
+  lus dans l'index du dépôt.
+- Un rapport annuel ne couvre que deux bilans : les rapports antérieurs sont à demander au fil du
+  dossier (lot 4, C8) ; d'ici là, un ratio sur trois exercices n'est pas homogène (dit dans le manque).

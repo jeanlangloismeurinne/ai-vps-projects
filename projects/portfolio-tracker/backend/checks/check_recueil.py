@@ -21,6 +21,10 @@ qu'elle prouve, et `negatif_recueil.sh` prouve que chacune vire au rouge.
   [B10] la fiche se complète depuis le registre ; votre correction tient ; les lieux ne sont
         jamais touchés ; un homonyme n'est jamais tranché (acte attendu)
   [B11] dans le doute, indisponible : PDF, page vide, registre en erreur deux fois
+  [B12] (M4, lot 2) les données détaillées d'un rapport : l'instance et les fichiers qui portent les
+        arbres de calcul (fichier de calcul OU schéma qui les embarque), lus dans l'index du dépôt, rangés
+        bruts comme parties du dépôt ; un amendement sans données détaillées est passé, pas une panne ;
+        rangé une fois ; l'index injoignable deux fois : indisponible
 
 Les sociétés, numéros et domaines sont inventés (`.example` est réservé) ; les réponses simulées du
 registre copient la FORME des réponses réelles (champs relevés sur le registre le 2026-11-16 :
@@ -354,7 +358,7 @@ def main() -> int:
                                  emetteurs_depot=ed, outils=out, le=JOUR)
         return rendus, sans
     rendus, sans = run(s_b2(), n=2)
-    b.check(len(rendus) == 7, "[B2] tous les genres du référentiel ont été demandés")
+    b.check(len(rendus) == 8, "[B2] tous les genres du référentiel ont été demandés")
     b.check(all(r.documents or (r.indisponibilite and r.indisponibilite.raison and r.indisponibilite.essais)
                 for r in rendus.values()),
             "[B2] sans numéro au registre ni cotation : chaque genre rend des documents ou une indisponibilité nommée")
@@ -817,7 +821,75 @@ def main() -> int:
     b.check(not any(d.type_media == "application/pdf" for r in rendus.values() for d in r.documents),
             "[B11] aucun PDF rangé")
 
+    verifier_detail(b)
     return b.summary()
+
+
+def u_index(n, acc):
+    return URL["index"].format(numero=n, dossier=acc.replace("-", ""))
+
+
+def index(*noms: str) -> AD.Lu:
+    """L'index d'un dépôt, sous la forme réelle du registre (relevée le 2026-11-28)."""
+    return js({"directory": {"name": "/Archives/edgar/data/x", "item": [
+        {"name": n, "type": "text.gif", "size": "100", "last-modified": "2026-02-25 16:42:00"} for n in noms]}})
+
+
+def xml(texte: str) -> AD.Lu:
+    return AD.Lu(200, f'<?xml version="1.0"?>{texte}'.encode(), "application/xml")
+
+
+def verifier_detail(b) -> None:
+    """[B12] le genre « données détaillées du rapport » au registre."""
+    k10, k10a = "0009000002-26-000004", "0009000002-26-000005"
+    fichiers_k10 = {"fanc-20251231_htm.xml": "<xbrl>instance</xbrl>",
+                    "fanc-20251231_cal.xml": "<linkbase>calcul</linkbase>",
+                    "fanc-20251231.xsd": "<schema>schema</schema>",
+                    "fanc-20251231_lab.xml": "<linkbase>etiquettes</linkbase>"}
+
+    def pages(modif=None):
+        p = monde()
+        p[u_index(ANCIENNE, k10)] = index("fanc-10k.htm", "R1.htm", "FilingSummary.xml", *fichiers_k10)
+        p[u_index(ANCIENNE, k10a)] = index("fanc-10ka.htm")
+        for n, t in fichiers_k10.items():
+            p[u_doc(ANCIENNE, k10, n)] = xml(t)
+        p.update(modif or {})
+        return p
+
+    async def s(p, fois=1):
+        ed, rd = E.DepotMemoire(), R.DepotMemoire()
+        await fiches(ed)
+        t = Transport(p)
+        out = Outils(t)
+        reps = [await R.collecter(R.Demande("donnees_detaillees_du_rapport", "FICTIVE-ANCIENNE", depuis="2026-01-01"),
+                                  depot=rd, emetteurs_depot=ed, outils=out, le=JOUR) for _ in range(fois)]
+        return reps, t, rd
+
+    reps, t, rd = run(s(pages(), fois=2), n=3)
+    rep = premier(reps)
+    parties = sorted((d.provenance.partie, d.provenance.identifiant) for d in rep.documents)
+    b.check(parties == [("XBRL fanc-20251231.xsd", k10), ("XBRL fanc-20251231_cal.xml", k10),
+                        ("XBRL fanc-20251231_htm.xml", k10)],
+            "[B12] l'instance, le fichier de calcul et le schéma qui peut les embarquer ; ni étiquettes ni pages",
+            f"{parties}")
+    b.check(rep.indisponibilite is None and all(d.provenance.adresse.endswith(d.provenance.partie[5:])
+                                                for d in rep.documents),
+            "[B12] un amendement sans données détaillées est passé, pas une panne ; chaque partie dit son adresse",
+            f"{rep.indisponibilite}")
+    b.check(len(reps) == 2 and len(rep.documents) == 3 and
+            sorted(d.empreinte for d in reps[1].documents) == sorted(d.empreinte for d in rep.documents)
+            and t.lectures.get(u_index(ANCIENNE, k10)) == 1,
+            "[B12] collecté deux fois, rangé une fois : la seconde collecte ne relit pas l'index",
+            f"{t.lectures.get(u_index(ANCIENNE, k10))}")
+    reps, _, _ = run(s(pages({u_index(ANCIENNE, k10): [AD.Lu(503), AD.Lu(503)]})), n=3)
+    rep = premier(reps)
+    b.check(rep.indisponibilite is not None and rep.indisponibilite.raison == "injoignable",
+            "[B12] l'index injoignable deux fois : indisponible, nommé", f"{rep.indisponibilite}")
+    reps, _, _ = run(s(pages({u_index(ANCIENNE, k10): index("fanc-10k.htm")})), n=3)
+    rep = premier(reps)
+    b.check(rep.indisponibilite is not None and rep.indisponibilite.raison == "rien_publie",
+            "[B12] aucun dépôt choisi n'a de données détaillées : rien publié, jamais un document vide",
+            f"{rep.indisponibilite}")
 
 
 if __name__ == "__main__":

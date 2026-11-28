@@ -11,8 +11,9 @@ appliqués, et ce qui manque, nommé, avec le genre de document qui le comblerai
 sont PAS dans l'objet : `ratios(comptes)` les recalcule à chaque lecture (#53), leur version entre dans
 `empreinte`.
 
-Lot 1 (2026-11-28, hors ligne) : comptes, famille, ratios, manques. La ventilation, le périmètre, la
-règle générale des titres de participation et les demandes au fil du dossier viennent aux lots suivants
+Lot 1 (2026-11-28, hors ligne) : comptes, famille, ratios, manques. Lot 2 (2.1.0, ajout seul) : la règle
+générale des titres de participation, lue dans les données détaillées des rapports (`participations`). La
+ventilation, le périmètre et les demandes au fil du dossier viennent aux lots suivants
 (`roadmap/V3/M4-comptes-segments.md`). Rien ici ne connaît une société, un pays, un formulaire ni un
 concept comptable : ce sont des données (`referentiel.json`, `gabarit_*.yaml`).
 """
@@ -21,9 +22,9 @@ from __future__ import annotations
 import json
 from dataclasses import dataclass
 from pathlib import Path
-from typing import Any, Mapping
+from typing import Any, Mapping, Sequence
 
-VERSION_CONTRAT = "2.0.0"
+VERSION_CONTRAT = "2.1.0"
 NOM_DU_MODULE = "comptes"
 
 _REFERENTIEL = Path(__file__).resolve().parent / "referentiel.json"
@@ -98,6 +99,23 @@ class Classement:
 
 
 @dataclass(frozen=True)
+class Participation:
+    """Un relevé de titres de participation à un instant de bilan (règle générale, lot 2) : la ligne du
+    bilan de la société qui les contient (`""` : emplacement non lu), le montant, la décision
+    (`deja_hors`, `separe`, `range_ailleurs`, `non_localise`, `non_rapproche`, `refuse`), la ligne du gabarit qui les
+    reçoit quand ils sont séparés, le motif, et les faits lus avec le document et le dépôt du rapport."""
+    instant: str
+    ligne_du_bilan: str
+    montant: float
+    decision: str
+    vers: str
+    motif: str
+    faits: tuple[Mapping[str, Any], ...]
+    document: str
+    depot: str
+
+
+@dataclass(frozen=True)
 class Manque:
     """Ce qui manque, nommé : l'objet (vocabulaire du référentiel), le détail, et le genre de document
     de la collecte qui le comblerait (`""` : aucune collecte ne le comble dans cette version)."""
@@ -118,6 +136,7 @@ class Comptes:
     bouclages: tuple[Bouclage, ...] = ()
     classements: tuple[Classement, ...] = ()
     manques: tuple[Manque, ...] = ()
+    participations: tuple[Participation, ...] = ()
     version_gabarit: str = ""
     version_referentiel: str = ""
     version_contrat: str = VERSION_CONTRAT
@@ -139,14 +158,17 @@ def besoins_initiaux() -> list[dict[str, Any]]:
 
 def etablir_comptes(faits: Mapping[str, Any], *, emetteur: str, document: str,
                     code_activite: int | None = None,
-                    correction: Mapping[str, str] | None = None) -> Comptes:
+                    correction: Mapping[str, str] | None = None,
+                    rapports: Sequence[Mapping[str, Any]] = ()) -> Comptes:
     """Les comptes d'un émetteur, depuis ses données comptables structurées déjà lues (concept → points
     déposés). Pur : ni base, ni réseau, ni modèle. `code_activite` : le code d'activité du registre, en
     recoupement de la famille. `correction` : {famille, auteur, motif} — votre correction de la famille,
-    qui l'emporte."""
+    qui l'emporte. `rapports` : les données détaillées des rapports rangées par la collecte, chacun
+    {document, depot, publie_le, fichiers : {nom : octets}} — la règle des titres de participation les
+    lit ; sans eux, rien n'est séparé et le manque est nommé."""
     from . import coeur
     return coeur.etablir(faits, emetteur=emetteur, document=document, code_activite=code_activite,
-                         correction=correction)
+                         correction=correction, rapports=rapports)
 
 
 def ratios(comptes: Comptes) -> dict[str, Any]:

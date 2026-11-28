@@ -6,7 +6,10 @@ Trois temps, comme chez l'analyste qui reçoit un dossier :
   2. les COMPTES au gabarit de la famille : la reconstitution reprise de l'ancien système
      (`socle_comptes.reconstituer`, au registre `reprises`), avec le gabarit et les exceptions de CE
      module ; une famille sans gabarit ne reçoit aucune case ;
-  3. ce qui MANQUE, nommé, avec le genre de document de la collecte qui le comblerait.
+  3. les TITRES DE PARTICIPATION, par la règle générale (`participations`, lot 2) : lus dans les données
+     détaillées des rapports, séparés du capital employé quand ils tombaient dans un solde ; les
+     comptes sont alors reconstitués une seconde fois avec ces cases ;
+  4. ce qui MANQUE, nommé, avec le genre de document de la collecte qui le comblerait.
 
 Les ratios maison se recalculent à la lecture (`ratios`), par la fonction reprise (`ratios_maison`).
 Aucun concept comptable, formulaire ni société n'est écrit ici : ils sont dans `referentiel.json` et
@@ -18,18 +21,21 @@ import json
 from dataclasses import asdict
 from functools import lru_cache
 from pathlib import Path
-from typing import Any, Mapping
+from typing import Any, Mapping, Sequence
 
 from app.knowledge import ratios_maison as RM
 from app.knowledge import socle_comptes as SC
 
+from . import participations as PT
 from .contrat import (
     AUTEUR_SYSTEME, FAMILLE_SANS_GABARIT, RECONSTITUES, SANS_DONNEES, VERSION_CONTRAT, Bouclage, Case,
-    Classement, Comptes, Famille, Manque, Periode, ReferentielInvalide,
+    Classement, Comptes, Famille, Manque, Participation, Periode, ReferentielInvalide,
 )
+from .rapport_detaille import Rapport, RapportIllisible, lire_rapport
 
 ICI = Path(__file__).resolve().parent
 ORIGINE_EXCEPTION = "exception"
+ORIGINE_REGLE = "regle_generale"
 
 # Les lignes du gabarit dont la reconstitution reprise a besoin pour ancrer ses périodes (vocabulaire
 # MAISON du gabarit, pas des concepts) : le résultat net ancre les exercices, le total de l'actif le bilan.
@@ -144,6 +150,9 @@ def exceptions_de(emetteur: str, gabarit: SC.Gabarit) -> tuple[Classement, ...]:
         if e.get("emetteur") != emetteur:
             continue
         ligne = gabarit.lignes.get(e.get("ligne"))
+        if e.get("ligne") in referentiel()["titres_de_participation"]["vers"].values():
+            raise ReferentielInvalide(f"exception de {emetteur} vers « {e.get('ligne')} » : les titres de "
+                                      "participation suivent la règle générale, aucune exception par société")
         if ligne is None or not ligne.recettes_par_emetteur:
             raise ReferentielInvalide(f"exception de {emetteur} vers « {e.get('ligne')} » : pas une ligne à "
                                       "reclassement du gabarit")
@@ -202,8 +211,84 @@ def _manques_des_comptes(socle: SC.SocleComptes, refus: list[str]) -> list[Manqu
     return manques
 
 
+def _lire_rapports(rapports: Sequence[Mapping[str, Any]]) -> tuple[list[Rapport], list[str]]:
+    lus, illisibles = [], []
+    for x in rapports:
+        try:
+            lus.append(lire_rapport(x["fichiers"], document=x["document"], depot=x.get("depot") or "",
+                                    publie_le=x.get("publie_le") or ""))
+        except RapportIllisible as exc:
+            illisibles.append(f"{x.get('depot') or x['document']} : {exc}")
+    return sorted(lus, key=lambda r: (r.publie_le, r.depot), reverse=True), illisibles
+
+
+def _soldes(gabarit: SC.Gabarit, socle: SC.SocleComptes, periode: str, lignes: set[str]) -> dict[str, float | None]:
+    """Pour chaque ligne de participations : le solde « autres … » de l'équation où elle figure, tel que
+    le premier passage l'a calculé (ce qui l'absorbait quand elle comptait zéro)."""
+    out: dict[str, float | None] = {}
+    for eq in gabarit.equations:
+        for t in eq.composantes:
+            if t.ligne in lignes and eq.reste is not None:
+                out[t.ligne] = socle.valeur(eq.reste.ligne, periode)
+    return out
+
+
+def _titres(socle: SC.SocleComptes, gabarit: SC.Gabarit, rapports: list[Rapport], illisibles: list[str]
+            ) -> tuple[list[Participation], dict[tuple[str, str], SC.Cellule], list[Classement], list[Manque]]:
+    """La règle générale des titres de participation, instant par instant : le rapport le plus récent
+    qui couvre l'instant fait foi ; un instant sans rapport n'est pas touché (le côté prudent)."""
+    ref = referentiel()["titres_de_participation"]
+    lib = referentiel()["manques"]
+    racine = lambda cle: tuple(c for r in gabarit.lignes[ref["racines"][cle]].recettes for c in r)
+    concepts_actif, concepts_ac = racine("actif"), racine("actif_courant")
+    vers_lignes = set(ref["vers"].values())
+    rels_tous: list[Participation] = []
+    imposees: dict[tuple[str, str], SC.Cellule] = {}
+    non_lus: list[str] = []
+    for p in (p for p in socle.periodes if p.cadrage == "instant"):
+        r = next((r for r in rapports if any(r.valeur(c, p.fin) is not None for c in concepts_actif)), None)
+        if r is None:
+            non_lus.append(p.fin)
+            continue
+        lu_par = {l["concept"]: c.ligne for c in socle.cellules.values() if c.periode == p.id
+                  for l in c.lectures if l.get("concept") and str(l.get("end")) == p.fin}
+        rels = PT.releves(r, p.fin, ref, concepts_actif=concepts_actif, concepts_actif_courant=concepts_ac,
+                          lu_par=lu_par)
+        rels = PT.garder(rels, _soldes(gabarit, socle, p.id, vers_lignes))
+        rels_tous += rels
+        for vers in sorted({x.vers for x in rels if x.decision == PT.SEPARE}):
+            pris = [x for x in rels if x.decision == PT.SEPARE and x.vers == vers]
+            lectures = [{**f, "document": x.document, "accn": x.depot, "filed": r.publie_le,
+                         "ligne_du_bilan": x.ligne_du_bilan} for x in pris for f in x.faits]
+            imposees[(vers, p.id)] = SC.Cellule(vers, p.id, "depose" if len(lectures) == 1 else "par_somme",
+                                                sum(x.montant for x in pris), lectures)
+    classements = []
+    for vers in sorted({v for v, _ in imposees}):
+        separes = [x for x in rels_tous if x.decision == PT.SEPARE and x.vers == vers]
+        classements.append(Classement(
+            vers, tuple(sorted({x.ligne_du_bilan for x in separes})), ORIGINE_REGLE,
+            "règle générale : titres de participation lus dans les données détaillées du rapport, à "
+            "l'emplacement où la société les range, sortis du capital employé",
+            ", ".join(sorted({x.depot or x.document for x in separes}))))
+    manques = []
+    if non_lus or illisibles:
+        detail = (f"bilans au {', '.join(non_lus)} : rien n'est séparé (capital employé plus grand, rendement "
+                  "plus bas) ; un ratio qui mêle ces bilans et des bilans lus n'est pas homogène") if non_lus else ""
+        manques.append(Manque("titres_non_lus", lib["titres_non_lus"]["libelle"],
+                              "; ".join(x for x in [detail] + [f"illisible : {i}" for i in illisibles] if x),
+                              lib["titres_non_lus"]["genre"] or ""))
+    douteux = [x for x in rels_tous if x.decision in (PT.NON_LOCALISE, PT.NON_RAPPROCHE, PT.REFUSE,
+                                                       PT.RANGE_AILLEURS)]
+    if douteux:
+        manques.append(Manque("titres_non_localises", lib["titres_non_localises"]["libelle"],
+                              "; ".join(f"{x.instant} : {PT._m(x.montant)} — {x.motif}" for x in douteux),
+                              lib["titres_non_localises"]["genre"] or ""))
+    return rels_tous, imposees, classements, manques
+
+
 def etablir(faits: Mapping[str, Any], *, emetteur: str, document: str, code_activite: int | None = None,
-            correction: Mapping[str, str] | None = None) -> Comptes:
+            correction: Mapping[str, str] | None = None,
+            rapports: Sequence[Mapping[str, Any]] = ()) -> Comptes:
     lib = referentiel()["manques"]
     version_ref = referentiel()["version"]
     if not faits:
@@ -223,17 +308,24 @@ def etablir(faits: Mapping[str, Any], *, emetteur: str, document: str, code_acti
     reclassements = tuple(SC.Reclassement(c.ligne, c.concepts, c.motif, c.piece) for c in classements)
     periodes, refus = _periodes(faits, gabarit)
     socle = SC.reconstituer(dict(faits), gabarit, reclassements=reclassements, periodes=(periodes, refus))
+    lus, illisibles = _lire_rapports(rapports)
+    titres, imposees, par_regle, manques_titres = _titres(socle, gabarit, lus, illisibles)
+    if imposees:
+        socle = SC.reconstituer(dict(faits), gabarit, reclassements=reclassements, periodes=(periodes, refus),
+                                imposees=imposees)
+    classements = classements + tuple(par_regle)
     cases = tuple(
         Case(c.ligne, c.periode, c.etat, c.valeur,
-             tuple({**l, "document": document} for l in c.lectures), c.equation or "")
+             tuple({"document": document, **l} for l in c.lectures), c.equation or "")
         for c in socle.cellules.values())
     bouclages = tuple(Bouclage(c.equation, c.periode, c.statut, c.ecart) for c in socle.controles)
-    manques = _manques_des_comptes(socle, list(socle.refus))
+    manques = _manques_des_comptes(socle, list(socle.refus)) + manques_titres
     etat = RECONSTITUES if socle.periodes else SANS_DONNEES
     return Comptes(
         emetteur, etat, famille, document,
         periodes=tuple(Periode(p.id, p.nature, p.cadrage, p.fin, p.libelle) for p in socle.periodes),
         cases=cases, bouclages=bouclages, classements=classements, manques=tuple(manques),
+        participations=tuple(titres),
         version_gabarit=socle.version_gabarit, version_referentiel=version_ref)
 
 
@@ -268,4 +360,6 @@ def empreinte(comptes: Comptes) -> tuple:
     return (VERSION_CONTRAT, comptes.version_gabarit, comptes.version_referentiel, RM.VERSION_RATIOS,
             comptes.famille.id, comptes.famille.auteur, comptes.document, comptes.etat,
             tuple(sorted((c.ligne, c.periode, c.etat, c.valeur) for c in comptes.cases)),
-            tuple(sorted((c.ligne, ",".join(c.concepts), c.origine) for c in comptes.classements)))
+            tuple(sorted((c.ligne, ",".join(c.concepts), c.origine) for c in comptes.classements)),
+            tuple(sorted((p.instant, p.ligne_du_bilan, p.decision, p.montant, p.document)
+                         for p in comptes.participations)))

@@ -1,6 +1,6 @@
 #!/usr/bin/env bash
-# TEST NÉGATIF de `check_comptes.py` — au moins une mutation par garde du module des comptes (M4, lot 1 :
-# `roadmap/V3/M4-comptes-segments.md` §3, C1, C2, C4, C9, C10 et les exceptions), chacune exigeant
+# TEST NÉGATIF de `check_comptes.py` — au moins une mutation par garde du module des comptes (M4, lots 1
+# et 2 : `roadmap/V3/M4-comptes-segments.md` §3, C1, C2, C4, C9, C9 bis, C10 et les exceptions), chacune exigeant
 # exit≠0 + FAIL sur l'assert NOMMÉ + bilan atteint (harnais `_negatif.sh`). Les gardes déléguées à la
 # reconstitution reprise (`socle_comptes.py`) se mutent chez leur détenteur.
 #   bash checks/negatif_comptes.sh
@@ -12,6 +12,8 @@ K="app/modules/comptes/contrat.py"
 J="app/modules/comptes/referentiel.json"
 G="app/modules/comptes/gabarit_generaliste.yaml"
 S="app/knowledge/socle_comptes.py"
+P="app/modules/comptes/participations.py"
+D="app/modules/comptes/rapport_detaille.py"
 
 mutations=(
 # [T0] le cœur ouvre lui-même une connexion.
@@ -25,7 +27,7 @@ mutations=(
 # [C1] le gabarit ne vient plus du référentiel.
 "$C¦    gabarit = _gabarit(_familles()[famille.id][\"gabarit\"])¦    gabarit = _gabarit(\"gabarit_generaliste.yaml\")¦[C1] une ligne ajoutée au gabarit est reconstituée sans code"
 # [C2] l'origine d'une case perd son document.
-"$C¦             tuple({**l, \"document\": document} for l in c.lectures), c.equation or \"\")¦             tuple(dict(l) for l in c.lectures), c.equation or \"\")¦[C2] chaque case déposée dit son origine"
+"$C¦             tuple({\"document\": document, **l} for l in c.lectures), c.equation or \"\")¦             tuple(dict(l) for l in c.lectures), c.equation or \"\")¦[C2] chaque case déposée dit son origine"
 # [C2] un écart de bouclage est absorbé (chez le détenteur : la reconstitution reprise).
 "$S¦        statut = \"ok\" if abs(gauche - droite) <= _tolerance(gauche, droite) else \"ecart\"¦        statut = \"ok\"¦[C2] un total qui ne retombe pas publie son écart"
 # [C2] les cases « par différence » disparaissent du contrat.
@@ -71,6 +73,57 @@ mutations=(
 # [C10] le manque des exercices incomplets se tait.
 "$C¦    elif len(exercices) < SC.NB_EXERCICES:¦    elif False:¦[C10] moins de cinq exercices"
 # [C10] le genre qui comble l'absence de données se perd.
+# ── Lot 2 : la règle générale des titres de participation [P] ──
+# [T0] le lecteur des rapports va lui-même au réseau.
+"$D¦import json¦import json\nimport urllib.request¦[T0] ni réseau, ni base, ni modèle : rapport_detaille.py"
+# [C1] un axe écrit dans la règle.
+"$P¦REFUSE = \"refuse\"¦REFUSE = \"refuse\"\n_AXE = \"BalanceSheetLocationAxis\"¦[C1] aucun concept comptable dans le code : participations.py"
+# un emplacement propre à la société n'est plus reconnu par la ligne qui le déclare.
+"$P¦        if declare is not None and abs(declare.valeur - valeur) <= _tol(valeur):¦        if False:¦[P] NVDA réel au 25/01/2026"
+# la table des emplacements standard n'est plus lue.
+"$P¦        elif ligne in (table.get(m) or ()):¦        elif False:¦[P] un emplacement standard"
+# une ligne propre au bilan n'est plus reconnue.
+"$P¦        if ligne in titres:¦        if False:¦[P] une ligne propre au bilan"
+# ce que la grille sort déjà du capital est séparé une seconde fois.
+"$P¦        if lecteur in hors:¦        if False:¦[P] MSFT réel : 27 240"
+# une ligne de placements déclinée par instrument n'est plus lue.
+"$P¦        if instr:¦        if False:¦[P] une ligne de placements déclinée par instrument"
+# deux concepts au même emplacement sont additionnés.
+"$P¦                montant, faits = max(par_concept, key=lambda x: x[0])¦                montant, faits = sum(x[0] for x in par_concept), [f for x in par_concept for f in x[1]]¦[P] deux concepts de titres au même emplacement"
+# deux faits identiques : le dernier lu, pas le plus précis (4 800 arrondi au lieu de 4 840).
+"$P¦        if f.axes not in par_axes or f.precision > par_axes[f.axes].precision:¦        if True:¦[P] NVDA réel au 25/01/2026"
+# un emplacement qui ne désigne aucune ligne se tait.
+"$P¦    for m in sorted(membres - set(designe)):¦    for m in []:¦[P] un emplacement qui ne désigne aucune ligne"
+# le rapprochement se tait.
+"$P¦    out += _non_rapproches(r, instant, titres, axe, out)¦    out += []¦[P] NVDA réel au 26/01/2025"
+# le rapprochement ne sait plus qu'une ligne de placements contient des titres (faux signalements MSFT).
+"$P¦                    or any(x.decision == DEJA_HORS and total <= x.montant + _tol(total) for x in vus))¦                    )¦[P] MSFT réel : aucun classement, aucun titre non rapproché"
+# la garde contre le double comptage ne lit plus le solde.
+"$P¦        if solde is None or total > solde + _tol(total, solde):¦        if solde is None:¦[P] plus que le solde"
+# une ligne lue par une autre ligne du gabarit est vidée quand même.
+"$P¦        elif lecteur:¦        elif False:¦[P] dans une ligne lue par une autre ligne du gabarit"
+# le plus ancien rapport fait foi.
+"$C¦    return sorted(lus, key=lambda r: (r.publie_le, r.depot), reverse=True), illisibles¦    return sorted(lus, key=lambda r: (r.publie_le, r.depot)), illisibles¦[P] deux rapports couvrent le même bilan"
+# le premier rapport venu sert à tous les bilans.
+"$C¦        r = next((r for r in rapports if any(r.valeur(c, p.fin) is not None for c in concepts_actif)), None)¦        r = next(iter(rapports), None)¦[P] un instant sans rapport"
+# la seconde reconstitution n'a pas lieu : les titres ne sont dans aucune case.
+"$C¦    if imposees:¦    if False:¦[P] NVDA réel : les cases reçoivent"
+# … ou la reconstitution reprise ignore les cases imposées (chez le détenteur).
+"$S¦            if ligne.recettes_par_emetteur and (ligne.id, periode.id) in (imposees or {}):¦            if False:¦[P] NVDA réel : les cases reçoivent"
+# l'origine d'un titre séparé perd le document du rapport.
+"$C¦            lectures = [{**f, \"document\": x.document, \"accn\": x.depot, \"filed\": r.publie_le,¦            lectures = [{**f, \"accn\": x.depot, \"filed\": r.publie_le,¦[P] NVDA réel : chaque titre séparé dit son origine"
+# les bilans sans rapport se taisent.
+"$C¦    if non_lus or illisibles:¦    if False:¦[P] sans données détaillées"
+# un rapport illisible se tait.
+"$C¦            illisibles.append(f\"{x.get('depot') or x['document']} : {exc}\")¦            pass¦[P] un rapport sans instance"
+# les titres non localisés ne sont plus un manque.
+"$C¦    if douteux:¦    if False:¦[P] un emplacement qui ne désigne aucune ligne"
+# une exception par société vers les titres de participation passe.
+"$C¦        if e.get(\"ligne\") in referentiel()[\"titres_de_participation\"][\"vers\"].values():¦        if False:¦[P] une exception par société"
+# le référentiel décide du côté du bilan (inversé).
+"$J¦    \"vers\": {\"courant\": \"participations_courantes\", \"non_courant\": \"participations\"}¦    \"vers\": {\"courant\": \"participations\", \"non_courant\": \"participations_courantes\"}¦[P] NVDA réel au 25/01/2026"
+# le référentiel décide ce qui est déjà hors du capital (placements à long terme retirés).
+"$J¦    \"lignes_hors_capital\": [\"tresorerie\", \"placements_court_terme\", \"placements_long_terme\"],¦    \"lignes_hors_capital\": [\"tresorerie\", \"placements_court_terme\"],¦[P] MSFT réel : 27 240"
 "$J¦    \"sans_donnees_structurees\": {\"libelle\": \"aucune donnée comptable structurée\", \"genre\": \"donnees_comptables_structurees\"},¦    \"sans_donnees_structurees\": {\"libelle\": \"aucune donnée comptable structurée\", \"genre\": null},¦[C10] sans données structurées"
 )
 source "$(dirname "$0")/_negatif.sh"

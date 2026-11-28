@@ -494,13 +494,17 @@ def _resoudre(gabarit: Gabarit, periode: Periode, cellules: dict[str, Cellule]) 
 
 def reconstituer(faits: dict[str, list[dict[str, Any]]], gabarit: Optional[Gabarit] = None,
                  *, reclassements: tuple[Reclassement, ...] = (),
-                 periodes: Optional[tuple[list[Periode], list[str]]] = None) -> SocleComptes:
+                 periodes: Optional[tuple[list[Periode], list[str]]] = None,
+                 imposees: Optional[dict[tuple[str, str], Cellule]] = None) -> SocleComptes:
     """Les comptes de l'émetteur au format maison, à partir de l'inventaire `companyfacts`. Pure.
 
     `reclassements` : ceux de CET émetteur (`charger_reclassements`) — ils donnent leur recette aux
     lignes `recettes_par_emetteur`, qui sinon restent comptées zéro.
     `periodes` : (périodes, refus) déjà choisis par l'appelant (le module des comptes, M4, y ajoute le
-    dernier bilan d'une société qui n'a encore aucun exercice) ; par défaut `periodes_du_socle`."""
+    dernier bilan d'une société qui n'a encore aucun exercice) ; par défaut `periodes_du_socle`.
+    `imposees` : {(ligne, période) : cellule} pour des lignes `recettes_par_emetteur` établies ailleurs
+    (le module des comptes, M4 : les titres de participation lus dans les données détaillées d'un
+    rapport) ; elles prennent la place de la lecture et entrent dans les équations comme une case lue."""
     gabarit = gabarit or charger_gabarit()
     propres = {r.ligne: r for r in reclassements}
     periodes, refus = periodes if periodes is not None else periodes_du_socle(faits, gabarit)
@@ -510,6 +514,9 @@ def reconstituer(faits: dict[str, list[dict[str, Any]]], gabarit: Optional[Gabar
         locales: dict[str, Cellule] = {}
         for ligne in gabarit.lignes.values():
             if ligne.cadrage != periode.cadrage or not (ligne.recettes or ligne.recettes_par_emetteur):
+                continue
+            if ligne.recettes_par_emetteur and (ligne.id, periode.id) in (imposees or {}):
+                locales[ligne.id] = imposees[(ligne.id, periode.id)]
                 continue
             if ligne.id in propres:
                 ligne = Ligne(**{**ligne.__dict__, "recettes": (propres[ligne.id].concepts,)})

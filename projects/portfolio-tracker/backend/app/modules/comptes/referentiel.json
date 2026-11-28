@@ -1,5 +1,5 @@
 {
-  "version": "1.1.0",
+  "version": "1.2.0",
   "_besoins_initiaux": "Ce que le module des comptes (M4) demande pour OUVRIR un dossier, dans le vocabulaire des genres de la collecte (M2). Arbitrage du 2026-11-21 : pour initialiser, le dernier rapport annuel et les données comptables structurées qui l'accompagnent ; le reste (trimestriels depuis la clôture, exercices antérieurs) sera demandé par M4 au fil de son travail, quand il saura ce qui lui manque. Un genre « depuis » une date porte son champ `depuis` (date ISO).",
   "besoins_initiaux": [
     {"genre": "derniers_comptes_annuels"},
@@ -43,6 +43,33 @@
     }
   ],
 
+  "_titres_de_participation": "La règle générale des titres de participation (arbitrage du 2026-11-28, question 2 ; `participations.py`). Convention maison : les actions d'autres sociétés détenues sortent du capital employé, où que la société les range, sauf si elles sont déjà dans une ligne que la grille en sort. Lue dans les DONNÉES DÉTAILLÉES d'un rapport (faits avec leurs axes, arbres de calcul), jamais par société. `concepts` : ce qui désigne des titres de participation détenus ; `axe_emplacement` : l'axe où la société dit dans quelle ligne du bilan ils sont ; `membres_emplacement` : les membres standard de cet axe et les lignes du bilan qu'ils désignent (un membre propre à la société se reconnaît quand la ligne le déclare pour toute sa valeur) ; `axes_instrument` et `membres_titres` : une ligne de placements déclinée par instrument ; `racines` : les lignes du gabarit dont les concepts sont le total de l'actif et de l'actif courant ; `lignes_hors_capital` : les lignes du gabarit que la grille sort déjà du capital employé ; `vers` : où vont les titres séparés, selon le côté du bilan. Un instant de bilan sans données détaillées : rien n'est séparé (le côté prudent), et le manque est nommé avec le genre qui le comble.",
+  "titres_de_participation": {
+    "genre": "donnees_detaillees_du_rapport",
+    "concepts": ["EquitySecuritiesFvNi", "EquitySecuritiesFvNiCurrentAndNoncurrent", "EquitySecuritiesFVNICurrent", "EquitySecuritiesFVNINoncurrent", "EquitySecuritiesWithoutReadilyDeterminableFairValueAmount", "EquityMethodInvestments", "MarketableSecuritiesEquitySecurities", "AvailableForSaleSecuritiesEquitySecurities"],
+    "axe_emplacement": "BalanceSheetLocationAxis",
+    "membres_emplacement": {
+      "OtherNoncurrentAssetsMember": ["OtherAssetsNoncurrent"],
+      "OtherAssetsMember": ["OtherAssetsNoncurrent", "OtherAssets"],
+      "OtherCurrentAssetsMember": ["OtherAssetsCurrent", "PrepaidExpenseAndOtherAssetsCurrent"],
+      "PrepaidExpensesAndOtherCurrentAssetsMember": ["PrepaidExpenseAndOtherAssetsCurrent", "OtherAssetsCurrent"],
+      "ShortTermInvestmentsMember": ["ShortTermInvestments"],
+      "LongTermInvestmentsMember": ["LongTermInvestments"],
+      "CashAndCashEquivalentsMember": ["CashAndCashEquivalentsAtCarryingValue"]
+    },
+    "axes_instrument": ["FinancialInstrumentAxis", "FairValueByAssetClassAxis", "InvestmentTypeAxis"],
+    "membres_titres": ["EquitySecuritiesMember"],
+    "racines": {"actif": "total_actif", "actif_courant": "actif_courant"},
+    "lignes_hors_capital": ["tresorerie", "placements_court_terme", "placements_long_terme"],
+    "vers": {"courant": "participations_courantes", "non_courant": "participations"}
+  },
+
+  "_format_des_rapports": "Le format des données détaillées d'un rapport (le standard international de balisage des comptes, utilisé aux États-Unis comme dans l'Union européenne) : les espaces de noms de l'instance, des arbres de calcul, des renvois et des axes, et le nom de l'élément racine d'une instance. Lus par `rapport_detaille.py`.",
+  "format_des_rapports": {
+    "racine_instance": "xbrl",
+    "espaces": {"instance": "http://www.xbrl.org/2003/instance", "liens": "http://www.xbrl.org/2003/linkbase", "renvois": "http://www.w3.org/1999/xlink", "dimensions": "http://xbrl.org/2006/xbrldi"}
+  },
+
   "_manques": "Ce que M4 nomme quand il ne peut pas reconstituer, et le genre de document de la collecte (M2) qui le comblerait. `genre` null : aucune collecte ne le comble dans cette version (données structurées seulement, arbitrage du 2026-11-28, question 3 : les comptes qui n'existent qu'en texte attendent le lot de ressaisie).",
   "manques": {
     "famille_sans_gabarit": {"libelle": "famille de comptes sans gabarit", "genre": null},
@@ -50,6 +77,8 @@
     "sans_exercice": {"libelle": "comptes annuels : aucune donnée structurée, comptes publiés en texte à ressaisir", "genre": null},
     "exercices_incomplets": {"libelle": "moins d'exercices clos que le gabarit n'en demande dans les données structurées", "genre": null},
     "douze_mois": {"libelle": "douze derniers mois non reconstitués", "genre": "comptes_intermediaires"},
-    "dernier_bilan": {"libelle": "aucun bilan déposé", "genre": "donnees_comptables_structurees"}
+    "dernier_bilan": {"libelle": "aucun bilan déposé", "genre": "donnees_comptables_structurees"},
+    "titres_non_lus": {"libelle": "titres de participation non séparés : pas de données détaillées du rapport pour ces bilans", "genre": "donnees_detaillees_du_rapport"},
+    "titres_non_localises": {"libelle": "titres de participation dont l'emplacement au bilan n'a pas pu être lu ou séparé", "genre": null}
   }
 }
