@@ -1,13 +1,18 @@
 """
-Vérifie le cookie hub_session signé par homepage.
-Si absent/invalide → lève HubAuthRequired, intercepté dans main.py → redirect login.
+Contrôle d'accès des pages : on demande au hub (`homepage:8000/auth/verify`) si le porteur du
+cookie hub_session a le droit d'entrer ici. Le hub tient les comptes et les droits par outil
+(projects/hub/app/access.py) ; cette appli ne juge plus elle-même — une signature valide ne
+suffit plus, puisque d'autres comptes que l'admin existent.
+
+Hub injoignable → refus (on ne laisse pas passer faute de pouvoir vérifier).
+Les routes publiques (webhooks Slack, deploy-complete) n'appellent pas `require_auth` : inchangées.
 """
-from itsdangerous import URLSafeTimedSerializer, BadSignature, SignatureExpired
-from fastapi import Request
+import httpx
+from fastapi import HTTPException, Request
 
 COOKIE_NAME = "hub_session"
-_MAX_AGE = 60 * 60 * 24 * 30
 LOGIN_URL = "https://jlmvpscode.duckdns.org/login"
+HUB_VERIFY_URL = "http://homepage:8000/auth/verify"
 
 
 class HubAuthRequired(Exception):
@@ -15,17 +20,22 @@ class HubAuthRequired(Exception):
         self.next_url = next_url
 
 
-def verify_cookie(value: str, secret: str) -> bool:
-    try:
-        URLSafeTimedSerializer(secret, salt="hub-auth").loads(value, max_age=_MAX_AGE)
-        return True
-    except (BadSignature, SignatureExpired):
-        return False
-
-
 async def require_auth(request: Request) -> None:
-    from app.config import settings
     value = request.cookies.get(COOKIE_NAME, "")
-    if value and verify_cookie(value, settings.SESSION_SECRET):
+    if not value:
+        raise HubAuthRequired(str(request.url))
+    uri = request.url.path + (f"?{request.url.query}" if request.url.query else "")
+    try:
+        async with httpx.AsyncClient(timeout=5) as client:
+            r = await client.get(HUB_VERIFY_URL, cookies={COOKIE_NAME: value}, follow_redirects=False, headers={
+                "X-Forwarded-Host": request.headers.get("host", ""),
+                "X-Forwarded-Uri": uri,
+                "X-Forwarded-Method": request.method,
+            })
+    except httpx.HTTPError:
+        raise HTTPException(503, "Contrôle d'accès indisponible (hub injoignable).")
+    if r.status_code == 200:
         return
+    if r.status_code == 403:
+        raise HTTPException(403, "Votre compte n'a pas accès à cet outil.")
     raise HubAuthRequired(str(request.url))
