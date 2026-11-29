@@ -46,12 +46,17 @@ services:
       - traefik.http.middlewares.pfredirect.redirectscheme.scheme=https
       # Le backend expose ses routes SANS le préfixe /api : Traefik le retire avant de router.
       - traefik.http.middlewares.pfapistrip.stripprefix.prefixes=/api
+      # Contrôle d'accès par le hub (comptes et droits par outil, cf. projects/hub/app/access.py).
+      # Défini ici, utilisé par les DEUX routeurs https : sans lui, l'appli est ouverte à Internet.
+      # Placé AVANT pfapistrip : le hub doit voir le chemin complet /api/nasdaq/… pour décider.
+      - traefik.http.middlewares.pfauth.forwardauth.address=http://homepage:8000/auth/verify
+      - traefik.http.middlewares.pfauth.forwardauth.authResponseHeaders=X-Hub-User
       - traefik.http.routers.pf-api-http.entryPoints=http
       - traefik.http.routers.pf-api-http.middlewares=pfredirect
       - traefik.http.routers.pf-api-http.rule=Host(`portfolio.jlmvpscode.duckdns.org`) && PathPrefix(`/api`)
       - traefik.http.routers.pf-api-http.service=pf-api
       - traefik.http.routers.pf-api-https.entryPoints=https
-      - traefik.http.routers.pf-api-https.middlewares=pfapistrip
+      - traefik.http.routers.pf-api-https.middlewares=pfauth,pfapistrip
       - traefik.http.routers.pf-api-https.rule=Host(`portfolio.jlmvpscode.duckdns.org`) && PathPrefix(`/api`)
       - traefik.http.routers.pf-api-https.service=pf-api
       - traefik.http.routers.pf-api-https.tls=true
@@ -85,7 +90,7 @@ services:
       - traefik.http.routers.pf-http.rule=Host(`portfolio.jlmvpscode.duckdns.org`)
       - traefik.http.routers.pf-http.service=pf
       - traefik.http.routers.pf-https.entryPoints=https
-      - traefik.http.routers.pf-https.middlewares=pfgzip
+      - traefik.http.routers.pf-https.middlewares=pfauth,pfgzip
       - traefik.http.routers.pf-https.rule=Host(`portfolio.jlmvpscode.duckdns.org`)
       - traefik.http.routers.pf-https.service=pf
       - traefik.http.routers.pf-https.tls=true
