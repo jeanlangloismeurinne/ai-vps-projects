@@ -1,17 +1,19 @@
-import secrets as _secrets
 from urllib.parse import quote, urlsplit
 from fastapi import FastAPI, Request, Form
 from fastapi.responses import HTMLResponse, RedirectResponse, Response
 from pydantic_settings import BaseSettings
 from app.auth import (
-    COOKIE_NAME, COOKIE_MAX_AGE,
-    make_cookie_value, get_session, redirect_to_login,
+    COOKIE_NAME,
+    get_session, current_user, set_session_cookie, redirect_to_login, forbidden_page,
 )
+from app import users
+from app.access import decide, visible_tools
 from app.tickets import router as tickets_router
 from app.roadmap import router as roadmap_router
 from app.nuit import router as nuit_router
 from app.newsletter import router as newsletter_router
 from app.gmail import router as gmail_router
+from app.admin import router as admin_router
 
 
 class Settings(BaseSettings):
@@ -28,17 +30,21 @@ class Settings(BaseSettings):
 
 
 settings = Settings()
+# WEB_USERNAME / WEB_PASSWORD ne servent qu'à créer l'admin au tout premier démarrage (app/users.py).
+users.init(settings.WEB_USERNAME, settings.WEB_PASSWORD)
 app = FastAPI(docs_url=None, redoc_url=None)
 app.include_router(tickets_router)
 app.include_router(roadmap_router)
 app.include_router(nuit_router)
 app.include_router(newsletter_router)
 app.include_router(gmail_router)
+app.include_router(admin_router)
 
 # ── Services ──────────────────────────────────────────────────────────────────
 SERVICES = [
     {
         "id": "assistant",
+        "tool": "assistant",
         "emoji": "🤖",
         "name": "Assistant IA",
         "desc": "Journal quotidien · Kanban · Commandes Slack",
@@ -47,6 +53,7 @@ SERVICES = [
     },
     {
         "id": "bank",
+        "tool": "bank",
         "emoji": "🏦",
         "name": "Bank Review",
         "desc": "Analyse de relevés bancaires · Suivi budget",
@@ -55,6 +62,7 @@ SERVICES = [
     },
     {
         "id": "ev-prices",
+        "tool": "ev-prices",
         "emoji": "⚡",
         "name": "EV Prices",
         "desc": "Suivi des prix véhicules électriques · 14 constructeurs",
@@ -63,6 +71,7 @@ SERVICES = [
     },
     {
         "id": "portfolio",
+        "tool": "portfolio",
         "emoji": "📈",
         "name": "Portfolio Tracker",
         "desc": "Suivi investissement long terme · Agents IA · 3 régimes d'analyse",
@@ -71,11 +80,22 @@ SERVICES = [
     },
     {
         "id": "exploration-science",
+        "tool": "explorer",
         "emoji": "🔭",
         "name": "Explorateur de systèmes",
         "desc": "Outil pédagogique 3D · Starlink, ciel bleu · Prototype Phase 0",
         "url": "https://explorer.jlmvpscode.duckdns.org/",
         "color": "#14b8a6",
+    },
+    {
+        # Carte des comptes qui n'ont que Nasdaq ; l'admin passe par la carte Portfolio.
+        "id": "portfolio-nasdaq",
+        "tool": "portfolio-nasdaq",
+        "emoji": "📊",
+        "name": "Nasdaq",
+        "desc": "Grandes valeurs du Nasdaq · Probabilités · Valorisation",
+        "url": "https://portfolio.jlmvpscode.duckdns.org/nasdaq",
+        "color": "#7c3aed",
     },
     {
         "id": "newsletter",
@@ -155,9 +175,29 @@ def _login_page(error: str = "") -> str:
 </script>""")
 
 
-def _homepage() -> str:
-    cards = ""
+def _cards_for(user: dict) -> list[dict]:
+    """Pages internes du hub (sans `tool`) : admin seul. Nasdaq seul : masqué si Portfolio entier."""
+    tools = visible_tools(user)
+    out = []
     for s in SERVICES:
+        t = s.get("tool")
+        if t is None and not user["is_admin"]:
+            continue
+        if t is not None and t not in tools:
+            continue
+        if t == "portfolio-nasdaq" and "portfolio" in tools:
+            continue
+        out.append(s)
+    if user["is_admin"]:
+        out.append({"emoji": "👥", "name": "Comptes", "desc": "Utilisateurs · Droits par outil · Journal des connexions",
+                    "url": "/admin/users", "color": "#64748b"})
+    return out
+
+
+def _homepage(user: dict) -> str:
+    import html as _h
+    cards = ""
+    for s in _cards_for(user):
         cards += f"""
         <a href="{s['url']}" class="card" style="--accent:{s['color']}">
           <div class="icon">{s['emoji']}</div>
@@ -191,6 +231,7 @@ def _homepage() -> str:
 <header>
   <h1>JLM VPS</h1>
   <a href="/logout" class="logout">Déconnexion</a>
+  <a href="/account" class="logout" style="margin-right:1.2rem">{_h.escape(user["username"])} · mon compte</a>
 </header>
 <div class="grid">{cards}</div>""")
 
@@ -204,9 +245,10 @@ async def health():
 
 @app.get("/", response_class=HTMLResponse)
 async def root(request: Request):
-    if not get_session(request, settings.SESSION_SECRET):
+    user = current_user(request, settings.SESSION_SECRET)
+    if not user:
         return redirect_to_login()
-    return HTMLResponse(_homepage())
+    return HTMLResponse(_homepage(user))
 
 
 HUB_DOMAIN = "jlmvpscode.duckdns.org"
@@ -227,14 +269,25 @@ def _safe_next(next_url: str) -> str:
 
 @app.get("/auth/verify")
 async def auth_verify(request: Request):
-    """forwardAuth Traefik pour les apps statiques (exploration-science) : elles ne savent pas
-    vérifier `hub_session` elles-mêmes. 200 = Traefik laisse passer ; sinon le 302 vers le login
-    du hub est renvoyé tel quel au navigateur, avec l'URL d'origine en `next`."""
-    if get_session(request, settings.SESSION_SECRET):
-        return Response(status_code=200)
+    """Point de contrôle unique des applis filles.
+
+    - forwardAuth Traefik (portfolio, explorer) : Traefik pose X-Forwarded-Host/Uri/Method.
+    - appel serveur à serveur (assistant-ia, ev-prices) : l'appli pose les mêmes en-têtes et
+      relaie le cookie du navigateur.
+    200 = entrer (avec X-Hub-User) ; 302 = vers le login, ou vers la page ouverte du même domaine ;
+    403 = connecté mais sans droit. Décision : app/access.py, relue en base à chaque requête."""
     h = request.headers
-    origin = f"{h.get('x-forwarded-proto', 'https')}://{h.get('x-forwarded-host', '')}{h.get('x-forwarded-uri', '/')}"
-    return RedirectResponse(f"{HUB_LOGIN_URL}?next={quote(origin, safe='')}", status_code=302)
+    host, uri, method = h.get("x-forwarded-host", ""), h.get("x-forwarded-uri", "/"), h.get("x-forwarded-method", "GET")
+    user = current_user(request, settings.SESSION_SECRET)
+    if not user:
+        origin = f"{h.get('x-forwarded-proto', 'https')}://{host}{uri}"
+        return RedirectResponse(f"{HUB_LOGIN_URL}?next={quote(origin, safe='')}", status_code=302)
+    d = decide(user, host, uri, method)
+    if d.allow:
+        return Response(status_code=200, headers={"X-Hub-User": user["username"]})
+    if d.redirect:
+        return RedirectResponse(f"https://{host.split(':', 1)[0]}{d.redirect}", status_code=302)
+    return forbidden_page()
 
 
 @app.get("/login", response_class=HTMLResponse)
@@ -271,25 +324,15 @@ async def login_post(
     ip = _client_ip(request)
     if _login_blocked(ip):
         return HTMLResponse(_login_page("Trop de tentatives : réessayez dans quelques minutes."), status_code=429)
-    ok_user = _secrets.compare_digest(username, settings.WEB_USERNAME)
-    ok_pass = _secrets.compare_digest(password, settings.WEB_PASSWORD)
-    if not (ok_user and ok_pass):
+    user = users.authenticate(username.strip(), password, ip)
+    if not user:
         import time as _t
         _LOGIN_FAILS.setdefault(ip, []).append(_t.time())
         return HTMLResponse(_login_page("Identifiant ou mot de passe incorrect."), status_code=401)
     _LOGIN_FAILS.pop(ip, None)
 
-    token = make_cookie_value(username, settings.SESSION_SECRET)
     response = RedirectResponse(_safe_next(next), status_code=302)
-    response.set_cookie(
-        COOKIE_NAME,
-        token,
-        max_age=COOKIE_MAX_AGE,
-        domain=".jlmvpscode.duckdns.org",
-        httponly=True,
-        secure=True,
-        samesite="lax",
-    )
+    set_session_cookie(response, user, settings.SESSION_SECRET)
     return response
 
 

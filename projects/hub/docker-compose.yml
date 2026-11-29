@@ -17,6 +17,9 @@ networks:
   coolify:
     external: true
 
+volumes:
+  hub-data:
+
 services:
   homepage:
     build: .
@@ -28,6 +31,8 @@ services:
       PROJECTS_DIR: /projects
     volumes:
       - /root/ai-vps-projects/projects:/projects:rw
+      # Comptes et droits (SQLite, app/users.py) — hors du repo, survit aux rebuilds.
+      - hub-data:/data
     networks: [coolify]
     healthcheck:
       test: ["CMD", "curl", "-f", "http://localhost:8000/health"]

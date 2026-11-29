@@ -644,10 +644,8 @@ def _page_edit(project: str, item: dict, flash: str = "") -> str:
 # ── Auth helper ────────────────────────────────────────────────────────────────
 
 def _require_auth(request: Request, settings):
-    from app.auth import get_session, redirect_to_login
-    if not get_session(request, settings.SESSION_SECRET):
-        return redirect_to_login(str(request.url.path))
-    return None
+    from app.auth import require_admin
+    return require_admin(request, settings)
 
 
 # ── Routes ─────────────────────────────────────────────────────────────────────
