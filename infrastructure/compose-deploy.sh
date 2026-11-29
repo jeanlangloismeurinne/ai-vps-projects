@@ -92,8 +92,10 @@ declare -A PROBE=(
   [assistant-ia]=https://assistant.jlmvpscode.duckdns.org/health
   [tool-file-intake]=http://127.0.0.1:8020/health     # service interne, aucun domaine public
   [comms-gateway]=net:comms-gateway:8000/health   # seul /webhooks est routé publiquement
-  [portfolio-tracker]=https://portfolio.jlmvpscode.duckdns.org/api/health
-  [portfolio-backend]=https://portfolio.jlmvpscode.duckdns.org/api/health
+  # portfolio : derrière le login du hub (forwardAuth) depuis le 2026-11-29 — le public répond 302 ;
+  # la vitalité du backend se sonde donc en interne.
+  [portfolio-tracker]=net:portfolio-backend:8050/health
+  [portfolio-backend]=net:portfolio-backend:8050/health
   [portfolio-frontend]=https://portfolio.jlmvpscode.duckdns.org/
   [exploration-science]=https://explorer.jlmvpscode.duckdns.org/
 )
@@ -110,7 +112,7 @@ declare -A EXPECT=(
   [comms-gateway]='^200$'
   [portfolio-tracker]='^200$'
   [portfolio-backend]='^200$'
-  [portfolio-frontend]='^200$'
+  [portfolio-frontend]='^302$'    # derrière le login du hub : sans cookie, 302 attendu
   [exploration-science]='^302$'   # derrière le login du hub (forwardAuth) : sans cookie, 302 attendu
 )
 # Conteneurs à attendre « running (et healthy si un healthcheck est déclaré) » avant de sonder.
