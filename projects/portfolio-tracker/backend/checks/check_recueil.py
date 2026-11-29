@@ -845,7 +845,9 @@ def verifier_detail(b) -> None:
     fichiers_k10 = {"fanc-20251231_htm.xml": "<xbrl>instance</xbrl>",
                     "fanc-20251231_cal.xml": "<linkbase>calcul</linkbase>",
                     "fanc-20251231.xsd": "<schema>schema</schema>",
-                    "fanc-20251231_lab.xml": "<linkbase>etiquettes</linkbase>"}
+                    "fanc-20251231_lab.xml": "<linkbase>etiquettes</linkbase>",
+                    "fanc-20251231_def.xml": "<linkbase>hierarchie</linkbase>",
+                    "fanc-20251231_pre.xml": "<linkbase>presentation</linkbase>"}
 
     def pages(modif=None):
         p = monde()
@@ -869,14 +871,16 @@ def verifier_detail(b) -> None:
     rep = premier(reps)
     parties = sorted((d.provenance.partie, d.provenance.identifiant) for d in rep.documents)
     b.check(parties == [("XBRL fanc-20251231.xsd", k10), ("XBRL fanc-20251231_cal.xml", k10),
-                        ("XBRL fanc-20251231_htm.xml", k10)],
-            "[B12] l'instance, le fichier de calcul et le schéma qui peut les embarquer ; ni étiquettes ni pages",
+                        ("XBRL fanc-20251231_def.xml", k10), ("XBRL fanc-20251231_htm.xml", k10),
+                        ("XBRL fanc-20251231_lab.xml", k10)],
+            "[B12] l'instance, les fichiers de liens (calcul, hiérarchie, libellés) et le schéma qui peut les "
+            "embarquer ; ni présentation ni pages",
             f"{parties}")
     b.check(rep.indisponibilite is None and all(d.provenance.adresse.endswith(d.provenance.partie[5:])
                                                 for d in rep.documents),
             "[B12] un amendement sans données détaillées est passé, pas une panne ; chaque partie dit son adresse",
             f"{rep.indisponibilite}")
-    b.check(len(reps) == 2 and len(rep.documents) == 3 and
+    b.check(len(reps) == 2 and len(rep.documents) == 5 and
             sorted(d.empreinte for d in reps[1].documents) == sorted(d.empreinte for d in rep.documents)
             and t.lectures.get(u_index(ANCIENNE, k10)) == 1,
             "[B12] collecté deux fois, rangé une fois : la seconde collecte ne relit pas l'index",

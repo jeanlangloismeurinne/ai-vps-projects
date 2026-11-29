@@ -12,9 +12,9 @@ sont PAS dans l'objet : `ratios(comptes)` les recalcule à chaque lecture (#53),
 `empreinte`.
 
 Lot 1 (2026-11-28, hors ligne) : comptes, famille, ratios, manques. Lot 2 (2.1.0, ajout seul) : la règle
-générale des titres de participation, lue dans les données détaillées des rapports (`participations`). La
-ventilation, le périmètre et les demandes au fil du dossier viennent aux lots suivants
-(`roadmap/V3/M4-comptes-segments.md`). Rien ici ne connaît une société, un pays, un formulaire ni un
+générale des titres de participation, lue dans les données détaillées des rapports (`participations`). Lot 3
+(2.2.0, ajout seul) : la ventilation publiée, ses découpages (superposés compris) et le périmètre
+(`Ventilation`). Les demandes au fil du dossier viennent au lot suivant (`roadmap/V3/M4-comptes-segments.md`). Rien ici ne connaît une société, un pays, un formulaire ni un
 concept comptable : ce sont des données (`referentiel.json`, `gabarit_*.yaml`).
 """
 from __future__ import annotations
@@ -24,7 +24,7 @@ from dataclasses import dataclass
 from pathlib import Path
 from typing import Any, Mapping, Sequence
 
-VERSION_CONTRAT = "2.1.0"
+VERSION_CONTRAT = "2.2.0"
 NOM_DU_MODULE = "comptes"
 
 _REFERENTIEL = Path(__file__).resolve().parent / "referentiel.json"
@@ -115,6 +115,142 @@ class Participation:
     depot: str
 
 
+# Ce que la ventilation rend pour un émetteur (`Ventilation.statut`, vocabulaire du relevé repris).
+VENTILEE = "ventilee"                # au moins un axe à deux membres ou plus
+SECTEUR_UNIQUE = "secteur_unique"    # la société n'a qu'un secteur : rien à ventiler, ce n'est pas un manque
+SANS_VENTILATION = "sans_ventilation"
+
+
+@dataclass(frozen=True)
+class CelluleVentilee:
+    """Un montant publié par membre d'un axe : (axe, ligne du gabarit, membre, période). `origine` :
+    `publie` (déposé par la société), `passage` (addition vérifiée d'anciens membres, quand le découpage
+    a changé), `anterieur` (publié dans un découpage antérieur, tel quel, hors de la série). `parent` :
+    le membre qui le contient selon la hiérarchie déclarée (`""` : premier niveau). Une proportion
+    (axe sans raccord) porte sa `base`. `document` et `depot` : le rapport de la collecte qui la porte."""
+    axe: str
+    ligne: str
+    membre: str
+    libelle: str
+    periode: str
+    valeur: float
+    origine: str
+    parent: str
+    concept: str
+    document: str
+    depot: str
+    base: str = ""
+
+
+@dataclass(frozen=True)
+class Decoupage:
+    """Un découpage d'un axe : les membres dont la somme fait le total. Un axe a un découpage (son
+    premier niveau) ou plusieurs quand la société en publie de superposés sur le même axe (reconnus par
+    les montants) : chacun est raccordé à part, jamais additionné à un autre. `hors_decoupage` : les
+    membres de l'axe qui ne tombent dans aucun découpage (vue transversale), jamais sommés."""
+    axe: str
+    id: str
+    membres: tuple[str, ...]
+    motif: str
+    hors_decoupage: tuple[str, ...] = ()
+
+
+@dataclass(frozen=True)
+class Raccord:
+    """Un découpage (ou un parent et ses enfants) rapproché de son total à une période. `statut` :
+    `boucle`, `non_ventile` (le reste est dit), `ecart` (emboîtement), `sans_total`, `incomplet` (un
+    membre du découpage manque à cette période)."""
+    axe: str
+    ligne: str
+    periode: str
+    niveau: str           # total | emboitement
+    decoupage: str        # id du découpage (niveau total) ; "" pour un emboîtement
+    statut: str
+    total: float | None
+    somme: float
+    reste: float | None
+    parent: str = ""
+
+
+@dataclass(frozen=True)
+class Transition:
+    """Un changement de découpage, typé par les montants (vocabulaire du périmètre repris : renommage,
+    regroupement, detail_ajoute, rupture, meme_nom_contenu_change…)."""
+    type: str
+    anciens: tuple[str, ...]
+    nouveaux: tuple[str, ...]
+    periode_recouvrement: str
+    motif: str
+
+
+@dataclass(frozen=True)
+class Acquisition:
+    """Une acquisition significative (au-dessus du seuil du référentiel) : la date, la contrepartie, ce
+    à quoi elle est rapportée et la part estimée. La série l'inclut : la croissance n'est pas organique."""
+    date: str
+    montant: float
+    base: str
+    part_estimee: float
+
+
+@dataclass(frozen=True)
+class Perimetre:
+    """Le périmètre d'une série (axe × ligne) : le découpage de référence (le plus récent), le nombre de
+    découpages successifs, les transitions typées, la date d'où la série est comparable, et ce que la
+    série comparable EXCLUT, en clair (périodes d'avant une rupture, membres d'un découpage antérieur,
+    périodes incomplètes, douze mois non établis), et les acquisitions qu'elle inclut."""
+    axe: str
+    ligne: str
+    membres_de_reference: tuple[str, ...]
+    decoupages_successifs: int
+    transitions: tuple[Transition, ...]
+    comparable_depuis: str
+    exclut: tuple[str, ...]
+    acquisitions: tuple[Acquisition, ...] = ()
+
+
+@dataclass(frozen=True)
+class NonRattache:
+    """Un fait publié sur un axe relevé dont le concept n'a pas de ligne du gabarit : listé, jamais perdu."""
+    axe: str
+    membre: str
+    periode: str
+    concept: str
+    valeur: float
+    depot: str
+
+
+@dataclass(frozen=True)
+class Ventilation:
+    """La ventilation publiée d'un émetteur (lot 3) : les cellules de la série servie (le découpage le
+    plus récent, plus ce qui a été publié dans un découpage antérieur, marqué), les découpages de chaque
+    axe, les raccords, le périmètre, les faits non rattachés, et ce qui n'a pas pu être lu."""
+    statut: str
+    axes: tuple[str, ...]
+    cellules: tuple[CelluleVentilee, ...] = ()
+    decoupages: tuple[Decoupage, ...] = ()
+    raccords: tuple[Raccord, ...] = ()
+    perimetres: tuple[Perimetre, ...] = ()
+    non_rattaches: tuple[NonRattache, ...] = ()
+    acquisitions: tuple[Acquisition, ...] = ()
+    sous_details: int = 0                  # faits portant un axe de plus (comptés, jamais relevés)
+    conflits: tuple[str, ...] = ()         # hiérarchie déclarée contradictoire, dite
+    refus: tuple[str, ...] = ()            # rapports illisibles, invariants rompus
+    rapports: tuple[tuple[str, str, str], ...] = ()   # (dépôt, formulaire, publié le) lus
+
+    def cellule(self, axe: str, ligne: str, membre: str, periode: str) -> CelluleVentilee | None:
+        for c in self.cellules:
+            if (c.axe, c.ligne, c.membre, c.periode) == (axe, ligne, membre, periode) and c.origine != "anterieur":
+                return c
+        return None
+
+    def raccord(self, axe: str, ligne: str, periode: str, decoupage: str = "d1") -> Raccord | None:
+        for r in self.raccords:
+            if (r.axe, r.ligne, r.periode, r.niveau, r.decoupage) == (axe, ligne, periode, "total", decoupage):
+                return r
+        return None
+
+
 @dataclass(frozen=True)
 class Manque:
     """Ce qui manque, nommé : l'objet (vocabulaire du référentiel), le détail, et le genre de document
@@ -137,6 +273,7 @@ class Comptes:
     classements: tuple[Classement, ...] = ()
     manques: tuple[Manque, ...] = ()
     participations: tuple[Participation, ...] = ()
+    ventilation: Ventilation | None = None     # None : famille sans gabarit ou aucun compte reconstitué
     version_gabarit: str = ""
     version_referentiel: str = ""
     version_contrat: str = VERSION_CONTRAT
@@ -164,8 +301,9 @@ def etablir_comptes(faits: Mapping[str, Any], *, emetteur: str, document: str,
     déposés). Pur : ni base, ni réseau, ni modèle. `code_activite` : le code d'activité du registre, en
     recoupement de la famille. `correction` : {famille, auteur, motif} — votre correction de la famille,
     qui l'emporte. `rapports` : les données détaillées des rapports rangées par la collecte, chacun
-    {document, depot, publie_le, fichiers : {nom : octets}} — la règle des titres de participation les
-    lit ; sans eux, rien n'est séparé et le manque est nommé."""
+    {document, depot, publie_le, formulaire, fichiers : {nom : octets}} — la règle des titres de
+    participation et la ventilation les lisent ; sans eux, rien n'est séparé ni ventilé, et les manques
+    sont nommés."""
     from . import coeur
     return coeur.etablir(faits, emetteur=emetteur, document=document, code_activite=code_activite,
                          correction=correction, rapports=rapports)

@@ -9,7 +9,9 @@ Trois temps, comme chez l'analyste qui reçoit un dossier :
   3. les TITRES DE PARTICIPATION, par la règle générale (`participations`, lot 2) : lus dans les données
      détaillées des rapports, séparés du capital employé quand ils tombaient dans un solde ; les
      comptes sont alors reconstitués une seconde fois avec ces cases ;
-  4. ce qui MANQUE, nommé, avec le genre de document de la collecte qui le comblerait.
+  4. la VENTILATION publiée et le PÉRIMÈTRE (`segments`, lot 3), lus dans les mêmes rapports et
+     raccordés aux comptes reconstitués ;
+  5. ce qui MANQUE, nommé, avec le genre de document de la collecte qui le comblerait.
 
 Les ratios maison se recalculent à la lecture (`ratios`), par la fonction reprise (`ratios_maison`).
 Aucun concept comptable, formulaire ni société n'est écrit ici : ils sont dans `referentiel.json` et
@@ -18,7 +20,7 @@ Aucun concept comptable, formulaire ni société n'est écrit ici : ils sont dan
 from __future__ import annotations
 
 import json
-from dataclasses import asdict
+from dataclasses import asdict, replace
 from functools import lru_cache
 from pathlib import Path
 from typing import Any, Mapping, Sequence
@@ -27,6 +29,7 @@ from app.knowledge import ratios_maison as RM
 from app.knowledge import socle_comptes as SC
 
 from . import participations as PT
+from . import segments as SG
 from .contrat import (
     AUTEUR_SYSTEME, FAMILLE_SANS_GABARIT, RECONSTITUES, SANS_DONNEES, VERSION_CONTRAT, Bouclage, Case,
     Classement, Comptes, Famille, Manque, Participation, Periode, ReferentielInvalide,
@@ -321,12 +324,33 @@ def etablir(faits: Mapping[str, Any], *, emetteur: str, document: str, code_acti
     bouclages = tuple(Bouclage(c.equation, c.periode, c.statut, c.ecart) for c in socle.controles)
     manques = _manques_des_comptes(socle, list(socle.refus)) + manques_titres
     etat = RECONSTITUES if socle.periodes else SANS_DONNEES
-    return Comptes(
+    comptes = Comptes(
         emetteur, etat, famille, document,
         periodes=tuple(Periode(p.id, p.nature, p.cadrage, p.fin, p.libelle) for p in socle.periodes),
         cases=cases, bouclages=bouclages, classements=classements, manques=tuple(manques),
         participations=tuple(titres),
         version_gabarit=socle.version_gabarit, version_referentiel=version_ref)
+    if etat != RECONSTITUES:
+        return comptes
+    ventilation, illisibles_v = SG.ventiler(_structure(comptes), gabarit, rapports, referentiel())
+    return replace(comptes, ventilation=ventilation,
+                   manques=comptes.manques + tuple(_manques_de_ventilation(ventilation, illisibles_v)))
+
+
+def _manques_de_ventilation(v, illisibles: list[str]) -> list[Manque]:
+    """Une ventilation non relevée (aucun rapport lisible), ou dont le chiffre d'affaires ne retombe pas
+    sur le total publié (un découpage, à une période complète) : nommées."""
+    lib = referentiel()["manques"]
+
+    def m(objet: str, detail: str) -> Manque:
+        return Manque(objet, lib[objet]["libelle"], detail, lib[objet]["genre"] or "")
+
+    if v is None:
+        return [m("ventilation_non_lue", "; ".join(illisibles) or "aucun rapport détaillé collecté")]
+    ecarts = [f"{r.axe} ({r.decoupage}) au {r.periode} : reste {PT._m(r.reste)}" for r in v.raccords
+              if r.niveau == SG.TOTAL and r.ligne == SG.LIGNE_QUI_BOUCLE and r.statut == SG.NON_VENTILE]
+    invariants = [r for r in v.refus if r not in illisibles]
+    return [m("ventilation_non_raccordee", "; ".join(ecarts + invariants))] if ecarts or invariants else []
 
 
 # ── Les ratios maison, recalculés à la lecture ────────────────────────────────────────────────────
@@ -362,4 +386,13 @@ def empreinte(comptes: Comptes) -> tuple:
             tuple(sorted((c.ligne, c.periode, c.etat, c.valeur) for c in comptes.cases)),
             tuple(sorted((c.ligne, ",".join(c.concepts), c.origine) for c in comptes.classements)),
             tuple(sorted((p.instant, p.ligne_du_bilan, p.decision, p.montant, p.document)
-                         for p in comptes.participations)))
+                         for p in comptes.participations)),
+            _empreinte_ventilation(comptes.ventilation))
+
+
+def _empreinte_ventilation(v) -> tuple:
+    if v is None:
+        return ()
+    return (v.statut, tuple(sorted(d for d, _, _ in v.rapports)),
+            tuple(sorted((c.axe, c.ligne, c.membre, c.periode, c.origine, c.valeur, c.depot) for c in v.cellules)),
+            tuple(sorted((d.axe, d.id, d.membres) for d in v.decoupages)))

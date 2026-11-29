@@ -24,6 +24,17 @@ base, sans réseau, sans dépense. Acceptation : `roadmap/V3/M4-comptes-segments
         standard, ligne de placements déclinée par instrument, emplacement inconnu, plus que le solde,
         ligne lue par une autre ligne du gabarit, total non rapproché, rapport illisible, instant sans
         rapport ; aucune exception par société vers ces lignes
+  [V]   (lot 3, C5) la ventilation : NVDA réel (secteurs, activités, zones raccordés au chiffre d'affaires
+        publié, douze mois compris ; chaque cellule dit son rapport ; faits non rattachés listés ; le
+        résultat sectoriel qui dépasse le total est dit, sans être un manque) ; RVMD réel (secteur
+        unique) ; formes fictives : aucun rapport, rapport illisible, chiffre d'affaires non raccordé
+  [D]   (lot 3, C6) deux découpages superposés sur un même axe, reconnus par les montants, raccordés à
+        part, jamais additionnés ; un membre transversal hors découpage ; un ensemble qui ne retombe
+        qu'à une période n'est pas retenu ; trop de membres : non résolu, nommé ; NVDA réel sans fichier
+        de hiérarchie : les montants rebâtissent les deux découpages publiés
+  [R]   (lot 3, C7) le périmètre : NVDA réel (activités : addition vérifiée, découpage antérieur à part ;
+        zones : rupture, série comparable depuis le 28/01/2024, ce qu'elle exclut dit) ; formes fictives :
+        regroupement de deux membres, rupture, acquisition significative
 
 La société, ses comptes et ses documents sont fictifs.
 """
@@ -233,6 +244,11 @@ def _concepts_du_vocabulaire() -> set[str]:
     t = ref["titres_de_participation"]
     out |= set(t["concepts"]) | {t["axe_emplacement"]} | set(t["axes_instrument"]) | set(t["membres_titres"])
     out |= set(t["membres_emplacement"]) | {c for v in t["membres_emplacement"].values() for c in v}
+    v = ref["ventilation"]
+    noms = {a["axe"] for a in v["axes"]} | {c for a in v["axes"] for c in a.get("concepts") or ()} | \
+        {q for a in v["axes"] for q in a.get("qualificateurs") or ()} | set(v["membres_secteur_unique"]) | \
+        {q["axe"] for q in v["qualificateurs_neutres"]} | {q["membre"] for q in v["qualificateurs_neutres"]}
+    out |= noms | {n.split(":", 1)[1] for n in noms}
     return out
 
 
@@ -249,7 +265,7 @@ def _chaines_du_code(fichier: Path) -> list[str]:
 
 def main() -> int:
     b = Bilan2()
-    fichiers = sorted(MODULE.glob("*.py"))
+    fichiers = sorted(MODULE.rglob("*.py"))
     b.check(len(fichiers) >= 3, "[T0] les fichiers du module sont lus", str(fichiers))
 
     # [T0] ni réseau, ni base, ni modèle
@@ -333,7 +349,7 @@ def main() -> int:
             "[C2] le solde d'une équation est calculé par différence, visible", str(autres))
     b.check(c.bouclages and all(x.statut == "ok" for x in c.bouclages), "[C2] des comptes cohérents bouclent",
             str([x for x in c.bouclages if x.statut != "ok"][:2]))
-    b.check([m.objet for m in c.manques] == ["titres_non_lus"] and
+    b.check([m.objet for m in c.manques] == ["titres_non_lus", "ventilation_non_lue"] and
             c.manques[0].genre == "donnees_detaillees_du_rapport",
             "[P] sans données détaillées, les titres de participation non lus sont un manque nommé, avec le genre",
             str(c.manques))
@@ -466,7 +482,7 @@ def main() -> int:
             "[C10] un seul trimestre : le dernier bilan est reconstitué", str(exc or (q.etat, q.periodes)))
     ta = q.case("total_actif", "B2026-06-30") if q else None
     b.check(ta is not None and ta.valeur == 5000 * M, "[C10] ce qui existe est rendu", str(ta))
-    b.check(q is not None and [m.objet for m in q.manques] == ["sans_exercice", "titres_non_lus"]
+    b.check(q is not None and [m.objet for m in q.manques] == ["sans_exercice", "titres_non_lus", "ventilation_non_lue"]
             and not q.manques[0].genre,
             "[C10] le manque est nommé : comptes annuels à ressaisir, aucune collecte ne le comble",
             str(q and q.manques))
@@ -477,10 +493,12 @@ def main() -> int:
             "[C10] sans données structurées : le manque et le genre de document qui le comble",
             str(exc or (vide.etat, vide.manques)))
     deux, _ = essai(C.etablir_comptes, societe_fictive(annees=range(2024, 2027)), emetteur=EMETTEUR, document=DOC)
-    b.check(deux is not None and [m.objet for m in deux.manques] == ["exercices_incomplets", "titres_non_lus"],
+    b.check(deux is not None and [m.objet for m in deux.manques] == ["exercices_incomplets", "titres_non_lus",
+                                                                      "ventilation_non_lue"],
             "[C10] moins de cinq exercices : le manque est nommé", str(deux and deux.manques))
 
     verifier_titres(b)
+    verifier_ventilation(b)
 
     # Les besoins initiaux restent ceux de l'arbitrage du 2026-11-21.
     b.check([x["genre"] for x in C.besoins_initiaux()] == ["derniers_comptes_annuels",
@@ -667,6 +685,242 @@ def verifier_titres(b):
                 "[P] une exception par société vers une ligne de titres de participation est refusée", repr(exc))
     finally:
         CC.referentiel = origine
+
+
+# ── Lot 3 : ventilation, découpages superposés, périmètre ────────────────────────────────────────
+
+_NS_V = ('xmlns="http://www.xbrl.org/2003/instance" xmlns:us-gaap="http://fasb.org/us-gaap/2025" '
+         'xmlns:srt="http://fasb.org/srt/2025" xmlns:xbrldi="http://xbrl.org/2006/xbrldi" '
+         'xmlns:fic="http://fictive.example/2025"')
+CA = "RevenueFromContractWithCustomerExcludingAssessedTax"
+AXE_PRODUITS = "srt:ProductOrServiceAxis"
+
+
+def rapport_ventile(par_exercice, *, axe=AXE_PRODUITS, depot="0000000000-26-000001", publie_le="2026-02-20",
+                    formulaire="annuel", document=None, en_plus=""):
+    """Un rapport fictif qui ventile le chiffre d'affaires de la société fictive : `par_exercice` =
+    {année : {membre : montant (M)}} ; chaque membre est publié sur `axe`, sans hiérarchie déclarée."""
+    ctx, faits, n = [], [], 0
+    for an, membres in par_exercice.items():
+        for membre, v in membres.items():
+            n += 1
+            ctx.append(f'<context id="v{n}"><entity><identifier scheme="x">0</identifier><segment>'
+                       f'<xbrldi:explicitMember dimension="{axe}">fic:{membre}Member</xbrldi:explicitMember>'
+                       f'</segment></entity><period><startDate>{an}-01-01</startDate><endDate>{an}-12-31'
+                       f'</endDate></period></context>')
+            faits.append(f'<us-gaap:{CA} contextRef="v{n}" unitRef="usd" decimals="-6">{int(v * M)}</us-gaap:{CA}>')
+    xml = (f'<?xml version="1.0"?><xbrl {_NS_V}>' + "".join(ctx) +
+           '<unit id="usd"><measure>iso4217:USD</measure></unit>' + "".join(faits) + en_plus + "</xbrl>")
+    return {"document": document or f"doc-{depot}", "depot": depot, "publie_le": publie_le,
+            "formulaire": formulaire, "fichiers": {"fictif_htm.xml": xml.encode()}}
+
+
+def _ventile(rapports, faits=None):
+    c, exc = essai(C.etablir_comptes, faits or societe_fictive(), emetteur=EMETTEUR, document=DOC, rapports=rapports)
+    return c, exc
+
+
+def _rac(v, axe, periode, dec="d1", ligne="chiffre_affaires"):
+    r = v.raccord(axe, ligne, periode, dec) if v else None
+    return (r.statut, round(r.somme / M), None if r.total is None else round(r.total / M)) if r else None
+
+
+def _manque(c, objet):
+    return next((m for m in c.manques if m.objet == objet), None) if c else None
+
+
+def _rapport_reel(ticker, accn, parties=("inst", "lab", "def")):
+    import gzip
+    d = FIXTURES / "ventilation"
+    meta = json.loads((d / f"{ticker}_{accn}.json").read_text(encoding="utf-8"))
+    return {"document": f"doc-{accn}", "depot": accn, "publie_le": meta["filed"], "formulaire": meta["form"],
+            "fichiers": {f"{ticker}_{s}.xml": gzip.decompress((d / f"{ticker}_{accn}_{s}.xml.gz").read_bytes())
+                         for s in parties}}
+
+
+NVDA_RAPPORTS = ("0001045810-26-000021", "0001045810-26-000075", "0001045810-25-000209")
+APPLE_FICTIVE = {   # Produits = A + B + C ; total = Produits + Services = A + B + C + Services
+    2023: {"Produits": 900, "Services": 400, "A": 520, "B": 280, "C": 100},
+    2024: {"Produits": 950, "Services": 450, "A": 560, "B": 290, "C": 100},
+    2025: {"Produits": 1000, "Services": 500, "A": 610, "B": 270, "C": 120},
+}
+
+
+def verifier_ventilation(b):
+    """[V] C5, [D] C6, [R] C7 — la ventilation, ses découpages et le périmètre (lot 3)."""
+    # ── [V] C5 : NVDA réel ─────────────────────────────────────────────────────────────────────────
+    nv, exc = essai(C.etablir_comptes, fixture("socle_comptes/NVDA.json"), emetteur="NVDA", document=DOC,
+                    rapports=[_rapport_reel("NVDA", a) for a in NVDA_RAPPORTS])
+    v = nv.ventilation if nv else None
+    b.check(v is not None and v.statut == C.VENTILEE and set(v.axes) == {"activites", "clients", "geographie", "secteurs"},
+            "[V] NVDA réel : la ventilation est relevée sur quatre axes", str(exc or (v and (v.statut, v.axes))))
+    if v is None:
+        return
+    fy = "FY2026-01-25"
+    cn = v.cellule("secteurs", "chiffre_affaires", "nvda:ComputeAndNetworkingSegmentMember", fy)
+    gr = v.cellule("secteurs", "chiffre_affaires", "nvda:GraphicsSegmentMember", fy)
+    b.check(cn and gr and round(cn.valeur / M) == 193479 and round(gr.valeur / M) == 22459,
+            "[V] NVDA réel : Compute & Networking 193 479, Graphics 22 459 au 25/01/2026", f"{cn}, {gr}")
+    b.check(_rac(v, "secteurs", fy) == ("boucle", 215938, 215938) and
+            _rac(v, "geographie", fy) == ("boucle", 215938, 215938) and
+            _rac(v, "activites", fy) == ("boucle", 215938, 215938),
+            "[V] NVDA réel : chaque axe retombe sur le chiffre d'affaires publié (215 938)",
+            f"{_rac(v, 'secteurs', fy)} {_rac(v, 'geographie', fy)} {_rac(v, 'activites', fy)}")
+    b.check(_rac(v, "activites", "TTM2026-07-26") == ("boucle", 302970, 302970),
+            "[V] NVDA réel : les douze derniers mois par activité retombent sur 302 970",
+            str(_rac(v, "activites", "TTM2026-07-26")))
+    b.check(all(c.document == f"doc-{c.depot}" for c in v.cellules if c.origine == "publie") and
+            {c.depot for c in v.cellules} >= set(NVDA_RAPPORTS) and
+            [r[0] for r in v.rapports] == list(NVDA_RAPPORTS),
+            "[V] chaque cellule publiée dit le rapport de la collecte qui la porte")
+    b.check(len(v.non_rattaches) > 0 and v.sous_details > 0 and all(n.concept and n.depot for n in v.non_rattaches),
+            "[V] les faits sans ligne du gabarit sont listés (et les sous-détails comptés), jamais perdus",
+            f"{len(v.non_rattaches)} / {v.sous_details}")
+    ro = v.raccord("secteurs", "resultat_exploitation", fy)
+    b.check(ro is not None and ro.statut == "non_ventile" and round(ro.reste / M) == -8910 and
+            not _manque(nv, "ventilation_non_raccordee") and not _manque(nv, "ventilation_non_lue") and
+            not v.refus,
+            "[V] le résultat sectoriel qui dépasse le résultat publié est dit (−8 910), sans être un manque : "
+            "seul le chiffre d'affaires doit retomber", f"{ro} {nv.manques} {v.refus}")
+    b.check([d.id for d in v.decoupages if d.axe == "activites"] == ["d1"],
+            "[D] NVDA réel avec sa hiérarchie : un seul découpage par axe (rien de superposé)",
+            str([(d.axe, d.id) for d in v.decoupages]))
+
+    # RVMD réel : un seul secteur, rien à ventiler, ce n'est pas un manque.
+    rv, exc = essai(C.etablir_comptes, fixture("socle_comptes/RVMD.json"), emetteur="RVMD", document=DOC,
+                    rapports=[_rapport_reel("RVMD", "0001193125-26-071563")])
+    b.check(rv is not None and rv.ventilation is not None and rv.ventilation.statut == C.SECTEUR_UNIQUE and
+            not [c for c in rv.ventilation.cellules if c.ligne == "chiffre_affaires"] and
+            not [m for m in rv.manques if m.objet.startswith("ventilation")],
+            "[V] RVMD réel : un seul secteur, rien à ventiler, aucun manque", str(exc or (rv and rv.ventilation.statut)))
+
+    # Formes fictives : aucun rapport, rapport illisible, chiffre d'affaires non raccordé.
+    c, _ = _ventile([])
+    m = _manque(c, "ventilation_non_lue")
+    b.check(c is not None and c.ventilation is None and m is not None and m.genre == "donnees_detaillees_du_rapport",
+            "[V] aucun rapport : la ventilation manque, avec le genre qui la comble", str(c and c.manques))
+    illisible = {"document": "doc-x", "depot": "0000000000-26-000009", "publie_le": "2026-02-20",
+                 "fichiers": {"x.xml": b"<?xml version='1.0'?><linkbase/>"}}
+    c, _ = _ventile([illisible])
+    m = _manque(c, "ventilation_non_lue")
+    b.check(m is not None and "0000000000-26-000009" in m.detail and "illisible" in m.detail,
+            "[V] un rapport illisible : nommé dans le manque, rien de partiel", str(c and c.manques))
+    c, _ = _ventile([rapport_ventile({2025: {"A": 900, "B": 300}, 2024: {"A": 900, "B": 500}})])
+    m = _manque(c, "ventilation_non_raccordee")
+    b.check(m is not None and "activites (d1) au FY2025-12-31 : reste" in m.detail and "2024-12-31" not in m.detail,
+            "[V] un chiffre d'affaires ventilé qui ne retombe pas sur le total : le reste est dit, à sa période",
+            str(c and c.manques))
+
+    # ── [D] C6 : deux découpages superposés ───────────────────────────────────────────────────────
+    c, exc = _ventile([rapport_ventile(APPLE_FICTIVE)])
+    v = c.ventilation if c else None
+    decs = sorted((d.membres, d.hors_decoupage) for d in v.decoupages if d.axe == "activites") if v else None
+    p, s = "fic:ProduitsMember", "fic:ServicesMember"
+    b.check(decs == [(("fic:AMember", "fic:BMember", "fic:CMember", s), ()), ((p, s), ())],
+            "[D] deux découpages superposés reconnus par les montants (Produits / Services, et le détail)",
+            str(exc or decs))
+    if v is not None:
+        d1 = next((d for d in v.decoupages if d.axe == "activites" and p in d.membres), None)
+        b.check(d1 is not None and "« ProduitsMember » = « AMember » + « BMember » + « CMember »" in d1.motif,
+                "[D] le découpage dit ce qui le relie à l'autre, par les montants", str(d1 and d1.motif))
+        racc = [r for r in v.raccords if r.axe == "activites" and r.niveau == "total"]
+        b.check(len(racc) == 6 and all(r.statut == "boucle" for r in racc) and
+                {round(r.total / M) for r in racc} == {1300, 1400, 1500},
+                "[D] chaque découpage est raccordé à part au chiffre d'affaires, à chaque exercice",
+                str([(r.decoupage, r.periode, r.statut) for r in racc]))
+        b.check(not any(abs(r.somme - 2 * r.total) < 600 * M for r in racc if r.total) and not v.refus and
+                not _manque(c, "ventilation_non_raccordee"),
+                "[D] jamais additionnés : aucune somme ne porte les deux découpages, aucun refus, aucun manque",
+                f"{v.refus} {c.manques}")
+    # Un membre transversal ; un ensemble qui ne retombe qu'à une période.
+    transv = {a: {**ms, "Cloud": {2023: 330, 2024: 400, 2025: 500}[a]} for a, ms in APPLE_FICTIVE.items()}
+    c, exc = _ventile([rapport_ventile(transv)])
+    v = c.ventilation if c else None
+    decs = [d for d in v.decoupages if d.axe == "activites"] if v else []
+    b.check(len(decs) == 2 and all(d.hors_decoupage == ("fic:CloudMember",) for d in decs) and
+            all("fic:CloudMember" not in d.membres for d in decs),
+            "[D] un membre d'aucun découpage est dit hors découpage, jamais sommé ; « Cloud + Produits », qui ne "
+            "retombe qu'en 2025, n'est pas retenu", str(exc or [(d.membres, d.hors_decoupage) for d in decs]))
+    # Trop de membres pour chercher : non résolu, nommé.
+    larges = {a: {**{f"M{i}": 10 for i in range(15)}, "Gros": 1000 + 100 * (a - 2020)}   # Σ = total + 150
+              for a in (2024, 2025)}
+    c, exc = _ventile([rapport_ventile(larges)])
+    m = _manque(c, "ventilation_non_raccordee")
+    b.check(m is not None and "au-delà de 14" in m.detail,
+            "[D] trop de membres au premier niveau : les découpages ne sont pas cherchés, c'est nommé",
+            str(exc or (c and c.manques)))
+    # NVDA réel SANS le fichier de hiérarchie : les montants rebâtissent les deux découpages publiés.
+    nv2, exc = essai(C.etablir_comptes, fixture("socle_comptes/NVDA.json"), emetteur="NVDA", document=DOC,
+                     rapports=[_rapport_reel("NVDA", "0001045810-26-000021", ("inst", "lab"))])
+    v = nv2.ventilation if nv2 else None
+    decs = {d.membres: d for d in v.decoupages if d.axe == "activites"} if v else {}
+    dc = next((d for d in decs.values() if "nvda:DataCenterMember" in d.membres), None)
+    detail = next((d for d in decs.values() if "nvda:ComputeMember" in d.membres), None)
+    b.check(len(decs) == 2 and dc is not None and detail is not None and "nvda:DataCenterMember" not in detail.membres
+            and "« Data Center » = « Compute » + « Networking »" in dc.motif and
+            all(_rac(v, "activites", fy, d.id) == ("boucle", 215938, 215938) for d in decs.values()) and not v.refus,
+            "[D] NVDA réel sans hiérarchie déclarée : « Data Center » et « Compute + Networking » sont deux "
+            "découpages, chacun raccordé à 215 938, rien d'additionné", str(exc or [d.motif for d in decs.values()]))
+
+    # ── [R] C7 : le périmètre ─────────────────────────────────────────────────────────────────────
+    v = nv.ventilation
+    pa = next((x for x in v.perimetres if (x.axe, x.ligne) == ("activites", "chiffre_affaires")), None)
+    edge = v.cellule("activites", "chiffre_affaires", "nvda:EdgeComputingMember", "FY2024-01-28")
+    b.check(pa is not None and pa.decoupages_successifs == 2 and
+            {t.type for t in pa.transitions} == {"regroupement", "detail_ajoute"} and
+            edge is not None and edge.origine == "passage" and round(edge.valeur / M) == 13397 and
+            any("découpage antérieur" in e and "« Gaming »" in e for e in pa.exclut),
+            "[R] NVDA réel, activités : changement de découpage typé, Edge Computing 2024 = addition vérifiée "
+            "(13 397), l'ancien découpage rendu à part et dit", str(pa and (pa.transitions, pa.exclut)))
+    pg = next((x for x in v.perimetres if (x.axe, x.ligne) == ("geographie", "chiffre_affaires")), None)
+    b.check(pg is not None and "rupture" in {t.type for t in pg.transitions} and
+            pg.comparable_depuis == "FY2024-01-28" and
+            any(e.startswith("périodes d'avant FY2024-01-28") for e in pg.exclut),
+            "[R] NVDA réel, zones : rupture typée, série comparable depuis le 28/01/2024, et ce qu'elle exclut dit",
+            str(pg and (pg.comparable_depuis, pg.exclut)))
+    # Fictif : deux membres regroupés en un ; puis une rupture.
+    ancien = rapport_ventile({2023: {"X": 700, "Y": 300, "S": 300}, 2024: {"X": 750, "Y": 300, "S": 350}},
+                             depot="0000000000-25-000001", publie_le="2025-02-20")
+    regroupe = rapport_ventile({2024: {"Z": 1050, "S": 350}, 2025: {"Z": 1100, "S": 400}})
+    c, exc = _ventile([ancien, regroupe])
+    v = c.ventilation if c else None
+    pz = next((x for x in v.perimetres if (x.axe, x.ligne) == ("activites", "chiffre_affaires")), None) if v else None
+    z23 = v.cellule("activites", "chiffre_affaires", "fic:ZMember", "FY2023-12-31") if v else None
+    b.check(pz is not None and [(t.type, t.anciens, t.nouveaux) for t in pz.transitions
+                                if t.type == "regroupement"] == [("regroupement", ("fic:XMember", "fic:YMember"), ("fic:ZMember",))]
+            and z23 is not None and z23.origine == "passage" and round(z23.valeur / M) == 1000 and not pz.comparable_depuis,
+            "[R] fictif : deux membres regroupés, typé « regroupement » ; 2023 rebâti par addition vérifiée, la "
+            "série est comparable de bout en bout", str(exc or (pz and pz.transitions, z23)))
+    rompu = rapport_ventile({2024: {"P": 600, "Q": 800}, 2025: {"P": 700, "Q": 800}})
+    c, exc = _ventile([ancien, rompu])
+    v = c.ventilation if c else None
+    pr = next((x for x in v.perimetres if (x.axe, x.ligne) == ("activites", "chiffre_affaires")), None) if v else None
+    b.check(pr is not None and "rupture" in {t.type for t in pr.transitions} and pr.comparable_depuis == "FY2024-12-31"
+            and any(e.startswith("périodes d'avant FY2024-12-31") for e in pr.exclut) and
+            v.cellule("activites", "chiffre_affaires", "fic:PMember", "FY2023-12-31") is None,
+            "[R] fictif : une rupture n'est jamais comblée ; la série commence à la rupture et le dit",
+            str(exc or (pr and (pr.transitions, pr.comparable_depuis, pr.exclut))))
+    # Fictif : une acquisition significative (chiffre d'affaires acquis ≥ 5 % de l'exercice).
+    acq = ('<context id="a1"><entity><identifier scheme="x">0</identifier><segment><xbrldi:explicitMember '
+           'dimension="us-gaap:BusinessAcquisitionAxis">fic:CibleMember</xbrldi:explicitMember></segment></entity>'
+           '<period><startDate>2025-01-01</startDate><endDate>2025-12-31</endDate></period></context>'
+           f'<us-gaap:BusinessCombinationConsiderationTransferred1 contextRef="a1" unitRef="usd" decimals="-6">{400 * 10**6}'
+           '</us-gaap:BusinessCombinationConsiderationTransferred1>'
+           '<us-gaap:BusinessCombinationsRecognizedIdentifiableAssetsAcquiredAndLiabilitiesAssumedRevenueOfAcquiree1 '
+           f'contextRef="a1" unitRef="usd" decimals="-6">{120 * 10**6}</us-gaap:'
+           'BusinessCombinationsRecognizedIdentifiableAssetsAcquiredAndLiabilitiesAssumedRevenueOfAcquiree1>')
+    c, exc = _ventile([rapport_ventile({2025: {"A": 1000, "B": 500}}, en_plus=acq)])
+    v = c.ventilation if c else None
+    pc = next((x for x in v.perimetres if (x.axe, x.ligne) == ("activites", "chiffre_affaires")), None) if v else None
+    b.check(pc is not None and len(pc.acquisitions) == 1 and round(pc.acquisitions[0].part_estimee, 2) == 0.08 and
+            pc.acquisitions[0].base == "chiffre_affaires_acquis" and round(pc.acquisitions[0].montant / M) == 400,
+            "[R] fictif : une acquisition significative (8 % du chiffre d'affaires) est typée sur la série",
+            str(exc or (pc and pc.acquisitions)))
+    c, exc = _ventile([rapport_ventile({2025: {"A": 1000, "B": 500}}, en_plus=acq.replace(f"{120 * 10**6}", f"{30 * 10**6}"))])
+    pc = next((x for x in c.ventilation.perimetres if (x.axe, x.ligne) == ("activites", "chiffre_affaires")), None) \
+        if c and c.ventilation else None
+    b.check(pc is not None and pc.acquisitions == (),
+            "[R] fictif : sous le seuil du référentiel (2 %), rien n'est signalé", str(exc or (pc and pc.acquisitions)))
 
 
 if __name__ == "__main__":

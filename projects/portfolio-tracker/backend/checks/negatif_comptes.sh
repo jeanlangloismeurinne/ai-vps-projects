@@ -1,6 +1,6 @@
 #!/usr/bin/env bash
 # TEST NÉGATIF de `check_comptes.py` — au moins une mutation par garde du module des comptes (M4, lots 1
-# et 2 : `roadmap/V3/M4-comptes-segments.md` §3, C1, C2, C4, C9, C9 bis, C10 et les exceptions), chacune exigeant
+# à 3 : `roadmap/V3/M4-comptes-segments.md` §3, C1, C2, C4, C5, C6, C7, C9, C9 bis, C10 et les exceptions), chacune exigeant
 # exit≠0 + FAIL sur l'assert NOMMÉ + bilan atteint (harnais `_negatif.sh`). Les gardes déléguées à la
 # reconstitution reprise (`socle_comptes.py`) se mutent chez leur détenteur.
 #   bash checks/negatif_comptes.sh
@@ -14,6 +14,8 @@ G="app/modules/comptes/gabarit_generaliste.yaml"
 S="app/knowledge/socle_comptes.py"
 P="app/modules/comptes/participations.py"
 D="app/modules/comptes/rapport_detaille.py"
+SG="app/modules/comptes/segments.py"
+BA="app/modules/comptes/adaptateurs/balisage.py"
 
 mutations=(
 # [T0] le cœur ouvre lui-même une connexion.
@@ -125,6 +127,53 @@ mutations=(
 # le référentiel décide ce qui est déjà hors du capital (placements à long terme retirés).
 "$J¦    \"lignes_hors_capital\": [\"tresorerie\", \"placements_court_terme\", \"placements_long_terme\"],¦    \"lignes_hors_capital\": [\"tresorerie\", \"placements_court_terme\"],¦[P] MSFT réel : 27 240"
 "$J¦    \"sans_donnees_structurees\": {\"libelle\": \"aucune donnée comptable structurée\", \"genre\": \"donnees_comptables_structurees\"},¦    \"sans_donnees_structurees\": {\"libelle\": \"aucune donnée comptable structurée\", \"genre\": null},¦[C10] sans données structurées"
+# ── Lot 3 : ventilation [V] (C5), découpages superposés [D] (C6), périmètre [R] (C7) ──
+# [T0] l'adaptateur du format ouvre une connexion.
+"$BA¦from typing import Any, Mapping, Sequence¦from typing import Any, Mapping, Sequence\nimport httpx¦[T0] ni réseau, ni base, ni modèle : balisage.py"
+# [C1] un axe écrit dans le module de la ventilation.
+"$SG¦ANTERIEUR = \"anterieur\"¦ANTERIEUR = \"anterieur\"\n_AXE = \"BusinessAcquisitionAxis\"¦[C1] aucun concept comptable dans le code : segments.py"
+# [V] le reste d'un raccord est absorbé (tout boucle).
+"$SG¦TOTAL, \"d1\", r[\"statut\"], r[\"total\"]¦TOTAL, \"d1\", \"boucle\", r[\"total\"]¦[V] le résultat sectoriel qui dépasse"
+# [V] une cellule perd le rapport de la collecte qui la porte.
+"$SG¦                           document_de.get(c.get(\"accn\") or \"\", \"\"), c.get(\"accn\")¦                           \"\", c.get(\"accn\")¦[V] chaque cellule publiée dit le rapport"
+# [V] les faits non rattachés sont perdus.
+"$SG¦        tuple(NonRattache(n.axe, n.membre, n.periode, n.concept, n.valeur, n.accn) for n in releve.non_rattaches),¦        (),¦[V] les faits sans ligne du gabarit sont listés"
+# [V] sans rapport, la ventilation manquante se tait.
+"$C¦        return [m(\"ventilation_non_lue\", \"; \".join(illisibles) or \"aucun rapport détaillé collecté\")]¦        return []¦[V] aucun rapport : la ventilation manque"
+# [V] un rapport illisible se tait (chez l'adaptateur).
+"$BA¦            illisibles.append(f\"rapport {nom} illisible : {exc}\")¦            pass¦[V] un rapport illisible : nommé dans le manque"
+# [V] un chiffre d'affaires non raccordé n'est plus un manque.
+"$C¦if r.niveau == SG.TOTAL and r.ligne == SG.LIGNE_QUI_BOUCLE and r.statut == SG.NON_VENTILE]¦if r.niveau == SG.TOTAL and r.ligne == SG.LIGNE_QUI_BOUCLE and r.statut == \"jamais\"]¦[V] un chiffre d'affaires ventilé qui ne retombe pas"
+# [V] toute ligne doit retomber (un reste sectoriel devient un manque).
+"$C¦if r.niveau == SG.TOTAL and r.ligne == SG.LIGNE_QUI_BOUCLE and r.statut == SG.NON_VENTILE]¦if r.niveau == SG.TOTAL and r.statut == SG.NON_VENTILE]¦[V] le résultat sectoriel qui dépasse"
+# [D] les découpages superposés ne sont plus cherchés.
+"$SG¦    if not depasse:¦    if True:¦[D] deux découpages superposés reconnus par les montants"
+# [D] un ensemble qui retombe à UNE période suffit.
+"$SG¦                      if all(e in par_periode[p] for p in depasse if e <= premier[p])),¦                      if any(e in par_periode[p] for p in depasse if e <= premier[p])),¦[D] un membre d'aucun découpage est dit hors découpage"
+# [D] la recherche n'est plus bornée.
+"$SG¦    if len(candidats) > max_membres:¦    if False:¦[D] trop de membres au premier niveau"
+# [D] les membres hors découpage se taisent.
+"$SG¦    hors = tuple(sorted(tous - frozenset().union(*retenus)))¦    hors = ()¦[D] un membre d'aucun découpage est dit hors découpage"
+# [D] le lien entre deux découpages n'est plus dit.
+"$SG¦            if j != i and len(seul) == 1 and reste:¦            if False:¦[D] le découpage dit ce qui le relie à l'autre"
+# [D] les découpages superposés sont raccordés comme un seul (la somme des deux).
+"$SG¦        if superposes:¦        if False:¦[D] chaque découpage est raccordé à part"
+# [D] l'invariant rompu reste un refus alors que les découpages l'expliquent.
+"$SG¦            expliques.add(f\"[{axe}]\")¦            pass¦[D] jamais additionnés"
+# [D] la recherche porte sur toute ligne (un résultat sectoriel « superposé »).
+"$SG¦    a_boucler = {p: ms for (l, p), ms in groupes.items() if l == LIGNE_QUI_BOUCLE and (l, p) in totaux}¦    a_boucler = {p: ms for (l, p), ms in groupes.items() if l == \"resultat_exploitation\" and (LIGNE_QUI_BOUCLE, p) in totaux}¦[D] deux découpages superposés reconnus par les montants"
+# [D] la hiérarchie déclarée est ignorée (chez l'adaptateur) : NVDA reçoit des découpages superposés.
+"$BA¦                hierarchie.setdefault(enfant, parent)¦                pass¦[D] NVDA réel avec sa hiérarchie"
+# [R] une addition vérifiée passe pour une valeur publiée.
+"$SG¦    cellules = tuple([_cellule(c, c.get(\"origine\") or \"publie\", document_de) for c in vue[\"cellules\"]]¦    cellules = tuple([_cellule(c, \"publie\", document_de) for c in vue[\"cellules\"]]¦[R] NVDA réel, activités"
+# [R] la série comparable ne dit plus d'où elle part.
+"$SG¦        exclut.append(f\"périodes d'avant {ch['comparable_depuis']} : rupture de découpage, hors de la série comparable\")¦        pass¦[R] NVDA réel, zones"
+# [R] le découpage antérieur rendu à part se tait.
+"$SG¦        exclut.append(f\"le découpage antérieur, tel que publié, est rendu à part, hors de la série : {lib(anciens)}\")¦        pass¦[R] NVDA réel, activités"
+# [R] l'acquisition significative n'est plus portée par la série.
+"$SG¦                     acquisitions if ch[\"ligne\"] == LIGNE_QUI_BOUCLE else ())¦                     ())¦[R] fictif : une acquisition significative"
+# [R] le seuil d'acquisition ne vient plus du référentiel (1 %).
+"$J¦    \"seuil_acquisition_significative\": 0.05¦    \"seuil_acquisition_significative\": 0.01¦[R] fictif : sous le seuil du référentiel"
 )
 source "$(dirname "$0")/_negatif.sh"
 run_mutations

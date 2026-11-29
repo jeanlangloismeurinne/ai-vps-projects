@@ -9,7 +9,9 @@
 # concepts, #46) — les lire ici les dédoublerait et les deux copies re-diverge raient au correctif
 # suivant (`feedback_correctif_regle_jumeaux`).
 #
-# DÉTENTEUR UNIQUE : ce fichier. Lu par `app/knowledge/ventilation.py::relever`.
+# DÉTENTEUR UNIQUE : ce fichier, POUR L'ANCIEN ENCHAÎNEMENT. Lu par `app/knowledge/ventilation.py::relever`.
+# ⚠️ Depuis le 2026-11-29 (M4 lot 3), le module des comptes a sa COPIE (`app/modules/comptes/referentiel.json`,
+# section `ventilation`) : un correctif ici se reporte là-bas, tant que l'ancien enchaînement vit.
 # CONTRAT qui le valide : `app/contracts/ventilation_schema.py::VentilationReferentiel` — garde de
 # RÉPLICABILITÉ au chargement (aucun axe ni membre hors des taxonomies standard `us-gaap:`/`srt:`).
 # CHECKS qui le gardent : `checks/check_ventilation_publiee.py` + `checks/negatif_ventilation_publiee.sh`.

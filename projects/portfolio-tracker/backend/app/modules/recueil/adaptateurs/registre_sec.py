@@ -277,8 +277,9 @@ class RegistreSec:
 
     async def _lire_detail(self, appel: Appel, numero: str, dossier: str, acc: str,
                            base: Mapping[str, Any]) -> Trouvaille:
-        """Les données détaillées d'un dépôt : l'instance et les fichiers qui portent les arbres de
-        calcul, chacun rangé tel quel comme une partie du dépôt. Sans instance : illisible."""
+        """Les données détaillées d'un dépôt : l'instance et les fichiers de liens (arbres de calcul,
+        libellés, hiérarchie des membres), chacun rangé tel quel comme une partie du dépôt. Sans
+        instance : illisible."""
         ref = _ref()
         regle = ref["donnees_detaillees"]
         prefixe = regle["prefixe_partie"]
@@ -298,7 +299,7 @@ class RegistreSec:
             return Trouvaille()      # un dépôt sans données détaillées (un amendement de texte) : rien à ranger
         if len(instances) != 1:
             return Trouvaille(raison="illisible", detail=f"dépôt {acc} : {len(instances)} instance(s) dans l'index")
-        choisis = instances + sorted(n for n in noms if n.endswith(tuple(regle["calcul"])))
+        choisis = instances + sorted(n for n in noms if n.endswith(tuple(regle["liens"])))
         t = Trouvaille()
         for nom in choisis:
             url = ref["adresses"]["document"].format(numero=int(numero), dossier=dossier, document=nom)

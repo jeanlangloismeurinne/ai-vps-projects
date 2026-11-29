@@ -2,7 +2,7 @@
 id: reprise-cartes-provenance
 status: prompt-de-reprise
 created: 2026-08-19
-updated: 2026-11-28 (M2 et M3 ACCEPTÉS ; M4 ouvert, lots 1 et 2 construits hors ligne ; prochain pas : lot 3, ventilation et périmètre) — historique des mises à jour : `git log` de ce fichier
+updated: 2026-11-29 (M4 : lots 1 à 3 construits hors ligne ; prochain pas : lot 4, demandes au fil du dossier) — historique des mises à jour : `git log` de ce fichier
 project: portfolio-tracker
 role: >
   Prompt de reprise du chantier V3. Ne porte que l'ÉTAT, le PROCHAIN PAS et les pointeurs. Récit →
@@ -27,33 +27,17 @@ ligne d'acceptation de M6 (`07-avant-comite.md` § « À l'ouverture de M6 ») ;
 `roadmap/archive/V3-M2-collecte-sources.md`. **M4 « Comptes et segments » OUVERT le 2026-11-28** : `M4-comptes-segments.md` (tri, acceptation
 C1-C12, **questions 1-3 tranchées le 2026-11-28** : famille de comptes déterminée par le système depuis les
 comptes publiés ; règle générale pour les titres de participation, seule l'exception RVMD reste ;
-données structurées seulement, SpaceX reçoit son trimestre et le manque nommé). **Lots 1 et 2 construits hors ligne le 2026-11-28** (contrat 2.1.0 ; lot 2 = règle générale des titres de
-participation lue dans les données détaillées du rapport, nouveau genre de M2 `donnees_detaillees_du_rapport` ;
-`check_comptes.py` 83 ok, `negatif_comptes.sh` 54/54, `check_recueil.py` 68 ok, `negatif_recueil.sh` 49/49 ;
-rien en base ni à l'écran, rien à déployer). Constat : NVDA a 4 840 M$ de titres cotés dans ses autres
-actifs non courants que l'ancien reclassement ratait (C9 bis corrigé) ; détail `M4-comptes-segments.md` §5.
-Prochain pas : **lot 3, ventilation et périmètre** (C5-C7). Puis demandes au fil du dossier (C8, dont les
-rapports détaillés antérieurs), base + écran + réel.
+données structurées seulement, SpaceX reçoit son trimestre et le manque nommé). **Lots 1 à 3 construits hors ligne** (2026-11-28/29 ;
+contrat 2.2.0 ; lot 3 = ventilation, découpages superposés reconnus par les montants, périmètre ; `check_comptes.py`
+114 ok, `negatif_comptes.sh` 77/77 ; M2 collecte désormais libellés et hiérarchie des membres, `check_recueil.py` 68 ok,
+`negatif_recueil.sh` 50/50 ; rien en base ni à l'écran, rien à déployer). Constat du lot 3 : NVDA privé de sa
+hiérarchie déclarée, les montants seuls rebâtissent ses deux découpages (« Data Center » = « Compute » +
+« Networking ») — la règle d'Apple vaut au-delà d'Apple ; détail `M4-comptes-segments.md` §5.
+Prochain pas : **lot 4, demandes au fil du dossier** (C8, dont les rapports détaillés antérieurs et les
+trimestres depuis la clôture ; journal des demandes pour l'option C). Puis lot 5 : base + écran + passage réel.
 
-**Où on en est (2026-11-22)** — **M2, M3, le déclencheur et l'écran de l'étude sont EN PRODUCTION**
-(migrations 064 puis 065 appliquées le 2026-11-22 ; backend et frontend reconstruits, commit `401d2a1` ;
-vérifié dans les conteneurs : routes `/v2/emetteurs/{e}/etude`, `libelles_actes`, tâche planifiée
-`_passage_des_etudes` enregistrée, section « Étude de la société » compilée ; GET réel NVDA/SPCX/RVMD
-→ 200, « pas à l'étude »). Suite : `check_recueil_persist` et `check_connaissance_persist` désormais
-verts ; seul rouge connu : `check_signature_modele_persist` (données de l'ancien enchaînement).
-Détail des modules : `roadmap/archive/V3-M2-collecte-sources.md`, `roadmap/archive/V3-M3-base-connaissance.md` §5.
-
-**Trois vrais dossiers terminés le 2026-11-22** (NVDA, RVMD, SpaceX : comptes annuels + companyfacts,
-tout SEC, 0 $ ; le coût d'un dossier avec collecte web n'est PAS encore mesuré ; RVMD a aussi la cotation
-`RVMDW`, bons de souscription à exclure quand un module lira le cours). Relecture de la collecte
-débrayée (`lecture_humaine.recueil = false`). Détail : archive, « 2026-11-22 — sorti de la reprise ».
-
-**K13 FAIT le 2026-11-22** (gratuit ; `tools/controle_ancien_systeme.sh --en-memoire`) : 57 fiches de
-l'ancien système → 43 retrouvées, 12 écarts expliqués (l'ancien lecteur collait cellules et blocs), 0
-inexpliqué, 2 d'une autre société (#87). Il a révélé un **défaut du lecteur** : les retours à la ligne du
-code source HTML coupaient les lignes (procurations et 8-K Donnelley : une cellule par ligne), masqué par
-les 10-K Workiva → **lecteur 1.2.0** (déployé ; la tâche de fond relit les 6 documents à son passage
-suivant, les lectures 1.1.0 restent). Détail : `roadmap/archive/V3-M3-base-connaissance.md` § « K13 ».
+Sortis le 2026-11-29 vers l'archive (« 2026-11-29 — sorti de la reprise ») : la mise en production de M2/M3 et de
+l'étude (2026-11-22), les trois vrais dossiers NVDA/RVMD/SpaceX, K13 et le lecteur 1.2.0.
 
 **B13** (besoin initial seul, constatée le 2026-11-22) : la suite — intermédiaires et annonces
 demandés au fil du dossier — est une ligne d'acceptation de M4 ; **option C en réserve** (élargir le

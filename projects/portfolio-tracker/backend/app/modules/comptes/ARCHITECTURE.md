@@ -1,10 +1,10 @@
 # Comptes et segments — `app/modules/comptes/`
 
-Contrat **2.1.0**. Module M4 du plan `roadmap/V3/07-avant-comite.md` ; tri, questions tranchées et
-acceptation (C1-C12) : `roadmap/V3/M4-comptes-segments.md`. **État : lots 1 et 2 construits hors ligne le
-2026-11-28** (comptes au gabarit, famille de comptes, ratios, exceptions, manques ; règle générale des
-titres de participation, C9 bis). Pas encore : la ventilation (C5, C6), le périmètre (C7), les demandes
-au fil du dossier (C8), le rangement en base (préfixe `comptes_`, migration 066) et l'écran (C11).
+Contrat **2.2.0**. Module M4 du plan `roadmap/V3/07-avant-comite.md` ; tri, questions tranchées et
+acceptation (C1-C12) : `roadmap/V3/M4-comptes-segments.md`. **État : lots 1 à 3 construits hors ligne
+(2026-11-28/29)** (comptes au gabarit, famille de comptes, ratios, exceptions, manques ; règle générale des
+titres de participation, C9 bis ; ventilation, découpages superposés et périmètre, C5-C7). Pas encore : les
+demandes au fil du dossier (C8), le rangement en base (préfixe `comptes_`, migration 066) et l'écran (C11).
 
 *Ce que ferait un vrai fonds* : quelqu'un remet les comptes au gabarit maison, chaque case avec son
 origine et le bouclage des totaux, puis lit les ratios maison, toujours calculés de la même façon. Une
@@ -31,6 +31,14 @@ publie_le, fichiers}) :
   déjà du capital ; `separe` : tombés dans un solde « autres … », sortis vers la ligne de participations
   de leur côté du bilan ; `range_ailleurs`, `non_localise`, `non_rapproche`, `refuse` : rien n'est
   séparé, c'est dit), le motif et les faits lus (concept, axes, document et dépôt du rapport) ;
+- la **ventilation** (`Ventilation`, lot 3 ; `None` pour une famille sans gabarit ou sans compte) : le
+  statut (`ventilee`, `secteur_unique`, `sans_ventilation`), les cellules de la série servie (le
+  découpage le plus récent ; `publie`, `passage` = addition vérifiée d'anciens membres, `anterieur` =
+  publié dans un découpage antérieur, rendu à part), chacune avec le document et le dépôt du rapport ; les
+  **découpages** de chaque axe (un seul, ou plusieurs superposés reconnus par les montants, et les membres
+  hors découpage) ; les **raccords** par découpage et les emboîtements ; le **périmètre** de chaque série
+  (transitions typées, comparable depuis, ce que la série exclut, acquisitions significatives) ; les
+  faits non rattachés (listés), les sous-détails (comptés), les conflits de hiérarchie et les refus ;
 - ce qui **manque** (`Manque`), nommé, avec le genre de document de la collecte qui le comblerait.
 
 Les **ratios maison** ne sont pas dans l'objet : `contrat.ratios(comptes)` les recalcule à chaque
@@ -43,9 +51,13 @@ ratios. `contrat.besoins_initiaux()` : ce que M4 demande pour ouvrir un dossier 
 contrat.py                l'objet de sortie et les fonctions de lecture (délèguent au cœur)
 coeur.py                  famille, comptes, titres de participation, manques, ratios, empreinte — pur
 participations.py         la règle générale des titres de participation (lot 2) — pure
-rapport_detaille.py       lecteur des données détaillées d'un rapport (faits avec axes, arbres de calcul)
+segments.py               ventilation, découpages superposés, périmètre (lot 3) — pur
+adaptateurs/balisage.py   le format de balisage : rapports → dépôts du relevé repris (instance, libellés,
+                          hiérarchie des membres) ; seul fichier qui touche ce format (charte [C7])
+rapport_detaille.py       lecteur des données détaillées d'un rapport (faits avec axes, arbres de calcul) ;
+                          `separer` reconnaît l'instance (détenteur unique, lu aussi par l'adaptateur)
 referentiel.json          besoins initiaux, familles, exceptions, titres de participation, format des
-                          rapports (espaces de noms), manques
+                          rapports (espaces de noms), ventilation (axes), découpages superposés, manques
 gabarit_generaliste.yaml  le gabarit de la famille généraliste (2.0.0, repris de l'ancien 1.1.0)
 ```
 
@@ -60,9 +72,23 @@ jamais le solde « autres … » qui l'absorbait. Les cases séparées entrent d
 reconstitution (`socle_comptes.reconstituer(imposees=…)`). Un instant sans rapport : rien n'est séparé
 (le côté prudent) et le manque `titres_non_lus` est nommé avec le genre qui le comble.
 
+**La ventilation** (`segments.py`, en tête le détail) : le relevé et la vue servie de l'ancien système,
+appelés avec le gabarit de la famille, la section `ventilation` du référentiel et les comptes reconstitués
+(périodes, totaux) ; puis, axe par axe, les **découpages** : sur la ligne qui doit retomber (le chiffre
+d'affaires), si le premier niveau dépasse le total publié, chaque ensemble d'au moins deux membres qui y
+retombe à TOUTES les périodes où ses membres sont publiés est un découpage (recherche bornée par
+`max_membres`) ; chacun est raccordé à part, un membre d'aucun découpage est « hors découpage ».
+L'invariant du chiffre d'affaires rompu sur un tel axe est expliqué par ses découpages ; sinon il reste un
+refus, et un chiffre d'affaires qui ne retombe pas est le manque `ventilation_non_raccordee`.
+
 **Repris derrière le contrat** (au registre, `reprises`) : `app.knowledge.socle_comptes` (la
 reconstitution au gabarit, appelée avec le gabarit et les exceptions de CE module, et les périodes
-choisies par le module) et `app.knowledge.ratios_maison`. L'ancien gabarit (`socle_comptes.yaml` 1.1.0)
+choisies par le module) et `app.knowledge.ratios_maison` ; au lot 3, `app.knowledge.ventilation` (le
+relevé, avec le référentiel de CE module), `app.knowledge.ventilation_xbrl` (lecteurs purs, appelés par
+l'adaptateur seulement), `app.knowledge.perimetre` (vue servie, transitions, signal d'acquisition) et
+`app.contracts.ventilation_schema` (validation de la section `ventilation`). L'ancien référentiel
+`ventilation_publiee.yaml` 1.0.0 reste figé pour l'ancien enchaînement : M4 a sa copie, à corriger des
+deux côtés tant que l'ancien enchaînement vit. L'ancien gabarit (`socle_comptes.yaml` 1.1.0)
 et l'ancien fichier de reclassements par société restent figés pour l'ancien enchaînement et partent
 avec lui : ils ne sont plus lus par M4.
 
@@ -75,7 +101,7 @@ titres de participation établies par la règle, lot 2).
 Contrôle : `checks/check_comptes.py` (société fictive + fixtures réelles NVDA, RVMD, MSFT, JPM, et les
 données détaillées réelles des rapports annuels NVDA et MSFT, `checks/fixtures/comptes/*_rapport_detaille.json`,
 réduites aux faits utiles ; sans base ni réseau). Preuve qu'il rougit : `checks/negatif_comptes.sh`
-(54 mutations). Côté collecte, le genre `donnees_detaillees_du_rapport` : `check_recueil.py` [B12].
+(77 mutations). Côté collecte, le genre `donnees_detaillees_du_rapport` : `check_recueil.py` [B12].
 
 | Acceptation | Invariant | Assert |
 |---|---|---|
@@ -87,8 +113,23 @@ réduites aux faits utiles ; sans base ni réseau). Preuve qu'il rougit : `check
 | C9 bis (exceptions) | exception appliquée à son émetteur seul, refusée sans motif ni pièce ; plus aucun reclassement NVDA | `[X1]` |
 | C9 bis (règle) | NVDA réel : 12 886 courants, 22 251 + 4 840 non courants au 25/01/2026, 3 387 au 26/01/2025, 381 non rapprochés nommés, origines (document, dépôt, axes), capital employé −39 977 ; MSFT réel : déjà hors du capital (27 240 placements, 1 616 trésorerie), rien séparé, rien de non rapproché ; formes fictives : ligne propre, emplacement standard, emplacement propre déclaré par sa ligne, placements déclinés par instrument, emplacement inconnu, plus que le solde, ligne lue par une autre ligne, deux concepts au même emplacement (jamais additionnés), total non rapproché, rapport illisible, instant sans rapport, rapport le plus récent ; aucune exception par société vers ces lignes | `[P]` |
 | C10 | un trimestre seul : dernier bilan et manque nommé ; aucune donnée : manque et genre qui le comble ; moins de cinq exercices : nommé | `[C10]` |
+| C5 | NVDA réel : quatre axes, chaque axe raccordé à 215 938 (et 302 970 sur douze mois) ; chaque cellule dit son rapport ; faits non rattachés listés, sous-détails comptés ; le résultat sectoriel qui dépasse (−8 910) est dit sans être un manque ; RVMD réel : secteur unique ; aucun rapport, rapport illisible, chiffre d'affaires non raccordé : manques nommés | `[V]` |
+| C6 | deux découpages superposés fictifs (Produits / Services et le détail) : reconnus, reliés (« Produits = A + B + C »), raccordés à part, jamais additionnés ; membre transversal hors découpage ; ensemble qui ne retombe qu'à une période écarté ; trop de membres : nommé ; NVDA réel sans fichier de hiérarchie : les montants rebâtissent « Data Center » / « Compute + Networking » ; avec sa hiérarchie : rien de superposé | `[D]` |
+| C7 | NVDA réel : activités (addition vérifiée Edge Computing 2024 = 13 397, découpage antérieur à part), zones (rupture, comparable depuis le 28/01/2024, exclusions dites) ; fictif : regroupement typé et rebâti, rupture jamais comblée, acquisition significative au seuil du référentiel | `[R]` |
 
 ## Limites — ce que la garde ne voit PAS
+
+- **Découpages superposés** : reconnus sur le chiffre d'affaires seulement ; un axe superposé ET redécoupé
+  la même année n'est pas éprouvé (le périmètre traite alors tous les membres de premier niveau comme un
+  seul découpage). Deux ensembles qui retombent par coïncidence à TOUTES leurs périodes passeraient pour
+  des découpages (rare sur plusieurs exercices ; plausible sur une seule période publiée). Aucune société
+  réelle à découpages superposés n'est en fixture (Apple, Microsoft : formes fictives, principe 4) ; la
+  preuve réelle est NVDA privé de sa hiérarchie.
+- **La ventilation réelle** est éprouvée sur les fixtures d'octobre (NVDA : trois rapports ; RVMD : un) ;
+  la collecte réelle des rapports détaillés est aux lots 4-5. Un rapport rangé par la collecte AVANT le
+  lot 3 n'a ni libellés ni hiérarchie (la collecte ne relit pas un dépôt déjà rangé) : sans hiérarchie, la
+  règle des découpages prend le relais par les montants (voir NVDA ci-dessus), les libellés sont les noms
+  bruts. Aucun n'est en base au 2026-11-29.
 
 - **La fixture JPM** est l'ancienne fixture (restreinte aux concepts de l'ancien gabarit) plus les dépôts
   de clientèle relevés le 2026-11-28 : elle prouve la famille, pas des comptes bancaires.

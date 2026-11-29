@@ -1,5 +1,5 @@
 {
-  "version": "1.2.0",
+  "version": "1.3.0",
   "_besoins_initiaux": "Ce que le module des comptes (M4) demande pour OUVRIR un dossier, dans le vocabulaire des genres de la collecte (M2). Arbitrage du 2026-11-21 : pour initialiser, le dernier rapport annuel et les données comptables structurées qui l'accompagnent ; le reste (trimestriels depuis la clôture, exercices antérieurs) sera demandé par M4 au fil de son travail, quand il saura ce qui lui manque. Un genre « depuis » une date porte son champ `depuis` (date ISO).",
   "besoins_initiaux": [
     {"genre": "derniers_comptes_annuels"},
@@ -70,6 +70,22 @@
     "espaces": {"instance": "http://www.xbrl.org/2003/instance", "liens": "http://www.xbrl.org/2003/linkbase", "renvois": "http://www.w3.org/1999/xlink", "dimensions": "http://xbrl.org/2006/xbrldi"}
   },
 
+  "_ventilation": "La ventilation publiée (M4, lot 3 ; reprise de l'ancien relevé, `app.knowledge.ventilation`, avec CE référentiel et le gabarit de la famille). `axes` : les axes du standard de balisage que le fonds relève (un axe hors de la liste n'est jamais lu) et comment chacun se raccorde — `total` : la somme des membres se rapproche du total publié de la ligne du gabarit (concepts : ceux des recettes du gabarit, jamais recopiés ici) ; `aucun` : des parts rapportées à des bases différentes, jamais sommées. Noms qualifiés par leur taxonomie standard (le lecteur repris les rend ainsi ; une extension propre à une société est refusée au chargement). `qualificateurs_neutres` : un (axe, membre) qui ne change pas le sens d'un fait. `membres_secteur_unique` : un axe dont les seuls membres sont ceux-ci n'est pas une ventilation. `seuil_acquisition_significative` : part du chiffre d'affaires de l'exercice (paramètre du fonds, jamais calé sur une société). Repris tel quel de `app/knowledge/ventilation_publiee.yaml` 1.0.0 le 2026-11-29, qui reste figé pour l'ancien enchaînement.",
+  "ventilation": {
+    "axes": [
+      {"id": "secteurs", "libelle": "Secteurs opérationnels (information sectorielle publiée)", "axe": "us-gaap:StatementBusinessSegmentsAxis", "raccord": "total"},
+      {"id": "activites", "libelle": "Activités et marchés (chiffre d'affaires ventilé)", "axe": "srt:ProductOrServiceAxis", "raccord": "total"},
+      {"id": "geographie", "libelle": "Zones géographiques", "axe": "srt:StatementGeographicalAxis", "raccord": "total"},
+      {"id": "clients", "libelle": "Concentration des clients", "axe": "srt:MajorCustomersAxis", "raccord": "aucun", "concepts": ["us-gaap:ConcentrationRiskPercentage1"], "qualificateurs": ["us-gaap:ConcentrationRiskByBenchmarkAxis", "us-gaap:ConcentrationRiskByTypeAxis", "us-gaap:StatementBusinessSegmentsAxis"]}
+    ],
+    "qualificateurs_neutres": [{"axe": "srt:ConsolidationItemsAxis", "membre": "us-gaap:OperatingSegmentsMember"}],
+    "membres_secteur_unique": ["us-gaap:OperatingSegmentsMember"],
+    "seuil_acquisition_significative": 0.05
+  },
+
+  "_decoupages_superposes": "Deux découpages superposés sur un même axe (une société publie sur l'axe des produits à la fois « Produits / Services » et « iPhone, Mac, iPad, accessoires, Services », sans hiérarchie déclarée) : la somme de tous les membres dépasse le total publié. Ils se reconnaissent PAR LES MONTANTS, jamais par les libellés : sur la ligne qui doit boucler (le chiffre d'affaires), chaque ensemble d'au moins deux membres dont la somme retombe sur le total est un découpage, retenu s'il retombe à TOUTES les périodes où ses membres sont publiés ; chaque découpage est rendu et raccordé à part, jamais additionné ; un membre d'aucun découpage est dit « hors découpage » (une vue transversale, comme un « cloud » qui recoupe plusieurs produits). `max_membres` borne la recherche (au-delà : non résolu, nommé, jamais un calcul sans fin).",
+  "decoupages_superposes": {"max_membres": 14},
+
   "_manques": "Ce que M4 nomme quand il ne peut pas reconstituer, et le genre de document de la collecte (M2) qui le comblerait. `genre` null : aucune collecte ne le comble dans cette version (données structurées seulement, arbitrage du 2026-11-28, question 3 : les comptes qui n'existent qu'en texte attendent le lot de ressaisie).",
   "manques": {
     "famille_sans_gabarit": {"libelle": "famille de comptes sans gabarit", "genre": null},
@@ -79,6 +95,8 @@
     "douze_mois": {"libelle": "douze derniers mois non reconstitués", "genre": "comptes_intermediaires"},
     "dernier_bilan": {"libelle": "aucun bilan déposé", "genre": "donnees_comptables_structurees"},
     "titres_non_lus": {"libelle": "titres de participation non séparés : pas de données détaillées du rapport pour ces bilans", "genre": "donnees_detaillees_du_rapport"},
-    "titres_non_localises": {"libelle": "titres de participation dont l'emplacement au bilan n'a pas pu être lu ou séparé", "genre": null}
+    "titres_non_localises": {"libelle": "titres de participation dont l'emplacement au bilan n'a pas pu être lu ou séparé", "genre": null},
+    "ventilation_non_lue": {"libelle": "ventilation publiée non relevée : pas de données détaillées du rapport", "genre": "donnees_detaillees_du_rapport"},
+    "ventilation_non_raccordee": {"libelle": "ventilation du chiffre d'affaires qui ne retombe pas sur le total publié", "genre": null}
   }
 }

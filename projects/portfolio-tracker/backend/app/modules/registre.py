@@ -73,8 +73,12 @@ MODULES: tuple[Module, ...] = (
              "lecture ; et ses besoins initiaux de documents.",
         prefixe_tables="comptes_",
         # Reprises derrière le contrat (tri de M4, 2026-11-28) : la reconstitution au gabarit et les
-        # ratios maison, purs ; ils partent dans le module quand l'ancien enchaînement ne les appelle plus.
-        reprises=("app.knowledge.socle_comptes", "app.knowledge.ratios_maison"),
+        # ratios maison (lot 1), le relevé de la ventilation, ses lecteurs purs, son contrat de
+        # référentiel et le périmètre (lot 3) ; purs ; ils partent dans le module quand l'ancien
+        # enchaînement ne les appelle plus.
+        reprises=("app.knowledge.socle_comptes", "app.knowledge.ratios_maison", "app.knowledge.ventilation",
+                  "app.knowledge.ventilation_xbrl", "app.knowledge.perimetre",
+                  "app.contracts.ventilation_schema"),
     ),
     Module(
         nom="etude",

@@ -128,11 +128,11 @@
       "lecture": "donnees_detaillees"
     }
   },
-  "_donnees_detaillees": "Les fichiers d'un dépôt qui portent ses données détaillées, lus dans l'index du dépôt : l'instance extraite par le registre (suffixe `instance` ; à défaut, un fichier XML qui n'est aucun des `exclus`), et chaque fichier qui peut porter des arbres de calcul (`calcul` : le fichier de calcul, ou le schéma qui les embarque). Mesuré le 2026-11-28 : NVIDIA a un fichier de calcul, Microsoft les range dans son schéma ; le paquet zippé du registre n'a pas l'instance extraite.",
+  "_donnees_detaillees": "Les fichiers d'un dépôt qui portent ses données détaillées, lus dans l'index du dépôt : l'instance extraite par le registre (suffixe `instance` ; à défaut, un fichier XML qui n'est aucun des `exclus`), et chaque fichier de liens que lisent les comptes (`liens`) : arbres de calcul (fichier de calcul, ou schéma qui les embarque), libellés et hiérarchie des membres (la ventilation publiée, M4 lot 3). Mesuré le 2026-11-28 : NVIDIA a un fichier de calcul, Microsoft les range dans son schéma ; le paquet zippé du registre n'a pas l'instance extraite. La présentation (`_pre.xml`) n'est pas lue.",
   "donnees_detaillees": {
     "instance": "_htm.xml",
     "exclus": ["_cal.xml", "_def.xml", "_lab.xml", "_pre.xml", "FilingSummary.xml"],
-    "calcul": ["_cal.xml", ".xsd"],
+    "liens": ["_cal.xml", "_def.xml", "_lab.xml", ".xsd"],
     "prefixe_partie": "XBRL "
   },
   "formats_lus": [

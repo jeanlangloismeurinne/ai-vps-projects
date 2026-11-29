@@ -108,9 +108,11 @@ mutations=(
 "$REF¦\"homonyme\", \"illisible\", \"apercu\", \"trop_volumineux\", \"injoignable\",¦\"homonyme\", \"injoignable\", \"illisible\", \"apercu\", \"trop_volumineux\",¦[B11] un document vide"
 # ── [B12] (M4, lot 2) les données détaillées d'un rapport ──
 # le schéma (qui embarque les arbres de calcul chez certaines sociétés) n'est plus pris.
-"$SECJ¦    \"calcul\": [\"_cal.xml\", \".xsd\"],¦    \"calcul\": [\"_cal.xml\"],¦[B12] l'instance, le fichier de calcul et le schéma"
+"$SECJ¦    \"liens\": [\"_cal.xml\", \"_def.xml\", \"_lab.xml\", \".xsd\"],¦    \"liens\": [\"_cal.xml\", \".xsd\"],¦[B12] l'instance, les fichiers de liens"
+# [B12] (M4, lot 3) le schéma qui embarque les arbres n'est plus pris.
+"$SECJ¦    \"liens\": [\"_cal.xml\", \"_def.xml\", \"_lab.xml\", \".xsd\"],¦    \"liens\": [\"_cal.xml\", \"_def.xml\", \"_lab.xml\"],¦[B12] l'instance, les fichiers de liens"
 # les étiquettes et les pages sont prises aussi.
-"$SEC¦        choisis = instances + sorted(n for n in noms if n.endswith(tuple(regle[\"calcul\"])))¦        choisis = instances + sorted(n for n in noms if n != instances[0])¦[B12] l'instance, le fichier de calcul et le schéma"
+"$SEC¦        choisis = instances + sorted(n for n in noms if n.endswith(tuple(regle[\"liens\"])))¦        choisis = instances + sorted(n for n in noms if n != instances[0])¦[B12] l'instance, les fichiers de liens"
 # un amendement sans données détaillées fait tomber la demande.
 "$SEC¦            return Trouvaille()      # un dépôt sans données détaillées (un amendement de texte) : rien à ranger¦            return Trouvaille(raison=\"illisible\", detail=\"aucune instance\")¦[B12] un amendement sans données détaillées est passé"
 # la seconde collecte relit tout.

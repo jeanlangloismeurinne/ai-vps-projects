@@ -1,6 +1,6 @@
 ---
 id: m4-comptes-segments
-status: ouvert le 2026-11-28 — questions 1-3 tranchées ; lots 1 et 2 construits hors ligne le 2026-11-28 (§5) ; prochain pas : lot 3, ventilation et périmètre
+status: ouvert le 2026-11-28 — questions 1-3 tranchées ; lots 1 et 2 construits hors ligne le 2026-11-28, lot 3 le 2026-11-29 (§5) ; prochain pas : lot 4, demandes au fil du dossier
 created: 2026-11-28
 project: portfolio-tracker
 role: >
@@ -141,7 +141,7 @@ Tout est gratuit (données SEC, code).
 |---|---|---|---|
 | 1 | Contrat 2.0.0, famille de comptes déterminée par le système, comptes au gabarit généraliste 2.0.0 (reconstitution reprise), exceptions (RVMD), ratios recalculés à la lecture, manques nommés avec leur genre | C1, C2 (fictive + fixtures NVDA/RVMD), C4, C9 (hors réel), exceptions de C9 bis, C10 (fictive) | **construit hors ligne le 2026-11-28** : `check_comptes.py` 56 ok, `negatif_comptes.sh` 29/29 |
 | 2 | Règle générale des titres de participation, lue dans l'arbre de calcul de l'instance détaillée du rapport ; le genre de document correspondant ajouté au référentiel de M2 | C9 bis | **construit hors ligne le 2026-11-28** : contrat 2.1.0, `check_comptes.py` 83 ok, `negatif_comptes.sh` 54/54 ; M2 genre `donnees_detaillees_du_rapport`, `check_recueil.py` 68 ok, `negatif_recueil.sh` 49/49 |
-| 3 | Ventilation et périmètre repris derrière le contrat ; deux découpages superposés | C5, C6, C7 | à faire |
+| 3 | Ventilation et périmètre repris derrière le contrat ; deux découpages superposés | C5, C6, C7 | **construit hors ligne le 2026-11-29** : contrat 2.2.0, `check_comptes.py` 114 ok, `negatif_comptes.sh` 77/77 ; M2 : libellés et hiérarchie des membres ajoutés au genre `donnees_detaillees_du_rapport`, `check_recueil.py` 68 ok, `negatif_recueil.sh` 50/50 ; charte : `negatif_charte_modules.sh` 28/28 + 8 cas permis |
 | 4 | Demandes au fil du dossier, journal des demandes (option C), pas du chef de dossier | C8 | à faire |
 | 5 | Rangement en base (migration 066, préfixe `comptes_`), écran, passage réel NVDA, RVMD, SpaceX, contrôle par l'ancien système | C2 réel, C3, C10 réel, C11, C12 | à faire |
 
@@ -174,3 +174,21 @@ Tout est gratuit (données SEC, code).
   lus dans l'index du dépôt.
 - Un rapport annuel ne couvre que deux bilans : les rapports antérieurs sont à demander au fil du
   dossier (lot 4, C8) ; d'ici là, un ratio sur trois exercices n'est pas homogène (dit dans le manque).
+
+**Constaté en construisant le lot 3 (2026-11-29)** :
+- **La règle des découpages superposés vaut au-delà d'Apple** : NVDA réel PRIVÉ de son fichier de
+  hiérarchie publie à plat « Data Center », « Compute », « Networking » (puis « Hyperscale », « AI Clouds… »)
+  — la somme dépasse le total, comme chez Apple. Les montants seuls rebâtissent les deux découpages
+  (« Data Center » = « Compute » + « Networking », chacun raccordé à 215 938 M$). Même cause (le premier
+  niveau ne dit pas ce qui s'emboîte), même remède ; la hiérarchie déclarée, quand elle existe, reste
+  prioritaire (NVDA avec sa hiérarchie : rien de superposé).
+- Seule la ligne du chiffre d'affaires décide des découpages : le résultat sectoriel NVDA dépasse le
+  résultat publié de 8 910 M$ (coûts non affectés) — c'est dit, ce n'est ni un découpage ni un manque.
+- La collecte (M2) rangeait l'instance et les arbres de calcul, pas les libellés ni la hiérarchie des
+  membres : ajoutés au genre (donnée, pas code). Un rapport déjà rangé n'est pas relu (aucun en base).
+- La charte [C7] refusait le nom du lecteur repris (`ventilation_xbrl`) dans le registre et dans le cœur :
+  la lecture du format vit dans `adaptateurs/balisage.py`, et la garde exempte du registre les seuls
+  chemins de reprise déclarés (exactement), gardés par [C4] — prouvé par deux cas du test négatif.
+- Le référentiel de ventilation de l'ancien système (`ventilation_publiee.yaml`) a désormais une copie
+  dans M4 : tant que l'ancien enchaînement vit, un correctif se fait des deux côtés (dit dans les deux).
+

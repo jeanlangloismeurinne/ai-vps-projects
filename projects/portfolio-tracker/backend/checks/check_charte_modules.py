@@ -320,6 +320,11 @@ def main() -> int:
         if lire(fichier) is None:
             continue
         code = strip_code(textes[fichier])  # sans commentaires ni docstrings, chaînes gardées
+        if fichier == REGISTRE:
+            # Le registre DÉCLARE les chemins de l'ancien code repris (gardés par [C4]) : un chemin
+            # déclaré, exactement, n'est pas du code du cœur. Rien d'autre du registre n'est exempté.
+            for r in sorted({r for m in modules for r in m.reprises}, key=len, reverse=True):
+                code = code.replace(f'"{r}"', '""')
         interne = fichier.relative_to(MODULES_DIR).parts
         adaptateur = len(interne) > 2 and interne[1] == SOUS_DOSSIER_ADAPTATEURS
         if not adaptateur:

@@ -127,23 +127,38 @@ def _arcs(racine: ET.Element) -> list[tuple[str, str, str]]:
     return out
 
 
-def lire_rapport(fichiers: Mapping[str, bytes], *, document: str, depot: str = "", publie_le: str = ""
-                 ) -> Rapport:
-    """Les faits et les arbres de calcul d'un rapport, depuis ses fichiers. Lève `RapportIllisible`
-    sans instance."""
-    rapport = Rapport(document, depot, publie_le)
-    instance_lue = False
+def separer(fichiers: Mapping[str, bytes]) -> tuple[str, bytes, dict[str, bytes]]:
+    """L'instance d'un rapport et ses autres fichiers (les liens : calcul, libellés, hiérarchie, schéma),
+    reconnus par l'élément racine, jamais par le nom. Détenteur unique de cette reconnaissance : les
+    titres de participation et la ventilation lisent la même instance. Lève `RapportIllisible` sans
+    instance ou avec deux."""
+    instance: tuple[str, bytes] | None = None
+    autres: dict[str, bytes] = {}
     for nom in sorted(fichiers):
         try:
             racine = ET.fromstring(fichiers[nom])
         except ET.ParseError:
             continue
         if racine.tag == _format()["instance"] + _format()["racine"]:
-            if instance_lue:
+            if instance is not None:
                 raise RapportIllisible(f"deux instances dans le même rapport ({nom})")
-            rapport.faits = _instance(racine)
-            instance_lue = True
-        rapport.arcs += _arcs(racine)
-    if not instance_lue:
+            instance = (nom, fichiers[nom])
+        else:
+            autres[nom] = fichiers[nom]
+    if instance is None:
         raise RapportIllisible(f"aucune instance parmi {sorted(fichiers)}")
+    return instance[0], instance[1], autres
+
+
+def lire_rapport(fichiers: Mapping[str, bytes], *, document: str, depot: str = "", publie_le: str = ""
+                 ) -> Rapport:
+    """Les faits et les arbres de calcul d'un rapport, depuis ses fichiers. Lève `RapportIllisible`
+    sans instance."""
+    _, instance, autres = separer(fichiers)
+    rapport = Rapport(document, depot, publie_le)
+    racine = ET.fromstring(instance)
+    rapport.faits = _instance(racine)
+    rapport.arcs = _arcs(racine)
+    for nom in sorted(autres):
+        rapport.arcs += _arcs(ET.fromstring(autres[nom]))
     return rapport

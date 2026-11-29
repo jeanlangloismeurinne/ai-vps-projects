@@ -10,6 +10,28 @@ role: Historique intégral des MàJ du chantier V2 (cartes de provenance), extra
 
 
 
+## 2026-11-29 — sorti de la reprise (production de M2/M3 et de l'étude, trois vrais dossiers, K13)
+
+**Où on en est (2026-11-22)** — **M2, M3, le déclencheur et l'écran de l'étude sont EN PRODUCTION**
+(migrations 064 puis 065 appliquées le 2026-11-22 ; backend et frontend reconstruits, commit `401d2a1` ;
+vérifié dans les conteneurs : routes `/v2/emetteurs/{e}/etude`, `libelles_actes`, tâche planifiée
+`_passage_des_etudes` enregistrée, section « Étude de la société » compilée ; GET réel NVDA/SPCX/RVMD
+→ 200, « pas à l'étude »). Suite : `check_recueil_persist` et `check_connaissance_persist` désormais
+verts ; seul rouge connu : `check_signature_modele_persist` (données de l'ancien enchaînement).
+Détail des modules : `roadmap/archive/V3-M2-collecte-sources.md`, `roadmap/archive/V3-M3-base-connaissance.md` §5.
+
+**Trois vrais dossiers terminés le 2026-11-22** (NVDA, RVMD, SpaceX : comptes annuels + companyfacts,
+tout SEC, 0 $ ; le coût d'un dossier avec collecte web n'est PAS encore mesuré ; RVMD a aussi la cotation
+`RVMDW`, bons de souscription à exclure quand un module lira le cours). Relecture de la collecte
+débrayée (`lecture_humaine.recueil = false`). Détail : archive, « 2026-11-22 — sorti de la reprise ».
+
+**K13 FAIT le 2026-11-22** (gratuit ; `tools/controle_ancien_systeme.sh --en-memoire`) : 57 fiches de
+l'ancien système → 43 retrouvées, 12 écarts expliqués (l'ancien lecteur collait cellules et blocs), 0
+inexpliqué, 2 d'une autre société (#87). Il a révélé un **défaut du lecteur** : les retours à la ligne du
+code source HTML coupaient les lignes (procurations et 8-K Donnelley : une cellule par ligne), masqué par
+les 10-K Workiva → **lecteur 1.2.0** (déployé ; la tâche de fond relit les 6 documents à son passage
+suivant, les lectures 1.1.0 restent). Détail : `roadmap/archive/V3-M3-base-connaissance.md` § « K13 ».
+
 ## 2026-11-21 — sorti de la reprise
 
 **Fait le 2026-11-19** (accord de l'utilisateur sur §6) : un aperçu d'article payant est un signal

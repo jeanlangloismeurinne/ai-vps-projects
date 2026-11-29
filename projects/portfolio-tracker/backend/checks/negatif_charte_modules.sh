@@ -111,6 +111,10 @@ apply_mutation() {  # $1 = id, $2 = racine tmp
                          echo 'ESSAI = "RVMD"' > "$m/bidon/adaptateurs/depots.py" ;;
     vert_adaptateur)     bidon "$t"; mkdir -p "$m/bidon/adaptateurs"
                          printf 'FORMULAIRES = ("10-K", "10-Q", "DEF 14A")\nBASE = "EDGAR"\n' > "$m/bidon/adaptateurs/depots.py" ;;
+    c7_registre_jeton)   bidon "$t" 'reprises=("app.knowledge.ventilation_xbrl",)'
+                         declarer "$t" 'nom="voisin", rend="Relit le xbrl brut."'; dossier_bidon "$t" voisin ;;
+    vert_reprise_jeton)  bidon "$t" 'reprises=("app.knowledge.ventilation_xbrl",)'
+                         mkdir -p "$m/bidon/adaptateurs"; echo 'from app.knowledge import ventilation_xbrl' > "$m/bidon/adaptateurs/lecture.py" ;;
     vert_prose)          bidon "$t"; printf '"""Ce module ignore tout du 10-K et de NVDA."""\n# EDGAR est cité ici, en commentaire seulement\nX = 1\n' > "$m/bidon/source.py" ;;
     *) return 1 ;;
   esac
@@ -151,6 +155,8 @@ mutations=(
 "c7_symbole¦[C7] symbole de société \`NVDA\` dans app/modules/bidon/source.py"
 "c7_symbole_adaptateur¦[C7] symbole de société \`RVMD\` dans app/modules/bidon/adaptateurs/depots.py"
 "vert_adaptateur¦VERT"
+"c7_registre_jeton¦[C7] jeton de juridiction \`xbrl\` dans app/modules/registre.py"
+"vert_reprise_jeton¦VERT"
 "vert_prose¦VERT"
 )
 
