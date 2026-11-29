@@ -4,7 +4,7 @@ from sqlalchemy import select
 from sqlalchemy.ext.asyncio import AsyncSession
 from sqlalchemy.orm import selectinload
 
-from app.auth import check_session, redirect_to_login
+from app.auth import hub_gate
 from app.config import settings
 from app.database import get_db
 from app.models import Manufacturer, ScraperHealth, VehicleModel, Variant
@@ -39,17 +39,15 @@ a{{color:inherit;text-decoration:none}}
 
 # ── Auth shortcut ─────────────────────────────────────────────────────────────
 
-def _auth(request: Request):
-    if not check_session(request, settings.SESSION_SECRET):
-        return redirect_to_login(str(request.url))
-    return None
+async def _auth(request: Request):
+    return await hub_gate(request)
 
 
 # ── Routes ────────────────────────────────────────────────────────────────────
 
 @router.get("/", response_class=HTMLResponse)
 async def homepage(request: Request, db: AsyncSession = Depends(get_db)):
-    if (r := _auth(request)):
+    if (r := await _auth(request)):
         return r
 
     result = await db.execute(
@@ -120,7 +118,7 @@ h2.section{{font-size:.75rem;font-weight:700;letter-spacing:.1em;text-transform:
 
 @router.get("/admin", response_class=HTMLResponse)
 async def admin(request: Request, db: AsyncSession = Depends(get_db)):
-    if (r := _auth(request)):
+    if (r := await _auth(request)):
         return r
 
     result = await db.execute(
@@ -304,7 +302,7 @@ pollProgress().then(() => {{
 
 @router.get("/{slug}", response_class=HTMLResponse)
 async def manufacturer_page(slug: str, request: Request, db: AsyncSession = Depends(get_db)):
-    if (r := _auth(request)):
+    if (r := await _auth(request)):
         return r
 
     result = await db.execute(

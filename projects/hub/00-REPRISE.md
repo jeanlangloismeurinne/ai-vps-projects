@@ -2,7 +2,7 @@
 id: reprise-hub-pilotage
 status: prompt-de-reprise
 created: 2026-09-04
-updated: 2026-09-05
+updated: 2026-11-29
 project: hub
 role: >
   Prompt de reprise du chantier « système de pilotage v3 ». Périmètre TRANSVERSE : code dans
@@ -111,7 +111,39 @@ sert du système sans l'avoir écrit) :
 
 ---
 
+## 3bis. Comptes multi-utilisateurs (livré et déployé le 2026-11-29)
+
+Le hub est le **gardien unique des identités et des droits**. Comptes en SQLite sur le volume
+`hub-data` (`/data/hub-users.db`, `app/users.py`, scrypt) ; catalogue des outils et décision dans
+**`app/access.py`** (seul endroit où l'on dit qui entre où) ; administration `/admin/users`,
+changement de mot de passe `/account`.
+
+- Admin = `jeanlm` (semé depuis `WEB_USERNAME`/`WEB_PASSWORD` au 1er démarrage ; ensuite la base
+  fait foi). Compte `plm` : `portfolio-nasdaq` en **lecture seule** (décision utilisateur : lecture
+  seule tant que les applis filles n'ont pas leurs propres comptes).
+- Deux niveaux par outil : `read` (GET/HEAD/OPTIONS) et `write` (le reste). Droits relus à chaque
+  requête ; changer un mot de passe / désactiver / « déconnecter partout » incrémente
+  `session_version` (inscrite dans le cookie) → anciens cookies morts. Ancien cookie (identifiant
+  seul) = version 0.
+- Applis filles : portfolio (forwardAuth `pfauth` sur front **et** `/api`, placé avant
+  `pfapistrip`) et explorer passent par Traefik ; assistant-ia et ev-prices appellent
+  `homepage:8000/auth/verify` eux-mêmes (routes publiques Slack/webhooks inchangées). Pages
+  internes du hub (tickets, pilotage, newsletter, Gmail, comptes) : admin seul.
+- Mot de passe admin perdu : `docker exec -it homepage python -m app.users set-password jeanlm`.
+- Checks : `check_utilisateurs.py` (lancement dans l'en-tête), négatif
+  `python3 projects/hub/checks/mutations_utilisateurs.py` → 11/11.
+
 ## 4. Reste à faire / dettes ouvertes
+
+- **ev-prices** : correctif d'accès committé mais **non déployé** — l'appli n'a plus de conteneur
+  (503 constaté avant ce lot). Au redémarrage, son `_auth` interroge le hub.
+- **Portfolio, navigation de `plm`** : la barre V1 affiche des liens (Portefeuille, Admin…) qu'il ne
+  peut pas ouvrir ; Next.js charge la coquille de la page côté client, mais toutes ses données
+  sont refusées (403). Cosmétique — à masquer quand portfolio aura ses propres comptes.
+- **Bank Review et KB** gardent leur login propre (le droit `bank` n'affiche que la carte).
+- `check_frontmatter_preserved` / `check_reprise_inscription` sont **rouges pour des causes
+  extérieures au hub** (YAML invalide dans des roadmaps archivées de portfolio-tracker, fichier
+  `roadmap/provenance-cards/00-REPRISE.md` absent) — constaté le 2026-11-29, non traité.
 
 - **Pages Gmail déployées le 2026-11-01** (`/newsletter/gmail`, CSRF + verrou de login) : conteneur `homepage` sain, code vérifié par `docker exec … grep`. Le pilotage reste inerte tant que `GMAIL_SCRIPT_URL` est vide côté newsletter-summary (voir son `00-REPRISE.md`).
 - ⚠️ **Écriture concurrente dans le dépôt** — deux commits (`dd3aa1b`, `0cd7752`) sont apparus
