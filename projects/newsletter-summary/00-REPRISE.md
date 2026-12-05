@@ -1,6 +1,6 @@
 ---
 project: newsletter-summary
-updated: 2026-10-14
+updated: 2026-12-05
 role: >
   Prompt de reprise du moteur de résumé de mails. État : en production ; la newsletter (8h) et les alias
   à la demande (`summary@…`) passent par un moteur unique. Aucun chantier en cours — un 360° est proposé.
@@ -44,6 +44,14 @@ Spec et docs : `docs/gmail-forward/` (`SPEC.md`, `TUTORIEL.md`, `CONSTATS.md`, `
   (chemin `portfolio-tracker/roadmap/provenance-cards/00-REPRISE.md` disparu depuis la réorganisation du 2026-09-13).
 
 ## Reste à faire / dettes ouvertes
+
+- **2026-12-05 — version texte tronquée + plancher de matière (livré, déployé, commit 95844a9)** : general@payloadspace
+  envoie un text/plain réduit à « * ARTICLES * Unsubscribe » ; la concordance texte→HTML du 21/11 le laissait passer
+  (2 mots, tous dans le HTML) et le modèle **inventait** une revue de presse (mails 551 et 587, seuls touchés sur 551).
+  Garde inverse (texte ≥ 0,2 du vocabulaire HTML), URLs exclues du vocabulaire, et **pas d'appel modèle sous
+  10 mots distincts** (la consigne « n'invente rien » ajoutée au prompt n'a pas suffi contre DeepInfra). Suite 10/10,
+  mutations 67/67. 551 et 587 remis en `new` → **à vérifier le 2026-12-06** : digest veille+spatial de 8h avec
+  « A million dreams » et « Frequent flyer » résumés sur Payload (Varda, Space Force…), statut `summarized`.
 
 - **2026-11-21 — version texte figée (livré, déployé, rattrapé)** : Payload (routeur Omeda) envoie un text/plain figé sur
   un vieux numéro ; `_to_plain` résume désormais le HTML quand le texte en reprend < 50 % du vocabulaire (sains ≥ 0,69,
