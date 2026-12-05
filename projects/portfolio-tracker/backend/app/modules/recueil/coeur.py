@@ -49,6 +49,7 @@ from .contrat import (
     Qualification,
     Recueil,
     Reponse,
+    Suivi,
     VueTravaux,
 )
 
@@ -421,6 +422,48 @@ async def ranger_envoi(depot: Depot, envoi: Envoi) -> None:
         await depot.marquer_source(source, {"declare": asdict(dep)})
 
 
+def _declarer(demandes: Sequence[Demande], vue: VueTravaux, envoi: Envoi) -> Depense:
+    """La dépense de collecte de ces demandes que le chef de dossier ne connaît pas encore : notée dans
+    l'envoi (rangée avec l'état du dossier), rendue pour être déclarée par le pas. Détenteur unique :
+    le pas de collecte et le suivi des demandes au fil du dossier déclarent par ici."""
+    nouvelle = Depense()
+    for d in demandes:
+        t = vue.travaux.get(d.cle)
+        if t is None:
+            continue
+        dep, decl = Depense(**t.get("depense", {})), Depense(**t.get("declare", {}))
+        if dep == decl:
+            continue
+        nouvelle = nouvelle.plus(Depense(max(0.0, dep.modeles_usd - decl.modeles_usd),
+                                         max(0.0, dep.web_usd - decl.web_usd)))
+        envoi.declare[d.cle] = dep
+    return nouvelle
+
+
+def suivre_demandes(demandes: Sequence[Demande], vue: VueTravaux, envoi: Envoi, *,
+                    relancer_echouees: bool) -> Suivi:
+    for d in demandes:
+        valider(d)
+    uniques = list(dict.fromkeys(demandes))
+    lancees, attendues, echouees, indisponibles, actes = [], [], [], [], []
+    for d in uniques:
+        t = vue.travaux.get(d.cle)
+        if t is None or (t["statut"] == ECHOUEE and relancer_echouees):
+            lancees.append(d)
+        elif t["statut"] == ECHOUEE:
+            echouees.append((d, str(t.get("motif") or "")))
+        elif t["statut"] != REPONDUE:
+            attendues.append(d)
+        elif t.get("acte_attendu"):
+            actes.append(str(t["acte_attendu"]))
+        elif t.get("indisponible"):
+            indisponibles.append((d, str(t["indisponible"])))
+    envoi.a_lancer.extend(x for x in lancees if x not in envoi.a_lancer)
+    return Suivi(lancees=tuple(lancees), attendues=tuple(attendues), echouees=tuple(echouees),
+                 indisponibles=tuple(indisponibles), actes=tuple(actes),
+                 depense=_declarer(uniques, vue, envoi))
+
+
 def pas_collecte(nom: str, demandes: Sequence[Demande], vue: VueTravaux, envoi: Envoi, *,
                  apres: tuple[str, ...] = (), cout_estime_usd: float = 0.0) -> Pas:
     for d in demandes:
@@ -448,16 +491,7 @@ def pas_collecte(nom: str, demandes: Sequence[Demande], vue: VueTravaux, envoi: 
         return suivre(ctx)
 
     def suivre(ctx: Contexte) -> Resultat:
-        nouvelle = Depense()
-        for d in demandes:
-            t = travail(d)
-            if t is None:
-                continue
-            dep, decl = Depense(**t.get("depense", {})), Depense(**t.get("declare", {}))
-            if dep != decl:
-                nouvelle = nouvelle.plus(Depense(max(0.0, dep.modeles_usd - decl.modeles_usd),
-                                                 max(0.0, dep.web_usd - decl.web_usd)))
-                envoi.declare[d.cle] = dep
+        nouvelle = _declarer(demandes, vue, envoi)
         etats = [(d, travail(d)) for d in demandes]
         echouees = [(d, t) for d, t in etats if t is not None and t["statut"] == ECHOUEE]
         if echouees:

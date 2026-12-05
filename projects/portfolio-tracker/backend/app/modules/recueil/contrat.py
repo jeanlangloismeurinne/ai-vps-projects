@@ -14,7 +14,8 @@ Ce fichier est le SEUL que le reste du système a le droit d'importer. Il porte 
     lit : `lire_recueil` ; le contenu brut d'un document se lit par `lire_contenu` ;
   · les gestes : `collecter` (une demande), `traiter_les_travaux` (la tâche de fond qui répond aux
     demandes lancées), `evaluer_les_sources_rencontrees` ;
-  · le pas déclaré au chef de dossier (`pas_collecte`) et ce qu'il laisse à ranger (`Envoi`).
+  · le pas déclaré au chef de dossier (`pas_collecte`) et ce qu'il laisse à ranger (`Envoi`) ;
+  · le suivi des demandes qu'un module fait au fil du dossier (`suivre_demandes`, `Suivi`).
 
 Rien ici ne connaît un formulaire, un registre, une société ni un pays : le genre de document est
 traduit par l'adaptateur qui sait où le chercher (`adaptateurs/`, avec son propre référentiel).
@@ -370,6 +371,30 @@ def pas_collecte(nom: str, demandes: Sequence[Demande], vue: VueTravaux, envoi: 
     réserve dit lesquelles et pourquoi). Chaque passage déclare la dépense de collecte nouvelle."""
     from . import coeur
     return coeur.pas_collecte(nom, demandes, vue, envoi, apres=apres, cout_estime_usd=cout_estime_usd)
+
+
+@dataclass(frozen=True)
+class Suivi:
+    """Où en sont des demandes faites AU FIL du dossier par un module consommateur (M3 §2, 1 bis) :
+    celles mises dans l'envoi à ce passage, celles qui attendent leur réponse, celles en échec, celles
+    auxquelles rien n'a répondu (avec la raison), les actes qui vous reviennent, et la dépense de
+    collecte nouvelle, déclarée dans l'envoi. Le module qui demande en fait l'issue de SON pas."""
+    lancees: tuple[Demande, ...] = ()
+    attendues: tuple[Demande, ...] = ()
+    echouees: tuple[tuple[Demande, str], ...] = ()
+    indisponibles: tuple[tuple[Demande, str], ...] = ()
+    actes: tuple[str, ...] = ()
+    depense: Depense = field(default_factory=Depense)
+
+
+def suivre_demandes(demandes: Sequence[Demande], vue: VueTravaux, envoi: Envoi, *,
+                    relancer_echouees: bool) -> Suivi:
+    """Le suivi de demandes faites au fil du dossier : une demande jamais lancée l'est (dans `envoi`) ;
+    une demande en échec l'est de nouveau si `relancer_echouees` (l'exécution du pas ; son suivi, non :
+    l'échec remonte, et le chef de dossier relance le pas une fois) ; une même demande (même clé)
+    n'est jamais collectée deux fois. Pur : le pas n'écrit rien, l'appelant range l'envoi."""
+    from . import coeur
+    return coeur.suivre_demandes(demandes, vue, envoi, relancer_echouees=relancer_echouees)
 
 
 def pas_evaluation(nom: str, emetteur: str, vue: VueTravaux, envoi: Envoi, *, apres: tuple[str, ...] = (),

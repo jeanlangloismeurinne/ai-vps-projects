@@ -38,7 +38,11 @@ ne reste jamais muet.
 service ; sans clef de recherche, rien de payant et le passage le dit). Une seule instance à la fois.
 
 **Le parcours** (`coeur.parcours`) : fiche → collecte des besoins → suivi de l'évaluation des sources
-(après la collecte) → mise en lecture (après la collecte). Chaque module accepté y ajoutera son pas.
+(après la collecte) → mise en lecture (après la collecte) → comptes (M4, après la collecte ; lot 4,
+2026-12-05). Chaque module accepté y ajoutera son pas. **Les comptes s'établissent au passage** (étape 3 bis,
+gratuite, même en pause) tant que leur pas n'est pas fait : `comptes.vue_comptes` lit le recueil, et ce que
+les comptes demandent au fil du dossier part dans l'envoi rangé avec l'état (étape 4). Les comptes ne sont
+pas relus (`lecture_humaine.comptes` = false) tant qu'ils ne sont pas à l'écran (lot 5 de M4).
 
 **Les besoins** (M3 §2) : chaque module consommateur les déclare dans son référentiel et les rend par
 son contrat ; `coeur.rassembler` en fait les demandes (le même genre une fois ; genre inconnu, champ
@@ -98,8 +102,8 @@ négatif : `checks/negatif_connaissance_persist.sh`.
 - **Le libellé de l'acte** de relecture est celui, générique, du chef de dossier (« relire la sortie
   du module « recueil » ») : à dire en mots de gérant à l'écran (« valider les documents trouvés ou
   introuvables »).
-- **Un dossier terminé** ne repart pas quand le parcours s'allonge (un module accepté de plus) : à
-  traiter avec le premier module qui ajoutera un pas (M4).
+- ~~Un dossier terminé ne repart pas quand le parcours s'allonge~~ : traité le 2026-12-05 avec M4 (le chef
+  de dossier reprend un dossier terminé pour ses seuls pas nouveaux).
 - **L'évaluation des sources** se paie dès que la collecte a rencontré une source, avant que son pas
   soit lancé ; sa dépense est déclarée au dossier quand le pas la suit (bornée : une évaluation par
   source).

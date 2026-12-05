@@ -8,6 +8,7 @@ Un passage, dans cet ordre (M3 §2 ; arbitrages du 2026-11-21) :
        · répondre aux demandes de collecte lancées pour CE dossier (M2) ;
        · faire juger les sources inconnues rencontrées pour CE dossier (M2 → M1) ;
   3. LIRE — mettre en lecture les documents arrivés (M3, code sans modèle, gratuit : même en pause) ;
+     puis ÉTABLIR LES COMPTES (M4, gratuit) tant que leur pas n'est pas fait ;
   4. AVANCER ET RANGER, dans UNE transaction : l'état du dossier (chef de dossier) et ce que ses pas
      ont décidé (les demandes à lancer, la dépense déclarée) sont rangés ensemble ou pas du tout.
 
@@ -90,16 +91,18 @@ def rassembler(besoins: Mapping[str, Sequence[Mapping[str, Any]]], dossier: str)
 # ── Le parcours ──────────────────────────────────────────────────────────────────────────────
 
 def parcours(dossier: str, *, fiche: Any, demandes: Sequence[R.Demande], vue_recueil: R.VueTravaux,
-             vue_lecture: K.VueLecture, envoi: R.Envoi) -> list[CD.Pas]:
+             vue_lecture: K.VueLecture, envoi: R.Envoi,
+             vue_comptes: COMPTES.VueComptes | None = None) -> list[CD.Pas]:
     """Le parcours d'un dossier aujourd'hui : la fiche, la collecte des besoins, le suivi de
-    l'évaluation des sources qu'elle rencontre, la mise en lecture. Chaque module accepté y ajoutera
-    son pas."""
+    l'évaluation des sources qu'elle rencontre, la mise en lecture, les comptes (M4, qui demandent au
+    fil du dossier ce qui leur manque). Chaque module accepté y ajoutera son pas."""
     noms = referentiel()["pas"]
     return [
         E.pas_fiche(fiche),
         R.pas_collecte(noms["collecte"], list(demandes), vue_recueil, envoi),
         R.pas_evaluation(noms["evaluation"], dossier, vue_recueil, envoi, apres=(noms["collecte"],)),
         K.pas_lecture(noms["lecture"], vue_lecture, apres=(noms["collecte"],)),
+        COMPTES.pas_comptes(noms["comptes"], dossier, vue_comptes, vue_recueil, envoi, apres=(noms["collecte"],)),
     ]
 
 
@@ -169,6 +172,15 @@ async def _passer(monde: Monde, dossier: str, *, le: str) -> Passage:
     except Exception as exc:  # noqa: BLE001
         pannes.append(f"mise en lecture : {type(exc).__name__}: {exc}")
 
+    # 3 bis. Établir les comptes (gratuit, même en pause) tant que leur pas n'est pas fait : ce qu'ils
+    # font demander dépend de ce qui vient d'arriver.
+    vue_comptes = None
+    try:
+        if referentiel()["pas"]["comptes"] not in (await _peek(monde, dossier)).faits:
+            vue_comptes = await COMPTES.vue_comptes(monde.recueil, dossier)
+    except Exception as exc:  # noqa: BLE001
+        pannes.append(f"comptes : {type(exc).__name__}: {exc}")
+
     # 4. Avancer et ranger, ensemble ou pas du tout.
     avant = apres = None
     try:
@@ -182,7 +194,7 @@ async def _passer(monde: Monde, dossier: str, *, le: str) -> Passage:
                            vue_recueil=await R.vue_travaux(monde.recueil, dossier),
                            vue_lecture=await K.vue_lecture(monde.connaissance, recueil_depot=monde.recueil,
                                                           emetteur=dossier),
-                           envoi=envoi)
+                           envoi=envoi, vue_comptes=vue_comptes)
             apres = CD.avancer(avant, pas, lecture_humaine=referentiel()["lecture_humaine"])
             depot.ranger(dossier, apres.vers_dict())
             await R.ranger_envoi(monde.recueil, envoi)

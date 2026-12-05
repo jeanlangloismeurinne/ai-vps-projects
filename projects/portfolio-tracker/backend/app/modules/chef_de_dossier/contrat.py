@@ -90,11 +90,14 @@ class Depense:
 class Resultat:
     """Ce qu'un pas rend au chef de dossier. `motif` est obligatoire dès que l'issue n'est pas
     « fait » : un manque se nomme avec sa cause. `acte` nomme l'acte attendu de vous quand le pas
-    ne peut pas continuer seul."""
+    ne peut pas continuer seul. `nouveau` : un pas suivi qui reste « en cours » mais a lancé quelque
+    chose de plus en route (une demande au fil du dossier, M4 lot 4) — journalisé, alors qu'un suivi
+    sans nouveauté n'écrit rien."""
     issue: str
     depense: Depense = field(default_factory=Depense)
     motif: str = ""
     acte: str = ""
+    nouveau: bool = False
 
     def __post_init__(self) -> None:
         if self.issue not in ISSUES:

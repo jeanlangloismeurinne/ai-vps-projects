@@ -154,7 +154,7 @@ def _appliquer(etat: EtatDossier, pas: Pas, rendu: Resultat, *, suivi: bool) -> 
     etat = _ajouter_depense(etat, pas.nom, rendu.depense)
     deja_en_cours = any(n == pas.nom for n, _ in etat.en_cours)
     if rendu.issue == EN_COURS:
-        if suivi and deja_en_cours and rendu.depense.total_usd == 0:
+        if suivi and deja_en_cours and rendu.depense.total_usd == 0 and not rendu.nouveau:
             return etat  # toujours en cours, rien de neuf : pas une ligne de journal par passage
         etat = _journal(etat, pas.nom, EN_COURS, rendu.depense, rendu.motif)
         en_cours = _sans(etat.en_cours, pas.nom) + ((pas.nom, rendu.motif),)
@@ -239,11 +239,17 @@ def avancer(etat: EtatDossier, parcours: Sequence[Pas], *, palier_usd: float = P
     s'arrête que lorsque plus rien ne peut avancer, et l'arrêt dit tout ce qui est attendu.
 
     Une pause de dépense et un parcours terminé ne se lèvent que par un geste : sur eux, rien ne se
-    fait. Les autres arrêts se recalculent à chaque passage (un travail en cours a pu aboutir) ; si
+    fait — sauf un parcours terminé qui s'est allongé depuis : il reprend pour ses pas nouveaux. Les autres arrêts se recalculent à chaque passage (un travail en cours a pu aboutir) ; si
     rien n'a bougé, l'état rendu est exactement celui reçu."""
     verifier_parcours(parcours)
     if palier_usd <= 0:
         raise ValueError("le palier de dépense est strictement positif")
+    if (etat.arret is not None and etat.arret.motif == ARRET_PARCOURS_TERMINE
+            and any(p.nom not in etat.faits for p in parcours)):
+        # Le parcours s'est allongé (un module accepté de plus) : le dossier terminé reprend pour les
+        # seuls pas nouveaux ; ce qui est fait reste fait (M4 lot 4, 2026-12-05).
+        nouveaux = [p.nom for p in parcours if p.nom not in etat.faits]
+        etat = replace(_journal(etat, "", "parcours_allonge", detail=", ".join(nouveaux)), arret=None)
     if etat.arret is not None and etat.arret.motif in (ARRET_PAUSE_DEPENSE, ARRET_PARCOURS_TERMINE):
         return etat
     recu = etat

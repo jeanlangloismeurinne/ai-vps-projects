@@ -1,5 +1,5 @@
 {
-  "version": "1.1.0",
+  "version": "1.2.0",
   "genres": {
     "derniers_comptes_annuels": {
       "libelle": "Les derniers comptes annuels audités publiés par la société.",
@@ -33,6 +33,11 @@
     },
     "donnees_detaillees_du_rapport": {
       "libelle": "Les données détaillées des rapports périodiques publiés depuis une date (faits avec leurs axes, arbres de calcul de la société), rendues brutes ; leur lecture n'est pas la collecte.",
+      "nature": "mesure",
+      "etendue": "depuis"
+    },
+    "donnees_detaillees_des_rapports_annuels": {
+      "libelle": "Les données détaillées des seuls rapports annuels publiés depuis une date (mêmes fichiers que les rapports périodiques) : ce qu'on demande pour remonter aux exercices antérieurs sans reprendre chaque trimestre (M4, demandes au fil du dossier).",
       "nature": "mesure",
       "etendue": "depuis"
     },

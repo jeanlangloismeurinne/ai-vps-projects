@@ -358,7 +358,8 @@ def main() -> int:
                                  emetteurs_depot=ed, outils=out, le=JOUR)
         return rendus, sans
     rendus, sans = run(s_b2(), n=2)
-    b.check(len(rendus) == 8, "[B2] tous les genres du référentiel ont été demandés")
+    b.check(len(rendus) == len(json.loads((MODULE / "referentiel.json").read_text(encoding="utf-8"))["genres"]) >= 9,
+            "[B2] tous les genres du référentiel ont été demandés")
     b.check(all(r.documents or (r.indisponibilite and r.indisponibilite.raison and r.indisponibilite.essais)
                 for r in rendus.values()),
             "[B2] sans numéro au registre ni cotation : chaque genre rend des documents ou une indisponibilité nommée")

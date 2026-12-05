@@ -56,7 +56,9 @@ INCONNUE = "miroir-inconnu.example"
 
 RAPPORT = (b"<html><body><p>Fictive Etude Corp annual report.</p>"
            b"<table><tr><td>Total revenue</td><td>$</td><td>2,468</td></tr></table></body></html>")
-DONNEES = b'{"facts": {"Revenue": [{"val": 2468}]}}'
+# Au format réel des données structurées (vocabulaire → concept → unités → points ; M4 lot 4 les lit).
+DONNEES = (b'{"facts": {"us-gaap": {"Revenues": {"units": {"USD": [{"val": 2468, "end": "2025-12-31", '
+           b'"fp": "FY", "form": "10-K", "filed": "2026-02-26", "accn": "x"}]}}}}, "entityName": "')
 
 
 class Bilan2(Bilan):
@@ -99,7 +101,7 @@ class Simule:
                        trouve(f"https://{INCONNUE}/{d.emetteur}/rapport.htm",
                               RAPPORT + b"copie" + d.emetteur.encode(), "text/html")]
         else:
-            trouves = [trouve(f"https://{site}/donnees.json", DONNEES + d.emetteur.encode(), "application/json")]
+            trouves = [trouve(f"https://{site}/donnees.json", DONNEES + d.emetteur.encode() + b'"}', "application/json")]
         return AD.Trouvaille(trouves=trouves, depense=CD.Depense(web_usd=self.cout_web))
 
 
@@ -287,8 +289,8 @@ def main() -> int:
             f"{actes}")
     fin = etats[-1] if etats else None
     b.check(fin and fin.arret and fin.arret.motif == CD.ARRET_PARCOURS_TERMINE
-            and {"fiche_emetteur", "collecte", "evaluation_des_sources", "lecture"} <= set(fin.faits),
-            "[K10] sans autre geste, le dossier va au bout (collecte, évaluation des sources, lecture)",
+            and {"fiche_emetteur", "collecte", "evaluation_des_sources", "lecture", "comptes"} <= set(fin.faits),
+            "[K10] sans autre geste, le dossier va au bout (collecte, évaluation des sources, lecture, comptes)",
             f"{fin and (fin.faits, fin.arret)}")
     b.check(ev and ev.appels == [INCONNUE],
             "[K10] la source inconnue rencontrée est jugée une fois", f"{ev and ev.appels}")

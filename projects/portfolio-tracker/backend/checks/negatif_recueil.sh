@@ -74,10 +74,10 @@ mutations=(
 "$C¦        if t[\"statut\"] != LANCEE:¦        if t[\"statut\"] == ECHOUEE:¦[B8] la reprise ne recollecte pas"
 # [B8] un échec d'infrastructure est avalé comme une réponse.
 "$C¦            return Resultat(issue=ECHEC, depense=nouvelle, motif=f\"collecte de « {d.genre} » en échec : {t['motif']}\")¦            return Resultat(issue=EN_COURS, depense=nouvelle, motif=\"x\")¦[B8] deux échecs de suite arrêtent le dossier"
-# [B9] la dépense de la collecte n'est jamais déclarée.
-"$C¦                envoi.declare[d.cle] = dep¦                pass¦[B9] une dépense déclarée ne l'est qu'une fois"
+# [B9] la dépense de la collecte n'est jamais déclarée (chez `_declarer`, détenteur unique depuis le 2026-12-05).
+"$C¦        envoi.declare[d.cle] = dep¦        pass¦[B9] une dépense déclarée ne l'est qu'une fois"
 # [B9] la dépense déclarée n'est pas retenue : elle est redéclarée à chaque passage.
-"$C¦            if dep != decl:¦            if True:\n                decl = Depense()¦[B9]"
+"$C¦        if dep == decl:¦        decl = Depense()\n        if dep == decl:¦[B9]"
 # [B9] l'évaluateur n'est pas compté au travail qui a rencontré la source.
 "$C¦                envoi.declare_sources[src] = dep¦                pass¦[B9] la dépense de l'évaluateur, une fois déclarée, est notée"
 # [B9] l'évaluation des sources retient le dossier : la collecte n'est « faite » qu'après le jugement.

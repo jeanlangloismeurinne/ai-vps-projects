@@ -78,6 +78,13 @@ modèle le juge, et s'il le déclare aperçu, la recherche n'est pas repayée. M
   jugement des sources inconnues sans retenir personne, et déclare ce que l'évaluateur a coûté. Les
   pas n'écrivent rien : ce qu'ils décident part dans un `Envoi` que l'appelant range dans la même
   transaction que l'état du dossier.
+- **Les demandes au fil du dossier** (M3 §2, 1 bis ; construit avec M4 lot 4, 2026-12-05) : un module
+  consommateur qui demande en travaillant suit ses demandes par `suivre_demandes` (détenteur unique :
+  une demande jamais lancée l'est, une même clé n'est collectée qu'une fois, une demande en échec n'est
+  relancée qu'à l'exécution de son pas ; la dépense se déclare par le même `_declarer` que `pas_collecte`).
+  Le module fait l'issue de SON pas. Genre ajouté en donnée (référentiel 1.2.0, `registre_sec.json` 1.2.0) :
+  `donnees_detaillees_des_rapports_annuels` (les seuls rapports annuels, pour remonter aux exercices
+  antérieurs sans reprendre chaque trimestre). Preuve : `check_comptes_dossier.py` [P] [B].
 
 ## Invariant → assert garant
 

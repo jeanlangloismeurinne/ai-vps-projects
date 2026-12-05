@@ -32,7 +32,7 @@ from . import participations as PT
 from . import segments as SG
 from .contrat import (
     AUTEUR_SYSTEME, FAMILLE_SANS_GABARIT, RECONSTITUES, SANS_DONNEES, VERSION_CONTRAT, Bouclage, Case,
-    Classement, Comptes, Famille, Manque, Participation, Periode, ReferentielInvalide,
+    Classement, Comptes, DemandeAuFil, Famille, Manque, Participation, Periode, ReferentielInvalide,
 )
 from .rapport_detaille import Rapport, RapportIllisible, lire_rapport
 
@@ -207,8 +207,8 @@ def _manques_des_comptes(socle: SC.SocleComptes, refus: list[str]) -> list[Manqu
         if p.nature == "douze_mois":
             c = socle.cellules.get((LIGNE_ANCRE_EXERCICES, p.id))
             if c is None or c.valeur is None:
-                manques.append(m("douze_mois", f"{p.libelle} : l'identité exercice + cumul − cumul "
-                                               "comparable n'a pas tous ses termes"))
+                manques.append(replace(m("douze_mois", f"{p.libelle} : l'identité exercice + cumul − cumul "
+                                                       "comparable n'a pas tous ses termes"), periodes=(p.fin,)))
     if not any(p.cadrage == "instant" for p in socle.periodes):
         manques.append(m("dernier_bilan", "; ".join(r for r in refus if "actif" in r) or "aucun bilan"))
     return manques
@@ -279,7 +279,7 @@ def _titres(socle: SC.SocleComptes, gabarit: SC.Gabarit, rapports: list[Rapport]
                   "plus bas) ; un ratio qui mêle ces bilans et des bilans lus n'est pas homogène") if non_lus else ""
         manques.append(Manque("titres_non_lus", lib["titres_non_lus"]["libelle"],
                               "; ".join(x for x in [detail] + [f"illisible : {i}" for i in illisibles] if x),
-                              lib["titres_non_lus"]["genre"] or ""))
+                              lib["titres_non_lus"]["genre"] or "", periodes=tuple(non_lus)))
     douteux = [x for x in rels_tous if x.decision in (PT.NON_LOCALISE, PT.NON_RAPPROCHE, PT.REFUSE,
                                                        PT.RANGE_AILLEURS)]
     if douteux:
@@ -351,6 +351,74 @@ def _manques_de_ventilation(v, illisibles: list[str]) -> list[Manque]:
               if r.niveau == SG.TOTAL and r.ligne == SG.LIGNE_QUI_BOUCLE and r.statut == SG.NON_VENTILE]
     invariants = [r for r in v.refus if r not in illisibles]
     return [m("ventilation_non_raccordee", "; ".join(ecarts + invariants))] if ecarts or invariants else []
+
+
+# ── Les demandes au fil du dossier (lot 4, C8 ; M3 §2, 1 bis) ───────────────────────────────────
+
+# Les conditions d'une règle de demande (vocabulaire du référentiel, section `demandes_au_fil_du_dossier`).
+QUAND_PERIODES_INTERMEDIAIRES = "periodes_intermediaires"     # des cases viennent de comptes intermédiaires
+QUAND_MANQUE_DEPUIS_LA_CLOTURE = "manque_depuis_la_cloture"   # un manque touche la clôture ou après
+QUAND_MANQUE_AVANT_LA_CLOTURE = "manque_avant_la_cloture"     # ne reste qu'un manque d'avant la clôture
+_QUANDS = (QUAND_PERIODES_INTERMEDIAIRES, QUAND_MANQUE_DEPUIS_LA_CLOTURE, QUAND_MANQUE_AVANT_LA_CLOTURE)
+
+
+def _cloture(comptes: Comptes) -> str:
+    """La date d'où M4 compte « depuis la clôture » : la fin du dernier exercice reconstitué ; sans
+    exercice, la plus ancienne des périodes intermédiaires (le dernier bilan d'une société récemment
+    introduite) ; sans rien, ""."""
+    exercices = [p.fin for p in comptes.periodes if p.nature == "exercice"]
+    if exercices:
+        return max(exercices)
+    inter = [p.fin for p in comptes.periodes if p.nature in _natures_intermediaires()]
+    return min(inter) if inter else ""
+
+
+def _natures_intermediaires() -> tuple[str, ...]:
+    return tuple(referentiel()["demandes_au_fil_du_dossier"]["natures_intermediaires"])
+
+
+def demandes_au_fil(comptes: Comptes) -> tuple[DemandeAuFil, ...]:
+    """Ce que M4 demande à la collecte, au vu de ce qu'il a pu établir : on remonte jusqu'à ce qui est
+    nécessaire, pas plus (M3 §2, 1 bis). Pur, sans modèle : chaque règle du référentiel lit les
+    périodes reconstituées et les manques datés. Le plus récent d'abord : les rapports d'avant la
+    clôture ne sont demandés qu'une fois ceux d'après lus (le manque qui reste dit ce qui manque
+    vraiment). Une même (genre, date) n'est demandée qu'une fois, ses motifs réunis."""
+    section = referentiel()["demandes_au_fil_du_dossier"]
+    connus = set(referentiel()["manques"])
+    for regle in section["regles"]:
+        if (regle.get("quand") not in _QUANDS or not str(regle.get("genre", "")).strip()
+                or not str(regle.get("id", "")).strip() or not set(regle.get("manques", ())) <= connus
+                or (regle["quand"] != QUAND_PERIODES_INTERMEDIAIRES and not regle.get("manques"))):
+            raise ReferentielInvalide(f"règle de demande au fil du dossier mal formée : {regle}")
+    cloture = _cloture(comptes)
+    if not cloture:
+        return ()
+    rendues: dict[tuple[str, str], DemandeAuFil] = {}
+
+    def ajouter(regle: Mapping[str, Any], depuis: str, motif: str) -> None:
+        cle = (regle["genre"], depuis)
+        if cle in rendues:
+            avant = rendues[cle]
+            rendues[cle] = replace(avant, regles=tuple(dict.fromkeys(avant.regles + (regle["id"],))),
+                                   motif=f"{avant.motif} ; {motif}")
+        else:
+            rendues[cle] = DemandeAuFil(regle["genre"], depuis, (regle["id"],), motif)
+
+    for regle in tuple(section["regles"]):
+        if regle["quand"] == QUAND_PERIODES_INTERMEDIAIRES:
+            inter = sorted(p.fin for p in comptes.periodes if p.nature in _natures_intermediaires())
+            if inter:
+                ajouter(regle, cloture, f"{regle['motif']} ({', '.join(dict.fromkeys(inter))})")
+            continue
+        vises = [m for m in comptes.manques if m.objet in regle["manques"]]
+        for m in vises:
+            apres = [d for d in m.periodes if d >= cloture]
+            avant = [d for d in m.periodes if d < cloture]
+            if regle["quand"] == QUAND_MANQUE_DEPUIS_LA_CLOTURE and (apres or not m.periodes):
+                ajouter(regle, cloture, m.libelle + (f" ({', '.join(apres)})" if apres else ""))
+            elif regle["quand"] == QUAND_MANQUE_AVANT_LA_CLOTURE and avant and not apres:
+                ajouter(regle, min(avant), f"{m.libelle} ({', '.join(avant)})")
+    return tuple(rendues.values())
 
 
 # ── Les ratios maison, recalculés à la lecture ────────────────────────────────────────────────────

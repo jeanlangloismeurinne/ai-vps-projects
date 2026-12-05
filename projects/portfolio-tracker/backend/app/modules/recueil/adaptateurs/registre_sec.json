@@ -1,5 +1,5 @@
 {
-  "version": "1.1.0",
+  "version": "1.2.0",
   "_lisez_moi": "Référentiel de l'adaptateur « registre de la SEC » : le seul endroit où s'écrivent les noms de formulaires et les adresses du registre. Ajouter un genre ou un formulaire ne touche que ce fichier (B1).",
   "registre": "sec",
   "libelle": "registre de la SEC (États-Unis)",
@@ -124,6 +124,14 @@
         "20-F",
         "40-F",
         "10-Q"
+      ],
+      "lecture": "donnees_detaillees"
+    },
+    "donnees_detaillees_des_rapports_annuels": {
+      "formulaires": [
+        "10-K",
+        "20-F",
+        "40-F"
       ],
       "lecture": "donnees_detaillees"
     }

@@ -1,5 +1,5 @@
 {
-  "version": "1.3.0",
+  "version": "1.4.0",
   "_besoins_initiaux": "Ce que le module des comptes (M4) demande pour OUVRIR un dossier, dans le vocabulaire des genres de la collecte (M2). Arbitrage du 2026-11-21 : pour initialiser, le dernier rapport annuel et les données comptables structurées qui l'accompagnent ; le reste (trimestriels depuis la clôture, exercices antérieurs) sera demandé par M4 au fil de son travail, quand il saura ce qui lui manque. Un genre « depuis » une date porte son champ `depuis` (date ISO).",
   "besoins_initiaux": [
     {"genre": "derniers_comptes_annuels"},
@@ -98,5 +98,23 @@
     "titres_non_localises": {"libelle": "titres de participation dont l'emplacement au bilan n'a pas pu être lu ou séparé", "genre": null},
     "ventilation_non_lue": {"libelle": "ventilation publiée non relevée : pas de données détaillées du rapport", "genre": "donnees_detaillees_du_rapport"},
     "ventilation_non_raccordee": {"libelle": "ventilation du chiffre d'affaires qui ne retombe pas sur le total publié", "genre": null}
+  },
+  "_demandes_au_fil_du_dossier": "Ce que M4 demande à la collecte en travaillant (lot 4, C8 ; M3 §2, 1 bis : on remonte jusqu'à ce qui est nécessaire pour construire le modèle, pas plus). Chaque règle : un genre de la collecte, une condition (`quand`, vocabulaire du cœur) et, pour les conditions sur un manque, les manques qui la déclenchent. « La clôture » : la fin du dernier exercice reconstitué (sans exercice : la plus ancienne période intermédiaire). `periodes_intermediaires` : des cases viennent de comptes intermédiaires (douze derniers mois, dernier bilan) — leurs rapports sont demandés depuis la clôture, comme pièces. `manque_depuis_la_cloture` : un manque daté à la clôture ou après (ou sans date) — rapports détaillés depuis la clôture (le rapport annuel qui la suit couvre aussi le bilan d'avant). `manque_avant_la_cloture` : il ne reste qu'un manque d'avant la clôture (ceux d'après sont lus) — les seuls rapports annuels depuis la plus ancienne date manquante, sans reprendre chaque trimestre. Ce que fait un vrai fonds : l'analyste prend d'abord les trimestres depuis la clôture, puis remonte aux rapports annuels antérieurs pour les seuls bilans qui lui manquent.",
+  "demandes_au_fil_du_dossier": {
+    "natures_intermediaires": ["douze_mois", "dernier_bilan"],
+    "regles": [
+      {"id": "pieces_depuis_la_cloture", "genre": "comptes_intermediaires", "quand": "periodes_intermediaires",
+       "motif": "les douze derniers mois et le dernier bilan viennent des comptes intermédiaires publiés depuis la clôture"},
+      {"id": "rapports_depuis_la_cloture", "genre": "donnees_detaillees_du_rapport", "quand": "manque_depuis_la_cloture",
+       "manques": ["titres_non_lus", "ventilation_non_lue"]},
+      {"id": "rapports_annuels_anterieurs", "genre": "donnees_detaillees_des_rapports_annuels", "quand": "manque_avant_la_cloture",
+       "manques": ["titres_non_lus"]}
+    ]
+  },
+  "_entrees": "Ce que M4 lit dans le recueil de la collecte pour établir les comptes d'un dossier : le genre des données comptables structurées (le plus récent document fait foi) et les genres qui portent les données détaillées des rapports (un rapport = les pièces d'un même dépôt). `taxonomies` : les vocabulaires de concepts des données structurées que lit le gabarit (format lu par `adaptateurs/donnees_structurees.py`).",
+  "entrees": {
+    "donnees_structurees": "donnees_comptables_structurees",
+    "rapports_detailles": ["donnees_detaillees_du_rapport", "donnees_detaillees_des_rapports_annuels"],
+    "taxonomies": ["us-gaap"]
   }
 }

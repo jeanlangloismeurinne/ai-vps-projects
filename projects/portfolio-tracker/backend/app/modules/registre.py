@@ -70,8 +70,11 @@ MODULES: tuple[Module, ...] = (
         rend="Les comptes d'un émetteur au gabarit de sa famille de comptes (déterminée par le "
              "système, corrigeable) : chaque case avec son état et son origine, les bouclages, les "
              "reclassements appliqués, ce qui manque nommé ; les ratios maison recalculés à la "
-             "lecture ; et ses besoins initiaux de documents.",
+             "lecture ; ses besoins initiaux de documents, et ce qu'il demande au fil du dossier.",
         prefixe_tables="comptes_",
+        # Lot 4 (C8) : il déclare son pas au chef de dossier et demande à la collecte ce qui lui
+        # manque, par le vocabulaire de son contrat (charte, point 8 ; M3 §2, 1 bis).
+        lit=("chef_de_dossier", "recueil"),
         # Reprises derrière le contrat (tri de M4, 2026-11-28) : la reconstitution au gabarit et les
         # ratios maison (lot 1), le relevé de la ventilation, ses lecteurs purs, son contrat de
         # référentiel et le périmètre (lot 3) ; purs ; ils partent dans le module quand l'ancien

@@ -1,6 +1,6 @@
 ---
 id: m4-comptes-segments
-status: ouvert le 2026-11-28 — questions 1-3 tranchées ; lots 1 et 2 construits hors ligne le 2026-11-28, lot 3 le 2026-11-29 (§5) ; prochain pas : lot 4, demandes au fil du dossier
+status: ouvert le 2026-11-28 — questions 1-3 tranchées ; lots 1 et 2 construits hors ligne le 2026-11-28, lot 3 le 2026-11-29, lot 4 le 2026-12-05 (§5) ; prochain pas : lot 5, base + écran + passage réel
 created: 2026-11-28
 project: portfolio-tracker
 role: >
@@ -142,7 +142,7 @@ Tout est gratuit (données SEC, code).
 | 1 | Contrat 2.0.0, famille de comptes déterminée par le système, comptes au gabarit généraliste 2.0.0 (reconstitution reprise), exceptions (RVMD), ratios recalculés à la lecture, manques nommés avec leur genre | C1, C2 (fictive + fixtures NVDA/RVMD), C4, C9 (hors réel), exceptions de C9 bis, C10 (fictive) | **construit hors ligne le 2026-11-28** : `check_comptes.py` 56 ok, `negatif_comptes.sh` 29/29 |
 | 2 | Règle générale des titres de participation, lue dans l'arbre de calcul de l'instance détaillée du rapport ; le genre de document correspondant ajouté au référentiel de M2 | C9 bis | **construit hors ligne le 2026-11-28** : contrat 2.1.0, `check_comptes.py` 83 ok, `negatif_comptes.sh` 54/54 ; M2 genre `donnees_detaillees_du_rapport`, `check_recueil.py` 68 ok, `negatif_recueil.sh` 49/49 |
 | 3 | Ventilation et périmètre repris derrière le contrat ; deux découpages superposés | C5, C6, C7 | **construit hors ligne le 2026-11-29** : contrat 2.2.0, `check_comptes.py` 114 ok, `negatif_comptes.sh` 77/77 ; M2 : libellés et hiérarchie des membres ajoutés au genre `donnees_detaillees_du_rapport`, `check_recueil.py` 68 ok, `negatif_recueil.sh` 50/50 ; charte : `negatif_charte_modules.sh` 28/28 + 8 cas permis |
-| 4 | Demandes au fil du dossier, journal des demandes (option C), pas du chef de dossier | C8 | à faire |
+| 4 | Demandes au fil du dossier, journal des demandes (option C), pas du chef de dossier | C8 (fictive ; base et réel au lot 5) | **construit hors ligne le 2026-12-05** : contrat 2.3.0, `check_comptes_dossier.py` 33 ok, `negatif_comptes_dossier.sh` 28/28 ; M2 : genre `donnees_detaillees_des_rapports_annuels` + `suivre_demandes` ; chef de dossier : demande lancée en route journalisée, dossier terminé repris quand le parcours s'allonge ; `etude` : pas des comptes au parcours, comptes établis au passage |
 | 5 | Rangement en base (migration 066, préfixe `comptes_`), écran, passage réel NVDA, RVMD, SpaceX, contrôle par l'ancien système | C2 réel, C3, C10 réel, C11, C12 | à faire |
 
 **Constaté en construisant le lot 1 (2026-11-28)** — à reprendre au lot 2 :
@@ -191,4 +191,25 @@ Tout est gratuit (données SEC, code).
   chemins de reprise déclarés (exactement), gardés par [C4] — prouvé par deux cas du test négatif.
 - Le référentiel de ventilation de l'ancien système (`ventilation_publiee.yaml`) a désormais une copie
   dans M4 : tant que l'ancien enchaînement vit, un correctif se fait des deux côtés (dit dans les deux).
+
+**Constaté en construisant le lot 4 (2026-12-05)** :
+- **Ce que M4 demande, dans l'ordre** (règles en donnée, `referentiel.json` § `demandes_au_fil_du_dossier`) :
+  vague 1, dès que le dernier rapport annuel et les données structurées sont là — les comptes intermédiaires
+  et les données détaillées des rapports **depuis la clôture** (NVDA : depuis le 25/01/2026 ; une société
+  sans exercice, comme SpaceX : depuis son dernier bilan) ; vague 2, une fois les bilans d'après la clôture
+  lus — les **seuls rapports annuels** depuis le plus ancien bilan encore sans détail (fictif : depuis le
+  31/12/2020, cinq rapports annuels). Un genre de plus à la collecte (donnée) évite de reprendre chaque
+  trimestre de cinq ans. Sur la société fictive : vague 1 au 2ᵉ passage, vague 2 au 3ᵉ, comptes faits au 4ᵉ.
+- **Option C, première lecture** (fictive, NVDA et RVMD par la règle) : la vague 1 est la même à chaque
+  dossier qui a un exercice — c'est exactement le cas où l'option C (l'ajouter au besoin initial) épargne un
+  aller-retour. À trancher à la clôture de M4 sur les passages réels du lot 5.
+- La fixture « données structurées » du contrôle de l'étude n'était pas du JSON valide : invisible tant que
+  personne ne lisait le document ; M4 l'a refusée (panne nommée). Remplacée par la forme réelle.
+- Le chef de dossier n'écrivait rien quand un pas suivi restait « en cours » (bon pour la collecte, muet
+  pour une 2ᵉ vague de demandes) : `Resultat.nouveau` le dit. Un dossier terminé reprend désormais pour les
+  pas nouveaux d'un parcours allongé (les trois dossiers réels repartiront donc pour les comptes au lot 5).
+- La relecture humaine des comptes est débrayée tant qu'ils ne sont pas à l'écran (une relecture de ce
+  qu'on ne voit pas n'en est pas une) ; à rétablir avec l'écran si vous voulez les valider.
+- Le registre ne liste que les dépôts « récents » d'une société : remonter à cinq ans de rapports annuels
+  pour une société très active est à vérifier au passage réel (lot 5).
 

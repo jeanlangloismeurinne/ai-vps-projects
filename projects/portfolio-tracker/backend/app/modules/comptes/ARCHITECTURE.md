@@ -1,10 +1,11 @@
 # Comptes et segments — `app/modules/comptes/`
 
-Contrat **2.2.0**. Module M4 du plan `roadmap/V3/07-avant-comite.md` ; tri, questions tranchées et
-acceptation (C1-C12) : `roadmap/V3/M4-comptes-segments.md`. **État : lots 1 à 3 construits hors ligne
-(2026-11-28/29)** (comptes au gabarit, famille de comptes, ratios, exceptions, manques ; règle générale des
-titres de participation, C9 bis ; ventilation, découpages superposés et périmètre, C5-C7). Pas encore : les
-demandes au fil du dossier (C8), le rangement en base (préfixe `comptes_`, migration 066) et l'écran (C11).
+Contrat **2.3.0**. Module M4 du plan `roadmap/V3/07-avant-comite.md` ; tri, questions tranchées et
+acceptation (C1-C12) : `roadmap/V3/M4-comptes-segments.md`. **État : lots 1 à 4 construits hors ligne
+(2026-11-28/29, 2026-12-05)** (comptes au gabarit, famille de comptes, ratios, exceptions, manques ; règle générale des
+titres de participation, C9 bis ; ventilation, découpages superposés et périmètre, C5-C7 ; demandes au fil du
+dossier et pas du chef de dossier, C8). Pas encore : le rangement en base (préfixe `comptes_`, migration 066),
+l'écran (C11) et le passage réel.
 
 *Ce que ferait un vrai fonds* : quelqu'un remet les comptes au gabarit maison, chaque case avec son
 origine et le bouclage des totaux, puis lit les ratios maison, toujours calculés de la même façon. Une
@@ -45,6 +46,31 @@ Les **ratios maison** ne sont pas dans l'objet : `contrat.ratios(comptes)` les r
 lecture ; `contrat.empreinte(comptes)` porte les versions du contrat, du gabarit, du référentiel et des
 ratios. `contrat.besoins_initiaux()` : ce que M4 demande pour ouvrir un dossier (lu par `etude`).
 
+## Les demandes au fil du dossier (lot 4, C8)
+
+*Ce que ferait un vrai fonds* : l'analyste ouvre le dossier sur le dernier rapport annuel ; en remettant les
+comptes au gabarit, il voit ce qui lui manque et le demande à la documentation — d'abord les trimestres
+depuis la clôture, puis, pour les seuls bilans qui restent sans détail, les rapports annuels antérieurs.
+
+- `contrat.demandes_au_fil(comptes)` (pur, `coeur.demandes_au_fil`) : les règles du référentiel
+  (`demandes_au_fil_du_dossier`) lisent les périodes reconstituées et les **manques datés**
+  (`Manque.periodes`, contrat 2.3.0). « La clôture » = fin du dernier exercice (sans exercice : la plus
+  ancienne période intermédiaire). Trois conditions, vocabulaire du cœur : `periodes_intermediaires`
+  (comptes intermédiaires depuis la clôture, pièces des douze derniers mois et du dernier bilan),
+  `manque_depuis_la_cloture` (données détaillées des rapports depuis la clôture), `manque_avant_la_cloture`
+  (seuls les rapports annuels, depuis le plus ancien bilan manquant — et seulement quand plus rien ne
+  manque depuis la clôture). Une (genre, date) une fois, motifs réunis ; règle mal formée refusée.
+- `contrat.vue_comptes(recueil_depot, emetteur)` (`dossier.py`) : lit le recueil par son contrat — les
+  données structurées les plus récentes (`adaptateurs/donnees_structurees.py`, format et vocabulaires du
+  référentiel `entrees`) et chaque rapport détaillé (pièces d'un même dépôt réunies) —, établit les comptes
+  et leurs demandes ; une panne rend `erreur`, elle ne lève pas.
+- `contrat.pas_comptes(...)` : le pas déclaré au chef de dossier. Il met ses demandes dans l'envoi
+  (`recueil.suivre_demandes`, détenteur du suivi : une demande une fois, une demande en échec relancée
+  seulement à l'exécution), reste « en cours » tant qu'une attend, signale une demande lancée en route
+  (`Resultat.nouveau` : journalisée), puis « fait » ou « indisponible » si un manque reste (la réserve le
+  nomme). Ce que M4 a demandé, depuis quand et à quelle date se lit au journal du dossier et aux passages
+  notés par `etude` (option C).
+
 ## Comment c'est construit
 
 ```
@@ -52,6 +78,8 @@ contrat.py                l'objet de sortie et les fonctions de lecture (délèg
 coeur.py                  famille, comptes, titres de participation, manques, ratios, empreinte — pur
 participations.py         la règle générale des titres de participation (lot 2) — pure
 segments.py               ventilation, découpages superposés, périmètre (lot 3) — pur
+dossier.py                les comptes établis depuis le recueil, le pas du chef de dossier (lot 4)
+adaptateurs/donnees_structurees.py  le format des données structurées → faits (lot 4)
 adaptateurs/balisage.py   le format de balisage : rapports → dépôts du relevé repris (instance, libellés,
                           hiérarchie des membres) ; seul fichier qui touche ce format (charte [C7])
 rapport_detaille.py       lecteur des données détaillées d'un rapport (faits avec axes, arbres de calcul) ;
@@ -115,9 +143,19 @@ réduites aux faits utiles ; sans base ni réseau). Preuve qu'il rougit : `check
 | C10 | un trimestre seul : dernier bilan et manque nommé ; aucune donnée : manque et genre qui le comble ; moins de cinq exercices : nommé | `[C10]` |
 | C5 | NVDA réel : quatre axes, chaque axe raccordé à 215 938 (et 302 970 sur douze mois) ; chaque cellule dit son rapport ; faits non rattachés listés, sous-détails comptés ; le résultat sectoriel qui dépasse (−8 910) est dit sans être un manque ; RVMD réel : secteur unique ; aucun rapport, rapport illisible, chiffre d'affaires non raccordé : manques nommés | `[V]` |
 | C6 | deux découpages superposés fictifs (Produits / Services et le détail) : reconnus, reliés (« Produits = A + B + C »), raccordés à part, jamais additionnés ; membre transversal hors découpage ; ensemble qui ne retombe qu'à une période écarté ; trop de membres : nommé ; NVDA réel sans fichier de hiérarchie : les montants rebâtissent « Data Center » / « Compute + Networking » ; avec sa hiérarchie : rien de superposé | `[D]` |
+| C8 | la règle (fictive, NVDA et RVMD réels) ; le pas conduit par le chef (lancées et journalisées, suivies sans bruit, une de plus en route journalisée, une fois chacune, échec relancé une fois, panne nommée, dossier terminé repris quand le parcours s'allonge, pause jamais levée) ; bout en bout par `etude` : vague depuis la clôture, puis remontée aux rapports annuels, dossier terminé sans bilan non lu — `checks/check_comptes_dossier.py` (33), `checks/negatif_comptes_dossier.sh` (28 mutations) | `[F]` `[N]` `[P]` `[B]` |
 | C7 | NVDA réel : activités (addition vérifiée Edge Computing 2024 = 13 397, découpage antérieur à part), zones (rupture, comparable depuis le 28/01/2024, exclusions dites) ; fictif : regroupement typé et rebâti, rupture jamais comblée, acquisition significative au seuil du référentiel | `[R]` |
 
 ## Limites — ce que la garde ne voit PAS
+
+- **Les demandes au fil du dossier** sont éprouvées sur une collecte simulée : le passage réel (combien de
+  dépôts « récents » le registre liste, la taille des rapports détaillés dans la durée d'un passage) est au
+  lot 5. Une pièce de contenu identique dans deux dépôts n'est rangée qu'une fois (empreinte du contenu),
+  sous le premier : ses rapports réunis par dépôt la perdraient pour le second (les fichiers réels portent
+  leur date, constaté sur NVDA et MSFT ; non éprouvé au-delà). Si la vague depuis la clôture ne rend pas le
+  dernier bilan, M4 ne remonte pas aux rapports annuels (le manque reste nommé) : le côté prudent.
+- Un dossier « fait » ne redemande rien quand un nouveau trimestre paraît : la mise à jour d'un dossier
+  vivant n'est pas construite.
 
 - **Découpages superposés** : reconnus sur le chiffre d'affaires seulement ; un axe superposé ET redécoupé
   la même année n'est pas éprouvé (le périmètre traite alors tous les membres de premier niveau comme un

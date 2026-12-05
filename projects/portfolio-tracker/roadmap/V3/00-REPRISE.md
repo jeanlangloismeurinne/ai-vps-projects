@@ -2,7 +2,7 @@
 id: reprise-cartes-provenance
 status: prompt-de-reprise
 created: 2026-08-19
-updated: 2026-11-29 (M4 : lots 1 à 3 construits hors ligne ; prochain pas : lot 4, demandes au fil du dossier) — historique des mises à jour : `git log` de ce fichier
+updated: 2026-12-05 (M4 : lots 1 à 4 construits hors ligne ; prochain pas : lot 5, base + écran + passage réel) — historique des mises à jour : `git log` de ce fichier
 project: portfolio-tracker
 role: >
   Prompt de reprise du chantier V3. Ne porte que l'ÉTAT, le PROCHAIN PAS et les pointeurs. Récit →
@@ -27,14 +27,16 @@ ligne d'acceptation de M6 (`07-avant-comite.md` § « À l'ouverture de M6 ») ;
 `roadmap/archive/V3-M2-collecte-sources.md`. **M4 « Comptes et segments » OUVERT le 2026-11-28** : `M4-comptes-segments.md` (tri, acceptation
 C1-C12, **questions 1-3 tranchées le 2026-11-28** : famille de comptes déterminée par le système depuis les
 comptes publiés ; règle générale pour les titres de participation, seule l'exception RVMD reste ;
-données structurées seulement, SpaceX reçoit son trimestre et le manque nommé). **Lots 1 à 3 construits hors ligne** (2026-11-28/29 ;
-contrat 2.2.0 ; lot 3 = ventilation, découpages superposés reconnus par les montants, périmètre ; `check_comptes.py`
-114 ok, `negatif_comptes.sh` 77/77 ; M2 collecte désormais libellés et hiérarchie des membres, `check_recueil.py` 68 ok,
-`negatif_recueil.sh` 50/50 ; rien en base ni à l'écran, rien à déployer). Constat du lot 3 : NVDA privé de sa
-hiérarchie déclarée, les montants seuls rebâtissent ses deux découpages (« Data Center » = « Compute » +
-« Networking ») — la règle d'Apple vaut au-delà d'Apple ; détail `M4-comptes-segments.md` §5.
-Prochain pas : **lot 4, demandes au fil du dossier** (C8, dont les rapports détaillés antérieurs et les
-trimestres depuis la clôture ; journal des demandes pour l'option C). Puis lot 5 : base + écran + passage réel.
+données structurées seulement, SpaceX reçoit son trimestre et le manque nommé). **Lots 1 à 4 construits hors ligne**
+(2026-11-28/29, 2026-12-05 ; contrat 2.3.0 ; détail et constats `M4-comptes-segments.md` §5). Lot 4 = demandes au fil
+du dossier (C8) : vague 1 depuis la clôture (comptes intermédiaires + données détaillées des rapports), vague 2 les
+seuls rapports annuels pour les bilans encore sans détail (genre ajouté à M2) ; pas `comptes` au parcours de `etude`,
+comptes établis à chaque passage tant que le pas n'est pas fait ; chef de dossier : demande lancée en route
+journalisée, **dossier terminé repris pour les pas nouveaux** (NVDA/RVMD/SpaceX repartiront pour les comptes dès
+le déploiement) ; `check_comptes_dossier.py` 33 ok, `negatif_comptes_dossier.sh` 28/28 ; **rien en base ni à l'écran,
+rien déployé**. Prochain pas : **lot 5** — rangement en base (migration 066, `comptes_`), écran (C11), passage réel
+NVDA/RVMD/SpaceX (C2, C3, C8 réel avec `controle_ancien_systeme.sh` sans `--en-memoire`, C10), suite complète (C12) ;
+puis décision **option C** (la vague 1 est la même à chaque dossier qui a un exercice).
 
 Sortis le 2026-11-29 vers l'archive (« 2026-11-29 — sorti de la reprise ») : la mise en production de M2/M3 et de
 l'étude (2026-11-22), les trois vrais dossiers NVDA/RVMD/SpaceX, K13 et le lecteur 1.2.0.

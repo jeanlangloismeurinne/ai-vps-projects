@@ -32,6 +32,13 @@ les attentes (`Arret.attentes`) ; son motif principal est la première chose qui
 *Ce que ferait un vrai fonds* : l'analyste qui attend des documents avance sur ce qui ne les exige pas ;
 il n'écrit pas la partie qui en a besoin avant de les avoir.
 
+**Ajouts du 2026-12-05 (M4 lot 4, format de l'état inchangé, contrat 1.1.0)** : un pas suivi qui reste
+« en cours » mais a lancé quelque chose de plus en route le dit (`Resultat.nouveau`) : c'est journalisé,
+alors qu'un suivi sans nouveauté n'écrit rien. Un dossier **terminé dont le parcours s'est allongé** (un
+module accepté de plus) reprend pour les seuls pas nouveaux (ligne de journal `parcours_allonge`) ; ce qui
+est fait reste fait ; une pause de dépense ne se lève jamais ainsi. Preuve : `check_comptes_dossier.py` [P],
+rougi par `negatif_comptes_dossier.sh` (mutations chez l'automate).
+
 ## Les cinq arrêts
 
 | Arrêt | Quand | Se lève par |

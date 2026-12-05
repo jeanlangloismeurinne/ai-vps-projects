@@ -49,7 +49,7 @@ mutations=(
 # [D11] on attend la collecte en ne faisant RIEN d'autre : on ne parallélise plus.
 "$AUT¦        a_lancer = [p for p in prets if p.nature != HUMAIN]¦        a_lancer = [p for p in prets if p.nature != HUMAIN] if not etat.en_cours else []¦[D11] ce qui ne dépend pas de la collecte avance"
 # [D11] chaque passage « toujours en cours » écrit une ligne : le journal grossit pendant l'attente.
-"$AUT¦        if suivi and deja_en_cours and rendu.depense.total_usd == 0:¦        if False:¦[D11] cinquante passages sans fin de collecte"
+"$AUT¦        if suivi and deja_en_cours and rendu.depense.total_usd == 0 and not rendu.nouveau:¦        if False:¦[D11] cinquante passages sans fin de collecte"
 # [D11] le défaut trouvé le 2026-11-14 : relancer remet le compteur à zéro, la collecte en échec tourne sans fin.
 "$AUT¦        return replace(etat, en_cours=en_cours)¦        return replace(etat, en_cours=en_cours, echecs=_sans(etat.echecs, pas.nom))¦[D11] deuxième échec de la collecte"
 # [D11] « en cours » accepté d'un pas qui ne sait pas se suivre.

@@ -14,8 +14,11 @@ sont PAS dans l'objet : `ratios(comptes)` les recalcule à chaque lecture (#53),
 Lot 1 (2026-11-28, hors ligne) : comptes, famille, ratios, manques. Lot 2 (2.1.0, ajout seul) : la règle
 générale des titres de participation, lue dans les données détaillées des rapports (`participations`). Lot 3
 (2.2.0, ajout seul) : la ventilation publiée, ses découpages (superposés compris) et le périmètre
-(`Ventilation`). Les demandes au fil du dossier viennent au lot suivant (`roadmap/V3/M4-comptes-segments.md`). Rien ici ne connaît une société, un pays, un formulaire ni un
-concept comptable : ce sont des données (`referentiel.json`, `gabarit_*.yaml`).
+(`Ventilation`). Lot 4 (2.3.0, ajout seul) : les manques datés (`Manque.periodes`), ce que M4 demande à la
+collecte au fil du dossier (`demandes_au_fil`), les comptes établis depuis le recueil d'un dossier
+(`vue_comptes`) et le pas déclaré au chef de dossier (`pas_comptes`) — `roadmap/V3/M4-comptes-segments.md`.
+Rien ici ne connaît une société, un pays, un formulaire ni un concept comptable : ce sont des données
+(`referentiel.json`, `gabarit_*.yaml`).
 """
 from __future__ import annotations
 
@@ -24,7 +27,7 @@ from dataclasses import dataclass
 from pathlib import Path
 from typing import Any, Mapping, Sequence
 
-VERSION_CONTRAT = "2.2.0"
+VERSION_CONTRAT = "2.3.0"
 NOM_DU_MODULE = "comptes"
 
 _REFERENTIEL = Path(__file__).resolve().parent / "referentiel.json"
@@ -259,6 +262,27 @@ class Manque:
     libelle: str
     detail: str
     genre: str = ""
+    periodes: tuple[str, ...] = ()   # les dates qu'il touche (fin de période), quand il en a (lot 4)
+
+
+@dataclass(frozen=True)
+class DemandeAuFil:
+    """Ce que M4 demande à la collecte au fil du dossier (M3 §2, 1 bis) : un genre de document (vocabulaire
+    de la collecte), depuis quelle date, les règles du référentiel qui l'ont fait demander et pourquoi."""
+    genre: str
+    depuis: str
+    regles: tuple[str, ...]
+    motif: str
+
+
+@dataclass(frozen=True)
+class VueComptes:
+    """Les comptes d'un dossier établis depuis son recueil, au début d'un passage, et ce qu'ils font
+    demander. `erreur` : les comptes n'ont pas pu être établis (le pas échoue, motif nommé)."""
+    emetteur: str
+    comptes: Any = None                       # Comptes | None
+    demandes: tuple[DemandeAuFil, ...] = ()
+    erreur: str = ""
 
 
 @dataclass(frozen=True)
@@ -322,3 +346,33 @@ def empreinte(comptes: Comptes) -> tuple:
     contrat), famille, document lu, cases, reclassements. Changer une convention change l'empreinte."""
     from . import coeur
     return coeur.empreinte(comptes)
+
+
+# ── Lot 4 : les demandes au fil du dossier et le pas du chef de dossier ─────────────────────────────
+
+def demandes_au_fil(comptes: Comptes) -> tuple[DemandeAuFil, ...]:
+    """Ce que M4 demande à la collecte au vu des comptes établis (pur, sans modèle) : les comptes
+    intermédiaires depuis la clôture quand des cases en viennent ; les données détaillées des rapports
+    depuis la clôture quand un manque touche la clôture ou après ; les seuls rapports annuels antérieurs
+    quand il ne reste qu'un manque d'avant la clôture. Règles : `referentiel.json`."""
+    from . import coeur
+    return coeur.demandes_au_fil(comptes)
+
+
+async def vue_comptes(recueil_depot: Any, emetteur: str) -> VueComptes:
+    """Les comptes d'un dossier, établis depuis ce que sa collecte a rangé (les données structurées les
+    plus récentes, les données détaillées de chaque rapport), et ce qu'ils font demander. Lit le recueil
+    par son contrat ; n'écrit rien. Une panne se rend dans `erreur`, elle ne lève pas."""
+    from . import dossier
+    return await dossier.vue_comptes(recueil_depot, emetteur)
+
+
+def pas_comptes(nom: str, emetteur: str, vue: VueComptes | None, vue_recueil: Any, envoi: Any, *,
+                apres: tuple[str, ...] = ()) -> Any:
+    """Le pas des comptes déclaré au chef de dossier (charte, point 8). Il demande à la collecte ce qui
+    lui manque (dans `envoi`, rangé par l'appelant avec l'état du dossier) et reste « en cours » tant
+    qu'une demande attend ; une demande de plus lancée en route est journalisée. Puis « fait », ou
+    « indisponible » quand un manque reste nommé (la réserve le dit). `vue` None : les comptes n'ont pas
+    été établis à ce passage, le pas attend le suivant."""
+    from . import dossier
+    return dossier.pas_comptes(nom, emetteur, vue, vue_recueil, envoi, apres=apres)
