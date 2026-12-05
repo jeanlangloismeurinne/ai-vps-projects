@@ -266,6 +266,31 @@ def verifier_bout(b):
     b.check(e is not None and e.comptes.famille.id == "bancaire" and e.comptes.famille.auteur == "gerant",
             "[B] la correction en vigueur est appliquée au passage", f"{e and e.comptes.famille}")
 
+    # Pas fait, méthode changée (passage réel du 2026-12-05 : une règle corrigée ne touchait plus NVDA).
+    async def s3():
+        from app.modules.comptes import coeur as CC
+        monde, _ = await KD.nouveau_monde()
+        monde = replace(monde, comptes=C.DepotMemoire())
+        await T.mettre_a_l_etude(monde, EMETTEUR, par="gerant", motif="initiation", le="2026-12-01")
+        for j in range(1, 13):
+            await T.passer(monde, EMETTEUR, le=f"2026-12-{j:02d}")
+        avant = len(await monde.comptes.etablissements(EMETTEUR))
+        d_origine = CC.referentiel
+        CC.referentiel = lambda: {**d_origine(), "version": d_origine()["version"] + "-methode-neuve"}
+        try:
+            await T.passer(monde, EMETTEUR, le="2026-12-13")
+            apres = len(await monde.comptes.etablissements(EMETTEUR))
+            await T.passer(monde, EMETTEUR, le="2026-12-14")
+            encore = len(await monde.comptes.etablissements(EMETTEUR))
+            e = await C.lire_comptes_classes(monde.comptes, EMETTEUR)
+        finally:
+            CC.referentiel = d_origine
+        return avant, apres, encore, e.comptes.version_referentiel if e else None
+    r = run(s3())
+    b.check(r is not None and r[1] == r[0] + 1 and r[2] == r[1] and str(r[3]).endswith("-methode-neuve"),
+            "[B] pas fait, méthode changée : les comptes sont refaits une fois sous la méthode courante, "
+            "puis plus rien", f"{r}")
+
 
 class _FauxContexte:
     def __init__(self, conn):

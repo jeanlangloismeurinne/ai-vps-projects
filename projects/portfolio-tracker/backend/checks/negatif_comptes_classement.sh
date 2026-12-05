@@ -65,6 +65,12 @@ mutations=(
 "$AP¦                                               auteur=T.UTILISATEUR, motif=corps.motif,¦                                               auteur=\"gerant-route\", motif=corps.motif,¦[A] POST corrige : auteur = l'utilisateur, date du serveur"
 # [A] la route importe un module hors de son contrat.
 "$AP¦from app.modules.comptes import contrat as COMPTES¦from app.modules.comptes import contrat as COMPTES\nfrom app.modules.comptes import rangement as _RG  # noqa: F401¦[A] la route n'importe des modules que leurs \`contrat\`"
+# [B] pas fait = jamais refaits, même quand la méthode change (le trou du passage réel du 2026-12-05).
+"$TE¦                or (monde.comptes is not None and await COMPTES.a_retablir(monde.comptes, dossier))):¦                or False):¦[B] pas fait, méthode changée"
+# [B] le référentiel n'entre plus dans la méthode.
+"app/modules/comptes/coeur.py¦    if comptes.version_contrat != VERSION_CONTRAT or comptes.version_referentiel != referentiel()[\"version\"]:¦    if comptes.version_contrat != VERSION_CONTRAT:¦[B] pas fait, méthode changée"
+# [B] une version déjà classée n'est jamais à refaire.
+"$CT¦    return e is None or coeur.methode_perimee(e.comptes)¦    return e is None¦[B] pas fait, méthode changée"
 )
 source "$(dirname "$0")/_negatif.sh"
 run_mutations

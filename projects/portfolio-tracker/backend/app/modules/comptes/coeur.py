@@ -310,6 +310,17 @@ def _titres(socle: SC.SocleComptes, gabarit: SC.Gabarit, rapports: list[Rapport]
     return rels_tous, imposees, classements, manques
 
 
+def methode_perimee(comptes: Comptes) -> bool:
+    """Les comptes ont été établis sous une autre méthode que la courante : un autre contrat (une règle du
+    code a changé), un autre référentiel, ou un autre gabarit pour leur famille. Ils sont alors à refaire,
+    comme un fonds retraite ses chiffres quand sa méthode change."""
+    if comptes.version_contrat != VERSION_CONTRAT or comptes.version_referentiel != referentiel()["version"]:
+        return True
+    famille = _familles().get(comptes.famille.id) or {}
+    return bool(famille.get("gabarit") and comptes.version_gabarit
+                and _gabarit(famille["gabarit"]).version != comptes.version_gabarit)
+
+
 def etablir(faits: Mapping[str, Any], *, emetteur: str, document: str, code_activite: int | None = None,
             correction: Mapping[str, str] | None = None,
             rapports: Sequence[Mapping[str, Any]] = ()) -> Comptes:

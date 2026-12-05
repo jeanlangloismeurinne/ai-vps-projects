@@ -20,6 +20,8 @@ collecte au fil du dossier (`demandes_au_fil`), les comptes établis depuis le r
 Lot 5 (2.4.0, ajout seul) : le classement des comptes établis, version par version (`Etablissement`,
 `ranger`, `lire_comptes_classes`), les corrections de famille (`corriger_famille`), le dépôt (`Depot`,
 `DepotMemoire`, `depot_base` — tables `comptes_*`, migration 066) et la vue de l'écran (`vue_ecran`).
+2.5.0 (2026-12-05, passage réel) : un bilan se lit dans le rapport qui situe le mieux ses titres (règle
+changée : les comptes établis sous 2.4.0 sont à refaire) ; `a_retablir` dit quand une méthode a changé.
 Rien ici ne connaît une société, un pays, un formulaire ni un concept comptable : ce sont des données
 (`referentiel.json`, `gabarit_*.yaml`).
 """
@@ -30,7 +32,7 @@ from dataclasses import dataclass
 from pathlib import Path
 from typing import Any, Mapping, Protocol, Sequence
 
-VERSION_CONTRAT = "2.4.0"
+VERSION_CONTRAT = "2.5.0"
 NOM_DU_MODULE = "comptes"
 
 _REFERENTIEL = Path(__file__).resolve().parent / "referentiel.json"
@@ -477,6 +479,14 @@ async def lire_comptes_classes(depot: Depot, emetteur: str) -> Etablissement | N
     recalculent par `ratios(e.comptes)`."""
     from . import rangement
     return await rangement.dernier(depot, emetteur)
+
+
+async def a_retablir(depot: Depot, emetteur: str) -> bool:
+    """Les comptes de l'émetteur sont à (r)établir même si leur pas est fait : aucune version classée, ou
+    la dernière a été établie sous une autre méthode (contrat, référentiel ou gabarit)."""
+    from . import coeur
+    e = await lire_comptes_classes(depot, emetteur)
+    return e is None or coeur.methode_perimee(e.comptes)
 
 
 async def correction_en_vigueur(depot: Depot, emetteur: str) -> dict[str, str] | None:

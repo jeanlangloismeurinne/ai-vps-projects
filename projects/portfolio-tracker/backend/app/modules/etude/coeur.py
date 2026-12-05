@@ -173,10 +173,12 @@ async def _passer(monde: Monde, dossier: str, *, le: str) -> Passage:
         pannes.append(f"mise en lecture : {type(exc).__name__}: {exc}")
 
     # 3 bis. Établir les comptes (gratuit, même en pause) tant que leur pas n'est pas fait : ce qu'ils
-    # font demander dépend de ce qui vient d'arriver.
+    # font demander dépend de ce qui vient d'arriver. Pas fait, ils se refont quand leur méthode a changé
+    # (contrat, référentiel, gabarit) : sinon une règle corrigée ne toucherait jamais un dossier terminé.
     vue_comptes = None
     try:
-        if referentiel()["pas"]["comptes"] not in (await _peek(monde, dossier)).faits:
+        if (referentiel()["pas"]["comptes"] not in (await _peek(monde, dossier)).faits
+                or (monde.comptes is not None and await COMPTES.a_retablir(monde.comptes, dossier))):
             correction = None if monde.comptes is None else await COMPTES.correction_en_vigueur(monde.comptes, dossier)
             vue_comptes = await COMPTES.vue_comptes(monde.recueil, dossier, correction=correction)
             if monde.comptes is not None:   # classés s'ils diffèrent de la dernière version (ajout seul)
