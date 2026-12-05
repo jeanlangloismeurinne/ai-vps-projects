@@ -2,7 +2,7 @@
 id: reprise-cartes-provenance
 status: prompt-de-reprise
 created: 2026-08-19
-updated: 2026-12-05 (M4 : C1-C12 tenus, C11 lu par l'utilisateur ; option C reportée ; prochain pas : clôture de M4) — historique des mises à jour : `git log` de ce fichier
+updated: 2026-12-05 (M4 ACCEPTÉ ; prochain pas : ouverture de M5 « Filtres ») — historique des mises à jour : `git log` de ce fichier
 project: portfolio-tracker
 role: >
   Prompt de reprise du chantier V3. Ne porte que l'ÉTAT, le PROCHAIN PAS et les pointeurs. Récit →
@@ -24,31 +24,21 @@ avant) ; dossier archivé : `roadmap/archive/V3-M3-base-connaissance.md`.
 
 **M2 ACCEPTÉ le 2026-11-28** (utilisateur) ; l'évaluation réelle d'une source (B6, payante) est une
 ligne d'acceptation de M6 (`07-avant-comite.md` § « À l'ouverture de M6 ») ; dossier archivé :
-`roadmap/archive/V3-M2-collecte-sources.md`. **M4 « Comptes et segments » OUVERT le 2026-11-28** : `M4-comptes-segments.md` (tri, acceptation
-C1-C12, **questions 1-3 tranchées le 2026-11-28** : famille de comptes déterminée par le système depuis les
-comptes publiés ; règle générale pour les titres de participation, seule l'exception RVMD reste ;
-données structurées seulement, SpaceX reçoit son trimestre et le manque nommé). **Lots 1 à 4 construits hors ligne**
-(2026-11-28/29, 2026-12-05 ; détail et constats `M4-comptes-segments.md` §5 ; lot 4 = demandes au fil du dossier, C8). **Lot 5 construit et PASSÉ EN RÉEL le 2026-12-05** (déployé, contrat **2.5.1**, migration
-066 appliquée) : les trois dossiers sont repartis seuls, vagues 1 et 2 collectées (0 $), comptes classés ;
-**C2, C3, C8, C9 bis, C10, C12 tenus en réel** (détail : `M4-comptes-segments.md`, « Passage réel ») ; outil
-neuf `tools/controle_comptes_ancien.sh` (C3, négatif 7/7). Deux défauts trouvés au passage réel et corrigés :
-quel rapport fait foi pour un bilan (règle 2.5.1 : celui qui situe le plus de titres) ; comptes d'un dossier
-terminé refaits quand leur méthode change (`a_retablir`). **C11 tenu le 2026-12-05**
-(utilisateur : « ça me convient sur le fond ») — C1-C12 tous tenus. **Prochain pas : clôture de M4**
-(acceptation par l'utilisateur ; question à poser : rétablir la relecture humaine des comptes, débrayée
-tant qu'ils n'étaient pas à l'écran — charte : lecture humaine tant que le taux d'erreur n'est pas mesuré),
-archivage du plan, puis ouverture de M5 « Filtres ». **Option C reportée** (déclencheur : plan 07). **Ergonomie** :
-écrans de vérification par module seulement ; le parcours d'investissement se construit backend fini,
-décrit sur papier avant M11 (plan 07, « Le parcours d'investissement à l'écran »).
+`roadmap/archive/V3-M2-collecte-sources.md`.
+
+**M4 « Comptes et segments » ACCEPTÉ le 2026-12-05** (utilisateur) : C1-C12 tenus, passage réel NVDA, RVMD,
+SpaceX au contrat 2.5.1 ; **relecture humaine des comptes laissée débrayée** (« sans arrêt de validation
+humain ») ; option C reportée avec déclencheur (plan 07) ; rien de l'ancien code à supprimer (tout a encore un
+lecteur dans l'ancien enchaînement) ; dossier archivé : `roadmap/archive/V3-M4-comptes-segments.md`.
+
+**Prochain pas : ouvrir M5 « Filtres »** (plan 07 : alertes motivées au gérant — dette, autonomie,
+clauses, qui décide, hors compétence ; jamais d'arrêt automatique ; acceptation : sur RVMD l'autonomie de
+trésorerie est signalée avec sa pièce). Charte : tri de l'ancien code, puis acceptation écrite AVANT la
+construction, questions à l'utilisateur. **Ergonomie** : écrans de vérification par module seulement ; le
+parcours d'investissement se construit backend fini, décrit sur papier avant M11 (plan 07).
 
 Sortis le 2026-11-29 vers l'archive (« 2026-11-29 — sorti de la reprise ») : la mise en production de M2/M3 et de
 l'étude (2026-11-22), les trois vrais dossiers NVDA/RVMD/SpaceX, K13 et le lecteur 1.2.0.
-
-**B13** (besoin initial seul, constatée le 2026-11-22) : la suite — intermédiaires et annonces
-demandés au fil du dossier — est tenue en réel (C8) ; **option C reportée le 2026-12-05** (élargir le
-besoin initial dans le `referentiel.json` de `comptes`), à rouvrir sur son déclencheur (plan 07). Les demandes « au
-fil du dossier » (M3 §2, 1 bis) se construisent avec M4 ; un dossier terminé ne repart pas quand le
-parcours s'allonge : à traiter avec M4.
 
 M1 accepté sur le VPS le 2026-11-16 (reste à l'écran : admettre, révoquer, corriger sur de vraies
 décisions ; puis archiver `M1-fiche-emetteur.md`). Modèles : Sonnet pour les rangements en base, Opus

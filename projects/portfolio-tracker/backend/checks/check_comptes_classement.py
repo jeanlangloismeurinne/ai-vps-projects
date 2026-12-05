@@ -1,5 +1,5 @@
 """Contrôle de M4, lot 5 — le classement des comptes établis et les corrections de famille (décision du
-2026-12-05 : versions + corrections ; `roadmap/V3/M4-comptes-segments.md` §5), et la route de l'écran
+2026-12-05 : versions + corrections ; `roadmap/archive/V3-M4-comptes-segments.md` §5), et la route de l'écran
 (C11, forme). Société fictive et fixtures réelles, dépôt EN MÉMOIRE : ni base, ni réseau, ni dépense.
 Le même contrat contre une vraie base : `check_comptes_persist.py`. Rougi par `negatif_comptes_classement.sh`.
 

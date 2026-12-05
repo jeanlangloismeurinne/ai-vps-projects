@@ -1,6 +1,6 @@
 #!/usr/bin/env bash
 # TEST NÉGATIF de `check_comptes_dossier.py` — M4 lot 4, les demandes au fil du dossier (C8,
-# `roadmap/V3/M4-comptes-segments.md`) : au moins une mutation par garde, chacune exigeant exit≠0 + FAIL
+# `roadmap/archive/V3-M4-comptes-segments.md`) : au moins une mutation par garde, chacune exigeant exit≠0 + FAIL
 # sur l'assert NOMMÉ + bilan atteint (harnais `_negatif.sh`). Les gardes déléguées se mutent chez leur
 # détenteur : le suivi des demandes chez la collecte, la reprise d'un parcours allongé et le journal d'une
 # demande lancée en route chez le chef de dossier, l'établissement des comptes au passage chez `etude`.

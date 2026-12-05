@@ -1,5 +1,5 @@
 """Contrôle du module « Comptes et segments » (M4), lot 1 — société fictive et fixtures réelles, sans
-base, sans réseau, sans dépense. Acceptation : `roadmap/V3/M4-comptes-segments.md` §3. Rougi par
+base, sans réseau, sans dépense. Acceptation : `roadmap/archive/V3-M4-comptes-segments.md` §3. Rougi par
 `negatif_comptes.sh`.
 
   [T0]  ni réseau, ni base, ni modèle dans le module (l'ancien code repris est déclaré au registre)

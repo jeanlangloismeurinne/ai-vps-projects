@@ -1,6 +1,6 @@
 #!/usr/bin/env bash
 # TEST NÉGATIF de `check_comptes_classement.py` — M4 lot 5, le classement des comptes établis et les
-# corrections de famille (`roadmap/V3/M4-comptes-segments.md` §5) : au moins une mutation par garde, chacune
+# corrections de famille (`roadmap/archive/V3-M4-comptes-segments.md` §5) : au moins une mutation par garde, chacune
 # exigeant exit≠0 + FAIL sur l'assert NOMMÉ + bilan atteint (harnais `_negatif.sh`). Les gardes déléguées
 # se mutent chez leur détenteur : la forme classée chez `serialisation`, le dépôt en mémoire chez le
 # contrat, le passage chez `etude`, la route chez `app/api/comptes_v2.py`.

@@ -1,6 +1,6 @@
 #!/usr/bin/env bash
 # TEST NÉGATIF de `check_comptes.py` — au moins une mutation par garde du module des comptes (M4, lots 1
-# à 3 : `roadmap/V3/M4-comptes-segments.md` §3, C1, C2, C4, C5, C6, C7, C9, C9 bis, C10 et les exceptions), chacune exigeant
+# à 3 : `roadmap/archive/V3-M4-comptes-segments.md` §3, C1, C2, C4, C5, C6, C7, C9, C9 bis, C10 et les exceptions), chacune exigeant
 # exit≠0 + FAIL sur l'assert NOMMÉ + bilan atteint (harnais `_negatif.sh`). Les gardes déléguées à la
 # reconstitution reprise (`socle_comptes.py`) se mutent chez leur détenteur.
 #   bash checks/negatif_comptes.sh

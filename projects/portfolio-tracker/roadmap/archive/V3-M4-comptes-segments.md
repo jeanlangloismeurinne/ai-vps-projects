@@ -1,6 +1,6 @@
 ---
 id: m4-comptes-segments
-status: ouvert le 2026-11-28 — questions 1-3 tranchées ; lots 1 et 2 construits hors ligne le 2026-11-28, lot 3 le 2026-11-29, lot 4 le 2026-12-05 (§5) ; prochain pas : lot 5, base + écran + passage réel
+status: ACCEPTÉ le 2026-12-05 par l'utilisateur (C1-C12 tenus ; relecture humaine des comptes laissée débrayée ; option C reportée) — archivé
 created: 2026-11-28
 project: portfolio-tracker
 role: >
@@ -265,3 +265,13 @@ Tout est gratuit (données SEC, code).
 - **Option C reportée, pas tranchée** (utilisateur : « reporter à plus tard en roadmap si on se rend compte
   que c'est à traiter ») : la règle de M4 (vague 1 demandée au 1ᵉʳ passage) reste la seule voie ; enjeu
   mesuré : un passage d'attente par dossier, 0 $. Déclencheur de réouverture : `07-avant-comite.md`.
+
+**Acceptation (2026-12-05)** : **M4 accepté** par l'utilisateur (« ok pour M4 »). **Relecture humaine des
+comptes laissée débrayée** (utilisateur : « continuons à M5 sans arrêt de validation humain ») —
+`etude/referentiel.json`, `lecture_humaine.comptes: false` ; la règle simple de la charte (lecture humaine
+tant que le taux d'erreur n'est pas mesuré) est ici remplacée par les contrôles en réel C2 (bouclages) et
+C3 (ancien système, 0 inexpliqué). **Suppression de l'ancien code remplacé** (charte : le jour de
+l'acceptation) : rien à supprimer ce jour — tout ce que M4 remplace a encore un lecteur dans l'ancien
+enchaînement (constaté par grep : `financials_feed` est lu par la route POST de `knowledge_v2`,
+`tools/rejeu_producteurs.py` et ses contrôles ; `socle_comptes_emetteurs.yaml` par `socle_comptes.py`,
+22 importeurs). Il part avec l'ancien enchaînement.

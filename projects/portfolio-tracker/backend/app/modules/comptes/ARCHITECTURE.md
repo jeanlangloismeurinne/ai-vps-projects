@@ -1,12 +1,7 @@
 # Comptes et segments — `app/modules/comptes/`
 
 Contrat **2.5.1**. Module M4 du plan `roadmap/V3/07-avant-comite.md` ; tri, questions tranchées et
-acceptation (C1-C12) : `roadmap/V3/M4-comptes-segments.md`. **État : lots 1 à 4 construits hors ligne
-(2026-11-28/29, 2026-12-05)** (comptes au gabarit, famille de comptes, ratios, exceptions, manques ; règle générale des
-titres de participation, C9 bis ; ventilation, découpages superposés et périmètre, C5-C7 ; demandes au fil du
-dossier et pas du chef de dossier, C8) ; lot 5 construit hors ligne et sur base jetable (2026-12-05) : le
-classement des comptes établis, version par version, et vos corrections de famille (migration 066, tables
-`comptes_*`), l'écran (C11). Pas encore : la migration appliquée en production et le passage réel.
+acceptation (C1-C12) : `roadmap/archive/V3-M4-comptes-segments.md`. **État : ACCEPTÉ le 2026-12-05** (C1-C12 tenus, passage réel NVDA, RVMD, SpaceX au contrat 2.5.1 ; relecture humaine laissée débrayée ; option C reportée, `roadmap/V3/07-avant-comite.md`).
 
 *Ce que ferait un vrai fonds* : quelqu'un remet les comptes au gabarit maison, chaque case avec son
 origine et le bouclage des totaux, puis lit les ratios maison, toujours calculés de la même façon. Une

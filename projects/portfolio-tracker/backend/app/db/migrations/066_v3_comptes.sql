@@ -1,5 +1,5 @@
 -- Migration 066 — LE CLASSEMENT DES COMPTES ÉTABLIS ET LES CORRECTIONS DE FAMILLE (module M4 « comptes »).
--- Dossier d'ouverture : `roadmap/V3/M4-comptes-segments.md` (lot 5, décision du 2026-12-05 : versions +
+-- Dossier d'ouverture : `roadmap/archive/V3-M4-comptes-segments.md` (lot 5, décision du 2026-12-05 : versions +
 -- corrections). Contrat : `app/modules/comptes/contrat.py` 2.4.0 (`Depot`, prouvé en mémoire par
 -- `checks/check_comptes_classement.py`) ; ces colonnes et ces CHECK en sont la projection. Éprouvée sur
 -- une base jetable (`checks/check_comptes_persist.py`).

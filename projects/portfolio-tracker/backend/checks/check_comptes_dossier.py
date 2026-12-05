@@ -1,4 +1,4 @@
-"""Contrôle de M4, lot 4 — les demandes au fil du dossier (acceptation C8, `roadmap/V3/M4-comptes-segments.md`
+"""Contrôle de M4, lot 4 — les demandes au fil du dossier (acceptation C8, `roadmap/archive/V3-M4-comptes-segments.md`
 §2 et §3). Société fictive et fixtures réelles, sans base, sans réseau, sans dépense. Rougi par
 `negatif_comptes_dossier.sh`.
 

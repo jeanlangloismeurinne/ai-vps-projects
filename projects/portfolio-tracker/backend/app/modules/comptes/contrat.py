@@ -16,7 +16,7 @@ générale des titres de participation, lue dans les données détaillées des r
 (2.2.0, ajout seul) : la ventilation publiée, ses découpages (superposés compris) et le périmètre
 (`Ventilation`). Lot 4 (2.3.0, ajout seul) : les manques datés (`Manque.periodes`), ce que M4 demande à la
 collecte au fil du dossier (`demandes_au_fil`), les comptes établis depuis le recueil d'un dossier
-(`vue_comptes`) et le pas déclaré au chef de dossier (`pas_comptes`) — `roadmap/V3/M4-comptes-segments.md`.
+(`vue_comptes`) et le pas déclaré au chef de dossier (`pas_comptes`) — `roadmap/archive/V3-M4-comptes-segments.md`.
 Lot 5 (2.4.0, ajout seul) : le classement des comptes établis, version par version (`Etablissement`,
 `ranger`, `lire_comptes_classes`), les corrections de famille (`corriger_famille`), le dépôt (`Depot`,
 `DepotMemoire`, `depot_base` — tables `comptes_*`, migration 066) et la vue de l'écran (`vue_ecran`).

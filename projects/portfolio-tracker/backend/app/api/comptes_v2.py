@@ -1,4 +1,4 @@
-"""LES COMPTES D'UN ÉMETTEUR vus de l'écran (M4 C11 : `roadmap/V3/M4-comptes-segments.md`).
+"""LES COMPTES D'UN ÉMETTEUR vus de l'écran (M4 C11 : `roadmap/archive/V3-M4-comptes-segments.md`).
 
   GET  /v2/emetteurs/{emetteur}/comptes           la version des comptes qui fait foi (cases et leur état,
                                                   bouclages, reclassements, titres de participation,
