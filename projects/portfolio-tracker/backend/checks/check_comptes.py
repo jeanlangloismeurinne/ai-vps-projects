@@ -665,11 +665,14 @@ def verifier_titres(b):
     b.check(c is not None and not c.participations and "illisible" in next(
         (m.detail for m in c.manques if m.objet == "titres_non_lus"), ""),
             "[P] un rapport sans instance : illisible, nommé, rien n'est séparé", str(exc or (c and c.manques)))
-    vieux = bilan_fictif(en_plus={"EquityMethodInvestments": 100}, instants=[fin]) | {"publie_le": "2025-02-20",
-                                                                                     "depot": "ancien"}
+    # Deux rapports qui clôturent le même bilan et situent autant (un rapport refait) : le plus récent.
+    vieux = bilan_fictif(declines=[("EquitySecuritiesFvNi", 300,
+                                    [("BalanceSheetLocationAxis", "OtherNoncurrentAssetsMember")])],
+                         instants=[fin]) | {"publie_le": "2025-02-20", "depot": "ancien"}
     c, exc = essai(C.etablir_comptes, societe_fictive(), emetteur=EMETTEUR, document=DOC,
                    rapports=[vieux, bilan_fictif(en_plus={"EquityMethodInvestments": 300}, instants=[fin])])
-    b.check(_v(c, "participations", "B" + fin) == ("depose", 300),
+    b.check(_v(c, "participations", "B" + fin) == ("depose", 300) and
+            _rel(c, fin) == [("EquityMethodInvestments", 300, "separe", "participations")],
             "[P] deux rapports couvrent le même bilan : le plus récent fait foi", str(exc or _rel(c, fin)))
     # NVDA réel (2026-12-05) : parmi les rapports qui couvrent un bilan, celui qui situe le mieux ses titres.
     def deux(premier, second):
@@ -694,6 +697,12 @@ def verifier_titres(b):
         instants=[fin, "2026-06-30"]) | plus_tard)
     b.check(_rel(c, fin) == [("EquityMethodInvestments", 300, "separe", "participations")],
             "[P] à information égale, un bilan se lit dans le rapport qu'il clôt", str(exc or _rel(c, fin)))
+    c, exc = deux(bilan_fictif(instants=[fin]), bilan_fictif(
+        declines=[("EquitySecuritiesWithoutReadilyDeterminableFairValueAmount", 300, [])],
+        instants=[fin, "2026-06-30"]) | plus_tard)
+    b.check(_rel(c, fin) == [("", 300, "non_rapproche", "")],
+            "[P] un rapport muet sur les titres ne fait pas taire celui qui les nomme sans les situer",
+            str(exc or _rel(c, fin)))
 
     # Aucune exception par société vers les lignes de la règle
     ref_exc = copy.deepcopy(CC.referentiel())

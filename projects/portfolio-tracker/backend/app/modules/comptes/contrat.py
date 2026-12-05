@@ -22,6 +22,8 @@ Lot 5 (2.4.0, ajout seul) : le classement des comptes établis, version par vers
 `DepotMemoire`, `depot_base` — tables `comptes_*`, migration 066) et la vue de l'écran (`vue_ecran`).
 2.5.0 (2026-12-05, passage réel) : un bilan se lit dans le rapport qui situe le mieux ses titres (règle
 changée : les comptes établis sous 2.4.0 sont à refaire) ; `a_retablir` dit quand une méthode a changé.
+2.5.1 (même jour) : le rapport qui SITUE le plus de titres, puis qui en MENTIONNE le plus (un rapport muet ne
+fait plus taire un montant nommé ailleurs).
 Rien ici ne connaît une société, un pays, un formulaire ni un concept comptable : ce sont des données
 (`referentiel.json`, `gabarit_*.yaml`).
 """
@@ -32,7 +34,7 @@ from dataclasses import dataclass
 from pathlib import Path
 from typing import Any, Mapping, Protocol, Sequence
 
-VERSION_CONTRAT = "2.5.0"
+VERSION_CONTRAT = "2.5.1"
 NOM_DU_MODULE = "comptes"
 
 _REFERENTIEL = Path(__file__).resolve().parent / "referentiel.json"

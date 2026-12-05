@@ -236,7 +236,7 @@ def _soldes(gabarit: SC.Gabarit, socle: SC.SocleComptes, periode: str, lignes: s
     return out
 
 
-_INEXPLIQUES = (PT.NON_LOCALISE, PT.NON_RAPPROCHE, PT.REFUSE)   # un emplacement « ailleurs » est situé
+_SITUES = (PT.SEPARE, PT.DEJA_HORS, PT.RANGE_AILLEURS)   # l'emplacement est lu, quoi qu'on en fasse
 
 
 def _bilan_clos(r: Rapport, concepts_actif: tuple[str, ...]) -> str:
@@ -248,14 +248,16 @@ def _bilan_clos(r: Rapport, concepts_actif: tuple[str, ...]) -> str:
 def _titres(socle: SC.SocleComptes, gabarit: SC.Gabarit, rapports: list[Rapport], illisibles: list[str]
             ) -> tuple[list[Participation], dict[tuple[str, str], SC.Cellule], list[Classement], list[Manque]]:
     """La règle générale des titres de participation, instant par instant. Parmi les rapports qui
-    couvrent le bilan, fait foi celui qui SITUE LE MIEUX ses titres : le moins de montants laissés sans
-    explication (non localisés, non rapprochés, refusés) ; à égalité, celui que le bilan clôt, puis le
-    plus récent (un rapport refait). Ni « le plus récent » ni « celui qu'il clôt » ne suffisent seuls
-    (NVDA réel, 2026-12-05) : le trimestriel d'août reprend le bilan du 25/01/2026 sans l'emplacement de
-    22 251 M de titres que le rapport annuel donne, et le rapport annuel de 2025 laisse inexpliqués
-    3 387 M que le rapport annuel suivant situe, en comparatif. Le critère est l'information, pas la
-    séparation : un rapport qui sépare plus mais explique moins ne l'emporte pas. Un instant sans rapport
-    n'est pas touché (le côté prudent)."""
+    couvrent le bilan, fait foi celui qui SITUE LE PLUS de titres (séparés, déjà hors du capital ou rangés
+    dans une autre ligne : l'emplacement est lu) ; à égalité, celui qui en MENTIONNE le plus (un rapport
+    muet sur les titres ne fait pas disparaître un montant qu'un autre nomme sans le situer) ; puis celui
+    que le bilan clôt, puis le plus récent (un rapport refait). Ni « le plus récent » ni « celui qu'il
+    clôt » ne suffisent seuls (NVDA réel, 2026-12-05) : le trimestriel d'août reprend le bilan du
+    25/01/2026 sans l'emplacement de 22 251 M de titres que le rapport annuel donne ; le rapport annuel
+    de 2025 laisse 3 387 M sans emplacement que le rapport annuel suivant situe, en comparatif ; et le
+    rapport annuel de 2023 ne dit rien de 288 M que le suivant nomme. Le critère est l'emplacement lu,
+    pas la séparation : des titres déjà hors du capital comptent autant que des titres séparés. Un instant
+    sans rapport n'est pas touché (le côté prudent)."""
     ref = referentiel()["titres_de_participation"]
     lib = referentiel()["manques"]
     racine = lambda cle: tuple(c for r in gabarit.lignes[ref["racines"][cle]].recettes for c in r)
@@ -277,7 +279,8 @@ def _titres(socle: SC.SocleComptes, gabarit: SC.Gabarit, rapports: list[Rapport]
                                      concepts_actif_courant=concepts_ac, lu_par=lu_par), soldes))
             for r in couvrants]   # `couvrants` garde l'ordre des rapports : le plus récent d'abord
         r, rels = min(enumerate(lectures_du_bilan), key=lambda ir: (
-            sum(x.montant for x in ir[1][1] if x.decision in _INEXPLIQUES),
+            -sum(x.montant for x in ir[1][1] if x.decision in _SITUES),
+            -sum(x.montant for x in ir[1][1]),
             _bilan_clos(ir[1][0], concepts_actif) != p.fin, ir[0]))[1]
         rels_tous += rels
         for vers in sorted({x.vers for x in rels if x.decision == PT.SEPARE}):

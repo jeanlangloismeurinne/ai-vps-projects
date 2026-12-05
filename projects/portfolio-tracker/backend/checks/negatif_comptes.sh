@@ -174,18 +174,18 @@ mutations=(
 "$SG¦                     acquisitions if ch[\"ligne\"] == LIGNE_QUI_BOUCLE else ())¦                     ())¦[R] fictif : une acquisition significative"
 # [R] le seuil d'acquisition ne vient plus du référentiel (1 %).
 "$J¦    \"seuil_acquisition_significative\": 0.05¦    \"seuil_acquisition_significative\": 0.01¦[R] fictif : sous le seuil du référentiel"
-# [P] le plus récent fait foi, quoi qu'il situe (règle d'avant le 2026-12-05).
-"$C¦            sum(x.montant for x in ir[1][1] if x.decision in _INEXPLIQUES),¦            0,¦[P] le rapport qui situe les titres l'emporte sur le rapport que le bilan clôt"
-# [P] le bilan clos d'abord, l'information ensuite.
-"$C¦            _bilan_clos(ir[1][0], concepts_actif) != p.fin, ir[0]))[1]¦            ir[0]))[1] if False else min(enumerate(lectures_du_bilan), key=lambda ir: (_bilan_clos(ir[1][0], concepts_actif) != p.fin, sum(x.montant for x in ir[1][1] if x.decision in _INEXPLIQUES), ir[0]))[1]¦[P] le rapport qui situe les titres l'emporte sur le rapport que le bilan clôt"
+# [P] la règle d'avant le 2026-12-05 : le plus récent fait foi, point.
+"$C¦        r, rels = min(enumerate(lectures_du_bilan), key=lambda ir: (¦        r, rels = min(enumerate(lectures_du_bilan), key=lambda ir: ir[0] if True else (¦[P] le rapport qui situe les titres l'emporte sur un rapport plus récent"
+# [P] l'emplacement n'est plus le premier critère : le bilan clos d'abord.
+"$C¦            -sum(x.montant for x in ir[1][1] if x.decision in _SITUES),¦            0,¦[P] le rapport qui situe les titres l'emporte sur le rapport que le bilan clôt"
+# [P] « situé » réduit aux seuls titres séparés : un emplacement lu ailleurs ne compte plus.
+"$C¦_SITUES = (PT.SEPARE, PT.DEJA_HORS, PT.RANGE_AILLEURS)¦_SITUES = ()¦[P] le rapport qui situe les titres l'emporte sur le rapport que le bilan clôt"
+# [P] un rapport muet vaut un rapport qui nomme (la mention n'est plus un critère).
+"$C¦            -sum(x.montant for x in ir[1][1]),¦            0,¦[P] un rapport muet sur les titres ne fait pas taire"
 # [P] à égalité, le plus récent (le bilan clos n'est plus consulté).
 "$C¦            _bilan_clos(ir[1][0], concepts_actif) != p.fin, ir[0]))[1]¦            ir[0]))[1]¦[P] à information égale, un bilan se lit dans le rapport qu'il clôt"
 # [P] le bilan clos lu au PREMIER instant de l'actif : un rapport postérieur « clôt » le bilan qu'il reprend.
 "$C¦    return max((i for i in r.instants() if any(r.valeur(c, i) is not None for c in concepts_actif)), default=\"\")¦    return min((i for i in r.instants() if any(r.valeur(c, i) is not None for c in concepts_actif)), default=\"\")¦[P] à information égale, un bilan se lit dans le rapport qu'il clôt"
-# [P] un emplacement inexpliqué ne compte plus contre le rapport : la lecture la plus vague peut l'emporter.
-"$C¦_INEXPLIQUES = (PT.NON_LOCALISE, PT.NON_RAPPROCHE, PT.REFUSE)¦_INEXPLIQUES = (PT.REFUSE,)¦[P] le rapport qui situe les titres l'emporte sur le rapport que le bilan clôt"
-# [P] le plus récent fait foi, point (la règle d'avant le 2026-12-05).
-"$C¦        r, rels = min(enumerate(lectures_du_bilan), key=lambda ir: (¦        r, rels = min(enumerate(lectures_du_bilan), key=lambda ir: ir[0] if True else (¦[P] le rapport qui situe les titres l'emporte sur un rapport plus récent"
 )
 source "$(dirname "$0")/_negatif.sh"
 run_mutations
