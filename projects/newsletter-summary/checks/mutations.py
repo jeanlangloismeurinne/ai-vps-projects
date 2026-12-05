@@ -63,10 +63,17 @@ MUTATIONS = [
     ("lecture non plafonnée", U, "del buf[MAX_BYTES:]     # plafond STRICT même si un seul chunk le dépasse\n                            break", "pass", "check_urlfetch", "plafond de 2 Mo"),
     ("« lien + texte » pris pour un lien seul", U, "_BARE_URL = re.compile(r\"^<?(https?://[^\\s<>]+)>?$\", re.IGNORECASE)", "_BARE_URL = re.compile(r\"^<?(https?://[^\\s<>]+)>?\", re.IGNORECASE)", "check_urlfetch", "à tort reconnu"),
     # ── version texte figée (Payload) ──
-    ("texte figé toujours préféré", "app/summarizer.py", "if text and html and text_html_overlap(text, html) < MIN_TEXT_HTML_OVERLAP:", "if False:", "check_text_html", "T1 (293)"),
-    ("seuil trop bas (0,30) : Payload laissé passer", "app/summarizer.py", "MIN_TEXT_HTML_OVERLAP = 0.5", "MIN_TEXT_HTML_OVERLAP = 0.3", "check_text_html", "T1 (293)"),
+    ("texte figé toujours préféré", "app/summarizer.py", "if text and html and text_html_overlap(text, html) < MIN_TEXT_HTML_OVERLAP:", "if False:", "check_text_html", "T1 (324)"),
+    # 293 (0,40) est aussi rattrapé par la couverture (0,17) : le seuil direct ne garde plus seul que 324 (0,17).
+    ("seuil trop bas (0,15) : Payload Pro laissé passer", "app/summarizer.py", "MIN_TEXT_HTML_OVERLAP = 0.5", "MIN_TEXT_HTML_OVERLAP = 0.15", "check_text_html", "T1 (324)"),
     ("seuil trop haut (0,75) : texte sain écarté", "app/summarizer.py", "MIN_TEXT_HTML_OVERLAP = 0.5", "MIN_TEXT_HTML_OVERLAP = 0.75", "check_text_html", "T2 (120)"),
     ("repli HTML supprimé", "app/summarizer.py", "return text or html", "return text", "check_text_html", "T3"),
+    ("texte tronqué toujours préféré", "app/summarizer.py", "if text and html and html_coverage(text, html) < MIN_HTML_COVERAGE:", "if False:", "check_text_html", "T4 (587)"),
+    ("couverture trop exigeante (0,6) : texte court sain écarté", "app/summarizer.py", "MIN_HTML_COVERAGE = 0.2", "MIN_HTML_COVERAGE = 0.6", "check_text_html", "T5 (360)"),
+    ("URLs comptées comme vocabulaire", "app/summarizer.py", '_URL.sub(" ", s.lower())', "s.lower()", "check_text_html", "T6 (360)"),
+    ("plancher de matière supprimé", "app/summarizer.py", "if len(_words(plain)) < MIN_CONTENT_WORDS:", "if False:", "check_text_html", "T7 (587)"),
+    ("plancher de matière trop haut (20) : mail court réel écarté", "app/summarizer.py", "MIN_CONTENT_WORDS = 10", "MIN_CONTENT_WORDS = 20", "check_text_html", "T7 :"),
+    ("couverture mesurée dans le mauvais sens", "app/summarizer.py", "return len(h & _words(text)) / len(h) if h else 1.0", "return len(h & _words(text)) / len(_words(text)) if h else 1.0", "check_text_html", "T4 (587)"),
     # ── pilotage des règles Gmail ──
     ("adresse mal formée acceptée", GR, "if not _FROM_RE.match(frm):", "if False:", "check_gmail_rules", "G1"),
     ("DENY_FROM ignoré", GR, 'if any(domain == d or domain.endswith("." + d) for d in csv(settings.DENY_FROM)):', "if False:", "check_gmail_rules", "G1"),

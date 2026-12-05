@@ -18,12 +18,23 @@ _html2text.body_width = 0  # pas de césure automatique
 
 
 _WORD = re.compile(r"\w{4,}")
-# Mesuré sur la base (2026-11-21) : expéditeurs sains ≥ 0,69 ; Payload (texte figé sur un vieux numéro) ≤ 0,40.
+_URL = re.compile(r"https?://\S+|www\.\S+")   # jetons de suivi des liens = bruit, pas du vocabulaire
+# Mesuré sur la base (2026-11-21, re-mesuré URLs exclues le 2026-12-05) : expéditeurs sains ≥ 0,69 ;
+# Payload (texte figé sur un vieux numéro) ≤ 0,40.
 MIN_TEXT_HTML_OVERLAP = 0.5
+# Sens inverse — part du vocabulaire du HTML que la version texte couvre. Mesuré (2026-12-05, 551 mails) :
+# sains ≥ 0,53 (noahpinion, vrai billet court) ; general@payloadspace ≤ 0,003 (texte réduit à
+# « * ARTICLES * Unsubscribe » : 2 mots tous présents dans le HTML, donc 0,5 au test direct → laissé passer,
+# et le modèle, sans matière, a inventé une revue de presse). Un texte tronqué n'est pas « le même mail ».
+MIN_HTML_COVERAGE = 0.2
+# Matière minimale avant d'appeler le modèle : sans matière, il INVENTE (constaté le 2026-12-05 sur
+# « * ARTICLES * Unsubscribe », même avec une consigne explicite de ne rien inventer). Mesuré sur 551 mails :
+# plus petit contenu réel = 20 mots distincts (mail transféré à un alias) ; texte tronqué = 2.
+MIN_CONTENT_WORDS = 10
 
 
 def _words(s: str) -> set[str]:
-    return set(_WORD.findall(s.lower()))
+    return set(_WORD.findall(_URL.sub(" ", s.lower())))
 
 
 def text_html_overlap(text: str, html_as_text: str) -> float:
@@ -32,12 +43,21 @@ def text_html_overlap(text: str, html_as_text: str) -> float:
     return len(t & _words(html_as_text)) / len(t) if t else 0.0
 
 
+def html_coverage(text: str, html_as_text: str) -> float:
+    """Part du vocabulaire de la version HTML retrouvée dans la version texte."""
+    h = _words(html_as_text)
+    return len(h & _words(text)) / len(h) if h else 1.0
+
+
 def _to_plain(email: Email) -> str:
     """Préfère le corps texte, sauf s'il ne raconte pas la même chose que le HTML (ce que le lecteur voit)."""
     text = (email.text_body or "").strip()
     html = _html2text.handle(email.html_body).strip() if (email.html_body or "").strip() else ""
     if text and html and text_html_overlap(text, html) < MIN_TEXT_HTML_OVERLAP:
         logger.warning("Mail %s : version texte sans rapport avec le HTML — résumé du HTML.", email.message_id)
+        return html
+    if text and html and html_coverage(text, html) < MIN_HTML_COVERAGE:
+        logger.warning("Mail %s : version texte tronquée par rapport au HTML — résumé du HTML.", email.message_id)
         return html
     return text or html
 
@@ -83,6 +103,10 @@ async def summarize_html(email: Email, *, prompt: str | None = None, plain: str 
     if not plain:
         logger.warning("Email %s sans contenu texte — résumé HTML vide.", email.message_id)
         return ""
+    if len(_words(plain)) < MIN_CONTENT_WORDS:   # garde côté code : le prompt seul ne l'empêche pas
+        logger.warning("Email %s : contenu trop maigre (%d mots) — pas de résumé plutôt qu'un résumé inventé.",
+                       email.message_id, len(_words(plain)))
+        return ""
 
     template = prompt or settings.SUMMARIZE_HTML_PROMPT
     # Garde : même si un prompt édité retire le marqueur {email}, on injecte toujours le
@@ -99,7 +123,9 @@ async def summarize_html(email: Email, *, prompt: str | None = None, plain: str 
         "bordure de carte, et NE répète NI l'expéditeur NI le sujet (l'en-tête et le cadre de la carte "
         "sont ajoutés automatiquement par le code). Commence directement par le contenu (h3/p/ul). "
         "EXCLUS TOUJOURS toute publicité, bandeau promo, offre sponsorisée, encart commercial ou lien "
-        "de parrainage : ne garde que le contenu éditorial du mail."
+        "de parrainage : ne garde que le contenu éditorial du mail. "
+        "Résume UNIQUEMENT ce que contient l'email fourni : n'invente, ne complète ni ne devine aucune "
+        "information. S'il n'a pas de contenu éditorial exploitable, écris une seule phrase qui le dit."
     )
     messages = [
         {"role": "system", "content": system},
