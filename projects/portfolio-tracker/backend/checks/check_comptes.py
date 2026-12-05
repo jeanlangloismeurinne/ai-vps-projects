@@ -671,6 +671,29 @@ def verifier_titres(b):
                    rapports=[vieux, bilan_fictif(en_plus={"EquityMethodInvestments": 300}, instants=[fin])])
     b.check(_v(c, "participations", "B" + fin) == ("depose", 300),
             "[P] deux rapports couvrent le même bilan : le plus récent fait foi", str(exc or _rel(c, fin)))
+    # NVDA réel (2026-12-05) : parmi les rapports qui couvrent un bilan, celui qui situe le mieux ses titres.
+    def deux(premier, second):
+        return essai(C.etablir_comptes, societe_fictive(), emetteur=EMETTEUR, document=DOC, rapports=[premier, second])
+    plus_tard = {"publie_le": "2026-08-01", "depot": "posterieur"}
+    situe_clos = bilan_fictif(en_plus={"EquityMethodInvestments": 300}, instants=[fin])
+    vague_clos = bilan_fictif(declines=[("EquitySecuritiesWithoutReadilyDeterminableFairValueAmount", 300, [])],
+                              instants=[fin])
+    c, exc = deux(situe_clos, bilan_fictif(
+        declines=[("EquitySecuritiesWithoutReadilyDeterminableFairValueAmount", 300, [])],
+        instants=[fin, "2026-06-30"]) | plus_tard)
+    b.check(_rel(c, fin) == [("EquityMethodInvestments", 300, "separe", "participations")],
+            "[P] le rapport qui situe les titres l'emporte sur un rapport plus récent qui les laisse inexpliqués",
+            str(exc or _rel(c, fin)))
+    c, exc = deux(vague_clos, bilan_fictif(en_plus={"EquityMethodInvestments": 300},
+                                           instants=[fin, "2026-06-30"]) | plus_tard)
+    b.check(_rel(c, fin) == [("EquityMethodInvestments", 300, "separe", "participations")],
+            "[P] le rapport qui situe les titres l'emporte sur le rapport que le bilan clôt",
+            str(exc or _rel(c, fin)))
+    c, exc = deux(situe_clos, bilan_fictif(
+        declines=[("EquitySecuritiesFvNi", 300, [("BalanceSheetLocationAxis", "OtherNoncurrentAssetsMember")])],
+        instants=[fin, "2026-06-30"]) | plus_tard)
+    b.check(_rel(c, fin) == [("EquityMethodInvestments", 300, "separe", "participations")],
+            "[P] à information égale, un bilan se lit dans le rapport qu'il clôt", str(exc or _rel(c, fin)))
 
     # Aucune exception par société vers les lignes de la règle
     ref_exc = copy.deepcopy(CC.referentiel())

@@ -236,10 +236,26 @@ def _soldes(gabarit: SC.Gabarit, socle: SC.SocleComptes, periode: str, lignes: s
     return out
 
 
+_INEXPLIQUES = (PT.NON_LOCALISE, PT.NON_RAPPROCHE, PT.REFUSE)   # un emplacement « ailleurs » est situé
+
+
+def _bilan_clos(r: Rapport, concepts_actif: tuple[str, ...]) -> str:
+    """Le bilan que le rapport clôt : le dernier instant où il publie l'actif (sans axe). Lu dans le
+    rapport, sans libellé ni formulaire : les autres faits datés plus tard (la page de garde) n'en sont pas."""
+    return max((i for i in r.instants() if any(r.valeur(c, i) is not None for c in concepts_actif)), default="")
+
+
 def _titres(socle: SC.SocleComptes, gabarit: SC.Gabarit, rapports: list[Rapport], illisibles: list[str]
             ) -> tuple[list[Participation], dict[tuple[str, str], SC.Cellule], list[Classement], list[Manque]]:
-    """La règle générale des titres de participation, instant par instant : le rapport le plus récent
-    qui couvre l'instant fait foi ; un instant sans rapport n'est pas touché (le côté prudent)."""
+    """La règle générale des titres de participation, instant par instant. Parmi les rapports qui
+    couvrent le bilan, fait foi celui qui SITUE LE MIEUX ses titres : le moins de montants laissés sans
+    explication (non localisés, non rapprochés, refusés) ; à égalité, celui que le bilan clôt, puis le
+    plus récent (un rapport refait). Ni « le plus récent » ni « celui qu'il clôt » ne suffisent seuls
+    (NVDA réel, 2026-12-05) : le trimestriel d'août reprend le bilan du 25/01/2026 sans l'emplacement de
+    22 251 M de titres que le rapport annuel donne, et le rapport annuel de 2025 laisse inexpliqués
+    3 387 M que le rapport annuel suivant situe, en comparatif. Le critère est l'information, pas la
+    séparation : un rapport qui sépare plus mais explique moins ne l'emporte pas. Un instant sans rapport
+    n'est pas touché (le côté prudent)."""
     ref = referentiel()["titres_de_participation"]
     lib = referentiel()["manques"]
     racine = lambda cle: tuple(c for r in gabarit.lignes[ref["racines"][cle]].recettes for c in r)
@@ -249,15 +265,20 @@ def _titres(socle: SC.SocleComptes, gabarit: SC.Gabarit, rapports: list[Rapport]
     imposees: dict[tuple[str, str], SC.Cellule] = {}
     non_lus: list[str] = []
     for p in (p for p in socle.periodes if p.cadrage == "instant"):
-        r = next((r for r in rapports if any(r.valeur(c, p.fin) is not None for c in concepts_actif)), None)
-        if r is None:
+        couvrants = [r for r in rapports if any(r.valeur(c, p.fin) is not None for c in concepts_actif)]
+        if not couvrants:
             non_lus.append(p.fin)
             continue
         lu_par = {l["concept"]: c.ligne for c in socle.cellules.values() if c.periode == p.id
                   for l in c.lectures if l.get("concept") and str(l.get("end")) == p.fin}
-        rels = PT.releves(r, p.fin, ref, concepts_actif=concepts_actif, concepts_actif_courant=concepts_ac,
-                          lu_par=lu_par)
-        rels = PT.garder(rels, _soldes(gabarit, socle, p.id, vers_lignes))
+        soldes = _soldes(gabarit, socle, p.id, vers_lignes)
+        lectures_du_bilan = [
+            (r, PT.garder(PT.releves(r, p.fin, ref, concepts_actif=concepts_actif,
+                                     concepts_actif_courant=concepts_ac, lu_par=lu_par), soldes))
+            for r in couvrants]   # `couvrants` garde l'ordre des rapports : le plus récent d'abord
+        r, rels = min(enumerate(lectures_du_bilan), key=lambda ir: (
+            sum(x.montant for x in ir[1][1] if x.decision in _INEXPLIQUES),
+            _bilan_clos(ir[1][0], concepts_actif) != p.fin, ir[0]))[1]
         rels_tous += rels
         for vers in sorted({x.vers for x in rels if x.decision == PT.SEPARE}):
             pris = [x for x in rels if x.decision == PT.SEPARE and x.vers == vers]
