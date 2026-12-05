@@ -1,11 +1,12 @@
 # Comptes et segments — `app/modules/comptes/`
 
-Contrat **2.3.0**. Module M4 du plan `roadmap/V3/07-avant-comite.md` ; tri, questions tranchées et
+Contrat **2.4.0**. Module M4 du plan `roadmap/V3/07-avant-comite.md` ; tri, questions tranchées et
 acceptation (C1-C12) : `roadmap/V3/M4-comptes-segments.md`. **État : lots 1 à 4 construits hors ligne
 (2026-11-28/29, 2026-12-05)** (comptes au gabarit, famille de comptes, ratios, exceptions, manques ; règle générale des
 titres de participation, C9 bis ; ventilation, découpages superposés et périmètre, C5-C7 ; demandes au fil du
-dossier et pas du chef de dossier, C8). Pas encore : le rangement en base (préfixe `comptes_`, migration 066),
-l'écran (C11) et le passage réel.
+dossier et pas du chef de dossier, C8) ; lot 5 construit hors ligne et sur base jetable (2026-12-05) : le
+classement des comptes établis, version par version, et vos corrections de famille (migration 066, tables
+`comptes_*`), l'écran (C11). Pas encore : la migration appliquée en production et le passage réel.
 
 *Ce que ferait un vrai fonds* : quelqu'un remet les comptes au gabarit maison, chaque case avec son
 origine et le bouclage des totaux, puis lit les ratios maison, toujours calculés de la même façon. Une
@@ -71,6 +72,29 @@ depuis la clôture, puis, pour les seuls bilans qui restent sans détail, les ra
   nomme). Ce que M4 a demandé, depuis quand et à quelle date se lit au journal du dossier et aux passages
   notés par `etude` (option C).
 
+## Le classement des comptes et vos corrections (lot 5, décision du 2026-12-05 : versions + corrections)
+
+*Ce que ferait un vrai fonds* : le dossier de comptes établi est classé, daté ; le refaire classe une
+version de plus à côté, jamais une réécriture. Votre correction de la famille est une pièce : qui, quand,
+pourquoi ; la plus récente l'emporte.
+
+- `contrat.ranger(depot, vue, le=…)` : classe les comptes d'une vue (et leurs demandes) **s'ils diffèrent de
+  la dernière version** (empreinte = JSON canonique, `serialisation.en_texte`) ; A → B → A classe trois
+  versions, la dernière fait foi. Une vue en panne ou sans comptes n'est pas classée. Appelé par `etude` à
+  chaque passage où les comptes sont établis (tant que leur pas n'est pas fait).
+- `contrat.lire_comptes_classes(depot, emetteur)` : la version qui fait foi, relue à l'IDENTIQUE
+  (`serialisation.depuis_dict`, guidée par les types du contrat — un champ ajouté ne touche pas ce fichier) ;
+  les ratios se recalculent dessus, ils ne sont jamais classés.
+- `contrat.corriger_famille(...)` : refusée (`CorrectionRefusee`) pour une famille inconnue, sans auteur, signée
+  du système, ou sans motif (10 caractères) ; acceptée, elle est classée, puis les comptes sont rétablis avec
+  elle (gratuit) et classés. `correction_en_vigueur` est passée à `vue_comptes` par le passage.
+- `contrat.vue_ecran(depot, emetteur)` : la version qui fait foi, ses ratios recalculés, le gabarit lisible
+  (états et libellés des lignes, dans l'ordre), l'historique des versions, les corrections, les familles.
+  Route : `app/api/comptes_v2.py` (GET la vue ; POST `famille` : auteur = l'utilisateur, date du serveur).
+  Écran : `frontend/components/v2/ComptesEmetteur.js`, sur la page de l'émetteur.
+- Dépôts : `DepotMemoire` (contrôles), `depot_base` → `depot_base.py`, seul fichier à nommer les tables
+  `comptes_etablissements` et `comptes_corrections` (migration 066, ajout seul gardé par trigger et privilèges).
+
 ## Comment c'est construit
 
 ```
@@ -79,6 +103,9 @@ coeur.py                  famille, comptes, titres de participation, manques, ra
 participations.py         la règle générale des titres de participation (lot 2) — pure
 segments.py               ventilation, découpages superposés, périmètre (lot 3) — pur
 dossier.py                les comptes établis depuis le recueil, le pas du chef de dossier (lot 4)
+rangement.py              le classement des versions, les corrections, la vue de l'écran (lot 5)
+serialisation.py          l'objet `Comptes` en JSON et retour, à l'identique (lot 5)
+depot_base.py             les tables `comptes_*` (migration 066) — seul fichier à les nommer
 adaptateurs/donnees_structurees.py  le format des données structurées → faits (lot 4)
 adaptateurs/balisage.py   le format de balisage : rapports → dépôts du relevé repris (instance, libellés,
                           hiérarchie des membres) ; seul fichier qui touche ce format (charte [C7])
@@ -144,6 +171,7 @@ réduites aux faits utiles ; sans base ni réseau). Preuve qu'il rougit : `check
 | C5 | NVDA réel : quatre axes, chaque axe raccordé à 215 938 (et 302 970 sur douze mois) ; chaque cellule dit son rapport ; faits non rattachés listés, sous-détails comptés ; le résultat sectoriel qui dépasse (−8 910) est dit sans être un manque ; RVMD réel : secteur unique ; aucun rapport, rapport illisible, chiffre d'affaires non raccordé : manques nommés | `[V]` |
 | C6 | deux découpages superposés fictifs (Produits / Services et le détail) : reconnus, reliés (« Produits = A + B + C »), raccordés à part, jamais additionnés ; membre transversal hors découpage ; ensemble qui ne retombe qu'à une période écarté ; trop de membres : nommé ; NVDA réel sans fichier de hiérarchie : les montants rebâtissent « Data Center » / « Compute + Networking » ; avec sa hiérarchie : rien de superposé | `[D]` |
 | C8 | la règle (fictive, NVDA et RVMD réels) ; le pas conduit par le chef (lancées et journalisées, suivies sans bruit, une de plus en route journalisée, une fois chacune, échec relancé une fois, panne nommée, dossier terminé repris quand le parcours s'allonge, pause jamais levée) ; bout en bout par `etude` : vague depuis la clôture, puis remontée aux rapports annuels, dossier terminé sans bilan non lu — `checks/check_comptes_dossier.py` (33), `checks/negatif_comptes_dossier.sh` (28 mutations) | `[F]` `[N]` `[P]` `[B]` |
+| lot 5 | la forme classée relue égale (NVDA, RVMD, MSFT, JPM réels ; NaN refusé) ; une version par changement, A → B → A ; ratios jamais classés ; corrections refusées/acceptées, la plus récente l'emporte ; vue de l'écran et gabarit lisible ; passage qui classe et applique la correction ; route (422, 409, auteur, imports) — `checks/check_comptes_classement.py` (39), `negatif_comptes_classement.sh` (25) ; en base : mêmes gestes en mémoire et en base, ajout seul, contraintes, codec JSON, passage — `checks/check_comptes_persist.py` (57 sur base jetable), `negatif_comptes_persist.sh` (code 4, migration 13) | `[S]` `[V]` `[F]` `[E]` `[B]` `[A]` ; `[B0]`-`[B5]` |
 | C7 | NVDA réel : activités (addition vérifiée Edge Computing 2024 = 13 397, découpage antérieur à part), zones (rupture, comparable depuis le 28/01/2024, exclusions dites) ; fictif : regroupement typé et rebâti, rupture jamais comblée, acquisition significative au seuil du référentiel | `[R]` |
 
 ## Limites — ce que la garde ne voit PAS

@@ -2,7 +2,7 @@
 id: reprise-cartes-provenance
 status: prompt-de-reprise
 created: 2026-08-19
-updated: 2026-12-05 (M4 : lots 1 à 4 construits hors ligne ; prochain pas : lot 5, base + écran + passage réel) — historique des mises à jour : `git log` de ce fichier
+updated: 2026-12-05 (M4 : lot 5 construit, migration 066 appliquée ; prochain pas : déployer, puis passage réel) — historique des mises à jour : `git log` de ce fichier
 project: portfolio-tracker
 role: >
   Prompt de reprise du chantier V3. Ne porte que l'ÉTAT, le PROCHAIN PAS et les pointeurs. Récit →
@@ -34,9 +34,14 @@ seuls rapports annuels pour les bilans encore sans détail (genre ajouté à M2)
 comptes établis à chaque passage tant que le pas n'est pas fait ; chef de dossier : demande lancée en route
 journalisée, **dossier terminé repris pour les pas nouveaux** (NVDA/RVMD/SpaceX repartiront pour les comptes dès
 le déploiement) ; `check_comptes_dossier.py` 33 ok, `negatif_comptes_dossier.sh` 28/28 ; **rien en base ni à l'écran,
-rien déployé**. Prochain pas : **lot 5** — rangement en base (migration 066, `comptes_`), écran (C11), passage réel
-NVDA/RVMD/SpaceX (C2, C3, C8 réel avec `controle_ancien_systeme.sh` sans `--en-memoire`, C10), suite complète (C12) ;
-puis décision **option C** (la vague 1 est la même à chaque dossier qui a un exercice).
+rien déployé**. **Lot 5 construit le 2026-12-05** (décision de l'utilisateur : versions + corrections) : contrat
+2.4.0, comptes classés version par version (ajout seul, la dernière fait foi, ratios jamais rangés), corrections
+de famille, route `comptes_v2.py`, écran `ComptesEmetteur.js` ; `check_comptes_classement.py` 39 ok, négatif 25/25 ;
+`check_comptes_persist.py` 57 ok (base jetable ET prod), négatif code 4/4 + migration 13/13. **Migration 066
+APPLIQUÉE en production le 2026-12-05.** **Code NON DÉPLOYÉ** (déploiement refusé par le classifieur de
+permissions). Prochain pas : `infrastructure/compose-deploy.sh portfolio-tracker …` (les deux services), puis
+passage réel NVDA/RVMD/SpaceX (C2, C3 avec `controle_ancien_systeme.sh` sans `--en-memoire`, C8 réel, C10, C11 à
+l'écran), suite complète pour la ligne de base (C12) ; puis décision **option C**.
 
 Sortis le 2026-11-29 vers l'archive (« 2026-11-29 — sorti de la reprise ») : la mise en production de M2/M3 et de
 l'étude (2026-11-22), les trois vrais dossiers NVDA/RVMD/SpaceX, K13 et le lecteur 1.2.0.
@@ -87,7 +92,7 @@ payante avant le module M6 (carte).**
 - **Chapitres instruits de l'ancien enchaînement** (NVDA, RVMD, MSFT, mesurés le 2026-10-16/17) : archive, « 2026-11-21 — sorti de la reprise » ; ils ne sont pas repris (charte 7).
 - **Suite** `bash backend/checks/run_all.sh` (rouge connu : `check_signature_modele_persist`, données de l'ancien enchaînement) : total, date et commit du dernier passage dans `backend/checks/LIGNE_DE_BASE.md` (écrit par le lanceur — seule source du chiffre, ne pas le recopier ici). Négatifs (2026-10-23, après B4f : explorateur 5/5, architecte 51/51, modèle 71/71, architecture 6/6, périmètre 32/32, ventilation 19/19 — les négatifs se lancent DEPUIS `backend/`).
 - **Production** : rebuild de sécurité du 31/10 (`46a663f`) — embarque B4d, #143, B4f, B4g et le maillon 1 (vérifié fichier par fichier le 2026-11-16) ; M1 pas encore déployé. Migration 062 appliquée. Détail des déploiements et porte de l'architecte NVDA : archive, « 2026-11-13 — sortis de la reprise ».
-- **Migration 063 APPLIQUÉE le 2026-11-16** (fiches des émetteurs, journal des sources avec évaluations et mises en suspens, état des dossiers) ; **064** (`recueil_*`) et **065** (`connaissance_*`, `etude_*`) APPLIQUÉES le 2026-11-22 ; prochaine : 066 (062 = PV de l'architecture, appliquée le 2026-10-22 ; 061 = registres du classeur : architectures, fourchettes, scénarios, déplacements ; 060 = geste `retablir` au PV ; 059 = classement décidé par le comité ; 058 = geste `reinitialiser` au PV ; 056/057 = prompt search-worker v5/v6). Catalogue d'événements **1.7.0** ; notes flash 1.7.0 : RVMD #730-#739,
+- **Migration 063 APPLIQUÉE le 2026-11-16** (fiches des émetteurs, journal des sources avec évaluations et mises en suspens, état des dossiers) ; **064** (`recueil_*`) et **065** (`connaissance_*`, `etude_*`) APPLIQUÉES le 2026-11-22 ; prochaine : 067 (066 = classement des comptes, appliquée le 2026-12-05 ; 062 = PV de l'architecture, appliquée le 2026-10-22 ; 061 = registres du classeur : architectures, fourchettes, scénarios, déplacements ; 060 = geste `retablir` au PV ; 059 = classement décidé par le comité ; 058 = geste `reinitialiser` au PV ; 056/057 = prompt search-worker v5/v6). Catalogue d'événements **1.7.0** ; notes flash 1.7.0 : RVMD #730-#739,
   NVDA #740-#745, MSFT #746-#750.
 - **Réglage `v2_auto_enabled` = FALSE** (le matin ne fait que recenser). Crédit DeepInfra : vérifier par
   un appel minimal avant toute grosse dépense.

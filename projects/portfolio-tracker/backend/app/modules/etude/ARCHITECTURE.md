@@ -41,8 +41,12 @@ service ; sans clef de recherche, rien de payant et le passage le dit). Une seul
 (après la collecte) → mise en lecture (après la collecte) → comptes (M4, après la collecte ; lot 4,
 2026-12-05). Chaque module accepté y ajoutera son pas. **Les comptes s'établissent au passage** (étape 3 bis,
 gratuite, même en pause) tant que leur pas n'est pas fait : `comptes.vue_comptes` lit le recueil, et ce que
-les comptes demandent au fil du dossier part dans l'envoi rangé avec l'état (étape 4). Les comptes ne sont
-pas relus (`lecture_humaine.comptes` = false) tant qu'ils ne sont pas à l'écran (lot 5 de M4).
+les comptes demandent au fil du dossier part dans l'envoi rangé avec l'état (étape 4). Depuis le lot 5 de M4
+(2026-12-05), le passage lit la correction de famille en vigueur (`comptes.correction_en_vigueur`) avant
+d'établir, et **classe** les comptes établis (`comptes.ranger`, dans sa propre transaction ; une version de
+plus seulement s'ils ont changé) — `Monde.comptes`, `monde_en_base` le construit. Les comptes ne sont pas
+relus (`lecture_humaine.comptes` = false) : ils sont désormais à l'écran ; rétablir la relecture est votre
+décision au passage réel.
 
 **Les besoins** (M3 §2) : chaque module consommateur les déclare dans son référentiel et les rend par
 son contrat ; `coeur.rassembler` en fait les demandes (le même genre une fois ; genre inconnu, champ

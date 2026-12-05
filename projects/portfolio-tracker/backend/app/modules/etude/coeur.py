@@ -177,7 +177,11 @@ async def _passer(monde: Monde, dossier: str, *, le: str) -> Passage:
     vue_comptes = None
     try:
         if referentiel()["pas"]["comptes"] not in (await _peek(monde, dossier)).faits:
-            vue_comptes = await COMPTES.vue_comptes(monde.recueil, dossier)
+            correction = None if monde.comptes is None else await COMPTES.correction_en_vigueur(monde.comptes, dossier)
+            vue_comptes = await COMPTES.vue_comptes(monde.recueil, dossier, correction=correction)
+            if monde.comptes is not None:   # classés s'ils diffèrent de la dernière version (ajout seul)
+                async with monde.transaction():
+                    await COMPTES.ranger(monde.comptes, vue_comptes, le=le)
     except Exception as exc:  # noqa: BLE001
         pannes.append(f"comptes : {type(exc).__name__}: {exc}")
 

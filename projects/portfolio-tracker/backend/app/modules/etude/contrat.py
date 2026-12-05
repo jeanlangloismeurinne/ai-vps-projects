@@ -174,6 +174,7 @@ class Monde:
     outils: Any = None
     evaluateur: Any = None
     transaction: Callable[[], AsyncContextManager] = field(default=_sans_transaction)
+    comptes: Any = None     # le classement des comptes (M4) ; absent : les comptes ne sont pas classés
 
 
 # ── LA lecture ──────────────────────────────────────────────────────────────────────────────
@@ -216,12 +217,14 @@ def monde_en_base(connexion: Any, *, outils: Any = None, evaluateur: Any = None)
     (`recueil.outils_reels`, `recueil.evaluateur_reel`), construits par l'appelant avec les clefs du
     service ; absents, rien de payant ne se lance et le passage le dit."""
     from app.modules.chef_de_dossier import contrat as CD
+    from app.modules.comptes import contrat as COMPTES
     from app.modules.connaissance import contrat as K
     from app.modules.emetteurs import contrat as E
     from app.modules.recueil import contrat as R
     return Monde(etude=depot_base(connexion), chef=CD.depot_base(connexion), emetteurs=E.depot_base(connexion),
                  recueil=R.depot_base(connexion), connaissance=K.depot_base(connexion), outils=outils,
-                 evaluateur=evaluateur, transaction=connexion.transaction)
+                 evaluateur=evaluateur, transaction=connexion.transaction,
+                 comptes=COMPTES.depot_base(connexion))
 
 
 async def enregistrer_acte(monde: Monde, dossier: str, cle: str, *, le: str) -> str:

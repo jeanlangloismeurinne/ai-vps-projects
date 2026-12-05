@@ -3,6 +3,7 @@ import Link from 'next/link'
 import { useRouter } from 'next/router'
 import { Card, CardHeader, CardBody, Badge, KeyValue, Dl, EmptyState, ErrorState, MotifLigne } from '../../../components/v2'
 import EtudeEmetteur from '../../../components/v2/EtudeEmetteur'
+import ComptesEmetteur from '../../../components/v2/ComptesEmetteur'
 
 const API = process.env.NEXT_PUBLIC_API_URL || 'http://localhost:8050'
 
@@ -333,6 +334,7 @@ export default function FicheEmetteur() {
         <>
           <FicheCard f={vue.fiche} />
           <EtudeEmetteur emetteur={emetteur} />
+          <ComptesEmetteur emetteur={emetteur} />
           {/* key : le formulaire repart des valeurs de la révision en vigueur après chaque correction */}
           <Corriger key={vue.fiche.revision} f={vue.fiche} emetteur={emetteur} onFait={setVue} />
           <SourcesAdmises sources={vue.fiche.sources} />

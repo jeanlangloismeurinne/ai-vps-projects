@@ -143,7 +143,7 @@ Tout est gratuit (données SEC, code).
 | 2 | Règle générale des titres de participation, lue dans l'arbre de calcul de l'instance détaillée du rapport ; le genre de document correspondant ajouté au référentiel de M2 | C9 bis | **construit hors ligne le 2026-11-28** : contrat 2.1.0, `check_comptes.py` 83 ok, `negatif_comptes.sh` 54/54 ; M2 genre `donnees_detaillees_du_rapport`, `check_recueil.py` 68 ok, `negatif_recueil.sh` 49/49 |
 | 3 | Ventilation et périmètre repris derrière le contrat ; deux découpages superposés | C5, C6, C7 | **construit hors ligne le 2026-11-29** : contrat 2.2.0, `check_comptes.py` 114 ok, `negatif_comptes.sh` 77/77 ; M2 : libellés et hiérarchie des membres ajoutés au genre `donnees_detaillees_du_rapport`, `check_recueil.py` 68 ok, `negatif_recueil.sh` 50/50 ; charte : `negatif_charte_modules.sh` 28/28 + 8 cas permis |
 | 4 | Demandes au fil du dossier, journal des demandes (option C), pas du chef de dossier | C8 (fictive ; base et réel au lot 5) | **construit hors ligne le 2026-12-05** : contrat 2.3.0, `check_comptes_dossier.py` 33 ok, `negatif_comptes_dossier.sh` 28/28 ; M2 : genre `donnees_detaillees_des_rapports_annuels` + `suivre_demandes` ; chef de dossier : demande lancée en route journalisée, dossier terminé repris quand le parcours s'allonge ; `etude` : pas des comptes au parcours, comptes établis au passage |
-| 5 | Rangement en base (migration 066, préfixe `comptes_`), écran, passage réel NVDA, RVMD, SpaceX, contrôle par l'ancien système | C2 réel, C3, C10 réel, C11, C12 | à faire |
+| 5 | Rangement en base (migration 066, préfixe `comptes_`), écran, passage réel NVDA, RVMD, SpaceX, contrôle par l'ancien système | C2 réel, C3, C10 réel, C11, C12 | **construit hors ligne et sur base jetable le 2026-12-05** (décision du jour : versions + corrections) : contrat 2.4.0, `check_comptes_classement.py` 39 ok, `negatif_comptes_classement.sh` 25/25 ; `check_comptes_persist.py` 57 ok sur base jetable (rôle applicatif), `negatif_comptes_persist.sh` code 4/4 + migration 13/13 ; route `comptes_v2.py`, écran `ComptesEmetteur.js` (compile). **Reste** : 066 appliquée en production, déploiement, passage réel (C2, C3, C8 réel, C10 réel, C11 à l'écran), C12 |
 
 **Constaté en construisant le lot 1 (2026-11-28)** — à reprendre au lot 2 :
 - L'arbre de calcul du rapport annuel NVIDIA clos le 25/01/2026 (`nvda-20260125_cal.xml`, gratuit) montre
@@ -212,4 +212,16 @@ Tout est gratuit (données SEC, code).
   qu'on ne voit pas n'en est pas une) ; à rétablir avec l'écran si vous voulez les valider.
 - Le registre ne liste que les dépôts « récents » d'une société : remonter à cinq ans de rapports annuels
   pour une société très active est à vérifier au passage réel (lot 5).
+
+**Décidé et construit au lot 5 (2026-12-05)** :
+- **Ce qui se range** (décision de l'utilisateur, « versions + corrections ») : chaque établissement des
+  comptes qui diffère du précédent est classé (ajout seul ; la dernière version fait foi ; les ratios ne sont
+  jamais rangés, ils se recalculent sur la version relue) ; vos corrections de famille sont classées, la plus
+  récente l'emporte, et une correction rétablit et classe aussitôt les comptes (gratuit). Les demandes faites
+  ne sont pas dupliquées : elles sont déjà au journal du dossier (option C).
+- La version classée se relit **égale** à l'objet établi (NVDA avec trois rapports : 204 Ko) : la forme suit
+  les types du contrat, aucune liste de champs à tenir à jour.
+- Le test négatif a trouvé du code mort (une branche de relecture jamais atteinte) et deux gardes trop lâches
+  (une version « la première fait foi » invisible dans un scénario A → B → A ; une vue « en panne » sans
+  comptes) : corrigés avant livraison.
 

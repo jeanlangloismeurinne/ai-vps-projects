@@ -17,6 +17,9 @@ générale des titres de participation, lue dans les données détaillées des r
 (`Ventilation`). Lot 4 (2.3.0, ajout seul) : les manques datés (`Manque.periodes`), ce que M4 demande à la
 collecte au fil du dossier (`demandes_au_fil`), les comptes établis depuis le recueil d'un dossier
 (`vue_comptes`) et le pas déclaré au chef de dossier (`pas_comptes`) — `roadmap/V3/M4-comptes-segments.md`.
+Lot 5 (2.4.0, ajout seul) : le classement des comptes établis, version par version (`Etablissement`,
+`ranger`, `lire_comptes_classes`), les corrections de famille (`corriger_famille`), le dépôt (`Depot`,
+`DepotMemoire`, `depot_base` — tables `comptes_*`, migration 066) et la vue de l'écran (`vue_ecran`).
 Rien ici ne connaît une société, un pays, un formulaire ni un concept comptable : ce sont des données
 (`referentiel.json`, `gabarit_*.yaml`).
 """
@@ -25,9 +28,9 @@ from __future__ import annotations
 import json
 from dataclasses import dataclass
 from pathlib import Path
-from typing import Any, Mapping, Sequence
+from typing import Any, Mapping, Protocol, Sequence
 
-VERSION_CONTRAT = "2.3.0"
+VERSION_CONTRAT = "2.4.0"
 NOM_DU_MODULE = "comptes"
 
 _REFERENTIEL = Path(__file__).resolve().parent / "referentiel.json"
@@ -39,6 +42,10 @@ AUTEUR_SYSTEME = "systeme"
 RECONSTITUES = "reconstitues"                 # au moins une période reconstituée
 FAMILLE_SANS_GABARIT = "famille_sans_gabarit"  # une banque : aucune case, jamais des comptes industriels
 SANS_DONNEES = "sans_donnees"                  # aucune période lisible dans les données structurées
+
+
+class CorrectionRefusee(Exception):
+    """Votre correction de famille est refusée (famille inconnue, sans auteur, sans motif) : le motif le dit."""
 
 
 class ReferentielInvalide(Exception):
@@ -359,12 +366,14 @@ def demandes_au_fil(comptes: Comptes) -> tuple[DemandeAuFil, ...]:
     return coeur.demandes_au_fil(comptes)
 
 
-async def vue_comptes(recueil_depot: Any, emetteur: str) -> VueComptes:
+async def vue_comptes(recueil_depot: Any, emetteur: str, *,
+                      correction: Mapping[str, str] | None = None) -> VueComptes:
     """Les comptes d'un dossier, établis depuis ce que sa collecte a rangé (les données structurées les
     plus récentes, les données détaillées de chaque rapport), et ce qu'ils font demander. Lit le recueil
-    par son contrat ; n'écrit rien. Une panne se rend dans `erreur`, elle ne lève pas."""
+    par son contrat ; n'écrit rien. `correction` : la correction de famille en vigueur
+    (`correction_en_vigueur`). Une panne se rend dans `erreur`, elle ne lève pas."""
     from . import dossier
-    return await dossier.vue_comptes(recueil_depot, emetteur)
+    return await dossier.vue_comptes(recueil_depot, emetteur, correction=correction)
 
 
 def pas_comptes(nom: str, emetteur: str, vue: VueComptes | None, vue_recueil: Any, envoi: Any, *,
@@ -376,3 +385,117 @@ def pas_comptes(nom: str, emetteur: str, vue: VueComptes | None, vue_recueil: An
     été établis à ce passage, le pas attend le suivant."""
     from . import dossier
     return dossier.pas_comptes(nom, emetteur, vue, vue_recueil, envoi, apres=apres)
+
+
+# ── Lot 5 : le classement des comptes établis et les corrections de famille ──────────────────────────
+
+@dataclass(frozen=True)
+class Etablissement:
+    """Une version classée des comptes d'un émetteur : les comptes tels qu'établis, ce qu'ils faisaient
+    demander, la date, et l'empreinte (le JSON canonique des deux) qui dit si une version est la même
+    qu'une autre. Ajout seul : refaire les comptes classe une version de plus, jamais une réécriture."""
+    emetteur: str
+    empreinte: str
+    etabli_le: str
+    comptes: Comptes
+    demandes: tuple[DemandeAuFil, ...] = ()
+
+
+@dataclass(frozen=True)
+class CorrectionFamille:
+    """Votre correction de la famille de comptes : la plus récente l'emporte, les autres restent lisibles."""
+    emetteur: str
+    famille: str
+    auteur: str
+    motif: str
+    le: str
+
+
+class Depot(Protocol):
+    """Où le module classe. Établissements et corrections sont en AJOUT SEUL, dans l'ordre d'arrivée.
+    `etablissements` rend les en-têtes {rang, empreinte, etabli_le} dans l'ordre ; `etablissement` une
+    version entière par son rang ; les lignes sont celles de `rangement` (formes JSON du contrat)."""
+
+    async def ranger_etablissement(self, ligne: Mapping[str, Any]) -> None: ...
+
+    async def etablissements(self, emetteur: str) -> Sequence[Mapping[str, Any]]: ...
+
+    async def etablissement(self, emetteur: str, rang: int) -> Mapping[str, Any] | None: ...
+
+    async def ajouter_correction(self, ligne: Mapping[str, Any]) -> None: ...
+
+    async def corrections(self, emetteur: str) -> Sequence[Mapping[str, Any]]: ...
+
+
+class DepotMemoire:
+    """Dépôt en mémoire : celui des contrôles et de la société fictive (aucune base). Il copie en JSON à
+    l'entrée et à la sortie, comme la base : rien de ce qu'on lui donne ne peut être modifié après coup."""
+
+    def __init__(self) -> None:
+        self._etablissements: list[str] = []
+        self._corrections: list[str] = []
+
+    async def ranger_etablissement(self, ligne: Mapping[str, Any]) -> None:
+        self._etablissements.append(json.dumps(ligne, ensure_ascii=False, allow_nan=False))
+
+    async def etablissements(self, emetteur: str) -> Sequence[Mapping[str, Any]]:
+        rendus = []
+        for rang, texte in enumerate(self._etablissements, start=1):
+            l = json.loads(texte)
+            if l["emetteur"] == emetteur:
+                rendus.append({"rang": rang, "empreinte": l["empreinte"], "etabli_le": l["etabli_le"]})
+        return rendus
+
+    async def etablissement(self, emetteur: str, rang: int) -> Mapping[str, Any] | None:
+        if not 1 <= rang <= len(self._etablissements):
+            return None
+        l = json.loads(self._etablissements[rang - 1])
+        return l if l["emetteur"] == emetteur else None
+
+    async def ajouter_correction(self, ligne: Mapping[str, Any]) -> None:
+        self._corrections.append(json.dumps(ligne, ensure_ascii=False))
+
+    async def corrections(self, emetteur: str) -> Sequence[Mapping[str, Any]]:
+        return [l for l in map(json.loads, self._corrections) if l["emetteur"] == emetteur]
+
+
+def depot_base(connexion: Any) -> Depot:
+    """Le dépôt en base (tables `comptes_*`, migration 066) sur une connexion que l'appelant possède."""
+    from .depot_base import DepotBase
+    return DepotBase(connexion)
+
+
+async def ranger(depot: Depot, vue: VueComptes | None, *, le: str) -> Etablissement | None:
+    """Classe les comptes d'une vue s'ils diffèrent de la dernière version classée ; rend la version qui
+    fait foi. Une vue en panne ou sans comptes : rien n'est classé (None)."""
+    from . import rangement
+    return await rangement.ranger(depot, vue, le=le)
+
+
+async def lire_comptes_classes(depot: Depot, emetteur: str) -> Etablissement | None:
+    """La version des comptes qui fait foi (la dernière classée), relue à l'identique ; ses ratios se
+    recalculent par `ratios(e.comptes)`."""
+    from . import rangement
+    return await rangement.dernier(depot, emetteur)
+
+
+async def correction_en_vigueur(depot: Depot, emetteur: str) -> dict[str, str] | None:
+    """La correction de famille la plus récente ({famille, auteur, motif}) — à passer à `vue_comptes`."""
+    from . import rangement
+    return await rangement.correction_en_vigueur(depot, emetteur)
+
+
+async def corriger_famille(depot: Depot, recueil_depot: Any, emetteur: str, *, famille: str, auteur: str,
+                           motif: str, le: str) -> Etablissement | None:
+    """Vous corrigez la famille de comptes : la correction est classée, les comptes rétablis avec elle et
+    classés. Refusée (`CorrectionRefusee`) pour une famille inconnue, sans auteur ou sans motif."""
+    from . import rangement
+    return await rangement.corriger_famille(depot, recueil_depot, emetteur, famille=famille, auteur=auteur,
+                                            motif=motif, le=le)
+
+
+async def vue_ecran(depot: Depot, emetteur: str) -> dict[str, Any]:
+    """Ce que l'écran montre pour un émetteur : la version qui fait foi (comptes, demandes), les ratios
+    recalculés, l'historique des versions, les corrections et les familles. Aucun module ne s'en sert."""
+    from . import rangement
+    return await rangement.vue_ecran(depot, emetteur)

@@ -63,10 +63,12 @@ async def lire_entrees(recueil_depot: Any, emetteur: str) -> tuple[dict[str, Any
     return faits, document, rapports
 
 
-async def vue_comptes(recueil_depot: Any, emetteur: str) -> VueComptes:
+async def vue_comptes(recueil_depot: Any, emetteur: str, *,
+                      correction: Mapping[str, str] | None = None) -> VueComptes:
     try:
         faits, document, rapports = await lire_entrees(recueil_depot, emetteur)
-        comptes = coeur.etablir(faits, emetteur=emetteur, document=document, rapports=rapports)
+        comptes = coeur.etablir(faits, emetteur=emetteur, document=document, rapports=rapports,
+                                correction=correction)
         return VueComptes(emetteur, comptes, coeur.demandes_au_fil(comptes))
     except DonneesIllisibles as exc:
         return VueComptes(emetteur, erreur=f"données structurées illisibles : {exc}")
