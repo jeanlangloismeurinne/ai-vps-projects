@@ -87,7 +87,7 @@ async def main() -> int:
         if sp and "B" + x["instant"] == sp[0] and x["decision"] == "separe":
             x["vers"] = "ailleurs"
     attendre(f"séparation par le rapport effacée ({sp}) : la ligne de titres n'est plus excusée", m, socle,
-             sp or ("sans sujet", ""))
+             (sp[1], sp[0]) if sp else ("sans sujet", ""))
 
     m = copy.deepcopy(comptes)
     _case(m, "tresorerie", "B2026-01-25")["etat"] = "compte_zero"

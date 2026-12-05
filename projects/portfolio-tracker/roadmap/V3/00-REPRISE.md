@@ -2,7 +2,7 @@
 id: reprise-cartes-provenance
 status: prompt-de-reprise
 created: 2026-08-19
-updated: 2026-12-05 (M4 : lot 5 construit, migration 066 appliquée ; prochain pas : déployer, puis passage réel) — historique des mises à jour : `git log` de ce fichier
+updated: 2026-12-05 (M4 : lot 5 passé en réel, contrat 2.5.1 déployé ; prochain pas : C11 à l'écran, option C) — historique des mises à jour : `git log` de ce fichier
 project: portfolio-tracker
 role: >
   Prompt de reprise du chantier V3. Ne porte que l'ÉTAT, le PROCHAIN PAS et les pointeurs. Récit →
@@ -28,20 +28,14 @@ ligne d'acceptation de M6 (`07-avant-comite.md` § « À l'ouverture de M6 ») ;
 C1-C12, **questions 1-3 tranchées le 2026-11-28** : famille de comptes déterminée par le système depuis les
 comptes publiés ; règle générale pour les titres de participation, seule l'exception RVMD reste ;
 données structurées seulement, SpaceX reçoit son trimestre et le manque nommé). **Lots 1 à 4 construits hors ligne**
-(2026-11-28/29, 2026-12-05 ; contrat 2.3.0 ; détail et constats `M4-comptes-segments.md` §5). Lot 4 = demandes au fil
-du dossier (C8) : vague 1 depuis la clôture (comptes intermédiaires + données détaillées des rapports), vague 2 les
-seuls rapports annuels pour les bilans encore sans détail (genre ajouté à M2) ; pas `comptes` au parcours de `etude`,
-comptes établis à chaque passage tant que le pas n'est pas fait ; chef de dossier : demande lancée en route
-journalisée, **dossier terminé repris pour les pas nouveaux** (NVDA/RVMD/SpaceX repartiront pour les comptes dès
-le déploiement) ; `check_comptes_dossier.py` 33 ok, `negatif_comptes_dossier.sh` 28/28 ; **rien en base ni à l'écran,
-rien déployé**. **Lot 5 construit le 2026-12-05** (décision de l'utilisateur : versions + corrections) : contrat
-2.4.0, comptes classés version par version (ajout seul, la dernière fait foi, ratios jamais rangés), corrections
-de famille, route `comptes_v2.py`, écran `ComptesEmetteur.js` ; `check_comptes_classement.py` 39 ok, négatif 25/25 ;
-`check_comptes_persist.py` 57 ok (base jetable ET prod), négatif code 4/4 + migration 13/13. **Migration 066
-APPLIQUÉE en production le 2026-12-05.** **Code NON DÉPLOYÉ** (déploiement refusé par le classifieur de
-permissions). Prochain pas : `infrastructure/compose-deploy.sh portfolio-tracker …` (les deux services), puis
-passage réel NVDA/RVMD/SpaceX (C2, C3 avec `controle_ancien_systeme.sh` sans `--en-memoire`, C8 réel, C10, C11 à
-l'écran), suite complète pour la ligne de base (C12) ; puis décision **option C**.
+(2026-11-28/29, 2026-12-05 ; détail et constats `M4-comptes-segments.md` §5 ; lot 4 = demandes au fil du dossier, C8). **Lot 5 construit et PASSÉ EN RÉEL le 2026-12-05** (déployé, contrat **2.5.1**, migration
+066 appliquée) : les trois dossiers sont repartis seuls, vagues 1 et 2 collectées (0 $), comptes classés ;
+**C2, C3, C8, C9 bis, C10, C12 tenus en réel** (détail : `M4-comptes-segments.md`, « Passage réel ») ; outil
+neuf `tools/controle_comptes_ancien.sh` (C3, négatif 7/7). Deux défauts trouvés au passage réel et corrigés :
+quel rapport fait foi pour un bilan (règle 2.5.1 : celui qui situe le plus de titres) ; comptes d'un dossier
+terminé refaits quand leur méthode change (`a_retablir`). **Prochain pas : C11 — votre lecture de l'écran**
+(page de l'émetteur NVDA, RVMD, SpaceX : comptes, bouclages, ratios, ventilation, manques, demandes,
+versions) ; **puis décision option C** (matière au plan M4) ; puis clôture de M4.
 
 Sortis le 2026-11-29 vers l'archive (« 2026-11-29 — sorti de la reprise ») : la mise en production de M2/M3 et de
 l'étude (2026-11-22), les trois vrais dossiers NVDA/RVMD/SpaceX, K13 et le lecteur 1.2.0.

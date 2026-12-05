@@ -143,7 +143,7 @@ Tout est gratuit (données SEC, code).
 | 2 | Règle générale des titres de participation, lue dans l'arbre de calcul de l'instance détaillée du rapport ; le genre de document correspondant ajouté au référentiel de M2 | C9 bis | **construit hors ligne le 2026-11-28** : contrat 2.1.0, `check_comptes.py` 83 ok, `negatif_comptes.sh` 54/54 ; M2 genre `donnees_detaillees_du_rapport`, `check_recueil.py` 68 ok, `negatif_recueil.sh` 49/49 |
 | 3 | Ventilation et périmètre repris derrière le contrat ; deux découpages superposés | C5, C6, C7 | **construit hors ligne le 2026-11-29** : contrat 2.2.0, `check_comptes.py` 114 ok, `negatif_comptes.sh` 77/77 ; M2 : libellés et hiérarchie des membres ajoutés au genre `donnees_detaillees_du_rapport`, `check_recueil.py` 68 ok, `negatif_recueil.sh` 50/50 ; charte : `negatif_charte_modules.sh` 28/28 + 8 cas permis |
 | 4 | Demandes au fil du dossier, journal des demandes (option C), pas du chef de dossier | C8 (fictive ; base et réel au lot 5) | **construit hors ligne le 2026-12-05** : contrat 2.3.0, `check_comptes_dossier.py` 33 ok, `negatif_comptes_dossier.sh` 28/28 ; M2 : genre `donnees_detaillees_des_rapports_annuels` + `suivre_demandes` ; chef de dossier : demande lancée en route journalisée, dossier terminé repris quand le parcours s'allonge ; `etude` : pas des comptes au parcours, comptes établis au passage |
-| 5 | Rangement en base (migration 066, préfixe `comptes_`), écran, passage réel NVDA, RVMD, SpaceX, contrôle par l'ancien système | C2 réel, C3, C10 réel, C11, C12 | **construit hors ligne et sur base jetable le 2026-12-05** (décision du jour : versions + corrections) : contrat 2.4.0, `check_comptes_classement.py` 39 ok, `negatif_comptes_classement.sh` 25/25 ; `check_comptes_persist.py` 57 ok sur base jetable (rôle applicatif), `negatif_comptes_persist.sh` code 4/4 + migration 13/13 ; route `comptes_v2.py`, écran `ComptesEmetteur.js` (compile). **Reste** : 066 appliquée en production, déploiement, passage réel (C2, C3, C8 réel, C10 réel, C11 à l'écran), C12 |
+| 5 | Rangement en base (migration 066, préfixe `comptes_`), écran, passage réel NVDA, RVMD, SpaceX, contrôle par l'ancien système | C2 réel, C3, C10 réel, C11, C12 | **construit hors ligne et sur base jetable le 2026-12-05** (décision du jour : versions + corrections) : contrat 2.4.0, `check_comptes_classement.py` 39 ok, `negatif_comptes_classement.sh` 25/25 ; `check_comptes_persist.py` 57 ok sur base jetable (rôle applicatif), `negatif_comptes_persist.sh` code 4/4 + migration 13/13 ; route `comptes_v2.py`, écran `ComptesEmetteur.js` (compile). **Passage réel le 2026-12-05** (déployé, contrat 2.5.1) : C2, C3, C8, C9 bis, C10, C12 tenus en réel (détail ci-dessous). **Reste : C11 à l'écran** (votre lecture), puis la décision option C |
 
 **Constaté en construisant le lot 1 (2026-11-28)** — à reprendre au lot 2 :
 - L'arbre de calcul du rapport annuel NVIDIA clos le 25/01/2026 (`nvda-20260125_cal.xml`, gratuit) montre
@@ -225,3 +225,35 @@ Tout est gratuit (données SEC, code).
   (une version « la première fait foi » invisible dans un scénario A → B → A ; une vue « en panne » sans
   comptes) : corrigés avant livraison.
 
+
+**Passage réel (2026-12-05, contrat 2.5.1, déployé)** — les trois dossiers sont repartis seuls au déploiement :
+- **C8 réel** : vague 1 (comptes intermédiaires + données détaillées des rapports depuis la clôture) lancée
+  au 1ᵉʳ passage, collectée au 2ᵉ ; vague 2 (rapports annuels, NVDA depuis le 31/01/2021, RVMD depuis le
+  31/12/2020) au 3ᵉ ; parcours terminés au 4ᵉ (SpaceX au 3ᵉ, sans vague 2). Coût déclaré : 0 $. Le registre a
+  bien rendu cinq ans de rapports annuels (8 rapports NVDA). `controle_ancien_systeme.sh` (sans
+  `--en-memoire`) : 57 fiches, 24 retrouvées, 2 écarts expliqués, **0 inexpliqué** ; dépôts non recollectés
+  41 → 29, tous hors du périmètre des comptes (8-K, convocations, formulaires 4, commentaires du directeur
+  financier, pages de visualisation, texte HTML d'un rapport dont M4 ne demande que les données structurées).
+- **C2 réel** : bouclages NVDA 26/26, RVMD 20/20, SpaceX 2/2 ; chaque case dit son état et son origine.
+  **C10 réel** : SpaceX traverse (un bilan, « sans exercice » nommé, 653 M de titres « à vérifier »).
+- **C3** : outil neuf `tools/controle_comptes_ancien.sh` (le même document de données structurées passé à
+  l'ancienne reconstitution, case par case ; chaque écart expliqué PAR LES MONTANTS : sur une ligne de titres
+  par ce que M4 en dit, ailleurs comme contrepartie exacte d'un écart de titres du même bilan) : 736 cases
+  identiques, 16 écarts expliqués, **0 inexpliqué** ; 43 + 14 cases d'un seul côté (lignes renommées entre
+  gabarits, mêmes montants ; SpaceX sans exercice pour l'ancien code). Négatif
+  `tools/negatif_controle_comptes_ancien.sh` 7/7 (une mutation sans sujet dans les données compte FAIL).
+- **C9 bis réel** : NVDA retombe sur l'acceptation (12 886 courants, 22 251 + 4 840 non courants au
+  25/01/2026 ; 3 387 au 26/01/2025, 381 nommés ; capital employé −39 977) — **après deux corrections**
+  ci-dessous. **C12** : suite 7 423 assertions, seul rouge connu.
+- **Trouvé au passage réel, corrigé** : ① « le rapport le plus récent fait foi » lisait le bilan de fin
+  d'exercice dans le trimestriel d'août, qui ne le reprend qu'en comparatif, sans l'emplacement de 22 251 M de
+  titres (capital employé surévalué de 27 Md$) ; « celui que le bilan clôt » ne suffit pas non plus (le
+  rapport annuel 2025 laisse 3 387 M sans emplacement que le suivant situe ; celui de 2023 ne dit rien de
+  288 M que le suivant nomme — trouvé par C3). Règle 2.5.1 : fait foi le rapport qui **situe** le plus de
+  titres, puis qui en **mentionne** le plus, puis que le bilan clôt, puis le plus récent (`check_comptes`
+  128, négatif 83/83). ② Les comptes d'un dossier dont le pas est fait n'étaient **jamais refaits** : une
+  règle corrigée ne touchait pas NVDA. Désormais refaits quand leur méthode change (contrat, référentiel,
+  gabarit : `a_retablir`) — une règle corrigée monte la version du contrat (`check_comptes_classement` 40,
+  négatif 28/28). Les demandes que ferait une telle réfection ne relancent pas un dossier terminé.
+- **Option C, matière** : la vague 1 a été identique pour les trois dossiers et a coûté un passage
+  d'attente chacun ; la vague 2 n'a concerné que les sociétés à cinq ans d'historique.

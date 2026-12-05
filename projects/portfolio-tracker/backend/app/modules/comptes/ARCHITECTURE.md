@@ -1,6 +1,6 @@
 # Comptes et segments — `app/modules/comptes/`
 
-Contrat **2.4.0**. Module M4 du plan `roadmap/V3/07-avant-comite.md` ; tri, questions tranchées et
+Contrat **2.5.1**. Module M4 du plan `roadmap/V3/07-avant-comite.md` ; tri, questions tranchées et
 acceptation (C1-C12) : `roadmap/V3/M4-comptes-segments.md`. **État : lots 1 à 4 construits hors ligne
 (2026-11-28/29, 2026-12-05)** (comptes au gabarit, famille de comptes, ratios, exceptions, manques ; règle générale des
 titres de participation, C9 bis ; ventilation, découpages superposés et périmètre, C5-C7 ; demandes au fil du
@@ -81,7 +81,10 @@ pourquoi ; la plus récente l'emporte.
 - `contrat.ranger(depot, vue, le=…)` : classe les comptes d'une vue (et leurs demandes) **s'ils diffèrent de
   la dernière version** (empreinte = JSON canonique, `serialisation.en_texte`) ; A → B → A classe trois
   versions, la dernière fait foi. Une vue en panne ou sans comptes n'est pas classée. Appelé par `etude` à
-  chaque passage où les comptes sont établis (tant que leur pas n'est pas fait).
+  chaque passage où les comptes sont établis : tant que leur pas n'est pas fait, puis **quand leur méthode
+  change** (`contrat.a_retablir` : aucune version classée, ou la dernière établie sous un autre contrat,
+  référentiel ou gabarit — `coeur.methode_perimee`, 2.5.0). Une règle corrigée monte donc la version du
+  contrat, sinon elle ne touche jamais un dossier terminé (constaté au passage réel NVDA du 2026-12-05).
 - `contrat.lire_comptes_classes(depot, emetteur)` : la version qui fait foi, relue à l'IDENTIQUE
   (`serialisation.depuis_dict`, guidée par les types du contrat — un champ ajouté ne touche pas ce fichier) ;
   les ratios se recalculent dessus, ils ne sont jamais classés.
@@ -117,7 +120,10 @@ gabarit_generaliste.yaml  le gabarit de la famille généraliste (2.0.0, repris 
 ```
 
 **La règle des titres de participation** (`participations.py`, en tête le détail) : pour chaque
-instant de bilan couvert par un rapport (le plus récent fait foi), les feuilles de l'arbre de calcul
+instant de bilan couvert par un rapport (fait foi celui qui SITUE le plus de titres, puis qui en
+MENTIONNE le plus, puis que le bilan clôt, puis le plus récent — 2.5.1, passage réel NVDA du 2026-12-05 :
+un rapport postérieur ne reprend un bilan qu'en comparatif, avec moins de détail, et un rapport muet ne
+fait pas taire un montant nommé ailleurs), les feuilles de l'arbre de calcul
 sous le total de l'actif sont les lignes du bilan de la société ; les titres détenus dans chacune se
 lisent (a) parce que la ligne EST un concept de titres, (b) par l'axe « emplacement au bilan » (membre
 standard du référentiel, ou membre propre que la ligne déclare pour toute sa valeur), (c) par la ligne
@@ -166,12 +172,12 @@ réduites aux faits utiles ; sans base ni réseau). Preuve qu'il rougit : `check
 | C4 | ratios hors de l'objet, recalculés à la lecture ; versions dans l'empreinte | `[C4]` |
 | C9 | famille lue dans les comptes (banque fictive, JPM réel → bancaire ; NVDA, RVMD, MSFT → généraliste) ; seuil ; recoupement ; correction ; famille sans gabarit = aucune case | `[C9]` |
 | C9 bis (exceptions) | exception appliquée à son émetteur seul, refusée sans motif ni pièce ; plus aucun reclassement NVDA | `[X1]` |
-| C9 bis (règle) | NVDA réel : 12 886 courants, 22 251 + 4 840 non courants au 25/01/2026, 3 387 au 26/01/2025, 381 non rapprochés nommés, origines (document, dépôt, axes), capital employé −39 977 ; MSFT réel : déjà hors du capital (27 240 placements, 1 616 trésorerie), rien séparé, rien de non rapproché ; formes fictives : ligne propre, emplacement standard, emplacement propre déclaré par sa ligne, placements déclinés par instrument, emplacement inconnu, plus que le solde, ligne lue par une autre ligne, deux concepts au même emplacement (jamais additionnés), total non rapproché, rapport illisible, instant sans rapport, rapport le plus récent ; aucune exception par société vers ces lignes | `[P]` |
+| C9 bis (règle) | le rapport qui situe le plus, puis qui mentionne le plus, puis que le bilan clôt, puis le plus récent (2.5.1 ; quatre formes fictives, dont le rapport muet) ; NVDA réel : 12 886 courants, 22 251 + 4 840 non courants au 25/01/2026, 3 387 au 26/01/2025, 381 non rapprochés nommés, origines (document, dépôt, axes), capital employé −39 977 ; MSFT réel : déjà hors du capital (27 240 placements, 1 616 trésorerie), rien séparé, rien de non rapproché ; formes fictives : ligne propre, emplacement standard, emplacement propre déclaré par sa ligne, placements déclinés par instrument, emplacement inconnu, plus que le solde, ligne lue par une autre ligne, deux concepts au même emplacement (jamais additionnés), total non rapproché, rapport illisible, instant sans rapport, rapport le plus récent ; aucune exception par société vers ces lignes | `[P]` |
 | C10 | un trimestre seul : dernier bilan et manque nommé ; aucune donnée : manque et genre qui le comble ; moins de cinq exercices : nommé | `[C10]` |
 | C5 | NVDA réel : quatre axes, chaque axe raccordé à 215 938 (et 302 970 sur douze mois) ; chaque cellule dit son rapport ; faits non rattachés listés, sous-détails comptés ; le résultat sectoriel qui dépasse (−8 910) est dit sans être un manque ; RVMD réel : secteur unique ; aucun rapport, rapport illisible, chiffre d'affaires non raccordé : manques nommés | `[V]` |
 | C6 | deux découpages superposés fictifs (Produits / Services et le détail) : reconnus, reliés (« Produits = A + B + C »), raccordés à part, jamais additionnés ; membre transversal hors découpage ; ensemble qui ne retombe qu'à une période écarté ; trop de membres : nommé ; NVDA réel sans fichier de hiérarchie : les montants rebâtissent « Data Center » / « Compute + Networking » ; avec sa hiérarchie : rien de superposé | `[D]` |
 | C8 | la règle (fictive, NVDA et RVMD réels) ; le pas conduit par le chef (lancées et journalisées, suivies sans bruit, une de plus en route journalisée, une fois chacune, échec relancé une fois, panne nommée, dossier terminé repris quand le parcours s'allonge, pause jamais levée) ; bout en bout par `etude` : vague depuis la clôture, puis remontée aux rapports annuels, dossier terminé sans bilan non lu — `checks/check_comptes_dossier.py` (33), `checks/negatif_comptes_dossier.sh` (28 mutations) | `[F]` `[N]` `[P]` `[B]` |
-| lot 5 | la forme classée relue égale (NVDA, RVMD, MSFT, JPM réels ; NaN refusé) ; une version par changement, A → B → A ; ratios jamais classés ; corrections refusées/acceptées, la plus récente l'emporte ; vue de l'écran et gabarit lisible ; passage qui classe et applique la correction ; route (422, 409, auteur, imports) — `checks/check_comptes_classement.py` (39), `negatif_comptes_classement.sh` (25) ; en base : mêmes gestes en mémoire et en base, ajout seul, contraintes, codec JSON, passage — `checks/check_comptes_persist.py` (57 sur base jetable), `negatif_comptes_persist.sh` (code 4, migration 13) | `[S]` `[V]` `[F]` `[E]` `[B]` `[A]` ; `[B0]`-`[B5]` |
+| lot 5 | la forme classée relue égale (NVDA, RVMD, MSFT, JPM réels ; NaN refusé) ; une version par changement, A → B → A ; ratios jamais classés ; corrections refusées/acceptées, la plus récente l'emporte ; vue de l'écran et gabarit lisible ; passage qui classe et applique la correction ; pas fait, méthode changée : refaits une fois ; route (422, 409, auteur, imports) — `checks/check_comptes_classement.py` (40), `negatif_comptes_classement.sh` (28) ; en base : mêmes gestes en mémoire et en base, ajout seul, contraintes, codec JSON, passage — `checks/check_comptes_persist.py` (57 sur base jetable), `negatif_comptes_persist.sh` (code 4, migration 13) | `[S]` `[V]` `[F]` `[E]` `[B]` `[A]` ; `[B0]`-`[B5]` |
 | C7 | NVDA réel : activités (addition vérifiée Edge Computing 2024 = 13 397, découpage antérieur à part), zones (rupture, comparable depuis le 28/01/2024, exclusions dites) ; fictif : regroupement typé et rebâti, rupture jamais comblée, acquisition significative au seuil du référentiel | `[R]` |
 
 ## Limites — ce que la garde ne voit PAS
