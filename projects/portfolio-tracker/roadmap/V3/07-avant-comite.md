@@ -89,6 +89,16 @@ premier comité) · sélection de titres à l'entrée (le sous-projet NASDAQ pou
 comité de RVMD) · famille de comptes bancaire · émetteurs de l'UE · non coté (documents fournis et/ou
 web : les deux cas arriveront) · MSFT de zéro, banc de dix entreprises.
 
+## Le parcours d'investissement à l'écran (orientation du 2026-12-05)
+
+Chaque module garde son **écran de vérification** (charte, point 3) : fonctionnel, sans soin d'ergonomie —
+c'est l'outil d'acceptation, pas le produit. Le **parcours d'investissement** (enchaîner les écrans pour
+qu'un utilisateur passe agréablement du titre au comité) est un chantier à part, construit **quand le
+backend sera pleinement fonctionnel**, pour ne rien jeter si un contrat de module change (utilisateur,
+2026-12-05, après lecture de l'écran M4). Garde-fou : le parcours se décrit **sur papier** (quelles
+questions l'utilisateur se pose, dans quel ordre, ce qu'il doit voir pour décider) avant M11, pour que les
+contrats des modules exposent ce dont il aura besoin — l'écrire ne coûte rien et ne jette rien.
+
 ## Ce qui ne change pas
 
 La liste « Ce qui est fermé » de la reprise ; DeepInfra comme fournisseur unique (le modèle de chaque
@@ -107,6 +117,15 @@ expliqué. Ligne de base du 2026-11-22 : 41 fiches sur des dépôts non demandé
 8-K, procurations, commentaire du directeur financier, formulaires 4). Une fiche qui cite un dépôt que
 M4 n'a pas eu besoin de demander (exemple : un 10-K RVMD de 2021) reste « non demandé » : c'est un écart
 expliqué, pas un manque — c'est M4 qui dit jusqu'où remonter, pas l'ancien système.
+
+**Option C — REPORTÉE le 2026-12-05** (utilisateur : à rouvrir si l'on constate qu'elle est à traiter).
+**Matière** (passage réel M4, 2026-12-05) : la vague 1 (intermédiaires + données détaillées depuis la
+clôture) a été identique pour NVDA, RVMD et SpaceX et a coûté un passage d'attente à chacun, 0 $ ; la
+vague 2 ne concerne que les sociétés à cinq ans d'historique. Recommandation déposée si on la rouvre :
+vague 1 seule au besoin initial (donnée), vague 2 à la demande, règle de M4 gardée en filet. **Déclencheur
+de réouverture** : l'attente d'un passage devient sensible (plusieurs dossiers ouverts à la fois, ou un
+passage qui n'est plus quasi immédiat), ou un module en aval (M5, M6) a besoin des douze derniers mois dès
+le premier passage. Énoncé d'origine ci-dessous.
 
 **Option C gardée en réserve — changer l'amont de la collecte.** Un vrai fonds n'initie pas un
 dossier sur le seul rapport annuel : il y ajoute d'emblée les trimestres publiés depuis la clôture (les
@@ -172,6 +191,7 @@ réponses : **sans objet** (elles ne sont pas reprises). Détail : plan archivé
 | 2026-11-28 | M2, M6 | **M2 accepté** par l'utilisateur ; B6 réelle (évaluation d'une source rencontrée par une vraie collecte web, payante) reportée à M6, premier module qui demande du web | lignes « réel » B3, B10, B12, B13, B14 du 2026-11-22 (commit `cbef274`) ; § « À l'ouverture de M6 » |
 | 2026-11-28 | M3 | **M3 accepté** par l'utilisateur ; l'affichage de pièces réelles à l'écran (K12, K14) reporté au premier module qui cite — à faire plus tard | relecture 1.2.0 des 6 documents constatée en production ; 0 pièce ; § « À l'ouverture de M6 » |
 | 2026-11-28 | M4 | Ouvert : tri de l'ancien code comptable et acceptation écrite AVANT la construction (C1-C12) ; trois questions tranchées le même jour : famille déterminée par le système depuis les comptes publiés ; règle générale pour les titres de participation (seule l'exception RVMD reste) ; données structurées seulement (SpaceX : son trimestre, le manque nommé) | `M4-comptes-segments.md` |
+| 2026-12-05 | M4 | Lot 5 passé en réel (contrat 2.5.1) ; **C11 tenu** (lecture de l'écran par l'utilisateur, fond validé) ; option C reportée avec déclencheur ; ergonomie renvoyée au chantier « parcours d'investissement », après le backend | `M4-comptes-segments.md` § « Lecture de l'écran et décisions » |
 
 **Réserve sur M1** (2026-11-16) : les gestes d'écriture de l'écran (admettre, révoquer, corriger une
 fiche) n'ont pas été joués en production — le registre est indélébile ; ils sont prouvés par

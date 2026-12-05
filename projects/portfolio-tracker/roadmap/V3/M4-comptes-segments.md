@@ -143,7 +143,7 @@ Tout est gratuit (données SEC, code).
 | 2 | Règle générale des titres de participation, lue dans l'arbre de calcul de l'instance détaillée du rapport ; le genre de document correspondant ajouté au référentiel de M2 | C9 bis | **construit hors ligne le 2026-11-28** : contrat 2.1.0, `check_comptes.py` 83 ok, `negatif_comptes.sh` 54/54 ; M2 genre `donnees_detaillees_du_rapport`, `check_recueil.py` 68 ok, `negatif_recueil.sh` 49/49 |
 | 3 | Ventilation et périmètre repris derrière le contrat ; deux découpages superposés | C5, C6, C7 | **construit hors ligne le 2026-11-29** : contrat 2.2.0, `check_comptes.py` 114 ok, `negatif_comptes.sh` 77/77 ; M2 : libellés et hiérarchie des membres ajoutés au genre `donnees_detaillees_du_rapport`, `check_recueil.py` 68 ok, `negatif_recueil.sh` 50/50 ; charte : `negatif_charte_modules.sh` 28/28 + 8 cas permis |
 | 4 | Demandes au fil du dossier, journal des demandes (option C), pas du chef de dossier | C8 (fictive ; base et réel au lot 5) | **construit hors ligne le 2026-12-05** : contrat 2.3.0, `check_comptes_dossier.py` 33 ok, `negatif_comptes_dossier.sh` 28/28 ; M2 : genre `donnees_detaillees_des_rapports_annuels` + `suivre_demandes` ; chef de dossier : demande lancée en route journalisée, dossier terminé repris quand le parcours s'allonge ; `etude` : pas des comptes au parcours, comptes établis au passage |
-| 5 | Rangement en base (migration 066, préfixe `comptes_`), écran, passage réel NVDA, RVMD, SpaceX, contrôle par l'ancien système | C2 réel, C3, C10 réel, C11, C12 | **construit hors ligne et sur base jetable le 2026-12-05** (décision du jour : versions + corrections) : contrat 2.4.0, `check_comptes_classement.py` 39 ok, `negatif_comptes_classement.sh` 25/25 ; `check_comptes_persist.py` 57 ok sur base jetable (rôle applicatif), `negatif_comptes_persist.sh` code 4/4 + migration 13/13 ; route `comptes_v2.py`, écran `ComptesEmetteur.js` (compile). **Passage réel le 2026-12-05** (déployé, contrat 2.5.1) : C2, C3, C8, C9 bis, C10, C12 tenus en réel (détail ci-dessous). **Reste : C11 à l'écran** (votre lecture), puis la décision option C |
+| 5 | Rangement en base (migration 066, préfixe `comptes_`), écran, passage réel NVDA, RVMD, SpaceX, contrôle par l'ancien système | C2 réel, C3, C10 réel, C11, C12 | **construit hors ligne et sur base jetable le 2026-12-05** (décision du jour : versions + corrections) : contrat 2.4.0, `check_comptes_classement.py` 39 ok, `negatif_comptes_classement.sh` 25/25 ; `check_comptes_persist.py` 57 ok sur base jetable (rôle applicatif), `negatif_comptes_persist.sh` code 4/4 + migration 13/13 ; route `comptes_v2.py`, écran `ComptesEmetteur.js` (compile). **Passage réel le 2026-12-05** (déployé, contrat 2.5.1) : C2, C3, C8, C9 bis, C10, C12 tenus en réel (détail ci-dessous). **C11 tenu le 2026-12-05** (lecture de l'utilisateur : « ça me convient sur le fond ») ; option C **reportée** (déclencheur nommé, `07-avant-comite.md`) ; ergonomie de l'écran : chantier « parcours d'investissement » (plan 07) |
 
 **Constaté en construisant le lot 1 (2026-11-28)** — à reprendre au lot 2 :
 - L'arbre de calcul du rapport annuel NVIDIA clos le 25/01/2026 (`nvda-20260125_cal.xml`, gratuit) montre
@@ -257,3 +257,11 @@ Tout est gratuit (données SEC, code).
   négatif 28/28). Les demandes que ferait une telle réfection ne relancent pas un dossier terminé.
 - **Option C, matière** : la vague 1 a été identique pour les trois dossiers et a coûté un passage
   d'attente chacun ; la vague 2 n'a concerné que les sociétés à cinq ans d'historique.
+
+**Lecture de l'écran et décisions (2026-12-05)** :
+- **C11 tenu** : l'utilisateur a lu la page des trois émetteurs — « ça me convient sur le fond ». La forme
+  (rendre le parcours agréable) n'est pas une acceptation de M4 : elle relève du chantier « parcours
+  d'investissement » (`07-avant-comite.md`).
+- **Option C reportée, pas tranchée** (utilisateur : « reporter à plus tard en roadmap si on se rend compte
+  que c'est à traiter ») : la règle de M4 (vague 1 demandée au 1ᵉʳ passage) reste la seule voie ; enjeu
+  mesuré : un passage d'attente par dossier, 0 $. Déclencheur de réouverture : `07-avant-comite.md`.

@@ -2,7 +2,7 @@
 id: reprise-cartes-provenance
 status: prompt-de-reprise
 created: 2026-08-19
-updated: 2026-12-05 (M4 : lot 5 passé en réel, contrat 2.5.1 déployé ; prochain pas : C11 à l'écran, option C) — historique des mises à jour : `git log` de ce fichier
+updated: 2026-12-05 (M4 : C1-C12 tenus, C11 lu par l'utilisateur ; option C reportée ; prochain pas : clôture de M4) — historique des mises à jour : `git log` de ce fichier
 project: portfolio-tracker
 role: >
   Prompt de reprise du chantier V3. Ne porte que l'ÉTAT, le PROCHAIN PAS et les pointeurs. Récit →
@@ -33,16 +33,20 @@ données structurées seulement, SpaceX reçoit son trimestre et le manque nomm�
 **C2, C3, C8, C9 bis, C10, C12 tenus en réel** (détail : `M4-comptes-segments.md`, « Passage réel ») ; outil
 neuf `tools/controle_comptes_ancien.sh` (C3, négatif 7/7). Deux défauts trouvés au passage réel et corrigés :
 quel rapport fait foi pour un bilan (règle 2.5.1 : celui qui situe le plus de titres) ; comptes d'un dossier
-terminé refaits quand leur méthode change (`a_retablir`). **Prochain pas : C11 — votre lecture de l'écran**
-(page de l'émetteur NVDA, RVMD, SpaceX : comptes, bouclages, ratios, ventilation, manques, demandes,
-versions) ; **puis décision option C** (matière au plan M4) ; puis clôture de M4.
+terminé refaits quand leur méthode change (`a_retablir`). **C11 tenu le 2026-12-05**
+(utilisateur : « ça me convient sur le fond ») — C1-C12 tous tenus. **Prochain pas : clôture de M4**
+(acceptation par l'utilisateur ; question à poser : rétablir la relecture humaine des comptes, débrayée
+tant qu'ils n'étaient pas à l'écran — charte : lecture humaine tant que le taux d'erreur n'est pas mesuré),
+archivage du plan, puis ouverture de M5 « Filtres ». **Option C reportée** (déclencheur : plan 07). **Ergonomie** :
+écrans de vérification par module seulement ; le parcours d'investissement se construit backend fini,
+décrit sur papier avant M11 (plan 07, « Le parcours d'investissement à l'écran »).
 
 Sortis le 2026-11-29 vers l'archive (« 2026-11-29 — sorti de la reprise ») : la mise en production de M2/M3 et de
 l'étude (2026-11-22), les trois vrais dossiers NVDA/RVMD/SpaceX, K13 et le lecteur 1.2.0.
 
 **B13** (besoin initial seul, constatée le 2026-11-22) : la suite — intermédiaires et annonces
-demandés au fil du dossier — est une ligne d'acceptation de M4 ; **option C en réserve** (élargir le
-besoin initial dans le `referentiel.json` de `comptes`), décision à la clôture de M4. Les demandes « au
+demandés au fil du dossier — est tenue en réel (C8) ; **option C reportée le 2026-12-05** (élargir le
+besoin initial dans le `referentiel.json` de `comptes`), à rouvrir sur son déclencheur (plan 07). Les demandes « au
 fil du dossier » (M3 §2, 1 bis) se construisent avec M4 ; un dossier terminé ne repart pas quand le
 parcours s'allonge : à traiter avec M4.
 
