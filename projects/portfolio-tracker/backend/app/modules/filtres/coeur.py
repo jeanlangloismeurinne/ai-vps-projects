@@ -9,8 +9,9 @@ Les règles (dossier `roadmap/V3/M5-filtres.md`) :
 - dette (#104) : dette brute, part à un an, dette nette = brute − liquidités (non établie si un placement
   n'est pas relevé) ; rapportée au flux disponible ;
 - compétence : famille de comptes sans grille, ou spécialité exclue par le fonds ;
-- clauses et qui décide : lus dans les documents (lot 2) ; non lus, ils sont « non examinés », jamais
-  « rien à signaler ».
+- clauses et qui décide : lus dans les documents (lot 2, `lecture.py`) ; le niveau est celui que le
+  référentiel attache à la nature de chaque constat cité ; non lus, ou lus sans constat qui tranche, ils sont
+  « non examinés », jamais « rien à signaler ». La prévision de la direction lue nourrit l'autonomie (#105).
 """
 from __future__ import annotations
 
@@ -64,6 +65,24 @@ def _valider(ref: Mapping[str, Any]) -> None:
             raise F.ReferentielInvalide(f"ligne des comptes non déclarée : {cle}")
     if not set(lignes["liquidites_indispensables"]) <= set(lignes["liquidites"]):
         raise F.ReferentielInvalide("une liquidité indispensable doit être une liquidité")
+    lecture = ref.get("lecture")
+    if lecture is not None:
+        niveaux_permis = (F.RIEN_A_SIGNALER, F.A_SURVEILLER, F.ALERTE, None)
+        for sid, sujet in lecture["sujets"].items():
+            if sujet.get("filtre") not in attendus:
+                raise F.ReferentielInvalide(f"lecture « {sid} » : filtre inconnu {sujet.get('filtre')!r}")
+            if not sujet.get("expressions") or not sujet.get("natures"):
+                raise F.ReferentielInvalide(f"lecture « {sid} » : ni expression ni nature")
+            for nid, n in sujet["natures"].items():
+                if n.get("niveau") not in niveaux_permis:
+                    raise F.ReferentielInvalide(f"lecture « {sid} », nature « {nid} » : niveau {n.get('niveau')!r}")
+                if n.get("montant") and sujet["filtre"] != "autonomie":
+                    raise F.ReferentielInvalide(f"lecture « {sid} » : un montant ne nourrit que l'autonomie")
+        if int(lecture["passages_max"]) < 1:
+            raise F.ReferentielInvalide("lecture : au moins un passage")
+
+
+valider = _valider
 
 
 # ── Lecture des comptes ──────────────────────────────────────────────────────────────────────────────
@@ -152,7 +171,24 @@ def _pire(niveaux: list[str]) -> str:
     return max(niveaux, key=lambda n: _GRAVITE[n]) if niveaux else F.RIEN_A_SIGNALER
 
 
-def _autonomie(comptes: Any, ref: Mapping[str, Any], lib: str, prevision: F.Prevision | None) -> F.Filtre:
+def _prevision_lue(lu: F.LectureSujet | None) -> F.Prevision | None:
+    """La prévision de dépenses citée : celle du document le plus récent ; à date égale, la plus forte (#105)."""
+    chiffrees = [c for c in (lu.constats if lu else ()) if c.montant is not None]
+    if not chiffrees:
+        return None
+    c = max(chiffrees, key=lambda c: (c.piece.origines[0].get("publie_le") or "", c.montant))
+    return F.Prevision(valeur=c.montant, libelle=c.libelle, piece=c.piece)
+
+
+def _cite(c: F.Constat) -> str:
+    o = c.piece.origines[0] if c.piece.origines else {}
+    n = int(referentiel()["lecture"]["motif_caracteres_max"])
+    extrait = c.piece.libelle if len(c.piece.libelle) <= n else c.piece.libelle[:n - 1] + "…"
+    return f"« {extrait} » ({o.get('genre', '')}, publié le {o.get('publie_le') or 'date inconnue'})"
+
+
+def _autonomie(comptes: Any, ref: Mapping[str, Any], lib: str, prevision: F.Prevision | None,
+               lu: F.LectureSujet | None = None) -> F.Filtre:
     a, L = ref["autonomie"], ref["lignes"]
     if not comptes.famille.a_un_gabarit:
         return F.Filtre("autonomie", lib, F.SANS_OBJET, raison=(
@@ -191,6 +227,17 @@ def _autonomie(comptes: Any, ref: Mapping[str, Any], lib: str, prevision: F.Prev
     }
     if emissions is not None and emissions.valeur:
         pieces.append(_piece_case(emissions, f"actions émises, {recente.libelle.lower()}"))
+    if lu is not None:
+        mesure["lecture"] = lu.statut if lu.statut == F.LUE else f"{lu.statut} : {lu.raison}"
+        for c in lu.constats:
+            if c.montant is not None:
+                continue                      # la prévision est portée par `prevision`
+            pieces.append(c.piece)
+            if c.niveau is None:
+                mesure.setdefault("annonces_de_la_direction", []).append(c.piece.libelle)
+            else:
+                niveaux.append(c.niveau)
+                motifs.append(f"{c.libelle} : {_cite(c)}")
     reserve = (f" (minorée : {', '.join(manquantes)} non relevé(s), compté(s) pour zéro)" if manquantes else "")
     if retenue <= 0:
         niveaux.append(F.RIEN_A_SIGNALER)
@@ -235,6 +282,27 @@ def _autonomie(comptes: Any, ref: Mapping[str, Any], lib: str, prevision: F.Prev
                     motifs.append(f"la consommation accélère : {_m(constatee)} ({recente.libelle.lower()}) contre "
                                   f"{_m(conso_avant)} ({precedente.libelle.lower()}), +{hausse:.0%}")
     return F.Filtre("autonomie", lib, _pire(niveaux), motifs=tuple(motifs), mesure=mesure, pieces=tuple(pieces))
+
+
+def _lu(fid: str, lib: str, lu: F.LectureSujet | None) -> F.Filtre:
+    """Un filtre qui se lit dans les textes : son niveau est le pire des niveaux attachés aux natures des
+    constats cités ; sans constat qui tranche, il reste « non examiné » — jamais « rien » sans pièce."""
+    if lu is None:
+        return F.Filtre(fid, lib, F.NON_EXAMINE, raison=_LECTURE_NON_FAITE)
+    mesure = {"lecture": lu.statut, "passages_montres": lu.passages, "documents_lus": lu.documents,
+              "constats_refuses": list(lu.refuses)}
+    if lu.statut != F.LUE:
+        return F.Filtre(fid, lib, F.NON_EXAMINE, raison=lu.raison, mesure=mesure)
+    tranchent = [c for c in lu.constats if c.niveau is not None]
+    pieces = tuple(c.piece for c in lu.constats)
+    if not tranchent:
+        infos = "".join(f" ; lu : {c.libelle}" for c in lu.constats)
+        return F.Filtre(fid, lib, F.NON_EXAMINE, mesure=mesure, pieces=pieces, raison=(
+            f"{lu.passages} passage(s) lu(s), aucun ne tranche la question{infos}"
+            + (f" ({len(lu.refuses)} constat(s) refusé(s))" if lu.refuses else "")))
+    ordre = sorted(tranchent, key=lambda c: -_GRAVITE[c.niveau])
+    return F.Filtre(fid, lib, _pire([c.niveau for c in tranchent]),
+                    motifs=tuple(f"{c.libelle} : {_cite(c)}" for c in ordre), mesure=mesure, pieces=pieces)
 
 
 def _dette(comptes: Any, ref: Mapping[str, Any], lib: str) -> F.Filtre:
@@ -320,18 +388,51 @@ def _competence(comptes: Any, ref: Mapping[str, Any], lib: str, specialite: str)
                     mesure={"famille": fam.id, "specialite": specialite}, pieces=tuple(pieces))
 
 
+def _textes_sans_comptes(f: F.Filtre, lu: F.LectureSujet | None) -> F.Filtre:
+    """Une autonomie que les comptes ne mesurent pas (ou sans objet) garde ce que les textes disent : un doute
+    sur la continuité de l'activité remonte même sans douze mois de comptes. La raison reste dite."""
+    if f.niveau not in (F.NON_EXAMINE, F.SANS_OBJET) or lu is None:
+        return f
+    tranchent = [c for c in lu.constats if c.niveau is not None]
+    if not tranchent:
+        return f
+    return F.Filtre(f.id, f.libelle, _pire([c.niveau for c in tranchent]),
+                    motifs=tuple(f"{c.libelle} : {_cite(c)}" for c in tranchent),
+                    mesure={"lecture": lu.statut}, pieces=tuple(c.piece for c in lu.constats),
+                    raison=f"mesure par les comptes impossible — {f.raison}")
+
+
+def _lecture_du_filtre(lectures: F.Lectures | None, fid: str) -> F.LectureSujet | None:
+    if lectures is None:
+        return None
+    trouves = [s for s in lectures.sujets if s.filtre == fid]
+    if len(trouves) > 1:
+        raise F.ReferentielInvalide(f"plusieurs sujets de lecture pour le filtre {fid}")
+    return trouves[0] if trouves else None
+
+
 def etablir(comptes: Any, *, specialite: str = "", prevision: F.Prevision | None = None,
-            ref: Mapping[str, Any] | None = None) -> F.Filtres:
+            lectures: F.Lectures | None = None, ref: Mapping[str, Any] | None = None) -> F.Filtres:
     ref = copy.deepcopy(dict(ref)) if ref is not None else referentiel()
     _valider(ref)
+    if lectures is not None and lectures.emetteur != comptes.emetteur:
+        raise ValueError(f"lecture de {lectures.emetteur} pour les comptes de {comptes.emetteur}")
+    lu_autonomie = _lecture_du_filtre(lectures, "autonomie")
+    if lu_autonomie is not None and prevision is not None:
+        raise ValueError("une prévision donnée à la main ET une lecture : la lecture porte la sienne")
+    if lu_autonomie is not None:
+        prevision = _prevision_lue(lu_autonomie)
     lib = _libelles(ref)
     par_id = {
-        "autonomie": _autonomie(comptes, ref, lib["autonomie"], prevision),
+        "autonomie": _textes_sans_comptes(_autonomie(comptes, ref, lib["autonomie"], prevision, lu_autonomie),
+                                          lu_autonomie),
         "dette": _dette(comptes, ref, lib["dette"]),
-        "clauses": F.Filtre("clauses", lib["clauses"], F.NON_EXAMINE, raison=_LECTURE_NON_FAITE),
-        "qui_decide": F.Filtre("qui_decide", lib["qui_decide"], F.NON_EXAMINE, raison=_LECTURE_NON_FAITE),
+        "clauses": _lu("clauses", lib["clauses"], _lecture_du_filtre(lectures, "clauses")),
+        "qui_decide": _lu("qui_decide", lib["qui_decide"], _lecture_du_filtre(lectures, "qui_decide")),
         "competence": _competence(comptes, ref, lib["competence"], specialite),
     }
     return F.Filtres(emetteur=comptes.emetteur, filtres=tuple(par_id[f["id"]] for f in ref["filtres"]),
                      comptes_document=comptes.document, comptes_version_contrat=comptes.version_contrat,
-                     version_referentiel=str(ref["version"]))
+                     version_referentiel=str(ref["version"]),
+                     lecture_modele=lectures.modele if lectures else "", lecture_le=lectures.le if lectures else "",
+                     depense=lectures.depense if lectures else F.Depense())

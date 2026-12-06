@@ -161,8 +161,8 @@ ce qui fixe les questions 1 et 3.
 | Lot | Contenu | Acceptation | État |
 |---|---|---|---|
 | 1 | Contrat 1.0.0, référentiel (seuils, exclusions), autonomie, dette, hors compétence, calculés sur les comptes de M4 ; société fictive | F1, F2, F4, F6 (hors réel) | **construit hors ligne le 2026-12-06** : `check_filtres.py` 71 ok (fictif + fixtures réelles NVDA, RVMD, SpaceX copiées des versions classées en production, JPM), `negatif_filtres.sh` 31/31 ; charte 34 ok |
-| 2 | Lecture des textes (si question 1 a) : passages candidats par la recherche de M3, choix et qualification par un modèle simulé dans les contrôles, citation vérifiée par M3 ; clauses, qui décide, prévision de la direction | F3 (fictif), F5 | à faire |
-| 3 | Pas du chef de dossier, geste du gérant, attente avant la première dépense (selon question 2), versions et rangement en base (migration 067, préfixe `filtres_`) | F7, F9 | à faire |
+| 2 | Lecture des textes (si question 1 a) : passages candidats par la recherche de M3, choix et qualification par un modèle simulé dans les contrôles, citation vérifiée par M3 ; clauses, qui décide, prévision de la direction | F3 (fictif), F5 | **construit hors ligne le 2026-12-06** : `check_filtres_lecture.py` 61 ok (fictif + lectures réelles NVDA, RVMD, SpaceX copiées de la production), `negatif_filtres_lecture.sh` 25/25 ; lot 1 : 73 ok, 30/30 |
+| 3 | Pas du chef de dossier, geste du gérant, attente avant la première dépense (selon question 2), versions et rangement en base (migration 067, préfixe `filtres_`) ; **besoins de collecte des filtres** (document de convocation, annonces importantes — constaté au lot 2) | F7, F9 | à faire |
 | 4 | Écran, passage réel NVDA, RVMD, SpaceX, contrôle par l'ancien système, dépense mesurée | F3, F8, F10, F11, F12 | à faire |
 
 **Constaté en construisant le lot 1 (2026-12-06)** :
@@ -179,3 +179,23 @@ ce qui fixe les questions 1 et 3.
   confirmer par l'utilisateur ; ils ne changent rien à NVDA, RVMD, SpaceX (tous en trésorerie nette).
 - Le flux disponible est une case **calculée** par M4, sans origine propre : ses pièces sont les cases de son
   équation (flux d'exploitation, investissements corporels), chacune avec son document.
+
+**Constaté en construisant le lot 2 (2026-12-06, gratuit, sur les lectures réelles de M3)** :
+- **La prévision de dépenses de RVMD (2,1-2,2 Md$) n'est dans aucun document lu** : ses 10-K et 10-Q disent
+  seulement « au moins 12 mois » de financement (montré au gérant comme annonce de la direction, sans effet sur
+  le niveau) ; la prévision chiffrée est dans un communiqué de résultats. M2 sait déjà rapporter les
+  « annonces importantes » et le « document de convocation » : les filtres les déclareront comme besoins de
+  collecte au lot 3. Sans eux, RVMD reste « à surveiller » sur le seul constaté (+58 %).
+- **Clauses** : RVMD — « the Loan Agreement … does not include any financial covenants » (10-Q du 04/11/2026,
+  la même phrase dans trois dépôts : le plus récent cité) → rien à signaler, avec sa phrase ; SpaceX — un
+  ratio de levier maximal à respecter → à surveiller ; NVDA — « covenants, which are non-financial in nature ».
+- **Qui décide** : SpaceX — plus de 50 % des droits de vote, « controlled company » → à surveiller ; NVDA et
+  RVMD — rien dans les 10-K/10-Q (RVMD : un conseil renouvelé par tiers, une information) : **non examiné**
+  tant que le document de convocation n'est pas collecté.
+- La recherche de M3 cherche **tous les mots n'importe où** dans la ligne : les filtres exigent l'expression
+  d'un seul tenant. Le plafond de passages s'applique après la fusion des fenêtres voisines (sinon 6 sur 12).
+- **Coût estimé** de la lecture sur les vrais documents : 0,003 à 0,004 $ par dossier (F11 : sous 0,10 $).
+- **Niveaux attachés aux natures : choix par défaut de la construction, à confirmer** (manquement à un
+  engagement → alerte ; ratio ou trésorerie minimale à respecter → à surveiller ; actionnaire de contrôle,
+  droits de vote multiples, dispense des règles d'indépendance → à surveiller ; conseil renouvelé par tiers,
+  restrictions usuelles, horizon de financement annoncé → information).

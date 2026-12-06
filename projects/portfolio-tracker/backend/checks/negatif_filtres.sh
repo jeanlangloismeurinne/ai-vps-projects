@@ -63,10 +63,8 @@ mutations=(
 "$J¦\"dette_au_dela\": [\"dette_financiere_non_courante\", \"autres_financements_portant_interet\"],¦\"dette_au_dela\": [\"dette_financiere_non_courante\"],¦[F4] RVMD réel : dette brute 1 060 M\$"
 # [F4] les obligations locatives sont comptées dans la dette.
 "$C¦    brute = a_un_an + au_dela¦    brute = a_un_an + au_dela + locatif¦[F4] fictif : autres financements comptés"
-# [F5] un filtre non lu passe pour « rien à signaler ».
-"$C¦        \"clauses\": F.Filtre(\"clauses\", lib[\"clauses\"], F.NON_EXAMINE, raison=_LECTURE_NON_FAITE),¦        \"clauses\": F.Filtre(\"clauses\", lib[\"clauses\"], F.RIEN_A_SIGNALER),¦[F5] fictif : clauses non lu"
-# [F5] idem pour « qui décide ».
-"$C¦        \"qui_decide\": F.Filtre(\"qui_decide\", lib[\"qui_decide\"], F.NON_EXAMINE, raison=_LECTURE_NON_FAITE),¦        \"qui_decide\": F.Filtre(\"qui_decide\", lib[\"qui_decide\"], F.RIEN_A_SIGNALER),¦[F5] fictif : qui_decide non lu"
+# [F5] un filtre non lu (clauses, qui décide) passe pour « rien à signaler ».
+"$C¦        return F.Filtre(fid, lib, F.NON_EXAMINE, raison=_LECTURE_NON_FAITE)¦        return F.Filtre(fid, lib, F.RIEN_A_SIGNALER)¦[F5] fictif : clauses non lu"
 # [F6] une famille sans grille n'est plus hors compétence.
 "$C¦    if not fam.a_un_gabarit:¦    if False:¦[F6] JPM réel : banque"
 # [F6] les exclusions du fonds ne sont plus lues.

@@ -2,7 +2,7 @@
 id: reprise-cartes-provenance
 status: prompt-de-reprise
 created: 2026-08-19
-updated: 2026-12-06 (M5 lot 1 construit hors ligne ; prochain : lot 2) — historique des mises à jour : `git log` de ce fichier
+updated: 2026-12-06 (M5 lot 2 construit hors ligne ; prochain : lot 3) — historique des mises à jour : `git log` de ce fichier
 project: portfolio-tracker
 role: >
   Prompt de reprise du chantier V3. Ne porte que l'ÉTAT, le PROCHAIN PAS et les pointeurs. Récit →
@@ -36,10 +36,13 @@ lecteur dans l'ancien enchaînement) ; dossier archivé : `roadmap/archive/V3-M4
 premier module qui cite, K12/K14 soldés ici ; 2b pas d'attente du gérant pendant la construction, à rouvrir au
 parcours ; 3a ; 4a). **Lot 1 construit hors ligne le 2026-12-06** (autonomie, dette, hors compétence sur les comptes de M4 ;
 `check_filtres.py` 71 ok, `negatif_filtres.sh` 31/31) : RVMD réel « à surveiller » (30 mois sur le constaté,
-consommation +58 %), NVDA rien, SpaceX autonomie non examinée. **Prochain pas : lot 2** (lecture des textes :
-prévision de la direction, clauses, qui décide — passages candidats par la recherche de M3, choix par un modèle
-simulé dans les contrôles, citation vérifiée mot pour mot) ; seuils de la dette = choix par défaut à faire
-confirmer (`M5-filtres.md`, « Constaté … lot 1 »).
+consommation +58 %), NVDA rien, SpaceX autonomie non examinée. **Lot 2 construit hors ligne le 2026-12-06**
+(lecture des textes, modèle simulé ; `check_filtres_lecture.py` 61 ok, `negatif_filtres_lecture.sh` 25/25, sur les
+vraies lectures de M3) : RVMD clauses « rien » sur sa phrase « no financial covenants » ; SpaceX ratio de levier et
+actionnaire de contrôle « à surveiller » ; **la prévision de dépenses RVMD et la circulaire d'assemblée ne sont pas
+collectées** (M2 sait le faire : besoins à déclarer au lot 3) ; coût estimé 0,003-0,004 $ par dossier. **Prochain
+pas : lot 3** (besoins de collecte, pas du chef de dossier, geste du gérant, rangement, migration 067) ; à faire
+confirmer : seuils de la dette (lot 1) et niveaux attachés aux natures lues (lot 2) — `M5-filtres.md`, « Constaté ».
 **Ergonomie** : écrans de vérification par module seulement ; le parcours d'investissement se construit
 backend fini, décrit sur papier avant M11 (plan 07).
 

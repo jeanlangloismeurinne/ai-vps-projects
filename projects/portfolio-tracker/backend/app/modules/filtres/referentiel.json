@@ -1,6 +1,6 @@
 {
   "_role": "Les paramètres du fonds pour les filtres (M5) : seuils, exclusions, lignes des comptes lues. Rien de ce fichier n'est écrit dans le code ; changer un seuil change la version, donc l'empreinte des filtres. Arbitrages : `roadmap/V3/M5-filtres.md` §4 (2026-12-06).",
-  "version": "1.0.0",
+  "version": "1.1.0",
 
   "_filtres": "Les cinq filtres, dans l'ordre où le gérant les lit.",
   "filtres": [
@@ -38,5 +38,133 @@
   "_competence": "Question 4 → (a), 2026-12-06 : hors compétence = famille de comptes sans grille (M4), plus les spécialités que le fonds exclut (fiche de l'émetteur, M1) — liste vide au départ. Orientation : des grilles pour de nombreux secteurs une fois le fonctionnement validé de bout en bout.",
   "competence": {
     "specialites_exclues": []
+  },
+
+  "_lecture": "Question 1 → (a), 2026-12-06 : les filtres qui se lisent dans un texte. La recherche par les mots de M3 (gratuite) sort les lignes des documents lus qui contiennent une EXPRESSION d'un seul tenant (M3 cherche tous les mots n'importe où dans la ligne : mesuré le 2026-12-06, « class b common stock » attrapait toute ligne contenant un « b »), la même phrase répétée d'un dépôt à l'autre n'est gardée que dans le plus récent (#111), dans l'ordre des expressions puis du plus récent ; chaque passage est montré avec ses lignes voisines (un prospectus en PDF est coupé en lignes de 80 caractères). Un modèle bon marché classe chaque phrase pertinente dans une NATURE fermée et la recopie mot pour mot ; le code vérifie la nature, que la phrase est dans le passage montré, la cite par M3 (vérification mot pour mot), relève lui-même le montant d'une prévision dans la phrase citée (le modèle ne donne jamais un chiffre), et décide du niveau par la table ci-dessous. Une nature au niveau null est une INFORMATION : montrée en pièce, elle ne fixe aucun niveau ; un filtre sans constat qui tranche reste « non examiné », jamais « rien à signaler » (F5). Niveaux des natures : choix par défaut de la construction (lot 2), à confirmer par le gérant.",
+
+  "lecture": {
+    "modele": "deepseek-ai/DeepSeek-V4.1-Flash-1017",
+    "_modele": "Celui de l'évaluateur des sources de M2 (mesuré le 2026-11-18 : il répond « non » quand le texte ne permet pas de conclure) ; température 0.",
+    "temperature": 0,
+    "max_jetons": 3000,
+    "passages_max": 12,
+    "lignes_voisines": 3,
+    "caracteres_voisins": 500,
+    "auteur": "filtres",
+    "motif_caracteres_max": 300,
+    "sujets": {
+      "prevision": {
+        "filtre": "autonomie",
+        "question": "Que dit la direction de ses besoins de trésorerie : combien prévoit-elle de dépenser ou de consommer sur une année, jusqu'à quand dit-elle être financée, exprime-t-elle un doute sur sa capacité à poursuivre son activité ?",
+        "expressions": [
+          "substantial doubt",
+          "going concern",
+          "cash runway",
+          "fund our planned operations", "fund its planned operations",
+          "fund our operations into",
+          "fund our operations through",
+          "fund operations into",
+          "expect operating expenses",
+          "expect total operating expenses",
+          "expect cash burn",
+          "expect net cash used"
+        ],
+        "natures": {
+          "doute_sur_la_continuite": {
+            "libelle": "la direction ou l'auditeur exprime un doute sérieux sur la capacité à poursuivre l'activité",
+            "niveau": "alerte"
+          },
+          "depenses_annuelles_prevues": {
+            "libelle": "la direction chiffre les dépenses ou la consommation de trésorerie qu'elle prévoit sur une année (une prévision, pas un montant passé)",
+            "niveau": null,
+            "montant": true
+          },
+          "horizon_de_financement_annonce": {
+            "libelle": "la direction dit jusqu'à quand ou pendant combien de temps sa trésorerie finance ses activités prévues",
+            "niveau": null
+          }
+        }
+      },
+      "clauses": {
+        "filtre": "clauses",
+        "question": "Les contrats de prêt ou d'émission obligent-ils la société à respecter des ratios ou un niveau de trésorerie, l'empêchent-ils d'agir, a-t-elle manqué à un engagement ?",
+        "expressions": [
+          "financial covenant",
+          "financial maintenance covenant",
+          "minimum liquidity",
+          "minimum cash",
+          "leverage ratio",
+          "coverage ratio",
+          "covenants that limit",
+          "covenants that restrict",
+          "restrictive covenants",
+          "event of default",
+          "waiver"
+        ],
+        "natures": {
+          "engagement_enfreint": {
+            "libelle": "la société a manqué à un engagement envers ses prêteurs, ou a dû obtenir une dérogation ou un aménagement à cause d'un engagement qu'elle ne pouvait pas tenir",
+            "niveau": "alerte"
+          },
+          "ratio_ou_tresorerie_a_respecter": {
+            "libelle": "un contrat de financement oblige la société à respecter un ratio financier ou un niveau minimal de trésorerie",
+            "niveau": "a_surveiller"
+          },
+          "aucun_engagement_financier": {
+            "libelle": "le texte dit expressément qu'un financement ne comporte aucun engagement de ratio ou de trésorerie minimale",
+            "niveau": "rien_a_signaler"
+          },
+          "restrictions_usuelles": {
+            "libelle": "des engagements usuels limitent certains actes (dividendes, nouvelle dette, sûretés, cessions) sans ratio à respecter",
+            "niveau": null
+          }
+        }
+      },
+      "qui_decide": {
+        "filtre": "qui_decide",
+        "question": "Un actionnaire ou un groupe contrôle-t-il les votes ou la désignation du conseil ? Des actions donnent-elles plus de droits de vote que d'autres ? La société est-elle dispensée des règles d'indépendance du conseil ?",
+        "expressions": [
+          "controlled company",
+          "controlling stockholder",
+          "controlling shareholder",
+          "majority of the voting power",
+          "of the voting power",
+          "of the combined voting power",
+          "votes per share",
+          "dual class",
+          "multi-class",
+          "classified board",
+          "staggered board"
+        ],
+        "natures": {
+          "actionnaire_de_controle": {
+            "libelle": "un actionnaire ou un groupe détient la majorité des droits de vote ou contrôle la désignation du conseil",
+            "niveau": "a_surveiller"
+          },
+          "droits_de_vote_multiples": {
+            "libelle": "des catégories d'actions donnent plus de droits de vote que d'autres",
+            "niveau": "a_surveiller"
+          },
+          "dispense_de_gouvernance": {
+            "libelle": "la société se dispense des règles d'indépendance du conseil ou de ses comités",
+            "niveau": "a_surveiller"
+          },
+          "defenses_contre_une_prise_de_controle": {
+            "libelle": "des dispositions retardent un changement de contrôle ou de conseil (conseil renouvelé par tiers, droits de vote limités)",
+            "niveau": null
+          }
+        }
+      }
+    },
+    "consigne": "Vous aidez le gérant d'un fonds d'investissement fondamental à faire le tri d'un dossier avant d'y engager un analyste. On vous donne une question et des passages numérotés tirés des rapports publiés par la société. Pour chaque phrase qui répond à la question, rendez un constat : le numéro du passage, la nature du constat (une des natures proposées, rien d'autre), et la phrase recopiée MOT POUR MOT, telle qu'elle figure dans le passage, sans la résumer, la traduire ni la compléter. Pour une nature qui demande un montant, recopiez aussi le montant tel qu'il est écrit dans la phrase (par exemple « $2.2 billion ») ; si la prévision est une fourchette, prenez la borne haute ; dites la période que la phrase vise si elle la dit. N'inventez rien : si aucun passage ne répond, rendez une liste vide. Un passage qui décrit un risque possible ou une généralité (« nous pourrions… ») n'est pas un constat. Répondez par un objet JSON : {\"constats\": [{\"passage\": \"P1\", \"nature\": \"…\", \"phrase\": \"…\", \"montant\": \"…\", \"periode\": \"…\"}]}."
+  },
+
+  "_unites_de_montant": "Les mots qui multiplient un montant cité (anglais des rapports lus) : le code relève le montant dans la phrase citée, jamais dans la réponse du modèle seule.",
+
+  "unites_de_montant": {
+    "thousand": 1000.0,
+    "million": 1000000.0,
+    "billion": 1000000000.0,
+    "trillion": 1000000000000.0
   }
 }
