@@ -158,9 +158,24 @@ ce qui fixe les questions 1 et 3.
 
 ## 5. Construction, lot par lot (proposé, ajusté après les réponses)
 
-| Lot | Contenu | Acceptation |
-|---|---|---|
-| 1 | Contrat 1.0.0, référentiel (seuils, exclusions), autonomie, dette, hors compétence, calculés sur les comptes de M4 ; société fictive | F1, F2, F4, F6 (hors réel) |
-| 2 | Lecture des textes (si question 1 a) : passages candidats par la recherche de M3, choix et qualification par un modèle simulé dans les contrôles, citation vérifiée par M3 ; clauses, qui décide, prévision de la direction | F3 (fictif), F5 |
-| 3 | Pas du chef de dossier, geste du gérant, attente avant la première dépense (selon question 2), versions et rangement en base (migration 067, préfixe `filtres_`) | F7, F9 |
-| 4 | Écran, passage réel NVDA, RVMD, SpaceX, contrôle par l'ancien système, dépense mesurée | F3, F8, F10, F11, F12 |
+| Lot | Contenu | Acceptation | État |
+|---|---|---|---|
+| 1 | Contrat 1.0.0, référentiel (seuils, exclusions), autonomie, dette, hors compétence, calculés sur les comptes de M4 ; société fictive | F1, F2, F4, F6 (hors réel) | **construit hors ligne le 2026-12-06** : `check_filtres.py` 71 ok (fictif + fixtures réelles NVDA, RVMD, SpaceX copiées des versions classées en production, JPM), `negatif_filtres.sh` 31/31 ; charte 34 ok |
+| 2 | Lecture des textes (si question 1 a) : passages candidats par la recherche de M3, choix et qualification par un modèle simulé dans les contrôles, citation vérifiée par M3 ; clauses, qui décide, prévision de la direction | F3 (fictif), F5 | à faire |
+| 3 | Pas du chef de dossier, geste du gérant, attente avant la première dépense (selon question 2), versions et rangement en base (migration 067, préfixe `filtres_`) | F7, F9 | à faire |
+| 4 | Écran, passage réel NVDA, RVMD, SpaceX, contrôle par l'ancien système, dépense mesurée | F3, F8, F10, F11, F12 | à faire |
+
+**Constaté en construisant le lot 1 (2026-12-06)** :
+- **RVMD réel, sans lecture** : 30 mois sur le constaté, mais **à surveiller** pour l'accélération (+58 % :
+  1 441 M$ sur les douze mois au 30/09/2026 contre 914 M$ sur l'exercice 2025). Avec la prévision de la
+  direction (2,2 Md$, lot 2) : 20 mois, à surveiller pour deux motifs. NVDA : rien ne remonte. SpaceX :
+  autonomie non examinée (aucun exercice en données structurées), aucune dette financière.
+- La comparaison « un an avant » exigeait d'abord 9 à 15 mois d'écart : RVMD n'a pas de douze mois finissant un
+  an plus tôt, ses douze derniers mois (fin septembre) se comparent à son dernier exercice (fin décembre, 9 mois
+  avant à 3 jours près). Fenêtre ramenée à 6-15 mois ; le chevauchement sous-estime la hausse, il ne fabrique
+  pas d'alerte.
+- **Seuils de la dette : choix par défaut de la construction, non arbitrés** (alerte : la part à un an dépasse
+  les liquidités ; à surveiller : endettée en net et consomme, ou dette nette au-delà de 3 ans de flux) — à
+  confirmer par l'utilisateur ; ils ne changent rien à NVDA, RVMD, SpaceX (tous en trésorerie nette).
+- Le flux disponible est une case **calculée** par M4, sans origine propre : ses pièces sont les cases de son
+  équation (flux d'exploitation, investissements corporels), chacune avec son document.

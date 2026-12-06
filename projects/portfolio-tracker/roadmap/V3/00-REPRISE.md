@@ -2,7 +2,7 @@
 id: reprise-cartes-provenance
 status: prompt-de-reprise
 created: 2026-08-19
-updated: 2026-12-06 (M5 OUVERT, questions tranchées ; construction en cours) — historique des mises à jour : `git log` de ce fichier
+updated: 2026-12-06 (M5 lot 1 construit hors ligne ; prochain : lot 2) — historique des mises à jour : `git log` de ce fichier
 project: portfolio-tracker
 role: >
   Prompt de reprise du chantier V3. Ne porte que l'ÉTAT, le PROCHAIN PAS et les pointeurs. Récit →
@@ -34,8 +34,12 @@ lecteur dans l'ancien enchaînement) ; dossier archivé : `roadmap/archive/V3-M4
 **M5 « Filtres » OUVERT le 2026-12-06** : tri et acceptation (F1-F12) écrits AVANT la construction dans
 `roadmap/V3/M5-filtres.md` ; **quatre questions tranchées le 2026-12-06** (1a lecture par un modèle dès M5 → M5
 premier module qui cite, K12/K14 soldés ici ; 2b pas d'attente du gérant pendant la construction, à rouvrir au
-parcours ; 3a ; 4a). **Prochain pas : lots 1 à 4 de `M5-filtres.md` §5.** Mesure clé (§2) : sur le seul constaté, RVMD tient ~30 mois (3 651 M$ / 1 441 M$) — l'alerte vient
-de la prévision de la direction (~20 mois, règle #105) et de l'accélération (+58 % en un an).
+parcours ; 3a ; 4a). **Lot 1 construit hors ligne le 2026-12-06** (autonomie, dette, hors compétence sur les comptes de M4 ;
+`check_filtres.py` 71 ok, `negatif_filtres.sh` 31/31) : RVMD réel « à surveiller » (30 mois sur le constaté,
+consommation +58 %), NVDA rien, SpaceX autonomie non examinée. **Prochain pas : lot 2** (lecture des textes :
+prévision de la direction, clauses, qui décide — passages candidats par la recherche de M3, choix par un modèle
+simulé dans les contrôles, citation vérifiée mot pour mot) ; seuils de la dette = choix par défaut à faire
+confirmer (`M5-filtres.md`, « Constaté … lot 1 »).
 **Ergonomie** : écrans de vérification par module seulement ; le parcours d'investissement se construit
 backend fini, décrit sur papier avant M11 (plan 07).
 

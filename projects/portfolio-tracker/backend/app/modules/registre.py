@@ -84,6 +84,15 @@ MODULES: tuple[Module, ...] = (
                   "app.contracts.ventilation_schema"),
     ),
     Module(
+        nom="filtres",
+        rend="Les filtres d'un émetteur, remontés au gérant avant la dépense : autonomie, dette, clauses "
+             "des prêteurs, qui décide, hors compétence — chacun avec son niveau, sa mesure, ses motifs et "
+             "ses pièces ; jamais un arrêt.",
+        prefixe_tables="filtres_",
+        # M4 : les comptes reconstitués (cases et leur origine, famille de comptes).
+        lit=("comptes",),
+    ),
+    Module(
         nom="etude",
         rend="Les sociétés que vous avez mises à l'étude, et le passage de leurs dossiers : ce que la "
              "tâche de fond a relevé, lu et fait avancer, et les gestes qui lèvent un arrêt.",

@@ -1,0 +1,42 @@
+{
+  "_role": "Les paramètres du fonds pour les filtres (M5) : seuils, exclusions, lignes des comptes lues. Rien de ce fichier n'est écrit dans le code ; changer un seuil change la version, donc l'empreinte des filtres. Arbitrages : `roadmap/V3/M5-filtres.md` §4 (2026-12-06).",
+  "version": "1.0.0",
+
+  "_filtres": "Les cinq filtres, dans l'ordre où le gérant les lit.",
+  "filtres": [
+    {"id": "autonomie", "libelle": "Autonomie de trésorerie — combien de mois la société tient sans lever d'argent"},
+    {"id": "dette", "libelle": "Dette — ce qu'elle doit, ce qui tombe dans l'année, avec quoi en face"},
+    {"id": "clauses", "libelle": "Clauses des prêteurs — des engagements qui contraignent l'exploitation"},
+    {"id": "qui_decide", "libelle": "Qui décide — actionnaire de contrôle, droits de vote, contre-pouvoir du conseil"},
+    {"id": "competence", "libelle": "Hors compétence — un métier que le fonds ne sait pas juger"}
+  ],
+
+  "_lignes": "Les lignes du gabarit des comptes (M4) que les filtres lisent, dans le vocabulaire de son contrat. Liquidités = trésorerie + placements (#104, #105). Dette brute = part à moins d'un an + part à plus d'un an + autres financements portant intérêt (convention maison de M4) ; les obligations locatives sont montrées, pas comptées (#104).",
+  "lignes": {
+    "liquidites": ["tresorerie", "placements_court_terme", "placements_long_terme"],
+    "liquidites_indispensables": ["tresorerie"],
+    "flux_disponible": "flux_de_tresorerie_disponible",
+    "dette_a_un_an": ["dette_financiere_courante"],
+    "dette_au_dela": ["dette_financiere_non_courante", "autres_financements_portant_interet"],
+    "obligations_locatives": ["obligations_locatives_courantes", "obligations_locatives_non_courantes"],
+    "actions_emises": "emissions_d_actions"
+  },
+
+  "_autonomie": "Question 3 → (a), 2026-12-06 : alerte sous 12 mois, à surveiller de 12 à 24 mois, sur la consommation la plus prudente (constaté sur douze mois, ou prévision de la direction si plus forte — #105) ; à surveiller aussi quand la consommation a augmenté de plus de 30 % en un an, ou quand la société est passée de la génération à la consommation. La période d'un an avant : celle dont la fin tombe entre 6 et 15 mois avant la plus récente, la plus proche de 12 — les douze derniers mois se comparent au dernier exercice publié quand aucune période de douze mois ne finit un an plus tôt (mesuré sur RVMD, 2026-12-06 : douze mois au 30/09/2026 contre exercice clos le 31/12/2025, 9 mois d'écart) ; le chevauchement sous-estime la hausse, il ne fabrique pas d'alerte.",
+  "autonomie": {
+    "alerte_sous_mois": 12,
+    "a_surveiller_sous_mois": 24,
+    "hausse_de_la_consommation": 0.30,
+    "periode_un_an_avant_mois": [6, 15]
+  },
+
+  "_dette": "Choix par défaut de la construction (lot 1, 2026-12-06), à revoir avec le gérant : alerte quand ce qui tombe dans l'année dépasse les liquidités ; à surveiller quand la société est endettée en net et consomme du cash, ou quand sa dette nette dépasse 3 années de flux disponible.",
+  "dette": {
+    "a_surveiller_dette_nette_en_annees_de_flux": 3
+  },
+
+  "_competence": "Question 4 → (a), 2026-12-06 : hors compétence = famille de comptes sans grille (M4), plus les spécialités que le fonds exclut (fiche de l'émetteur, M1) — liste vide au départ. Orientation : des grilles pour de nombreux secteurs une fois le fonctionnement validé de bout en bout.",
+  "competence": {
+    "specialites_exclues": []
+  }
+}

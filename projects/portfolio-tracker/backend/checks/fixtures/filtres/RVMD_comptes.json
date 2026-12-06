@@ -1,0 +1,6403 @@
+{
+ "_origine": "route /v2/emetteurs/RVMD/comptes, production, 2026-12-06 (version classée qui fait foi)",
+ "etabli_le": "2026-12-05",
+ "comptes": {
+  "emetteur": "RVMD",
+  "etat": "reconstitues",
+  "famille": {
+   "id": "generaliste",
+   "libelle": "Généraliste (industrie, services, technologie, santé)",
+   "a_un_gabarit": true,
+   "auteur": "systeme",
+   "motif": "aucun indice de famille particulière atteint au dernier bilan (bancaire 0% < 20%, assurance 0% < 20%)",
+   "indices": [
+    [
+     "bancaire",
+     0.0,
+     0.2
+    ],
+    [
+     "assurance",
+     0.0,
+     0.2
+    ]
+   ],
+   "recoupement": "pas de code d'activité du registre : aucun recoupement"
+  },
+  "document": "d8d30d98c6b1f22711833af77be9e48fea7821881a2b8e3f46a3061d4698be41",
+  "periodes": [
+   {
+    "id": "FY2021-12-31",
+    "nature": "exercice",
+    "cadrage": "flux",
+    "fin": "2021-12-31",
+    "libelle": "Exercice clos le 2021-12-31"
+   },
+   {
+    "id": "FY2022-12-31",
+    "nature": "exercice",
+    "cadrage": "flux",
+    "fin": "2022-12-31",
+    "libelle": "Exercice clos le 2022-12-31"
+   },
+   {
+    "id": "FY2023-12-31",
+    "nature": "exercice",
+    "cadrage": "flux",
+    "fin": "2023-12-31",
+    "libelle": "Exercice clos le 2023-12-31"
+   },
+   {
+    "id": "FY2024-12-31",
+    "nature": "exercice",
+    "cadrage": "flux",
+    "fin": "2024-12-31",
+    "libelle": "Exercice clos le 2024-12-31"
+   },
+   {
+    "id": "FY2025-12-31",
+    "nature": "exercice",
+    "cadrage": "flux",
+    "fin": "2025-12-31",
+    "libelle": "Exercice clos le 2025-12-31"
+   },
+   {
+    "id": "TTM2026-09-30",
+    "nature": "douze_mois",
+    "cadrage": "flux",
+    "fin": "2026-09-30",
+    "libelle": "Douze mois au 2026-09-30"
+   },
+   {
+    "id": "B2020-12-31",
+    "nature": "ouverture",
+    "cadrage": "instant",
+    "fin": "2020-12-31",
+    "libelle": "Bilan d'ouverture au 2020-12-31"
+   },
+   {
+    "id": "B2021-12-31",
+    "nature": "exercice",
+    "cadrage": "instant",
+    "fin": "2021-12-31",
+    "libelle": "Bilan au 2021-12-31"
+   },
+   {
+    "id": "B2022-12-31",
+    "nature": "exercice",
+    "cadrage": "instant",
+    "fin": "2022-12-31",
+    "libelle": "Bilan au 2022-12-31"
+   },
+   {
+    "id": "B2023-12-31",
+    "nature": "exercice",
+    "cadrage": "instant",
+    "fin": "2023-12-31",
+    "libelle": "Bilan au 2023-12-31"
+   },
+   {
+    "id": "B2024-12-31",
+    "nature": "exercice",
+    "cadrage": "instant",
+    "fin": "2024-12-31",
+    "libelle": "Bilan au 2024-12-31"
+   },
+   {
+    "id": "B2025-12-31",
+    "nature": "exercice",
+    "cadrage": "instant",
+    "fin": "2025-12-31",
+    "libelle": "Bilan au 2025-12-31"
+   },
+   {
+    "id": "B2026-09-30",
+    "nature": "dernier_bilan",
+    "cadrage": "instant",
+    "fin": "2026-09-30",
+    "libelle": "Dernier bilan au 2026-09-30"
+   }
+  ],
+  "cases": [
+   {
+    "ligne": "chiffre_affaires",
+    "periode": "FY2021-12-31",
+    "etat": "depose",
+    "valeur": 29390000.0,
+    "origines": [
+     {
+      "end": "2021-12-31",
+      "val": 29390000.0,
+      "accn": "0000950170-22-002297",
+      "form": "10-K",
+      "filed": "2022-02-28",
+      "start": "2021-01-01",
+      "concept": "RevenueFromContractWithCustomerExcludingAssessedTax",
+      "document": "d8d30d98c6b1f22711833af77be9e48fea7821881a2b8e3f46a3061d4698be41"
+     }
+    ],
+    "equation": ""
+   },
+   {
+    "ligne": "cout_des_ventes",
+    "periode": "FY2021-12-31",
+    "etat": "compte_zero",
+    "valeur": null,
+    "origines": [],
+    "equation": ""
+   },
+   {
+    "ligne": "marge_brute",
+    "periode": "FY2021-12-31",
+    "etat": "par_somme",
+    "valeur": 29390000.0,
+    "origines": [],
+    "equation": "marge_brute = chiffre_affaires − cout_des_ventes"
+   },
+   {
+    "ligne": "recherche_developpement",
+    "periode": "FY2021-12-31",
+    "etat": "depose",
+    "valeur": 186948000.0,
+    "origines": [
+     {
+      "end": "2021-12-31",
+      "val": 186948000.0,
+      "accn": "0000950170-22-002297",
+      "form": "10-K",
+      "filed": "2022-02-28",
+      "start": "2021-01-01",
+      "concept": "ResearchAndDevelopmentExpense",
+      "document": "d8d30d98c6b1f22711833af77be9e48fea7821881a2b8e3f46a3061d4698be41"
+     }
+    ],
+    "equation": ""
+   },
+   {
+    "ligne": "frais_commerciaux_administratifs",
+    "periode": "FY2021-12-31",
+    "etat": "depose",
+    "valeur": 30450000.0,
+    "origines": [
+     {
+      "end": "2021-12-31",
+      "val": 30450000.0,
+      "accn": "0000950170-22-002297",
+      "form": "10-K",
+      "filed": "2022-02-28",
+      "start": "2021-01-01",
+      "concept": "GeneralAndAdministrativeExpense",
+      "document": "d8d30d98c6b1f22711833af77be9e48fea7821881a2b8e3f46a3061d4698be41"
+     }
+    ],
+    "equation": ""
+   },
+   {
+    "ligne": "autres_charges_exploitation",
+    "periode": "FY2021-12-31",
+    "etat": "par_difference",
+    "valeur": 0.0,
+    "origines": [],
+    "equation": "resultat_exploitation = marge_brute − recherche_developpement − frais_commerciaux_administratifs − autres_charges_exploitation"
+   },
+   {
+    "ligne": "resultat_exploitation",
+    "periode": "FY2021-12-31",
+    "etat": "depose",
+    "valeur": -188008000.0,
+    "origines": [
+     {
+      "end": "2021-12-31",
+      "val": -188008000.0,
+      "accn": "0000950170-22-002297",
+      "form": "10-K",
+      "filed": "2022-02-28",
+      "start": "2021-01-01",
+      "concept": "OperatingIncomeLoss",
+      "document": "d8d30d98c6b1f22711833af77be9e48fea7821881a2b8e3f46a3061d4698be41"
+     }
+    ],
+    "equation": ""
+   },
+   {
+    "ligne": "produits_financiers",
+    "periode": "FY2021-12-31",
+    "etat": "depose",
+    "valeur": 929000.0,
+    "origines": [
+     {
+      "end": "2021-12-31",
+      "val": 929000.0,
+      "accn": "0000950170-22-002297",
+      "form": "10-K",
+      "filed": "2022-02-28",
+      "start": "2021-01-01",
+      "concept": "InvestmentIncomeInterest",
+      "document": "d8d30d98c6b1f22711833af77be9e48fea7821881a2b8e3f46a3061d4698be41"
+     }
+    ],
+    "equation": ""
+   },
+   {
+    "ligne": "charges_financieres",
+    "periode": "FY2021-12-31",
+    "etat": "depose",
+    "valeur": 12000.0,
+    "origines": [
+     {
+      "end": "2021-12-31",
+      "val": 12000.0,
+      "accn": "0000950170-22-002297",
+      "form": "10-K",
+      "filed": "2022-02-28",
+      "start": "2021-01-01",
+      "concept": "InterestExpense",
+      "document": "d8d30d98c6b1f22711833af77be9e48fea7821881a2b8e3f46a3061d4698be41"
+     }
+    ],
+    "equation": ""
+   },
+   {
+    "ligne": "autres_elements_financiers",
+    "periode": "FY2021-12-31",
+    "etat": "par_difference",
+    "valeur": 0.0,
+    "origines": [],
+    "equation": "resultat_avant_impot = resultat_exploitation + produits_financiers − charges_financieres + autres_elements_financiers"
+   },
+   {
+    "ligne": "resultat_avant_impot",
+    "periode": "FY2021-12-31",
+    "etat": "depose",
+    "valeur": -187091000.0,
+    "origines": [
+     {
+      "end": "2021-12-31",
+      "val": -187091000.0,
+      "accn": "0000950170-22-002297",
+      "form": "10-K",
+      "filed": "2022-02-28",
+      "start": "2021-01-01",
+      "concept": "IncomeLossFromContinuingOperationsBeforeIncomeTaxesExtraordinaryItemsNoncontrollingInterest",
+      "document": "d8d30d98c6b1f22711833af77be9e48fea7821881a2b8e3f46a3061d4698be41"
+     }
+    ],
+    "equation": ""
+   },
+   {
+    "ligne": "impot",
+    "periode": "FY2021-12-31",
+    "etat": "depose",
+    "valeur": 0.0,
+    "origines": [
+     {
+      "end": "2021-12-31",
+      "val": 0.0,
+      "accn": "0000950170-22-002297",
+      "form": "10-K",
+      "filed": "2022-02-28",
+      "start": "2021-01-01",
+      "concept": "IncomeTaxExpenseBenefit",
+      "document": "d8d30d98c6b1f22711833af77be9e48fea7821881a2b8e3f46a3061d4698be41"
+     }
+    ],
+    "equation": ""
+   },
+   {
+    "ligne": "autres_elements_apres_impot",
+    "periode": "FY2021-12-31",
+    "etat": "par_difference",
+    "valeur": 0.0,
+    "origines": [],
+    "equation": "resultat_net = resultat_avant_impot − impot + autres_elements_apres_impot"
+   },
+   {
+    "ligne": "resultat_net",
+    "periode": "FY2021-12-31",
+    "etat": "depose",
+    "valeur": -187091000.0,
+    "origines": [
+     {
+      "end": "2021-12-31",
+      "val": -187091000.0,
+      "accn": "0000950170-22-002297",
+      "form": "10-K",
+      "filed": "2022-02-28",
+      "start": "2021-01-01",
+      "concept": "NetIncomeLoss",
+      "document": "d8d30d98c6b1f22711833af77be9e48fea7821881a2b8e3f46a3061d4698be41"
+     }
+    ],
+    "equation": ""
+   },
+   {
+    "ligne": "amortissements",
+    "periode": "FY2021-12-31",
+    "etat": "depose",
+    "valeur": 3083000.0,
+    "origines": [
+     {
+      "end": "2021-12-31",
+      "val": 3083000.0,
+      "accn": "0000950170-22-002297",
+      "form": "10-K",
+      "filed": "2022-02-28",
+      "start": "2021-01-01",
+      "concept": "DepreciationDepletionAndAmortization",
+      "document": "d8d30d98c6b1f22711833af77be9e48fea7821881a2b8e3f46a3061d4698be41"
+     }
+    ],
+    "equation": ""
+   },
+   {
+    "ligne": "remuneration_en_actions",
+    "periode": "FY2021-12-31",
+    "etat": "depose",
+    "valeur": 20724000.0,
+    "origines": [
+     {
+      "end": "2021-12-31",
+      "val": 20724000.0,
+      "accn": "0000950170-22-002297",
+      "form": "10-K",
+      "filed": "2022-02-28",
+      "start": "2021-01-01",
+      "concept": "ShareBasedCompensation",
+      "document": "d8d30d98c6b1f22711833af77be9e48fea7821881a2b8e3f46a3061d4698be41"
+     }
+    ],
+    "equation": ""
+   },
+   {
+    "ligne": "autres_elements_exploitation",
+    "periode": "FY2021-12-31",
+    "etat": "par_difference",
+    "valeur": 16104000.0,
+    "origines": [],
+    "equation": "flux_exploitation = resultat_net + amortissements + remuneration_en_actions + autres_elements_exploitation"
+   },
+   {
+    "ligne": "flux_exploitation",
+    "periode": "FY2021-12-31",
+    "etat": "depose",
+    "valeur": -147180000.0,
+    "origines": [
+     {
+      "end": "2021-12-31",
+      "val": -147180000.0,
+      "accn": "0000950170-22-002297",
+      "form": "10-K",
+      "filed": "2022-02-28",
+      "start": "2021-01-01",
+      "concept": "NetCashProvidedByUsedInOperatingActivities",
+      "document": "d8d30d98c6b1f22711833af77be9e48fea7821881a2b8e3f46a3061d4698be41"
+     }
+    ],
+    "equation": ""
+   },
+   {
+    "ligne": "investissements_corporels",
+    "periode": "FY2021-12-31",
+    "etat": "depose",
+    "valeur": 6528000.0,
+    "origines": [
+     {
+      "end": "2021-12-31",
+      "val": 6528000.0,
+      "accn": "0000950170-22-002297",
+      "form": "10-K",
+      "filed": "2022-02-28",
+      "start": "2021-01-01",
+      "concept": "PaymentsToAcquirePropertyPlantAndEquipment",
+      "document": "d8d30d98c6b1f22711833af77be9e48fea7821881a2b8e3f46a3061d4698be41"
+     }
+    ],
+    "equation": ""
+   },
+   {
+    "ligne": "acquisitions",
+    "periode": "FY2021-12-31",
+    "etat": "compte_zero",
+    "valeur": null,
+    "origines": [],
+    "equation": ""
+   },
+   {
+    "ligne": "autres_flux_investissement",
+    "periode": "FY2021-12-31",
+    "etat": "par_difference",
+    "valeur": -135589000.0,
+    "origines": [],
+    "equation": "flux_investissement = − investissements_corporels − acquisitions + autres_flux_investissement"
+   },
+   {
+    "ligne": "flux_investissement",
+    "periode": "FY2021-12-31",
+    "etat": "depose",
+    "valeur": -142117000.0,
+    "origines": [
+     {
+      "end": "2021-12-31",
+      "val": -142117000.0,
+      "accn": "0000950170-22-002297",
+      "form": "10-K",
+      "filed": "2022-02-28",
+      "start": "2021-01-01",
+      "concept": "NetCashProvidedByUsedInInvestingActivities",
+      "document": "d8d30d98c6b1f22711833af77be9e48fea7821881a2b8e3f46a3061d4698be41"
+     }
+    ],
+    "equation": ""
+   },
+   {
+    "ligne": "emissions_d_actions",
+    "periode": "FY2021-12-31",
+    "etat": "depose",
+    "valeur": 281145000.0,
+    "origines": [
+     {
+      "end": "2021-12-31",
+      "val": 281145000.0,
+      "accn": "0000950170-22-002297",
+      "form": "10-K",
+      "filed": "2022-02-28",
+      "start": "2021-01-01",
+      "concept": "ProceedsFromIssuanceOfCommonStock",
+      "document": "d8d30d98c6b1f22711833af77be9e48fea7821881a2b8e3f46a3061d4698be41"
+     }
+    ],
+    "equation": ""
+   },
+   {
+    "ligne": "rachats_d_actions",
+    "periode": "FY2021-12-31",
+    "etat": "compte_zero",
+    "valeur": null,
+    "origines": [],
+    "equation": ""
+   },
+   {
+    "ligne": "dividendes_verses",
+    "periode": "FY2021-12-31",
+    "etat": "compte_zero",
+    "valeur": null,
+    "origines": [],
+    "equation": ""
+   },
+   {
+    "ligne": "autres_flux_financement",
+    "periode": "FY2021-12-31",
+    "etat": "par_difference",
+    "valeur": 13034000.0,
+    "origines": [],
+    "equation": "flux_financement = emissions_d_actions − rachats_d_actions − dividendes_verses + autres_flux_financement"
+   },
+   {
+    "ligne": "flux_financement",
+    "periode": "FY2021-12-31",
+    "etat": "depose",
+    "valeur": 294179000.0,
+    "origines": [
+     {
+      "end": "2021-12-31",
+      "val": 294179000.0,
+      "accn": "0000950170-22-002297",
+      "form": "10-K",
+      "filed": "2022-02-28",
+      "start": "2021-01-01",
+      "concept": "NetCashProvidedByUsedInFinancingActivities",
+      "document": "d8d30d98c6b1f22711833af77be9e48fea7821881a2b8e3f46a3061d4698be41"
+     }
+    ],
+    "equation": ""
+   },
+   {
+    "ligne": "effet_de_change",
+    "periode": "FY2021-12-31",
+    "etat": "compte_zero",
+    "valeur": null,
+    "origines": [],
+    "equation": ""
+   },
+   {
+    "ligne": "variation_de_tresorerie",
+    "periode": "FY2021-12-31",
+    "etat": "depose",
+    "valeur": 4882000.0,
+    "origines": [
+     {
+      "end": "2021-12-31",
+      "val": 4882000.0,
+      "accn": "0000950170-22-002297",
+      "form": "10-K",
+      "filed": "2022-02-28",
+      "start": "2021-01-01",
+      "concept": "CashCashEquivalentsRestrictedCashAndRestrictedCashEquivalentsPeriodIncreaseDecreaseIncludingExchangeRateEffect",
+      "document": "d8d30d98c6b1f22711833af77be9e48fea7821881a2b8e3f46a3061d4698be41"
+     }
+    ],
+    "equation": ""
+   },
+   {
+    "ligne": "flux_de_tresorerie_disponible",
+    "periode": "FY2021-12-31",
+    "etat": "calcule",
+    "valeur": -153708000.0,
+    "origines": [],
+    "equation": "flux_de_tresorerie_disponible = flux_exploitation − investissements_corporels"
+   },
+   {
+    "ligne": "chiffre_affaires",
+    "periode": "FY2022-12-31",
+    "etat": "depose",
+    "valeur": 35380000.0,
+    "origines": [
+     {
+      "end": "2022-12-31",
+      "val": 35380000.0,
+      "accn": "0000950170-23-004645",
+      "form": "10-K",
+      "filed": "2023-02-27",
+      "start": "2022-01-01",
+      "concept": "RevenueFromContractWithCustomerExcludingAssessedTax",
+      "document": "d8d30d98c6b1f22711833af77be9e48fea7821881a2b8e3f46a3061d4698be41"
+     }
+    ],
+    "equation": ""
+   },
+   {
+    "ligne": "cout_des_ventes",
+    "periode": "FY2022-12-31",
+    "etat": "compte_zero",
+    "valeur": null,
+    "origines": [],
+    "equation": ""
+   },
+   {
+    "ligne": "marge_brute",
+    "periode": "FY2022-12-31",
+    "etat": "par_somme",
+    "valeur": 35380000.0,
+    "origines": [],
+    "equation": "marge_brute = chiffre_affaires − cout_des_ventes"
+   },
+   {
+    "ligne": "recherche_developpement",
+    "periode": "FY2022-12-31",
+    "etat": "depose",
+    "valeur": 253073000.0,
+    "origines": [
+     {
+      "end": "2022-12-31",
+      "val": 253073000.0,
+      "accn": "0000950170-23-004645",
+      "form": "10-K",
+      "filed": "2023-02-27",
+      "start": "2022-01-01",
+      "concept": "ResearchAndDevelopmentExpense",
+      "document": "d8d30d98c6b1f22711833af77be9e48fea7821881a2b8e3f46a3061d4698be41"
+     }
+    ],
+    "equation": ""
+   },
+   {
+    "ligne": "frais_commerciaux_administratifs",
+    "periode": "FY2022-12-31",
+    "etat": "depose",
+    "valeur": 40586000.0,
+    "origines": [
+     {
+      "end": "2022-12-31",
+      "val": 40586000.0,
+      "accn": "0000950170-23-004645",
+      "form": "10-K",
+      "filed": "2023-02-27",
+      "start": "2022-01-01",
+      "concept": "GeneralAndAdministrativeExpense",
+      "document": "d8d30d98c6b1f22711833af77be9e48fea7821881a2b8e3f46a3061d4698be41"
+     }
+    ],
+    "equation": ""
+   },
+   {
+    "ligne": "autres_charges_exploitation",
+    "periode": "FY2022-12-31",
+    "etat": "par_difference",
+    "valeur": 0.0,
+    "origines": [],
+    "equation": "resultat_exploitation = marge_brute − recherche_developpement − frais_commerciaux_administratifs − autres_charges_exploitation"
+   },
+   {
+    "ligne": "resultat_exploitation",
+    "periode": "FY2022-12-31",
+    "etat": "depose",
+    "valeur": -258279000.0,
+    "origines": [
+     {
+      "end": "2022-12-31",
+      "val": -258279000.0,
+      "accn": "0000950170-23-004645",
+      "form": "10-K",
+      "filed": "2023-02-27",
+      "start": "2022-01-01",
+      "concept": "OperatingIncomeLoss",
+      "document": "d8d30d98c6b1f22711833af77be9e48fea7821881a2b8e3f46a3061d4698be41"
+     }
+    ],
+    "equation": ""
+   },
+   {
+    "ligne": "produits_financiers",
+    "periode": "FY2022-12-31",
+    "etat": "depose",
+    "valeur": 9154000.0,
+    "origines": [
+     {
+      "end": "2022-12-31",
+      "val": 9154000.0,
+      "accn": "0000950170-23-004645",
+      "form": "10-K",
+      "filed": "2023-02-27",
+      "start": "2022-01-01",
+      "concept": "InvestmentIncomeInterest",
+      "document": "d8d30d98c6b1f22711833af77be9e48fea7821881a2b8e3f46a3061d4698be41"
+     }
+    ],
+    "equation": ""
+   },
+   {
+    "ligne": "charges_financieres",
+    "periode": "FY2022-12-31",
+    "etat": "depose",
+    "valeur": 0.0,
+    "origines": [
+     {
+      "end": "2022-12-31",
+      "val": 0.0,
+      "accn": "0000950170-23-004645",
+      "form": "10-K",
+      "filed": "2023-02-27",
+      "start": "2022-01-01",
+      "concept": "InterestExpense",
+      "document": "d8d30d98c6b1f22711833af77be9e48fea7821881a2b8e3f46a3061d4698be41"
+     }
+    ],
+    "equation": ""
+   },
+   {
+    "ligne": "autres_elements_financiers",
+    "periode": "FY2022-12-31",
+    "etat": "par_difference",
+    "valeur": 0.0,
+    "origines": [],
+    "equation": "resultat_avant_impot = resultat_exploitation + produits_financiers − charges_financieres + autres_elements_financiers"
+   },
+   {
+    "ligne": "resultat_avant_impot",
+    "periode": "FY2022-12-31",
+    "etat": "depose",
+    "valeur": -249125000.0,
+    "origines": [
+     {
+      "end": "2022-12-31",
+      "val": -249125000.0,
+      "accn": "0000950170-23-004645",
+      "form": "10-K",
+      "filed": "2023-02-27",
+      "start": "2022-01-01",
+      "concept": "IncomeLossFromContinuingOperationsBeforeIncomeTaxesExtraordinaryItemsNoncontrollingInterest",
+      "document": "d8d30d98c6b1f22711833af77be9e48fea7821881a2b8e3f46a3061d4698be41"
+     }
+    ],
+    "equation": ""
+   },
+   {
+    "ligne": "impot",
+    "periode": "FY2022-12-31",
+    "etat": "depose",
+    "valeur": -420000.0,
+    "origines": [
+     {
+      "end": "2022-12-31",
+      "val": -420000.0,
+      "accn": "0000950170-23-004645",
+      "form": "10-K",
+      "filed": "2023-02-27",
+      "start": "2022-01-01",
+      "concept": "IncomeTaxExpenseBenefit",
+      "document": "d8d30d98c6b1f22711833af77be9e48fea7821881a2b8e3f46a3061d4698be41"
+     }
+    ],
+    "equation": ""
+   },
+   {
+    "ligne": "autres_elements_apres_impot",
+    "periode": "FY2022-12-31",
+    "etat": "par_difference",
+    "valeur": 0.0,
+    "origines": [],
+    "equation": "resultat_net = resultat_avant_impot − impot + autres_elements_apres_impot"
+   },
+   {
+    "ligne": "resultat_net",
+    "periode": "FY2022-12-31",
+    "etat": "depose",
+    "valeur": -248705000.0,
+    "origines": [
+     {
+      "end": "2022-12-31",
+      "val": -248705000.0,
+      "accn": "0000950170-23-004645",
+      "form": "10-K",
+      "filed": "2023-02-27",
+      "start": "2022-01-01",
+      "concept": "NetIncomeLoss",
+      "document": "d8d30d98c6b1f22711833af77be9e48fea7821881a2b8e3f46a3061d4698be41"
+     }
+    ],
+    "equation": ""
+   },
+   {
+    "ligne": "amortissements",
+    "periode": "FY2022-12-31",
+    "etat": "depose",
+    "valeur": 3972000.0,
+    "origines": [
+     {
+      "end": "2022-12-31",
+      "val": 3972000.0,
+      "accn": "0000950170-23-004645",
+      "form": "10-K",
+      "filed": "2023-02-27",
+      "start": "2022-01-01",
+      "concept": "DepreciationDepletionAndAmortization",
+      "document": "d8d30d98c6b1f22711833af77be9e48fea7821881a2b8e3f46a3061d4698be41"
+     }
+    ],
+    "equation": ""
+   },
+   {
+    "ligne": "remuneration_en_actions",
+    "periode": "FY2022-12-31",
+    "etat": "depose",
+    "valeur": 31196000.0,
+    "origines": [
+     {
+      "end": "2022-12-31",
+      "val": 31196000.0,
+      "accn": "0000950170-23-004645",
+      "form": "10-K",
+      "filed": "2023-02-27",
+      "start": "2022-01-01",
+      "concept": "ShareBasedCompensation",
+      "document": "d8d30d98c6b1f22711833af77be9e48fea7821881a2b8e3f46a3061d4698be41"
+     }
+    ],
+    "equation": ""
+   },
+   {
+    "ligne": "autres_elements_exploitation",
+    "periode": "FY2022-12-31",
+    "etat": "par_difference",
+    "valeur": -10864000.0,
+    "origines": [],
+    "equation": "flux_exploitation = resultat_net + amortissements + remuneration_en_actions + autres_elements_exploitation"
+   },
+   {
+    "ligne": "flux_exploitation",
+    "periode": "FY2022-12-31",
+    "etat": "depose",
+    "valeur": -224401000.0,
+    "origines": [
+     {
+      "end": "2022-12-31",
+      "val": -224401000.0,
+      "accn": "0000950170-23-004645",
+      "form": "10-K",
+      "filed": "2023-02-27",
+      "start": "2022-01-01",
+      "concept": "NetCashProvidedByUsedInOperatingActivities",
+      "document": "d8d30d98c6b1f22711833af77be9e48fea7821881a2b8e3f46a3061d4698be41"
+     }
+    ],
+    "equation": ""
+   },
+   {
+    "ligne": "investissements_corporels",
+    "periode": "FY2022-12-31",
+    "etat": "depose",
+    "valeur": 10816000.0,
+    "origines": [
+     {
+      "end": "2022-12-31",
+      "val": 10816000.0,
+      "accn": "0000950170-23-004645",
+      "form": "10-K",
+      "filed": "2023-02-27",
+      "start": "2022-01-01",
+      "concept": "PaymentsToAcquirePropertyPlantAndEquipment",
+      "document": "d8d30d98c6b1f22711833af77be9e48fea7821881a2b8e3f46a3061d4698be41"
+     }
+    ],
+    "equation": ""
+   },
+   {
+    "ligne": "acquisitions",
+    "periode": "FY2022-12-31",
+    "etat": "compte_zero",
+    "valeur": null,
+    "origines": [],
+    "equation": ""
+   },
+   {
+    "ligne": "autres_flux_investissement",
+    "periode": "FY2022-12-31",
+    "etat": "par_difference",
+    "valeur": -13300000.0,
+    "origines": [],
+    "equation": "flux_investissement = − investissements_corporels − acquisitions + autres_flux_investissement"
+   },
+   {
+    "ligne": "flux_investissement",
+    "periode": "FY2022-12-31",
+    "etat": "depose",
+    "valeur": -24116000.0,
+    "origines": [
+     {
+      "end": "2022-12-31",
+      "val": -24116000.0,
+      "accn": "0000950170-23-004645",
+      "form": "10-K",
+      "filed": "2023-02-27",
+      "start": "2022-01-01",
+      "concept": "NetCashProvidedByUsedInInvestingActivities",
+      "document": "d8d30d98c6b1f22711833af77be9e48fea7821881a2b8e3f46a3061d4698be41"
+     }
+    ],
+    "equation": ""
+   },
+   {
+    "ligne": "emissions_d_actions",
+    "periode": "FY2022-12-31",
+    "etat": "depose",
+    "valeur": 248126000.0,
+    "origines": [
+     {
+      "end": "2022-12-31",
+      "val": 248126000.0,
+      "accn": "0000950170-23-004645",
+      "form": "10-K",
+      "filed": "2023-02-27",
+      "start": "2022-01-01",
+      "concept": "ProceedsFromIssuanceOfCommonStock",
+      "document": "d8d30d98c6b1f22711833af77be9e48fea7821881a2b8e3f46a3061d4698be41"
+     }
+    ],
+    "equation": ""
+   },
+   {
+    "ligne": "rachats_d_actions",
+    "periode": "FY2022-12-31",
+    "etat": "compte_zero",
+    "valeur": null,
+    "origines": [],
+    "equation": ""
+   },
+   {
+    "ligne": "dividendes_verses",
+    "periode": "FY2022-12-31",
+    "etat": "compte_zero",
+    "valeur": null,
+    "origines": [],
+    "equation": ""
+   },
+   {
+    "ligne": "autres_flux_financement",
+    "periode": "FY2022-12-31",
+    "etat": "par_difference",
+    "valeur": 53306000.0,
+    "origines": [],
+    "equation": "flux_financement = emissions_d_actions − rachats_d_actions − dividendes_verses + autres_flux_financement"
+   },
+   {
+    "ligne": "flux_financement",
+    "periode": "FY2022-12-31",
+    "etat": "depose",
+    "valeur": 301432000.0,
+    "origines": [
+     {
+      "end": "2022-12-31",
+      "val": 301432000.0,
+      "accn": "0000950170-23-004645",
+      "form": "10-K",
+      "filed": "2023-02-27",
+      "start": "2022-01-01",
+      "concept": "NetCashProvidedByUsedInFinancingActivities",
+      "document": "d8d30d98c6b1f22711833af77be9e48fea7821881a2b8e3f46a3061d4698be41"
+     }
+    ],
+    "equation": ""
+   },
+   {
+    "ligne": "effet_de_change",
+    "periode": "FY2022-12-31",
+    "etat": "compte_zero",
+    "valeur": null,
+    "origines": [],
+    "equation": ""
+   },
+   {
+    "ligne": "variation_de_tresorerie",
+    "periode": "FY2022-12-31",
+    "etat": "depose",
+    "valeur": 52915000.0,
+    "origines": [
+     {
+      "end": "2022-12-31",
+      "val": 52915000.0,
+      "accn": "0000950170-23-004645",
+      "form": "10-K",
+      "filed": "2023-02-27",
+      "start": "2022-01-01",
+      "concept": "CashCashEquivalentsRestrictedCashAndRestrictedCashEquivalentsPeriodIncreaseDecreaseIncludingExchangeRateEffect",
+      "document": "d8d30d98c6b1f22711833af77be9e48fea7821881a2b8e3f46a3061d4698be41"
+     }
+    ],
+    "equation": ""
+   },
+   {
+    "ligne": "flux_de_tresorerie_disponible",
+    "periode": "FY2022-12-31",
+    "etat": "calcule",
+    "valeur": -235217000.0,
+    "origines": [],
+    "equation": "flux_de_tresorerie_disponible = flux_exploitation − investissements_corporels"
+   },
+   {
+    "ligne": "chiffre_affaires",
+    "periode": "FY2023-12-31",
+    "etat": "depose",
+    "valeur": 11580000.0,
+    "origines": [
+     {
+      "end": "2023-12-31",
+      "val": 11580000.0,
+      "accn": "0000950170-24-020145",
+      "form": "10-K",
+      "filed": "2024-02-26",
+      "start": "2023-01-01",
+      "concept": "RevenueFromContractWithCustomerExcludingAssessedTax",
+      "document": "d8d30d98c6b1f22711833af77be9e48fea7821881a2b8e3f46a3061d4698be41"
+     }
+    ],
+    "equation": ""
+   },
+   {
+    "ligne": "cout_des_ventes",
+    "periode": "FY2023-12-31",
+    "etat": "compte_zero",
+    "valeur": null,
+    "origines": [],
+    "equation": ""
+   },
+   {
+    "ligne": "marge_brute",
+    "periode": "FY2023-12-31",
+    "etat": "par_somme",
+    "valeur": 11580000.0,
+    "origines": [],
+    "equation": "marge_brute = chiffre_affaires − cout_des_ventes"
+   },
+   {
+    "ligne": "recherche_developpement",
+    "periode": "FY2023-12-31",
+    "etat": "depose",
+    "valeur": 423144000.0,
+    "origines": [
+     {
+      "end": "2023-12-31",
+      "val": 423144000.0,
+      "accn": "0000950170-24-020145",
+      "form": "10-K",
+      "filed": "2024-02-26",
+      "start": "2023-01-01",
+      "concept": "ResearchAndDevelopmentExpense",
+      "document": "d8d30d98c6b1f22711833af77be9e48fea7821881a2b8e3f46a3061d4698be41"
+     }
+    ],
+    "equation": ""
+   },
+   {
+    "ligne": "frais_commerciaux_administratifs",
+    "periode": "FY2023-12-31",
+    "etat": "depose",
+    "valeur": 75621000.0,
+    "origines": [
+     {
+      "end": "2023-12-31",
+      "val": 75621000.0,
+      "accn": "0000950170-24-020145",
+      "form": "10-K",
+      "filed": "2024-02-26",
+      "start": "2023-01-01",
+      "concept": "GeneralAndAdministrativeExpense",
+      "document": "d8d30d98c6b1f22711833af77be9e48fea7821881a2b8e3f46a3061d4698be41"
+     }
+    ],
+    "equation": ""
+   },
+   {
+    "ligne": "autres_charges_exploitation",
+    "periode": "FY2023-12-31",
+    "etat": "par_difference",
+    "valeur": 0.0,
+    "origines": [],
+    "equation": "resultat_exploitation = marge_brute − recherche_developpement − frais_commerciaux_administratifs − autres_charges_exploitation"
+   },
+   {
+    "ligne": "resultat_exploitation",
+    "periode": "FY2023-12-31",
+    "etat": "depose",
+    "valeur": -487185000.0,
+    "origines": [
+     {
+      "end": "2023-12-31",
+      "val": -487185000.0,
+      "accn": "0000950170-24-020145",
+      "form": "10-K",
+      "filed": "2024-02-26",
+      "start": "2023-01-01",
+      "concept": "OperatingIncomeLoss",
+      "document": "d8d30d98c6b1f22711833af77be9e48fea7821881a2b8e3f46a3061d4698be41"
+     }
+    ],
+    "equation": ""
+   },
+   {
+    "ligne": "produits_financiers",
+    "periode": "FY2023-12-31",
+    "etat": "depose",
+    "valeur": 47482000.0,
+    "origines": [
+     {
+      "end": "2023-12-31",
+      "val": 47482000.0,
+      "accn": "0000950170-24-020145",
+      "form": "10-K",
+      "filed": "2024-02-26",
+      "start": "2023-01-01",
+      "concept": "InvestmentIncomeInterest",
+      "document": "d8d30d98c6b1f22711833af77be9e48fea7821881a2b8e3f46a3061d4698be41"
+     }
+    ],
+    "equation": ""
+   },
+   {
+    "ligne": "charges_financieres",
+    "periode": "FY2023-12-31",
+    "etat": "depose",
+    "valeur": 0.0,
+    "origines": [
+     {
+      "end": "2023-12-31",
+      "val": 0.0,
+      "accn": "0001193125-26-071563",
+      "form": "10-K",
+      "filed": "2026-02-25",
+      "start": "2023-01-01",
+      "concept": "InterestExpenseNonoperating",
+      "document": "d8d30d98c6b1f22711833af77be9e48fea7821881a2b8e3f46a3061d4698be41"
+     }
+    ],
+    "equation": ""
+   },
+   {
+    "ligne": "autres_elements_financiers",
+    "periode": "FY2023-12-31",
+    "etat": "par_difference",
+    "valeur": -188000.0,
+    "origines": [],
+    "equation": "resultat_avant_impot = resultat_exploitation + produits_financiers − charges_financieres + autres_elements_financiers"
+   },
+   {
+    "ligne": "resultat_avant_impot",
+    "periode": "FY2023-12-31",
+    "etat": "depose",
+    "valeur": -439891000.0,
+    "origines": [
+     {
+      "end": "2023-12-31",
+      "val": -439891000.0,
+      "accn": "0000950170-24-020145",
+      "form": "10-K",
+      "filed": "2024-02-26",
+      "start": "2023-01-01",
+      "concept": "IncomeLossFromContinuingOperationsBeforeIncomeTaxesExtraordinaryItemsNoncontrollingInterest",
+      "document": "d8d30d98c6b1f22711833af77be9e48fea7821881a2b8e3f46a3061d4698be41"
+     }
+    ],
+    "equation": ""
+   },
+   {
+    "ligne": "impot",
+    "periode": "FY2023-12-31",
+    "etat": "depose",
+    "valeur": -3524000.0,
+    "origines": [
+     {
+      "end": "2023-12-31",
+      "val": -3524000.0,
+      "accn": "0000950170-24-020145",
+      "form": "10-K",
+      "filed": "2024-02-26",
+      "start": "2023-01-01",
+      "concept": "IncomeTaxExpenseBenefit",
+      "document": "d8d30d98c6b1f22711833af77be9e48fea7821881a2b8e3f46a3061d4698be41"
+     }
+    ],
+    "equation": ""
+   },
+   {
+    "ligne": "autres_elements_apres_impot",
+    "periode": "FY2023-12-31",
+    "etat": "par_difference",
+    "valeur": 0.0,
+    "origines": [],
+    "equation": "resultat_net = resultat_avant_impot − impot + autres_elements_apres_impot"
+   },
+   {
+    "ligne": "resultat_net",
+    "periode": "FY2023-12-31",
+    "etat": "depose",
+    "valeur": -436367000.0,
+    "origines": [
+     {
+      "end": "2023-12-31",
+      "val": -436367000.0,
+      "accn": "0000950170-24-020145",
+      "form": "10-K",
+      "filed": "2024-02-26",
+      "start": "2023-01-01",
+      "concept": "NetIncomeLoss",
+      "document": "d8d30d98c6b1f22711833af77be9e48fea7821881a2b8e3f46a3061d4698be41"
+     }
+    ],
+    "equation": ""
+   },
+   {
+    "ligne": "amortissements",
+    "periode": "FY2023-12-31",
+    "etat": "depose",
+    "valeur": 5042000.0,
+    "origines": [
+     {
+      "end": "2023-12-31",
+      "val": 5042000.0,
+      "accn": "0000950170-25-027736",
+      "form": "10-K",
+      "filed": "2025-02-26",
+      "start": "2023-01-01",
+      "concept": "DepreciationAmortizationAndAccretionNet",
+      "document": "d8d30d98c6b1f22711833af77be9e48fea7821881a2b8e3f46a3061d4698be41"
+     }
+    ],
+    "equation": ""
+   },
+   {
+    "ligne": "remuneration_en_actions",
+    "periode": "FY2023-12-31",
+    "etat": "depose",
+    "valeur": 61772000.0,
+    "origines": [
+     {
+      "end": "2023-12-31",
+      "val": 61772000.0,
+      "accn": "0000950170-24-020145",
+      "form": "10-K",
+      "filed": "2024-02-26",
+      "start": "2023-01-01",
+      "concept": "ShareBasedCompensation",
+      "document": "d8d30d98c6b1f22711833af77be9e48fea7821881a2b8e3f46a3061d4698be41"
+     }
+    ],
+    "equation": ""
+   },
+   {
+    "ligne": "autres_elements_exploitation",
+    "periode": "FY2023-12-31",
+    "etat": "par_difference",
+    "valeur": 18981000.0,
+    "origines": [],
+    "equation": "flux_exploitation = resultat_net + amortissements + remuneration_en_actions + autres_elements_exploitation"
+   },
+   {
+    "ligne": "flux_exploitation",
+    "periode": "FY2023-12-31",
+    "etat": "depose",
+    "valeur": -350572000.0,
+    "origines": [
+     {
+      "end": "2023-12-31",
+      "val": -350572000.0,
+      "accn": "0000950170-24-020145",
+      "form": "10-K",
+      "filed": "2024-02-26",
+      "start": "2023-01-01",
+      "concept": "NetCashProvidedByUsedInOperatingActivities",
+      "document": "d8d30d98c6b1f22711833af77be9e48fea7821881a2b8e3f46a3061d4698be41"
+     }
+    ],
+    "equation": ""
+   },
+   {
+    "ligne": "investissements_corporels",
+    "periode": "FY2023-12-31",
+    "etat": "depose",
+    "valeur": 7729000.0,
+    "origines": [
+     {
+      "end": "2023-12-31",
+      "val": 7729000.0,
+      "accn": "0000950170-24-020145",
+      "form": "10-K",
+      "filed": "2024-02-26",
+      "start": "2023-01-01",
+      "concept": "PaymentsToAcquirePropertyPlantAndEquipment",
+      "document": "d8d30d98c6b1f22711833af77be9e48fea7821881a2b8e3f46a3061d4698be41"
+     }
+    ],
+    "equation": ""
+   },
+   {
+    "ligne": "acquisitions",
+    "periode": "FY2023-12-31",
+    "etat": "compte_zero",
+    "valeur": null,
+    "origines": [],
+    "equation": ""
+   },
+   {
+    "ligne": "autres_flux_investissement",
+    "periode": "FY2023-12-31",
+    "etat": "par_difference",
+    "valeur": -334869000.0,
+    "origines": [],
+    "equation": "flux_investissement = − investissements_corporels − acquisitions + autres_flux_investissement"
+   },
+   {
+    "ligne": "flux_investissement",
+    "periode": "FY2023-12-31",
+    "etat": "depose",
+    "valeur": -342598000.0,
+    "origines": [
+     {
+      "end": "2023-12-31",
+      "val": -342598000.0,
+      "accn": "0000950170-24-020145",
+      "form": "10-K",
+      "filed": "2024-02-26",
+      "start": "2023-01-01",
+      "concept": "NetCashProvidedByUsedInInvestingActivities",
+      "document": "d8d30d98c6b1f22711833af77be9e48fea7821881a2b8e3f46a3061d4698be41"
+     }
+    ],
+    "equation": ""
+   },
+   {
+    "ligne": "emissions_d_actions",
+    "periode": "FY2023-12-31",
+    "etat": "depose",
+    "valeur": 323706000.0,
+    "origines": [
+     {
+      "end": "2023-12-31",
+      "val": 323706000.0,
+      "accn": "0000950170-24-020145",
+      "form": "10-K",
+      "filed": "2024-02-26",
+      "start": "2023-01-01",
+      "concept": "ProceedsFromIssuanceOfCommonStock",
+      "document": "d8d30d98c6b1f22711833af77be9e48fea7821881a2b8e3f46a3061d4698be41"
+     }
+    ],
+    "equation": ""
+   },
+   {
+    "ligne": "rachats_d_actions",
+    "periode": "FY2023-12-31",
+    "etat": "compte_zero",
+    "valeur": null,
+    "origines": [],
+    "equation": ""
+   },
+   {
+    "ligne": "dividendes_verses",
+    "periode": "FY2023-12-31",
+    "etat": "compte_zero",
+    "valeur": null,
+    "origines": [],
+    "equation": ""
+   },
+   {
+    "ligne": "autres_flux_financement",
+    "periode": "FY2023-12-31",
+    "etat": "par_difference",
+    "valeur": 905494000.0,
+    "origines": [],
+    "equation": "flux_financement = emissions_d_actions − rachats_d_actions − dividendes_verses + autres_flux_financement"
+   },
+   {
+    "ligne": "flux_financement",
+    "periode": "FY2023-12-31",
+    "etat": "depose",
+    "valeur": 1229200000.0,
+    "origines": [
+     {
+      "end": "2023-12-31",
+      "val": 1229200000.0,
+      "accn": "0000950170-24-020145",
+      "form": "10-K",
+      "filed": "2024-02-26",
+      "start": "2023-01-01",
+      "concept": "NetCashProvidedByUsedInFinancingActivities",
+      "document": "d8d30d98c6b1f22711833af77be9e48fea7821881a2b8e3f46a3061d4698be41"
+     }
+    ],
+    "equation": ""
+   },
+   {
+    "ligne": "effet_de_change",
+    "periode": "FY2023-12-31",
+    "etat": "compte_zero",
+    "valeur": null,
+    "origines": [],
+    "equation": ""
+   },
+   {
+    "ligne": "variation_de_tresorerie",
+    "periode": "FY2023-12-31",
+    "etat": "depose",
+    "valeur": 536030000.0,
+    "origines": [
+     {
+      "end": "2023-12-31",
+      "val": 536030000.0,
+      "accn": "0000950170-24-020145",
+      "form": "10-K",
+      "filed": "2024-02-26",
+      "start": "2023-01-01",
+      "concept": "CashCashEquivalentsRestrictedCashAndRestrictedCashEquivalentsPeriodIncreaseDecreaseIncludingExchangeRateEffect",
+      "document": "d8d30d98c6b1f22711833af77be9e48fea7821881a2b8e3f46a3061d4698be41"
+     }
+    ],
+    "equation": ""
+   },
+   {
+    "ligne": "flux_de_tresorerie_disponible",
+    "periode": "FY2023-12-31",
+    "etat": "calcule",
+    "valeur": -358301000.0,
+    "origines": [],
+    "equation": "flux_de_tresorerie_disponible = flux_exploitation − investissements_corporels"
+   },
+   {
+    "ligne": "chiffre_affaires",
+    "periode": "FY2024-12-31",
+    "etat": "depose",
+    "valeur": 0.0,
+    "origines": [
+     {
+      "end": "2024-12-31",
+      "val": 0.0,
+      "accn": "0000950170-25-027736",
+      "form": "10-K",
+      "filed": "2025-02-26",
+      "start": "2024-01-01",
+      "concept": "RevenueFromContractWithCustomerExcludingAssessedTax",
+      "document": "d8d30d98c6b1f22711833af77be9e48fea7821881a2b8e3f46a3061d4698be41"
+     }
+    ],
+    "equation": ""
+   },
+   {
+    "ligne": "cout_des_ventes",
+    "periode": "FY2024-12-31",
+    "etat": "compte_zero",
+    "valeur": null,
+    "origines": [],
+    "equation": ""
+   },
+   {
+    "ligne": "marge_brute",
+    "periode": "FY2024-12-31",
+    "etat": "par_somme",
+    "valeur": 0.0,
+    "origines": [],
+    "equation": "marge_brute = chiffre_affaires − cout_des_ventes"
+   },
+   {
+    "ligne": "recherche_developpement",
+    "periode": "FY2024-12-31",
+    "etat": "depose",
+    "valeur": 592225000.0,
+    "origines": [
+     {
+      "end": "2024-12-31",
+      "val": 592225000.0,
+      "accn": "0000950170-25-027736",
+      "form": "10-K",
+      "filed": "2025-02-26",
+      "start": "2024-01-01",
+      "concept": "ResearchAndDevelopmentExpense",
+      "document": "d8d30d98c6b1f22711833af77be9e48fea7821881a2b8e3f46a3061d4698be41"
+     }
+    ],
+    "equation": ""
+   },
+   {
+    "ligne": "frais_commerciaux_administratifs",
+    "periode": "FY2024-12-31",
+    "etat": "depose",
+    "valeur": 97299000.0,
+    "origines": [
+     {
+      "end": "2024-12-31",
+      "val": 97299000.0,
+      "accn": "0000950170-25-027736",
+      "form": "10-K",
+      "filed": "2025-02-26",
+      "start": "2024-01-01",
+      "concept": "GeneralAndAdministrativeExpense",
+      "document": "d8d30d98c6b1f22711833af77be9e48fea7821881a2b8e3f46a3061d4698be41"
+     }
+    ],
+    "equation": ""
+   },
+   {
+    "ligne": "autres_charges_exploitation",
+    "periode": "FY2024-12-31",
+    "etat": "par_difference",
+    "valeur": 0.0,
+    "origines": [],
+    "equation": "resultat_exploitation = marge_brute − recherche_developpement − frais_commerciaux_administratifs − autres_charges_exploitation"
+   },
+   {
+    "ligne": "resultat_exploitation",
+    "periode": "FY2024-12-31",
+    "etat": "depose",
+    "valeur": -689524000.0,
+    "origines": [
+     {
+      "end": "2024-12-31",
+      "val": -689524000.0,
+      "accn": "0000950170-25-027736",
+      "form": "10-K",
+      "filed": "2025-02-26",
+      "start": "2024-01-01",
+      "concept": "OperatingIncomeLoss",
+      "document": "d8d30d98c6b1f22711833af77be9e48fea7821881a2b8e3f46a3061d4698be41"
+     }
+    ],
+    "equation": ""
+   },
+   {
+    "ligne": "produits_financiers",
+    "periode": "FY2024-12-31",
+    "etat": "depose",
+    "valeur": 86883000.0,
+    "origines": [
+     {
+      "end": "2024-12-31",
+      "val": 86883000.0,
+      "accn": "0000950170-25-027736",
+      "form": "10-K",
+      "filed": "2025-02-26",
+      "start": "2024-01-01",
+      "concept": "InvestmentIncomeInterest",
+      "document": "d8d30d98c6b1f22711833af77be9e48fea7821881a2b8e3f46a3061d4698be41"
+     }
+    ],
+    "equation": ""
+   },
+   {
+    "ligne": "charges_financieres",
+    "periode": "FY2024-12-31",
+    "etat": "depose",
+    "valeur": 0.0,
+    "origines": [
+     {
+      "end": "2024-12-31",
+      "val": 0.0,
+      "accn": "0001193125-26-071563",
+      "form": "10-K",
+      "filed": "2026-02-25",
+      "start": "2024-01-01",
+      "concept": "InterestExpenseNonoperating",
+      "document": "d8d30d98c6b1f22711833af77be9e48fea7821881a2b8e3f46a3061d4698be41"
+     }
+    ],
+    "equation": ""
+   },
+   {
+    "ligne": "autres_elements_financiers",
+    "periode": "FY2024-12-31",
+    "etat": "par_difference",
+    "valeur": 1795000.0,
+    "origines": [],
+    "equation": "resultat_avant_impot = resultat_exploitation + produits_financiers − charges_financieres + autres_elements_financiers"
+   },
+   {
+    "ligne": "resultat_avant_impot",
+    "periode": "FY2024-12-31",
+    "etat": "depose",
+    "valeur": -600846000.0,
+    "origines": [
+     {
+      "end": "2024-12-31",
+      "val": -600846000.0,
+      "accn": "0000950170-25-027736",
+      "form": "10-K",
+      "filed": "2025-02-26",
+      "start": "2024-01-01",
+      "concept": "IncomeLossFromContinuingOperationsBeforeIncomeTaxesExtraordinaryItemsNoncontrollingInterest",
+      "document": "d8d30d98c6b1f22711833af77be9e48fea7821881a2b8e3f46a3061d4698be41"
+     }
+    ],
+    "equation": ""
+   },
+   {
+    "ligne": "impot",
+    "periode": "FY2024-12-31",
+    "etat": "depose",
+    "valeur": -753000.0,
+    "origines": [
+     {
+      "end": "2024-12-31",
+      "val": -753000.0,
+      "accn": "0000950170-25-027736",
+      "form": "10-K",
+      "filed": "2025-02-26",
+      "start": "2024-01-01",
+      "concept": "IncomeTaxExpenseBenefit",
+      "document": "d8d30d98c6b1f22711833af77be9e48fea7821881a2b8e3f46a3061d4698be41"
+     }
+    ],
+    "equation": ""
+   },
+   {
+    "ligne": "autres_elements_apres_impot",
+    "periode": "FY2024-12-31",
+    "etat": "par_difference",
+    "valeur": 0.0,
+    "origines": [],
+    "equation": "resultat_net = resultat_avant_impot − impot + autres_elements_apres_impot"
+   },
+   {
+    "ligne": "resultat_net",
+    "periode": "FY2024-12-31",
+    "etat": "depose",
+    "valeur": -600093000.0,
+    "origines": [
+     {
+      "end": "2024-12-31",
+      "val": -600093000.0,
+      "accn": "0000950170-25-027736",
+      "form": "10-K",
+      "filed": "2025-02-26",
+      "start": "2024-01-01",
+      "concept": "NetIncomeLoss",
+      "document": "d8d30d98c6b1f22711833af77be9e48fea7821881a2b8e3f46a3061d4698be41"
+     }
+    ],
+    "equation": ""
+   },
+   {
+    "ligne": "amortissements",
+    "periode": "FY2024-12-31",
+    "etat": "depose",
+    "valeur": 6559000.0,
+    "origines": [
+     {
+      "end": "2024-12-31",
+      "val": 6559000.0,
+      "accn": "0000950170-25-027736",
+      "form": "10-K",
+      "filed": "2025-02-26",
+      "start": "2024-01-01",
+      "concept": "DepreciationAmortizationAndAccretionNet",
+      "document": "d8d30d98c6b1f22711833af77be9e48fea7821881a2b8e3f46a3061d4698be41"
+     }
+    ],
+    "equation": ""
+   },
+   {
+    "ligne": "remuneration_en_actions",
+    "periode": "FY2024-12-31",
+    "etat": "depose",
+    "valeur": 79197000.0,
+    "origines": [
+     {
+      "end": "2024-12-31",
+      "val": 79197000.0,
+      "accn": "0000950170-25-027736",
+      "form": "10-K",
+      "filed": "2025-02-26",
+      "start": "2024-01-01",
+      "concept": "ShareBasedCompensation",
+      "document": "d8d30d98c6b1f22711833af77be9e48fea7821881a2b8e3f46a3061d4698be41"
+     }
+    ],
+    "equation": ""
+   },
+   {
+    "ligne": "autres_elements_exploitation",
+    "periode": "FY2024-12-31",
+    "etat": "par_difference",
+    "valeur": -43099000.0,
+    "origines": [],
+    "equation": "flux_exploitation = resultat_net + amortissements + remuneration_en_actions + autres_elements_exploitation"
+   },
+   {
+    "ligne": "flux_exploitation",
+    "periode": "FY2024-12-31",
+    "etat": "depose",
+    "valeur": -557436000.0,
+    "origines": [
+     {
+      "end": "2024-12-31",
+      "val": -557436000.0,
+      "accn": "0000950170-25-027736",
+      "form": "10-K",
+      "filed": "2025-02-26",
+      "start": "2024-01-01",
+      "concept": "NetCashProvidedByUsedInOperatingActivities",
+      "document": "d8d30d98c6b1f22711833af77be9e48fea7821881a2b8e3f46a3061d4698be41"
+     }
+    ],
+    "equation": ""
+   },
+   {
+    "ligne": "investissements_corporels",
+    "periode": "FY2024-12-31",
+    "etat": "depose",
+    "valeur": 10308000.0,
+    "origines": [
+     {
+      "end": "2024-12-31",
+      "val": 10308000.0,
+      "accn": "0000950170-25-027736",
+      "form": "10-K",
+      "filed": "2025-02-26",
+      "start": "2024-01-01",
+      "concept": "PaymentsToAcquirePropertyPlantAndEquipment",
+      "document": "d8d30d98c6b1f22711833af77be9e48fea7821881a2b8e3f46a3061d4698be41"
+     }
+    ],
+    "equation": ""
+   },
+   {
+    "ligne": "acquisitions",
+    "periode": "FY2024-12-31",
+    "etat": "compte_zero",
+    "valeur": null,
+    "origines": [],
+    "equation": ""
+   },
+   {
+    "ligne": "autres_flux_investissement",
+    "periode": "FY2024-12-31",
+    "etat": "par_difference",
+    "valeur": -544086000.0,
+    "origines": [],
+    "equation": "flux_investissement = − investissements_corporels − acquisitions + autres_flux_investissement"
+   },
+   {
+    "ligne": "flux_investissement",
+    "periode": "FY2024-12-31",
+    "etat": "depose",
+    "valeur": -554394000.0,
+    "origines": [
+     {
+      "end": "2024-12-31",
+      "val": -554394000.0,
+      "accn": "0000950170-25-027736",
+      "form": "10-K",
+      "filed": "2025-02-26",
+      "start": "2024-01-01",
+      "concept": "NetCashProvidedByUsedInInvestingActivities",
+      "document": "d8d30d98c6b1f22711833af77be9e48fea7821881a2b8e3f46a3061d4698be41"
+     }
+    ],
+    "equation": ""
+   },
+   {
+    "ligne": "emissions_d_actions",
+    "periode": "FY2024-12-31",
+    "etat": "depose",
+    "valeur": 727620000.0,
+    "origines": [
+     {
+      "end": "2024-12-31",
+      "val": 727620000.0,
+      "accn": "0000950170-25-027736",
+      "form": "10-K",
+      "filed": "2025-02-26",
+      "start": "2024-01-01",
+      "concept": "ProceedsFromIssuanceOfCommonStock",
+      "document": "d8d30d98c6b1f22711833af77be9e48fea7821881a2b8e3f46a3061d4698be41"
+     }
+    ],
+    "equation": ""
+   },
+   {
+    "ligne": "rachats_d_actions",
+    "periode": "FY2024-12-31",
+    "etat": "compte_zero",
+    "valeur": null,
+    "origines": [],
+    "equation": ""
+   },
+   {
+    "ligne": "dividendes_verses",
+    "periode": "FY2024-12-31",
+    "etat": "compte_zero",
+    "valeur": null,
+    "origines": [],
+    "equation": ""
+   },
+   {
+    "ligne": "autres_flux_financement",
+    "periode": "FY2024-12-31",
+    "etat": "par_difference",
+    "valeur": 231793000.0,
+    "origines": [],
+    "equation": "flux_financement = emissions_d_actions − rachats_d_actions − dividendes_verses + autres_flux_financement"
+   },
+   {
+    "ligne": "flux_financement",
+    "periode": "FY2024-12-31",
+    "etat": "depose",
+    "valeur": 959413000.0,
+    "origines": [
+     {
+      "end": "2024-12-31",
+      "val": 959413000.0,
+      "accn": "0000950170-25-027736",
+      "form": "10-K",
+      "filed": "2025-02-26",
+      "start": "2024-01-01",
+      "concept": "NetCashProvidedByUsedInFinancingActivities",
+      "document": "d8d30d98c6b1f22711833af77be9e48fea7821881a2b8e3f46a3061d4698be41"
+     }
+    ],
+    "equation": ""
+   },
+   {
+    "ligne": "effet_de_change",
+    "periode": "FY2024-12-31",
+    "etat": "compte_zero",
+    "valeur": null,
+    "origines": [],
+    "equation": ""
+   },
+   {
+    "ligne": "variation_de_tresorerie",
+    "periode": "FY2024-12-31",
+    "etat": "depose",
+    "valeur": -152417000.0,
+    "origines": [
+     {
+      "end": "2024-12-31",
+      "val": -152417000.0,
+      "accn": "0000950170-25-027736",
+      "form": "10-K",
+      "filed": "2025-02-26",
+      "start": "2024-01-01",
+      "concept": "CashCashEquivalentsRestrictedCashAndRestrictedCashEquivalentsPeriodIncreaseDecreaseIncludingExchangeRateEffect",
+      "document": "d8d30d98c6b1f22711833af77be9e48fea7821881a2b8e3f46a3061d4698be41"
+     }
+    ],
+    "equation": ""
+   },
+   {
+    "ligne": "flux_de_tresorerie_disponible",
+    "periode": "FY2024-12-31",
+    "etat": "calcule",
+    "valeur": -567744000.0,
+    "origines": [],
+    "equation": "flux_de_tresorerie_disponible = flux_exploitation − investissements_corporels"
+   },
+   {
+    "ligne": "chiffre_affaires",
+    "periode": "FY2025-12-31",
+    "etat": "depose",
+    "valeur": 0.0,
+    "origines": [
+     {
+      "end": "2025-12-31",
+      "val": 0.0,
+      "accn": "0001193125-26-071563",
+      "form": "10-K",
+      "filed": "2026-02-25",
+      "start": "2025-01-01",
+      "concept": "RevenueFromContractWithCustomerExcludingAssessedTax",
+      "document": "d8d30d98c6b1f22711833af77be9e48fea7821881a2b8e3f46a3061d4698be41"
+     }
+    ],
+    "equation": ""
+   },
+   {
+    "ligne": "cout_des_ventes",
+    "periode": "FY2025-12-31",
+    "etat": "compte_zero",
+    "valeur": null,
+    "origines": [],
+    "equation": ""
+   },
+   {
+    "ligne": "marge_brute",
+    "periode": "FY2025-12-31",
+    "etat": "par_somme",
+    "valeur": 0.0,
+    "origines": [],
+    "equation": "marge_brute = chiffre_affaires − cout_des_ventes"
+   },
+   {
+    "ligne": "recherche_developpement",
+    "periode": "FY2025-12-31",
+    "etat": "depose",
+    "valeur": 987332000.0,
+    "origines": [
+     {
+      "end": "2025-12-31",
+      "val": 987332000.0,
+      "accn": "0001193125-26-071563",
+      "form": "10-K",
+      "filed": "2026-02-25",
+      "start": "2025-01-01",
+      "concept": "ResearchAndDevelopmentExpense",
+      "document": "d8d30d98c6b1f22711833af77be9e48fea7821881a2b8e3f46a3061d4698be41"
+     }
+    ],
+    "equation": ""
+   },
+   {
+    "ligne": "frais_commerciaux_administratifs",
+    "periode": "FY2025-12-31",
+    "etat": "depose",
+    "valeur": 195037000.0,
+    "origines": [
+     {
+      "end": "2025-12-31",
+      "val": 195037000.0,
+      "accn": "0001193125-26-071563",
+      "form": "10-K",
+      "filed": "2026-02-25",
+      "start": "2025-01-01",
+      "concept": "GeneralAndAdministrativeExpense",
+      "document": "d8d30d98c6b1f22711833af77be9e48fea7821881a2b8e3f46a3061d4698be41"
+     }
+    ],
+    "equation": ""
+   },
+   {
+    "ligne": "autres_charges_exploitation",
+    "periode": "FY2025-12-31",
+    "etat": "par_difference",
+    "valeur": 0.0,
+    "origines": [],
+    "equation": "resultat_exploitation = marge_brute − recherche_developpement − frais_commerciaux_administratifs − autres_charges_exploitation"
+   },
+   {
+    "ligne": "resultat_exploitation",
+    "periode": "FY2025-12-31",
+    "etat": "depose",
+    "valeur": -1182369000.0,
+    "origines": [
+     {
+      "end": "2025-12-31",
+      "val": -1182369000.0,
+      "accn": "0001193125-26-071563",
+      "form": "10-K",
+      "filed": "2026-02-25",
+      "start": "2025-01-01",
+      "concept": "OperatingIncomeLoss",
+      "document": "d8d30d98c6b1f22711833af77be9e48fea7821881a2b8e3f46a3061d4698be41"
+     }
+    ],
+    "equation": ""
+   },
+   {
+    "ligne": "produits_financiers",
+    "periode": "FY2025-12-31",
+    "etat": "depose",
+    "valeur": 90694000.0,
+    "origines": [
+     {
+      "end": "2025-12-31",
+      "val": 90694000.0,
+      "accn": "0001193125-26-071563",
+      "form": "10-K",
+      "filed": "2026-02-25",
+      "start": "2025-01-01",
+      "concept": "InvestmentIncomeInterest",
+      "document": "d8d30d98c6b1f22711833af77be9e48fea7821881a2b8e3f46a3061d4698be41"
+     }
+    ],
+    "equation": ""
+   },
+   {
+    "ligne": "charges_financieres",
+    "periode": "FY2025-12-31",
+    "etat": "depose",
+    "valeur": 24231000.0,
+    "origines": [
+     {
+      "end": "2025-12-31",
+      "val": 24231000.0,
+      "accn": "0001193125-26-071563",
+      "form": "10-K",
+      "filed": "2026-02-25",
+      "start": "2025-01-01",
+      "concept": "InterestExpenseNonoperating",
+      "document": "d8d30d98c6b1f22711833af77be9e48fea7821881a2b8e3f46a3061d4698be41"
+     }
+    ],
+    "equation": ""
+   },
+   {
+    "ligne": "autres_elements_financiers",
+    "periode": "FY2025-12-31",
+    "etat": "par_difference",
+    "valeur": -15395000.0,
+    "origines": [],
+    "equation": "resultat_avant_impot = resultat_exploitation + produits_financiers − charges_financieres + autres_elements_financiers"
+   },
+   {
+    "ligne": "resultat_avant_impot",
+    "periode": "FY2025-12-31",
+    "etat": "depose",
+    "valeur": -1131301000.0,
+    "origines": [
+     {
+      "end": "2025-12-31",
+      "val": -1131301000.0,
+      "accn": "0001193125-26-071563",
+      "form": "10-K",
+      "filed": "2026-02-25",
+      "start": "2025-01-01",
+      "concept": "IncomeLossFromContinuingOperationsBeforeIncomeTaxesExtraordinaryItemsNoncontrollingInterest",
+      "document": "d8d30d98c6b1f22711833af77be9e48fea7821881a2b8e3f46a3061d4698be41"
+     }
+    ],
+    "equation": ""
+   },
+   {
+    "ligne": "impot",
+    "periode": "FY2025-12-31",
+    "etat": "depose",
+    "valeur": 0.0,
+    "origines": [
+     {
+      "end": "2025-12-31",
+      "val": 0.0,
+      "accn": "0001193125-26-071563",
+      "form": "10-K",
+      "filed": "2026-02-25",
+      "start": "2025-01-01",
+      "concept": "IncomeTaxExpenseBenefit",
+      "document": "d8d30d98c6b1f22711833af77be9e48fea7821881a2b8e3f46a3061d4698be41"
+     }
+    ],
+    "equation": ""
+   },
+   {
+    "ligne": "autres_elements_apres_impot",
+    "periode": "FY2025-12-31",
+    "etat": "par_difference",
+    "valeur": 0.0,
+    "origines": [],
+    "equation": "resultat_net = resultat_avant_impot − impot + autres_elements_apres_impot"
+   },
+   {
+    "ligne": "resultat_net",
+    "periode": "FY2025-12-31",
+    "etat": "depose",
+    "valeur": -1131301000.0,
+    "origines": [
+     {
+      "end": "2025-12-31",
+      "val": -1131301000.0,
+      "accn": "0001193125-26-071563",
+      "form": "10-K",
+      "filed": "2026-02-25",
+      "start": "2025-01-01",
+      "concept": "NetIncomeLoss",
+      "document": "d8d30d98c6b1f22711833af77be9e48fea7821881a2b8e3f46a3061d4698be41"
+     }
+    ],
+    "equation": ""
+   },
+   {
+    "ligne": "amortissements",
+    "periode": "FY2025-12-31",
+    "etat": "depose",
+    "valeur": 7780000.0,
+    "origines": [
+     {
+      "end": "2025-12-31",
+      "val": 7780000.0,
+      "accn": "0001193125-26-071563",
+      "form": "10-K",
+      "filed": "2026-02-25",
+      "start": "2025-01-01",
+      "concept": "DepreciationAmortizationAndAccretionNet",
+      "document": "d8d30d98c6b1f22711833af77be9e48fea7821881a2b8e3f46a3061d4698be41"
+     }
+    ],
+    "equation": ""
+   },
+   {
+    "ligne": "remuneration_en_actions",
+    "periode": "FY2025-12-31",
+    "etat": "depose",
+    "valeur": 118389000.0,
+    "origines": [
+     {
+      "end": "2025-12-31",
+      "val": 118389000.0,
+      "accn": "0001193125-26-071563",
+      "form": "10-K",
+      "filed": "2026-02-25",
+      "start": "2025-01-01",
+      "concept": "ShareBasedCompensation",
+      "document": "d8d30d98c6b1f22711833af77be9e48fea7821881a2b8e3f46a3061d4698be41"
+     }
+    ],
+    "equation": ""
+   },
+   {
+    "ligne": "autres_elements_exploitation",
+    "periode": "FY2025-12-31",
+    "etat": "par_difference",
+    "valeur": 107391000.0,
+    "origines": [],
+    "equation": "flux_exploitation = resultat_net + amortissements + remuneration_en_actions + autres_elements_exploitation"
+   },
+   {
+    "ligne": "flux_exploitation",
+    "periode": "FY2025-12-31",
+    "etat": "depose",
+    "valeur": -897741000.0,
+    "origines": [
+     {
+      "end": "2025-12-31",
+      "val": -897741000.0,
+      "accn": "0001193125-26-071563",
+      "form": "10-K",
+      "filed": "2026-02-25",
+      "start": "2025-01-01",
+      "concept": "NetCashProvidedByUsedInOperatingActivities",
+      "document": "d8d30d98c6b1f22711833af77be9e48fea7821881a2b8e3f46a3061d4698be41"
+     }
+    ],
+    "equation": ""
+   },
+   {
+    "ligne": "investissements_corporels",
+    "periode": "FY2025-12-31",
+    "etat": "depose",
+    "valeur": 15990000.0,
+    "origines": [
+     {
+      "end": "2025-12-31",
+      "val": 15990000.0,
+      "accn": "0001193125-26-071563",
+      "form": "10-K",
+      "filed": "2026-02-25",
+      "start": "2025-01-01",
+      "concept": "PaymentsToAcquirePropertyPlantAndEquipment",
+      "document": "d8d30d98c6b1f22711833af77be9e48fea7821881a2b8e3f46a3061d4698be41"
+     }
+    ],
+    "equation": ""
+   },
+   {
+    "ligne": "acquisitions",
+    "periode": "FY2025-12-31",
+    "etat": "compte_zero",
+    "valeur": null,
+    "origines": [],
+    "equation": ""
+   },
+   {
+    "ligne": "autres_flux_investissement",
+    "periode": "FY2025-12-31",
+    "etat": "par_difference",
+    "valeur": 134048000.0,
+    "origines": [],
+    "equation": "flux_investissement = − investissements_corporels − acquisitions + autres_flux_investissement"
+   },
+   {
+    "ligne": "flux_investissement",
+    "periode": "FY2025-12-31",
+    "etat": "depose",
+    "valeur": 118058000.0,
+    "origines": [
+     {
+      "end": "2025-12-31",
+      "val": 118058000.0,
+      "accn": "0001193125-26-071563",
+      "form": "10-K",
+      "filed": "2026-02-25",
+      "start": "2025-01-01",
+      "concept": "NetCashProvidedByUsedInInvestingActivities",
+      "document": "d8d30d98c6b1f22711833af77be9e48fea7821881a2b8e3f46a3061d4698be41"
+     }
+    ],
+    "equation": ""
+   },
+   {
+    "ligne": "emissions_d_actions",
+    "periode": "FY2025-12-31",
+    "etat": "depose",
+    "valeur": 0.0,
+    "origines": [
+     {
+      "end": "2025-12-31",
+      "val": 0.0,
+      "accn": "0001193125-26-071563",
+      "form": "10-K",
+      "filed": "2026-02-25",
+      "start": "2025-01-01",
+      "concept": "ProceedsFromIssuanceOfCommonStock",
+      "document": "d8d30d98c6b1f22711833af77be9e48fea7821881a2b8e3f46a3061d4698be41"
+     }
+    ],
+    "equation": ""
+   },
+   {
+    "ligne": "rachats_d_actions",
+    "periode": "FY2025-12-31",
+    "etat": "compte_zero",
+    "valeur": null,
+    "origines": [],
+    "equation": ""
+   },
+   {
+    "ligne": "dividendes_verses",
+    "periode": "FY2025-12-31",
+    "etat": "compte_zero",
+    "valeur": null,
+    "origines": [],
+    "equation": ""
+   },
+   {
+    "ligne": "autres_flux_financement",
+    "periode": "FY2025-12-31",
+    "etat": "par_difference",
+    "valeur": 621524000.0,
+    "origines": [],
+    "equation": "flux_financement = emissions_d_actions − rachats_d_actions − dividendes_verses + autres_flux_financement"
+   },
+   {
+    "ligne": "flux_financement",
+    "periode": "FY2025-12-31",
+    "etat": "depose",
+    "valeur": 621524000.0,
+    "origines": [
+     {
+      "end": "2025-12-31",
+      "val": 621524000.0,
+      "accn": "0001193125-26-071563",
+      "form": "10-K",
+      "filed": "2026-02-25",
+      "start": "2025-01-01",
+      "concept": "NetCashProvidedByUsedInFinancingActivities",
+      "document": "d8d30d98c6b1f22711833af77be9e48fea7821881a2b8e3f46a3061d4698be41"
+     }
+    ],
+    "equation": ""
+   },
+   {
+    "ligne": "effet_de_change",
+    "periode": "FY2025-12-31",
+    "etat": "compte_zero",
+    "valeur": null,
+    "origines": [],
+    "equation": ""
+   },
+   {
+    "ligne": "variation_de_tresorerie",
+    "periode": "FY2025-12-31",
+    "etat": "depose",
+    "valeur": -158159000.0,
+    "origines": [
+     {
+      "end": "2025-12-31",
+      "val": -158159000.0,
+      "accn": "0001193125-26-071563",
+      "form": "10-K",
+      "filed": "2026-02-25",
+      "start": "2025-01-01",
+      "concept": "CashCashEquivalentsRestrictedCashAndRestrictedCashEquivalentsPeriodIncreaseDecreaseIncludingExchangeRateEffect",
+      "document": "d8d30d98c6b1f22711833af77be9e48fea7821881a2b8e3f46a3061d4698be41"
+     }
+    ],
+    "equation": ""
+   },
+   {
+    "ligne": "flux_de_tresorerie_disponible",
+    "periode": "FY2025-12-31",
+    "etat": "calcule",
+    "valeur": -913731000.0,
+    "origines": [],
+    "equation": "flux_de_tresorerie_disponible = flux_exploitation − investissements_corporels"
+   },
+   {
+    "ligne": "chiffre_affaires",
+    "periode": "TTM2026-09-30",
+    "etat": "depose",
+    "valeur": 197559000.0,
+    "origines": [
+     {
+      "end": "2025-12-31",
+      "val": 0.0,
+      "accn": "0001193125-26-071563",
+      "form": "10-K",
+      "role": "exercice",
+      "filed": "2026-02-25",
+      "signe": 1,
+      "start": "2025-01-01",
+      "concept": "RevenueFromContractWithCustomerExcludingAssessedTax",
+      "document": "d8d30d98c6b1f22711833af77be9e48fea7821881a2b8e3f46a3061d4698be41",
+      "duree_jours": 364
+     },
+     {
+      "end": "2026-09-30",
+      "val": 197559000.0,
+      "accn": "0001193125-26-447253",
+      "form": "10-Q",
+      "role": "cumul",
+      "filed": "2026-11-04",
+      "signe": 1,
+      "start": "2026-01-01",
+      "concept": "RevenueFromContractWithCustomerExcludingAssessedTax",
+      "document": "d8d30d98c6b1f22711833af77be9e48fea7821881a2b8e3f46a3061d4698be41",
+      "duree_jours": 272
+     },
+     {
+      "end": "2025-09-30",
+      "val": 0.0,
+      "accn": "0001193125-26-447253",
+      "form": "10-Q",
+      "role": "cumul_comparable",
+      "filed": "2026-11-04",
+      "signe": -1,
+      "start": "2025-01-01",
+      "concept": "RevenueFromContractWithCustomerExcludingAssessedTax",
+      "document": "d8d30d98c6b1f22711833af77be9e48fea7821881a2b8e3f46a3061d4698be41",
+      "duree_jours": 272
+     }
+    ],
+    "equation": ""
+   },
+   {
+    "ligne": "cout_des_ventes",
+    "periode": "TTM2026-09-30",
+    "etat": "compte_zero",
+    "valeur": null,
+    "origines": [],
+    "equation": ""
+   },
+   {
+    "ligne": "marge_brute",
+    "periode": "TTM2026-09-30",
+    "etat": "par_somme",
+    "valeur": 197559000.0,
+    "origines": [],
+    "equation": "marge_brute = chiffre_affaires − cout_des_ventes"
+   },
+   {
+    "ligne": "recherche_developpement",
+    "periode": "TTM2026-09-30",
+    "etat": "depose",
+    "valeur": 1450919000.0,
+    "origines": [
+     {
+      "end": "2025-12-31",
+      "val": 987332000.0,
+      "accn": "0001193125-26-071563",
+      "form": "10-K",
+      "role": "exercice",
+      "filed": "2026-02-25",
+      "signe": 1,
+      "start": "2025-01-01",
+      "concept": "ResearchAndDevelopmentExpense",
+      "document": "d8d30d98c6b1f22711833af77be9e48fea7821881a2b8e3f46a3061d4698be41",
+      "duree_jours": 364
+     },
+     {
+      "end": "2026-09-30",
+      "val": 1155976000.0,
+      "accn": "0001193125-26-447253",
+      "form": "10-Q",
+      "role": "cumul",
+      "filed": "2026-11-04",
+      "signe": 1,
+      "start": "2026-01-01",
+      "concept": "ResearchAndDevelopmentExpense",
+      "document": "d8d30d98c6b1f22711833af77be9e48fea7821881a2b8e3f46a3061d4698be41",
+      "duree_jours": 272
+     },
+     {
+      "end": "2025-09-30",
+      "val": 692389000.0,
+      "accn": "0001193125-25-266923",
+      "form": "10-Q",
+      "role": "cumul_comparable",
+      "filed": "2025-11-05",
+      "signe": -1,
+      "start": "2025-01-01",
+      "concept": "ResearchAndDevelopmentExpense",
+      "document": "d8d30d98c6b1f22711833af77be9e48fea7821881a2b8e3f46a3061d4698be41",
+      "duree_jours": 272
+     }
+    ],
+    "equation": ""
+   },
+   {
+    "ligne": "frais_commerciaux_administratifs",
+    "periode": "TTM2026-09-30",
+    "etat": "compte_zero",
+    "valeur": null,
+    "origines": [],
+    "equation": ""
+   },
+   {
+    "ligne": "autres_charges_exploitation",
+    "periode": "TTM2026-09-30",
+    "etat": "par_difference",
+    "valeur": 431769000.0,
+    "origines": [],
+    "equation": "resultat_exploitation = marge_brute − recherche_developpement − frais_commerciaux_administratifs − autres_charges_exploitation"
+   },
+   {
+    "ligne": "resultat_exploitation",
+    "periode": "TTM2026-09-30",
+    "etat": "depose",
+    "valeur": -1685129000.0,
+    "origines": [
+     {
+      "end": "2025-12-31",
+      "val": -1182369000.0,
+      "accn": "0001193125-26-071563",
+      "form": "10-K",
+      "role": "exercice",
+      "filed": "2026-02-25",
+      "signe": 1,
+      "start": "2025-01-01",
+      "concept": "OperatingIncomeLoss",
+      "document": "d8d30d98c6b1f22711833af77be9e48fea7821881a2b8e3f46a3061d4698be41",
+      "duree_jours": 364
+     },
+     {
+      "end": "2026-09-30",
+      "val": -1323503000.0,
+      "accn": "0001193125-26-447253",
+      "form": "10-Q",
+      "role": "cumul",
+      "filed": "2026-11-04",
+      "signe": 1,
+      "start": "2026-01-01",
+      "concept": "OperatingIncomeLoss",
+      "document": "d8d30d98c6b1f22711833af77be9e48fea7821881a2b8e3f46a3061d4698be41",
+      "duree_jours": 272
+     },
+     {
+      "end": "2025-09-30",
+      "val": -820743000.0,
+      "accn": "0001193125-25-266923",
+      "form": "10-Q",
+      "role": "cumul_comparable",
+      "filed": "2025-11-05",
+      "signe": -1,
+      "start": "2025-01-01",
+      "concept": "OperatingIncomeLoss",
+      "document": "d8d30d98c6b1f22711833af77be9e48fea7821881a2b8e3f46a3061d4698be41",
+      "duree_jours": 272
+     }
+    ],
+    "equation": ""
+   },
+   {
+    "ligne": "produits_financiers",
+    "periode": "TTM2026-09-30",
+    "etat": "depose",
+    "valeur": 114158000.0,
+    "origines": [
+     {
+      "end": "2025-12-31",
+      "val": 90694000.0,
+      "accn": "0001193125-26-071563",
+      "form": "10-K",
+      "role": "exercice",
+      "filed": "2026-02-25",
+      "signe": 1,
+      "start": "2025-01-01",
+      "concept": "InvestmentIncomeInterest",
+      "document": "d8d30d98c6b1f22711833af77be9e48fea7821881a2b8e3f46a3061d4698be41",
+      "duree_jours": 364
+     },
+     {
+      "end": "2026-09-30",
+      "val": 92866000.0,
+      "accn": "0001193125-26-447253",
+      "form": "10-Q",
+      "role": "cumul",
+      "filed": "2026-11-04",
+      "signe": 1,
+      "start": "2026-01-01",
+      "concept": "InvestmentIncomeInterest",
+      "document": "d8d30d98c6b1f22711833af77be9e48fea7821881a2b8e3f46a3061d4698be41",
+      "duree_jours": 272
+     },
+     {
+      "end": "2025-09-30",
+      "val": 69402000.0,
+      "accn": "0001193125-25-266923",
+      "form": "10-Q",
+      "role": "cumul_comparable",
+      "filed": "2025-11-05",
+      "signe": -1,
+      "start": "2025-01-01",
+      "concept": "InvestmentIncomeInterest",
+      "document": "d8d30d98c6b1f22711833af77be9e48fea7821881a2b8e3f46a3061d4698be41",
+      "duree_jours": 272
+     }
+    ],
+    "equation": ""
+   },
+   {
+    "ligne": "charges_financieres",
+    "periode": "TTM2026-09-30",
+    "etat": "depose",
+    "valeur": 81718000.0,
+    "origines": [
+     {
+      "end": "2025-12-31",
+      "val": 24231000.0,
+      "accn": "0001193125-26-071563",
+      "form": "10-K",
+      "role": "exercice",
+      "filed": "2026-02-25",
+      "signe": 1,
+      "start": "2025-01-01",
+      "concept": "InterestExpenseNonoperating",
+      "document": "d8d30d98c6b1f22711833af77be9e48fea7821881a2b8e3f46a3061d4698be41",
+      "duree_jours": 364
+     },
+     {
+      "end": "2026-09-30",
+      "val": 69782000.0,
+      "accn": "0001193125-26-447253",
+      "form": "10-Q",
+      "role": "cumul",
+      "filed": "2026-11-04",
+      "signe": 1,
+      "start": "2026-01-01",
+      "concept": "InterestExpenseNonoperating",
+      "document": "d8d30d98c6b1f22711833af77be9e48fea7821881a2b8e3f46a3061d4698be41",
+      "duree_jours": 272
+     },
+     {
+      "end": "2025-09-30",
+      "val": 12295000.0,
+      "accn": "0001193125-25-266923",
+      "form": "10-Q",
+      "role": "cumul_comparable",
+      "filed": "2025-11-05",
+      "signe": -1,
+      "start": "2025-01-01",
+      "concept": "InterestExpenseNonoperating",
+      "document": "d8d30d98c6b1f22711833af77be9e48fea7821881a2b8e3f46a3061d4698be41",
+      "duree_jours": 272
+     }
+    ],
+    "equation": ""
+   },
+   {
+    "ligne": "autres_elements_financiers",
+    "periode": "TTM2026-09-30",
+    "etat": "par_difference",
+    "valeur": -220200000.0,
+    "origines": [],
+    "equation": "resultat_avant_impot = resultat_exploitation + produits_financiers − charges_financieres + autres_elements_financiers"
+   },
+   {
+    "ligne": "resultat_avant_impot",
+    "periode": "TTM2026-09-30",
+    "etat": "depose",
+    "valeur": -1872889000.0,
+    "origines": [
+     {
+      "end": "2025-12-31",
+      "val": -1131301000.0,
+      "accn": "0001193125-26-071563",
+      "form": "10-K",
+      "role": "exercice",
+      "filed": "2026-02-25",
+      "signe": 1,
+      "start": "2025-01-01",
+      "concept": "IncomeLossFromContinuingOperationsBeforeIncomeTaxesExtraordinaryItemsNoncontrollingInterest",
+      "document": "d8d30d98c6b1f22711833af77be9e48fea7821881a2b8e3f46a3061d4698be41",
+      "duree_jours": 364
+     },
+     {
+      "end": "2026-09-30",
+      "val": -1507997000.0,
+      "accn": "0001193125-26-447253",
+      "form": "10-Q",
+      "role": "cumul",
+      "filed": "2026-11-04",
+      "signe": 1,
+      "start": "2026-01-01",
+      "concept": "IncomeLossFromContinuingOperationsBeforeIncomeTaxesExtraordinaryItemsNoncontrollingInterest",
+      "document": "d8d30d98c6b1f22711833af77be9e48fea7821881a2b8e3f46a3061d4698be41",
+      "duree_jours": 272
+     },
+     {
+      "end": "2025-09-30",
+      "val": -766409000.0,
+      "accn": "0001193125-25-266923",
+      "form": "10-Q",
+      "role": "cumul_comparable",
+      "filed": "2025-11-05",
+      "signe": -1,
+      "start": "2025-01-01",
+      "concept": "IncomeLossFromContinuingOperationsBeforeIncomeTaxesExtraordinaryItemsNoncontrollingInterest",
+      "document": "d8d30d98c6b1f22711833af77be9e48fea7821881a2b8e3f46a3061d4698be41",
+      "duree_jours": 272
+     }
+    ],
+    "equation": ""
+   },
+   {
+    "ligne": "impot",
+    "periode": "TTM2026-09-30",
+    "etat": "depose",
+    "valeur": -2353000.0,
+    "origines": [
+     {
+      "end": "2025-12-31",
+      "val": 0.0,
+      "accn": "0001193125-26-071563",
+      "form": "10-K",
+      "role": "exercice",
+      "filed": "2026-02-25",
+      "signe": 1,
+      "start": "2025-01-01",
+      "concept": "IncomeTaxExpenseBenefit",
+      "document": "d8d30d98c6b1f22711833af77be9e48fea7821881a2b8e3f46a3061d4698be41",
+      "duree_jours": 364
+     },
+     {
+      "end": "2026-09-30",
+      "val": -2353000.0,
+      "accn": "0001193125-26-447253",
+      "form": "10-Q",
+      "role": "cumul",
+      "filed": "2026-11-04",
+      "signe": 1,
+      "start": "2026-01-01",
+      "concept": "IncomeTaxExpenseBenefit",
+      "document": "d8d30d98c6b1f22711833af77be9e48fea7821881a2b8e3f46a3061d4698be41",
+      "duree_jours": 272
+     },
+     {
+      "end": "2025-09-30",
+      "val": 0.0,
+      "accn": "0001193125-26-447253",
+      "form": "10-Q",
+      "role": "cumul_comparable",
+      "filed": "2026-11-04",
+      "signe": -1,
+      "start": "2025-01-01",
+      "concept": "IncomeTaxExpenseBenefit",
+      "document": "d8d30d98c6b1f22711833af77be9e48fea7821881a2b8e3f46a3061d4698be41",
+      "duree_jours": 272
+     }
+    ],
+    "equation": ""
+   },
+   {
+    "ligne": "autres_elements_apres_impot",
+    "periode": "TTM2026-09-30",
+    "etat": "par_difference",
+    "valeur": 0.0,
+    "origines": [],
+    "equation": "resultat_net = resultat_avant_impot − impot + autres_elements_apres_impot"
+   },
+   {
+    "ligne": "resultat_net",
+    "periode": "TTM2026-09-30",
+    "etat": "depose",
+    "valeur": -1870536000.0,
+    "origines": [
+     {
+      "end": "2025-12-31",
+      "val": -1131301000.0,
+      "accn": "0001193125-26-071563",
+      "form": "10-K",
+      "role": "exercice",
+      "filed": "2026-02-25",
+      "signe": 1,
+      "start": "2025-01-01",
+      "concept": "NetIncomeLoss",
+      "document": "d8d30d98c6b1f22711833af77be9e48fea7821881a2b8e3f46a3061d4698be41",
+      "duree_jours": 364
+     },
+     {
+      "end": "2026-09-30",
+      "val": -1505644000.0,
+      "accn": "0001193125-26-447253",
+      "form": "10-Q",
+      "role": "cumul",
+      "filed": "2026-11-04",
+      "signe": 1,
+      "start": "2026-01-01",
+      "concept": "NetIncomeLoss",
+      "document": "d8d30d98c6b1f22711833af77be9e48fea7821881a2b8e3f46a3061d4698be41",
+      "duree_jours": 272
+     },
+     {
+      "end": "2025-09-30",
+      "val": -766409000.0,
+      "accn": "0001193125-25-266923",
+      "form": "10-Q",
+      "role": "cumul_comparable",
+      "filed": "2025-11-05",
+      "signe": -1,
+      "start": "2025-01-01",
+      "concept": "NetIncomeLoss",
+      "document": "d8d30d98c6b1f22711833af77be9e48fea7821881a2b8e3f46a3061d4698be41",
+      "duree_jours": 272
+     }
+    ],
+    "equation": ""
+   },
+   {
+    "ligne": "amortissements",
+    "periode": "TTM2026-09-30",
+    "etat": "depose",
+    "valeur": 9695000.0,
+    "origines": [
+     {
+      "end": "2025-12-31",
+      "val": 7780000.0,
+      "accn": "0001193125-26-071563",
+      "form": "10-K",
+      "role": "exercice",
+      "filed": "2026-02-25",
+      "signe": 1,
+      "start": "2025-01-01",
+      "concept": "DepreciationAmortizationAndAccretionNet",
+      "document": "d8d30d98c6b1f22711833af77be9e48fea7821881a2b8e3f46a3061d4698be41",
+      "duree_jours": 364
+     },
+     {
+      "end": "2026-09-30",
+      "val": 7428000.0,
+      "accn": "0001193125-26-447253",
+      "form": "10-Q",
+      "role": "cumul",
+      "filed": "2026-11-04",
+      "signe": 1,
+      "start": "2026-01-01",
+      "concept": "DepreciationAmortizationAndAccretionNet",
+      "document": "d8d30d98c6b1f22711833af77be9e48fea7821881a2b8e3f46a3061d4698be41",
+      "duree_jours": 272
+     },
+     {
+      "end": "2025-09-30",
+      "val": 5513000.0,
+      "accn": "0001193125-25-266923",
+      "form": "10-Q",
+      "role": "cumul_comparable",
+      "filed": "2025-11-05",
+      "signe": -1,
+      "start": "2025-01-01",
+      "concept": "DepreciationAmortizationAndAccretionNet",
+      "document": "d8d30d98c6b1f22711833af77be9e48fea7821881a2b8e3f46a3061d4698be41",
+      "duree_jours": 272
+     }
+    ],
+    "equation": ""
+   },
+   {
+    "ligne": "remuneration_en_actions",
+    "periode": "TTM2026-09-30",
+    "etat": "depose",
+    "valeur": 250629000.0,
+    "origines": [
+     {
+      "end": "2025-12-31",
+      "val": 118389000.0,
+      "accn": "0001193125-26-071563",
+      "form": "10-K",
+      "role": "exercice",
+      "filed": "2026-02-25",
+      "signe": 1,
+      "start": "2025-01-01",
+      "concept": "ShareBasedCompensation",
+      "document": "d8d30d98c6b1f22711833af77be9e48fea7821881a2b8e3f46a3061d4698be41",
+      "duree_jours": 364
+     },
+     {
+      "end": "2026-09-30",
+      "val": 216933000.0,
+      "accn": "0001193125-26-447253",
+      "form": "10-Q",
+      "role": "cumul",
+      "filed": "2026-11-04",
+      "signe": 1,
+      "start": "2026-01-01",
+      "concept": "ShareBasedCompensation",
+      "document": "d8d30d98c6b1f22711833af77be9e48fea7821881a2b8e3f46a3061d4698be41",
+      "duree_jours": 272
+     },
+     {
+      "end": "2025-09-30",
+      "val": 84693000.0,
+      "accn": "0001193125-25-266923",
+      "form": "10-Q",
+      "role": "cumul_comparable",
+      "filed": "2025-11-05",
+      "signe": -1,
+      "start": "2025-01-01",
+      "concept": "ShareBasedCompensation",
+      "document": "d8d30d98c6b1f22711833af77be9e48fea7821881a2b8e3f46a3061d4698be41",
+      "duree_jours": 272
+     }
+    ],
+    "equation": ""
+   },
+   {
+    "ligne": "autres_elements_exploitation",
+    "periode": "TTM2026-09-30",
+    "etat": "par_difference",
+    "valeur": 178840000.0,
+    "origines": [],
+    "equation": "flux_exploitation = resultat_net + amortissements + remuneration_en_actions + autres_elements_exploitation"
+   },
+   {
+    "ligne": "flux_exploitation",
+    "periode": "TTM2026-09-30",
+    "etat": "depose",
+    "valeur": -1431372000.0,
+    "origines": [
+     {
+      "end": "2025-12-31",
+      "val": -897741000.0,
+      "accn": "0001193125-26-071563",
+      "form": "10-K",
+      "role": "exercice",
+      "filed": "2026-02-25",
+      "signe": 1,
+      "start": "2025-01-01",
+      "concept": "NetCashProvidedByUsedInOperatingActivities",
+      "document": "d8d30d98c6b1f22711833af77be9e48fea7821881a2b8e3f46a3061d4698be41",
+      "duree_jours": 364
+     },
+     {
+      "end": "2026-09-30",
+      "val": -1157134000.0,
+      "accn": "0001193125-26-447253",
+      "form": "10-Q",
+      "role": "cumul",
+      "filed": "2026-11-04",
+      "signe": 1,
+      "start": "2026-01-01",
+      "concept": "NetCashProvidedByUsedInOperatingActivities",
+      "document": "d8d30d98c6b1f22711833af77be9e48fea7821881a2b8e3f46a3061d4698be41",
+      "duree_jours": 272
+     },
+     {
+      "end": "2025-09-30",
+      "val": -623503000.0,
+      "accn": "0001193125-25-266923",
+      "form": "10-Q",
+      "role": "cumul_comparable",
+      "filed": "2025-11-05",
+      "signe": -1,
+      "start": "2025-01-01",
+      "concept": "NetCashProvidedByUsedInOperatingActivities",
+      "document": "d8d30d98c6b1f22711833af77be9e48fea7821881a2b8e3f46a3061d4698be41",
+      "duree_jours": 272
+     }
+    ],
+    "equation": ""
+   },
+   {
+    "ligne": "investissements_corporels",
+    "periode": "TTM2026-09-30",
+    "etat": "depose",
+    "valeur": 9445000.0,
+    "origines": [
+     {
+      "end": "2025-12-31",
+      "val": 15990000.0,
+      "accn": "0001193125-26-071563",
+      "form": "10-K",
+      "role": "exercice",
+      "filed": "2026-02-25",
+      "signe": 1,
+      "start": "2025-01-01",
+      "concept": "PaymentsToAcquirePropertyPlantAndEquipment",
+      "document": "d8d30d98c6b1f22711833af77be9e48fea7821881a2b8e3f46a3061d4698be41",
+      "duree_jours": 364
+     },
+     {
+      "end": "2026-09-30",
+      "val": 7520000.0,
+      "accn": "0001193125-26-447253",
+      "form": "10-Q",
+      "role": "cumul",
+      "filed": "2026-11-04",
+      "signe": 1,
+      "start": "2026-01-01",
+      "concept": "PaymentsToAcquirePropertyPlantAndEquipment",
+      "document": "d8d30d98c6b1f22711833af77be9e48fea7821881a2b8e3f46a3061d4698be41",
+      "duree_jours": 272
+     },
+     {
+      "end": "2025-09-30",
+      "val": 14065000.0,
+      "accn": "0001193125-25-266923",
+      "form": "10-Q",
+      "role": "cumul_comparable",
+      "filed": "2025-11-05",
+      "signe": -1,
+      "start": "2025-01-01",
+      "concept": "PaymentsToAcquirePropertyPlantAndEquipment",
+      "document": "d8d30d98c6b1f22711833af77be9e48fea7821881a2b8e3f46a3061d4698be41",
+      "duree_jours": 272
+     }
+    ],
+    "equation": ""
+   },
+   {
+    "ligne": "acquisitions",
+    "periode": "TTM2026-09-30",
+    "etat": "compte_zero",
+    "valeur": null,
+    "origines": [],
+    "equation": ""
+   },
+   {
+    "ligne": "autres_flux_investissement",
+    "periode": "TTM2026-09-30",
+    "etat": "par_difference",
+    "valeur": -1321630000.0,
+    "origines": [],
+    "equation": "flux_investissement = − investissements_corporels − acquisitions + autres_flux_investissement"
+   },
+   {
+    "ligne": "flux_investissement",
+    "periode": "TTM2026-09-30",
+    "etat": "depose",
+    "valeur": -1331075000.0,
+    "origines": [
+     {
+      "end": "2025-12-31",
+      "val": 118058000.0,
+      "accn": "0001193125-26-071563",
+      "form": "10-K",
+      "role": "exercice",
+      "filed": "2026-02-25",
+      "signe": 1,
+      "start": "2025-01-01",
+      "concept": "NetCashProvidedByUsedInInvestingActivities",
+      "document": "d8d30d98c6b1f22711833af77be9e48fea7821881a2b8e3f46a3061d4698be41",
+      "duree_jours": 364
+     },
+     {
+      "end": "2026-09-30",
+      "val": -1405957000.0,
+      "accn": "0001193125-26-447253",
+      "form": "10-Q",
+      "role": "cumul",
+      "filed": "2026-11-04",
+      "signe": 1,
+      "start": "2026-01-01",
+      "concept": "NetCashProvidedByUsedInInvestingActivities",
+      "document": "d8d30d98c6b1f22711833af77be9e48fea7821881a2b8e3f46a3061d4698be41",
+      "duree_jours": 272
+     },
+     {
+      "end": "2025-09-30",
+      "val": 43176000.0,
+      "accn": "0001193125-25-266923",
+      "form": "10-Q",
+      "role": "cumul_comparable",
+      "filed": "2025-11-05",
+      "signe": -1,
+      "start": "2025-01-01",
+      "concept": "NetCashProvidedByUsedInInvestingActivities",
+      "document": "d8d30d98c6b1f22711833af77be9e48fea7821881a2b8e3f46a3061d4698be41",
+      "duree_jours": 272
+     }
+    ],
+    "equation": ""
+   },
+   {
+    "ligne": "emissions_d_actions",
+    "periode": "TTM2026-09-30",
+    "etat": "depose",
+    "valeur": 1651355000.0,
+    "origines": [
+     {
+      "end": "2025-12-31",
+      "val": 0.0,
+      "accn": "0001193125-26-071563",
+      "form": "10-K",
+      "role": "exercice",
+      "filed": "2026-02-25",
+      "signe": 1,
+      "start": "2025-01-01",
+      "concept": "ProceedsFromIssuanceOfCommonStock",
+      "document": "d8d30d98c6b1f22711833af77be9e48fea7821881a2b8e3f46a3061d4698be41",
+      "duree_jours": 364
+     },
+     {
+      "end": "2026-09-30",
+      "val": 1651355000.0,
+      "accn": "0001193125-26-447253",
+      "form": "10-Q",
+      "role": "cumul",
+      "filed": "2026-11-04",
+      "signe": 1,
+      "start": "2026-01-01",
+      "concept": "ProceedsFromIssuanceOfCommonStock",
+      "document": "d8d30d98c6b1f22711833af77be9e48fea7821881a2b8e3f46a3061d4698be41",
+      "duree_jours": 272
+     },
+     {
+      "end": "2025-09-30",
+      "val": 0.0,
+      "accn": "0001193125-26-447253",
+      "form": "10-Q",
+      "role": "cumul_comparable",
+      "filed": "2026-11-04",
+      "signe": -1,
+      "start": "2025-01-01",
+      "concept": "ProceedsFromIssuanceOfCommonStock",
+      "document": "d8d30d98c6b1f22711833af77be9e48fea7821881a2b8e3f46a3061d4698be41",
+      "duree_jours": 272
+     }
+    ],
+    "equation": ""
+   },
+   {
+    "ligne": "rachats_d_actions",
+    "periode": "TTM2026-09-30",
+    "etat": "compte_zero",
+    "valeur": null,
+    "origines": [],
+    "equation": ""
+   },
+   {
+    "ligne": "dividendes_verses",
+    "periode": "TTM2026-09-30",
+    "etat": "compte_zero",
+    "valeur": null,
+    "origines": [],
+    "equation": ""
+   },
+   {
+    "ligne": "autres_flux_financement",
+    "periode": "TTM2026-09-30",
+    "etat": "par_difference",
+    "valeur": 1520530000.0,
+    "origines": [],
+    "equation": "flux_financement = emissions_d_actions − rachats_d_actions − dividendes_verses + autres_flux_financement"
+   },
+   {
+    "ligne": "flux_financement",
+    "periode": "TTM2026-09-30",
+    "etat": "depose",
+    "valeur": 3171885000.0,
+    "origines": [
+     {
+      "end": "2025-12-31",
+      "val": 621524000.0,
+      "accn": "0001193125-26-071563",
+      "form": "10-K",
+      "role": "exercice",
+      "filed": "2026-02-25",
+      "signe": 1,
+      "start": "2025-01-01",
+      "concept": "NetCashProvidedByUsedInFinancingActivities",
+      "document": "d8d30d98c6b1f22711833af77be9e48fea7821881a2b8e3f46a3061d4698be41",
+      "duree_jours": 364
+     },
+     {
+      "end": "2026-09-30",
+      "val": 2806226000.0,
+      "accn": "0001193125-26-447253",
+      "form": "10-Q",
+      "role": "cumul",
+      "filed": "2026-11-04",
+      "signe": 1,
+      "start": "2026-01-01",
+      "concept": "NetCashProvidedByUsedInFinancingActivities",
+      "document": "d8d30d98c6b1f22711833af77be9e48fea7821881a2b8e3f46a3061d4698be41",
+      "duree_jours": 272
+     },
+     {
+      "end": "2025-09-30",
+      "val": 255865000.0,
+      "accn": "0001193125-25-266923",
+      "form": "10-Q",
+      "role": "cumul_comparable",
+      "filed": "2025-11-05",
+      "signe": -1,
+      "start": "2025-01-01",
+      "concept": "NetCashProvidedByUsedInFinancingActivities",
+      "document": "d8d30d98c6b1f22711833af77be9e48fea7821881a2b8e3f46a3061d4698be41",
+      "duree_jours": 272
+     }
+    ],
+    "equation": ""
+   },
+   {
+    "ligne": "effet_de_change",
+    "periode": "TTM2026-09-30",
+    "etat": "compte_zero",
+    "valeur": null,
+    "origines": [],
+    "equation": ""
+   },
+   {
+    "ligne": "variation_de_tresorerie",
+    "periode": "TTM2026-09-30",
+    "etat": "depose",
+    "valeur": 409438000.0,
+    "origines": [
+     {
+      "end": "2025-12-31",
+      "val": -158159000.0,
+      "accn": "0001193125-26-071563",
+      "form": "10-K",
+      "role": "exercice",
+      "filed": "2026-02-25",
+      "signe": 1,
+      "start": "2025-01-01",
+      "concept": "CashCashEquivalentsRestrictedCashAndRestrictedCashEquivalentsPeriodIncreaseDecreaseIncludingExchangeRateEffect",
+      "document": "d8d30d98c6b1f22711833af77be9e48fea7821881a2b8e3f46a3061d4698be41",
+      "duree_jours": 364
+     },
+     {
+      "end": "2026-09-30",
+      "val": 243135000.0,
+      "accn": "0001193125-26-447253",
+      "form": "10-Q",
+      "role": "cumul",
+      "filed": "2026-11-04",
+      "signe": 1,
+      "start": "2026-01-01",
+      "concept": "CashCashEquivalentsRestrictedCashAndRestrictedCashEquivalentsPeriodIncreaseDecreaseIncludingExchangeRateEffect",
+      "document": "d8d30d98c6b1f22711833af77be9e48fea7821881a2b8e3f46a3061d4698be41",
+      "duree_jours": 272
+     },
+     {
+      "end": "2025-09-30",
+      "val": -324462000.0,
+      "accn": "0001193125-25-266923",
+      "form": "10-Q",
+      "role": "cumul_comparable",
+      "filed": "2025-11-05",
+      "signe": -1,
+      "start": "2025-01-01",
+      "concept": "CashCashEquivalentsRestrictedCashAndRestrictedCashEquivalentsPeriodIncreaseDecreaseIncludingExchangeRateEffect",
+      "document": "d8d30d98c6b1f22711833af77be9e48fea7821881a2b8e3f46a3061d4698be41",
+      "duree_jours": 272
+     }
+    ],
+    "equation": ""
+   },
+   {
+    "ligne": "flux_de_tresorerie_disponible",
+    "periode": "TTM2026-09-30",
+    "etat": "calcule",
+    "valeur": -1440817000.0,
+    "origines": [],
+    "equation": "flux_de_tresorerie_disponible = flux_exploitation − investissements_corporels"
+   },
+   {
+    "ligne": "tresorerie",
+    "periode": "B2020-12-31",
+    "etat": "depose",
+    "valeur": 104268000.0,
+    "origines": [
+     {
+      "end": "2020-12-31",
+      "val": 104268000.0,
+      "accn": "0001564590-21-010276",
+      "form": "10-K",
+      "filed": "2021-03-02",
+      "start": null,
+      "concept": "CashAndCashEquivalentsAtCarryingValue",
+      "document": "d8d30d98c6b1f22711833af77be9e48fea7821881a2b8e3f46a3061d4698be41"
+     }
+    ],
+    "equation": ""
+   },
+   {
+    "ligne": "placements_court_terme",
+    "periode": "B2020-12-31",
+    "etat": "depose",
+    "valeur": 336473000.0,
+    "origines": [
+     {
+      "end": "2020-12-31",
+      "val": 336473000.0,
+      "accn": "0001564590-21-010276",
+      "form": "10-K",
+      "filed": "2021-03-02",
+      "start": null,
+      "concept": "MarketableSecuritiesCurrent",
+      "document": "d8d30d98c6b1f22711833af77be9e48fea7821881a2b8e3f46a3061d4698be41"
+     }
+    ],
+    "equation": ""
+   },
+   {
+    "ligne": "creances_clients",
+    "periode": "B2020-12-31",
+    "etat": "compte_zero",
+    "valeur": null,
+    "origines": [],
+    "equation": ""
+   },
+   {
+    "ligne": "stocks",
+    "periode": "B2020-12-31",
+    "etat": "compte_zero",
+    "valeur": null,
+    "origines": [],
+    "equation": ""
+   },
+   {
+    "ligne": "participations_courantes",
+    "periode": "B2020-12-31",
+    "etat": "compte_zero",
+    "valeur": null,
+    "origines": [],
+    "equation": ""
+   },
+   {
+    "ligne": "autres_actifs_courants",
+    "periode": "B2020-12-31",
+    "etat": "par_difference",
+    "valeur": 13381000.0,
+    "origines": [],
+    "equation": "actif_courant = tresorerie + placements_court_terme + participations_courantes + creances_clients + stocks + autres_actifs_courants"
+   },
+   {
+    "ligne": "actif_courant",
+    "periode": "B2020-12-31",
+    "etat": "depose",
+    "valeur": 454122000.0,
+    "origines": [
+     {
+      "end": "2020-12-31",
+      "val": 454122000.0,
+      "accn": "0001564590-21-010276",
+      "form": "10-K",
+      "filed": "2021-03-02",
+      "start": null,
+      "concept": "AssetsCurrent",
+      "document": "d8d30d98c6b1f22711833af77be9e48fea7821881a2b8e3f46a3061d4698be41"
+     }
+    ],
+    "equation": ""
+   },
+   {
+    "ligne": "placements_long_terme",
+    "periode": "B2020-12-31",
+    "etat": "compte_zero",
+    "valeur": null,
+    "origines": [],
+    "equation": ""
+   },
+   {
+    "ligne": "immobilisations_corporelles",
+    "periode": "B2020-12-31",
+    "etat": "depose",
+    "valeur": 8902000.0,
+    "origines": [
+     {
+      "end": "2020-12-31",
+      "val": 8902000.0,
+      "accn": "0001564590-21-010276",
+      "form": "10-K",
+      "filed": "2021-03-02",
+      "start": null,
+      "concept": "PropertyPlantAndEquipmentNet",
+      "document": "d8d30d98c6b1f22711833af77be9e48fea7821881a2b8e3f46a3061d4698be41"
+     }
+    ],
+    "equation": ""
+   },
+   {
+    "ligne": "droits_d_utilisation",
+    "periode": "B2020-12-31",
+    "etat": "depose",
+    "valeur": 27435000.0,
+    "origines": [
+     {
+      "end": "2020-12-31",
+      "val": 27435000.0,
+      "accn": "0001564590-21-010276",
+      "form": "10-K",
+      "filed": "2021-03-02",
+      "start": null,
+      "concept": "OperatingLeaseRightOfUseAsset",
+      "document": "d8d30d98c6b1f22711833af77be9e48fea7821881a2b8e3f46a3061d4698be41"
+     }
+    ],
+    "equation": ""
+   },
+   {
+    "ligne": "ecarts_d_acquisition",
+    "periode": "B2020-12-31",
+    "etat": "depose",
+    "valeur": 14608000.0,
+    "origines": [
+     {
+      "end": "2020-12-31",
+      "val": 14608000.0,
+      "accn": "0001564590-21-010276",
+      "form": "10-K",
+      "filed": "2021-03-02",
+      "start": null,
+      "concept": "Goodwill",
+      "document": "d8d30d98c6b1f22711833af77be9e48fea7821881a2b8e3f46a3061d4698be41"
+     }
+    ],
+    "equation": ""
+   },
+   {
+    "ligne": "incorporels",
+    "periode": "B2020-12-31",
+    "etat": "depose",
+    "valeur": 60945000.0,
+    "origines": [
+     {
+      "end": "2020-12-31",
+      "val": 60945000.0,
+      "accn": "0001564590-21-010276",
+      "form": "10-K",
+      "filed": "2021-03-02",
+      "start": null,
+      "concept": "IntangibleAssetsNetExcludingGoodwill",
+      "document": "d8d30d98c6b1f22711833af77be9e48fea7821881a2b8e3f46a3061d4698be41"
+     }
+    ],
+    "equation": ""
+   },
+   {
+    "ligne": "participations",
+    "periode": "B2020-12-31",
+    "etat": "compte_zero",
+    "valeur": null,
+    "origines": [],
+    "equation": ""
+   },
+   {
+    "ligne": "autres_actifs_non_courants",
+    "periode": "B2020-12-31",
+    "etat": "par_difference",
+    "valeur": 1389000.0,
+    "origines": [],
+    "equation": "total_actif = actif_courant + placements_long_terme + immobilisations_corporelles + participations + droits_d_utilisation + ecarts_d_acquisition + incorporels + autres_actifs_non_courants"
+   },
+   {
+    "ligne": "total_actif",
+    "periode": "B2020-12-31",
+    "etat": "depose",
+    "valeur": 567401000.0,
+    "origines": [
+     {
+      "end": "2020-12-31",
+      "val": 567401000.0,
+      "accn": "0001564590-21-010276",
+      "form": "10-K",
+      "filed": "2021-03-02",
+      "start": null,
+      "concept": "Assets",
+      "document": "d8d30d98c6b1f22711833af77be9e48fea7821881a2b8e3f46a3061d4698be41"
+     }
+    ],
+    "equation": ""
+   },
+   {
+    "ligne": "fournisseurs",
+    "periode": "B2020-12-31",
+    "etat": "depose",
+    "valeur": 12609000.0,
+    "origines": [
+     {
+      "end": "2020-12-31",
+      "val": 12609000.0,
+      "accn": "0001564590-21-010276",
+      "form": "10-K",
+      "filed": "2021-03-02",
+      "start": null,
+      "concept": "AccountsPayableCurrent",
+      "document": "d8d30d98c6b1f22711833af77be9e48fea7821881a2b8e3f46a3061d4698be41"
+     }
+    ],
+    "equation": ""
+   },
+   {
+    "ligne": "dette_financiere_courante",
+    "periode": "B2020-12-31",
+    "etat": "compte_zero",
+    "valeur": null,
+    "origines": [],
+    "equation": ""
+   },
+   {
+    "ligne": "obligations_locatives_courantes",
+    "periode": "B2020-12-31",
+    "etat": "depose",
+    "valeur": 3672000.0,
+    "origines": [
+     {
+      "end": "2020-12-31",
+      "val": 3672000.0,
+      "accn": "0001564590-21-010276",
+      "form": "10-K",
+      "filed": "2021-03-02",
+      "start": null,
+      "concept": "OperatingLeaseLiabilityCurrent",
+      "document": "d8d30d98c6b1f22711833af77be9e48fea7821881a2b8e3f46a3061d4698be41"
+     }
+    ],
+    "equation": ""
+   },
+   {
+    "ligne": "autres_passifs_courants",
+    "periode": "B2020-12-31",
+    "etat": "par_difference",
+    "valeur": 30895000.0,
+    "origines": [],
+    "equation": "passif_courant = fournisseurs + dette_financiere_courante + obligations_locatives_courantes + autres_passifs_courants"
+   },
+   {
+    "ligne": "passif_courant",
+    "periode": "B2020-12-31",
+    "etat": "depose",
+    "valeur": 47176000.0,
+    "origines": [
+     {
+      "end": "2020-12-31",
+      "val": 47176000.0,
+      "accn": "0001564590-21-010276",
+      "form": "10-K",
+      "filed": "2021-03-02",
+      "start": null,
+      "concept": "LiabilitiesCurrent",
+      "document": "d8d30d98c6b1f22711833af77be9e48fea7821881a2b8e3f46a3061d4698be41"
+     }
+    ],
+    "equation": ""
+   },
+   {
+    "ligne": "dette_financiere_non_courante",
+    "periode": "B2020-12-31",
+    "etat": "compte_zero",
+    "valeur": null,
+    "origines": [],
+    "equation": ""
+   },
+   {
+    "ligne": "autres_financements_portant_interet",
+    "periode": "B2020-12-31",
+    "etat": "compte_zero",
+    "valeur": null,
+    "origines": [],
+    "equation": ""
+   },
+   {
+    "ligne": "obligations_locatives_non_courantes",
+    "periode": "B2020-12-31",
+    "etat": "depose",
+    "valeur": 28992000.0,
+    "origines": [
+     {
+      "end": "2020-12-31",
+      "val": 28992000.0,
+      "accn": "0001564590-21-010276",
+      "form": "10-K",
+      "filed": "2021-03-02",
+      "start": null,
+      "concept": "OperatingLeaseLiabilityNoncurrent",
+      "document": "d8d30d98c6b1f22711833af77be9e48fea7821881a2b8e3f46a3061d4698be41"
+     }
+    ],
+    "equation": ""
+   },
+   {
+    "ligne": "autres_passifs_non_courants",
+    "periode": "B2020-12-31",
+    "etat": "par_difference",
+    "valeur": 16557000.0,
+    "origines": [],
+    "equation": "total_passif = passif_courant + dette_financiere_non_courante + autres_financements_portant_interet + obligations_locatives_non_courantes + autres_passifs_non_courants"
+   },
+   {
+    "ligne": "total_passif",
+    "periode": "B2020-12-31",
+    "etat": "depose",
+    "valeur": 92725000.0,
+    "origines": [
+     {
+      "end": "2020-12-31",
+      "val": 92725000.0,
+      "accn": "0001564590-21-010276",
+      "form": "10-K",
+      "filed": "2021-03-02",
+      "start": null,
+      "concept": "Liabilities",
+      "document": "d8d30d98c6b1f22711833af77be9e48fea7821881a2b8e3f46a3061d4698be41"
+     }
+    ],
+    "equation": ""
+   },
+   {
+    "ligne": "capitaux_propres",
+    "periode": "B2020-12-31",
+    "etat": "depose",
+    "valeur": 474676000.0,
+    "origines": [
+     {
+      "end": "2020-12-31",
+      "val": 474676000.0,
+      "accn": "0001564590-21-010276",
+      "form": "10-K",
+      "filed": "2021-03-02",
+      "start": null,
+      "concept": "StockholdersEquity",
+      "document": "d8d30d98c6b1f22711833af77be9e48fea7821881a2b8e3f46a3061d4698be41"
+     }
+    ],
+    "equation": ""
+   },
+   {
+    "ligne": "total_passif_et_capitaux_propres",
+    "periode": "B2020-12-31",
+    "etat": "depose",
+    "valeur": 567401000.0,
+    "origines": [
+     {
+      "end": "2020-12-31",
+      "val": 567401000.0,
+      "accn": "0001564590-21-010276",
+      "form": "10-K",
+      "filed": "2021-03-02",
+      "start": null,
+      "concept": "LiabilitiesAndStockholdersEquity",
+      "document": "d8d30d98c6b1f22711833af77be9e48fea7821881a2b8e3f46a3061d4698be41"
+     }
+    ],
+    "equation": ""
+   },
+   {
+    "ligne": "capital_employe",
+    "periode": "B2020-12-31",
+    "etat": "calcule",
+    "valeur": 55721000.0,
+    "origines": [],
+    "equation": "capital_employe = total_actif − tresorerie − placements_court_terme − placements_long_terme − participations_courantes − participations − droits_d_utilisation − fournisseurs − autres_passifs_courants"
+   },
+   {
+    "ligne": "capital_employe_hors_ecarts_d_acquisition",
+    "periode": "B2020-12-31",
+    "etat": "calcule",
+    "valeur": 41113000.0,
+    "origines": [],
+    "equation": "capital_employe_hors_ecarts_d_acquisition = capital_employe − ecarts_d_acquisition"
+   },
+   {
+    "ligne": "tresorerie",
+    "periode": "B2021-12-31",
+    "etat": "depose",
+    "valeur": 108497000.0,
+    "origines": [
+     {
+      "end": "2021-12-31",
+      "val": 108497000.0,
+      "accn": "0000950170-22-002297",
+      "form": "10-K",
+      "filed": "2022-02-28",
+      "start": null,
+      "concept": "CashAndCashEquivalentsAtCarryingValue",
+      "document": "d8d30d98c6b1f22711833af77be9e48fea7821881a2b8e3f46a3061d4698be41"
+     }
+    ],
+    "equation": ""
+   },
+   {
+    "ligne": "placements_court_terme",
+    "periode": "B2021-12-31",
+    "etat": "depose",
+    "valeur": 468557000.0,
+    "origines": [
+     {
+      "end": "2021-12-31",
+      "val": 468557000.0,
+      "accn": "0000950170-22-002297",
+      "form": "10-K",
+      "filed": "2022-02-28",
+      "start": null,
+      "concept": "MarketableSecuritiesCurrent",
+      "document": "d8d30d98c6b1f22711833af77be9e48fea7821881a2b8e3f46a3061d4698be41"
+     }
+    ],
+    "equation": ""
+   },
+   {
+    "ligne": "creances_clients",
+    "periode": "B2021-12-31",
+    "etat": "compte_zero",
+    "valeur": null,
+    "origines": [],
+    "equation": ""
+   },
+   {
+    "ligne": "stocks",
+    "periode": "B2021-12-31",
+    "etat": "compte_zero",
+    "valeur": null,
+    "origines": [],
+    "equation": ""
+   },
+   {
+    "ligne": "participations_courantes",
+    "periode": "B2021-12-31",
+    "etat": "compte_zero",
+    "valeur": null,
+    "origines": [],
+    "equation": ""
+   },
+   {
+    "ligne": "autres_actifs_courants",
+    "periode": "B2021-12-31",
+    "etat": "par_difference",
+    "valeur": 12719000.0,
+    "origines": [],
+    "equation": "actif_courant = tresorerie + placements_court_terme + participations_courantes + creances_clients + stocks + autres_actifs_courants"
+   },
+   {
+    "ligne": "actif_courant",
+    "periode": "B2021-12-31",
+    "etat": "depose",
+    "valeur": 589773000.0,
+    "origines": [
+     {
+      "end": "2021-12-31",
+      "val": 589773000.0,
+      "accn": "0000950170-22-002297",
+      "form": "10-K",
+      "filed": "2022-02-28",
+      "start": null,
+      "concept": "AssetsCurrent",
+      "document": "d8d30d98c6b1f22711833af77be9e48fea7821881a2b8e3f46a3061d4698be41"
+     }
+    ],
+    "equation": ""
+   },
+   {
+    "ligne": "placements_long_terme",
+    "periode": "B2021-12-31",
+    "etat": "compte_zero",
+    "valeur": null,
+    "origines": [],
+    "equation": ""
+   },
+   {
+    "ligne": "immobilisations_corporelles",
+    "periode": "B2021-12-31",
+    "etat": "depose",
+    "valeur": 11544000.0,
+    "origines": [
+     {
+      "end": "2021-12-31",
+      "val": 11544000.0,
+      "accn": "0000950170-22-002297",
+      "form": "10-K",
+      "filed": "2022-02-28",
+      "start": null,
+      "concept": "PropertyPlantAndEquipmentNet",
+      "document": "d8d30d98c6b1f22711833af77be9e48fea7821881a2b8e3f46a3061d4698be41"
+     }
+    ],
+    "equation": ""
+   },
+   {
+    "ligne": "droits_d_utilisation",
+    "periode": "B2021-12-31",
+    "etat": "depose",
+    "valeur": 59692000.0,
+    "origines": [
+     {
+      "end": "2021-12-31",
+      "val": 59692000.0,
+      "accn": "0000950170-22-002297",
+      "form": "10-K",
+      "filed": "2022-02-28",
+      "start": null,
+      "concept": "OperatingLeaseRightOfUseAsset",
+      "document": "d8d30d98c6b1f22711833af77be9e48fea7821881a2b8e3f46a3061d4698be41"
+     }
+    ],
+    "equation": ""
+   },
+   {
+    "ligne": "ecarts_d_acquisition",
+    "periode": "B2021-12-31",
+    "etat": "depose",
+    "valeur": 14608000.0,
+    "origines": [
+     {
+      "end": "2021-12-31",
+      "val": 14608000.0,
+      "accn": "0000950170-22-002297",
+      "form": "10-K",
+      "filed": "2022-02-28",
+      "start": null,
+      "concept": "Goodwill",
+      "document": "d8d30d98c6b1f22711833af77be9e48fea7821881a2b8e3f46a3061d4698be41"
+     }
+    ],
+    "equation": ""
+   },
+   {
+    "ligne": "incorporels",
+    "periode": "B2021-12-31",
+    "etat": "depose",
+    "valeur": 59876000.0,
+    "origines": [
+     {
+      "end": "2021-12-31",
+      "val": 59876000.0,
+      "accn": "0000950170-22-002297",
+      "form": "10-K",
+      "filed": "2022-02-28",
+      "start": null,
+      "concept": "IntangibleAssetsNetExcludingGoodwill",
+      "document": "d8d30d98c6b1f22711833af77be9e48fea7821881a2b8e3f46a3061d4698be41"
+     }
+    ],
+    "equation": ""
+   },
+   {
+    "ligne": "participations",
+    "periode": "B2021-12-31",
+    "etat": "compte_zero",
+    "valeur": null,
+    "origines": [],
+    "equation": ""
+   },
+   {
+    "ligne": "autres_actifs_non_courants",
+    "periode": "B2021-12-31",
+    "etat": "par_difference",
+    "valeur": 2495000.0,
+    "origines": [],
+    "equation": "total_actif = actif_courant + placements_long_terme + immobilisations_corporelles + participations + droits_d_utilisation + ecarts_d_acquisition + incorporels + autres_actifs_non_courants"
+   },
+   {
+    "ligne": "total_actif",
+    "periode": "B2021-12-31",
+    "etat": "depose",
+    "valeur": 737988000.0,
+    "origines": [
+     {
+      "end": "2021-12-31",
+      "val": 737988000.0,
+      "accn": "0000950170-22-002297",
+      "form": "10-K",
+      "filed": "2022-02-28",
+      "start": null,
+      "concept": "Assets",
+      "document": "d8d30d98c6b1f22711833af77be9e48fea7821881a2b8e3f46a3061d4698be41"
+     }
+    ],
+    "equation": ""
+   },
+   {
+    "ligne": "fournisseurs",
+    "periode": "B2021-12-31",
+    "etat": "depose",
+    "valeur": 14057000.0,
+    "origines": [
+     {
+      "end": "2021-12-31",
+      "val": 14057000.0,
+      "accn": "0000950170-22-002297",
+      "form": "10-K",
+      "filed": "2022-02-28",
+      "start": null,
+      "concept": "AccountsPayableCurrent",
+      "document": "d8d30d98c6b1f22711833af77be9e48fea7821881a2b8e3f46a3061d4698be41"
+     }
+    ],
+    "equation": ""
+   },
+   {
+    "ligne": "dette_financiere_courante",
+    "periode": "B2021-12-31",
+    "etat": "compte_zero",
+    "valeur": null,
+    "origines": [],
+    "equation": ""
+   },
+   {
+    "ligne": "obligations_locatives_courantes",
+    "periode": "B2021-12-31",
+    "etat": "depose",
+    "valeur": 6214000.0,
+    "origines": [
+     {
+      "end": "2021-12-31",
+      "val": 6214000.0,
+      "accn": "0000950170-22-002297",
+      "form": "10-K",
+      "filed": "2022-02-28",
+      "start": null,
+      "concept": "OperatingLeaseLiabilityCurrent",
+      "document": "d8d30d98c6b1f22711833af77be9e48fea7821881a2b8e3f46a3061d4698be41"
+     }
+    ],
+    "equation": ""
+   },
+   {
+    "ligne": "autres_passifs_courants",
+    "periode": "B2021-12-31",
+    "etat": "par_difference",
+    "valeur": 40079000.0,
+    "origines": [],
+    "equation": "passif_courant = fournisseurs + dette_financiere_courante + obligations_locatives_courantes + autres_passifs_courants"
+   },
+   {
+    "ligne": "passif_courant",
+    "periode": "B2021-12-31",
+    "etat": "depose",
+    "valeur": 60350000.0,
+    "origines": [
+     {
+      "end": "2021-12-31",
+      "val": 60350000.0,
+      "accn": "0000950170-22-002297",
+      "form": "10-K",
+      "filed": "2022-02-28",
+      "start": null,
+      "concept": "LiabilitiesCurrent",
+      "document": "d8d30d98c6b1f22711833af77be9e48fea7821881a2b8e3f46a3061d4698be41"
+     }
+    ],
+    "equation": ""
+   },
+   {
+    "ligne": "dette_financiere_non_courante",
+    "periode": "B2021-12-31",
+    "etat": "compte_zero",
+    "valeur": null,
+    "origines": [],
+    "equation": ""
+   },
+   {
+    "ligne": "autres_financements_portant_interet",
+    "periode": "B2021-12-31",
+    "etat": "compte_zero",
+    "valeur": null,
+    "origines": [],
+    "equation": ""
+   },
+   {
+    "ligne": "obligations_locatives_non_courantes",
+    "periode": "B2021-12-31",
+    "etat": "depose",
+    "valeur": 60419000.0,
+    "origines": [
+     {
+      "end": "2021-12-31",
+      "val": 60419000.0,
+      "accn": "0000950170-22-002297",
+      "form": "10-K",
+      "filed": "2022-02-28",
+      "start": null,
+      "concept": "OperatingLeaseLiabilityNoncurrent",
+      "document": "d8d30d98c6b1f22711833af77be9e48fea7821881a2b8e3f46a3061d4698be41"
+     }
+    ],
+    "equation": ""
+   },
+   {
+    "ligne": "autres_passifs_non_courants",
+    "periode": "B2021-12-31",
+    "etat": "par_difference",
+    "valeur": 14651000.0,
+    "origines": [],
+    "equation": "total_passif = passif_courant + dette_financiere_non_courante + autres_financements_portant_interet + obligations_locatives_non_courantes + autres_passifs_non_courants"
+   },
+   {
+    "ligne": "total_passif",
+    "periode": "B2021-12-31",
+    "etat": "depose",
+    "valeur": 135420000.0,
+    "origines": [
+     {
+      "end": "2021-12-31",
+      "val": 135420000.0,
+      "accn": "0000950170-22-002297",
+      "form": "10-K",
+      "filed": "2022-02-28",
+      "start": null,
+      "concept": "Liabilities",
+      "document": "d8d30d98c6b1f22711833af77be9e48fea7821881a2b8e3f46a3061d4698be41"
+     }
+    ],
+    "equation": ""
+   },
+   {
+    "ligne": "capitaux_propres",
+    "periode": "B2021-12-31",
+    "etat": "depose",
+    "valeur": 602568000.0,
+    "origines": [
+     {
+      "end": "2021-12-31",
+      "val": 602568000.0,
+      "accn": "0000950170-22-002297",
+      "form": "10-K",
+      "filed": "2022-02-28",
+      "start": null,
+      "concept": "StockholdersEquity",
+      "document": "d8d30d98c6b1f22711833af77be9e48fea7821881a2b8e3f46a3061d4698be41"
+     }
+    ],
+    "equation": ""
+   },
+   {
+    "ligne": "total_passif_et_capitaux_propres",
+    "periode": "B2021-12-31",
+    "etat": "depose",
+    "valeur": 737988000.0,
+    "origines": [
+     {
+      "end": "2021-12-31",
+      "val": 737988000.0,
+      "accn": "0000950170-22-002297",
+      "form": "10-K",
+      "filed": "2022-02-28",
+      "start": null,
+      "concept": "LiabilitiesAndStockholdersEquity",
+      "document": "d8d30d98c6b1f22711833af77be9e48fea7821881a2b8e3f46a3061d4698be41"
+     }
+    ],
+    "equation": ""
+   },
+   {
+    "ligne": "capital_employe",
+    "periode": "B2021-12-31",
+    "etat": "calcule",
+    "valeur": 47106000.0,
+    "origines": [],
+    "equation": "capital_employe = total_actif − tresorerie − placements_court_terme − placements_long_terme − participations_courantes − participations − droits_d_utilisation − fournisseurs − autres_passifs_courants"
+   },
+   {
+    "ligne": "capital_employe_hors_ecarts_d_acquisition",
+    "periode": "B2021-12-31",
+    "etat": "calcule",
+    "valeur": 32498000.0,
+    "origines": [],
+    "equation": "capital_employe_hors_ecarts_d_acquisition = capital_employe − ecarts_d_acquisition"
+   },
+   {
+    "ligne": "tresorerie",
+    "periode": "B2022-12-31",
+    "etat": "depose",
+    "valeur": 161412000.0,
+    "origines": [
+     {
+      "end": "2022-12-31",
+      "val": 161412000.0,
+      "accn": "0000950170-23-004645",
+      "form": "10-K",
+      "filed": "2023-02-27",
+      "start": null,
+      "concept": "CashAndCashEquivalentsAtCarryingValue",
+      "document": "d8d30d98c6b1f22711833af77be9e48fea7821881a2b8e3f46a3061d4698be41"
+     }
+    ],
+    "equation": ""
+   },
+   {
+    "ligne": "placements_court_terme",
+    "periode": "B2022-12-31",
+    "etat": "depose",
+    "valeur": 483531000.0,
+    "origines": [
+     {
+      "end": "2022-12-31",
+      "val": 483531000.0,
+      "accn": "0000950170-23-004645",
+      "form": "10-K",
+      "filed": "2023-02-27",
+      "start": null,
+      "concept": "MarketableSecuritiesCurrent",
+      "document": "d8d30d98c6b1f22711833af77be9e48fea7821881a2b8e3f46a3061d4698be41"
+     }
+    ],
+    "equation": ""
+   },
+   {
+    "ligne": "creances_clients",
+    "periode": "B2022-12-31",
+    "etat": "compte_zero",
+    "valeur": null,
+    "origines": [],
+    "equation": ""
+   },
+   {
+    "ligne": "stocks",
+    "periode": "B2022-12-31",
+    "etat": "compte_zero",
+    "valeur": null,
+    "origines": [],
+    "equation": ""
+   },
+   {
+    "ligne": "participations_courantes",
+    "periode": "B2022-12-31",
+    "etat": "compte_zero",
+    "valeur": null,
+    "origines": [],
+    "equation": ""
+   },
+   {
+    "ligne": "autres_actifs_courants",
+    "periode": "B2022-12-31",
+    "etat": "par_difference",
+    "valeur": 15242000.0,
+    "origines": [],
+    "equation": "actif_courant = tresorerie + placements_court_terme + participations_courantes + creances_clients + stocks + autres_actifs_courants"
+   },
+   {
+    "ligne": "actif_courant",
+    "periode": "B2022-12-31",
+    "etat": "depose",
+    "valeur": 660185000.0,
+    "origines": [
+     {
+      "end": "2022-12-31",
+      "val": 660185000.0,
+      "accn": "0000950170-23-004645",
+      "form": "10-K",
+      "filed": "2023-02-27",
+      "start": null,
+      "concept": "AssetsCurrent",
+      "document": "d8d30d98c6b1f22711833af77be9e48fea7821881a2b8e3f46a3061d4698be41"
+     }
+    ],
+    "equation": ""
+   },
+   {
+    "ligne": "placements_long_terme",
+    "periode": "B2022-12-31",
+    "etat": "compte_zero",
+    "valeur": null,
+    "origines": [],
+    "equation": ""
+   },
+   {
+    "ligne": "immobilisations_corporelles",
+    "periode": "B2022-12-31",
+    "etat": "depose",
+    "valeur": 18659000.0,
+    "origines": [
+     {
+      "end": "2022-12-31",
+      "val": 18659000.0,
+      "accn": "0000950170-23-004645",
+      "form": "10-K",
+      "filed": "2023-02-27",
+      "start": null,
+      "concept": "PropertyPlantAndEquipmentNet",
+      "document": "d8d30d98c6b1f22711833af77be9e48fea7821881a2b8e3f46a3061d4698be41"
+     }
+    ],
+    "equation": ""
+   },
+   {
+    "ligne": "droits_d_utilisation",
+    "periode": "B2022-12-31",
+    "etat": "depose",
+    "valeur": 55077000.0,
+    "origines": [
+     {
+      "end": "2022-12-31",
+      "val": 55077000.0,
+      "accn": "0000950170-23-004645",
+      "form": "10-K",
+      "filed": "2023-02-27",
+      "start": null,
+      "concept": "OperatingLeaseRightOfUseAsset",
+      "document": "d8d30d98c6b1f22711833af77be9e48fea7821881a2b8e3f46a3061d4698be41"
+     }
+    ],
+    "equation": ""
+   },
+   {
+    "ligne": "ecarts_d_acquisition",
+    "periode": "B2022-12-31",
+    "etat": "depose",
+    "valeur": 14608000.0,
+    "origines": [
+     {
+      "end": "2022-12-31",
+      "val": 14608000.0,
+      "accn": "0000950170-23-004645",
+      "form": "10-K",
+      "filed": "2023-02-27",
+      "start": null,
+      "concept": "Goodwill",
+      "document": "d8d30d98c6b1f22711833af77be9e48fea7821881a2b8e3f46a3061d4698be41"
+     }
+    ],
+    "equation": ""
+   },
+   {
+    "ligne": "incorporels",
+    "periode": "B2022-12-31",
+    "etat": "depose",
+    "valeur": 58807000.0,
+    "origines": [
+     {
+      "end": "2022-12-31",
+      "val": 58807000.0,
+      "accn": "0000950170-23-004645",
+      "form": "10-K",
+      "filed": "2023-02-27",
+      "start": null,
+      "concept": "IntangibleAssetsNetExcludingGoodwill",
+      "document": "d8d30d98c6b1f22711833af77be9e48fea7821881a2b8e3f46a3061d4698be41"
+     }
+    ],
+    "equation": ""
+   },
+   {
+    "ligne": "participations",
+    "periode": "B2022-12-31",
+    "etat": "compte_zero",
+    "valeur": null,
+    "origines": [],
+    "equation": ""
+   },
+   {
+    "ligne": "autres_actifs_non_courants",
+    "periode": "B2022-12-31",
+    "etat": "par_difference",
+    "valeur": 4594000.0,
+    "origines": [],
+    "equation": "total_actif = actif_courant + placements_long_terme + immobilisations_corporelles + participations + droits_d_utilisation + ecarts_d_acquisition + incorporels + autres_actifs_non_courants"
+   },
+   {
+    "ligne": "total_actif",
+    "periode": "B2022-12-31",
+    "etat": "depose",
+    "valeur": 811930000.0,
+    "origines": [
+     {
+      "end": "2022-12-31",
+      "val": 811930000.0,
+      "accn": "0000950170-23-004645",
+      "form": "10-K",
+      "filed": "2023-02-27",
+      "start": null,
+      "concept": "Assets",
+      "document": "d8d30d98c6b1f22711833af77be9e48fea7821881a2b8e3f46a3061d4698be41"
+     }
+    ],
+    "equation": ""
+   },
+   {
+    "ligne": "fournisseurs",
+    "periode": "B2022-12-31",
+    "etat": "depose",
+    "valeur": 21306000.0,
+    "origines": [
+     {
+      "end": "2022-12-31",
+      "val": 21306000.0,
+      "accn": "0000950170-23-004645",
+      "form": "10-K",
+      "filed": "2023-02-27",
+      "start": null,
+      "concept": "AccountsPayableCurrent",
+      "document": "d8d30d98c6b1f22711833af77be9e48fea7821881a2b8e3f46a3061d4698be41"
+     }
+    ],
+    "equation": ""
+   },
+   {
+    "ligne": "dette_financiere_courante",
+    "periode": "B2022-12-31",
+    "etat": "compte_zero",
+    "valeur": null,
+    "origines": [],
+    "equation": ""
+   },
+   {
+    "ligne": "obligations_locatives_courantes",
+    "periode": "B2022-12-31",
+    "etat": "depose",
+    "valeur": 6773000.0,
+    "origines": [
+     {
+      "end": "2022-12-31",
+      "val": 6773000.0,
+      "accn": "0000950170-23-004645",
+      "form": "10-K",
+      "filed": "2023-02-27",
+      "start": null,
+      "concept": "OperatingLeaseLiabilityCurrent",
+      "document": "d8d30d98c6b1f22711833af77be9e48fea7821881a2b8e3f46a3061d4698be41"
+     }
+    ],
+    "equation": ""
+   },
+   {
+    "ligne": "autres_passifs_courants",
+    "periode": "B2022-12-31",
+    "etat": "par_difference",
+    "valeur": 33905000.0,
+    "origines": [],
+    "equation": "passif_courant = fournisseurs + dette_financiere_courante + obligations_locatives_courantes + autres_passifs_courants"
+   },
+   {
+    "ligne": "passif_courant",
+    "periode": "B2022-12-31",
+    "etat": "depose",
+    "valeur": 61984000.0,
+    "origines": [
+     {
+      "end": "2022-12-31",
+      "val": 61984000.0,
+      "accn": "0000950170-23-004645",
+      "form": "10-K",
+      "filed": "2023-02-27",
+      "start": null,
+      "concept": "LiabilitiesCurrent",
+      "document": "d8d30d98c6b1f22711833af77be9e48fea7821881a2b8e3f46a3061d4698be41"
+     }
+    ],
+    "equation": ""
+   },
+   {
+    "ligne": "dette_financiere_non_courante",
+    "periode": "B2022-12-31",
+    "etat": "compte_zero",
+    "valeur": null,
+    "origines": [],
+    "equation": ""
+   },
+   {
+    "ligne": "autres_financements_portant_interet",
+    "periode": "B2022-12-31",
+    "etat": "compte_zero",
+    "valeur": null,
+    "origines": [],
+    "equation": ""
+   },
+   {
+    "ligne": "obligations_locatives_non_courantes",
+    "periode": "B2022-12-31",
+    "etat": "depose",
+    "valeur": 57432000.0,
+    "origines": [
+     {
+      "end": "2022-12-31",
+      "val": 57432000.0,
+      "accn": "0000950170-23-004645",
+      "form": "10-K",
+      "filed": "2023-02-27",
+      "start": null,
+      "concept": "OperatingLeaseLiabilityNoncurrent",
+      "document": "d8d30d98c6b1f22711833af77be9e48fea7821881a2b8e3f46a3061d4698be41"
+     }
+    ],
+    "equation": ""
+   },
+   {
+    "ligne": "autres_passifs_non_courants",
+    "periode": "B2022-12-31",
+    "etat": "par_difference",
+    "valeur": 7326000.0,
+    "origines": [],
+    "equation": "total_passif = passif_courant + dette_financiere_non_courante + autres_financements_portant_interet + obligations_locatives_non_courantes + autres_passifs_non_courants"
+   },
+   {
+    "ligne": "total_passif",
+    "periode": "B2022-12-31",
+    "etat": "depose",
+    "valeur": 126742000.0,
+    "origines": [
+     {
+      "end": "2022-12-31",
+      "val": 126742000.0,
+      "accn": "0000950170-23-004645",
+      "form": "10-K",
+      "filed": "2023-02-27",
+      "start": null,
+      "concept": "Liabilities",
+      "document": "d8d30d98c6b1f22711833af77be9e48fea7821881a2b8e3f46a3061d4698be41"
+     }
+    ],
+    "equation": ""
+   },
+   {
+    "ligne": "capitaux_propres",
+    "periode": "B2022-12-31",
+    "etat": "depose",
+    "valeur": 685188000.0,
+    "origines": [
+     {
+      "end": "2022-12-31",
+      "val": 685188000.0,
+      "accn": "0000950170-23-004645",
+      "form": "10-K",
+      "filed": "2023-02-27",
+      "start": null,
+      "concept": "StockholdersEquity",
+      "document": "d8d30d98c6b1f22711833af77be9e48fea7821881a2b8e3f46a3061d4698be41"
+     }
+    ],
+    "equation": ""
+   },
+   {
+    "ligne": "total_passif_et_capitaux_propres",
+    "periode": "B2022-12-31",
+    "etat": "depose",
+    "valeur": 811930000.0,
+    "origines": [
+     {
+      "end": "2022-12-31",
+      "val": 811930000.0,
+      "accn": "0000950170-23-004645",
+      "form": "10-K",
+      "filed": "2023-02-27",
+      "start": null,
+      "concept": "LiabilitiesAndStockholdersEquity",
+      "document": "d8d30d98c6b1f22711833af77be9e48fea7821881a2b8e3f46a3061d4698be41"
+     }
+    ],
+    "equation": ""
+   },
+   {
+    "ligne": "capital_employe",
+    "periode": "B2022-12-31",
+    "etat": "calcule",
+    "valeur": 56699000.0,
+    "origines": [],
+    "equation": "capital_employe = total_actif − tresorerie − placements_court_terme − placements_long_terme − participations_courantes − participations − droits_d_utilisation − fournisseurs − autres_passifs_courants"
+   },
+   {
+    "ligne": "capital_employe_hors_ecarts_d_acquisition",
+    "periode": "B2022-12-31",
+    "etat": "calcule",
+    "valeur": 42091000.0,
+    "origines": [],
+    "equation": "capital_employe_hors_ecarts_d_acquisition = capital_employe − ecarts_d_acquisition"
+   },
+   {
+    "ligne": "tresorerie",
+    "periode": "B2023-12-31",
+    "etat": "depose",
+    "valeur": 696148000.0,
+    "origines": [
+     {
+      "end": "2023-12-31",
+      "val": 696148000.0,
+      "accn": "0000950170-24-020145",
+      "form": "10-K",
+      "filed": "2024-02-26",
+      "start": null,
+      "concept": "CashAndCashEquivalentsAtCarryingValue",
+      "document": "d8d30d98c6b1f22711833af77be9e48fea7821881a2b8e3f46a3061d4698be41"
+     }
+    ],
+    "equation": ""
+   },
+   {
+    "ligne": "placements_court_terme",
+    "periode": "B2023-12-31",
+    "etat": "depose",
+    "valeur": 1156807000.0,
+    "origines": [
+     {
+      "end": "2023-12-31",
+      "val": 1156807000.0,
+      "accn": "0000950170-24-020145",
+      "form": "10-K",
+      "filed": "2024-02-26",
+      "start": null,
+      "concept": "MarketableSecuritiesCurrent",
+      "document": "d8d30d98c6b1f22711833af77be9e48fea7821881a2b8e3f46a3061d4698be41"
+     }
+    ],
+    "equation": ""
+   },
+   {
+    "ligne": "creances_clients",
+    "periode": "B2023-12-31",
+    "etat": "compte_zero",
+    "valeur": null,
+    "origines": [],
+    "equation": ""
+   },
+   {
+    "ligne": "stocks",
+    "periode": "B2023-12-31",
+    "etat": "compte_zero",
+    "valeur": null,
+    "origines": [],
+    "equation": ""
+   },
+   {
+    "ligne": "participations_courantes",
+    "periode": "B2023-12-31",
+    "etat": "compte_zero",
+    "valeur": null,
+    "origines": [],
+    "equation": ""
+   },
+   {
+    "ligne": "autres_actifs_courants",
+    "periode": "B2023-12-31",
+    "etat": "par_difference",
+    "valeur": 26326000.0,
+    "origines": [],
+    "equation": "actif_courant = tresorerie + placements_court_terme + participations_courantes + creances_clients + stocks + autres_actifs_courants"
+   },
+   {
+    "ligne": "actif_courant",
+    "periode": "B2023-12-31",
+    "etat": "depose",
+    "valeur": 1879281000.0,
+    "origines": [
+     {
+      "end": "2023-12-31",
+      "val": 1879281000.0,
+      "accn": "0000950170-24-020145",
+      "form": "10-K",
+      "filed": "2024-02-26",
+      "start": null,
+      "concept": "AssetsCurrent",
+      "document": "d8d30d98c6b1f22711833af77be9e48fea7821881a2b8e3f46a3061d4698be41"
+     }
+    ],
+    "equation": ""
+   },
+   {
+    "ligne": "placements_long_terme",
+    "periode": "B2023-12-31",
+    "etat": "compte_zero",
+    "valeur": null,
+    "origines": [],
+    "equation": ""
+   },
+   {
+    "ligne": "immobilisations_corporelles",
+    "periode": "B2023-12-31",
+    "etat": "depose",
+    "valeur": 22865000.0,
+    "origines": [
+     {
+      "end": "2023-12-31",
+      "val": 22865000.0,
+      "accn": "0000950170-24-020145",
+      "form": "10-K",
+      "filed": "2024-02-26",
+      "start": null,
+      "concept": "PropertyPlantAndEquipmentNet",
+      "document": "d8d30d98c6b1f22711833af77be9e48fea7821881a2b8e3f46a3061d4698be41"
+     }
+    ],
+    "equation": ""
+   },
+   {
+    "ligne": "droits_d_utilisation",
+    "periode": "B2023-12-31",
+    "etat": "depose",
+    "valeur": 77149000.0,
+    "origines": [
+     {
+      "end": "2023-12-31",
+      "val": 77149000.0,
+      "accn": "0000950170-24-020145",
+      "form": "10-K",
+      "filed": "2024-02-26",
+      "start": null,
+      "concept": "OperatingLeaseRightOfUseAsset",
+      "document": "d8d30d98c6b1f22711833af77be9e48fea7821881a2b8e3f46a3061d4698be41"
+     }
+    ],
+    "equation": ""
+   },
+   {
+    "ligne": "ecarts_d_acquisition",
+    "periode": "B2023-12-31",
+    "etat": "depose",
+    "valeur": 14608000.0,
+    "origines": [
+     {
+      "end": "2023-12-31",
+      "val": 14608000.0,
+      "accn": "0000950170-24-020145",
+      "form": "10-K",
+      "filed": "2024-02-26",
+      "start": null,
+      "concept": "Goodwill",
+      "document": "d8d30d98c6b1f22711833af77be9e48fea7821881a2b8e3f46a3061d4698be41"
+     }
+    ],
+    "equation": ""
+   },
+   {
+    "ligne": "incorporels",
+    "periode": "B2023-12-31",
+    "etat": "depose",
+    "valeur": 57739000.0,
+    "origines": [
+     {
+      "end": "2023-12-31",
+      "val": 57739000.0,
+      "accn": "0000950170-24-020145",
+      "form": "10-K",
+      "filed": "2024-02-26",
+      "start": null,
+      "concept": "IntangibleAssetsNetExcludingGoodwill",
+      "document": "d8d30d98c6b1f22711833af77be9e48fea7821881a2b8e3f46a3061d4698be41"
+     }
+    ],
+    "equation": ""
+   },
+   {
+    "ligne": "participations",
+    "periode": "B2023-12-31",
+    "etat": "compte_zero",
+    "valeur": null,
+    "origines": [],
+    "equation": ""
+   },
+   {
+    "ligne": "autres_actifs_non_courants",
+    "periode": "B2023-12-31",
+    "etat": "par_difference",
+    "valeur": 10063000.0,
+    "origines": [],
+    "equation": "total_actif = actif_courant + placements_long_terme + immobilisations_corporelles + participations + droits_d_utilisation + ecarts_d_acquisition + incorporels + autres_actifs_non_courants"
+   },
+   {
+    "ligne": "total_actif",
+    "periode": "B2023-12-31",
+    "etat": "depose",
+    "valeur": 2061705000.0,
+    "origines": [
+     {
+      "end": "2023-12-31",
+      "val": 2061705000.0,
+      "accn": "0000950170-24-020145",
+      "form": "10-K",
+      "filed": "2024-02-26",
+      "start": null,
+      "concept": "Assets",
+      "document": "d8d30d98c6b1f22711833af77be9e48fea7821881a2b8e3f46a3061d4698be41"
+     }
+    ],
+    "equation": ""
+   },
+   {
+    "ligne": "fournisseurs",
+    "periode": "B2023-12-31",
+    "etat": "depose",
+    "valeur": 61788000.0,
+    "origines": [
+     {
+      "end": "2023-12-31",
+      "val": 61788000.0,
+      "accn": "0000950170-24-020145",
+      "form": "10-K",
+      "filed": "2024-02-26",
+      "start": null,
+      "concept": "AccountsPayableCurrent",
+      "document": "d8d30d98c6b1f22711833af77be9e48fea7821881a2b8e3f46a3061d4698be41"
+     }
+    ],
+    "equation": ""
+   },
+   {
+    "ligne": "dette_financiere_courante",
+    "periode": "B2023-12-31",
+    "etat": "compte_zero",
+    "valeur": null,
+    "origines": [],
+    "equation": ""
+   },
+   {
+    "ligne": "obligations_locatives_courantes",
+    "periode": "B2023-12-31",
+    "etat": "depose",
+    "valeur": 7369000.0,
+    "origines": [
+     {
+      "end": "2023-12-31",
+      "val": 7369000.0,
+      "accn": "0000950170-24-020145",
+      "form": "10-K",
+      "filed": "2024-02-26",
+      "start": null,
+      "concept": "OperatingLeaseLiabilityCurrent",
+      "document": "d8d30d98c6b1f22711833af77be9e48fea7821881a2b8e3f46a3061d4698be41"
+     }
+    ],
+    "equation": ""
+   },
+   {
+    "ligne": "autres_passifs_courants",
+    "periode": "B2023-12-31",
+    "etat": "par_difference",
+    "valeur": 74694000.0,
+    "origines": [],
+    "equation": "passif_courant = fournisseurs + dette_financiere_courante + obligations_locatives_courantes + autres_passifs_courants"
+   },
+   {
+    "ligne": "passif_courant",
+    "periode": "B2023-12-31",
+    "etat": "depose",
+    "valeur": 143851000.0,
+    "origines": [
+     {
+      "end": "2023-12-31",
+      "val": 143851000.0,
+      "accn": "0000950170-24-020145",
+      "form": "10-K",
+      "filed": "2024-02-26",
+      "start": null,
+      "concept": "LiabilitiesCurrent",
+      "document": "d8d30d98c6b1f22711833af77be9e48fea7821881a2b8e3f46a3061d4698be41"
+     }
+    ],
+    "equation": ""
+   },
+   {
+    "ligne": "dette_financiere_non_courante",
+    "periode": "B2023-12-31",
+    "etat": "compte_zero",
+    "valeur": null,
+    "origines": [],
+    "equation": ""
+   },
+   {
+    "ligne": "autres_financements_portant_interet",
+    "periode": "B2023-12-31",
+    "etat": "compte_zero",
+    "valeur": null,
+    "origines": [],
+    "equation": ""
+   },
+   {
+    "ligne": "obligations_locatives_non_courantes",
+    "periode": "B2023-12-31",
+    "etat": "depose",
+    "valeur": 80575000.0,
+    "origines": [
+     {
+      "end": "2023-12-31",
+      "val": 80575000.0,
+      "accn": "0000950170-24-020145",
+      "form": "10-K",
+      "filed": "2024-02-26",
+      "start": null,
+      "concept": "OperatingLeaseLiabilityNoncurrent",
+      "document": "d8d30d98c6b1f22711833af77be9e48fea7821881a2b8e3f46a3061d4698be41"
+     }
+    ],
+    "equation": ""
+   },
+   {
+    "ligne": "autres_passifs_non_courants",
+    "periode": "B2023-12-31",
+    "etat": "par_difference",
+    "valeur": 11085000.0,
+    "origines": [],
+    "equation": "total_passif = passif_courant + dette_financiere_non_courante + autres_financements_portant_interet + obligations_locatives_non_courantes + autres_passifs_non_courants"
+   },
+   {
+    "ligne": "total_passif",
+    "periode": "B2023-12-31",
+    "etat": "depose",
+    "valeur": 235511000.0,
+    "origines": [
+     {
+      "end": "2023-12-31",
+      "val": 235511000.0,
+      "accn": "0000950170-24-020145",
+      "form": "10-K",
+      "filed": "2024-02-26",
+      "start": null,
+      "concept": "Liabilities",
+      "document": "d8d30d98c6b1f22711833af77be9e48fea7821881a2b8e3f46a3061d4698be41"
+     }
+    ],
+    "equation": ""
+   },
+   {
+    "ligne": "capitaux_propres",
+    "periode": "B2023-12-31",
+    "etat": "depose",
+    "valeur": 1826194000.0,
+    "origines": [
+     {
+      "end": "2023-12-31",
+      "val": 1826194000.0,
+      "accn": "0000950170-24-020145",
+      "form": "10-K",
+      "filed": "2024-02-26",
+      "start": null,
+      "concept": "StockholdersEquity",
+      "document": "d8d30d98c6b1f22711833af77be9e48fea7821881a2b8e3f46a3061d4698be41"
+     }
+    ],
+    "equation": ""
+   },
+   {
+    "ligne": "total_passif_et_capitaux_propres",
+    "periode": "B2023-12-31",
+    "etat": "depose",
+    "valeur": 2061705000.0,
+    "origines": [
+     {
+      "end": "2023-12-31",
+      "val": 2061705000.0,
+      "accn": "0000950170-24-020145",
+      "form": "10-K",
+      "filed": "2024-02-26",
+      "start": null,
+      "concept": "LiabilitiesAndStockholdersEquity",
+      "document": "d8d30d98c6b1f22711833af77be9e48fea7821881a2b8e3f46a3061d4698be41"
+     }
+    ],
+    "equation": ""
+   },
+   {
+    "ligne": "capital_employe",
+    "periode": "B2023-12-31",
+    "etat": "calcule",
+    "valeur": -4881000.0,
+    "origines": [],
+    "equation": "capital_employe = total_actif − tresorerie − placements_court_terme − placements_long_terme − participations_courantes − participations − droits_d_utilisation − fournisseurs − autres_passifs_courants"
+   },
+   {
+    "ligne": "capital_employe_hors_ecarts_d_acquisition",
+    "periode": "B2023-12-31",
+    "etat": "calcule",
+    "valeur": -19489000.0,
+    "origines": [],
+    "equation": "capital_employe_hors_ecarts_d_acquisition = capital_employe − ecarts_d_acquisition"
+   },
+   {
+    "ligne": "tresorerie",
+    "periode": "B2024-12-31",
+    "etat": "depose",
+    "valeur": 543064000.0,
+    "origines": [
+     {
+      "end": "2024-12-31",
+      "val": 543064000.0,
+      "accn": "0000950170-25-027736",
+      "form": "10-K",
+      "filed": "2025-02-26",
+      "start": null,
+      "concept": "CashAndCashEquivalentsAtCarryingValue",
+      "document": "d8d30d98c6b1f22711833af77be9e48fea7821881a2b8e3f46a3061d4698be41"
+     }
+    ],
+    "equation": ""
+   },
+   {
+    "ligne": "placements_court_terme",
+    "periode": "B2024-12-31",
+    "etat": "depose",
+    "valeur": 1746235000.0,
+    "origines": [
+     {
+      "end": "2024-12-31",
+      "val": 1746235000.0,
+      "accn": "0000950170-25-027736",
+      "form": "10-K",
+      "filed": "2025-02-26",
+      "start": null,
+      "concept": "MarketableSecuritiesCurrent",
+      "document": "d8d30d98c6b1f22711833af77be9e48fea7821881a2b8e3f46a3061d4698be41"
+     }
+    ],
+    "equation": ""
+   },
+   {
+    "ligne": "creances_clients",
+    "periode": "B2024-12-31",
+    "etat": "compte_zero",
+    "valeur": null,
+    "origines": [],
+    "equation": ""
+   },
+   {
+    "ligne": "stocks",
+    "periode": "B2024-12-31",
+    "etat": "compte_zero",
+    "valeur": null,
+    "origines": [],
+    "equation": ""
+   },
+   {
+    "ligne": "participations_courantes",
+    "periode": "B2024-12-31",
+    "etat": "compte_zero",
+    "valeur": null,
+    "origines": [],
+    "equation": ""
+   },
+   {
+    "ligne": "autres_actifs_courants",
+    "periode": "B2024-12-31",
+    "etat": "par_difference",
+    "valeur": 38333000.0,
+    "origines": [],
+    "equation": "actif_courant = tresorerie + placements_court_terme + participations_courantes + creances_clients + stocks + autres_actifs_courants"
+   },
+   {
+    "ligne": "actif_courant",
+    "periode": "B2024-12-31",
+    "etat": "depose",
+    "valeur": 2327632000.0,
+    "origines": [
+     {
+      "end": "2024-12-31",
+      "val": 2327632000.0,
+      "accn": "0000950170-25-027736",
+      "form": "10-K",
+      "filed": "2025-02-26",
+      "start": null,
+      "concept": "AssetsCurrent",
+      "document": "d8d30d98c6b1f22711833af77be9e48fea7821881a2b8e3f46a3061d4698be41"
+     }
+    ],
+    "equation": ""
+   },
+   {
+    "ligne": "placements_long_terme",
+    "periode": "B2024-12-31",
+    "etat": "compte_zero",
+    "valeur": null,
+    "origines": [],
+    "equation": ""
+   },
+   {
+    "ligne": "immobilisations_corporelles",
+    "periode": "B2024-12-31",
+    "etat": "depose",
+    "valeur": 24289000.0,
+    "origines": [
+     {
+      "end": "2024-12-31",
+      "val": 24289000.0,
+      "accn": "0000950170-25-027736",
+      "form": "10-K",
+      "filed": "2025-02-26",
+      "start": null,
+      "concept": "PropertyPlantAndEquipmentNet",
+      "document": "d8d30d98c6b1f22711833af77be9e48fea7821881a2b8e3f46a3061d4698be41"
+     }
+    ],
+    "equation": ""
+   },
+   {
+    "ligne": "droits_d_utilisation",
+    "periode": "B2024-12-31",
+    "etat": "depose",
+    "valeur": 117534000.0,
+    "origines": [
+     {
+      "end": "2024-12-31",
+      "val": 117534000.0,
+      "accn": "0000950170-25-027736",
+      "form": "10-K",
+      "filed": "2025-02-26",
+      "start": null,
+      "concept": "OperatingLeaseRightOfUseAsset",
+      "document": "d8d30d98c6b1f22711833af77be9e48fea7821881a2b8e3f46a3061d4698be41"
+     }
+    ],
+    "equation": ""
+   },
+   {
+    "ligne": "ecarts_d_acquisition",
+    "periode": "B2024-12-31",
+    "etat": "depose",
+    "valeur": 14608000.0,
+    "origines": [
+     {
+      "end": "2024-12-31",
+      "val": 14608000.0,
+      "accn": "0000950170-25-027736",
+      "form": "10-K",
+      "filed": "2025-02-26",
+      "start": null,
+      "concept": "Goodwill",
+      "document": "d8d30d98c6b1f22711833af77be9e48fea7821881a2b8e3f46a3061d4698be41"
+     }
+    ],
+    "equation": ""
+   },
+   {
+    "ligne": "incorporels",
+    "periode": "B2024-12-31",
+    "etat": "depose",
+    "valeur": 56670000.0,
+    "origines": [
+     {
+      "end": "2024-12-31",
+      "val": 56670000.0,
+      "accn": "0000950170-25-027736",
+      "form": "10-K",
+      "filed": "2025-02-26",
+      "start": null,
+      "concept": "IntangibleAssetsNetExcludingGoodwill",
+      "document": "d8d30d98c6b1f22711833af77be9e48fea7821881a2b8e3f46a3061d4698be41"
+     }
+    ],
+    "equation": ""
+   },
+   {
+    "ligne": "participations",
+    "periode": "B2024-12-31",
+    "etat": "compte_zero",
+    "valeur": null,
+    "origines": [],
+    "equation": ""
+   },
+   {
+    "ligne": "autres_actifs_non_courants",
+    "periode": "B2024-12-31",
+    "etat": "par_difference",
+    "valeur": 17568000.0,
+    "origines": [],
+    "equation": "total_actif = actif_courant + placements_long_terme + immobilisations_corporelles + participations + droits_d_utilisation + ecarts_d_acquisition + incorporels + autres_actifs_non_courants"
+   },
+   {
+    "ligne": "total_actif",
+    "periode": "B2024-12-31",
+    "etat": "depose",
+    "valeur": 2558301000.0,
+    "origines": [
+     {
+      "end": "2024-12-31",
+      "val": 2558301000.0,
+      "accn": "0000950170-25-027736",
+      "form": "10-K",
+      "filed": "2025-02-26",
+      "start": null,
+      "concept": "Assets",
+      "document": "d8d30d98c6b1f22711833af77be9e48fea7821881a2b8e3f46a3061d4698be41"
+     }
+    ],
+    "equation": ""
+   },
+   {
+    "ligne": "fournisseurs",
+    "periode": "B2024-12-31",
+    "etat": "depose",
+    "valeur": 54427000.0,
+    "origines": [
+     {
+      "end": "2024-12-31",
+      "val": 54427000.0,
+      "accn": "0000950170-25-027736",
+      "form": "10-K",
+      "filed": "2025-02-26",
+      "start": null,
+      "concept": "AccountsPayableCurrent",
+      "document": "d8d30d98c6b1f22711833af77be9e48fea7821881a2b8e3f46a3061d4698be41"
+     }
+    ],
+    "equation": ""
+   },
+   {
+    "ligne": "dette_financiere_courante",
+    "periode": "B2024-12-31",
+    "etat": "compte_zero",
+    "valeur": null,
+    "origines": [],
+    "equation": ""
+   },
+   {
+    "ligne": "obligations_locatives_courantes",
+    "periode": "B2024-12-31",
+    "etat": "depose",
+    "valeur": 12872000.0,
+    "origines": [
+     {
+      "end": "2024-12-31",
+      "val": 12872000.0,
+      "accn": "0000950170-25-027736",
+      "form": "10-K",
+      "filed": "2025-02-26",
+      "start": null,
+      "concept": "OperatingLeaseLiabilityCurrent",
+      "document": "d8d30d98c6b1f22711833af77be9e48fea7821881a2b8e3f46a3061d4698be41"
+     }
+    ],
+    "equation": ""
+   },
+   {
+    "ligne": "autres_passifs_courants",
+    "periode": "B2024-12-31",
+    "etat": "par_difference",
+    "valeur": 96615000.0,
+    "origines": [],
+    "equation": "passif_courant = fournisseurs + dette_financiere_courante + obligations_locatives_courantes + autres_passifs_courants"
+   },
+   {
+    "ligne": "passif_courant",
+    "periode": "B2024-12-31",
+    "etat": "depose",
+    "valeur": 163914000.0,
+    "origines": [
+     {
+      "end": "2024-12-31",
+      "val": 163914000.0,
+      "accn": "0000950170-25-027736",
+      "form": "10-K",
+      "filed": "2025-02-26",
+      "start": null,
+      "concept": "LiabilitiesCurrent",
+      "document": "d8d30d98c6b1f22711833af77be9e48fea7821881a2b8e3f46a3061d4698be41"
+     }
+    ],
+    "equation": ""
+   },
+   {
+    "ligne": "dette_financiere_non_courante",
+    "periode": "B2024-12-31",
+    "etat": "compte_zero",
+    "valeur": null,
+    "origines": [],
+    "equation": ""
+   },
+   {
+    "ligne": "autres_financements_portant_interet",
+    "periode": "B2024-12-31",
+    "etat": "depose",
+    "valeur": 0.0,
+    "origines": [
+     {
+      "end": "2024-12-31",
+      "val": 0.0,
+      "accn": "0001193125-26-071563",
+      "form": "10-K",
+      "filed": "2026-02-25",
+      "start": null,
+      "concept": "AccruedRoyaltiesCurrentAndNoncurrent",
+      "document": "d8d30d98c6b1f22711833af77be9e48fea7821881a2b8e3f46a3061d4698be41"
+     }
+    ],
+    "equation": ""
+   },
+   {
+    "ligne": "obligations_locatives_non_courantes",
+    "periode": "B2024-12-31",
+    "etat": "depose",
+    "valeur": 122971000.0,
+    "origines": [
+     {
+      "end": "2024-12-31",
+      "val": 122971000.0,
+      "accn": "0000950170-25-027736",
+      "form": "10-K",
+      "filed": "2025-02-26",
+      "start": null,
+      "concept": "OperatingLeaseLiabilityNoncurrent",
+      "document": "d8d30d98c6b1f22711833af77be9e48fea7821881a2b8e3f46a3061d4698be41"
+     }
+    ],
+    "equation": ""
+   },
+   {
+    "ligne": "autres_passifs_non_courants",
+    "periode": "B2024-12-31",
+    "etat": "par_difference",
+    "valeur": 6212000.0,
+    "origines": [],
+    "equation": "total_passif = passif_courant + dette_financiere_non_courante + autres_financements_portant_interet + obligations_locatives_non_courantes + autres_passifs_non_courants"
+   },
+   {
+    "ligne": "total_passif",
+    "periode": "B2024-12-31",
+    "etat": "depose",
+    "valeur": 293097000.0,
+    "origines": [
+     {
+      "end": "2024-12-31",
+      "val": 293097000.0,
+      "accn": "0000950170-25-027736",
+      "form": "10-K",
+      "filed": "2025-02-26",
+      "start": null,
+      "concept": "Liabilities",
+      "document": "d8d30d98c6b1f22711833af77be9e48fea7821881a2b8e3f46a3061d4698be41"
+     }
+    ],
+    "equation": ""
+   },
+   {
+    "ligne": "capitaux_propres",
+    "periode": "B2024-12-31",
+    "etat": "depose",
+    "valeur": 2265204000.0,
+    "origines": [
+     {
+      "end": "2024-12-31",
+      "val": 2265204000.0,
+      "accn": "0000950170-25-027736",
+      "form": "10-K",
+      "filed": "2025-02-26",
+      "start": null,
+      "concept": "StockholdersEquity",
+      "document": "d8d30d98c6b1f22711833af77be9e48fea7821881a2b8e3f46a3061d4698be41"
+     }
+    ],
+    "equation": ""
+   },
+   {
+    "ligne": "total_passif_et_capitaux_propres",
+    "periode": "B2024-12-31",
+    "etat": "depose",
+    "valeur": 2558301000.0,
+    "origines": [
+     {
+      "end": "2024-12-31",
+      "val": 2558301000.0,
+      "accn": "0000950170-25-027736",
+      "form": "10-K",
+      "filed": "2025-02-26",
+      "start": null,
+      "concept": "LiabilitiesAndStockholdersEquity",
+      "document": "d8d30d98c6b1f22711833af77be9e48fea7821881a2b8e3f46a3061d4698be41"
+     }
+    ],
+    "equation": ""
+   },
+   {
+    "ligne": "capital_employe",
+    "periode": "B2024-12-31",
+    "etat": "calcule",
+    "valeur": 426000.0,
+    "origines": [],
+    "equation": "capital_employe = total_actif − tresorerie − placements_court_terme − placements_long_terme − participations_courantes − participations − droits_d_utilisation − fournisseurs − autres_passifs_courants"
+   },
+   {
+    "ligne": "capital_employe_hors_ecarts_d_acquisition",
+    "periode": "B2024-12-31",
+    "etat": "calcule",
+    "valeur": -14182000.0,
+    "origines": [],
+    "equation": "capital_employe_hors_ecarts_d_acquisition = capital_employe − ecarts_d_acquisition"
+   },
+   {
+    "ligne": "tresorerie",
+    "periode": "B2025-12-31",
+    "etat": "depose",
+    "valeur": 383745000.0,
+    "origines": [
+     {
+      "end": "2025-12-31",
+      "val": 383745000.0,
+      "accn": "0001193125-26-071563",
+      "form": "10-K",
+      "filed": "2026-02-25",
+      "start": null,
+      "concept": "CashAndCashEquivalentsAtCarryingValue",
+      "document": "d8d30d98c6b1f22711833af77be9e48fea7821881a2b8e3f46a3061d4698be41"
+     }
+    ],
+    "equation": ""
+   },
+   {
+    "ligne": "placements_court_terme",
+    "periode": "B2025-12-31",
+    "etat": "depose",
+    "valeur": 1641934000.0,
+    "origines": [
+     {
+      "end": "2025-12-31",
+      "val": 1641934000.0,
+      "accn": "0001193125-26-071563",
+      "form": "10-K",
+      "filed": "2026-02-25",
+      "start": null,
+      "concept": "MarketableSecuritiesCurrent",
+      "document": "d8d30d98c6b1f22711833af77be9e48fea7821881a2b8e3f46a3061d4698be41"
+     }
+    ],
+    "equation": ""
+   },
+   {
+    "ligne": "creances_clients",
+    "periode": "B2025-12-31",
+    "etat": "depose",
+    "valeur": 0.0,
+    "origines": [
+     {
+      "end": "2025-12-31",
+      "val": 0.0,
+      "accn": "0001193125-26-447253",
+      "form": "10-Q",
+      "filed": "2026-11-04",
+      "start": null,
+      "concept": "AccountsReceivableNetCurrent",
+      "document": "d8d30d98c6b1f22711833af77be9e48fea7821881a2b8e3f46a3061d4698be41"
+     }
+    ],
+    "equation": ""
+   },
+   {
+    "ligne": "stocks",
+    "periode": "B2025-12-31",
+    "etat": "depose",
+    "valeur": 0.0,
+    "origines": [
+     {
+      "end": "2025-12-31",
+      "val": 0.0,
+      "accn": "0001193125-26-447253",
+      "form": "10-Q",
+      "filed": "2026-11-04",
+      "start": null,
+      "concept": "InventoryNet",
+      "document": "d8d30d98c6b1f22711833af77be9e48fea7821881a2b8e3f46a3061d4698be41"
+     }
+    ],
+    "equation": ""
+   },
+   {
+    "ligne": "participations_courantes",
+    "periode": "B2025-12-31",
+    "etat": "compte_zero",
+    "valeur": null,
+    "origines": [],
+    "equation": ""
+   },
+   {
+    "ligne": "autres_actifs_courants",
+    "periode": "B2025-12-31",
+    "etat": "par_difference",
+    "valeur": 49358000.0,
+    "origines": [],
+    "equation": "actif_courant = tresorerie + placements_court_terme + participations_courantes + creances_clients + stocks + autres_actifs_courants"
+   },
+   {
+    "ligne": "actif_courant",
+    "periode": "B2025-12-31",
+    "etat": "depose",
+    "valeur": 2075037000.0,
+    "origines": [
+     {
+      "end": "2025-12-31",
+      "val": 2075037000.0,
+      "accn": "0001193125-26-071563",
+      "form": "10-K",
+      "filed": "2026-02-25",
+      "start": null,
+      "concept": "AssetsCurrent",
+      "document": "d8d30d98c6b1f22711833af77be9e48fea7821881a2b8e3f46a3061d4698be41"
+     }
+    ],
+    "equation": ""
+   },
+   {
+    "ligne": "placements_long_terme",
+    "periode": "B2025-12-31",
+    "etat": "compte_zero",
+    "valeur": null,
+    "origines": [],
+    "equation": ""
+   },
+   {
+    "ligne": "immobilisations_corporelles",
+    "periode": "B2025-12-31",
+    "etat": "depose",
+    "valeur": 33194000.0,
+    "origines": [
+     {
+      "end": "2025-12-31",
+      "val": 33194000.0,
+      "accn": "0001193125-26-071563",
+      "form": "10-K",
+      "filed": "2026-02-25",
+      "start": null,
+      "concept": "PropertyPlantAndEquipmentNet",
+      "document": "d8d30d98c6b1f22711833af77be9e48fea7821881a2b8e3f46a3061d4698be41"
+     }
+    ],
+    "equation": ""
+   },
+   {
+    "ligne": "droits_d_utilisation",
+    "periode": "B2025-12-31",
+    "etat": "depose",
+    "valeur": 132084000.0,
+    "origines": [
+     {
+      "end": "2025-12-31",
+      "val": 132084000.0,
+      "accn": "0001193125-26-071563",
+      "form": "10-K",
+      "filed": "2026-02-25",
+      "start": null,
+      "concept": "OperatingLeaseRightOfUseAsset",
+      "document": "d8d30d98c6b1f22711833af77be9e48fea7821881a2b8e3f46a3061d4698be41"
+     }
+    ],
+    "equation": ""
+   },
+   {
+    "ligne": "ecarts_d_acquisition",
+    "periode": "B2025-12-31",
+    "etat": "depose",
+    "valeur": 14608000.0,
+    "origines": [
+     {
+      "end": "2025-12-31",
+      "val": 14608000.0,
+      "accn": "0001193125-26-071563",
+      "form": "10-K",
+      "filed": "2026-02-25",
+      "start": null,
+      "concept": "Goodwill",
+      "document": "d8d30d98c6b1f22711833af77be9e48fea7821881a2b8e3f46a3061d4698be41"
+     }
+    ],
+    "equation": ""
+   },
+   {
+    "ligne": "incorporels",
+    "periode": "B2025-12-31",
+    "etat": "depose",
+    "valeur": 55800000.0,
+    "origines": [
+     {
+      "end": "2025-12-31",
+      "val": 55800000.0,
+      "accn": "0001193125-26-071563",
+      "form": "10-K",
+      "filed": "2026-02-25",
+      "start": null,
+      "concept": "IntangibleAssetsNetExcludingGoodwill",
+      "document": "d8d30d98c6b1f22711833af77be9e48fea7821881a2b8e3f46a3061d4698be41"
+     }
+    ],
+    "equation": ""
+   },
+   {
+    "ligne": "participations",
+    "periode": "B2025-12-31",
+    "etat": "compte_zero",
+    "valeur": null,
+    "origines": [],
+    "equation": ""
+   },
+   {
+    "ligne": "autres_actifs_non_courants",
+    "periode": "B2025-12-31",
+    "etat": "par_difference",
+    "valeur": 43785000.0,
+    "origines": [],
+    "equation": "total_actif = actif_courant + placements_long_terme + immobilisations_corporelles + participations + droits_d_utilisation + ecarts_d_acquisition + incorporels + autres_actifs_non_courants"
+   },
+   {
+    "ligne": "total_actif",
+    "periode": "B2025-12-31",
+    "etat": "depose",
+    "valeur": 2354508000.0,
+    "origines": [
+     {
+      "end": "2025-12-31",
+      "val": 2354508000.0,
+      "accn": "0001193125-26-071563",
+      "form": "10-K",
+      "filed": "2026-02-25",
+      "start": null,
+      "concept": "Assets",
+      "document": "d8d30d98c6b1f22711833af77be9e48fea7821881a2b8e3f46a3061d4698be41"
+     }
+    ],
+    "equation": ""
+   },
+   {
+    "ligne": "fournisseurs",
+    "periode": "B2025-12-31",
+    "etat": "depose",
+    "valeur": 64616000.0,
+    "origines": [
+     {
+      "end": "2025-12-31",
+      "val": 64616000.0,
+      "accn": "0001193125-26-071563",
+      "form": "10-K",
+      "filed": "2026-02-25",
+      "start": null,
+      "concept": "AccountsPayableCurrent",
+      "document": "d8d30d98c6b1f22711833af77be9e48fea7821881a2b8e3f46a3061d4698be41"
+     }
+    ],
+    "equation": ""
+   },
+   {
+    "ligne": "dette_financiere_courante",
+    "periode": "B2025-12-31",
+    "etat": "compte_zero",
+    "valeur": null,
+    "origines": [],
+    "equation": ""
+   },
+   {
+    "ligne": "obligations_locatives_courantes",
+    "periode": "B2025-12-31",
+    "etat": "depose",
+    "valeur": 16468000.0,
+    "origines": [
+     {
+      "end": "2025-12-31",
+      "val": 16468000.0,
+      "accn": "0001193125-26-071563",
+      "form": "10-K",
+      "filed": "2026-02-25",
+      "start": null,
+      "concept": "OperatingLeaseLiabilityCurrent",
+      "document": "d8d30d98c6b1f22711833af77be9e48fea7821881a2b8e3f46a3061d4698be41"
+     }
+    ],
+    "equation": ""
+   },
+   {
+    "ligne": "autres_passifs_courants",
+    "periode": "B2025-12-31",
+    "etat": "par_difference",
+    "valeur": 209340000.0,
+    "origines": [],
+    "equation": "passif_courant = fournisseurs + dette_financiere_courante + obligations_locatives_courantes + autres_passifs_courants"
+   },
+   {
+    "ligne": "passif_courant",
+    "periode": "B2025-12-31",
+    "etat": "depose",
+    "valeur": 290424000.0,
+    "origines": [
+     {
+      "end": "2025-12-31",
+      "val": 290424000.0,
+      "accn": "0001193125-26-071563",
+      "form": "10-K",
+      "filed": "2026-02-25",
+      "start": null,
+      "concept": "LiabilitiesCurrent",
+      "document": "d8d30d98c6b1f22711833af77be9e48fea7821881a2b8e3f46a3061d4698be41"
+     }
+    ],
+    "equation": ""
+   },
+   {
+    "ligne": "dette_financiere_non_courante",
+    "periode": "B2025-12-31",
+    "etat": "depose",
+    "valeur": 0.0,
+    "origines": [
+     {
+      "end": "2025-12-31",
+      "val": 0.0,
+      "accn": "0001193125-26-335104",
+      "form": "10-Q",
+      "filed": "2026-08-05",
+      "start": null,
+      "concept": "ConvertibleLongTermNotesPayable",
+      "document": "d8d30d98c6b1f22711833af77be9e48fea7821881a2b8e3f46a3061d4698be41"
+     }
+    ],
+    "equation": ""
+   },
+   {
+    "ligne": "autres_financements_portant_interet",
+    "periode": "B2025-12-31",
+    "etat": "depose",
+    "valeur": 268446000.0,
+    "origines": [
+     {
+      "end": "2025-12-31",
+      "val": 268446000.0,
+      "accn": "0001193125-26-071563",
+      "form": "10-K",
+      "filed": "2026-02-25",
+      "start": null,
+      "concept": "AccruedRoyaltiesCurrentAndNoncurrent",
+      "document": "d8d30d98c6b1f22711833af77be9e48fea7821881a2b8e3f46a3061d4698be41"
+     }
+    ],
+    "equation": ""
+   },
+   {
+    "ligne": "obligations_locatives_non_courantes",
+    "periode": "B2025-12-31",
+    "etat": "depose",
+    "valeur": 142234000.0,
+    "origines": [
+     {
+      "end": "2025-12-31",
+      "val": 142234000.0,
+      "accn": "0001193125-26-071563",
+      "form": "10-K",
+      "filed": "2026-02-25",
+      "start": null,
+      "concept": "OperatingLeaseLiabilityNoncurrent",
+      "document": "d8d30d98c6b1f22711833af77be9e48fea7821881a2b8e3f46a3061d4698be41"
+     }
+    ],
+    "equation": ""
+   },
+   {
+    "ligne": "autres_passifs_non_courants",
+    "periode": "B2025-12-31",
+    "etat": "par_difference",
+    "valeur": 22107000.0,
+    "origines": [],
+    "equation": "total_passif = passif_courant + dette_financiere_non_courante + autres_financements_portant_interet + obligations_locatives_non_courantes + autres_passifs_non_courants"
+   },
+   {
+    "ligne": "total_passif",
+    "periode": "B2025-12-31",
+    "etat": "depose",
+    "valeur": 723211000.0,
+    "origines": [
+     {
+      "end": "2025-12-31",
+      "val": 723211000.0,
+      "accn": "0001193125-26-071563",
+      "form": "10-K",
+      "filed": "2026-02-25",
+      "start": null,
+      "concept": "Liabilities",
+      "document": "d8d30d98c6b1f22711833af77be9e48fea7821881a2b8e3f46a3061d4698be41"
+     }
+    ],
+    "equation": ""
+   },
+   {
+    "ligne": "capitaux_propres",
+    "periode": "B2025-12-31",
+    "etat": "depose",
+    "valeur": 1631297000.0,
+    "origines": [
+     {
+      "end": "2025-12-31",
+      "val": 1631297000.0,
+      "accn": "0001193125-26-071563",
+      "form": "10-K",
+      "filed": "2026-02-25",
+      "start": null,
+      "concept": "StockholdersEquity",
+      "document": "d8d30d98c6b1f22711833af77be9e48fea7821881a2b8e3f46a3061d4698be41"
+     }
+    ],
+    "equation": ""
+   },
+   {
+    "ligne": "total_passif_et_capitaux_propres",
+    "periode": "B2025-12-31",
+    "etat": "depose",
+    "valeur": 2354508000.0,
+    "origines": [
+     {
+      "end": "2025-12-31",
+      "val": 2354508000.0,
+      "accn": "0001193125-26-071563",
+      "form": "10-K",
+      "filed": "2026-02-25",
+      "start": null,
+      "concept": "LiabilitiesAndStockholdersEquity",
+      "document": "d8d30d98c6b1f22711833af77be9e48fea7821881a2b8e3f46a3061d4698be41"
+     }
+    ],
+    "equation": ""
+   },
+   {
+    "ligne": "capital_employe",
+    "periode": "B2025-12-31",
+    "etat": "calcule",
+    "valeur": -77211000.0,
+    "origines": [],
+    "equation": "capital_employe = total_actif − tresorerie − placements_court_terme − placements_long_terme − participations_courantes − participations − droits_d_utilisation − fournisseurs − autres_passifs_courants"
+   },
+   {
+    "ligne": "capital_employe_hors_ecarts_d_acquisition",
+    "periode": "B2025-12-31",
+    "etat": "calcule",
+    "valeur": -91819000.0,
+    "origines": [],
+    "equation": "capital_employe_hors_ecarts_d_acquisition = capital_employe − ecarts_d_acquisition"
+   },
+   {
+    "ligne": "tresorerie",
+    "periode": "B2026-09-30",
+    "etat": "depose",
+    "valeur": 615908000.0,
+    "origines": [
+     {
+      "end": "2026-09-30",
+      "val": 615908000.0,
+      "accn": "0001193125-26-447253",
+      "form": "10-Q",
+      "filed": "2026-11-04",
+      "start": null,
+      "concept": "CashAndCashEquivalentsAtCarryingValue",
+      "document": "d8d30d98c6b1f22711833af77be9e48fea7821881a2b8e3f46a3061d4698be41"
+     }
+    ],
+    "equation": ""
+   },
+   {
+    "ligne": "placements_court_terme",
+    "periode": "B2026-09-30",
+    "etat": "depose",
+    "valeur": 3035477000.0,
+    "origines": [
+     {
+      "end": "2026-09-30",
+      "val": 3035477000.0,
+      "accn": "0001193125-26-447253",
+      "form": "10-Q",
+      "filed": "2026-11-04",
+      "start": null,
+      "concept": "MarketableSecuritiesCurrent",
+      "document": "d8d30d98c6b1f22711833af77be9e48fea7821881a2b8e3f46a3061d4698be41"
+     }
+    ],
+    "equation": ""
+   },
+   {
+    "ligne": "creances_clients",
+    "periode": "B2026-09-30",
+    "etat": "depose",
+    "valeur": 230724000.0,
+    "origines": [
+     {
+      "end": "2026-09-30",
+      "val": 230724000.0,
+      "accn": "0001193125-26-447253",
+      "form": "10-Q",
+      "filed": "2026-11-04",
+      "start": null,
+      "concept": "AccountsReceivableNetCurrent",
+      "document": "d8d30d98c6b1f22711833af77be9e48fea7821881a2b8e3f46a3061d4698be41"
+     }
+    ],
+    "equation": ""
+   },
+   {
+    "ligne": "stocks",
+    "periode": "B2026-09-30",
+    "etat": "depose",
+    "valeur": 11018000.0,
+    "origines": [
+     {
+      "end": "2026-09-30",
+      "val": 11018000.0,
+      "accn": "0001193125-26-447253",
+      "form": "10-Q",
+      "filed": "2026-11-04",
+      "start": null,
+      "concept": "InventoryNet",
+      "document": "d8d30d98c6b1f22711833af77be9e48fea7821881a2b8e3f46a3061d4698be41"
+     }
+    ],
+    "equation": ""
+   },
+   {
+    "ligne": "participations_courantes",
+    "periode": "B2026-09-30",
+    "etat": "compte_zero",
+    "valeur": null,
+    "origines": [],
+    "equation": ""
+   },
+   {
+    "ligne": "autres_actifs_courants",
+    "periode": "B2026-09-30",
+    "etat": "par_difference",
+    "valeur": 83571000.0,
+    "origines": [],
+    "equation": "actif_courant = tresorerie + placements_court_terme + participations_courantes + creances_clients + stocks + autres_actifs_courants"
+   },
+   {
+    "ligne": "actif_courant",
+    "periode": "B2026-09-30",
+    "etat": "depose",
+    "valeur": 3976698000.0,
+    "origines": [
+     {
+      "end": "2026-09-30",
+      "val": 3976698000.0,
+      "accn": "0001193125-26-447253",
+      "form": "10-Q",
+      "filed": "2026-11-04",
+      "start": null,
+      "concept": "AssetsCurrent",
+      "document": "d8d30d98c6b1f22711833af77be9e48fea7821881a2b8e3f46a3061d4698be41"
+     }
+    ],
+    "equation": ""
+   },
+   {
+    "ligne": "placements_long_terme",
+    "periode": "B2026-09-30",
+    "etat": "compte_zero",
+    "valeur": null,
+    "origines": [],
+    "equation": ""
+   },
+   {
+    "ligne": "immobilisations_corporelles",
+    "periode": "B2026-09-30",
+    "etat": "depose",
+    "valeur": 34628000.0,
+    "origines": [
+     {
+      "end": "2026-09-30",
+      "val": 34628000.0,
+      "accn": "0001193125-26-447253",
+      "form": "10-Q",
+      "filed": "2026-11-04",
+      "start": null,
+      "concept": "PropertyPlantAndEquipmentNet",
+      "document": "d8d30d98c6b1f22711833af77be9e48fea7821881a2b8e3f46a3061d4698be41"
+     }
+    ],
+    "equation": ""
+   },
+   {
+    "ligne": "droits_d_utilisation",
+    "periode": "B2026-09-30",
+    "etat": "depose",
+    "valeur": 125395000.0,
+    "origines": [
+     {
+      "end": "2026-09-30",
+      "val": 125395000.0,
+      "accn": "0001193125-26-447253",
+      "form": "10-Q",
+      "filed": "2026-11-04",
+      "start": null,
+      "concept": "OperatingLeaseRightOfUseAsset",
+      "document": "d8d30d98c6b1f22711833af77be9e48fea7821881a2b8e3f46a3061d4698be41"
+     }
+    ],
+    "equation": ""
+   },
+   {
+    "ligne": "ecarts_d_acquisition",
+    "periode": "B2026-09-30",
+    "etat": "depose",
+    "valeur": 14608000.0,
+    "origines": [
+     {
+      "end": "2026-09-30",
+      "val": 14608000.0,
+      "accn": "0001193125-26-447253",
+      "form": "10-Q",
+      "filed": "2026-11-04",
+      "start": null,
+      "concept": "Goodwill",
+      "document": "d8d30d98c6b1f22711833af77be9e48fea7821881a2b8e3f46a3061d4698be41"
+     }
+    ],
+    "equation": ""
+   },
+   {
+    "ligne": "incorporels",
+    "periode": "B2026-09-30",
+    "etat": "depose",
+    "valeur": 55474000.0,
+    "origines": [
+     {
+      "end": "2026-09-30",
+      "val": 55474000.0,
+      "accn": "0001193125-26-447253",
+      "form": "10-Q",
+      "filed": "2026-11-04",
+      "start": null,
+      "concept": "IntangibleAssetsNetExcludingGoodwill",
+      "document": "d8d30d98c6b1f22711833af77be9e48fea7821881a2b8e3f46a3061d4698be41"
+     }
+    ],
+    "equation": ""
+   },
+   {
+    "ligne": "participations",
+    "periode": "B2026-09-30",
+    "etat": "compte_zero",
+    "valeur": null,
+    "origines": [],
+    "equation": ""
+   },
+   {
+    "ligne": "autres_actifs_non_courants",
+    "periode": "B2026-09-30",
+    "etat": "par_difference",
+    "valeur": 96711000.0,
+    "origines": [],
+    "equation": "total_actif = actif_courant + placements_long_terme + immobilisations_corporelles + participations + droits_d_utilisation + ecarts_d_acquisition + incorporels + autres_actifs_non_courants"
+   },
+   {
+    "ligne": "total_actif",
+    "periode": "B2026-09-30",
+    "etat": "depose",
+    "valeur": 4303514000.0,
+    "origines": [
+     {
+      "end": "2026-09-30",
+      "val": 4303514000.0,
+      "accn": "0001193125-26-447253",
+      "form": "10-Q",
+      "filed": "2026-11-04",
+      "start": null,
+      "concept": "Assets",
+      "document": "d8d30d98c6b1f22711833af77be9e48fea7821881a2b8e3f46a3061d4698be41"
+     }
+    ],
+    "equation": ""
+   },
+   {
+    "ligne": "fournisseurs",
+    "periode": "B2026-09-30",
+    "etat": "depose",
+    "valeur": 100656000.0,
+    "origines": [
+     {
+      "end": "2026-09-30",
+      "val": 100656000.0,
+      "accn": "0001193125-26-447253",
+      "form": "10-Q",
+      "filed": "2026-11-04",
+      "start": null,
+      "concept": "AccountsPayableCurrent",
+      "document": "d8d30d98c6b1f22711833af77be9e48fea7821881a2b8e3f46a3061d4698be41"
+     }
+    ],
+    "equation": ""
+   },
+   {
+    "ligne": "dette_financiere_courante",
+    "periode": "B2026-09-30",
+    "etat": "compte_zero",
+    "valeur": null,
+    "origines": [],
+    "equation": ""
+   },
+   {
+    "ligne": "obligations_locatives_courantes",
+    "periode": "B2026-09-30",
+    "etat": "depose",
+    "valeur": 9381000.0,
+    "origines": [
+     {
+      "end": "2026-09-30",
+      "val": 9381000.0,
+      "accn": "0001193125-26-447253",
+      "form": "10-Q",
+      "filed": "2026-11-04",
+      "start": null,
+      "concept": "OperatingLeaseLiabilityCurrent",
+      "document": "d8d30d98c6b1f22711833af77be9e48fea7821881a2b8e3f46a3061d4698be41"
+     }
+    ],
+    "equation": ""
+   },
+   {
+    "ligne": "autres_passifs_courants",
+    "periode": "B2026-09-30",
+    "etat": "par_difference",
+    "valeur": 365630000.0,
+    "origines": [],
+    "equation": "passif_courant = fournisseurs + dette_financiere_courante + obligations_locatives_courantes + autres_passifs_courants"
+   },
+   {
+    "ligne": "passif_courant",
+    "periode": "B2026-09-30",
+    "etat": "depose",
+    "valeur": 475667000.0,
+    "origines": [
+     {
+      "end": "2026-09-30",
+      "val": 475667000.0,
+      "accn": "0001193125-26-447253",
+      "form": "10-Q",
+      "filed": "2026-11-04",
+      "start": null,
+      "concept": "LiabilitiesCurrent",
+      "document": "d8d30d98c6b1f22711833af77be9e48fea7821881a2b8e3f46a3061d4698be41"
+     }
+    ],
+    "equation": ""
+   },
+   {
+    "ligne": "dette_financiere_non_courante",
+    "periode": "B2026-09-30",
+    "etat": "depose",
+    "valeur": 487880000.0,
+    "origines": [
+     {
+      "end": "2026-09-30",
+      "val": 487880000.0,
+      "accn": "0001193125-26-447253",
+      "form": "10-Q",
+      "filed": "2026-11-04",
+      "start": null,
+      "concept": "ConvertibleLongTermNotesPayable",
+      "document": "d8d30d98c6b1f22711833af77be9e48fea7821881a2b8e3f46a3061d4698be41"
+     }
+    ],
+    "equation": ""
+   },
+   {
+    "ligne": "autres_financements_portant_interet",
+    "periode": "B2026-09-30",
+    "etat": "depose",
+    "valeur": 572311000.0,
+    "origines": [
+     {
+      "end": "2026-09-30",
+      "val": 572311000.0,
+      "accn": "0001193125-26-447253",
+      "form": "10-Q",
+      "filed": "2026-11-04",
+      "start": null,
+      "concept": "AccruedRoyaltiesCurrentAndNoncurrent",
+      "document": "d8d30d98c6b1f22711833af77be9e48fea7821881a2b8e3f46a3061d4698be41"
+     }
+    ],
+    "equation": ""
+   },
+   {
+    "ligne": "obligations_locatives_non_courantes",
+    "periode": "B2026-09-30",
+    "etat": "depose",
+    "valeur": 141842000.0,
+    "origines": [
+     {
+      "end": "2026-09-30",
+      "val": 141842000.0,
+      "accn": "0001193125-26-447253",
+      "form": "10-Q",
+      "filed": "2026-11-04",
+      "start": null,
+      "concept": "OperatingLeaseLiabilityNoncurrent",
+      "document": "d8d30d98c6b1f22711833af77be9e48fea7821881a2b8e3f46a3061d4698be41"
+     }
+    ],
+    "equation": ""
+   },
+   {
+    "ligne": "autres_passifs_non_courants",
+    "periode": "B2026-09-30",
+    "etat": "par_difference",
+    "valeur": 224311000.0,
+    "origines": [],
+    "equation": "total_passif = passif_courant + dette_financiere_non_courante + autres_financements_portant_interet + obligations_locatives_non_courantes + autres_passifs_non_courants"
+   },
+   {
+    "ligne": "total_passif",
+    "periode": "B2026-09-30",
+    "etat": "depose",
+    "valeur": 1902011000.0,
+    "origines": [
+     {
+      "end": "2026-09-30",
+      "val": 1902011000.0,
+      "accn": "0001193125-26-447253",
+      "form": "10-Q",
+      "filed": "2026-11-04",
+      "start": null,
+      "concept": "Liabilities",
+      "document": "d8d30d98c6b1f22711833af77be9e48fea7821881a2b8e3f46a3061d4698be41"
+     }
+    ],
+    "equation": ""
+   },
+   {
+    "ligne": "capitaux_propres",
+    "periode": "B2026-09-30",
+    "etat": "depose",
+    "valeur": 2401503000.0,
+    "origines": [
+     {
+      "end": "2026-09-30",
+      "val": 2401503000.0,
+      "accn": "0001193125-26-447253",
+      "form": "10-Q",
+      "filed": "2026-11-04",
+      "start": null,
+      "concept": "StockholdersEquity",
+      "document": "d8d30d98c6b1f22711833af77be9e48fea7821881a2b8e3f46a3061d4698be41"
+     }
+    ],
+    "equation": ""
+   },
+   {
+    "ligne": "total_passif_et_capitaux_propres",
+    "periode": "B2026-09-30",
+    "etat": "depose",
+    "valeur": 4303514000.0,
+    "origines": [
+     {
+      "end": "2026-09-30",
+      "val": 4303514000.0,
+      "accn": "0001193125-26-447253",
+      "form": "10-Q",
+      "filed": "2026-11-04",
+      "start": null,
+      "concept": "LiabilitiesAndStockholdersEquity",
+      "document": "d8d30d98c6b1f22711833af77be9e48fea7821881a2b8e3f46a3061d4698be41"
+     }
+    ],
+    "equation": ""
+   },
+   {
+    "ligne": "capital_employe",
+    "periode": "B2026-09-30",
+    "etat": "calcule",
+    "valeur": 60448000.0,
+    "origines": [],
+    "equation": "capital_employe = total_actif − tresorerie − placements_court_terme − placements_long_terme − participations_courantes − participations − droits_d_utilisation − fournisseurs − autres_passifs_courants"
+   },
+   {
+    "ligne": "capital_employe_hors_ecarts_d_acquisition",
+    "periode": "B2026-09-30",
+    "etat": "calcule",
+    "valeur": 45840000.0,
+    "origines": [],
+    "equation": "capital_employe_hors_ecarts_d_acquisition = capital_employe − ecarts_d_acquisition"
+   }
+  ],
+  "bouclages": [
+   {
+    "equation": "variation_de_tresorerie = flux_exploitation + flux_investissement + flux_financement + effet_de_change",
+    "periode": "FY2021-12-31",
+    "statut": "ok",
+    "ecart": 0.0
+   },
+   {
+    "equation": "variation_de_tresorerie = flux_exploitation + flux_investissement + flux_financement + effet_de_change",
+    "periode": "FY2022-12-31",
+    "statut": "ok",
+    "ecart": 0.0
+   },
+   {
+    "equation": "variation_de_tresorerie = flux_exploitation + flux_investissement + flux_financement + effet_de_change",
+    "periode": "FY2023-12-31",
+    "statut": "ok",
+    "ecart": 0.0
+   },
+   {
+    "equation": "variation_de_tresorerie = flux_exploitation + flux_investissement + flux_financement + effet_de_change",
+    "periode": "FY2024-12-31",
+    "statut": "ok",
+    "ecart": 0.0
+   },
+   {
+    "equation": "variation_de_tresorerie = flux_exploitation + flux_investissement + flux_financement + effet_de_change",
+    "periode": "FY2025-12-31",
+    "statut": "ok",
+    "ecart": 0.0
+   },
+   {
+    "equation": "variation_de_tresorerie = flux_exploitation + flux_investissement + flux_financement + effet_de_change",
+    "periode": "TTM2026-09-30",
+    "statut": "ok",
+    "ecart": 0.0
+   },
+   {
+    "equation": "total_passif_et_capitaux_propres = total_passif + capitaux_propres",
+    "periode": "B2020-12-31",
+    "statut": "ok",
+    "ecart": 0.0
+   },
+   {
+    "equation": "total_actif = total_passif_et_capitaux_propres",
+    "periode": "B2020-12-31",
+    "statut": "ok",
+    "ecart": 0.0
+   },
+   {
+    "equation": "total_passif_et_capitaux_propres = total_passif + capitaux_propres",
+    "periode": "B2021-12-31",
+    "statut": "ok",
+    "ecart": 0.0
+   },
+   {
+    "equation": "total_actif = total_passif_et_capitaux_propres",
+    "periode": "B2021-12-31",
+    "statut": "ok",
+    "ecart": 0.0
+   },
+   {
+    "equation": "total_passif_et_capitaux_propres = total_passif + capitaux_propres",
+    "periode": "B2022-12-31",
+    "statut": "ok",
+    "ecart": 0.0
+   },
+   {
+    "equation": "total_actif = total_passif_et_capitaux_propres",
+    "periode": "B2022-12-31",
+    "statut": "ok",
+    "ecart": 0.0
+   },
+   {
+    "equation": "total_passif_et_capitaux_propres = total_passif + capitaux_propres",
+    "periode": "B2023-12-31",
+    "statut": "ok",
+    "ecart": 0.0
+   },
+   {
+    "equation": "total_actif = total_passif_et_capitaux_propres",
+    "periode": "B2023-12-31",
+    "statut": "ok",
+    "ecart": 0.0
+   },
+   {
+    "equation": "total_passif_et_capitaux_propres = total_passif + capitaux_propres",
+    "periode": "B2024-12-31",
+    "statut": "ok",
+    "ecart": 0.0
+   },
+   {
+    "equation": "total_actif = total_passif_et_capitaux_propres",
+    "periode": "B2024-12-31",
+    "statut": "ok",
+    "ecart": 0.0
+   },
+   {
+    "equation": "total_passif_et_capitaux_propres = total_passif + capitaux_propres",
+    "periode": "B2025-12-31",
+    "statut": "ok",
+    "ecart": 0.0
+   },
+   {
+    "equation": "total_actif = total_passif_et_capitaux_propres",
+    "periode": "B2025-12-31",
+    "statut": "ok",
+    "ecart": 0.0
+   },
+   {
+    "equation": "total_passif_et_capitaux_propres = total_passif + capitaux_propres",
+    "periode": "B2026-09-30",
+    "statut": "ok",
+    "ecart": 0.0
+   },
+   {
+    "equation": "total_actif = total_passif_et_capitaux_propres",
+    "periode": "B2026-09-30",
+    "statut": "ok",
+    "ecart": 0.0
+   }
+  ],
+  "classements": [
+   {
+    "ligne": "autres_financements_portant_interet",
+    "concepts": [
+     "AccruedRoyaltiesCurrentAndNoncurrent"
+    ],
+    "origine": "exception",
+    "motif": "Accord avec Royalty Pharma (2025) : les fonds reçus contre une part des redevances futures sont comptabilisés comme une dette (cession de revenus futurs, ASC 470-10), qui porte des intérêts non décaissés capitalisés — 24,2 M$ en 2025 (PaidInKindInterest). Convention maison : un financement qui porte intérêt est de la dette. Chez un industriel, le même concept désigne des redevances dues à un concédant : un passif d'exploitation.",
+    "piece": "https://www.sec.gov/Archives/edgar/data/1628171/000119312526071563/0001193125-26-071563-index.htm"
+   }
+  ],
+  "manques": [
+   {
+    "objet": "titres_non_lus",
+    "libelle": "titres de participation non séparés : pas de données détaillées du rapport pour ces bilans",
+    "detail": "bilans au 2020-12-31, 2021-12-31, 2022-12-31, 2023-12-31 : rien n'est séparé (capital employé plus grand, rendement plus bas) ; un ratio qui mêle ces bilans et des bilans lus n'est pas homogène",
+    "genre": "donnees_detaillees_du_rapport",
+    "periodes": [
+     "2020-12-31",
+     "2021-12-31",
+     "2022-12-31",
+     "2023-12-31"
+    ]
+   }
+  ],
+  "participations": [],
+  "ventilation": {
+   "statut": "ventilee",
+   "axes": [
+    "clients"
+   ],
+   "cellules": [
+    {
+     "axe": "activites",
+     "ligne": "chiffre_affaires",
+     "membre": "us-gaap:ProductMember",
+     "libelle": "Product revenue, net",
+     "periode": "cumul du 2025-01-01 au 2025-09-30",
+     "valeur": 0.0,
+     "origine": "publie",
+     "parent": "srt:ProductsAndServicesDomain",
+     "concept": "us-gaap:RevenueFromContractWithCustomerExcludingAssessedTax",
+     "document": "cddda5d6dc5514ef1c67935a07cea9e770cbdc565268b28ba79bdbc45363bd03",
+     "depot": "0001193125-26-447253",
+     "base": ""
+    },
+    {
+     "axe": "activites",
+     "ligne": "chiffre_affaires",
+     "membre": "us-gaap:ProductMember",
+     "libelle": "Product revenue, net",
+     "periode": "cumul du 2026-01-01 au 2026-09-30",
+     "valeur": 197559000.0,
+     "origine": "publie",
+     "parent": "srt:ProductsAndServicesDomain",
+     "concept": "us-gaap:RevenueFromContractWithCustomerExcludingAssessedTax",
+     "document": "cddda5d6dc5514ef1c67935a07cea9e770cbdc565268b28ba79bdbc45363bd03",
+     "depot": "0001193125-26-447253",
+     "base": ""
+    },
+    {
+     "axe": "clients",
+     "ligne": "__proportion__",
+     "membre": "rvmd:CustomerMember",
+     "libelle": "Customer",
+     "periode": "2026-09-30",
+     "valeur": 0.1,
+     "origine": "publie",
+     "parent": "srt:NameOfMajorCustomerDomain",
+     "concept": "us-gaap:ConcentrationRiskPercentage1",
+     "document": "cddda5d6dc5514ef1c67935a07cea9e770cbdc565268b28ba79bdbc45363bd03",
+     "depot": "0001193125-26-447253",
+     "base": "us-gaap:ConcentrationRiskByBenchmarkAxis=us-gaap:SalesRevenueNetMember,us-gaap:ConcentrationRiskByTypeAxis=us-gaap:CustomerConcentrationRiskMember"
+    },
+    {
+     "axe": "clients",
+     "ligne": "__proportion__",
+     "membre": "rvmd:CustomerOneMember",
+     "libelle": "Customer One",
+     "periode": "2026-09-30",
+     "valeur": 0.28,
+     "origine": "publie",
+     "parent": "srt:NameOfMajorCustomerDomain",
+     "concept": "us-gaap:ConcentrationRiskPercentage1",
+     "document": "cddda5d6dc5514ef1c67935a07cea9e770cbdc565268b28ba79bdbc45363bd03",
+     "depot": "0001193125-26-447253",
+     "base": "us-gaap:ConcentrationRiskByBenchmarkAxis=us-gaap:SalesRevenueNetMember,us-gaap:ConcentrationRiskByTypeAxis=us-gaap:CustomerConcentrationRiskMember"
+    },
+    {
+     "axe": "clients",
+     "ligne": "__proportion__",
+     "membre": "rvmd:CustomerOneMember",
+     "libelle": "Customer One",
+     "periode": "2026-09-30",
+     "valeur": 0.72,
+     "origine": "publie",
+     "parent": "srt:NameOfMajorCustomerDomain",
+     "concept": "us-gaap:ConcentrationRiskPercentage1",
+     "document": "cddda5d6dc5514ef1c67935a07cea9e770cbdc565268b28ba79bdbc45363bd03",
+     "depot": "0001193125-26-447253",
+     "base": "us-gaap:ConcentrationRiskByBenchmarkAxis=us-gaap:AccountsReceivableMember,us-gaap:ConcentrationRiskByTypeAxis=us-gaap:CustomerConcentrationRiskMember"
+    },
+    {
+     "axe": "clients",
+     "ligne": "__proportion__",
+     "membre": "rvmd:CustomerTwoMember",
+     "libelle": "Customer Two",
+     "periode": "2026-09-30",
+     "valeur": 0.28,
+     "origine": "publie",
+     "parent": "srt:NameOfMajorCustomerDomain",
+     "concept": "us-gaap:ConcentrationRiskPercentage1",
+     "document": "cddda5d6dc5514ef1c67935a07cea9e770cbdc565268b28ba79bdbc45363bd03",
+     "depot": "0001193125-26-447253",
+     "base": "us-gaap:ConcentrationRiskByBenchmarkAxis=us-gaap:SalesRevenueNetMember,us-gaap:ConcentrationRiskByTypeAxis=us-gaap:CustomerConcentrationRiskMember"
+    },
+    {
+     "axe": "clients",
+     "ligne": "__proportion__",
+     "membre": "rvmd:CustomerTwoMember",
+     "libelle": "Customer Two",
+     "periode": "2026-09-30",
+     "valeur": 0.28,
+     "origine": "publie",
+     "parent": "srt:NameOfMajorCustomerDomain",
+     "concept": "us-gaap:ConcentrationRiskPercentage1",
+     "document": "cddda5d6dc5514ef1c67935a07cea9e770cbdc565268b28ba79bdbc45363bd03",
+     "depot": "0001193125-26-447253",
+     "base": "us-gaap:ConcentrationRiskByBenchmarkAxis=us-gaap:AccountsReceivableMember,us-gaap:ConcentrationRiskByTypeAxis=us-gaap:CustomerConcentrationRiskMember"
+    }
+   ],
+   "decoupages": [
+    {
+     "axe": "activites",
+     "id": "d1",
+     "membres": [
+      "us-gaap:ProductMember"
+     ],
+     "motif": "premier niveau publié (hiérarchie déclarée par la société)",
+     "hors_decoupage": []
+    }
+   ],
+   "raccords": [
+    {
+     "axe": "activites",
+     "ligne": "chiffre_affaires",
+     "periode": "cumul du 2025-01-01 au 2025-09-30",
+     "niveau": "total",
+     "decoupage": "d1",
+     "statut": "boucle",
+     "total": 0.0,
+     "somme": 0.0,
+     "reste": 0.0,
+     "parent": ""
+    },
+    {
+     "axe": "activites",
+     "ligne": "chiffre_affaires",
+     "periode": "cumul du 2026-01-01 au 2026-09-30",
+     "niveau": "total",
+     "decoupage": "d1",
+     "statut": "boucle",
+     "total": 197559000.0,
+     "somme": 197559000.0,
+     "reste": 0.0,
+     "parent": ""
+    }
+   ],
+   "perimetres": [
+    {
+     "axe": "activites",
+     "ligne": "chiffre_affaires",
+     "membres_de_reference": [
+      "us-gaap:ProductMember"
+     ],
+     "decoupages_successifs": 1,
+     "transitions": [],
+     "comparable_depuis": "",
+     "exclut": [
+      "douze derniers mois de « Product revenue, net » non établis : `activites:chiffre_affaires:us-gaap:ProductMember[ttm]` : le cumul 2026-01-01 → 2026-09-30 est déposé, mais pas l'exercice clos vers le 2025-12-31 qui le précède. Les douze mois ne se reconstituent pas sans lui — et l'exercice le plus récent n'est PAS un substitut : ce serait publier une consommation de l'an passé sous le nom de douze derniers mois"
+     ],
+     "acquisitions": []
+    }
+   ],
+   "non_rattaches": [
+    {
+     "axe": "geographie",
+     "membre": "rvmd:RedwoodCityCaliforniaMember",
+     "periode": "2021-11-30",
+     "concept": "rvmd:AreaOfOfficeSpaceLeased",
+     "valeur": 41000.0,
+     "depot": "0001193125-26-071563"
+    },
+    {
+     "axe": "geographie",
+     "membre": "rvmd:RedwoodCityCaliforniaMember",
+     "periode": "2025-12-31",
+     "concept": "us-gaap:PaymentsForProceedsFromTenantAllowance",
+     "valeur": 20300000.0,
+     "depot": "0001193125-26-071563"
+    },
+    {
+     "axe": "geographie",
+     "membre": "rvmd:RedwoodCityCaliforniaMember",
+     "periode": "2026-03-31",
+     "concept": "us-gaap:PaymentsForProceedsFromTenantAllowance",
+     "valeur": 20300000.0,
+     "depot": "0001193125-26-208969"
+    },
+    {
+     "axe": "geographie",
+     "membre": "rvmd:RedwoodCityCaliforniaMember",
+     "periode": "2026-06-30",
+     "concept": "us-gaap:PaymentsForProceedsFromTenantAllowance",
+     "valeur": 20300000.0,
+     "depot": "0001193125-26-335104"
+    },
+    {
+     "axe": "geographie",
+     "membre": "rvmd:RedwoodCityCaliforniaMember",
+     "periode": "2026-09-30",
+     "concept": "us-gaap:AreaOfRealEstateProperty",
+     "valeur": 293906.0,
+     "depot": "0001193125-26-447253"
+    },
+    {
+     "axe": "geographie",
+     "membre": "rvmd:RedwoodCityCaliforniaMember",
+     "periode": "2026-09-30",
+     "concept": "us-gaap:PaymentsForProceedsFromTenantAllowance",
+     "valeur": 20300000.0,
+     "depot": "0001193125-26-447253"
+    }
+   ],
+   "acquisitions": [],
+   "sous_details": 26,
+   "conflits": [],
+   "refus": [],
+   "rapports": [
+    [
+     "0001193125-26-071563",
+     "",
+     "2026-02-25"
+    ],
+    [
+     "0001193125-26-208969",
+     "",
+     "2026-05-06"
+    ],
+    [
+     "0001193125-26-335104",
+     "",
+     "2026-08-05"
+    ],
+    [
+     "0001193125-26-447253",
+     "",
+     "2026-11-04"
+    ]
+   ]
+  },
+  "version_gabarit": "2.0.0",
+  "version_referentiel": "1.4.0",
+  "version_contrat": "2.5.1"
+ }
+}

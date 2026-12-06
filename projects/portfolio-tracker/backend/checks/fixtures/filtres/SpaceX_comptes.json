@@ -1,0 +1,1103 @@
+{
+ "_origine": "route /v2/emetteurs/SpaceX/comptes, production, 2026-12-06 (version classée qui fait foi)",
+ "etabli_le": "2026-12-05",
+ "comptes": {
+  "emetteur": "SpaceX",
+  "etat": "reconstitues",
+  "famille": {
+   "id": "generaliste",
+   "libelle": "Généraliste (industrie, services, technologie, santé)",
+   "a_un_gabarit": true,
+   "auteur": "systeme",
+   "motif": "aucun indice de famille particulière atteint au dernier bilan (bancaire 0% < 20%, assurance 0% < 20%)",
+   "indices": [
+    [
+     "bancaire",
+     0.0,
+     0.2
+    ],
+    [
+     "assurance",
+     0.0,
+     0.2
+    ]
+   ],
+   "recoupement": "pas de code d'activité du registre : aucun recoupement"
+  },
+  "document": "286ce06020ae7184141be501b7106afaefae456380f804d56d1ff6466eb5a89a",
+  "periodes": [
+   {
+    "id": "B2026-09-30",
+    "nature": "dernier_bilan",
+    "cadrage": "instant",
+    "fin": "2026-09-30",
+    "libelle": "Dernier bilan au 2026-09-30"
+   }
+  ],
+  "cases": [
+   {
+    "ligne": "tresorerie",
+    "periode": "B2026-09-30",
+    "etat": "depose",
+    "valeur": 51294000000.0,
+    "origines": [
+     {
+      "end": "2026-09-30",
+      "val": 51294000000.0,
+      "accn": "0001628280-26-066880",
+      "form": "10-Q",
+      "filed": "2026-10-22",
+      "start": null,
+      "concept": "CashAndCashEquivalentsAtCarryingValue",
+      "document": "286ce06020ae7184141be501b7106afaefae456380f804d56d1ff6466eb5a89a"
+     }
+    ],
+    "equation": ""
+   },
+   {
+    "ligne": "placements_court_terme",
+    "periode": "B2026-09-30",
+    "etat": "depose",
+    "valeur": 38561000000.0,
+    "origines": [
+     {
+      "end": "2026-09-30",
+      "val": 38561000000.0,
+      "accn": "0001628280-26-066880",
+      "form": "10-Q",
+      "filed": "2026-10-22",
+      "start": null,
+      "concept": "MarketableSecuritiesCurrent",
+      "document": "286ce06020ae7184141be501b7106afaefae456380f804d56d1ff6466eb5a89a"
+     }
+    ],
+    "equation": ""
+   },
+   {
+    "ligne": "creances_clients",
+    "periode": "B2026-09-30",
+    "etat": "depose",
+    "valeur": 4772000000.0,
+    "origines": [
+     {
+      "end": "2026-09-30",
+      "val": 4772000000.0,
+      "accn": "0001628280-26-066880",
+      "form": "10-Q",
+      "filed": "2026-10-22",
+      "start": null,
+      "concept": "AccountsReceivableNetCurrent",
+      "document": "286ce06020ae7184141be501b7106afaefae456380f804d56d1ff6466eb5a89a"
+     }
+    ],
+    "equation": ""
+   },
+   {
+    "ligne": "stocks",
+    "periode": "B2026-09-30",
+    "etat": "depose",
+    "valeur": 2891000000.0,
+    "origines": [
+     {
+      "end": "2026-09-30",
+      "val": 2891000000.0,
+      "accn": "0001628280-26-066880",
+      "form": "10-Q",
+      "filed": "2026-10-22",
+      "start": null,
+      "concept": "InventoryNet",
+      "document": "286ce06020ae7184141be501b7106afaefae456380f804d56d1ff6466eb5a89a"
+     }
+    ],
+    "equation": ""
+   },
+   {
+    "ligne": "participations_courantes",
+    "periode": "B2026-09-30",
+    "etat": "compte_zero",
+    "valeur": null,
+    "origines": [],
+    "equation": ""
+   },
+   {
+    "ligne": "autres_actifs_courants",
+    "periode": "B2026-09-30",
+    "etat": "par_difference",
+    "valeur": 3457000000.0,
+    "origines": [],
+    "equation": "actif_courant = tresorerie + placements_court_terme + participations_courantes + creances_clients + stocks + autres_actifs_courants"
+   },
+   {
+    "ligne": "actif_courant",
+    "periode": "B2026-09-30",
+    "etat": "depose",
+    "valeur": 100975000000.0,
+    "origines": [
+     {
+      "end": "2026-09-30",
+      "val": 100975000000.0,
+      "accn": "0001628280-26-066880",
+      "form": "10-Q",
+      "filed": "2026-10-22",
+      "start": null,
+      "concept": "AssetsCurrent",
+      "document": "286ce06020ae7184141be501b7106afaefae456380f804d56d1ff6466eb5a89a"
+     }
+    ],
+    "equation": ""
+   },
+   {
+    "ligne": "placements_long_terme",
+    "periode": "B2026-09-30",
+    "etat": "compte_zero",
+    "valeur": null,
+    "origines": [],
+    "equation": ""
+   },
+   {
+    "ligne": "immobilisations_corporelles",
+    "periode": "B2026-09-30",
+    "etat": "depose",
+    "valeur": 89483000000.0,
+    "origines": [
+     {
+      "end": "2026-09-30",
+      "val": 89483000000.0,
+      "accn": "0001628280-26-066880",
+      "form": "10-Q",
+      "filed": "2026-10-22",
+      "start": null,
+      "concept": "PropertyPlantAndEquipmentNet",
+      "document": "286ce06020ae7184141be501b7106afaefae456380f804d56d1ff6466eb5a89a"
+     }
+    ],
+    "equation": ""
+   },
+   {
+    "ligne": "droits_d_utilisation",
+    "periode": "B2026-09-30",
+    "etat": "compte_zero",
+    "valeur": null,
+    "origines": [],
+    "equation": ""
+   },
+   {
+    "ligne": "ecarts_d_acquisition",
+    "periode": "B2026-09-30",
+    "etat": "depose",
+    "valeur": 48423000000.0,
+    "origines": [
+     {
+      "end": "2026-09-30",
+      "val": 48423000000.0,
+      "accn": "0001628280-26-066880",
+      "form": "10-Q",
+      "filed": "2026-10-22",
+      "start": null,
+      "concept": "Goodwill",
+      "document": "286ce06020ae7184141be501b7106afaefae456380f804d56d1ff6466eb5a89a"
+     }
+    ],
+    "equation": ""
+   },
+   {
+    "ligne": "incorporels",
+    "periode": "B2026-09-30",
+    "etat": "depose",
+    "valeur": 6354000000.0,
+    "origines": [
+     {
+      "end": "2026-09-30",
+      "val": 6354000000.0,
+      "accn": "0001628280-26-066880",
+      "form": "10-Q",
+      "filed": "2026-10-22",
+      "start": null,
+      "concept": "IntangibleAssetsNetExcludingGoodwill",
+      "document": "286ce06020ae7184141be501b7106afaefae456380f804d56d1ff6466eb5a89a"
+     }
+    ],
+    "equation": ""
+   },
+   {
+    "ligne": "participations",
+    "periode": "B2026-09-30",
+    "etat": "compte_zero",
+    "valeur": null,
+    "origines": [],
+    "equation": ""
+   },
+   {
+    "ligne": "autres_actifs_non_courants",
+    "periode": "B2026-09-30",
+    "etat": "par_difference",
+    "valeur": 8810000000.0,
+    "origines": [],
+    "equation": "total_actif = actif_courant + placements_long_terme + immobilisations_corporelles + participations + droits_d_utilisation + ecarts_d_acquisition + incorporels + autres_actifs_non_courants"
+   },
+   {
+    "ligne": "total_actif",
+    "periode": "B2026-09-30",
+    "etat": "depose",
+    "valeur": 254045000000.0,
+    "origines": [
+     {
+      "end": "2026-09-30",
+      "val": 254045000000.0,
+      "accn": "0001628280-26-066880",
+      "form": "10-Q",
+      "filed": "2026-10-22",
+      "start": null,
+      "concept": "Assets",
+      "document": "286ce06020ae7184141be501b7106afaefae456380f804d56d1ff6466eb5a89a"
+     }
+    ],
+    "equation": ""
+   },
+   {
+    "ligne": "fournisseurs",
+    "periode": "B2026-09-30",
+    "etat": "depose",
+    "valeur": 13259000000.0,
+    "origines": [
+     {
+      "end": "2026-09-30",
+      "val": 13259000000.0,
+      "accn": "0001628280-26-066880",
+      "form": "10-Q",
+      "filed": "2026-10-22",
+      "start": null,
+      "concept": "AccountsPayableCurrent",
+      "document": "286ce06020ae7184141be501b7106afaefae456380f804d56d1ff6466eb5a89a"
+     }
+    ],
+    "equation": ""
+   },
+   {
+    "ligne": "dette_financiere_courante",
+    "periode": "B2026-09-30",
+    "etat": "compte_zero",
+    "valeur": null,
+    "origines": [],
+    "equation": ""
+   },
+   {
+    "ligne": "obligations_locatives_courantes",
+    "periode": "B2026-09-30",
+    "etat": "depose",
+    "valeur": 374000000.0,
+    "origines": [
+     {
+      "end": "2026-09-30",
+      "val": 374000000.0,
+      "accn": "0001628280-26-066880",
+      "form": "10-Q",
+      "filed": "2026-10-22",
+      "start": null,
+      "concept": "OperatingLeaseLiabilityCurrent",
+      "document": "286ce06020ae7184141be501b7106afaefae456380f804d56d1ff6466eb5a89a"
+     }
+    ],
+    "equation": ""
+   },
+   {
+    "ligne": "autres_passifs_courants",
+    "periode": "B2026-09-30",
+    "etat": "par_difference",
+    "valeur": 19105000000.0,
+    "origines": [],
+    "equation": "passif_courant = fournisseurs + dette_financiere_courante + obligations_locatives_courantes + autres_passifs_courants"
+   },
+   {
+    "ligne": "passif_courant",
+    "periode": "B2026-09-30",
+    "etat": "depose",
+    "valeur": 32738000000.0,
+    "origines": [
+     {
+      "end": "2026-09-30",
+      "val": 32738000000.0,
+      "accn": "0001628280-26-066880",
+      "form": "10-Q",
+      "filed": "2026-10-22",
+      "start": null,
+      "concept": "LiabilitiesCurrent",
+      "document": "286ce06020ae7184141be501b7106afaefae456380f804d56d1ff6466eb5a89a"
+     }
+    ],
+    "equation": ""
+   },
+   {
+    "ligne": "dette_financiere_non_courante",
+    "periode": "B2026-09-30",
+    "etat": "compte_zero",
+    "valeur": null,
+    "origines": [],
+    "equation": ""
+   },
+   {
+    "ligne": "autres_financements_portant_interet",
+    "periode": "B2026-09-30",
+    "etat": "compte_zero",
+    "valeur": null,
+    "origines": [],
+    "equation": ""
+   },
+   {
+    "ligne": "obligations_locatives_non_courantes",
+    "periode": "B2026-09-30",
+    "etat": "compte_zero",
+    "valeur": null,
+    "origines": [],
+    "equation": ""
+   },
+   {
+    "ligne": "autres_passifs_non_courants",
+    "periode": "B2026-09-30",
+    "etat": "par_difference",
+    "valeur": 44539000000.0,
+    "origines": [],
+    "equation": "total_passif = passif_courant + dette_financiere_non_courante + autres_financements_portant_interet + obligations_locatives_non_courantes + autres_passifs_non_courants"
+   },
+   {
+    "ligne": "total_passif",
+    "periode": "B2026-09-30",
+    "etat": "depose",
+    "valeur": 77277000000.0,
+    "origines": [
+     {
+      "end": "2026-09-30",
+      "val": 77277000000.0,
+      "accn": "0001628280-26-066880",
+      "form": "10-Q",
+      "filed": "2026-10-22",
+      "start": null,
+      "concept": "Liabilities",
+      "document": "286ce06020ae7184141be501b7106afaefae456380f804d56d1ff6466eb5a89a"
+     }
+    ],
+    "equation": ""
+   },
+   {
+    "ligne": "capitaux_propres",
+    "periode": "B2026-09-30",
+    "etat": "depose",
+    "valeur": 176768000000.0,
+    "origines": [
+     {
+      "end": "2026-09-30",
+      "val": 176768000000.0,
+      "accn": "0001628280-26-066880",
+      "form": "10-Q",
+      "filed": "2026-10-22",
+      "start": null,
+      "concept": "StockholdersEquity",
+      "document": "286ce06020ae7184141be501b7106afaefae456380f804d56d1ff6466eb5a89a"
+     }
+    ],
+    "equation": ""
+   },
+   {
+    "ligne": "total_passif_et_capitaux_propres",
+    "periode": "B2026-09-30",
+    "etat": "depose",
+    "valeur": 254045000000.0,
+    "origines": [
+     {
+      "end": "2026-09-30",
+      "val": 254045000000.0,
+      "accn": "0001628280-26-066880",
+      "form": "10-Q",
+      "filed": "2026-10-22",
+      "start": null,
+      "concept": "LiabilitiesAndStockholdersEquity",
+      "document": "286ce06020ae7184141be501b7106afaefae456380f804d56d1ff6466eb5a89a"
+     }
+    ],
+    "equation": ""
+   },
+   {
+    "ligne": "capital_employe",
+    "periode": "B2026-09-30",
+    "etat": "calcule",
+    "valeur": 131826000000.0,
+    "origines": [],
+    "equation": "capital_employe = total_actif − tresorerie − placements_court_terme − placements_long_terme − participations_courantes − participations − droits_d_utilisation − fournisseurs − autres_passifs_courants"
+   },
+   {
+    "ligne": "capital_employe_hors_ecarts_d_acquisition",
+    "periode": "B2026-09-30",
+    "etat": "calcule",
+    "valeur": 83403000000.0,
+    "origines": [],
+    "equation": "capital_employe_hors_ecarts_d_acquisition = capital_employe − ecarts_d_acquisition"
+   }
+  ],
+  "bouclages": [
+   {
+    "equation": "total_passif_et_capitaux_propres = total_passif + capitaux_propres",
+    "periode": "B2026-09-30",
+    "statut": "ok",
+    "ecart": 0.0
+   },
+   {
+    "equation": "total_actif = total_passif_et_capitaux_propres",
+    "periode": "B2026-09-30",
+    "statut": "ok",
+    "ecart": 0.0
+   }
+  ],
+  "classements": [],
+  "manques": [
+   {
+    "objet": "sans_exercice",
+    "libelle": "comptes annuels : aucune donnée structurée, comptes publiés en texte à ressaisir",
+    "detail": "aucun exercice annuel du résultat net n'est déposé : pas de socle sans exercice",
+    "genre": "",
+    "periodes": []
+   },
+   {
+    "objet": "titres_non_localises",
+    "libelle": "titres de participation dont l'emplacement au bilan n'a pas pu être lu ou séparé",
+    "detail": "2026-09-30 : 653 M — EquityMethodInvestments : 653 M déclarés sans emplacement au bilan, que les relevés n'expliquent pas : à vérifier ; rien n'est séparé (le côté prudent)",
+    "genre": "",
+    "periodes": []
+   }
+  ],
+  "participations": [
+   {
+    "instant": "2026-09-30",
+    "ligne_du_bilan": "",
+    "montant": 653000000.0,
+    "decision": "non_rapproche",
+    "vers": "",
+    "motif": "EquityMethodInvestments : 653 M déclarés sans emplacement au bilan, que les relevés n'expliquent pas : à vérifier ; rien n'est séparé (le côté prudent)",
+    "faits": [
+     {
+      "end": "2026-09-30",
+      "val": 653000000.0,
+      "axes": [],
+      "concept": "EquityMethodInvestments"
+     }
+    ],
+    "document": "ff4334cd6efb2f2a6315b786ccba42505287a5dec331b52c1b89c001941d7624",
+    "depot": "0001628280-26-066880"
+   }
+  ],
+  "ventilation": {
+   "statut": "ventilee",
+   "axes": [
+    "activites",
+    "clients",
+    "secteurs"
+   ],
+   "cellules": [
+    {
+     "axe": "clients",
+     "ligne": "__proportion__",
+     "membre": "spcx:CustomerAMember",
+     "libelle": "Customer A",
+     "periode": "2025-09-30",
+     "valeur": 0.216,
+     "origine": "publie",
+     "parent": "srt:NameOfMajorCustomerDomain",
+     "concept": "us-gaap:ConcentrationRiskPercentage1",
+     "document": "ff4334cd6efb2f2a6315b786ccba42505287a5dec331b52c1b89c001941d7624",
+     "depot": "0001628280-26-066880",
+     "base": "us-gaap:ConcentrationRiskByBenchmarkAxis=us-gaap:RevenueFromContractWithCustomerMember,us-gaap:ConcentrationRiskByTypeAxis=us-gaap:CustomerConcentrationRiskMember"
+    },
+    {
+     "axe": "clients",
+     "ligne": "__proportion__",
+     "membre": "spcx:CustomerAMember",
+     "libelle": "Customer A",
+     "periode": "2026-09-30",
+     "valeur": 0.173,
+     "origine": "publie",
+     "parent": "srt:NameOfMajorCustomerDomain",
+     "concept": "us-gaap:ConcentrationRiskPercentage1",
+     "document": "ff4334cd6efb2f2a6315b786ccba42505287a5dec331b52c1b89c001941d7624",
+     "depot": "0001628280-26-066880",
+     "base": "us-gaap:ConcentrationRiskByBenchmarkAxis=us-gaap:RevenueFromContractWithCustomerMember,us-gaap:ConcentrationRiskByTypeAxis=us-gaap:CustomerConcentrationRiskMember"
+    },
+    {
+     "axe": "clients",
+     "ligne": "__proportion__",
+     "membre": "spcx:CustomerBMember",
+     "libelle": "Customer B",
+     "periode": "2026-09-30",
+     "valeur": 0.242,
+     "origine": "publie",
+     "parent": "srt:NameOfMajorCustomerDomain",
+     "concept": "us-gaap:ConcentrationRiskPercentage1",
+     "document": "ff4334cd6efb2f2a6315b786ccba42505287a5dec331b52c1b89c001941d7624",
+     "depot": "0001628280-26-066880",
+     "base": "us-gaap:ConcentrationRiskByBenchmarkAxis=us-gaap:RevenueFromContractWithCustomerMember,us-gaap:ConcentrationRiskByTypeAxis=us-gaap:CustomerConcentrationRiskMember"
+    },
+    {
+     "axe": "clients",
+     "ligne": "__proportion__",
+     "membre": "spcx:OneCustomerMember",
+     "libelle": "One Customer",
+     "periode": "2026-09-30",
+     "valeur": 0.277,
+     "origine": "publie",
+     "parent": "srt:NameOfMajorCustomerDomain",
+     "concept": "us-gaap:ConcentrationRiskPercentage1",
+     "document": "ff4334cd6efb2f2a6315b786ccba42505287a5dec331b52c1b89c001941d7624",
+     "depot": "0001628280-26-066880",
+     "base": "us-gaap:ConcentrationRiskByBenchmarkAxis=us-gaap:AccountsReceivableMember,us-gaap:ConcentrationRiskByTypeAxis=us-gaap:CustomerConcentrationRiskMember"
+    },
+    {
+     "axe": "secteurs",
+     "ligne": "ecarts_d_acquisition",
+     "membre": "spcx:ConnectivityMember",
+     "libelle": "Connectivity",
+     "periode": "B2026-09-30",
+     "valeur": 515000000.0,
+     "origine": "publie",
+     "parent": "us-gaap:SegmentDomain",
+     "concept": "us-gaap:Goodwill",
+     "document": "ff4334cd6efb2f2a6315b786ccba42505287a5dec331b52c1b89c001941d7624",
+     "depot": "0001628280-26-066880",
+     "base": ""
+    },
+    {
+     "axe": "secteurs",
+     "ligne": "ecarts_d_acquisition",
+     "membre": "spcx:SIMember",
+     "libelle": "SI",
+     "periode": "B2026-09-30",
+     "valeur": 47908000000.0,
+     "origine": "publie",
+     "parent": "us-gaap:SegmentDomain",
+     "concept": "us-gaap:Goodwill",
+     "document": "ff4334cd6efb2f2a6315b786ccba42505287a5dec331b52c1b89c001941d7624",
+     "depot": "0001628280-26-066880",
+     "base": ""
+    }
+   ],
+   "decoupages": [
+    {
+     "axe": "secteurs",
+     "id": "d1",
+     "membres": [
+      "spcx:ConnectivityMember",
+      "spcx:SIMember"
+     ],
+     "motif": "premier niveau publié (hiérarchie déclarée par la société)",
+     "hors_decoupage": []
+    }
+   ],
+   "raccords": [
+    {
+     "axe": "secteurs",
+     "ligne": "ecarts_d_acquisition",
+     "periode": "B2026-09-30",
+     "niveau": "total",
+     "decoupage": "d1",
+     "statut": "boucle",
+     "total": 48423000000.0,
+     "somme": 48423000000.0,
+     "reste": 0.0,
+     "parent": ""
+    }
+   ],
+   "perimetres": [
+    {
+     "axe": "secteurs",
+     "ligne": "ecarts_d_acquisition",
+     "membres_de_reference": [
+      "spcx:ConnectivityMember",
+      "spcx:SIMember"
+     ],
+     "decoupages_successifs": 1,
+     "transitions": [],
+     "comparable_depuis": "",
+     "exclut": [],
+     "acquisitions": []
+    }
+   ],
+   "non_rattaches": [
+    {
+     "axe": "clients",
+     "membre": "spcx:CustomerAMember",
+     "periode": "2026-09-30",
+     "concept": "spcx:ConcentrationRiskNumberOfSegments",
+     "valeur": 3.0,
+     "depot": "0001628280-26-066880"
+    },
+    {
+     "axe": "clients",
+     "membre": "spcx:CustomerAMember",
+     "periode": "2025-09-30",
+     "concept": "spcx:ConcentrationRiskNumberOfSegments",
+     "valeur": 3.0,
+     "depot": "0001628280-26-066880"
+    },
+    {
+     "axe": "clients",
+     "membre": "spcx:CustomerAMember",
+     "periode": "2026-09-30",
+     "concept": "spcx:ConcentrationRiskNumberOfSegments",
+     "valeur": 3.0,
+     "depot": "0001628280-26-066880"
+    },
+    {
+     "axe": "clients",
+     "membre": "spcx:CustomerAMember",
+     "periode": "2025-09-30",
+     "concept": "spcx:ConcentrationRiskNumberOfSegments",
+     "valeur": 3.0,
+     "depot": "0001628280-26-066880"
+    },
+    {
+     "axe": "secteurs",
+     "membre": "spcx:SpaceMember",
+     "periode": "2026-09-30",
+     "concept": "us-gaap:RestructuringCharges",
+     "valeur": 0.0,
+     "depot": "0001628280-26-066880"
+    },
+    {
+     "axe": "secteurs",
+     "membre": "spcx:ConnectivityMember",
+     "periode": "2026-09-30",
+     "concept": "us-gaap:RestructuringCharges",
+     "valeur": 0.0,
+     "depot": "0001628280-26-066880"
+    },
+    {
+     "axe": "secteurs",
+     "membre": "spcx:SIMember",
+     "periode": "2026-09-30",
+     "concept": "us-gaap:RestructuringCharges",
+     "valeur": 3000000.0,
+     "depot": "0001628280-26-066880"
+    },
+    {
+     "axe": "secteurs",
+     "membre": "spcx:SpaceMember",
+     "periode": "2026-09-30",
+     "concept": "us-gaap:CostsAndExpenses",
+     "valeur": 1774000000.0,
+     "depot": "0001628280-26-066880"
+    },
+    {
+     "axe": "secteurs",
+     "membre": "spcx:ConnectivityMember",
+     "periode": "2026-09-30",
+     "concept": "us-gaap:CostsAndExpenses",
+     "valeur": 2881000000.0,
+     "depot": "0001628280-26-066880"
+    },
+    {
+     "axe": "secteurs",
+     "membre": "spcx:SIMember",
+     "periode": "2026-09-30",
+     "concept": "us-gaap:CostsAndExpenses",
+     "valeur": 7129000000.0,
+     "depot": "0001628280-26-066880"
+    },
+    {
+     "axe": "secteurs",
+     "membre": "spcx:SpaceMember",
+     "periode": "2026-09-30",
+     "concept": "spcx:ShareBasedPaymentArrangementExpenseExcludingAcquisitionEquityAwards",
+     "valeur": 179000000.0,
+     "depot": "0001628280-26-066880"
+    },
+    {
+     "axe": "secteurs",
+     "membre": "spcx:ConnectivityMember",
+     "periode": "2026-09-30",
+     "concept": "spcx:ShareBasedPaymentArrangementExpenseExcludingAcquisitionEquityAwards",
+     "valeur": 146000000.0,
+     "depot": "0001628280-26-066880"
+    },
+    {
+     "axe": "secteurs",
+     "membre": "spcx:SIMember",
+     "periode": "2026-09-30",
+     "concept": "spcx:ShareBasedPaymentArrangementExpenseExcludingAcquisitionEquityAwards",
+     "valeur": 821000000.0,
+     "depot": "0001628280-26-066880"
+    },
+    {
+     "axe": "secteurs",
+     "membre": "spcx:SpaceMember",
+     "periode": "2026-09-30",
+     "concept": "spcx:ShareBasedPaymentArrangementExpenseAcquisitionEquityAwards",
+     "valeur": 0.0,
+     "depot": "0001628280-26-066880"
+    },
+    {
+     "axe": "secteurs",
+     "membre": "spcx:ConnectivityMember",
+     "periode": "2026-09-30",
+     "concept": "spcx:ShareBasedPaymentArrangementExpenseAcquisitionEquityAwards",
+     "valeur": 0.0,
+     "depot": "0001628280-26-066880"
+    },
+    {
+     "axe": "secteurs",
+     "membre": "spcx:SIMember",
+     "periode": "2026-09-30",
+     "concept": "spcx:ShareBasedPaymentArrangementExpenseAcquisitionEquityAwards",
+     "valeur": 1217000000.0,
+     "depot": "0001628280-26-066880"
+    },
+    {
+     "axe": "secteurs",
+     "membre": "spcx:SpaceMember",
+     "periode": "2026-09-30",
+     "concept": "us-gaap:SegmentExpenditureAdditionToLongLivedAssets",
+     "valeur": 1606000000.0,
+     "depot": "0001628280-26-066880"
+    },
+    {
+     "axe": "secteurs",
+     "membre": "spcx:ConnectivityMember",
+     "periode": "2026-09-30",
+     "concept": "us-gaap:SegmentExpenditureAdditionToLongLivedAssets",
+     "valeur": 1543000000.0,
+     "depot": "0001628280-26-066880"
+    },
+    {
+     "axe": "secteurs",
+     "membre": "spcx:SIMember",
+     "periode": "2026-09-30",
+     "concept": "us-gaap:SegmentExpenditureAdditionToLongLivedAssets",
+     "valeur": 16444000000.0,
+     "depot": "0001628280-26-066880"
+    },
+    {
+     "axe": "secteurs",
+     "membre": "spcx:SpaceMember",
+     "periode": "2026-09-30",
+     "concept": "us-gaap:RestructuringCharges",
+     "valeur": 0.0,
+     "depot": "0001628280-26-066880"
+    },
+    {
+     "axe": "secteurs",
+     "membre": "spcx:ConnectivityMember",
+     "periode": "2026-09-30",
+     "concept": "us-gaap:RestructuringCharges",
+     "valeur": 0.0,
+     "depot": "0001628280-26-066880"
+    },
+    {
+     "axe": "secteurs",
+     "membre": "spcx:SIMember",
+     "periode": "2026-09-30",
+     "concept": "us-gaap:RestructuringCharges",
+     "valeur": -6000000.0,
+     "depot": "0001628280-26-066880"
+    },
+    {
+     "axe": "secteurs",
+     "membre": "spcx:SpaceMember",
+     "periode": "2026-09-30",
+     "concept": "us-gaap:CostsAndExpenses",
+     "valeur": 4559000000.0,
+     "depot": "0001628280-26-066880"
+    },
+    {
+     "axe": "secteurs",
+     "membre": "spcx:ConnectivityMember",
+     "periode": "2026-09-30",
+     "concept": "us-gaap:CostsAndExpenses",
+     "valeur": 7585000000.0,
+     "depot": "0001628280-26-066880"
+    },
+    {
+     "axe": "secteurs",
+     "membre": "spcx:SIMember",
+     "periode": "2026-09-30",
+     "concept": "us-gaap:CostsAndExpenses",
+     "valeur": 14234000000.0,
+     "depot": "0001628280-26-066880"
+    },
+    {
+     "axe": "secteurs",
+     "membre": "spcx:SpaceMember",
+     "periode": "2026-09-30",
+     "concept": "spcx:ShareBasedPaymentArrangementExpenseExcludingAcquisitionEquityAwards",
+     "valeur": 503000000.0,
+     "depot": "0001628280-26-066880"
+    },
+    {
+     "axe": "secteurs",
+     "membre": "spcx:ConnectivityMember",
+     "periode": "2026-09-30",
+     "concept": "spcx:ShareBasedPaymentArrangementExpenseExcludingAcquisitionEquityAwards",
+     "valeur": 398000000.0,
+     "depot": "0001628280-26-066880"
+    },
+    {
+     "axe": "secteurs",
+     "membre": "spcx:SIMember",
+     "periode": "2026-09-30",
+     "concept": "spcx:ShareBasedPaymentArrangementExpenseExcludingAcquisitionEquityAwards",
+     "valeur": 1715000000.0,
+     "depot": "0001628280-26-066880"
+    },
+    {
+     "axe": "secteurs",
+     "membre": "spcx:SpaceMember",
+     "periode": "2026-09-30",
+     "concept": "spcx:ShareBasedPaymentArrangementExpenseAcquisitionEquityAwards",
+     "valeur": 0.0,
+     "depot": "0001628280-26-066880"
+    },
+    {
+     "axe": "secteurs",
+     "membre": "spcx:ConnectivityMember",
+     "periode": "2026-09-30",
+     "concept": "spcx:ShareBasedPaymentArrangementExpenseAcquisitionEquityAwards",
+     "valeur": 0.0,
+     "depot": "0001628280-26-066880"
+    },
+    {
+     "axe": "secteurs",
+     "membre": "spcx:SIMember",
+     "periode": "2026-09-30",
+     "concept": "spcx:ShareBasedPaymentArrangementExpenseAcquisitionEquityAwards",
+     "valeur": 1217000000.0,
+     "depot": "0001628280-26-066880"
+    },
+    {
+     "axe": "secteurs",
+     "membre": "spcx:SpaceMember",
+     "periode": "2026-09-30",
+     "concept": "us-gaap:SegmentExpenditureAdditionToLongLivedAssets",
+     "valeur": 3832000000.0,
+     "depot": "0001628280-26-066880"
+    },
+    {
+     "axe": "secteurs",
+     "membre": "spcx:ConnectivityMember",
+     "periode": "2026-09-30",
+     "concept": "us-gaap:SegmentExpenditureAdditionToLongLivedAssets",
+     "valeur": 4242000000.0,
+     "depot": "0001628280-26-066880"
+    },
+    {
+     "axe": "secteurs",
+     "membre": "spcx:SIMember",
+     "periode": "2026-09-30",
+     "concept": "us-gaap:SegmentExpenditureAdditionToLongLivedAssets",
+     "valeur": 39995000000.0,
+     "depot": "0001628280-26-066880"
+    },
+    {
+     "axe": "secteurs",
+     "membre": "spcx:SpaceMember",
+     "periode": "2025-09-30",
+     "concept": "us-gaap:RestructuringCharges",
+     "valeur": 0.0,
+     "depot": "0001628280-26-066880"
+    },
+    {
+     "axe": "secteurs",
+     "membre": "spcx:ConnectivityMember",
+     "periode": "2025-09-30",
+     "concept": "us-gaap:RestructuringCharges",
+     "valeur": 0.0,
+     "depot": "0001628280-26-066880"
+    },
+    {
+     "axe": "secteurs",
+     "membre": "spcx:SIMember",
+     "periode": "2025-09-30",
+     "concept": "us-gaap:RestructuringCharges",
+     "valeur": 278000000.0,
+     "depot": "0001628280-26-066880"
+    },
+    {
+     "axe": "secteurs",
+     "membre": "spcx:SpaceMember",
+     "periode": "2025-09-30",
+     "concept": "us-gaap:CostsAndExpenses",
+     "valeur": 1407000000.0,
+     "depot": "0001628280-26-066880"
+    },
+    {
+     "axe": "secteurs",
+     "membre": "spcx:ConnectivityMember",
+     "periode": "2025-09-30",
+     "concept": "us-gaap:CostsAndExpenses",
+     "valeur": 1907000000.0,
+     "depot": "0001628280-26-066880"
+    },
+    {
+     "axe": "secteurs",
+     "membre": "spcx:SIMember",
+     "periode": "2025-09-30",
+     "concept": "us-gaap:CostsAndExpenses",
+     "valeur": 2535000000.0,
+     "depot": "0001628280-26-066880"
+    },
+    {
+     "axe": "secteurs",
+     "membre": "spcx:SpaceMember",
+     "periode": "2025-09-30",
+     "concept": "us-gaap:SegmentExpenditureAdditionToLongLivedAssets",
+     "valeur": 1113000000.0,
+     "depot": "0001628280-26-066880"
+    },
+    {
+     "axe": "secteurs",
+     "membre": "spcx:ConnectivityMember",
+     "periode": "2025-09-30",
+     "concept": "us-gaap:SegmentExpenditureAdditionToLongLivedAssets",
+     "valeur": 1007000000.0,
+     "depot": "0001628280-26-066880"
+    },
+    {
+     "axe": "secteurs",
+     "membre": "spcx:SIMember",
+     "periode": "2025-09-30",
+     "concept": "us-gaap:SegmentExpenditureAdditionToLongLivedAssets",
+     "valeur": 4760000000.0,
+     "depot": "0001628280-26-066880"
+    },
+    {
+     "axe": "secteurs",
+     "membre": "spcx:SpaceMember",
+     "periode": "2025-09-30",
+     "concept": "us-gaap:RestructuringCharges",
+     "valeur": 0.0,
+     "depot": "0001628280-26-066880"
+    },
+    {
+     "axe": "secteurs",
+     "membre": "spcx:ConnectivityMember",
+     "periode": "2025-09-30",
+     "concept": "us-gaap:RestructuringCharges",
+     "valeur": 0.0,
+     "depot": "0001628280-26-066880"
+    },
+    {
+     "axe": "secteurs",
+     "membre": "spcx:SIMember",
+     "periode": "2025-09-30",
+     "concept": "us-gaap:RestructuringCharges",
+     "valeur": 472000000.0,
+     "depot": "0001628280-26-066880"
+    },
+    {
+     "axe": "secteurs",
+     "membre": "spcx:SpaceMember",
+     "periode": "2025-09-30",
+     "concept": "us-gaap:ImpairmentOfLongLivedAssetsHeldForUse",
+     "valeur": 29000000.0,
+     "depot": "0001628280-26-066880"
+    },
+    {
+     "axe": "secteurs",
+     "membre": "spcx:ConnectivityMember",
+     "periode": "2025-09-30",
+     "concept": "us-gaap:ImpairmentOfLongLivedAssetsHeldForUse",
+     "valeur": 0.0,
+     "depot": "0001628280-26-066880"
+    },
+    {
+     "axe": "secteurs",
+     "membre": "spcx:SIMember",
+     "periode": "2025-09-30",
+     "concept": "us-gaap:ImpairmentOfLongLivedAssetsHeldForUse",
+     "valeur": 0.0,
+     "depot": "0001628280-26-066880"
+    },
+    {
+     "axe": "secteurs",
+     "membre": "spcx:SpaceMember",
+     "periode": "2025-09-30",
+     "concept": "us-gaap:CostsAndExpenses",
+     "valeur": 3458000000.0,
+     "depot": "0001628280-26-066880"
+    },
+    {
+     "axe": "secteurs",
+     "membre": "spcx:ConnectivityMember",
+     "periode": "2025-09-30",
+     "concept": "us-gaap:CostsAndExpenses",
+     "valeur": 5012000000.0,
+     "depot": "0001628280-26-066880"
+    },
+    {
+     "axe": "secteurs",
+     "membre": "spcx:SIMember",
+     "periode": "2025-09-30",
+     "concept": "us-gaap:CostsAndExpenses",
+     "valeur": 6460000000.0,
+     "depot": "0001628280-26-066880"
+    },
+    {
+     "axe": "secteurs",
+     "membre": "spcx:SpaceMember",
+     "periode": "2025-09-30",
+     "concept": "us-gaap:ImpairmentOfLongLivedAssetsHeldForUse",
+     "valeur": 29000000.0,
+     "depot": "0001628280-26-066880"
+    },
+    {
+     "axe": "secteurs",
+     "membre": "spcx:ConnectivityMember",
+     "periode": "2025-09-30",
+     "concept": "us-gaap:ImpairmentOfLongLivedAssetsHeldForUse",
+     "valeur": 0.0,
+     "depot": "0001628280-26-066880"
+    },
+    {
+     "axe": "secteurs",
+     "membre": "spcx:SIMember",
+     "periode": "2025-09-30",
+     "concept": "us-gaap:ImpairmentOfLongLivedAssetsHeldForUse",
+     "valeur": 0.0,
+     "depot": "0001628280-26-066880"
+    },
+    {
+     "axe": "secteurs",
+     "membre": "spcx:SpaceMember",
+     "periode": "2025-09-30",
+     "concept": "us-gaap:SegmentExpenditureAdditionToLongLivedAssets",
+     "valeur": 2818000000.0,
+     "depot": "0001628280-26-066880"
+    },
+    {
+     "axe": "secteurs",
+     "membre": "spcx:ConnectivityMember",
+     "periode": "2025-09-30",
+     "concept": "us-gaap:SegmentExpenditureAdditionToLongLivedAssets",
+     "valeur": 2951000000.0,
+     "depot": "0001628280-26-066880"
+    },
+    {
+     "axe": "secteurs",
+     "membre": "spcx:SIMember",
+     "periode": "2025-09-30",
+     "concept": "us-gaap:SegmentExpenditureAdditionToLongLivedAssets",
+     "valeur": 8077000000.0,
+     "depot": "0001628280-26-066880"
+    }
+   ],
+   "acquisitions": [],
+   "sous_details": 48,
+   "conflits": [],
+   "refus": [],
+   "rapports": [
+    [
+     "0001628280-26-066880",
+     "",
+     "2026-10-22"
+    ]
+   ]
+  },
+  "version_gabarit": "2.0.0",
+  "version_referentiel": "1.4.0",
+  "version_contrat": "2.5.1"
+ }
+}
