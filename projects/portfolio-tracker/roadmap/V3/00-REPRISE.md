@@ -2,7 +2,7 @@
 id: reprise-cartes-provenance
 status: prompt-de-reprise
 created: 2026-08-19
-updated: 2026-12-05 (M4 ACCEPTÉ ; prochain pas : ouverture de M5 « Filtres ») — historique des mises à jour : `git log` de ce fichier
+updated: 2026-12-06 (M5 OUVERT : tri + acceptation écrits, quatre questions en attente) — historique des mises à jour : `git log` de ce fichier
 project: portfolio-tracker
 role: >
   Prompt de reprise du chantier V3. Ne porte que l'ÉTAT, le PROCHAIN PAS et les pointeurs. Récit →
@@ -31,11 +31,14 @@ SpaceX au contrat 2.5.1 ; **relecture humaine des comptes laissée débrayée** 
 humain ») ; option C reportée avec déclencheur (plan 07) ; rien de l'ancien code à supprimer (tout a encore un
 lecteur dans l'ancien enchaînement) ; dossier archivé : `roadmap/archive/V3-M4-comptes-segments.md`.
 
-**Prochain pas : ouvrir M5 « Filtres »** (plan 07 : alertes motivées au gérant — dette, autonomie,
-clauses, qui décide, hors compétence ; jamais d'arrêt automatique ; acceptation : sur RVMD l'autonomie de
-trésorerie est signalée avec sa pièce). Charte : tri de l'ancien code, puis acceptation écrite AVANT la
-construction, questions à l'utilisateur. **Ergonomie** : écrans de vérification par module seulement ; le
-parcours d'investissement se construit backend fini, décrit sur papier avant M11 (plan 07).
+**M5 « Filtres » OUVERT le 2026-12-06** : tri et acceptation (F1-F12) écrits AVANT la construction dans
+`roadmap/V3/M5-filtres.md`. **Prochain pas : les réponses de l'utilisateur aux quatre questions du §4**
+(lecture des textes par un modèle dès M5 → M5 premier module qui cite, K12/K14 ; attente du « continuer » du
+gérant avant la première dépense de M6 ; seuils d'autonomie ; cercle de compétence), puis le lot 1 hors
+ligne. Mesure clé (§2) : sur le seul constaté, RVMD tient ~30 mois (3 651 M$ / 1 441 M$) — l'alerte vient
+de la prévision de la direction (~20 mois, règle #105) et de l'accélération (+58 % en un an).
+**Ergonomie** : écrans de vérification par module seulement ; le parcours d'investissement se construit
+backend fini, décrit sur papier avant M11 (plan 07).
 
 Sortis le 2026-11-29 vers l'archive (« 2026-11-29 — sorti de la reprise ») : la mise en production de M2/M3 et de
 l'étude (2026-11-22), les trois vrais dossiers NVDA/RVMD/SpaceX, K13 et le lecteur 1.2.0.
@@ -118,7 +121,7 @@ l'exigence (plancher, nature, champs requis) · dégrader le tier d'une source s
 
 ## À lire selon le besoin
 
-`07-avant-comite.md` (LE plan : modules M0-M11) · `M1-fiche-emetteur.md` (tri et acceptation de M1) · `EVALUATION-ARCHITECTURE-2026-11-13.md` (audit, cible en blocs, arbitrages rendus) · `roadmap/archive/V3-05-frameworks-complets.md` (ancien détail) · `03-spec-frameworks.md`
+`07-avant-comite.md` (LE plan : modules M0-M11) · `M5-filtres.md` (module en cours) · `M1-fiche-emetteur.md` (tri et acceptation de M1) · `EVALUATION-ARCHITECTURE-2026-11-13.md` (audit, cible en blocs, arbitrages rendus) · `roadmap/archive/V3-05-frameworks-complets.md` (ancien détail) · `03-spec-frameworks.md`
 §1/§2/§4 (spec, tableaux des questions) · `06-regle-fraicheur.md` (fraîcheur) · `04-taxonomie-evenements.md`
 · `principe-directeur.md` · `doctrine-trois-axes.md` · `METHODE-TEST.md` · `ARCHITECTURE-CIBLE.md` + les
 `ARCHITECTURE.md` de module · `00-REPRISE-ARCHIVE.md` quand le *pourquoi* manque.

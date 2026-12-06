@@ -1,0 +1,152 @@
+---
+id: m5-filtres
+status: OUVERT le 2026-12-06 — tri et acceptation écrits AVANT la construction ; quatre questions à l'utilisateur
+created: 2026-12-06
+project: portfolio-tracker
+role: >
+  Le dossier d'ouverture du module M5 « Filtres » : le tri de l'ancien code, puis l'acceptation, écrite
+  AVANT la construction (charte, points 6 et 7). Part dans `roadmap/archive/` le jour où M5 est accepté.
+---
+
+# M5 — Filtres
+
+*Ce que ferait un vrai fonds* : avant de mettre un analyste des semaines sur un dossier, le gérant passe
+une **demi-heure de tri** : la société peut-elle tenir sans lever d'argent ? doit-elle plus qu'elle ne peut
+rembourser ? ses prêteurs lui lient-ils les mains ? qui décide vraiment, et le conseil peut-il dire non ?
+est-ce un métier que nous savons juger ? Chaque réponse inquiétante est **notée avec sa pièce** (la ligne du
+bilan, la phrase du rapport) et remontée au gérant, qui décide de continuer ou d'arrêter. Le tri ne tue
+jamais un dossier tout seul : un fonds concentré a souvent ses meilleures idées là où un filtre automatique
+aurait dit non (arbitrage du 2026-11-13, `EVALUATION-ARCHITECTURE-2026-11-13.md`).
+
+## 0. Ce que M5 rend
+
+Pour chaque émetteur, **un seul objet** (contrat `filtres`, version 1) :
+
+- **Cinq filtres**, chacun avec : son **niveau** (`rien_a_signaler`, `a_surveiller`, `alerte`), ou
+  `non_examine` avec sa raison (manque nommé, famille sans grille, lecture non faite) ; sa **mesure**
+  (le chiffre et son calcul) ; ses **pièces** (cases des comptes de M4 avec leur origine, et — selon la
+  question 1 — les lignes de document citées par M3) ; son **motif** en une phrase de gérant.
+  1. **Autonomie** — combien de mois la société tient sans lever d'argent.
+  2. **Dette** — ce qu'elle doit, ce qui tombe dans l'année, avec quoi en face.
+  3. **Clauses des prêteurs** — des engagements qui contraignent l'exploitation.
+  4. **Qui décide** — actionnaire de contrôle, actions à droits de vote multiples, conseil.
+  5. **Hors compétence** — un métier que le fonds ne sait pas juger.
+- **Le geste du gérant** : « continuer » ou « arrêter », daté, motivé, jamais pris par le système
+  (question 2 pour le moment où il est demandé).
+- Les **seuils** sont des paramètres du fonds (référentiel), versionnés ; l'empreinte de l'objet porte
+  leur version : changer un seuil se voit.
+
+M5 **ne juge pas la société** : il dit ce qui mérite l'attention du gérant avant la dépense. Il ne bloque
+rien ; il ne note rien ; il n'additionne pas les filtres en un score.
+
+## 1. Le tri (charte, point 7)
+
+Inventaire du 2026-12-06 (code et base relus en lecture seule). Rien dans l'ancien code n'est un « filtre »
+au sens de M5 : l'ancien système posait ces questions dans ses **chapitres** (cadre « qualité financière »
+et « direction »), répondus par un modèle, et avait une **porte de complétude** (« prêt à analyser »).
+
+| Ce que l'ancien système contient | Où | Décision |
+|---|---|---|
+| Les questions « combien de temps sans le marché ? » (`qf_7`), « combien doit-elle ? » (`qf_4`), « les clauses contraignent-elles ? » (`qf_8`), « qui décide vraiment ? » (`ma_6`) : énoncé, ingrédients, chiffres clés, trois niveaux (`autonomie_longue / limitee / critique`) | `frameworks/frameworks.yaml` | **Repris en idée** : les cinq filtres en sont l'héritage. Les **règles de calcul** de `qf_7` sont reprises dans le référentiel de M5 : trésorerie mobilisable = trésorerie + placements ; consommation constatée = − flux disponible sur douze mois ; **la plus prudente** du constaté et de la prévision de la direction (#105, arbitrage du 2026-09-30) ; « sans objet » pour une banque. Les questions elles-mêmes restent à l'ancien enchaînement. |
+| Les réponses rédigées par un modèle sur NVDA et RVMD (`qf_4`, `qf_7`, `qf_8`, `ma_6`, octobre 2026) | table `framework_answers` | **Contrôle gratuit, non repris** (charte 7) : chaque filtre de M5 est comparé à la réponse de l'ancien chapitre ; un désaccord est expliqué (voir F8). |
+| L'analyste des chapitres, ses gardes et la mise en forme des chiffres | `agents/v2/analyste.py` et suivants | **Laissé** : M5 v1 calcule ; ce qui doit être lu passe par M3 (question 1). |
+| La porte de complétude « prêt à analyser » (couvertures, plancher de fiabilité, verdict) | `contracts/readiness_report_schema.py`, `api/analysis_v2.py` | **Laissé** : ce n'est pas un filtre d'investissement mais une complétude d'information — dans la nouvelle architecture, ce rôle est tenu par les **manques nommés** de M4 et par le chef de dossier. |
+| Le « score de préparation » de la liste de suivi (écart au cours d'entrée) | `api/watchlist.py`, `calendar/watchlist_monitor.py` | **Laissé** : il relève de la sélection et du portefeuille (« après le premier comité »). |
+| Les types d'événement `financement` et `gouvernance` qui rouvrent ces questions | catalogue d'événements 1.7.0 | **Laissé pour M11 (suivi)** ; noté : un fait nouveau de ce type devra rouvrir le filtre correspondant. |
+| La simulation d'un pas « filtres » au chef de dossier (dépense 0,05 $) | `checks/check_chef_de_dossier.py` | Déjà prévu en M0 ; le vrai pas le remplace. |
+
+**Ce que M5 lit (par leur contrat, rien d'autre)** : les comptes classés de M4 (`contrat.lire_comptes_classes`
++ `contrat.ratios`) ; la fiche de M1 (spécialité) ; selon la question 1, la connaissance de M3 (lignes des
+documents, recherche par les mots). Préfixe des tables : `filtres_` (aucun usage hors la simulation du chef
+de dossier) ; migration 067.
+
+## 2. Ce que les vrais dossiers montrent déjà (mesuré le 2026-12-06, gratuit)
+
+Comptes classés de M4 (contrat 2.5.1), lus par la route de l'écran :
+
+| | RVMD (bilan au 30/09/2026) | NVDA (bilan au 26/07/2026) |
+|---|---|---|
+| Trésorerie + placements | 616 + 3 035 = **3 651 M$** | 22 443 + 34 143 = **56 586 M$** |
+| Flux disponible, douze mois | **− 1 441 M$** (FY2024 − 568, FY2025 − 914 : **la consommation accélère**) | **+ 127 006 M$** |
+| Autonomie sur le constaté | **≈ 30 mois** | sans objet (la société génère du cash) |
+| Autonomie sur la prévision de la direction (ancien chapitre, juin 2026 : dépenses 2,1-2,2 Md$) | **≈ 20 mois** | — |
+| Recours au marché sur douze mois | **1 651 M$ d'actions émises** | 789 M$ (plans salariés) |
+| Dette financière | 488 M$ (convertibles) + 572 M$ (financement Royalty Pharma, exception de M4) + 151 M$ de baux | 33 366 M$, dont 1 000 M$ à moins d'un an |
+
+Les anciens chapitres disaient : RVMD « autonomie longue » (calculée sur 2,2 Md$ de dépenses → ~21 mois,
+pourtant classée « longue »), NVDA « autonomie longue » ; clauses : **aucun covenant financier** chez l'un
+comme chez l'autre ; qui décide : NVDA « contre-pouvoir limité » (président-directeur général, pas de vote
+cumulatif), RVMD « contre-pouvoir effectif ».
+
+**Ce que ça dit pour l'acceptation** : sur le seul constaté, RVMD tient ~30 mois — avec un seuil d'alerte
+à 24 mois, **rien ne serait signalé**. L'alerte RVMD naît de deux choses qu'un gérant regarde : la
+**prévision de la direction** (~20 mois, la règle prudente #105), et **l'accélération** de la consommation
+(+ 58 % en un an). La première est une phrase dans un document (question 1), la seconde se calcule. C'est
+ce qui fixe les questions 1 et 3.
+
+## 3. L'acceptation (charte, point 6) — écrite avant la construction
+
+« Société fictive » : sans base, sans réseau, sans dépense ; « base » : base jetable ; « réel » : VPS.
+
+| # | Acceptation | Preuve |
+|---|---|---|
+| F1 | **Le cœur ne nomme aucun concept comptable, société, secteur ni place** ; seuils, familles exclues, spécialités hors compétence et mots de recherche sont des paramètres du fonds (référentiel) ; changer un seuil change la version et l'empreinte. | garde des accès [C7] ; société fictive |
+| F2 | **Autonomie** : trésorerie mobilisable rapportée à la consommation retenue (la plus prudente du constaté et de la prévision de la direction quand elle existe) ; l'accélération de la consommation est mesurée ; une société qui génère du cash est « rien à signaler » avec sa mesure ; un manque (pas de douze mois, comme SpaceX) donne `non_examine` avec le manque de M4, jamais un chiffre inventé ; une banque : sans objet, avec motif. | société fictive (5 cas) ; **réel** NVDA, RVMD, SpaceX |
+| F3 | **Sur RVMD, l'autonomie de trésorerie est signalée avec sa pièce** (ligne d'acceptation du plan 07) : niveau au moins `a_surveiller`, les cases de M4 citées avec leur document et leur période, et — selon la question 1 — la phrase de la direction citée mot pour mot. | **réel** RVMD |
+| F4 | **Dette** : dette financière, échéances à moins d'un an, trésorerie en face, dette nette rapportée au flux disponible ; les financements particuliers (exception RVMD de M4) comptés avec leur motif. | société fictive ; **réel** NVDA, RVMD |
+| F5 | **Clauses** et **qui décide** : selon la question 1 — soit examinés avec leur pièce citée, soit `non_examine` avec la raison « lecture non faite », jamais « rien à signaler » sans lecture. | société fictive ; **réel** NVDA, RVMD |
+| F6 | **Hors compétence** : une société dont la famille de comptes n'a pas de grille (une banque, fixture réelle JPM) ou dont la spécialité figure aux exclusions du fonds est signalée ; une société sans signe particulier ne l'est pas. | société fictive ; fixture JPM ; **réel** NVDA, RVMD, SpaceX |
+| F7 | **Jamais d'arrêt automatique** : aucune alerte n'arrête le dossier ; seul le geste du gérant (« continuer » / « arrêter », daté, motivé, auteur) le fait ; selon la question 2, le dossier attend ce geste avant la première dépense. | société fictive (chef de dossier) ; base |
+| F8 | **Contrôle par l'ancien système** : chaque filtre NVDA et RVMD comparé à la réponse de l'ancien chapitre ; chaque désaccord expliqué (exemple attendu : RVMD « autonomie longue » ancien vs alerte M5). | **réel**, gratuit, lecture seule |
+| F9 | **Un fait nouveau se voit** : de nouveaux comptes classés par M4 refont les filtres (nouvelle version classée, l'ancienne gardée) ; le dernier geste du gérant reste lisible avec la version qu'il a vue. | société fictive ; base |
+| F10 | **L'écran** montre par émetteur les cinq filtres, leur niveau, leur mesure, leurs pièces, et le geste du gérant ; selon la question 1, les pièces réelles citées (extrait, lignes, période, ce que vaut la source) — **K12/K14 de M3**. | réel |
+| F11 | **La dépense** (s'il y en a, question 1) est déclarée au chef de dossier ; elle reste sous 0,10 $ par dossier sur NVDA, RVMD, SpaceX. | réel |
+| F12 | **Rien d'autre ne casse** : suite complète, seul rouge connu inchangé ; l'ancien enchaînement tourne tel quel. | réel |
+
+## 4. Questions pour l'utilisateur
+
+1. **Les filtres qui se lisent dans un texte** (clauses des prêteurs, qui décide, prévision de dépenses de la
+   direction). *Ce que ferait un vrai fonds* : l'analyste ouvre le rapport, trouve le paragraphe « liquidité »,
+   la note sur la dette, la circulaire de l'assemblée, et cite la phrase. Le plan dit « aucune dépense avant
+   M6 » mais prévoyait une dépense « faible » pour M5.
+   - (a, recommandé) **Une lecture courte par un modèle, dès M5** : la recherche par les mots (gratuite) isole
+     les quelques passages candidats dans les documents déjà collectés ; un modèle bon marché choisit la phrase
+     et la qualifie ; la citation est vérifiée mot pour mot par M3 (rien d'inventé ne passe). Coût estimé :
+     quelques centimes par dossier, déclarés au chef de dossier. Débrayable vers (b). Effet : M5 devient le
+     **premier module qui cite** — l'affichage des pièces réelles (K12/K14 de M3, « à faire plus tard ») se
+     solde ici plutôt qu'en M6.
+   - (b) **M5 v1 sans lecture** : autonomie, dette et compétence calculées ; clauses et qui décide « non
+     examinés — lecture non faite » ; l'autonomie de RVMD reposerait sur le seul constaté et l'accélération.
+     La lecture viendrait avec M6.
+2. **Quand le gérant voit-il les alertes ?** *Ce que ferait un vrai fonds* : le tri se fait avant d'engager
+   l'analyste ; le gérant dit « on continue » ou « on arrête » avant les frais.
+   - (a, recommandé) Le dossier avance seul tant que c'est gratuit ; **avant la première dépense de M6**, s'il y
+     a au moins une alerte, il attend votre « continuer » (un clic, motivé) — sans alerte, il ne vous demande
+     rien. Ce n'est pas un arrêt automatique : c'est un acte qui vous revient, déjà prévu par le chef de dossier.
+   - (b) Jamais d'attente : les alertes s'affichent, vous arrêtez quand vous voulez ; le premier moment où
+     vous les verrez sans aller les chercher est le comité.
+3. **Les seuils de l'autonomie.** *Ce que ferait un vrai fonds* : sous un an, la levée est imminente et se fera
+   à un prix imposé ; entre un et deux ans, elle est probable et pèse sur le cours ; au-delà, la société choisit
+   son moment.
+   - (a, recommandé) **Alerte sous 12 mois, à surveiller de 12 à 24 mois**, sur la consommation la plus prudente ;
+     et **à surveiller aussi** quand la consommation a augmenté de plus de 30 % en un an, quel que soit le
+     nombre de mois. RVMD : ~20 mois sur la prévision → à surveiller ; +58 % → à surveiller (deux motifs).
+   - (b) Seuils plus larges (alerte sous 18 mois, à surveiller jusqu'à 36) : RVMD serait signalé même sans la
+     prévision de la direction, mais plus de sociétés saines le seraient aussi.
+   - Plus tard (kit de spécialité biotech) : l'autonomie rapportée au **prochain résultat clinique** — c'est la
+     vraie question pour RVMD ; elle demande la carte (M6), donc pas en v1.
+4. **« Hors compétence » : qui dit ce que le fonds sait juger ?** *Ce que ferait un vrai fonds* : le cercle de
+   compétence est une liste écrite par l'équipe de gestion, courte, et relue chaque année.
+   - (a, recommandé) Par défaut : hors compétence = **famille de comptes sans grille** (une banque, un assureur
+     aujourd'hui) ; vous pouvez y ajouter des spécialités exclues (une liste de paramètres du fonds, vide au
+     départ). NVDA, RVMD, SpaceX : rien à signaler.
+   - (b) Une liste fermée de ce que le fonds sait juger ; tout le reste signalé.
+
+## 5. Construction, lot par lot (proposé, ajusté après les réponses)
+
+| Lot | Contenu | Acceptation |
+|---|---|---|
+| 1 | Contrat 1.0.0, référentiel (seuils, exclusions), autonomie, dette, hors compétence, calculés sur les comptes de M4 ; société fictive | F1, F2, F4, F6 (hors réel) |
+| 2 | Lecture des textes (si question 1 a) : passages candidats par la recherche de M3, choix et qualification par un modèle simulé dans les contrôles, citation vérifiée par M3 ; clauses, qui décide, prévision de la direction | F3 (fictif), F5 |
+| 3 | Pas du chef de dossier, geste du gérant, attente avant la première dépense (selon question 2), versions et rangement en base (migration 067, préfixe `filtres_`) | F7, F9 |
+| 4 | Écran, passage réel NVDA, RVMD, SpaceX, contrôle par l'ancien système, dépense mesurée | F3, F8, F10, F11, F12 |
