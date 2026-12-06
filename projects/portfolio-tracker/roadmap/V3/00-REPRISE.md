@@ -2,7 +2,7 @@
 id: reprise-cartes-provenance
 status: prompt-de-reprise
 created: 2026-08-19
-updated: 2026-12-06 (M5 OUVERT : tri + acceptation écrits, quatre questions en attente) — historique des mises à jour : `git log` de ce fichier
+updated: 2026-12-06 (M5 OUVERT, questions tranchées ; construction en cours) — historique des mises à jour : `git log` de ce fichier
 project: portfolio-tracker
 role: >
   Prompt de reprise du chantier V3. Ne porte que l'ÉTAT, le PROCHAIN PAS et les pointeurs. Récit →
@@ -32,10 +32,9 @@ humain ») ; option C reportée avec déclencheur (plan 07) ; rien de l'ancien c
 lecteur dans l'ancien enchaînement) ; dossier archivé : `roadmap/archive/V3-M4-comptes-segments.md`.
 
 **M5 « Filtres » OUVERT le 2026-12-06** : tri et acceptation (F1-F12) écrits AVANT la construction dans
-`roadmap/V3/M5-filtres.md`. **Prochain pas : les réponses de l'utilisateur aux quatre questions du §4**
-(lecture des textes par un modèle dès M5 → M5 premier module qui cite, K12/K14 ; attente du « continuer » du
-gérant avant la première dépense de M6 ; seuils d'autonomie ; cercle de compétence), puis le lot 1 hors
-ligne. Mesure clé (§2) : sur le seul constaté, RVMD tient ~30 mois (3 651 M$ / 1 441 M$) — l'alerte vient
+`roadmap/V3/M5-filtres.md` ; **quatre questions tranchées le 2026-12-06** (1a lecture par un modèle dès M5 → M5
+premier module qui cite, K12/K14 soldés ici ; 2b pas d'attente du gérant pendant la construction, à rouvrir au
+parcours ; 3a ; 4a). **Prochain pas : lots 1 à 4 de `M5-filtres.md` §5.** Mesure clé (§2) : sur le seul constaté, RVMD tient ~30 mois (3 651 M$ / 1 441 M$) — l'alerte vient
 de la prévision de la direction (~20 mois, règle #105) et de l'accélération (+58 % en un an).
 **Ergonomie** : écrans de vérification par module seulement ; le parcours d'investissement se construit
 backend fini, décrit sur papier avant M11 (plan 07).

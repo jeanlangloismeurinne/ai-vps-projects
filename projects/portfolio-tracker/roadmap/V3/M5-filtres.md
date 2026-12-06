@@ -1,6 +1,6 @@
 ---
 id: m5-filtres
-status: OUVERT le 2026-12-06 — tri et acceptation écrits AVANT la construction ; quatre questions à l'utilisateur
+status: OUVERT le 2026-12-06 — tri et acceptation écrits AVANT la construction ; quatre questions TRANCHÉES le même jour (1a, 2b, 3a, 4a)
 created: 2026-12-06
 project: portfolio-tracker
 role: >
@@ -96,7 +96,7 @@ ce qui fixe les questions 1 et 3.
 | F4 | **Dette** : dette financière, échéances à moins d'un an, trésorerie en face, dette nette rapportée au flux disponible ; les financements particuliers (exception RVMD de M4) comptés avec leur motif. | société fictive ; **réel** NVDA, RVMD |
 | F5 | **Clauses** et **qui décide** : selon la question 1 — soit examinés avec leur pièce citée, soit `non_examine` avec la raison « lecture non faite », jamais « rien à signaler » sans lecture. | société fictive ; **réel** NVDA, RVMD |
 | F6 | **Hors compétence** : une société dont la famille de comptes n'a pas de grille (une banque, fixture réelle JPM) ou dont la spécialité figure aux exclusions du fonds est signalée ; une société sans signe particulier ne l'est pas. | société fictive ; fixture JPM ; **réel** NVDA, RVMD, SpaceX |
-| F7 | **Jamais d'arrêt automatique** : aucune alerte n'arrête le dossier ; seul le geste du gérant (« continuer » / « arrêter », daté, motivé, auteur) le fait ; selon la question 2, le dossier attend ce geste avant la première dépense. | société fictive (chef de dossier) ; base |
+| F7 | **Jamais d'arrêt automatique** : aucune alerte n'arrête ni ne suspend le dossier (question 2 → b) ; seul le geste du gérant « arrêter » (daté, motivé, auteur) l'arrête. | société fictive (chef de dossier) ; base |
 | F8 | **Contrôle par l'ancien système** : chaque filtre NVDA et RVMD comparé à la réponse de l'ancien chapitre ; chaque désaccord expliqué (exemple attendu : RVMD « autonomie longue » ancien vs alerte M5). | **réel**, gratuit, lecture seule |
 | F9 | **Un fait nouveau se voit** : de nouveaux comptes classés par M4 refont les filtres (nouvelle version classée, l'ancienne gardée) ; le dernier geste du gérant reste lisible avec la version qu'il a vue. | société fictive ; base |
 | F10 | **L'écran** montre par émetteur les cinq filtres, leur niveau, leur mesure, leurs pièces, et le geste du gérant ; selon la question 1, les pièces réelles citées (extrait, lignes, période, ce que vaut la source) — **K12/K14 de M3**. | réel |
@@ -104,6 +104,20 @@ ce qui fixe les questions 1 et 3.
 | F12 | **Rien d'autre ne casse** : suite complète, seul rouge connu inchangé ; l'ancien enchaînement tourne tel quel. | réel |
 
 ## 4. Questions pour l'utilisateur
+
+**Tranchées le 2026-12-06** (utilisateur : « ok pour 1a, 2b en phase de construction […], 3a, 4a ») :
+- **1 → (a)** : lecture courte par un modèle dès M5 ; M5 devient le premier module qui cite — **K12/K14 de M3
+  se soldent ici** (F10).
+- **2 → (b) pendant la construction** : aucune attente, les alertes s'affichent. **À rouvrir** quand on
+  concevra le parcours d'investissement à l'écran : basculer ou non sur un « go » du gérant avant la première
+  dépense (plan 07, § parcours). F7 se lit donc « jamais d'attente » en v1 ; le geste « arrêter » reste.
+- **3 → (a)** : alerte sous 12 mois, à surveiller de 12 à 24 mois (consommation la plus prudente), et à
+  surveiller dès que la consommation a augmenté de plus de 30 % en un an.
+- **4 → (a)** : hors compétence = famille de comptes sans grille, plus les spécialités que vous excluez (liste
+  vide au départ). **Orientation** : une fois le fonctionnement validé de bout en bout, construire des grilles
+  pour de nombreux secteurs, pour un système le plus autonome possible (plan 07, « après le premier comité »).
+
+Énoncés d'origine :
 
 1. **Les filtres qui se lisent dans un texte** (clauses des prêteurs, qui décide, prévision de dépenses de la
    direction). *Ce que ferait un vrai fonds* : l'analyste ouvre le rapport, trouve le paragraphe « liquidité »,

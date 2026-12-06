@@ -86,7 +86,7 @@ Sélection des titres : **c'est vous qui dites quoi analyser** ; un module de s�
 plus tard · suivi d'une position (ce qu'un fait nouveau rouvre) · construction de portefeuille (lit la décision du
 comité et elle seule) · contradicteur avant comité (défend la thèse inverse — confirmé : après le
 premier comité) · sélection de titres à l'entrée (le sous-projet NASDAQ pourra en devenir une partie) · scénarios et probabilités (préalable au
-comité de RVMD) · famille de comptes bancaire · émetteurs de l'UE · non coté (documents fournis et/ou
+comité de RVMD) · famille de comptes bancaire, puis **des grilles pour de nombreux secteurs** une fois le fonctionnement validé de bout en bout (orientation du 2026-12-06 : un système le plus autonome possible ; un secteur sans grille est « hors compétence », M5) · émetteurs de l'UE · non coté (documents fournis et/ou
 web : les deux cas arriveront) · MSFT de zéro, banc de dix entreprises.
 
 ## Le parcours d'investissement à l'écran (orientation du 2026-12-05)
@@ -97,7 +97,9 @@ qu'un utilisateur passe agréablement du titre au comité) est un chantier à pa
 backend sera pleinement fonctionnel**, pour ne rien jeter si un contrat de module change (utilisateur,
 2026-12-05, après lecture de l'écran M4). Garde-fou : le parcours se décrit **sur papier** (quelles
 questions l'utilisateur se pose, dans quel ordre, ce qu'il doit voir pour décider) avant M11, pour que les
-contrats des modules exposent ce dont il aura besoin — l'écrire ne coûte rien et ne jette rien.
+contrats des modules exposent ce dont il aura besoin — l'écrire ne coûte rien et ne jette rien. **À trancher à
+ce moment** (M5, question 2, 2026-12-06) : le dossier attend-il un « go » du gérant avant la première dépense
+quand un filtre alerte ? Pendant la construction : non, les alertes s'affichent seulement.
 
 ## Ce qui ne change pas
 
@@ -193,7 +195,7 @@ réponses : **sans objet** (elles ne sont pas reprises). Détail : plan archivé
 | 2026-11-28 | M4 | Ouvert : tri de l'ancien code comptable et acceptation écrite AVANT la construction (C1-C12) ; trois questions tranchées le même jour : famille déterminée par le système depuis les comptes publiés ; règle générale pour les titres de participation (seule l'exception RVMD reste) ; données structurées seulement (SpaceX : son trimestre, le manque nommé) | `M4-comptes-segments.md` |
 | 2026-12-05 | M4 | Lot 5 passé en réel (contrat 2.5.1) ; **C11 tenu** (lecture de l'écran par l'utilisateur, fond validé) ; option C reportée avec déclencheur ; ergonomie renvoyée au chantier « parcours d'investissement », après le backend | `roadmap/archive/V3-M4-comptes-segments.md` § « Lecture de l'écran et décisions » |
 | 2026-12-05 | M4 | **M4 accepté** par l'utilisateur ; relecture humaine des comptes laissée débrayée (M5 s'ouvre sans arrêt de validation) ; rien de l'ancien code à supprimer ce jour (tout a encore un lecteur dans l'ancien enchaînement) | `roadmap/archive/V3-M4-comptes-segments.md` § « Acceptation » |
-| 2026-12-06 | M5 | Ouvert : tri (rien de l'ancien code n'est un filtre ; règles de `qf_7` reprises en idée, anciennes réponses `qf_4/qf_7/qf_8/ma_6` en contrôle gratuit) et acceptation écrite AVANT la construction (F1-F12) ; mesure réelle : RVMD ~30 mois sur le constaté, ~20 sur la prévision de la direction ; quatre questions à l'utilisateur | `M5-filtres.md` |
+| 2026-12-06 | M5 | Ouvert : tri (rien de l'ancien code n'est un filtre ; règles de `qf_7` reprises en idée, anciennes réponses `qf_4/qf_7/qf_8/ma_6` en contrôle gratuit) et acceptation écrite AVANT la construction (F1-F12) ; mesure réelle : RVMD ~30 mois sur le constaté, ~20 sur la prévision de la direction ; quatre questions tranchées le même jour (1a lecture par un modèle dès M5 — K12/K14 soldés en M5 ; 2b pas d'attente pendant la construction, à rouvrir au parcours ; 3a seuils 12/24 mois + accélération 30 % ; 4a famille sans grille + exclusions) | `M5-filtres.md` |
 
 **Réserve sur M1** (2026-11-16) : les gestes d'écriture de l'écran (admettre, révoquer, corriger une
 fiche) n'ont pas été joués en production — le registre est indélébile ; ils sont prouvés par
