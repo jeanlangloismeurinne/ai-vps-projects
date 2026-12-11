@@ -252,3 +252,17 @@ ce qui fixe les questions 1 et 3.
   ne voit pas une phrase où des qualificatifs (« full year 2026 GAAP ») s'intercalent, ni la forme nominale
   « guidance »**. Effet : la consommation la plus prudente (F2) n'est pas retenue — 2,2 Md$ donnerait ~20 mois
   au lieu de 30 (même niveau, mesure fausse). Cause à corriger, pas l'exemple : décision à prendre (reprise).
+- **Correctif livré le 2026-12-11 (paramètres 1.3.0, commit a1266b9, déployé)** : recherche par proximité (mots
+  dans l'ordre, au plus 5 mots intercalés ; un mot de 4 lettres ou plus vaut pour ses flexions, un mot court
+  seulement pour lui-même — garde du faux positif « class b common stock ») ; forme nominale « expense
+  guidance » ; une déclaration répétée de rapport en rapport (horizon, prévision, doute) citée par le seul
+  document le plus récent (`la_plus_recente_fait_foi`). Effet de bord voulu : « events of default » répond à
+  « event of default ». Fixture réelle complétée des annonces RVMD du 05/08 et du 04/11 ; `check_filtres_lecture`
+  68 ok, négatif 31/31 ; suite 7 712, seul rouge connu.
+- **Défaut trouvé au déploiement — un dossier terminé n'est jamais relu** : `etude/coeur.py` ne permet la
+  lecture que si le pas des filtres n'est pas fait (`nom_f not in etat_f.faits`). Après le correctif, les trois
+  dossiers (parcours terminé) ont reclassé une version **sous les paramètres 1.3.0 mais sur la lecture faite par
+  la méthode 1.2.0** (prévision de RVMD toujours absente, sept citations) : l'étiquette ment. Même trou pour de
+  nouveaux documents arrivés après la fin du parcours (F9). Contredit l'intention du lot 3 (« la lecture ne se
+  refait que si les documents lus ou la méthode changent »). La relance existante ne sert qu'après un échec
+  répété. **Décision demandée à l'utilisateur** (reprise).
