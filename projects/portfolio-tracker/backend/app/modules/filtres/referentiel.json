@@ -1,6 +1,6 @@
 {
   "_role": "Les paramètres du fonds pour les filtres (M5) : seuils, exclusions, lignes des comptes lues. Rien de ce fichier n'est écrit dans le code ; changer un seuil change la version, donc l'empreinte des filtres. Arbitrages : `roadmap/V3/M5-filtres.md` §4 (2026-12-06).",
-  "version": "1.2.0",
+  "version": "1.3.0",
 
   "_filtres": "Les cinq filtres, dans l'ordre où le gérant les lit.",
   "filtres": [
@@ -50,6 +50,8 @@
     "passages_max": 12,
     "lignes_voisines": 3,
     "caracteres_voisins": 500,
+    "_mots_intercales_max": "Au plus ce nombre de mots entre deux mots d'une expression, pris dans l'ordre (lot 4, 2026-12-11) : une prévision s'écrit avec une période et une base comptable intercalées (« expects full year 2026 GAAP operating expenses » : 4 mots ; « fiscal year 2027 non-GAAP » : 5). Zéro revient à l'expression d'un seul tenant.",
+    "mots_intercales_max": 5,
     "auteur": "filtres",
     "motif_caracteres_max": 300,
     "sujets": {
@@ -67,21 +69,28 @@
           "expect operating expenses",
           "expect total operating expenses",
           "expect cash burn",
-          "expect net cash used"
+          "expect net cash used",
+          "expense guidance",
+          "guidance operating expense",
+          "cash burn guidance"
         ],
+        "_la_plus_recente_fait_foi": "Déclarations répétées de rapport en rapport : seule celle du document le plus récent fait foi (#111), même quand le texte change à la marge (le nom du rapport). Les clauses et qui décide n'en ont pas : plusieurs financements ou dispositions coexistent.",
         "natures": {
           "doute_sur_la_continuite": {
             "libelle": "la direction ou l'auditeur exprime un doute sérieux sur la capacité à poursuivre l'activité",
-            "niveau": "alerte"
+            "niveau": "alerte",
+            "la_plus_recente_fait_foi": true
           },
           "depenses_annuelles_prevues": {
             "libelle": "la direction chiffre les dépenses ou la consommation de trésorerie qu'elle prévoit sur une année (une prévision, pas un montant passé)",
             "niveau": null,
-            "montant": true
+            "montant": true,
+            "la_plus_recente_fait_foi": true
           },
           "horizon_de_financement_annonce": {
             "libelle": "la direction dit jusqu'à quand ou pendant combien de temps sa trésorerie finance ses activités prévues",
-            "niveau": null
+            "niveau": null,
+            "la_plus_recente_fait_foi": true
           }
         }
       },

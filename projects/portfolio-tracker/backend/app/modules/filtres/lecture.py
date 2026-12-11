@@ -3,8 +3,9 @@
 *Ce que ferait un vrai fonds* : l'analyste ouvre le rapport, trouve le paragraphe « liquidité », la note sur
 la dette, le passage sur le contrôle des votes, et cite la phrase. Ici :
 
-1. la recherche par les mots de M3 (gratuite) sort les lignes qui contiennent une EXPRESSION du référentiel
-   d'un seul tenant ; une phrase répétée d'un dépôt à l'autre n'est gardée que dans le plus récent (#111) ;
+1. la recherche par les mots de M3 (gratuite) sort les lignes qui contiennent une EXPRESSION du référentiel,
+   ses mots dans l'ordre à peu de mots d'écart (lot 4 : d'un seul tenant, la prévision de RVMD n'était pas
+   vue) ; une phrase répétée d'un dépôt à l'autre n'est gardée que dans le plus récent (#111) ;
    chaque passage est montré avec ses lignes voisines ;
 2. un modèle classe chaque phrase pertinente dans une nature FERMÉE et la recopie mot pour mot ;
 3. le code vérifie la nature, que la phrase est dans le passage montré, la fait citer par M3 (vérification
@@ -51,6 +52,51 @@ async def _lignes_du_passage(depot: Any, lues: Mapping[tuple[str, str], Mapping[
     return None, ()
 
 
+def _mots(texte: str) -> list[str]:
+    return re.findall(r"\w+", K.normaliser(texte))
+
+
+def _vaut(attendu: str, mot: str) -> bool:
+    """Un mot de l'expression vaut pour ses flexions (« expense » → « expenses ») ; un mot court (« b », « of »)
+    seulement pour lui-même — « class b common stock » attrapait tout mot commençant par b."""
+    return mot == attendu or (len(attendu) >= 4 and mot.startswith(attendu))
+
+
+def _dans_l_ordre(expression: list[str], mots: list[str], ecart: int) -> bool:
+    """Les mots de l'expression figurent dans la ligne, dans l'ordre, chacun au plus `ecart` mots après le
+    précédent ; un mot vaut pour ses flexions (`_vaut`). Une prévision s'écrit
+    avec des qualificatifs intercalés : « expects full year 2026 GAAP operating expenses »."""
+    if not expression:
+        return False
+    for depart, m in enumerate(mots):
+        if not _vaut(expression[0], m):
+            continue
+        position, trouve = depart, True
+        for attendu in expression[1:]:
+            suivant = next((i for i in range(position + 1, min(len(mots), position + 2 + ecart))
+                            if _vaut(attendu, mots[i])), None)
+            if suivant is None:
+                trouve = False
+                break
+            position = suivant
+        if trouve:
+            return True
+    return False
+
+
+def _la_plus_recente_fait_foi(constats: list[F.Constat], sujet: Mapping[str, Any]) -> list[F.Constat]:
+    """Une déclaration que la société répète de rapport en rapport (son horizon de financement, sa prévision, un
+    doute sur la continuité) : seule celle du document le plus récent fait foi (#111), même quand le texte change
+    à la marge (« this Annual Report » / « this Quarterly Report »). Les natures concernées le disent au référentiel."""
+    def date(c: F.Constat) -> str:
+        return (c.piece.origines[0].get("publie_le") if c.piece.origines else "") or ""
+    recentes: dict[str, str] = {}
+    for c in constats:
+        if sujet["natures"].get(c.nature, {}).get("la_plus_recente_fait_foi"):
+            recentes[c.nature] = max(recentes.get(c.nature, ""), date(c))
+    return [c for c in constats if c.nature not in recentes or date(c) == recentes[c.nature]]
+
+
 def _fenetre(lignes: tuple[str, ...], ligne: int, voisines: int, cars: int) -> tuple[int, int]:
     """Les lignes [debut, fin] (à partir de 1) autour de `ligne` : au plus `voisines` de chaque côté, et au
     plus `cars` caractères de chaque côté."""
@@ -72,10 +118,11 @@ async def candidats(depot: Any, *, emetteur: str, sujet: Mapping[str, Any], lect
     lues = await _lectures_lues(depot, emetteur)
     retenus: dict[str, tuple[tuple, K.Passage]] = {}
     for rang, expression in enumerate(sujet["expressions"]):
-        forme = K.normaliser(expression)
+        forme = _mots(expression)
         for p in await K.chercher(depot, emetteur=emetteur, mots=expression):
             texte = K.normaliser(p.texte)
-            if forme not in texte:          # M3 cherche tous les mots n'importe où : l'expression d'un seul tenant
+            # M3 cherche tous les mots n'importe où : ici, dans l'ordre, à peu de mots d'écart
+            if not _dans_l_ordre(forme, _mots(texte), int(lecture["mots_intercales_max"])):
                 continue
             cle = (rang, tuple(-int(x) for x in (p.publie_le or "0-0-0").split("-")), p.empreinte, p.ligne)
             deja = retenus.get(texte)
@@ -216,6 +263,7 @@ async def lire(depot: Any, *, emetteur: str, modele: F.Modele, le: str,
         constats, refuses = await _verifier(depot, emetteur=emetteur, sujet_id=sid, sujet=sujet, objet=objet,
                                             passages=passages, lecture=lecture, unites=r["unites_de_montant"],
                                             le=le)
+        constats = _la_plus_recente_fait_foi(constats, sujet)
         sujets.append(F.LectureSujet(sid, sujet["filtre"], F.LUE, constats=tuple(constats), refuses=tuple(refuses),
                                      passages=len(passages), documents=documents))
     return F.Lectures(emetteur=emetteur, sujets=tuple(sujets), depense=total, modele=str(lecture["modele"]), le=le,

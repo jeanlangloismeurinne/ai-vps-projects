@@ -193,7 +193,7 @@ ce qui fixe les questions 1 et 3.
   RVMD — rien dans les 10-K/10-Q (RVMD : un conseil renouvelé par tiers, une information) : **non examiné**
   tant que le document de convocation n'est pas collecté.
 - La recherche de M3 cherche **tous les mots n'importe où** dans la ligne : les filtres exigent l'expression
-  d'un seul tenant. Le plafond de passages s'applique après la fusion des fenêtres voisines (sinon 6 sur 12).
+  d'un seul tenant (remplacé au lot 4 par la proximité, ci-dessous). Le plafond de passages s'applique après la fusion des fenêtres voisines (sinon 6 sur 12).
 - **Coût estimé** de la lecture sur les vrais documents : 0,003 à 0,004 $ par dossier (F11 : sous 0,10 $).
 - **Niveaux attachés aux natures : choix par défaut de la construction, à confirmer** (manquement à un
   engagement → alerte ; ratio ou trésorerie minimale à respecter → à surveiller ; actionnaire de contrôle,
@@ -219,3 +219,36 @@ ce qui fixe les questions 1 et 3.
   quand, pourquoi. Aucune alerte n'arrête (F7, éprouvé : « qui décide » à surveiller, dossier terminé).
 - **Versions (F9)** : établies à chaque passage (gratuit), classées seulement si elles changent ; le geste
   garde la version qu'il a vue, l'écran dit quand elle n'est plus la version en vigueur.
+
+**Constaté au passage réel du lot 4 (2026-12-11, tâche de fond après déploiement, modèle DeepSeek V4.1 Flash)** :
+- **Passage réel fait** sur NVDA, RVMD, SpaceX (parcours terminé, deux versions classées chacun). Dépense de
+  lecture : NVDA 0,0002 $, RVMD 0,0006 $, SpaceX 0,0010 $ — **F11 tenu** (sous 0,10 $). Geste de l'utilisateur
+  sur RVMD : « continuer » (« Startup donc fort cash burn normal ») ; un premier envoi refusé en 409 (motif
+  trop court, comportement voulu).
+- **F3 tenu** : RVMD autonomie `a_surveiller` (30 mois sur le constaté, consommation +58 %), cases de M4 citées
+  avec document et période, phrases de la direction citées mot pour mot. **Défaut d'écran** : la même phrase
+  (« fund our planned operations for at least 12 months ») est citée **sept fois**, une par rapport publié — à
+  dédoublonner (garder la plus récente, comme #111).
+- **SpaceX** : clauses `alerte` (manquement technique à l'engagement de ratio au rachat de xAI, le 2026-02-02,
+  conforme au 2026-09-30) ; qui décide `a_surveiller` (actionnaire de contrôle, société contrôlée) ; autonomie
+  `non_examine` (manque de M4) ; dette : aucune dette financière.
+- **F8, contrôle par l'ancien système** (réponses `qf_4`, `qf_7`, `qf_8`, `ma_6` d'octobre) :
+
+  | Émetteur · filtre | Ancien | M5 | Lecture |
+  |---|---|---|---|
+  | NVDA autonomie | autonomie longue | rien à signaler (génère du cash) | accord |
+  | NVDA dette | trésorerie nette (33,4 Md$ contre 56,6) | trésorerie nette 23 220 M$ | accord, mêmes chiffres |
+  | NVDA clauses | aucune contrainte (« l'indenture ne contient aucun covenant financier ») | non examiné (5 passages, aucun ne tranche) | **désaccord expliqué** : aucun des documents lus par M5 ne le dit en toutes lettres ; M5 ne conclut pas d'un silence (F5) — l'ancien lisait aussi les annexes de l'indenture |
+  | NVDA qui décide | contre-pouvoir limité (conseil indépendant, une seule classe d'actions) | non examiné (3 passages) | **désaccord expliqué** : rien à signaler au fond ; M5 n'a pas de nature « absence de contrôle » à citer |
+  | RVMD autonomie | autonomie longue, **21,5 mois** sur la prévision de la direction (2,2 Md$) | à surveiller, **30 mois** sur le constaté (+58 %) | **désaccord expliqué, défaut de M5** : l'échelle de l'ancien ne connaissait pas le seuil de 24 mois ; mais l'ancien avait la prévision, M5 ne l'a pas trouvée (ci-dessous) |
+  | RVMD dette | trésorerie nette 2 902 M$ au 30/06 | trésorerie nette 2 591 M$ au 30/09 | accord (comptes plus récents) |
+  | RVMD clauses | aucune contrainte | rien à signaler, même phrase citée | accord |
+  | RVMD qui décide | contre-pouvoir effectif | non examiné (conseil renouvelé par tiers lu, niveau information) | accord au fond |
+
+- **Défaut trouvé par F8 — la prévision de dépenses de RVMD est en base mais pas lue** : l'annonce de résultats
+  du 2026-11-04 dit « reiterating full-year 2026 GAAP operating expense guidance of $2.1 billion to $2.2
+  billion » (et celles du 05/08, 06/05, 25/02 sous d'autres tournures). Les expressions du sujet `prevision`
+  (« expect operating expenses »…) ne se trouvent dans aucune : **la recherche par expression d'un seul tenant
+  ne voit pas une phrase où des qualificatifs (« full year 2026 GAAP ») s'intercalent, ni la forme nominale
+  « guidance »**. Effet : la consommation la plus prudente (F2) n'est pas retenue — 2,2 Md$ donnerait ~20 mois
+  au lieu de 30 (même niveau, mesure fausse). Cause à corriger, pas l'exemple : décision à prendre (reprise).

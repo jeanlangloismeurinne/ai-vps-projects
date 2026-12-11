@@ -1,11 +1,12 @@
 # Filtres — `app/modules/filtres/`
 
-Contrat **1.2.0**, paramètres 1.2.0. Module M5 du plan `roadmap/V3/07-avant-comite.md` ; tri, questions
+Contrat **1.2.0**, paramètres 1.3.0. Module M5 du plan `roadmap/V3/07-avant-comite.md` ; tri, questions
 tranchées (2026-12-06 : 1a, 2b, 3a, 4a) et acceptation (F1-F12) : `roadmap/V3/M5-filtres.md`. **État : lots 1
 et 2 construits hors ligne le 2026-12-06** (autonomie, dette, hors compétence ; lecture des textes avec un
 modèle simulé) ; **lot 3 construit hors ligne le 2026-12-11** (le dossier : besoins de collecte, pas du chef de
-dossier, lecture faite une fois et déclarée une fois, versions, geste du gérant ; migration 067 écrite) ; lot 4
-à faire (écran, modèle réel et passage réel).
+dossier, lecture faite une fois et déclarée une fois, versions, geste du gérant ; migration 067 écrite) ; **lot 4 le 2026-12-11** :
+067 appliquée, modèle réel donné au déclencheur, écran, passage réel NVDA/RVMD/SpaceX ; F8 a trouvé la prévision
+de RVMD en base mais non lue → recherche par proximité et « la plus récente fait foi » (paramètres 1.3.0).
 
 *Ce que ferait un vrai fonds* : avant d'engager l'analyste, le gérant passe une demi-heure de tri ; chaque
 réponse inquiétante est notée avec sa pièce et lui remonte. Le tri n'arrête jamais un dossier tout seul.
@@ -46,8 +47,12 @@ prévision à la main ET une lecture : refusé).
   gérant), ou capacité de remboursement non mesurable.
 - **Hors compétence** : famille de comptes sans grille (M4), ou spécialité exclue par le fonds (liste vide).
 - **Lecture des textes** (`lecture.py`, question 1 → a) : la recherche par les mots de M3 sort les lignes qui
-  contiennent une **expression** du référentiel d'un seul tenant (M3 cherche tous les mots n'importe où :
-  « class b common stock » attrapait tout « b ») ; une phrase identique dans plusieurs dépôts n'est gardée que
+  contiennent une **expression** du référentiel, ses mots **dans l'ordre**, au plus `mots_intercales_max` mots
+  d'écart (lot 4 : « expects full year 2026 GAAP operating expenses » ; d'un seul tenant, la prévision de RVMD
+  n'était pas vue) ; un mot de 4 lettres ou plus vaut pour ses flexions, un mot court seulement pour lui-même (M3
+  cherche tous les mots n'importe où : « class b common stock » attrapait tout « b ») ; une déclaration répétée de
+  rapport en rapport (horizon de financement, prévision, doute sur la continuité — marquées
+  `la_plus_recente_fait_foi` au référentiel) n'est citée que par le document le plus récent ; une phrase identique dans plusieurs dépôts n'est gardée que
   dans le plus récent (#111) ; chaque passage est montré avec ses lignes voisines (un prospectus en PDF est
   coupé en lignes de 80 caractères) ; le **plafond** porte sur les passages montrés, après fusion des fenêtres
   (mesuré sur SpaceX : plafonner avant laissait 6 passages sur 12). Le modèle classe chaque phrase dans une
@@ -130,7 +135,7 @@ fictive partagée : `checks/_filtres_fictive.py`.
 
 | Ligne | Invariant | Assert |
 |---|---|---|
-| L1 | Expression d'un seul tenant ; la phrase répétée gardée dans le plus récent ; lignes voisines ; plafond sur ce qui est montré ; sans passage, aucun appel | [L1] |
+| L1 | Mots de l'expression dans l'ordre, à écart borné, mot court exact ; forme nominale « guidance » ; la phrase répétée gardée dans le plus récent ; lignes voisines ; plafond sur ce qui est montré ; sans passage, aucun appel | [L1] |
 | L2 | Constats fautifs refusés et nommés, les bons gardés ; montant relevé par le code ; échec du modèle nommé, dépense comptée ; chaque constat rangé par M3 | [L2] |
 | F1 | Le niveau vient de la nature au référentiel ; paramètres de lecture incohérents refusés | [F1] |
 | F2/F3 | Doute sur la continuité → alerte (même sans comptes) ; prévision citée, la plus récente, plus prudente → retenue | [F2], [F3] |

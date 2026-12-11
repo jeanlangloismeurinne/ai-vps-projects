@@ -11,8 +11,20 @@ C="app/modules/filtres/coeur.py"
 J="app/modules/filtres/referentiel.json"
 
 mutations=(
-# [L1] l'expression n'est plus exigée d'un seul tenant : les mots épars passent.
-"$L¦            if forme not in texte:¦            if False:¦[L1] mots épars dans une ligne"
+# [L1] l'ordre et l'écart ne sont plus exigés : les mots épars passent.
+"$L¦            if not _dans_l_ordre(forme, _mots(texte), int(lecture[\"mots_intercales_max\"])):¦            if False:¦[L1] mots épars dans une ligne"
+# [L1] l'ordre n'est plus exigé (chaque mot cherché depuis le début de la ligne) : les mots dans le désordre passent.
+"$L¦            suivant = next((i for i in range(position + 1, min(len(mots), position + 2 + ecart))¦            suivant = next((i for i in range(0, min(len(mots), position + 2 + ecart))¦[L1] mots épars dans une ligne"
+# [L1] un mot court vaut pour tout mot qui commence par lui (« b » → « by »).
+"$L¦    return mot == attendu or (len(attendu) >= 4 and mot.startswith(attendu))¦    return mot.startswith(attendu)¦[L1] un mot court de l'expression"
+# [L1] l'écart n'est plus borné : des mots éloignés forment l'expression.
+"$L¦            suivant = next((i for i in range(position + 1, min(len(mots), position + 2 + ecart))¦            suivant = next((i for i in range(position + 1, len(mots))¦[L1] les mots de l'expression trop éloignés"
+# [L1] retour à l'expression d'un seul tenant (aucun mot intercalé) : la prévision qualifiée n'est plus vue.
+"$J¦    \"mots_intercales_max\": 5,¦    \"mots_intercales_max\": 0,¦[L1] des qualificatifs entre les mots"
+# [L1] la forme nominale retirée du vocabulaire : « operating expense guidance » n'est plus vue.
+"$J¦          \"expense guidance\",¦¦[L1] la prévision sous sa forme nominale"
+# [F3] la plus récente ne fait plus foi : les deux rapports sont cités.
+"$L¦        constats = _la_plus_recente_fait_foi(constats, sujet)¦        pass¦[F3] la même déclaration dans deux rapports"
 # [L1] la phrase répétée est gardée dans le plus ancien dépôt.
 "$L¦            if deja is None or (cle[1], cle[0]) < (deja[0][1], deja[0][0]):¦            if deja is None or (cle[1], cle[0]) > (deja[0][1], deja[0][0]):¦[L1] la même phrase dans deux dépôts"
 # [L1] plus de lignes voisines.
@@ -20,7 +32,7 @@ mutations=(
 # [L1] plus de plafond.
 "$L¦        if len(passages) >= int(lecture[\"passages_max\"]):¦        if False:¦[L1] le nombre de passages montrés est plafonné"
 # [L1] le plafond s'applique avant la fusion des fenêtres (SpaceX : 6 passages au lieu de 12).
-"$L¦    ordonnes = [p for _, p in sorted(retenus.values(), key=lambda x: x[0])]¦    ordonnes = [p for _, p in sorted(retenus.values(), key=lambda x: x[0])][:6]¦[R] SpaceX clauses"
+"$L¦    ordonnes = [p for _, p in sorted(retenus.values(), key=lambda x: x[0])]¦    ordonnes = [p for _, p in sorted(retenus.values(), key=lambda x: x[0])][:6]¦[L1] le nombre de passages montrés est plafonné"
 # [L1] le modèle est appelé même sans passage.
 "$L¦        if not passages:¦        if False:¦[L1] sans passage : aucun appel au modèle"
 # [L2] un passage inconnu est accepté (le premier montré à sa place).
@@ -48,7 +60,7 @@ mutations=(
 # [F3] la prévision lue n'est plus transmise à l'autonomie.
 "$C¦        prevision = _prevision_lue(lu_autonomie)¦        prevision = None¦[F3] fictif : la prévision lue"
 # [F3] la prévision lue retient la borne basse (la plus faible des prévisions).
-"$C¦    c = max(chiffrees, key=lambda c: (c.piece.origines[0].get(\"publie_le\") or \"\", c.montant))¦    c = min(chiffrees, key=lambda c: c.montant)¦[F3] fictif : deux prévisions lues"
+"$C¦    c = max(chiffrees, key=lambda c: (c.piece.origines[0].get(\"publie_le\") or \"\", c.montant))¦    c = min(chiffrees, key=lambda c: c.montant)¦[F3] fictif : deux prévisions dans le même document"
 # [F3] une prévision à la main ET une lecture passent.
 "$C¦    if lu_autonomie is not None and prevision is not None:¦    if False:¦[F3] une prévision donnée à la main ET une lecture"
 # [F5] sans constat qui tranche, le filtre dit « rien ».
@@ -59,8 +71,10 @@ mutations=(
 "$C¦                     depense=lectures.depense if lectures else F.Depense())¦                     depense=F.Depense())¦[F11] fictif : la dépense des trois lectures"
 # [F11] la date de lecture sort de l'empreinte.
 "app/modules/filtres/contrat.py¦            filtres.comptes_document, filtres.lecture_modele, filtres.lecture_le)¦            filtres.comptes_document)¦[F11] le modèle et la date"
-# [R] le référentiel ne cherche plus « financial covenant » (RVMD : la phrase « aucun covenant financier » disparaît).
-"$J¦\"financial covenant\",¦\"financial_covenant_absent\",¦[R] RVMD clauses"
+# [R] le vocabulaire ne trouve plus la phrase RVMD « aucun covenant financier ». Depuis la recherche par
+# proximité (lot 4), elle a DEUX chemins : « financial covenant », et la fenêtre voisine de « events of default »
+# (mesuré : retirer l'une seule ne la fait pas disparaître) — la mutation coupe les deux.
+"$L¦        forme = _mots(expression)¦        forme = [\"\\0\"] if expression in (\"financial covenant\", \"event of default\") else _mots(expression)¦[R] RVMD clauses"
 )
 HOTE_SI_SANS_CONTENEUR=0
 source "$(dirname "$0")/_negatif.sh"

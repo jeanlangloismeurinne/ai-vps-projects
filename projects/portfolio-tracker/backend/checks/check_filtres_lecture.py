@@ -2,7 +2,8 @@
 le modèle est SIMULÉ (il répond ce qu'un lecteur répondrait, ou se trompe exprès). Acceptation :
 `roadmap/V3/M5-filtres.md` §3. Rougi par `negatif_filtres_lecture.sh`.
 
-  [L1]  passages candidats : l'expression d'un seul tenant (M3 cherche tous les mots n'importe où), la même
+  [L1]  passages candidats : les mots de l'expression dans l'ordre, à peu de mots d'écart (des qualificatifs
+        s'intercalent : « expects full year 2026 GAAP operating expenses ») ; forme nominale « guidance » ; la même
         phrase dans deux dépôts gardée dans le plus récent (#111), lignes voisines montrées, plafond de
         passages ; aucun document / aucun passage → « sans passage », sans appel au modèle
   [L2]  vérification : passage inconnu, nature hors liste, phrase absente du passage, citation refusée par
@@ -20,7 +21,8 @@ le modèle est SIMULÉ (il répond ce qu'un lecteur répondrait, ou se trompe ex
         passages montrés (RVMD : « does not include any financial covenants » du 10-Q le plus récent ;
         SpaceX : ratio de levier, plus de 50 % des droits de vote, « controlled company ») ; citées par M3 sur le
         vrai texte (une phrase coupée en lignes de prospectus comprise) ; RVMD : aucune prévision chiffrée de
-        dépenses dans les documents lus (elle est dans un communiqué non collecté) ; taille des questions
+        dépenses dans les rapports, mais dans ses annonces de résultats (« operating expense guidance », ajoutées le
+        2026-12-11) : lue, elle l'emporte ; taille des questions
         bornée (coût estimé sous 0,10 $ par dossier)
 
 La société fictive et ses documents sont fictifs.
@@ -210,8 +212,47 @@ async def _l1_epars():
 
 
 res, exc = run(_l1_epars())
-check(res is not None and res[0] == [], "[L1] mots épars dans une ligne : pas un passage (l'expression d'un seul tenant)",
+check(res is not None and res[0] == [], "[L1] mots épars dans une ligne : pas un passage (les mots dans le désordre)",
       repr(exc) if exc else str(res)[:200])
+
+async def _l1_court():
+    d = await depot_fictif(lecture_m3("doc-c", "comptes_intermediaires", "2026-11-04",
+                                      ["The class of shares held by common stock holders is described below."]))
+    r = ref()
+    s = copy.deepcopy(r["lecture"]["sujets"]["qui_decide"])
+    s["expressions"] = ["class b common stock"]
+    return await LEC.candidats(d, emetteur=EMETTEUR, sujet=s, lecture=r["lecture"])
+
+
+res, exc = run(_l1_court())
+check(res is not None and res[0] == [], "[L1] un mot court de l'expression (« b ») ne vaut que pour lui-même",
+      repr(exc) if exc else str(res)[:200])
+
+# Une prévision s'écrit avec des qualificatifs entre les mots (période, base comptable) ou sous sa forme
+# nominale (« guidance ») : constaté au passage réel du lot 4, la prévision de RVMD était en base et pas lue.
+QUALIFIEE = [
+    "Outlook.",                                                                                         # 1
+    "The Company expects full year 2027 GAAP operating expenses to be between $1.1 and $1.2 billion.",   # 2
+    "The Company is reiterating full-year 2027 GAAP operating expense guidance of $1.1 billion to $1.2 billion.",  # 3
+    "We expect that, over the next several years, our research programs and the related operating expenses will grow.",  # 4
+]
+
+
+async def _l1_qualifiee():
+    d = await depot_fictif(lecture_m3("doc-q", "annonces_importantes", "2026-11-04", QUALIFIEE))
+    r = ref()
+    r["lecture"]["lignes_voisines"] = 0            # une fenêtre par ligne : on lit quelles lignes sont trouvées
+    return await LEC.candidats(d, emetteur=EMETTEUR, sujet=r["lecture"]["sujets"]["prevision"], lecture=r["lecture"])
+
+
+res, exc = run(_l1_qualifiee())
+trouvees = {p["debut"] for p in res[0]} if res else set()
+check(2 in trouvees, "[L1] des qualificatifs entre les mots de l'expression (période, base comptable) : passage trouvé",
+      repr(exc) if exc else str(sorted(trouvees)))
+check(3 in trouvees, "[L1] la prévision sous sa forme nominale (« guidance ») : passage trouvé",
+      repr(exc) if exc else str(sorted(trouvees)))
+check(res is not None and 4 not in trouvees, "[L1] les mots de l'expression trop éloignés : pas un passage",
+      repr(exc) if exc else str(sorted(trouvees)))
 
 
 async def _l1_plafond():
@@ -313,6 +354,23 @@ res, exc = run(_deux())
 a = filtre(etab(COMPTES, lectures=res[0]), "autonomie") if res else None
 check(a is not None and a.mesure and a.mesure.get("consommation_prevue") == 2.4e9,
       "[F3] fictif : deux prévisions lues — celle du document le plus récent (#111)",
+      repr(exc) if exc else str(a.mesure.get("consommation_prevue") if a and a.mesure else None))
+
+# Depuis le lot 4, la lecture ne garde que la prévision du document le plus récent ; à date égale (deux montants
+# dans le même document), `_prevision_lue` retient la plus forte (#105).
+BASSE = "We expect cash burn for fiscal 2027 of approximately $1.0 billion."
+
+
+async def _meme_document():
+    m = Simule({"prevision": [(BASSE, "depenses_annuelles_prevues", "$1.0 billion"),
+                              (RECENT[2], "depenses_annuelles_prevues", "$2.4 billion")]})
+    return await _lire(m, docs=[lecture_m3("doc-recent", "comptes_intermediaires", "2026-11-04", RECENT + [BASSE])])
+
+
+res, exc = run(_meme_document())
+a = filtre(etab(COMPTES, lectures=res[0]), "autonomie") if res else None
+check(a is not None and a.mesure and a.mesure.get("consommation_prevue") == 2.4e9,
+      "[F3] fictif : deux prévisions dans le même document — la plus forte (#105)",
       repr(exc) if exc else str(a.mesure.get("consommation_prevue") if a and a.mesure else None))
 
 # ── [F5] sans constat qui tranche ; « rien » sur une phrase qui le dit ───────────────────────────────
@@ -437,6 +495,27 @@ for nom, comptes in (("avec comptes", COMPTES), ("sans comptes de douze mois", C
           and any(p.genre == "citation" for p in a.pieces),
           f"[F2] fictif, {nom} : un doute sur la continuité de l'activité → alerte, cité", repr(exc) if exc else (a.niveau if a else ""))
 
+# ── [F3] une déclaration répétée de rapport en rapport : la plus récente fait foi ─────────────────────
+
+HORIZON_A = "We believe that our existing cash will enable us to fund our planned operations for at least 12 months following the date of this Annual Report."
+HORIZON_T = "We believe that our existing cash will enable us to fund our planned operations for at least 12 months following the date of this Quarterly Report."
+
+
+async def _repetee():
+    m = Simule({"prevision": [(HORIZON_A, "horizon_de_financement_annonce", None),
+                              (HORIZON_T, "horizon_de_financement_annonce", None)]})
+    return await _lire(m, docs=[lecture_m3("doc-annuel", "derniers_comptes_annuels", "2026-02-25", ["Liquidity.", HORIZON_A]),
+                                lecture_m3("doc-trim", "comptes_intermediaires", "2026-11-04", ["Liquidity.", HORIZON_T])])
+
+
+res, exc = run(_repetee())
+a = filtre(etab(COMPTES, lectures=res[0]), "autonomie") if res else None
+annonces = (a.mesure or {}).get("annonces_de_la_direction", []) if a else []
+docs_cites = {p.origines[0]["document"] for p in (a.pieces if a else ()) if p.genre == "citation"}
+check(annonces == [HORIZON_T] and docs_cites == {"doc-trim"},
+      "[F3] la même déclaration dans deux rapports (le nom du rapport change) : seule la plus récente est citée",
+      repr(exc) if exc else f"{annonces} {docs_cites}")
+
 # ── [R] les lectures réelles ─────────────────────────────────────────────────────────────────────────
 
 REELLES = json.load(gzip.open(FIXTURES / "filtres" / "lectures_reelles.json.gz", "rt", encoding="utf-8"))["lectures"]
@@ -446,7 +525,9 @@ EXPECT = {
                      "Company but does not include any financial covenants.", "aucun_engagement_financier", None)],
         "prevision": [("We believe that our existing cash, cash equivalents and marketable securities will enable us "
                        "to fund our planned operations for at least 12 months",
-                       "horizon_de_financement_annonce", None)],
+                       "horizon_de_financement_annonce", None),
+                      ("Revolution Medicines is reiterating full-year 2026 GAAP operating expense guidance of $2.1 "
+                       "billion to $2.2 billion", "depenses_annuelles_prevues", "$2.2 billion")],
     },
     "SpaceX": {
         "clauses": [("The sole financial maintenance covenant requires the Company to maintain a Consolidated "
@@ -497,13 +578,10 @@ for em in ("NVDA", "RVMD", "SpaceX"):
               "[R] RVMD : clauses — rien à signaler, sur la phrase du 10-Q le plus récent (#111)",
               f"{c.niveau} {c.pieces[0].origines[0] if c.pieces else ''}")
         a = f.filtre("autonomie")
-        check(a.niveau == F.A_SURVEILLER and a.mesure["source_retenue"] == "constatée"
-              and a.mesure.get("annonces_de_la_direction"),
-              "[R] RVMD : aucune prévision chiffrée lue — autonomie sur le constaté, l'annonce « au moins 12 mois » montrée",
-              str(a.mesure)[:300])
-        check(not any(re.search(r"(expect|anticipate)[^.]{0,80}(operating expenses|cash)[^.]{0,80}\$\d", mm, re.I)
-                      for s, mm in m.appels if s == "prevision"),
-              "[R] RVMD : aucun passage montré ne chiffre une prévision de dépenses (elle est dans un communiqué non collecté)")
+        check(a.niveau == F.A_SURVEILLER and a.mesure["source_retenue"] == "prévue par la direction"
+              and a.mesure["consommation_prevue"] == 2.2e9 and 19 < a.mesure["mois"] < 21,
+              "[R] RVMD : la prévision de l'annonce du 2026-11-04 (« operating expense guidance », borne haute 2,2 Md$) "
+              "l'emporte sur le constaté — ~20 mois, à surveiller (#105)", str(a.mesure)[:300])
     if em == "SpaceX":
         check(f.filtre("clauses").niveau == F.A_SURVEILLER and f.filtre("qui_decide").niveau == F.A_SURVEILLER,
               "[R] SpaceX : ratio de levier à respecter et actionnaire de contrôle — à surveiller, cités")
