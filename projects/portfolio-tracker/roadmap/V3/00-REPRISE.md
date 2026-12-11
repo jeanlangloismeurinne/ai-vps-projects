@@ -2,7 +2,7 @@
 id: reprise-cartes-provenance
 status: prompt-de-reprise
 created: 2026-08-19
-updated: 2026-12-11 (M5 lot 4 : passage réel, F8, correctif de lecture 1.3.0 déployé ; bloquant : un dossier terminé n'est pas relu) — historique des mises à jour : `git log` de ce fichier
+updated: 2026-12-11 (M5 lot 4 fait : passage réel, F8, lecture 1.3.0, relecture des dossiers terminés ; prochain : acceptation de M5) — historique des mises à jour : `git log` de ce fichier
 project: portfolio-tracker
 role: >
   Prompt de reprise du chantier V3. Ne porte que l'ÉTAT, le PROCHAIN PAS et les pointeurs. Récit →
@@ -42,12 +42,13 @@ plus passé, F7) ; `check_filtres_dossier.py` + `negatif_filtres_dossier.sh` 23/
 **Lot 4 commencé le 2026-12-11** : modèle réel de M2 (`recueil.modele_reel`) donné au déclencheur comme lecteur des
 filtres ; route `/v2/emetteurs/{e}/filtres` (+ geste) ; écran F10 (`FiltresEmetteur.js`) ; backend ET frontend
 déployés (frontend reconstruit à 20:15 après l'OOM du VPS qui avait tué le premier build).
-**Passage réel fait** (F3, F11 tenus, F12 : suite verte ; écran lu par l'utilisateur, geste « continuer » sur RVMD) ;
-**F8 fait** : il a trouvé la prévision de RVMD en base mais non lue → correctif livré (proximité, « guidance »,
-la plus récente fait foi ; paramètres 1.3.0, `a1266b9`). **Bloquant** : un dossier au parcours terminé n'est jamais
-relu (`etude/coeur.py`, `lecture_permise`) — les versions 1.3.0 portent la lecture 1.2.0. **Prochain pas : décision
-de l'utilisateur** (rouvrir le pas quand la clé de lecture change, ou relecture sur geste), puis relecture réelle,
-puis acceptation de M5 (`M5-filtres.md`, « Constaté au passage réel du lot 4 »). À faire confirmer :
+**Lot 4 fait le 2026-12-11** : passage réel NVDA/RVMD/SpaceX (F3, F11, F12 tenus ; écran F10 lu par l'utilisateur) ;
+F8 a trouvé la prévision de RVMD en base mais non lue → lecture par proximité, « guidance », la plus récente fait
+foi (paramètres 1.3.0) ; un dossier terminé se relit quand la méthode ou les documents changent (interrupteur
+`relire_dossier_termine`, **coupé en développement** sur arbitrage de l'utilisateur, à allumer en production ;
+geste `CD.rouvrir`) ; relecture d'acceptation faite : RVMD 19,9 mois sur la prévision (2,2 Md$). Détail :
+`M5-filtres.md`, « Constaté au passage réel du lot 4 ». **Prochain pas : acceptation de M5 par l'utilisateur**, puis
+archivage du plan et ouverture de M6. À faire confirmer :
 seuils de la dette (lot 1), niveaux attachés aux natures lues (lot 2) — `M5-filtres.md`, « Constaté ».
 **Ergonomie** : écrans de vérification par module seulement ; le parcours d'investissement se construit
 backend fini, décrit sur papier avant M11 (plan 07).
