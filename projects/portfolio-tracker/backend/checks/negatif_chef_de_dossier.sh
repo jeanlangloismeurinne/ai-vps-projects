@@ -66,6 +66,16 @@ mutations=(
 "$AUT¦    if a is not None and a.motif == ARRET_PAUSE_DEPENSE:¦    if False:¦[D12] un acte fait pendant une pause est enregistré, la pause reste"
 # [D12] « relancer b » relance le premier en échec, quel qu'il soit.
 "$AUT¦lambda a: pas is None or a.pas == pas¦lambda a: True¦[D12] la relance vise le pas nommé"
+# [D13] ce qui dépend du pas rouvert reste fait : la carte garderait des filtres périmés.
+"$AUT¦            if p.nom not in rouverts and any(a in rouverts for a in p.apres):¦            if False:¦[D13] le pas rouvert et ce qui en dépend"
+# [D13] rouvrir un pas pas fait est accepté.
+"$AUT¦    if pas not in etat.faits:¦    if False:¦[D13] rouvrir un pas qui n'est pas fait"
+# [D13] le motif n'est plus exigé.
+"$AUT¦    if not motif.strip():¦    if False:¦[D13] rouvrir sans dire pourquoi"
+# [D13] l'arrêt « parcours terminé » est gardé : la reprise se dirait « parcours allongé ».
+"$AUT¦    arret = None if etat.arret is not None and etat.arret.motif == ARRET_PARCOURS_TERMINE else etat.arret¦    arret = etat.arret¦[D13] la reprise d'un pas rouvert"
+# [D13] le journal ne dit pas pourquoi.
+"$AUT¦    detail = motif + (f\" ; repassent aussi : {', '.join(dependants)}\" if dependants else \"\")¦    detail = \"\"¦[D13] le journal dit quel pas est rouvert"
 )
 
 source "$(dirname "$0")/_negatif.sh"

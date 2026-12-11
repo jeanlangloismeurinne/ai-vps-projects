@@ -371,6 +371,11 @@ def relancer(etat: EtatDossier, pas: str | None = None) -> EtatDossier:
     return automate.relancer(etat, pas)
 
 
+def rouvrir(etat: EtatDossier, pas: str, parcours, *, motif: str) -> EtatDossier:
+    from . import automate
+    return automate.rouvrir(etat, pas, parcours, motif=motif)
+
+
 def afficher(etat: EtatDossier) -> str:
     from . import automate
     return automate.afficher(etat)

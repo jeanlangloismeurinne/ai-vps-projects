@@ -201,7 +201,9 @@ async def _passer(monde: Monde, dossier: str, *, le: str) -> Passage:
 
     # 3 ter. Établir les filtres (M5) : gratuits et refaits à chaque passage (de nouveaux comptes les
     # refont, une version de plus est classée), sauf la lecture des textes, payante : faite quand le pas
-    # des filtres l'attend (pas encore fait), hors pause de dépense, et rangée avec sa dépense.
+    # des filtres l'attend (pas encore fait), hors pause de dépense, et rangée avec sa dépense. Un dossier
+    # terminé se relit quand sa clé de lecture change (méthode ou documents) si l'interrupteur
+    # `relire_dossier_termine` est allumé (production) ; la relecture rouvre alors le pas (étape 4).
     vue_filtres = None
     depot_filtres = monde.filtres if monde.filtres is not None else FILTRES.DepotMemoire()
     try:
@@ -221,7 +223,8 @@ async def _passer(monde: Monde, dossier: str, *, le: str) -> Passage:
                 depot_filtres, comptes=comptes_f, connaissance=monde.connaissance,
                 vue_recueil=await R.vue_travaux(monde.recueil, dossier), emetteur=dossier,
                 specialite="" if fiche_f is None else fiche_f.specialite, modele=monde.lecteur_filtres, le=le,
-                lecture_permise=not pause and nom_f not in etat_f.faits,
+                lecture_permise=not pause and (nom_f not in etat_f.faits
+                                               or bool(referentiel()["relire_dossier_termine"])),
                 echecs=dict(etat_f.echecs).get(nom_f, 0))
         if vue_filtres.erreur:
             pannes.append(f"filtres : {vue_filtres.erreur}")
@@ -246,7 +249,13 @@ async def _passer(monde: Monde, dossier: str, *, le: str) -> Passage:
                                                           emetteur=dossier),
                            envoi=envoi, vue_comptes=vue_comptes, vue_filtres=vue_filtres,
                            envoi_filtres=envoi_filtres)
-            apres = CD.avancer(avant, pas, lecture_humaine=referentiel()["lecture_humaine"])
+            debut = avant
+            if vue_filtres is not None and vue_filtres.a_declarer and referentiel()["pas"]["filtres"] in avant.faits:
+                # Une lecture refaite sur un pas déjà fait : sa dépense est à déclarer, le pas repasse.
+                debut = CD.rouvrir(avant, referentiel()["pas"]["filtres"], pas,
+                                   motif="lecture des textes refaite : la méthode de lecture ou les documents lus "
+                                         "ont changé")
+            apres = CD.avancer(debut, pas, lecture_humaine=referentiel()["lecture_humaine"])
             depot.ranger(dossier, apres.vers_dict())
             await R.ranger_envoi(monde.recueil, envoi)
             await FILTRES.ranger_envoi(depot_filtres, envoi_filtres)

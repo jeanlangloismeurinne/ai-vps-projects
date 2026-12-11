@@ -46,7 +46,7 @@ rougi par `negatif_comptes_dossier.sh` (mutations chez l'automate).
 | Acte de votre part | pas humain ; sortie de module à relire ; acte demandé par un pas | `enregistrer_acte` (l'acte attendu, lui seul) |
 | Pause de dépense | 1 $ consommé depuis la dernière pause levée | `lever_pause` |
 | Échec répété | un pas échoue deux fois de suite | `relancer` |
-| Parcours terminé | plus aucun pas | — |
+| Parcours terminé | plus aucun pas | — (un pas rouvert par `rouvrir` le fait reprendre pour lui et ce qui en dépend) |
 | Attente | plus rien ne peut avancer, un travail est en cours | rien : le passage suivant le reprend |
 
 La **lecture humaine** de chaque sortie de module est la règle par défaut ; elle se lève module par
@@ -57,7 +57,9 @@ valeurs en vigueur sont une donnée du déclencheur (`app/modules/etude/referent
 
 ## Les gestes passent par le contrat (2026-11-21)
 
-`contrat.avancer`, `enregistrer_acte`, `lever_pause`, `relancer`, `afficher` délèguent à l'automate :
+`contrat.avancer`, `enregistrer_acte`, `lever_pause`, `relancer`, `rouvrir` (2026-12-11, M5 lot 4 : ce qu'un pas
+fait a produit est périmé — lui et ce qui en dépend repassent, motif obligatoire, au journal `pas_rouvert`),
+`afficher` délèguent à l'automate :
 le déclencheur et l'écran n'importent que le contrat (charte, point 2). `contrat.RangementMemoire` a
 l'interface du rangement en base (`ouvrir` / `refermer`, refus de deux passages partis de la même
 lecture), pour les contrôles du déclencheur.

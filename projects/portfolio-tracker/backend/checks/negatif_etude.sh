@@ -63,7 +63,7 @@ mutations=(
 # [L1] l'évaluation des sources appelle une relecture.
 "$J¦    \"recueil:evaluation_des_sources\": false,¦    \"recueil:evaluation_des_sources\": true,¦[L1] aucun arrêt pour vous"
 # [L1] les interrupteurs ne sont plus transmis : tout est relu.
-"$C¦            apres = CD.avancer(avant, pas, lecture_humaine=referentiel()[\"lecture_humaine\"])¦            apres = CD.avancer(avant, pas, lecture_humaine=None)¦[L1] aucun arrêt pour vous"
+"$C¦            apres = CD.avancer(debut, pas, lecture_humaine=referentiel()[\"lecture_humaine\"])¦            apres = CD.avancer(debut, pas, lecture_humaine=None)¦[L1] aucun arrêt pour vous"
 # [L1] la collecte est relue de nouveau (la valeur débrayée le 2026-11-22 ne tient plus).
 "$J¦    \"recueil\": false,¦    \"recueil\": true,¦[L1] aucun arrêt pour vous"
 # [T1] un geste sur une société non étudiée passe.

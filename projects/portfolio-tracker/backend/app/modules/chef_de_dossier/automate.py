@@ -357,6 +357,30 @@ def relancer(etat: EtatDossier, pas: str | None = None) -> EtatDossier:
     return _journal(etat, x.pas, "relance_decidee")
 
 
+def rouvrir(etat: EtatDossier, pas: str, parcours: Sequence[Pas], *, motif: str) -> EtatDossier:
+    """Ce qu'un pas fait a produit est périmé (la méthode de lecture des filtres a changé, de nouveaux documents
+    sont arrivés — M5 lot 4, 2026-12-11) : le pas et tout ce qui en dépend ne sont plus faits ; le reste reste
+    fait. Le dossier, s'il était terminé, reprend au passage suivant pour eux seuls. Le motif est obligatoire."""
+    if pas not in etat.faits:
+        raise GesteRefuse(f"le pas {pas!r} n'est pas fait : il n'y a rien à rouvrir")
+    if not motif.strip():
+        raise GesteRefuse("rouvrir un pas demande de dire pourquoi")
+    rouverts = [pas]
+    ajoute = True
+    while ajoute:               # jusqu'au point fixe : l'ordre de déclaration n'y est pour rien
+        ajoute = False
+        for p in parcours:
+            if p.nom not in rouverts and any(a in rouverts for a in p.apres):
+                rouverts.append(p.nom)
+                ajoute = True
+    faits = tuple(n for n in etat.faits if n not in rouverts)
+    arret = None if etat.arret is not None and etat.arret.motif == ARRET_PARCOURS_TERMINE else etat.arret
+    dependants = [n for n in rouverts[1:] if n in etat.faits]
+    detail = motif + (f" ; repassent aussi : {', '.join(dependants)}" if dependants else "")
+    return _journal(replace(etat, faits=faits, reserves=tuple(r for r in etat.reserves if r[0] not in rouverts),
+                            arret=arret), pas, "pas_rouvert", detail=detail)
+
+
 def conduire(depot: Depot, dossier: str, parcours: Sequence[Pas], *, palier_usd: float = PALIER_USD,
              lecture_humaine: Mapping[str, bool] | None = None) -> EtatDossier:
     """Lit l'état rangé, avance, range. C'est le seul geste qu'une tâche planifiée aura à faire."""

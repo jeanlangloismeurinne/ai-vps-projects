@@ -59,6 +59,13 @@ lecture, ni le chef de dossier, ni le rassemblement ne changent.
 (`lecture_humaine`) ; un interrupteur propre à un pas (« module:pas ») prime sur celui du module. Le
 dossier s'arrête une fois, après la collecte ; rétablir une relecture = basculer une valeur.
 
+**Relecture d'un dossier terminé (M5 lot 4, 2026-12-11)** : interrupteur `relire_dossier_termine` au
+référentiel. Allumé (la règle de production, arbitrage de l'utilisateur), la lecture des filtres est permise sur
+un pas déjà fait ; elle ne se refait que si la clé de lecture a changé (méthode ou documents), et une lecture
+dont le chef ne connaît pas la dépense rouvre le pas (`CD.rouvrir`) pour qu'elle soit déclarée. Coupé en phase de
+développement : on l'allume le temps d'un passage quand un contrôle d'acceptation exige la relecture.
+Garde : `check_filtres_dossier.py` [L], `negatif_filtres_dossier.sh`.
+
 ## Comment c'est construit
 
 ```

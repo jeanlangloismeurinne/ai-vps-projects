@@ -67,6 +67,12 @@ mutations=(
 "$DI¦                 \"response_format\": {\"type\": \"json_object\"},¦                 # format de réponse retiré¦[R] l'appel porte le modèle"
 # [R] le coût déclaré par le fournisseur est ignoré.
 "$DI¦    if isinstance(declare, (int, float)) and not isinstance(declare, bool) and declare >= 0:¦    if False:¦[R] la dépense est celle que le fournisseur déclare"
+# [L] l'interrupteur n'est plus lu : un dossier terminé n'est jamais relu (le défaut du 2026-12-11).
+"$ET¦                                               or bool(referentiel()[\"relire_dossier_termine\"])),¦                                               or False),¦[L] interrupteur allumé"
+# [L] l'interrupteur est ignoré : le dossier terminé est relu même coupé.
+"$ET¦                                               or bool(referentiel()[\"relire_dossier_termine\"])),¦                                               or True),¦[L] interrupteur coupé"
+# [L] la relecture ne rouvre pas le pas : sa dépense n'est jamais déclarée au chef.
+"$ET¦            if vue_filtres is not None and vue_filtres.a_declarer and referentiel()[\"pas\"][\"filtres\"] in avant.faits:¦            if False:¦[L] la dépense de la relecture"
 )
 HOTE_SI_SANS_CONTENEUR=0
 source "$(dirname "$0")/_negatif.sh"

@@ -22,6 +22,9 @@ que chacune vire au rouge quand on casse la règle.
         2026-11-14 : « on parallélise ce qui peut l'être »)
   [D12] plusieurs attentes à la fois : l'arrêt les énumère toutes ; chaque geste vise l'une
         d'elles ; une pause reste une pause
+  [D13] un pas fait se rouvre quand ce qu'il a produit est périmé (la méthode de lecture des filtres a
+        changé, M5 lot 4) : lui et ce qui en dépend repassent, le reste ne refait rien ; un pas pas fait
+        ne se rouvre pas ; le journal dit pourquoi
 """
 from __future__ import annotations
 
@@ -563,9 +566,37 @@ def _d12(b: Bilan) -> None:
             "[D12] la relance vise le pas nommé, et lui seul")
 
 
+def _d13(b: Bilan) -> None:
+    sim = Simulateur()
+    parcours = [sim.pas("fiche", "fiche_emetteur"), sim.pas("comptes", "comptes", ("fiche",)),
+                sim.pas("filtres", "filtres", ("comptes",), modeles=0.01),
+                sim.pas("carte", "carte", ("filtres",)), sim.pas("annexe", "collecte", ("fiche",))]
+    kw = dict(palier_usd=100.0, lecture_humaine=SANS_LECTURE)
+    etat = A.avancer(C.EtatDossier(DOSSIER), parcours, **kw)
+    b.check(etat.arret.motif == C.ARRET_PARCOURS_TERMINE, "[D13] le dossier fictif va au bout")
+    rouvert = C.rouvrir(etat, "filtres", parcours, motif="méthode de lecture changée")
+    b.check("filtres" not in rouvert.faits and "carte" not in rouvert.faits
+            and {"fiche", "comptes", "annexe"} <= set(rouvert.faits),
+            "[D13] le pas rouvert et ce qui en dépend ne sont plus faits ; le reste le reste")
+    b.check(rouvert.journal[-1].evenement == "pas_rouvert" and rouvert.journal[-1].pas == "filtres"
+            and "méthode de lecture changée" in rouvert.journal[-1].detail and "carte" in rouvert.journal[-1].detail,
+            "[D13] le journal dit quel pas est rouvert, pourquoi, et ce qui en dépend")
+    etat2 = A.avancer(rouvert, parcours, **kw)
+    b.check(etat2.arret.motif == C.ARRET_PARCOURS_TERMINE and sim.appels.get("filtres") == 2
+            and sim.appels.get("carte") == 2 and sim.appels.get("comptes") == 1 and sim.appels.get("annexe") == 1,
+            "[D13] le passage suivant refait le pas rouvert et ce qui en dépend, rien d'autre")
+    b.check(abs(etat2.depense.modeles_usd - 0.02) < 1e-9, "[D13] la dépense du pas refait est comptée")
+    b.check(not any(l.evenement == "parcours_allonge" for l in etat2.journal[len(rouvert.journal):]),
+            "[D13] la reprise d'un pas rouvert ne se dit pas « parcours allongé »")
+    b.check(refuse(lambda: C.rouvrir(rouvert, "filtres", parcours, motif="x"), C.GesteRefuse),
+            "[D13] rouvrir un pas qui n'est pas fait est refusé")
+    b.check(refuse(lambda: C.rouvrir(etat, "filtres", parcours, motif=""), C.GesteRefuse),
+            "[D13] rouvrir sans dire pourquoi est refusé")
+
+
 def main() -> int:
     b = Bilan()
-    for nom, section in (("[D1]", _d1), ("[D2]", _d2), ("[D3]", _d3), ("[D4]", _d4), ("[D5]", _d5), ("[D6]", _d6), ("[D7]/[D8]", _d7_d8), ("[D9]", _d9), ("[D10]", _d10), ("[D11]", _d11), ("[D12]", _d12)):
+    for nom, section in (("[D1]", _d1), ("[D2]", _d2), ("[D3]", _d3), ("[D4]", _d4), ("[D5]", _d5), ("[D6]", _d6), ("[D7]/[D8]", _d7_d8), ("[D9]", _d9), ("[D10]", _d10), ("[D11]", _d11), ("[D12]", _d12), ("[D13]", _d13)):
         # Une section qui plante (un geste refusé parce que la règle gardée est cassée) ne doit
         # jamais tuer le script avant son bilan : c'est un échec NOMMÉ, et les suivantes tournent.
         try:

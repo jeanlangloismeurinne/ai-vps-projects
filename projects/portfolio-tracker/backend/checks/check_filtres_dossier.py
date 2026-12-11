@@ -16,6 +16,9 @@ modèle est simulé). Rougi par `negatif_filtres_dossier.sh`.
   [E]  le modèle en échec : relu une fois, puis l'arrêt « échec répété » ; chaque essai compté ; votre
        relance relit
   [P]  la lecture n'est pas faite quand elle n'est pas permise (pause de dépense, pas déjà fait)
+  [L]  un dossier terminé et la méthode de lecture qui change (M5 lot 4) : interrupteur `relire_dossier_termine`
+       allumé (production) → relu une fois, le pas rouvert au journal, la dépense déclarée une fois, le dossier
+       retermine ; coupé (développement) → rien n'est relu
   [R]  le modèle RÉEL de M2 (`recueil.modele_reel`, transport simulé à la forme de DeepInfra) lit pour les
        filtres : mêmes constats que le modèle simulé, dépense du fournisseur comptée ; sans clef, échec nommé
 """
@@ -44,6 +47,8 @@ from app.modules.connaissance import contrat as K  # noqa: E402
 from app.modules.emetteurs import contrat as E  # noqa: E402
 from app.modules.etude import contrat as T  # noqa: E402
 from app.modules.filtres import contrat as F  # noqa: E402
+from app.modules.etude import coeur as TC  # noqa: E402
+from app.modules.filtres import coeur as FC  # noqa: E402
 from app.modules.filtres import dossier as FD  # noqa: E402
 from app.modules.filtres import serialisation as S  # noqa: E402
 from app.modules.recueil import adaptateurs as AD  # noqa: E402
@@ -421,6 +426,47 @@ def _corps() -> None:
     else:
         b.check(False, "[P] le scénario de la lecture non permise a planté")
 
+
+    # ── [L] un dossier terminé, la méthode de lecture qui change ────────────────────────────────────
+    async def s_relire(allume: bool):
+        monde, col, journal = await nouveau_monde()
+        await jusqu_a(monde, CD.ARRET_PARCOURS_TERMINE)
+        appels0 = len(monde.lecteur_filtres.appels)
+        ref_f, ref_t = copy.deepcopy(FC.referentiel()), copy.deepcopy(dict(TC.referentiel()))
+        ref_f["lecture"]["consigne"] += " (méthode révisée)"
+        ref_t["relire_dossier_termine"] = allume
+        anc_f, anc_t = FC.referentiel, TC.referentiel
+        FC.referentiel, TC.referentiel = (lambda: copy.deepcopy(ref_f)), (lambda: ref_t)
+        try:
+            for _ in range(4):
+                await T.passer(monde, EMETTEUR, le=JOUR)
+        finally:
+            FC.referentiel, TC.referentiel = anc_f, anc_t
+        e = await etat(monde)
+        return (e, len(monde.lecteur_filtres.appels) - appels0, len(await monde.filtres.lectures_rangees(EMETTEUR)),
+                len(await monde.filtres.declarees(EMETTEUR)))
+    r = run(s_relire(True))
+    if r:
+        e, appels, n_lectures, n_declarees = r
+        b.check(appels == 2 and n_lectures == 2,
+                "[L] interrupteur allumé : la méthode changée, le dossier terminé est relu une fois (pas à chaque passage)",
+                f"{appels} {n_lectures}")
+        b.check(any(l.evenement == "pas_rouvert" and l.pas == "filtres" for l in e.journal),
+                "[L] le pas des filtres est rouvert au journal du dossier", f"{[l.evenement for l in e.journal][-6:]}")
+        b.check(n_declarees == 2 and abs(depense_filtres(e) - 4 * COUT) < 1e-9,
+                "[L] la dépense de la relecture est déclarée une fois au chef de dossier (F11)",
+                f"{n_declarees} {depense_filtres(e)}")
+        b.check(e.arret is not None and e.arret.motif == CD.ARRET_PARCOURS_TERMINE and "filtres" in e.faits,
+                "[L] relu, le dossier retermine", f"{e.arret} {e.faits}")
+    else:
+        b.check(False, "[L] le scénario de la relecture a planté")
+    r = run(s_relire(False))
+    if r:
+        e, appels, n_lectures, n_declarees = r
+        b.check(appels == 0 and n_lectures == 1 and not any(l.evenement == "pas_rouvert" for l in e.journal),
+                "[L] interrupteur coupé : rien n'est relu, rien n'est rouvert", f"{appels} {n_lectures}")
+    else:
+        b.check(False, "[L] le scénario sans relecture a planté")
 
     # ── [R] le modèle réel de M2 branché aux filtres ─────────────────────────────────────────────
     class PosteDeepInfra:
