@@ -2,7 +2,7 @@
 id: reprise-cartes-provenance
 status: prompt-de-reprise
 created: 2026-08-19
-updated: 2026-12-11 (M5 lot 3 construit hors ligne, migration 067 éprouvée sur base jetable, non appliquée ; prochain : appliquer 067 puis lot 4) — historique des mises à jour : `git log` de ce fichier
+updated: 2026-12-11 (M5 lot 4 commencé : 067 appliquée, lecteur réel, route et écran F10 déployés ; prochain : passage réel, F8, F11) — historique des mises à jour : `git log` de ce fichier
 project: portfolio-tracker
 role: >
   Prompt de reprise du chantier V3. Ne porte que l'ÉTAT, le PROCHAIN PAS et les pointeurs. Récit →
@@ -38,10 +38,12 @@ demandent au fil de leur pas la dernière convocation et les annonces importante
 lecture se fait une fois, les pièces arrivées, rangée avec sa dépense et déclarée une fois au chef de dossier ;
 versions classées quand elles changent (F9) ; geste du gérant « continuer / arrêter » (un dossier arrêté n'est
 plus passé, F7) ; `check_filtres_dossier.py` + `negatif_filtres_dossier.sh` 23/23 ; **migration 067 écrite et
-éprouvée sur base jetable** (`check_filtres_persist.py`, `negatif_filtres_persist.sh`), **NON appliquée**.
-⚠️ **Ne pas déployer avant d'appliquer 067** : `etude.monde_en_base` range déjà les filtres par elle.
-**Prochain pas : appliquer 067** (#17), puis **lot 4** (modèle réel donné au déclencheur — `lecteur_filtres`,
-écran, passage réel NVDA/RVMD/SpaceX, contrôle par l'ancien système F8, dépense F11). À faire confirmer :
+éprouvée sur base jetable** puis **APPLIQUÉE en production le 2026-12-11** (`check_filtres_persist` 95 ok sur la vraie base).
+**Lot 4 commencé le 2026-12-11** : modèle réel de M2 (`recueil.modele_reel`) donné au déclencheur comme lecteur des
+filtres ; route `/v2/emetteurs/{e}/filtres` (+ geste) ; écran F10 (`FiltresEmetteur.js`) ; backend ET frontend
+déployés (frontend reconstruit à 20:15 après l'OOM du VPS qui avait tué le premier build).
+**Prochain pas** : faire lire l'écran F10 à l'utilisateur ; passage réel NVDA/RVMD/SpaceX (F3, F12 — payant,
+~0,004 $/dossier, à faire valider), contrôle par l'ancien système (F8, gratuit), dépense mesurée (F11). À faire confirmer :
 seuils de la dette (lot 1), niveaux attachés aux natures lues (lot 2) — `M5-filtres.md`, « Constaté ».
 **Ergonomie** : écrans de vérification par module seulement ; le parcours d'investissement se construit
 backend fini, décrit sur papier avant M11 (plan 07).
@@ -94,7 +96,7 @@ payante avant le module M6 (carte).**
 - **Chapitres instruits de l'ancien enchaînement** (NVDA, RVMD, MSFT, mesurés le 2026-10-16/17) : archive, « 2026-11-21 — sorti de la reprise » ; ils ne sont pas repris (charte 7).
 - **Suite** `bash backend/checks/run_all.sh` (rouge connu : `check_signature_modele_persist`, données de l'ancien enchaînement) : total, date et commit du dernier passage dans `backend/checks/LIGNE_DE_BASE.md` (écrit par le lanceur — seule source du chiffre, ne pas le recopier ici). Négatifs (2026-10-23, après B4f : explorateur 5/5, architecte 51/51, modèle 71/71, architecture 6/6, périmètre 32/32, ventilation 19/19 — les négatifs se lancent DEPUIS `backend/`).
 - **Production** : rebuild de sécurité du 31/10 (`46a663f`) — embarque B4d, #143, B4f, B4g et le maillon 1 (vérifié fichier par fichier le 2026-11-16) ; M1 pas encore déployé. Migration 062 appliquée. Détail des déploiements et porte de l'architecte NVDA : archive, « 2026-11-13 — sortis de la reprise ».
-- **Migration 063 APPLIQUÉE le 2026-11-16** (fiches des émetteurs, journal des sources avec évaluations et mises en suspens, état des dossiers) ; **064** (`recueil_*`) et **065** (`connaissance_*`, `etude_*`) APPLIQUÉES le 2026-11-22 ; prochaine : 067 (écrite le 2026-12-11, filtres de M5 — à appliquer ; 066 = classement des comptes, appliquée le 2026-12-05 ; 062 = PV de l'architecture, appliquée le 2026-10-22 ; 061 = registres du classeur : architectures, fourchettes, scénarios, déplacements ; 060 = geste `retablir` au PV ; 059 = classement décidé par le comité ; 058 = geste `reinitialiser` au PV ; 056/057 = prompt search-worker v5/v6). Catalogue d'événements **1.7.0** ; notes flash 1.7.0 : RVMD #730-#739,
+- **Migration 063 APPLIQUÉE le 2026-11-16** (fiches des émetteurs, journal des sources avec évaluations et mises en suspens, état des dossiers) ; **064** (`recueil_*`) et **065** (`connaissance_*`, `etude_*`) APPLIQUÉES le 2026-11-22 ; prochaine : 068 (067 = filtres de M5, appliquée le 2026-12-11 ; 066 = classement des comptes, appliquée le 2026-12-05 ; 062 = PV de l'architecture, appliquée le 2026-10-22 ; 061 = registres du classeur : architectures, fourchettes, scénarios, déplacements ; 060 = geste `retablir` au PV ; 059 = classement décidé par le comité ; 058 = geste `reinitialiser` au PV ; 056/057 = prompt search-worker v5/v6). Catalogue d'événements **1.7.0** ; notes flash 1.7.0 : RVMD #730-#739,
   NVDA #740-#745, MSFT #746-#750.
 - **Réglage `v2_auto_enabled` = FALSE** (le matin ne fait que recenser). Crédit DeepInfra : vérifier par
   un appel minimal avant toute grosse dépense.
