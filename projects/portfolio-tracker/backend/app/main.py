@@ -59,7 +59,7 @@ app.include_router(portfolio_v2.router)
 app.include_router(calendar_v2.router)
 
 # V2 routers (flow_version='v2', espace disjoint — chaîne d'analyse curator→research→bull/bear→synthèse)
-from app.api import analysis_v2, comptes_v2, emetteurs_v2, etude_v2, knowledge_v2, modele_entreprise_v2, parcours_v2, valorisation_v2, nasdaq as nasdaq_api
+from app.api import analysis_v2, comptes_v2, emetteurs_v2, etude_v2, filtres_v2, knowledge_v2, modele_entreprise_v2, parcours_v2, valorisation_v2, nasdaq as nasdaq_api
 app.include_router(analysis_v2.router)
 app.include_router(knowledge_v2.router)
 app.include_router(parcours_v2.router)
@@ -68,6 +68,7 @@ app.include_router(modele_entreprise_v2.router)
 app.include_router(emetteurs_v2.router)
 app.include_router(etude_v2.router)
 app.include_router(comptes_v2.router)
+app.include_router(filtres_v2.router)
 app.include_router(nasdaq_api.router)
 
 
@@ -192,10 +193,14 @@ async def _passage_des_etudes():
     outils = R.outils_reels(clef_moteur=settings.EXA_API_KEY) if settings.EXA_API_KEY else None
     evaluateur = (R.evaluateur_reel(outils, clef_modele=settings.DEEPINFRA_API_KEY)
                   if outils is not None and settings.DEEPINFRA_API_KEY else None)
+    # Le lecteur des filtres (M5) : le même modèle réel ; sans clef, la lecture attend et le passage le dit.
+    lecteur_filtres = (R.modele_reel(outils, clef_modele=settings.DEEPINFRA_API_KEY)
+                       if outils is not None and settings.DEEPINFRA_API_KEY else None)
     le = datetime.now(ZoneInfo("Europe/Paris")).date().isoformat()
     try:
         async with get_db_session() as conn:
-            passages = await T.traiter_les_dossiers(T.monde_en_base(conn, outils=outils, evaluateur=evaluateur), le=le)
+            passages = await T.traiter_les_dossiers(T.monde_en_base(conn, outils=outils, evaluateur=evaluateur,
+                                                                       lecteur_filtres=lecteur_filtres), le=le)
     except Exception:  # noqa: BLE001 — la tâche suivante repassera ; la panne se lit au journal du service
         logger.exception("passage des études : la tâche a échoué")
         return

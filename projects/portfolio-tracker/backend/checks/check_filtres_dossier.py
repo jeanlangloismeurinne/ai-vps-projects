@@ -16,6 +16,8 @@ modèle est simulé). Rougi par `negatif_filtres_dossier.sh`.
   [E]  le modèle en échec : relu une fois, puis l'arrêt « échec répété » ; chaque essai compté ; votre
        relance relit
   [P]  la lecture n'est pas faite quand elle n'est pas permise (pause de dépense, pas déjà fait)
+  [R]  le modèle RÉEL de M2 (`recueil.modele_reel`, transport simulé à la forme de DeepInfra) lit pour les
+       filtres : mêmes constats que le modèle simulé, dépense du fournisseur comptée ; sans clef, échec nommé
 """
 from __future__ import annotations
 
@@ -418,6 +420,78 @@ def _corps() -> None:
                 "[P] les mêmes documents lus : la lecture ne se refait pas", f"{appels_encore} {n_lectures}")
     else:
         b.check(False, "[P] le scénario de la lecture non permise a planté")
+
+
+    # ── [R] le modèle réel de M2 branché aux filtres ─────────────────────────────────────────────
+    class PosteDeepInfra:
+        """Le transport, à la forme d'une réponse DeepInfra : l'objet que rendrait le modèle simulé, et un
+        coût déclaré par le fournisseur."""
+
+        def __init__(self):
+            self.simule, self.corps = Lecteur([]), []
+
+        async def envoyer(self, adresse, corps, *, en_tetes, delai_s=0.0):
+            self.corps.append((adresse, dict(corps), dict(en_tetes)))
+            msgs = {m["role"]: m["content"] for m in corps["messages"]}
+            objet, _ = await self.simule.completer(modele=corps["model"], consigne=msgs["system"],
+                                                   message=msgs["user"], temperature=corps["temperature"],
+                                                   max_jetons=corps["max_tokens"])
+            rep = {"choices": [{"finish_reason": "stop", "message": {"content": json.dumps(objet)}}],
+                   "usage": {"estimated_cost": 0.0015, "prompt_tokens": 900, "completion_tokens": 40}}
+            return AD.Lu(200, json.dumps(rep).encode())
+
+    async def s_reel():
+        monde, col, journal = await nouveau_monde()
+        await jusqu_a(monde, CD.ARRET_PARCOURS_TERMINE)
+        kd, rd = monde.connaissance, monde.recueil
+        cpt = (await C.lire_comptes_classes(monde.comptes, EMETTEUR)).comptes
+        vr = await R.vue_travaux(rd, EMETTEUR)
+        poste = PosteDeepInfra()
+        reel = R.modele_reel(R.OutilsReels(transport=poste, moteur=None), clef_modele="clef-de-controle")
+        simule = Lecteur([])
+        d_reel, d_simule = F.DepotMemoire(), F.DepotMemoire()
+        a = await F.etablir_au_dossier(d_reel, comptes=cpt, connaissance=kd, vue_recueil=vr, emetteur=EMETTEUR,
+                                       specialite="", modele=reel, le=JOUR, lecture_permise=True, echecs=0)
+        bb = await F.etablir_au_dossier(d_simule, comptes=cpt, connaissance=kd, vue_recueil=vr, emetteur=EMETTEUR,
+                                        specialite="", modele=simule, le=JOUR, lecture_permise=True, echecs=0)
+        sans = R.modele_reel(R.OutilsReels(transport=PosteDeepInfra(), moteur=None), clef_modele="")
+        d_sans = F.DepotMemoire()
+        c = await F.etablir_au_dossier(d_sans, comptes=cpt, connaissance=kd, vue_recueil=vr, emetteur=EMETTEUR,
+                                       specialite="", modele=sans, le=JOUR, lecture_permise=True, echecs=0)
+        from app.modules.filtres import rangement as FR
+        lr = await FR.lectures_rangees(d_reel, EMETTEUR)
+        ls = await FR.lectures_rangees(d_simule, EMETTEUR)
+        lc = await FR.lectures_rangees(d_sans, EMETTEUR)
+        return a, bb, c, poste, lr, ls, lc
+    r = run(s_reel())
+    if r:
+        a, bb, c, poste, lr, ls, lc = r
+
+        def constats(lectures):
+            return sorted((x.sujet, x.nature, x.piece.libelle) for l in lectures for su in l.lectures.sujets
+                          for x in su.constats)
+
+        def depense(lectures):
+            return sum(l.lectures.depense.modeles_usd for l in lectures)
+
+        b.check(a.lecture_a_jour and len(poste.corps) == 2 and constats(lr) and constats(lr) == constats(ls),
+                "[R] le modèle réel lit pour les filtres : deux sujets envoyés, mêmes constats que le modèle simulé",
+                f"{len(poste.corps)} {constats(lr)} / {constats(ls)}")
+        adresse, corps, en_tetes = poste.corps[0] if poste.corps else ("", {}, {})
+        b.check(corps.get("response_format") == {"type": "json_object"} and corps.get("temperature") == 0
+                and en_tetes.get("Authorization") == "Bearer clef-de-controle"
+                and corps.get("model") == json.loads((BACKEND / "app/modules/filtres/referentiel.json")
+                                                     .read_text())["lecture"]["modele"],
+                "[R] l'appel porte le modèle, la température et la clef donnés : objet JSON exigé",
+                f"{corps.get('model')} {corps.get('temperature')}")
+        b.check(abs(depense(lr) - 2 * 0.0015) < 1e-9,
+                "[R] la dépense est celle que le fournisseur déclare (deux lectures)", f"{depense(lr)}")
+        raisons = [su.raison for l in lc for su in l.lectures.sujets if su.statut == F.EN_ECHEC]
+        b.check(not c.lecture_a_jour and len(raisons) == 2 and all("aucune clef" in x for x in raisons),
+                "[R] sans clef : chaque lecture en échec, nommée « aucune clef », rien n'est réputé lu",
+                f"{c.lecture_a_jour} {raisons}")
+    else:
+        b.check(False, "[R] le scénario du modèle réel a planté")
 
 
 def main() -> int:

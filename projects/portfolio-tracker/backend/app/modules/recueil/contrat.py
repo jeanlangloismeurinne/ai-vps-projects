@@ -433,8 +433,16 @@ def evaluateur_reel(outils: OutilsReels, *, clef_modele: str) -> Evaluateur:
                                modele=ModeleDeepInfra(outils.transport, clef_modele))
 
 
+def modele_reel(outils: OutilsReels, *, clef_modele: str) -> Any:
+    """Le modèle réel (DeepInfra), seul : un objet JSON et ce qu'il a coûté (`completer`). Prêté aux modules
+    qui lisent des textes par un modèle (les filtres de M5) : une seule façon d'appeler le fournisseur, de
+    reprendre une erreur passagère et de compter la dépense. Échec : `ModeleEnEchec`, avec sa dépense."""
+    from .adaptateurs.deepinfra import ModeleDeepInfra
+    return ModeleDeepInfra(outils.transport, clef_modele)
+
+
 __all__ = [
-    "pas_evaluation", "OutilsReels", "outils_reels", "evaluateur_reel", "genres",
+    "pas_evaluation", "OutilsReels", "outils_reels", "evaluateur_reel", "modele_reel", "genres",
     "VERSION_CONTRAT", "Demande", "Provenance", "Qualification", "Document", "Indisponibilite",
     "Reponse", "Recueil", "Depot", "DepotMemoire", "depot_base", "lire_recueil", "lire_contenu", "collecter",
     "traiter_les_travaux", "evaluer_les_sources_rencontrees", "vue_ecran", "pas_collecte", "Envoi",

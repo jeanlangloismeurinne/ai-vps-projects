@@ -11,6 +11,8 @@ RG="app/modules/filtres/rangement.py"
 K="app/modules/filtres/contrat.py"
 SE="app/modules/filtres/serialisation.py"
 ET="app/modules/etude/coeur.py"
+RC="app/modules/recueil/contrat.py"
+DI="app/modules/recueil/adaptateurs/deepinfra.py"
 
 mutations=(
 # [D] les annonces sont demandées depuis une date fixe, pas depuis la clôture de M4.
@@ -59,6 +61,12 @@ mutations=(
 "$D¦        nouvelles = [(r, d) for r, d in vue.a_declarer if r not in envoi_filtres.declarees]¦        nouvelles = list(vue.a_declarer)¦[E] chaque essai échoué est compté et déclaré"
 # [P] la lecture se fait même quand elle n'est pas permise.
 "$D¦        if a_lire and not lecture_permise:¦        if False:¦[P] lecture non permise"
+# [R] la fabrique du modèle réel perd la clef qu'on lui donne.
+"$RC¦    return ModeleDeepInfra(outils.transport, clef_modele)¦    return ModeleDeepInfra(outils.transport, \"\")¦[R] le modèle réel lit pour les filtres"
+# [R] l'appel n'exige plus un objet JSON.
+"$DI¦                 \"response_format\": {\"type\": \"json_object\"},¦                 # format de réponse retiré¦[R] l'appel porte le modèle"
+# [R] le coût déclaré par le fournisseur est ignoré.
+"$DI¦    if isinstance(declare, (int, float)) and not isinstance(declare, bool) and declare >= 0:¦    if False:¦[R] la dépense est celle que le fournisseur déclare"
 )
 HOTE_SI_SANS_CONTENEUR=0
 source "$(dirname "$0")/_negatif.sh"
