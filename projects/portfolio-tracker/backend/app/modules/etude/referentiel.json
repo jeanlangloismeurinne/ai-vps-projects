@@ -10,7 +10,7 @@
     "filtres": false
   },
   "_relire_dossier_termine": "Un dossier au parcours terminé est relu quand la méthode de lecture des filtres ou les documents lus changent (le pas des filtres est rouvert, la dépense déclarée au chef de dossier). Arbitrage de l'utilisateur du 2026-12-11 : en production, un changement de méthode entraîne relecture (true) ; en phase de développement, coupé (false) — on ne relit que lorsqu'un contrôle d'acceptation en a besoin, en l'allumant le temps d'un passage. Coupé, une version des filtres peut se reclasser sous des paramètres neufs sur une lecture faite par la méthode précédente.",
-  "relire_dossier_termine": true,
+  "relire_dossier_termine": false,
   "_passage": "La durée qu'un passage sur un dossier ne dépasse pas : au-delà il est arrêté, noté « interrompu », et le dossier reprend au passage suivant (un blocage, réseau ou autre, ne reste jamais muet et ne retient pas les autres dossiers). Calibrée large : une collecte de rapport annuel lit quelques documents, chaque lecture réseau a son propre délai de 60 s. La tâche de fond repasse toutes les « intervalle_min » minutes.",
   "passage": {
     "delai_par_dossier_s": 600,

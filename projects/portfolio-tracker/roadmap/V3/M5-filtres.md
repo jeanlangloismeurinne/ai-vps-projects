@@ -266,3 +266,17 @@ ce qui fixe les questions 1 et 3.
   nouveaux documents arrivés après la fin du parcours (F9). Contredit l'intention du lot 3 (« la lecture ne se
   refait que si les documents lus ou la méthode changent »). La relance existante ne sert qu'après un échec
   répété. **Décision demandée à l'utilisateur** (reprise).
+- **Arbitrage de l'utilisateur (2026-12-11)** : en production, un changement de méthode entraîne relecture ; en
+  développement, on ne relit que lorsqu'un contrôle d'acceptation en a besoin. Construit : interrupteur
+  `relire_dossier_termine` (référentiel de l'étude 1.4.0, **coupé**), geste `CD.rouvrir` (le pas et ce qui en
+  dépend repassent, motif au journal `pas_rouvert`) pour que la dépense de la relecture soit déclarée ; gardes
+  `check_filtres_dossier` [L], `check_chef_de_dossier` [D13] ; commit `e775bc6`.
+- **Relecture d'acceptation faite en réel** (interrupteur allumé le temps d'un passage, puis recoupé) : RVMD
+  autonomie **19,9 mois sur la prévision de la direction (2,2 Md$, annonce du 2026-11-04 citée)**, à surveiller ;
+  horizon de financement cité par le seul 10-Q du 2026-11-04 (2 phrases au lieu de 7) ; NVDA et SpaceX : mêmes
+  niveaux ; chaque dossier rouvert une fois, chaque relecture déclarée une fois (dépense 0,0002 à 0,0007 $).
+  **F8 revu** : RVMD autonomie M5 ~20 mois contre 21,5 à l'ancien, même source (la prévision) — le désaccord
+  restant n'est que le nom du niveau (l'échelle de l'ancien ne connaissait pas le seuil de 24 mois). Le geste
+  « continuer » de l'utilisateur sur RVMD porte sur la version précédente : l'écran le dit (F9).
+- **Reste** : coupé, l'interrupteur laisse une version se reclasser sous des paramètres neufs sur une lecture
+  faite par la méthode précédente (dit au référentiel de l'étude) ; à allumer pour de bon en production.
