@@ -23,7 +23,7 @@ mutations=(
 # [D3] avancer lève tout seul un arrêt : une pause ne tiendrait qu'un tour.
 "$AUT¦etat.arret.motif in (ARRET_PAUSE_DEPENSE, ARRET_PARCOURS_TERMINE):¦etat.arret.motif in (ARRET_PARCOURS_TERMINE,):¦[D12] toujours en pause : avancer ne fait rien"
 # [D4] on insiste sans fin sur un pas qui échoue.
-"$AUT¦ECHECS_AVANT_ARRET = 2 ¦ECHECS_AVANT_ARRET = 99¦[D4] deux échecs de suite"
+"$CON¦ECHECS_AVANT_ARRET = 2¦ECHECS_AVANT_ARRET = 99¦[D4] deux échecs de suite"
 # [D5] « source indisponible » redevient un échec : la société sans dépôt ne traverserait plus.
 "$AUT¦    if rendu.issue in (FAIT, INDISPONIBLE):¦    if rendu.issue in (FAIT,):¦[D5] la réserve reste au dossier"
 # [D6] par défaut on ne lit plus rien : l'automatisation deviendrait la règle, la lecture l'exception.

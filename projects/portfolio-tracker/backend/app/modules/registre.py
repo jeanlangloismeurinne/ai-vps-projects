@@ -90,8 +90,9 @@ MODULES: tuple[Module, ...] = (
              "ses pièces ; jamais un arrêt.",
         prefixe_tables="filtres_",
         # M4 : les comptes reconstitués (cases et leur origine, famille de comptes) ; M3 : la recherche par
-        # les mots et la citation vérifiée (lecture des textes, lot 2) ; le chef de dossier : la dépense.
-        lit=("comptes", "connaissance", "chef_de_dossier"),
+        # les mots et la citation vérifiée (lecture des textes, lot 2) ; le chef de dossier : la dépense et
+        # le pas ; M2 : le vocabulaire des genres et les demandes au fil du dossier (lot 3).
+        lit=("comptes", "connaissance", "chef_de_dossier", "recueil"),
     ),
     Module(
         nom="etude",
@@ -99,8 +100,8 @@ MODULES: tuple[Module, ...] = (
              "tâche de fond a relevé, lu et fait avancer, et les gestes qui lèvent un arrêt.",
         prefixe_tables="etude_",
         # Le parcours qu'il conduit : la fiche, la collecte, la lecture, l'état du dossier ; et les
-        # besoins initiaux des modules consommateurs.
-        lit=("chef_de_dossier", "emetteurs", "recueil", "connaissance", "comptes"),
+        # besoins initiaux des modules consommateurs ; les filtres (M5) et le geste « arrêter » du gérant.
+        lit=("chef_de_dossier", "emetteurs", "recueil", "connaissance", "comptes", "filtres"),
     ),
 )
 

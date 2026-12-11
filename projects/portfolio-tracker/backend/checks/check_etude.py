@@ -495,14 +495,17 @@ def main() -> int:
         casse = await T.passer(monde, EMETTEUR, le=JOUR)            # documents arrivés, lecture en panne
         monde.connaissance.ranger_lecture = anc
         relu = await T.passer(monde, EMETTEUR, le=JOUR)             # la lecture reprend
+        # M5 (lot 3, 2026-12-11) : les filtres demandent la convocation au fil du dossier ; elle est relevée
+        # au passage suivant, et le parcours se termine — un passage noté de plus avant le passage vide.
+        suite = await T.passer(monde, EMETTEUR, le=JOUR)
         n = len(await monde.etude.passages(EMETTEUR))
         vide = await T.passer(monde, EMETTEUR, le=JOUR)             # attend votre relecture : rien de neuf
         n_apres = len(await monde.etude.passages(EMETTEUR))
         lues = await T.lire_etudes(monde)
-        return n, vide, n_apres, casse, relu, lues
+        return n, vide, n_apres, casse, relu, lues, suite
     r = run(s_journal())
-    n, vide, n_apres, casse, relu, lues = r if r else (0, None, -1, None, None, [])
-    b.check(n == 3 and vide and vide.issue == T.RIEN_DE_NEUF and n_apres == n,
+    n, vide, n_apres, casse, relu, lues, suite = r if r else (0, None, -1, None, None, [], None)
+    b.check(n == 4 and vide and vide.issue == T.RIEN_DE_NEUF and n_apres == n,
             "[T2] seul un passage qui a fait quelque chose est noté", f"{n} {vide} {n_apres}")
     b.check(casse and "mise en lecture" in casse.detail and "disque plein" in casse.detail,
             "[T2] une panne en route se dit dans le passage", f"{casse and casse.detail}")
@@ -511,7 +514,7 @@ def main() -> int:
             "[T2] la panne n'empêche pas le dossier d'avancer", f"{casse and casse.evenements}")
     b.check(relu and len(relu.lectures) == 3 and not relu.detail,
             "[T2] la panne passée, le passage suivant met en lecture", f"{relu}")
-    b.check(len(lues) == 1 and lues[0].dernier_passage == relu
+    b.check(len(lues) == 1 and lues[0].dernier_passage == suite
             and lues[0].dossier_en_clair.startswith(f"Dossier {EMETTEUR}"),
             "[T2] la lecture du module : l'étude, son dernier passage, le dossier en clair",
             f"{lues}")

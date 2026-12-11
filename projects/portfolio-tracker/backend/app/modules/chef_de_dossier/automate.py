@@ -39,6 +39,7 @@ from .contrat import (
     Arret,
     Attente,
     Contexte,
+    ECHECS_AVANT_ARRET,
     Depense,
     Depot,
     EtatDossier,
@@ -52,7 +53,6 @@ from .contrat import (
 )
 
 PALIER_USD = 1.0          # arbitrage du 2026-11-13 : une pause tous les 1 $ consommés sur un dossier
-ECHECS_AVANT_ARRET = 2    # « arrêt au premier refus répété »
 _EPS = 1e-9
 
 

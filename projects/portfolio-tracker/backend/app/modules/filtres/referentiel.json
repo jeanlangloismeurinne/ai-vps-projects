@@ -1,6 +1,6 @@
 {
   "_role": "Les paramètres du fonds pour les filtres (M5) : seuils, exclusions, lignes des comptes lues. Rien de ce fichier n'est écrit dans le code ; changer un seuil change la version, donc l'empreinte des filtres. Arbitrages : `roadmap/V3/M5-filtres.md` §4 (2026-12-06).",
-  "version": "1.1.0",
+  "version": "1.2.0",
 
   "_filtres": "Les cinq filtres, dans l'ordre où le gérant les lit.",
   "filtres": [
@@ -166,5 +166,25 @@
     "million": 1000000.0,
     "billion": 1000000000.0,
     "trillion": 1000000000000.0
+  },
+
+  "_dossier": "Les filtres dans le dossier (lot 3, 2026-12-11). `demandes` : ce que les filtres demandent à la collecte (vocabulaire des genres de M2), au fil de leur pas — rien n'est ajouté à la collecte initiale des autres modules. `depuis` : vide pour un genre « dernier » ; « cloture » pour un genre qui s'étend depuis une date, et la date est alors la clôture du dernier exercice selon M4 (une seule définition, la sienne). Ce que ferait un vrai fonds : pour la prévision de dépenses, l'analyste ouvre le communiqué de résultats annuels et ceux qui ont suivi ; pour savoir qui décide, la dernière convocation à l'assemblée. Constaté au lot 2 : la prévision de RVMD n'est dans aucun de ses 10-K/10-Q, elle est dans un communiqué. `motif_min` : un geste du gérant (continuer, arrêter) dit pourquoi, en au moins ce nombre de caractères.",
+
+  "dossier": {
+    "demandes": [
+      {
+        "genre": "annonces_importantes",
+        "depuis": "cloture",
+        "filtres": ["autonomie"],
+        "motif": "la prévision de dépenses de la direction se lit dans ses communiqués de résultats"
+      },
+      {
+        "genre": "document_de_convocation",
+        "depuis": "",
+        "filtres": ["qui_decide"],
+        "motif": "qui décide (actionnaire de contrôle, droits de vote, conseil) se lit dans la convocation à l'assemblée"
+      }
+    ],
+    "motif_min": 10
   }
 }

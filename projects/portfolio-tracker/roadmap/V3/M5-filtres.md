@@ -162,7 +162,7 @@ ce qui fixe les questions 1 et 3.
 |---|---|---|---|
 | 1 | Contrat 1.0.0, référentiel (seuils, exclusions), autonomie, dette, hors compétence, calculés sur les comptes de M4 ; société fictive | F1, F2, F4, F6 (hors réel) | **construit hors ligne le 2026-12-06** : `check_filtres.py` 71 ok (fictif + fixtures réelles NVDA, RVMD, SpaceX copiées des versions classées en production, JPM), `negatif_filtres.sh` 31/31 ; charte 34 ok |
 | 2 | Lecture des textes (si question 1 a) : passages candidats par la recherche de M3, choix et qualification par un modèle simulé dans les contrôles, citation vérifiée par M3 ; clauses, qui décide, prévision de la direction | F3 (fictif), F5 | **construit hors ligne le 2026-12-06** : `check_filtres_lecture.py` 61 ok (fictif + lectures réelles NVDA, RVMD, SpaceX copiées de la production), `negatif_filtres_lecture.sh` 25/25 ; lot 1 : 73 ok, 30/30 |
-| 3 | Pas du chef de dossier, geste du gérant, attente avant la première dépense (selon question 2), versions et rangement en base (migration 067, préfixe `filtres_`) ; **besoins de collecte des filtres** (document de convocation, annonces importantes — constaté au lot 2) | F7, F9 | à faire |
+| 3 | Pas du chef de dossier, geste du gérant, attente avant la première dépense (selon question 2), versions et rangement en base (migration 067, préfixe `filtres_`) ; **besoins de collecte des filtres** (document de convocation, annonces importantes — constaté au lot 2) | F7, F9 | **3a construit hors ligne le 2026-12-11** (en mémoire : `check_filtres_dossier.py`, `negatif_filtres_dossier.sh`) ; **3b écrit** (migration 067, `depot_base.py`, `check_filtres_persist.py`) — à éprouver sur base jetable, puis appliquer |
 | 4 | Écran, passage réel NVDA, RVMD, SpaceX, contrôle par l'ancien système, dépense mesurée | F3, F8, F10, F11, F12 | à faire |
 
 **Constaté en construisant le lot 1 (2026-12-06)** :
@@ -199,3 +199,23 @@ ce qui fixe les questions 1 et 3.
   engagement → alerte ; ratio ou trésorerie minimale à respecter → à surveiller ; actionnaire de contrôle,
   droits de vote multiples, dispense des règles d'indépendance → à surveiller ; conseil renouvelé par tiers,
   restrictions usuelles, horizon de financement annoncé → information).
+
+**Constaté en construisant le lot 3 (2026-12-11, gratuit, société fictive et modèle simulé)** :
+- **Besoins** : déclarés au fil du pas des filtres (pas dans la collecte initiale, qui reste celle de M4) — la
+  dernière convocation, et les annonces importantes **depuis la clôture du dernier exercice selon M4** (fonction
+  `cloture()` ajoutée au contrat de M4 : une seule définition). Sans clôture connue, la seule convocation.
+- **La lecture se fait une fois, quand les pièces demandées sont arrivées** ; elle est rangée avec sa dépense
+  et ne se refait que si les documents lus ou la méthode de lecture changent. Sans modèle donné au passage :
+  elle attend, la panne est dite. Le modèle en échec : relu au passage suivant, puis l'arrêt « échec répété »
+  (votre relance relit). Seuil lu chez le chef de dossier (`ECHECS_AVANT_ARRET` passé dans son contrat).
+- **Défaut trouvé par le contrôle** : l'automate rejoue un pas en échec dans le même passage ; le pas rendait
+  alors deux échecs sur une seule lecture et déclarait deux fois sa dépense. Corrigé (une lecture déclarée une
+  fois par envoi ; l'échec rendu une fois, la relecture au passage suivant) ; en base, une lecture déclarée
+  deux fois est refusée (contrainte d'unicité). **Le même rejeu menace M2** : `_declarer` compare à la vue
+  figée du passage — une collecte en échec avec dépense serait déclarée deux fois. Non corrigé (module
+  accepté) : à éprouver par un contrôle puis corriger.
+- **Geste du gérant** : rangé par M5 avec l'empreinte de la version vue ; « arrêter » → le déclencheur ne passe
+  plus sur le dossier (issue `arrete`, rien ne se fait), « continuer » le reprend ; l'écran du dossier dit qui,
+  quand, pourquoi. Aucune alerte n'arrête (F7, éprouvé : « qui décide » à surveiller, dossier terminé).
+- **Versions (F9)** : établies à chaque passage (gratuit), classées seulement si elles changent ; le geste
+  garde la version qu'il a vue, l'écran dit quand elle n'est plus la version en vigueur.

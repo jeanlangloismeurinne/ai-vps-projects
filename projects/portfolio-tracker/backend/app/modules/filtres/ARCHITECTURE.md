@@ -1,10 +1,11 @@
 # Filtres — `app/modules/filtres/`
 
-Contrat **1.1.0**, paramètres 1.1.0. Module M5 du plan `roadmap/V3/07-avant-comite.md` ; tri, questions
+Contrat **1.2.0**, paramètres 1.2.0. Module M5 du plan `roadmap/V3/07-avant-comite.md` ; tri, questions
 tranchées (2026-12-06 : 1a, 2b, 3a, 4a) et acceptation (F1-F12) : `roadmap/V3/M5-filtres.md`. **État : lots 1
 et 2 construits hors ligne le 2026-12-06** (autonomie, dette, hors compétence ; lecture des textes avec un
-modèle simulé) ; lots 3-4 à faire (pas du chef de dossier, besoins de collecte et rangement ; écran, modèle
-réel et passage réel).
+modèle simulé) ; **lot 3 construit hors ligne le 2026-12-11** (le dossier : besoins de collecte, pas du chef de
+dossier, lecture faite une fois et déclarée une fois, versions, geste du gérant ; migration 067 écrite) ; lot 4
+à faire (écran, modèle réel et passage réel).
 
 *Ce que ferait un vrai fonds* : avant d'engager l'analyste, le gérant passe une demi-heure de tri ; chaque
 réponse inquiétante est notée avec sa pièce et lui remonte. Le tri n'arrête jamais un dossier tout seul.
@@ -63,17 +64,46 @@ prévision à la main ET une lecture : refusé).
 - Une **case calculée** (le flux disponible) n'a pas d'origine propre : ses pièces sont les cases de son
   équation, lue dans la case elle-même (`Case.equation`, M4).
 
+## Dans le dossier (lot 3)
+
+- **Besoins** (`dossier.demandes_du_dossier`, section `dossier` du référentiel) : demandés au fil du pas, dans le
+  vocabulaire des genres de M2 — la dernière convocation (qui décide) et les annonces importantes depuis la
+  clôture de M4 (`comptes.cloture`, une seule définition) ; sans clôture, la seule convocation.
+- **Établir au dossier** (`contrat.etablir_au_dossier`, appelé par le déclencheur à chaque passage, après les
+  comptes) : les filtres sont refaits sur la dernière version classée des comptes (gratuit) et **classés
+  s'ils diffèrent** de la dernière version (F9 ; ajout seul). La **lecture des textes** (payante) n'est faite
+  que si elle est permise (pas des filtres pas encore fait, dossier hors pause de dépense), que les demandes
+  sont réglées, et qu'aucune lecture n'est rangée pour les mêmes documents et la même méthode (`cle` :
+  documents lus par M3 + section `lecture` du référentiel). Elle est **rangée avec sa dépense**, réussie ou
+  non. Sans modèle donné au passage : elle attend (`sans_modele`, panne dite) — sauf si aucun passage ne parle
+  des sujets (rien à demander au modèle). Après un échec : relue tant que le pas n'a pas échoué
+  `ECHECS_AVANT_ARRET` fois (contrat du chef de dossier) ; votre relance relit.
+- **Le pas** (`contrat.pas_filtres`) : demande ses pièces (comme M4 : `R.suivre_demandes`), attend la lecture,
+  **déclare la dépense de lecture une seule fois** (rangs déclarés dans `EnvoiFiltres`, rangés dans la même
+  transaction que l'état du dossier ; en base, une lecture ne se déclare pas deux fois). L'automate rejoue un
+  pas en échec dans le même passage : l'échec d'une lecture n'est rendu qu'une fois, le rejeu rend « en cours ».
+  Issue : « fait », ou « indisponible » avec ce qui n'a pas pu être examiné. **Aucun niveau n'arrête** (F7).
+- **Le geste du gérant** (`contrat.enregistrer_geste`) : continuer ou arrêter, daté, motivé, signé (jamais
+  « systeme »), avec l'empreinte de la version vue ; le plus récent est en vigueur. `contrat.arrete` est lu par
+  le déclencheur : un dossier arrêté n'est plus passé (issue `arrete`) jusqu'à « continuer ».
+
 ## Comment c'est construit
 
 ```
 contrat.py        les objets, les niveaux, `Modele` (interface), `etablir_filtres`, `lire_textes`, `empreinte`
 coeur.py          les règles — pur ; lit M4 par son contrat, les paramètres dans le référentiel
 lecture.py        la lecture des textes — passages candidats (M3), appel du modèle reçu, vérification, citation
+dossier.py        le dossier (lot 3) : demandes, établissement au fil du passage, le pas du chef de dossier
+rangement.py      versions classées, lectures rangées, gestes du gérant, vue de l'écran
+serialisation.py  filtres et lectures en JSON et retour, à l'identique
+depot_base.py     seul fichier à nommer les tables `filtres_*` (migration 067)
 referentiel.json  les paramètres du fonds : filtres, lignes des comptes lues, seuils, exclusions, lecture
-                  (expressions, natures et leur niveau, modèle, plafonds, consigne), version
+                  (expressions, natures et leur niveau, modèle, plafonds, consigne), dossier (demandes, motif
+                  d'un geste), version
 ```
 
-Préfixe des tables : `filtres_` (déclaré ; aucune table avant le lot 3, migration 067).
+Tables (migration 067, ajout seul) : `filtres_lectures`, `filtres_declarations` (une lecture déclarée une fois,
+par l'unicité), `filtres_versions`, `filtres_gestes`.
 
 ## Invariant → assert garant
 
@@ -108,12 +138,27 @@ fictive partagée : `checks/_filtres_fictive.py`.
 | F11 | Dépense portée par les filtres ; modèle et date dans l'empreinte | [F11] |
 | R | Réel : phrases décisives montrées et citées sur le vrai texte ; RVMD sans prévision chiffrée lue ; taille des questions bornée | [R] |
 
+Dossier : `checks/check_filtres_dossier.py` (société fictive du dossier de M4, collecte et modèle simulés) ;
+test négatif `checks/negatif_filtres_dossier.sh` (23 mutations). En base : `checks/check_filtres_persist.py`
+(et son négatif), sur une base jetable où 063 → 067 sont appliquées.
+
+| Ligne | Invariant | Assert |
+|---|---|---|
+| D | Demandes : annonces depuis la clôture de M4, dernière convocation ; sans clôture, la seule convocation ; référentiel mal formé refusé | [D] |
+| S | Relecture à l'identique (NVDA, RVMD, SpaceX réels ; filtres lus avec citations) | [S] |
+| F9 | Nouveaux comptes → une version de plus ; mêmes filtres → rien ; A → B → A ajoute ; le geste garde sa version | [V] |
+| F7 | Geste : refus nommés ; « arrêter » arrête le passage, « continuer » reprend ; un filtre signalé n'arrête rien | [G], [B] |
+| F11 | Une lecture, quand les pièces sont là ; dépense déclarée une fois ; mêmes documents → pas de relecture | [B], [P] |
+| — | Sans modèle : attente dite ; modèle en échec : relu une fois puis arrêt, chaque essai compté | [M], [E] |
+
 ## Ce qui n'existe pas encore (dit, pas caché)
 
 - Le **modèle réel** : celui de M2 (`recueil/adaptateurs/deepinfra.py`) a la forme `Modele` ; son
   branchement passe par un contrat (lot 4). Coût estimé sur les vrais documents : 0,003 à 0,004 $ par dossier.
-- Les **besoins de collecte** des filtres (lot 3) : document de convocation (qui décide) et annonces
-  importantes (la prévision de dépenses de RVMD est dans un communiqué, pas dans ses 10-K/10-Q).
+- La **migration 067** est écrite, pas appliquée ; le monde en base du déclencheur range déjà les filtres par
+  elle (`etude.monde_en_base`) : **ne pas déployer ce code avant d'appliquer 067**.
+- Le **modèle réel** n'est pas donné au déclencheur (`lecteur_filtres`) : sans lui, la lecture attend (lot 4).
+- Une lecture **ne se refait pas** une fois le pas fait, même si de nouveaux documents arrivent (suivi : M11).
 - La **période** d'une prévision est rangée telle que l'auteur la dit, jamais jugée (une prévision d'un
   exercice déjà écoulé compterait).
 - Les expressions sont en **anglais** (les rapports lus) : une société déposant dans une autre langue n'aura

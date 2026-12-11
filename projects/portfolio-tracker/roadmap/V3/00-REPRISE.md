@@ -2,7 +2,7 @@
 id: reprise-cartes-provenance
 status: prompt-de-reprise
 created: 2026-08-19
-updated: 2026-12-06 (M5 lot 2 construit hors ligne ; prochain : lot 3) — historique des mises à jour : `git log` de ce fichier
+updated: 2026-12-11 (M5 lot 3 construit hors ligne, migration 067 éprouvée sur base jetable, non appliquée ; prochain : appliquer 067 puis lot 4) — historique des mises à jour : `git log` de ce fichier
 project: portfolio-tracker
 role: >
   Prompt de reprise du chantier V3. Ne porte que l'ÉTAT, le PROCHAIN PAS et les pointeurs. Récit →
@@ -31,18 +31,18 @@ SpaceX au contrat 2.5.1 ; **relecture humaine des comptes laissée débrayée** 
 humain ») ; option C reportée avec déclencheur (plan 07) ; rien de l'ancien code à supprimer (tout a encore un
 lecteur dans l'ancien enchaînement) ; dossier archivé : `roadmap/archive/V3-M4-comptes-segments.md`.
 
-**M5 « Filtres » OUVERT le 2026-12-06** : tri et acceptation (F1-F12) écrits AVANT la construction dans
-`roadmap/V3/M5-filtres.md` ; **quatre questions tranchées le 2026-12-06** (1a lecture par un modèle dès M5 → M5
-premier module qui cite, K12/K14 soldés ici ; 2b pas d'attente du gérant pendant la construction, à rouvrir au
-parcours ; 3a ; 4a). **Lot 1 construit hors ligne le 2026-12-06** (autonomie, dette, hors compétence sur les comptes de M4 ;
-`check_filtres.py` 71 ok, `negatif_filtres.sh` 31/31) : RVMD réel « à surveiller » (30 mois sur le constaté,
-consommation +58 %), NVDA rien, SpaceX autonomie non examinée. **Lot 2 construit hors ligne le 2026-12-06**
-(lecture des textes, modèle simulé ; `check_filtres_lecture.py` 61 ok, `negatif_filtres_lecture.sh` 25/25, sur les
-vraies lectures de M3) : RVMD clauses « rien » sur sa phrase « no financial covenants » ; SpaceX ratio de levier et
-actionnaire de contrôle « à surveiller » ; **la prévision de dépenses RVMD et la circulaire d'assemblée ne sont pas
-collectées** (M2 sait le faire : besoins à déclarer au lot 3) ; coût estimé 0,003-0,004 $ par dossier. **Prochain
-pas : lot 3** (besoins de collecte, pas du chef de dossier, geste du gérant, rangement, migration 067) ; à faire
-confirmer : seuils de la dette (lot 1) et niveaux attachés aux natures lues (lot 2) — `M5-filtres.md`, « Constaté ».
+**M5 « Filtres » OUVERT le 2026-12-06** (plan, acceptation F1-F12, questions tranchées 1a/2b/3a/4a :
+`roadmap/V3/M5-filtres.md`). **Lots 1 et 2 construits hors ligne le 2026-12-06** (autonomie, dette, hors
+compétence ; lecture des textes, modèle simulé). **Lot 3 construit hors ligne le 2026-12-11** : les filtres
+demandent au fil de leur pas la dernière convocation et les annonces importantes depuis la clôture de M4 ; la
+lecture se fait une fois, les pièces arrivées, rangée avec sa dépense et déclarée une fois au chef de dossier ;
+versions classées quand elles changent (F9) ; geste du gérant « continuer / arrêter » (un dossier arrêté n'est
+plus passé, F7) ; `check_filtres_dossier.py` + `negatif_filtres_dossier.sh` 23/23 ; **migration 067 écrite et
+éprouvée sur base jetable** (`check_filtres_persist.py`, `negatif_filtres_persist.sh`), **NON appliquée**.
+⚠️ **Ne pas déployer avant d'appliquer 067** : `etude.monde_en_base` range déjà les filtres par elle.
+**Prochain pas : appliquer 067** (#17), puis **lot 4** (modèle réel donné au déclencheur — `lecteur_filtres`,
+écran, passage réel NVDA/RVMD/SpaceX, contrôle par l'ancien système F8, dépense F11). À faire confirmer :
+seuils de la dette (lot 1), niveaux attachés aux natures lues (lot 2) — `M5-filtres.md`, « Constaté ».
 **Ergonomie** : écrans de vérification par module seulement ; le parcours d'investissement se construit
 backend fini, décrit sur papier avant M11 (plan 07).
 
@@ -76,6 +76,11 @@ payante avant le module M6 (carte).**
 - Interrupteur `porte_admet_reponses_refusees` : devient sans objet avec l'ancien architecte (à retirer à son tri).
 - NASDAQ : sous-projet indépendant, hors chantier V3 — sa reprise : `backend/app/nasdaq/00-REPRISE-NASDAQ.md`.
 - 26 contrôles sans test négatif à leur nom ; deux modèles épinglés dans le code : soldés module par module.
+- **Rejeu d'un pas en échec dans le même passage** (constaté au lot 3 de M5, 2026-12-11) : l'automate
+  rejoue aussitôt un pas en échec ; `recueil._declarer` compare à la vue figée du passage → une collecte en
+  échec avec dépense serait **déclarée deux fois**. Non corrigé (M2 accepté) : contrôle rouge d'abord.
+- `negatif_comptes_persist.sh` : la mutation « trigger d'ajout seul retiré » ne peut pas rougir (le contrôle
+  se connecte en `portfolio_user`, que le privilège seul arrête) — M5 vérifie le trigger posé ; à reporter chez M4.
 - `backend/tools/mesure_gate_capacite4.py` ne compile pas (erreur d'indentation, relevée par la garde des
   accès le 2026-11-13) : outil de l'ancien enchaînement, à supprimer ou réparer au tri de M6.
 - Chef de dossier : rangement en base (migration 063, appliquée le 2026-11-16) ; déclencheur (module
@@ -89,7 +94,7 @@ payante avant le module M6 (carte).**
 - **Chapitres instruits de l'ancien enchaînement** (NVDA, RVMD, MSFT, mesurés le 2026-10-16/17) : archive, « 2026-11-21 — sorti de la reprise » ; ils ne sont pas repris (charte 7).
 - **Suite** `bash backend/checks/run_all.sh` (rouge connu : `check_signature_modele_persist`, données de l'ancien enchaînement) : total, date et commit du dernier passage dans `backend/checks/LIGNE_DE_BASE.md` (écrit par le lanceur — seule source du chiffre, ne pas le recopier ici). Négatifs (2026-10-23, après B4f : explorateur 5/5, architecte 51/51, modèle 71/71, architecture 6/6, périmètre 32/32, ventilation 19/19 — les négatifs se lancent DEPUIS `backend/`).
 - **Production** : rebuild de sécurité du 31/10 (`46a663f`) — embarque B4d, #143, B4f, B4g et le maillon 1 (vérifié fichier par fichier le 2026-11-16) ; M1 pas encore déployé. Migration 062 appliquée. Détail des déploiements et porte de l'architecte NVDA : archive, « 2026-11-13 — sortis de la reprise ».
-- **Migration 063 APPLIQUÉE le 2026-11-16** (fiches des émetteurs, journal des sources avec évaluations et mises en suspens, état des dossiers) ; **064** (`recueil_*`) et **065** (`connaissance_*`, `etude_*`) APPLIQUÉES le 2026-11-22 ; prochaine : 067 (066 = classement des comptes, appliquée le 2026-12-05 ; 062 = PV de l'architecture, appliquée le 2026-10-22 ; 061 = registres du classeur : architectures, fourchettes, scénarios, déplacements ; 060 = geste `retablir` au PV ; 059 = classement décidé par le comité ; 058 = geste `reinitialiser` au PV ; 056/057 = prompt search-worker v5/v6). Catalogue d'événements **1.7.0** ; notes flash 1.7.0 : RVMD #730-#739,
+- **Migration 063 APPLIQUÉE le 2026-11-16** (fiches des émetteurs, journal des sources avec évaluations et mises en suspens, état des dossiers) ; **064** (`recueil_*`) et **065** (`connaissance_*`, `etude_*`) APPLIQUÉES le 2026-11-22 ; prochaine : 067 (écrite le 2026-12-11, filtres de M5 — à appliquer ; 066 = classement des comptes, appliquée le 2026-12-05 ; 062 = PV de l'architecture, appliquée le 2026-10-22 ; 061 = registres du classeur : architectures, fourchettes, scénarios, déplacements ; 060 = geste `retablir` au PV ; 059 = classement décidé par le comité ; 058 = geste `reinitialiser` au PV ; 056/057 = prompt search-worker v5/v6). Catalogue d'événements **1.7.0** ; notes flash 1.7.0 : RVMD #730-#739,
   NVDA #740-#745, MSFT #746-#750.
 - **Réglage `v2_auto_enabled` = FALSE** (le matin ne fait que recenser). Crédit DeepInfra : vérifier par
   un appel minimal avant toute grosse dépense.

@@ -370,6 +370,15 @@ def demandes_au_fil(comptes: Comptes) -> tuple[DemandeAuFil, ...]:
     return coeur.demandes_au_fil(comptes)
 
 
+def cloture(comptes: Comptes) -> str:
+    """La date d'où M4 compte « depuis la clôture » : la fin du dernier exercice reconstitué ; sans
+    exercice, la plus ancienne des périodes intermédiaires ; sans rien, "". Lue par les modules qui
+    demandent eux aussi « depuis la clôture » (M5, 2026-12-11) : une seule définition, celle de M4.
+    Ajout d'une lecture : l'objet `Comptes` ne change pas, la version du contrat non plus."""
+    from . import coeur
+    return coeur._cloture(comptes)
+
+
 async def vue_comptes(recueil_depot: Any, emetteur: str, *,
                       correction: Mapping[str, str] | None = None) -> VueComptes:
     """Les comptes d'un dossier, établis depuis ce que sa collecte a rangé (les données structurées les

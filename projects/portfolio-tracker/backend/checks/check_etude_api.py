@@ -130,8 +130,11 @@ def main() -> int:
     b.check(r.status_code == 200 and "lecture:collecte" in r.json()["etat"]["actes_accomplis"],
             "[E4] l'acte attendu est enregistré", f"{r.status_code} {r.text[:300]}")
     asyncio.run(T.traiter_les_dossiers(monde, le=F.JOUR))
+    # M5 (lot 3, 2026-12-11) : les filtres demandent la convocation au fil du dossier ; elle est relevée au
+    # passage d'après — deux passages mènent le dossier au bout.
+    asyncio.run(T.traiter_les_dossiers(monde, le=F.JOUR))
     fin = cl.get(url).json()["etude"]["etat"]["arret"] or {}
-    b.check(fin.get("motif") == "parcours_termine", "[E4] le passage suivant mène le dossier au bout", f"{fin}")
+    b.check(fin.get("motif") == "parcours_termine", "[E4] les passages suivants mènent le dossier au bout", f"{fin}")
 
     # [E5]
     lue = next((l for l in con.get("lectures", []) if l["statut"] == "lue" and F.SITE in l["adresse"]), None)

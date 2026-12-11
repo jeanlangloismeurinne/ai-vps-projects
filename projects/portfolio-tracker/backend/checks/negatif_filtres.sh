@@ -14,7 +14,7 @@ mutations=(
 # [T0] le cœur ouvre lui-même une connexion.
 "$C¦import json¦import json\nimport urllib.request¦[T0] ni réseau, ni base, ni modèle : coeur.py"
 # [T0] le cœur lit l'intérieur de M4.
-"$C¦from . import contrat as F¦from . import contrat as F\nfrom app.modules.comptes import coeur as _m4¦[T0] il ne lit M4 que par son contrat : coeur.py"
+"$C¦from . import contrat as F¦from . import contrat as F\nfrom app.modules.comptes import coeur as _m4¦[T0] il ne lit M4, M3, M2 et le chef de dossier que par leur contrat : coeur.py"
 # [F1] une ligne des comptes écrite dans le cœur.
 "$C¦_GRAVITE = {¦_LIGNE = \"tresorerie\"\n_GRAVITE = {¦[F1] aucune ligne des comptes dans le code : coeur.py"
 # [F1] un seuil écrit dans le cœur.

@@ -65,6 +65,11 @@ def _usd(x: float) -> float:
     return round(float(x), 6)
 
 
+
+# Deux échecs de suite d'un pas arrêtent le dossier (« arrêt au premier refus répété ») ; un module qui
+# retente un travail payant après un échec lit ce seuil ici, jamais une copie (M5, lot 3).
+ECHECS_AVANT_ARRET = 2
+
 @dataclass(frozen=True)
 class Depense:
     """Ce qu'un pas a coûté. Modèles ET recherches web, comptés à part : le coût complet d'un

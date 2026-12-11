@@ -29,7 +29,7 @@ from typing import Any, AsyncContextManager, Callable, Mapping, Protocol, Sequen
 
 from app.modules.emetteurs.contrat import UTILISATEUR  # noqa: F401 — l'auteur des gestes de l'écran (détenteur : M1)
 
-VERSION_CONTRAT = "1.2.0"
+VERSION_CONTRAT = "1.3.0"
 NOM_DU_MODULE = "etude"
 
 # Ce qu'un passage a fait sur un dossier.
@@ -38,7 +38,8 @@ RIEN_DE_NEUF = "rien_de_neuf"     # passage fait, rien n'a bougé (non journalis
 DEJA_EN_COURS = "deja_en_cours"   # un autre passage tient ce dossier : celui-ci ne fait rien
 NON_ETUDIE = "non_etudie"         # la société n'est pas à l'étude : rien ne se fait
 INTERROMPU = "interrompu"         # le passage a dépassé sa durée : arrêté, noté ; le suivant reprend
-ISSUES = (AVANCE, RIEN_DE_NEUF, DEJA_EN_COURS, NON_ETUDIE, INTERROMPU)
+ARRETE = "arrete"                 # le gérant a arrêté le dossier (geste « arrêter » des filtres, M5) : rien ne se fait
+ISSUES = (AVANCE, RIEN_DE_NEUF, DEJA_EN_COURS, NON_ETUDIE, INTERROMPU, ARRETE)
 
 
 class GesteRefuse(ValueError):
@@ -175,6 +176,8 @@ class Monde:
     evaluateur: Any = None
     transaction: Callable[[], AsyncContextManager] = field(default=_sans_transaction)
     comptes: Any = None     # le classement des comptes (M4) ; absent : les comptes ne sont pas classés
+    filtres: Any = None     # le rangement des filtres (M5) ; absent : rangés en mémoire le temps du passage
+    lecteur_filtres: Any = None  # le modèle qui lit les textes pour les filtres (M5) ; absent : la lecture attend
 
 
 # ── LA lecture ──────────────────────────────────────────────────────────────────────────────
@@ -211,7 +214,8 @@ async def traiter_les_dossiers(monde: Monde, *, le: str, delai_par_dossier_s: fl
     return await coeur.traiter_les_dossiers(monde, le=le, delai_par_dossier_s=delai_par_dossier_s)
 
 
-def monde_en_base(connexion: Any, *, outils: Any = None, evaluateur: Any = None) -> Monde:
+def monde_en_base(connexion: Any, *, outils: Any = None, evaluateur: Any = None,
+                  lecteur_filtres: Any = None) -> Monde:
     """Le monde de la tâche planifiée : tous les dépôts en base sur UNE connexion que l'appelant
     possède (les transactions du passage s'y ouvrent). `outils` et `evaluateur` : ceux de la collecte
     (`recueil.outils_reels`, `recueil.evaluateur_reel`), construits par l'appelant avec les clefs du
@@ -219,12 +223,14 @@ def monde_en_base(connexion: Any, *, outils: Any = None, evaluateur: Any = None)
     from app.modules.chef_de_dossier import contrat as CD
     from app.modules.comptes import contrat as COMPTES
     from app.modules.connaissance import contrat as K
+    from app.modules.filtres import contrat as FILTRES
     from app.modules.emetteurs import contrat as E
     from app.modules.recueil import contrat as R
     return Monde(etude=depot_base(connexion), chef=CD.depot_base(connexion), emetteurs=E.depot_base(connexion),
                  recueil=R.depot_base(connexion), connaissance=K.depot_base(connexion), outils=outils,
                  evaluateur=evaluateur, transaction=connexion.transaction,
-                 comptes=COMPTES.depot_base(connexion))
+                 comptes=COMPTES.depot_base(connexion), filtres=FILTRES.depot_base(connexion),
+                 lecteur_filtres=lecteur_filtres)
 
 
 async def enregistrer_acte(monde: Monde, dossier: str, cle: str, *, le: str) -> str:

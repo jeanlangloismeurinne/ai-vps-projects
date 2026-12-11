@@ -3,12 +3,15 @@
 Un passage, dans cet ordre (M3 §2 ; arbitrages du 2026-11-21) :
 
   1. le dossier est-il à l'étude ? sinon rien (K10) ; un autre passage le tient-il ? alors rien ;
+     le gérant l'a-t-il arrêté (geste « arrêter » des filtres, M5) ? alors rien, jusqu'à « continuer » ;
   2. RELEVER — sauf si le dossier est en pause de dépense ou terminé : rien de payant ne se lance
      alors (les collectes lancées attendent, les sources rencontrées aussi) ;
        · répondre aux demandes de collecte lancées pour CE dossier (M2) ;
        · faire juger les sources inconnues rencontrées pour CE dossier (M2 → M1) ;
   3. LIRE — mettre en lecture les documents arrivés (M3, code sans modèle, gratuit : même en pause) ;
      puis ÉTABLIR LES COMPTES (M4, gratuit) tant que leur pas n'est pas fait ;
+     puis ÉTABLIR LES FILTRES (M5) : gratuits, sauf la lecture des textes, faite une fois quand leur pas
+     l'attend et hors pause de dépense ;
   4. AVANCER ET RANGER, dans UNE transaction : l'état du dossier (chef de dossier) et ce que ses pas
      ont décidé (les demandes à lancer, la dépense déclarée) sont rangés ensemble ou pas du tout.
 
@@ -31,9 +34,11 @@ from app.modules.chef_de_dossier import contrat as CD
 from app.modules.comptes import contrat as COMPTES
 from app.modules.connaissance import contrat as K
 from app.modules.emetteurs import contrat as E
+from app.modules.filtres import contrat as FILTRES
 from app.modules.recueil import contrat as R
 
 from .contrat import (
+    ARRETE,
     AVANCE,
     DEJA_EN_COURS,
     INTERROMPU,
@@ -92,7 +97,9 @@ def rassembler(besoins: Mapping[str, Sequence[Mapping[str, Any]]], dossier: str)
 
 def parcours(dossier: str, *, fiche: Any, demandes: Sequence[R.Demande], vue_recueil: R.VueTravaux,
              vue_lecture: K.VueLecture, envoi: R.Envoi,
-             vue_comptes: COMPTES.VueComptes | None = None) -> list[CD.Pas]:
+             vue_comptes: COMPTES.VueComptes | None = None,
+             vue_filtres: FILTRES.VueFiltres | None = None,
+             envoi_filtres: FILTRES.EnvoiFiltres | None = None) -> list[CD.Pas]:
     """Le parcours d'un dossier aujourd'hui : la fiche, la collecte des besoins, le suivi de
     l'évaluation des sources qu'elle rencontre, la mise en lecture, les comptes (M4, qui demandent au
     fil du dossier ce qui leur manque). Chaque module accepté y ajoutera son pas."""
@@ -103,6 +110,9 @@ def parcours(dossier: str, *, fiche: Any, demandes: Sequence[R.Demande], vue_rec
         R.pas_evaluation(noms["evaluation"], dossier, vue_recueil, envoi, apres=(noms["collecte"],)),
         K.pas_lecture(noms["lecture"], vue_lecture, apres=(noms["collecte"],)),
         COMPTES.pas_comptes(noms["comptes"], dossier, vue_comptes, vue_recueil, envoi, apres=(noms["collecte"],)),
+        FILTRES.pas_filtres(noms["filtres"], dossier, vue_filtres, vue_recueil, envoi,
+                            envoi_filtres if envoi_filtres is not None else FILTRES.EnvoiFiltres(dossier, []),
+                            apres=(noms["comptes"], noms["lecture"])),
     ]
 
 
@@ -128,6 +138,8 @@ async def _peek(monde: Monde, dossier: str) -> CD.EtatDossier:
 async def passer(monde: Monde, dossier: str, *, le: str) -> Passage:
     if await monde.etude.etude(dossier) is None:  # non étudié : rien ne se fait
         return Passage(dossier=dossier, le=le, issue=NON_ETUDIE)
+    if monde.filtres is not None and await FILTRES.arrete(monde.filtres, dossier) is not None:
+        return Passage(dossier=dossier, le=le, issue=ARRETE)   # seul votre geste arrête ; « continuer » reprend
     if not await monde.etude.prendre(dossier):
         return Passage(dossier=dossier, le=le, issue=DEJA_EN_COURS)
     try:
@@ -187,6 +199,37 @@ async def _passer(monde: Monde, dossier: str, *, le: str) -> Passage:
     except Exception as exc:  # noqa: BLE001
         pannes.append(f"comptes : {type(exc).__name__}: {exc}")
 
+    # 3 ter. Établir les filtres (M5) : gratuits et refaits à chaque passage (de nouveaux comptes les
+    # refont, une version de plus est classée), sauf la lecture des textes, payante : faite quand le pas
+    # des filtres l'attend (pas encore fait), hors pause de dépense, et rangée avec sa dépense.
+    vue_filtres = None
+    depot_filtres = monde.filtres if monde.filtres is not None else FILTRES.DepotMemoire()
+    try:
+        etat_f = await _peek(monde, dossier)
+        nom_f = referentiel()["pas"]["filtres"]
+        comptes_f = None
+        if monde.comptes is not None:
+            e = await COMPTES.lire_comptes_classes(monde.comptes, dossier)
+            comptes_f = None if e is None else e.comptes
+        if comptes_f is None:
+            v = vue_comptes or await COMPTES.vue_comptes(monde.recueil, dossier)
+            comptes_f = v.comptes
+        fiche_f = await _fiche(monde, dossier)
+        pause = etat_f.arret is not None and etat_f.arret.motif == CD.ARRET_PAUSE_DEPENSE
+        async with monde.transaction():
+            vue_filtres = await FILTRES.etablir_au_dossier(
+                depot_filtres, comptes=comptes_f, connaissance=monde.connaissance,
+                vue_recueil=await R.vue_travaux(monde.recueil, dossier), emetteur=dossier,
+                specialite="" if fiche_f is None else fiche_f.specialite, modele=monde.lecteur_filtres, le=le,
+                lecture_permise=not pause and nom_f not in etat_f.faits,
+                echecs=dict(etat_f.echecs).get(nom_f, 0))
+        if vue_filtres.erreur:
+            pannes.append(f"filtres : {vue_filtres.erreur}")
+        elif vue_filtres.sans_modele:
+            pannes.append(f"filtres : {vue_filtres.attente}")
+    except Exception as exc:  # noqa: BLE001
+        pannes.append(f"filtres : {type(exc).__name__}: {exc}")
+
     # 4. Avancer et ranger, ensemble ou pas du tout.
     avant = apres = None
     try:
@@ -194,16 +237,19 @@ async def _passer(monde: Monde, dossier: str, *, le: str) -> Passage:
             depot = await monde.chef.ouvrir(dossier)
             avant = CD.lire_etat(depot, dossier)
             envoi = R.Envoi()
+            envoi_filtres = FILTRES.EnvoiFiltres(dossier, [])
             fiche = await _fiche(monde, dossier)
             demandes = rassembler(besoins_des_consommateurs(), dossier)
             pas = parcours(dossier, fiche=fiche, demandes=demandes,
                            vue_recueil=await R.vue_travaux(monde.recueil, dossier),
                            vue_lecture=await K.vue_lecture(monde.connaissance, recueil_depot=monde.recueil,
                                                           emetteur=dossier),
-                           envoi=envoi, vue_comptes=vue_comptes)
+                           envoi=envoi, vue_comptes=vue_comptes, vue_filtres=vue_filtres,
+                           envoi_filtres=envoi_filtres)
             apres = CD.avancer(avant, pas, lecture_humaine=referentiel()["lecture_humaine"])
             depot.ranger(dossier, apres.vers_dict())
             await R.ranger_envoi(monde.recueil, envoi)
+            await FILTRES.ranger_envoi(depot_filtres, envoi_filtres)
             await monde.chef.refermer(dossier, depot)
     except Exception as exc:  # noqa: BLE001 — rien n'est rangé ; le passage suivant reprendra
         pannes.append(f"avancement du dossier : {type(exc).__name__}: {exc}")
@@ -313,14 +359,20 @@ async def vue_ecran(monde: Monde, dossier: str) -> dict[str, Any]:
         for x in a["attentes"]:
             x["libelle"] = libelle_acte(x["cle"], x["acte"]) if x["acte"] else ""
     passages = list(await monde.etude.passages(dossier)) if etude is not None else []
+    arret_gerant = None if monde.filtres is None else await FILTRES.arrete(monde.filtres, dossier)
+    en_clair = CD.afficher(etat) if etude is not None else f"Dossier {dossier} — pas à l'étude"
+    if etude is not None and arret_gerant is not None:
+        en_clair = (f"Dossier {dossier} — arrêté par {arret_gerant.auteur} le {arret_gerant.le} : "
+                    f"{arret_gerant.motif}\n{en_clair}")
     return {
         "version_contrat": VERSION_CONTRAT,
         "dossier": dossier,
         "etude": etude,
         "passages": list(reversed(passages))[:int(referentiel()["passages_a_l_ecran"])],
         "etat": d,
-        # Sans étude, le dossier n'avance jamais : « en cours » serait faux.
-        "en_clair": CD.afficher(etat) if etude is not None else f"Dossier {dossier} — pas à l'étude",
+        # Sans étude, le dossier n'avance jamais : « en cours » serait faux. Arrêté par vous, il ne passe plus.
+        "en_clair": en_clair,
+        "arrete_par_le_gerant": None if arret_gerant is None else asdict(arret_gerant),
         "intervalle_min": int(referentiel()["passage"]["intervalle_min"]),
         "lecture_humaine": dict(referentiel()["lecture_humaine"]),
     }

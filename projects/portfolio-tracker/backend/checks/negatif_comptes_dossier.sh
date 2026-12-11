@@ -64,8 +64,8 @@ mutations=(
 # [P] … ou une pause de dépense se lève toute seule.
 "$A¦    if (etat.arret is not None and etat.arret.motif == ARRET_PARCOURS_TERMINE¦    if (etat.arret is not None and etat.arret.motif in (ARRET_PARCOURS_TERMINE, ARRET_PAUSE_DEPENSE)¦[P] un dossier en pause de dépense ne reprend pas parce que le parcours s'allonge"
 # [B] le passage n'établit plus les comptes (chez le déclencheur).
-"$TE¦            vue_comptes = await COMPTES.vue_comptes(monde.recueil, dossier)¦            pass¦[B] le dossier va au bout seul, comptes compris"
-"$TE¦        if referentiel()[\"pas\"][\"comptes\"] not in (await _peek(monde, dossier)).faits:¦        if referentiel()[\"pas\"][\"comptes\"] in (await _peek(monde, dossier)).faits:¦[B] le besoin initial, puis la première vague depuis la clôture, puis la remontée aux rapports annuels"
+"$TE¦            vue_comptes = await COMPTES.vue_comptes(monde.recueil, dossier, correction=correction)¦            pass¦[B] le dossier va au bout seul, comptes compris"
+"$TE¦        if (referentiel()[\"pas\"][\"comptes\"] not in (await _peek(monde, dossier)).faits¦        if (referentiel()[\"pas\"][\"comptes\"] in (await _peek(monde, dossier)).faits¦[B] le besoin initial, puis la première vague depuis la clôture, puis la remontée aux rapports annuels"
 # [B] les rapports annuels collectés ne sont plus lus : la remontée ne sert à rien.
 "$J¦    \"rapports_detailles\": [\"donnees_detaillees_du_rapport\", \"donnees_detaillees_des_rapports_annuels\"],¦    \"rapports_detailles\": [\"donnees_detaillees_du_rapport\"],¦[B] après la remontée, aucun bilan ne reste sans données détaillées"
 # [B] le journal ne dit plus ce qui a été demandé (option C).

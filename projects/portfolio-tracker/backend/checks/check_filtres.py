@@ -1,7 +1,7 @@
 """Contrôle du module « Filtres » (M5), lot 1 — société fictive et fixtures réelles, sans base, sans réseau,
 sans dépense. Acceptation : `roadmap/V3/M5-filtres.md` §3. Rougi par `negatif_filtres.sh`.
 
-  [T0]  ni réseau, ni base, ni modèle dans le module ; il ne lit M4 que par son contrat
+  [T0]  ni réseau, ni base, ni modèle dans le module ; il ne lit les autres modules que par leur contrat
   [F1]  le cœur ne nomme aucune ligne des comptes ni aucun seuil : les paramètres du fonds décident
         (changer un seuil, une exclusion ou une ligne change le résultat ; la version entre dans l'empreinte) ;
         des paramètres incohérents sont refusés
@@ -88,7 +88,8 @@ def niveau(r, fid):
 # ── [T0] ─────────────────────────────────────────────────────────────────────────────────────────────
 
 fichiers = sorted(p for p in MODULE.rglob("*.py") if "__pycache__" not in p.parts)
-b.require(fichiers, 4, "[T0] le module a ses quatre fichiers Python (__init__, contrat, coeur, lecture)")
+b.require(fichiers, 8, "[T0] le module a ses huit fichiers Python (__init__, contrat, coeur, lecture ; lot 3 : "
+                      "dossier, rangement, serialisation, depot_base)")
 for p in fichiers:
     mods = set()
     for n in ast.walk(ast.parse(p.read_text(encoding="utf-8"))):
@@ -99,9 +100,9 @@ for p in fichiers:
     bad = [m for m in mods if m.split(".")[0] in INTERDITS_T0]
     check(not bad, f"[T0] ni réseau, ni base, ni modèle : {p.name}", str(bad))
     permis = ("app.modules.comptes.contrat", "app.modules.connaissance.contrat",
-              "app.modules.chef_de_dossier.contrat", "app.modules.filtres")
+              "app.modules.chef_de_dossier.contrat", "app.modules.recueil.contrat", "app.modules.filtres")
     autres = [m for m in mods if m.startswith("app.") and not m.startswith(permis)]
-    check(not autres, f"[T0] il ne lit M4 que par son contrat : {p.name}", str(autres))
+    check(not autres, f"[T0] il ne lit M4, M3, M2 et le chef de dossier que par leur contrat : {p.name}", str(autres))
 
 # ── [F1] ─────────────────────────────────────────────────────────────────────────────────────────────
 
