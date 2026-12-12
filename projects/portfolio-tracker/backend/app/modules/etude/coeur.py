@@ -255,6 +255,10 @@ async def _passer(monde: Monde, dossier: str, *, le: str) -> Passage:
         etat_c = await _peek(monde, dossier)
         noms_pas = referentiel()["pas"]
         pause = etat_c.arret is not None and etat_c.arret.motif == CD.ARRET_PAUSE_DEPENSE
+        # Une carte relevée que vous n'avez pas encore relue suit la méthode et les documents en vigueur (lot 4) :
+        # elle se refait quand sa clé change, même interrupteur coupé ; une carte relue n'est pas touchée.
+        non_relue = (etat_c.arret is not None and etat_c.arret.motif == CD.ARRET_ACTE_HUMAIN
+                     and etat_c.arret.pas == noms_pas["carte"])
         async with monde.transaction():
             vue_carte = await CARTE.etablir_au_dossier(
                 depot_carte, comptes=comptes_f, connaissance=monde.connaissance, emetteur=dossier,
@@ -264,6 +268,7 @@ async def _passer(monde: Monde, dossier: str, *, le: str) -> Passage:
                 releve_permis=(not pause and noms_pas["filtres"] in etat_c.faits
                                and (noms_pas["carte"] not in etat_c.faits
                                     or bool(referentiel()["relire_dossier_termine"]))),
+                releve_si_perimee=not pause and noms_pas["filtres"] in etat_c.faits and non_relue,
                 echecs=dict(etat_c.echecs).get(noms_pas["carte"], 0))
         if vue_carte.erreur:
             pannes.append(f"carte : {vue_carte.erreur}")
@@ -295,12 +300,15 @@ async def _passer(monde: Monde, dossier: str, *, le: str) -> Passage:
                 debut = CD.rouvrir(avant, referentiel()["pas"]["filtres"], pas,
                                    motif="lecture des textes refaite : la méthode de lecture ou les documents lus "
                                          "ont changé")
-            if vue_carte is not None and vue_carte.a_declarer and referentiel()["pas"]["carte"] in debut.faits:
+            if (vue_carte is not None and (vue_carte.a_declarer or vue_carte.a_demander)
+                    and referentiel()["pas"]["carte"] in debut.faits):
                 # Une carte relevée de nouveau sur un pas déjà fait : sa dépense est à déclarer, le pas repasse
                 # (et votre relecture, si l'interrupteur la demande, est redemandée).
                 debut = CD.rouvrir(debut, referentiel()["pas"]["carte"], pas,
-                                   motif="carte relevée de nouveau : les documents, les comptes ou la méthode ont "
-                                         "changé")
+                                   motif=("carte à refaire : de nouveaux documents sont demandés"
+                                          if vue_carte.a_demander and not vue_carte.a_declarer else
+                                          "carte relevée de nouveau : les documents, les comptes ou la méthode ont "
+                                          "changé"))
             apres = CD.avancer(debut, pas, lecture_humaine=referentiel()["lecture_humaine"])
             depot.ranger(dossier, apres.vers_dict())
             await R.ranger_envoi(monde.recueil, envoi)

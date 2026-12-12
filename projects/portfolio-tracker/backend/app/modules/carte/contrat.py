@@ -388,6 +388,9 @@ class VueCarte:
     a_declarer: tuple[tuple[int, Depense], ...] = ()
     erreur: str = ""
     demandes: tuple[DemandeDeLaCarte, ...] = ()
+    # Lot 4 : la carte est à refaire et des documents sont à demander — que seul son pas lance ; l'étude rouvre le
+    # pas s'il est déjà fait (sinon la carte attendrait des documents que personne ne demande).
+    a_demander: bool = False
 
 
 @dataclass
@@ -469,17 +472,21 @@ def depot_base(connexion: Any) -> Depot:
 
 async def etablir_au_dossier(depot: Depot, *, comptes: m4.Comptes | None, connaissance: Any, emetteur: str,
                              modele: Modele | None, le: str, releve_permis: bool, echecs: int,
-                             vue_recueil: Any, vue_lecture: Any, fiche: Any = None) -> VueCarte:
+                             vue_recueil: Any, vue_lecture: Any, fiche: Any = None,
+                             releve_si_perimee: bool = False) -> VueCarte:
     """La carte d'un émetteur à ce passage : relevée (payante : trois lectures, puis le relecteur) seulement si
     c'est permis (tri des filtres fait, pas de la carte pas encore fait, dossier hors pause), une fois ses demandes
     à la collecte réglées et chaque document collecté mis en lecture (`vue_recueil`, `vue_lecture` : lus par
     l'appelant), et si les documents lus, les comptes ou la méthode ont changé depuis la dernière ; après un échec,
     relevée de nouveau tant que le pas n'a pas échoué deux fois. Rangée avec sa dépense, réussie ou non. Sans
-    modèle : elle attend."""
+    modèle : elle attend. `releve_si_perimee` (lot 4) : hors de ce qui est permis, relevée quand même si sa clé a
+    changé (une carte que vous n'avez pas encore relue suit la méthode et les documents en vigueur) — jamais pour
+    réessayer un échec."""
     from . import dossier
     return await dossier.etablir_au_dossier(depot, comptes=comptes, connaissance=connaissance, emetteur=emetteur,
                                             modele=modele, le=le, releve_permis=releve_permis, echecs=echecs,
-                                            vue_recueil=vue_recueil, vue_lecture=vue_lecture, fiche=fiche)
+                                            vue_recueil=vue_recueil, vue_lecture=vue_lecture, fiche=fiche,
+                                            releve_si_perimee=releve_si_perimee)
 
 
 def demandes_du_dossier(comptes: m4.Comptes, ref: Mapping[str, Any] | None = None) -> tuple[DemandeDeLaCarte, ...]:

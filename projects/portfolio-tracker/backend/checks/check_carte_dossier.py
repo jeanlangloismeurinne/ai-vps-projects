@@ -748,6 +748,68 @@ def _corps() -> None:
             "[L] interrupteur `relire_dossier_termine` coupé (développement) : un dossier terminé n'est pas relevé",
             f"{r and (r[0], r[1], r[2].arret)}")
 
+    # [N] (lot 4) une carte que vous n'avez pas encore relue suit la méthode en vigueur : sa méthode change et elle
+    # demande de nouveaux documents → son pas se rouvre, les demandes partent, la carte se relève, votre relecture
+    # est redemandée — interrupteur `relire_dossier_termine` coupé. Une carte relue n'est pas touchée.
+    async def s_non_relue(relue):
+        m = CF.Simule()
+        monde = await monde_carte(m, avec_lot3b=False)
+        await jusqu_a(monde, CD.ARRET_ACTE_HUMAIN)
+        if relue:
+            c = await C.carte_en_vigueur(monde.cartes, DOSSIER)
+            await T.valider_carte(monde, DOSSIER, carte=c.empreinte, auteur="gerant", motif="carte relue contre le rapport", le=JOUR,
+                                  debats=[bon_debat(c.carte)])
+            await jusqu_a(monde, CD.ARRET_PARCOURS_TERMINE)
+        n_avant = len(m.appels)
+        ref_carte = copy.deepcopy(C.referentiel())
+        ref_carte["lecture"]["passages_max"] = int(ref_carte["lecture"]["passages_max"]) + 1
+        from app.modules.carte import coeur as CC
+        anc_r, anc_m = CC.referentiel, CDOS.metiers
+        CC.referentiel = lambda: copy.deepcopy(ref_carte)
+        CDOS.metiers = lambda comptes, ref=None: ("Alpha", "Beta")
+        try:
+            for _ in range(4):
+                await T.passer(monde, DOSSIER, le=JOUR)
+            e2 = await etat(monde)
+        finally:
+            CC.referentiel, CDOS.metiers = anc_r, anc_m
+        sujets = [x for _, x in monde.outils.adaptateurs[0].sujets]
+        return n_avant, len(m.appels), e2, sujets
+    r, _ = run(s_non_relue(False))
+    if r:
+        n_avant, n_apres, e2, sujets = r
+        b.check({"Alpha", "Beta"} <= set(sujets) and n_apres == n_avant + 4,
+                "[N] une carte non relue, méthode changée, de nouveaux documents à demander : les demandes partent et "
+                "la carte se relève (interrupteur coupé)", f"{sujets} {n_avant} {n_apres}")
+        b.check(e2.arret and e2.arret.motif == CD.ARRET_ACTE_HUMAIN and e2.arret.cle == "lecture:carte"
+                and any(l.pas == "carte" and l.evenement == "pas_rouvert" for l in e2.journal),
+                "[N] le pas de la carte rouvert ; votre relecture est demandée sur la carte refaite", f"{e2.arret}")
+    else:
+        b.check(False, "[N] le scénario de la carte non relue a planté")
+    r, _ = run(s_non_relue(True))
+    b.check(r is not None and r[0] == r[1] and not ({"Alpha", "Beta"} & set(r[3]))
+            and r[2].arret and r[2].arret.motif == CD.ARRET_PARCOURS_TERMINE,
+            "[N] une carte relue (dossier terminé, interrupteur coupé) : rien n'est demandé ni relevé",
+            f"{r and (r[0], r[1], r[3], r[2].arret)}")
+
+    async def s_perimee():
+        kd = await CF.depot_fictif()
+        vide, m_v = C.DepotMemoire(), CF.Simule()
+        await C.etablir_au_dossier(vide, comptes=CF.comptes(), connaissance=kd, emetteur=EM, modele=m_v, le=JOUR,
+                                   releve_permis=False, echecs=0, vue_recueil=REGLEE, vue_lecture=TOUT_LU,
+                                   releve_si_perimee=True)
+        d, m1 = C.DepotMemoire(), CF.Simule(echec=RuntimeError("panne simulée"), echec_sur="elements")
+        await etablir(d, kd, modele=m1)
+        m2 = CF.Simule()
+        await C.etablir_au_dossier(d, comptes=CF.comptes(), connaissance=kd, emetteur=EM, modele=m2, le=JOUR,
+                                   releve_permis=False, echecs=0, vue_recueil=REGLEE, vue_lecture=TOUT_LU,
+                                   releve_si_perimee=True)
+        return len(m_v.appels), bool(m1.appels), len(m2.appels)
+    r, _ = run(s_perimee())
+    b.check(r is not None and r[0] == 0 and r[1] and r[2] == 0,
+            "[N] une carte non relue se refait seulement si sa clé a changé : jamais sans carte rangée, jamais un échec "
+            "réessayé", f"{r}")
+
     async def s_pause():
         m = CF.Simule()
         monde = await monde_carte(m)

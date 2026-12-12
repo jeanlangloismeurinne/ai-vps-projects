@@ -172,7 +172,7 @@ class _SansModele:
 
 async def etablir_au_dossier(depot: Any, *, comptes: Any, connaissance: Any, emetteur: str, modele: Any, le: str,
                              releve_permis: bool, echecs: int, vue_recueil: Any, vue_lecture: Any,
-                             fiche: Any = None) -> C.VueCarte:
+                             fiche: Any = None, releve_si_perimee: bool = False) -> C.VueCarte:
     try:
         rangees = await rangement.rangees(depot, emetteur)
         declarees = await depot.declarees(emetteur)
@@ -194,13 +194,16 @@ async def etablir_au_dossier(depot: Any, *, comptes: Any, connaissance: Any, eme
         cle = await cle_de_releve(connaissance, emetteur, comptes, fiche=fiche)
         courantes = [x for x in rangees if x.cle == cle]
         courante = courantes[-1] if courantes else None
-        attente, sans_modele = "", False
+        attente, sans_modele, a_demander = "", False, False
         # Après un échec, la carte se relève tant que le pas n'a pas échoué deux fois (le chef arrête alors le
         # dossier ; votre relance remet le compteur à zéro).
         a_relever = courante is None or (bool(courante.en_echec()) and echecs < ECHECS_AVANT_ARRET)
+        # Une carte périmée (sa clé a changé) que vous n'avez pas encore relue se refait — jamais un échec réessayé.
+        releve_permis = releve_permis or (releve_si_perimee and courante is None and bool(rangees))
         if a_relever and not releve_permis:
             attente = "" if courante is not None else "relevé de la carte non permis à ce passage"
         elif a_relever and not pret:
+            a_demander = bool(suivi.lancees)
             attente = ("carte relevée après l'arrivée des documents demandés" if suivi.lancees or suivi.attendues
                        else "carte relevée après la relance de la collecte en échec" if suivi.echouees
                        else f"carte relevée après la mise en lecture de {len(a_lire)} document(s)")
@@ -221,7 +224,7 @@ async def etablir_au_dossier(depot: Any, *, comptes: Any, connaissance: Any, eme
                 demandes = toutes_les_demandes(comptes, rangees)   # avec les manques de cette carte
         en_vigueur = courante or (rangees[-1] if rangees else None)
         return vue(rangee=en_vigueur, a_jour=courante is not None and not courante.en_echec(),
-                   attente=attente, sans_modele=sans_modele,
+                   attente=attente, sans_modele=sans_modele, a_demander=a_demander,
                    echec="" if courante is None else " ; ".join(courante.en_echec()))
     except Exception as exc:  # noqa: BLE001 — une panne se nomme dans le pas, elle ne reste pas muette
         return C.VueCarte(emetteur, erreur=f"{type(exc).__name__}: {exc}")

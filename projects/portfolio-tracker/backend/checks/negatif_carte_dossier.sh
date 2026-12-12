@@ -55,7 +55,7 @@ mutations=(
 "$TE¦            await CARTE.ranger_envoi(depot_carte, envoi_carte)¦            pass¦[B] la dépense de la carte déclarée"
 "$TE¦            etat = CD.enregistrer_acte(etat, cle)   # votre relecture de la carte : l'acte attendu¦            pass¦[B] votre validation enregistre l'acte"
 # [L] un dossier terminé dont la méthode change
-"$TE¦            if vue_carte is not None and vue_carte.a_declarer and referentiel()[\"pas\"][\"carte\"] in debut.faits:¦            if False:¦[L] méthode changée, interrupteur allumé"
+"$TE¦                    and referentiel()[\"pas\"][\"carte\"] in debut.faits):¦                    and False):¦[L] méthode changée, interrupteur allumé"
 "$AU¦    actes = tuple(a for a in etat.actes_accomplis if a not in {_cle_lecture(n) for n in rouverts})¦    actes = etat.actes_accomplis¦[L] la carte refaite : votre relecture est redemandée"
 "$TE¦                               and (noms_pas[\"carte\"] not in etat_c.faits¦                               and (True¦[L] interrupteur \`relire_dossier_termine\` coupé"
 # [K] pause de dépense
@@ -95,6 +95,14 @@ mutations=(
 "$D¦    if rendues and (not isinstance(d.get(\"axes_des_metiers\"), list) or int(d.get(\"metiers_max\", 0)) < 1¦    if rendues and (False¦[M] refusés au référentiel"
 "$D¦                demandes = toutes_les_demandes(comptes, rangees)   # avec les manques de cette carte¦                pass¦[M] bout en bout : chaque nom publié"
 "$D¦    return demandes + tuple(d for d in demandes_des_manques(rangees, ref) if (d.genre, d.depuis, d.sujet) not in deja)¦    return demandes¦[M] bout en bout : chaque nom publié"
+# [N] (lot 4) une carte non relue suit la méthode ; de nouvelles demandes rouvrent son pas.
+"$TE¦                releve_si_perimee=not pause and noms_pas[\"filtres\"] in etat_c.faits and non_relue,¦                releve_si_perimee=False,¦[N] une carte non relue"
+"$TE¦        non_relue = (etat_c.arret is not None and etat_c.arret.motif == CD.ARRET_ACTE_HUMAIN¦        non_relue = True or (etat_c.arret is not None¦[N] une carte relue"
+"$TE¦            if (vue_carte is not None and (vue_carte.a_declarer or vue_carte.a_demander)¦            if (vue_carte is not None and (vue_carte.a_declarer)¦[N] une carte non relue"
+"$D¦            a_demander = bool(suivi.lancees)¦            a_demander = False¦[N] une carte non relue"
+"$D¦        releve_permis = releve_permis or (releve_si_perimee and courante is None and bool(rangees))¦        releve_permis = releve_permis or releve_si_perimee¦[N] une carte non relue se refait seulement si sa clé a changé"
+"$D¦        releve_permis = releve_permis or (releve_si_perimee and courante is None and bool(rangees))¦        releve_permis = releve_permis or (releve_si_perimee and courante is None)¦[N] une carte non relue se refait seulement si sa clé a changé"
+"$D¦        releve_permis = releve_permis or (releve_si_perimee and courante is None and bool(rangees))¦        releve_permis = releve_permis or (releve_si_perimee and bool(rangees))¦[N] une carte non relue se refait seulement si sa clé a changé"
 )
 source "$(dirname "$0")/_negatif.sh"
 run_mutations

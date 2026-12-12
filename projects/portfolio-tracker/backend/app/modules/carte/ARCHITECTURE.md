@@ -101,6 +101,13 @@ de chaque métier que la société publie, puis va chercher ce qu'il n'a pas su 
 - M2 (`Demande.sujet`, contrat 1.1.0) : sur le site, seuls les liens qui portent TOUS les mots du sujet sont lus ; sur
   le web, la requête `requete_sujet` nomme le sujet ; la clé d'une demande sans sujet est inchangée.
 - Gardé par `check_carte_dossier` [M], `check_carte` [L4], `check_recueil` [B14] et leurs mutations.
+- **Une carte que vous n'avez pas encore relue suit la méthode et les documents en vigueur** (le dossier est arrêté
+  pour votre relecture de la carte) : elle se refait quand sa clé a changé, même interrupteur
+  `relire_dossier_termine` coupé — seulement si une carte est déjà rangée et que sa clé a changé, jamais pour
+  réessayer un échec (`releve_si_perimee`). Une carte relue n'est pas touchée. Et quand la carte doit demander de
+  nouveaux documents (`VueCarte.a_demander`), l'étude rouvre son pas : seul ce pas lance les demandes, sans quoi la
+  carte attendrait des documents que personne ne demande (trou constaté le 2026-12-12 sur NVDA, arrêté pour
+  relecture : la méthode 1.9.0 ne pouvait pas l'atteindre). Gardé par `check_carte_dossier` [N].
 
 ## Ce qui n'existe PAS encore
 
