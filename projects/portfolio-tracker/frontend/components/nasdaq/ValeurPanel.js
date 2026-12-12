@@ -263,73 +263,176 @@ function Forward({ d }) {
   )
 }
 
-export default function ValeurPanel({ ticker, name, market = 'nasdaq' }) {
-  const [period, setPeriod] = useState(market === 'cac40' ? '5y' : '10y')
-  const [more, setMore] = useState(false)
+// ───────────────────────── Le parcours de décision ─────────────────────────
+// Trois questions, dans l'ordre où elles se posent : les bénéfices tiennent-ils ? que paie-t-on ? que suppose le prix ?
+// Ces fonctions ne calculent rien : elles mettent en mots les champs que l'API calcule (`valeur.summary`).
+// Les seuils du cycle (1,5 et 0,8) ne servent qu'à choisir une phrase ; ils n'entrent dans aucun calcul.
+
+export const TONE = { ok: 'text-emerald-300', warn: 'text-amber-300', bad: 'text-red-400', na: 'text-gray-400' }
+const DOT = { ok: 'bg-emerald-400', warn: 'bg-amber-400', bad: 'bg-red-500', na: 'bg-gray-500' }
+const CYCLE_HIGH = 1.5, CYCLE_LOW = 0.8
+
+// ② Les bénéfices tiennent-ils ? `short` pour la carte, `text` pour la fiche.
+export function earnings(v) {
+  if (!v || (v.ratio == null && v.price == null)) return { tone: 'na', short: 'données indisponibles', text: v?.note ? `Données indisponibles : ${v.note}.` : 'Données indisponibles.' }
+  if (v.ratio == null) {
+    const why = v.why || ''
+    if (why.startsWith('titre trop récent')) return { tone: 'na', short: 'historique trop court', text: `On ne peut pas encore juger : ${why}.` }
+    if (why.startsWith('bénéfices en recul')) return { tone: 'bad', short: 'bénéfices en recul', text: `Non. Les bénéfices ont reculé la plupart des 10 dernières années (${why.replace(/^bénéfices en recul sur la plupart des 10 dernières années /, '')}) : il n'y a pas de prix de référence.` }
+    return { tone: 'bad', short: 'pertes', text: "Non. Le bénéfice moyen des 3 dernières années est négatif ou nul : rien ne soutient le cours. Mesuré sur 2 118 titres du Nasdaq (2011-2025) : après une chute de 20 % ou plus, une entreprise en perte a perdu plus de la moitié de sa valeur dans l'année 24 % du temps, contre 7 % pour une entreprise bénéficiaire." }
+  }
+  if (v.degraded) return { tone: 'bad', short: 'bénéfices en recul', text: "Non. Les bénéfices (moyenne des 3 dernières années, inflation retirée) sont à plus de 10 % sous leur meilleur niveau des 10 dernières années. Le plancher, qui repose sur eux, n'est pas fiable." }
+  return { tone: 'ok', short: 'bénéfices solides', text: 'Oui. Les bénéfices (moyenne des 3 dernières années, inflation retirée) restent à moins de 10 % de leur meilleur niveau des 10 dernières années.' }
+}
+
+// Position dans le cycle : éclaire ②, ne change aucun chiffre.
+export function cycle(v) {
+  const c = v?.cycle
+  if (!c || c.x == null) return { tone: 'na', short: null, text: `Position dans le cycle non mesurée : ${c?.why || 'moins de 10 ans de bénéfices'}.` }
+  // Au-dessus : croissance durable OU haut de cycle ; les comptes seuls ne les distinguent pas, la phrase dit les deux.
+  if (c.x >= CYCLE_HIGH) return { tone: 'warn', short: `bénéfices ${times(c.x)} leur moyenne 10 ans`, text: `Les bénéfices des 12 derniers mois valent ${times(c.x)} leur moyenne des 10 derniers exercices (inflation retirée). Soit l'entreprise a durablement grandi, soit elle est en haut de cycle : dans ce second cas, le plancher, qui repose sur ces années fortes, baisserait au retournement.` }
+  if (c.x < CYCLE_LOW) return { tone: 'ok', short: `bas de cycle (${times(c.x)})`, text: `Les bénéfices des 12 derniers mois ne valent que ${times(c.x)} leur moyenne des 10 derniers exercices (inflation retirée) : l'entreprise est probablement en bas de cycle, et le plancher plutôt prudent.` }
+  return { tone: 'na', short: null, text: `Les bénéfices des 12 derniers mois valent ${times(c.x)} leur moyenne des 10 derniers exercices (inflation retirée) : rien d'exceptionnel dans un sens ou dans l'autre.` }
+}
+
+// ③ Ce que l'on paie, rapporté au prix des pires jours.
+export function paid(v, sym = '$') {
+  if (!v || v.ratio == null) return { tone: 'na', short: 'pas de plancher', text: "Pas de prix plancher : la question précédente dit pourquoi." }
+  const r = v.ratio
+  const tone = v.degraded ? 'bad' : r <= 2 ? 'ok' : r <= 3 ? 'warn' : 'bad'
+  const short = r < 1 ? `sous le plancher (${times(r, 2)})` : `${times(r)} le plancher`
+  const base = r < 1
+    ? `Le cours (${money(v.price, sym)}) est sous le plancher (${money(v.floor, sym)}) : le titre est payé moins cher qu'à ses pires jours de la décennie.`
+    : `Le cours (${money(v.price, sym)}) vaut ${times(r)} le plancher (${money(v.floor, sym)}), soit ${Math.round(100 * (r - 1))} % au-dessus de ce que le marché a payé pour ce titre à ses pires jours de la décennie.`
+  return { tone, short, text: v.degraded ? `${base} Mais ce plancher n'est pas fiable : les bénéfices reculent.` : base }
+}
+
+// Règle horizontale, échelle logarithmique : le plancher et sa fourchette, les seuils ×2 et ×3, le cours.
+export function Ruler({ v, sym = '$', compact = false }) {
+  if (!v || v.ratio == null || !v.floor || !v.price) return null
+  const F = v.floor
+  const lo = Math.min(v.price, v.floor_lo || F) * 0.8, hi = Math.max(v.price, F * 3.3) * 1.12
+  const X = (x) => `${(100 * (Math.log(x) - Math.log(lo))) / (Math.log(hi) - Math.log(lo))}%`
+  const zones = [[lo, F, 'bg-emerald-500/50'], [F, 2 * F, 'bg-emerald-500/20'], [2 * F, 3 * F, 'bg-amber-500/25'], [3 * F, hi, 'bg-red-500/25']]
+  const gray = v.degraded ? ' grayscale' : ''
+  return (
+    <div className={`relative w-full ${compact ? 'h-5 mt-2' : 'h-14 mt-1'}${gray}`} role="img"
+      aria-label={`Cours ${money(v.price, sym)}, plancher ${money(F, sym)}, soit ${times(v.ratio)} le plancher`}>
+      <div className={`absolute left-0 right-0 ${compact ? 'top-1.5 h-2' : 'top-5 h-3'} rounded overflow-hidden`}>
+        {zones.map(([a, b, c]) => <div key={a} className={`absolute top-0 bottom-0 ${c}`} style={{ left: X(a), width: `calc(${X(b)} - ${X(a)})` }} />)}
+      </div>
+      {!compact && v.floor_lo && v.floor_hi && <div className="absolute top-4 h-5 border-x border-emerald-300/70" style={{ left: X(v.floor_lo), width: `calc(${X(v.floor_hi)} - ${X(v.floor_lo)})` }} title="Fourchette du plancher (marge de 10 à 30 %)" />}
+      {[1, 2, 3].map(k => (
+        <div key={k} className={`absolute ${compact ? 'top-1 h-3' : 'top-4 h-5'} border-l ${k === 1 ? 'border-emerald-300' : 'border-gray-500 border-dashed'}`} style={{ left: X(k * F) }}>
+          {!compact && <span className="absolute top-5 -translate-x-1/2 whitespace-nowrap text-[10px] text-gray-400">{k === 1 ? `plancher ${money(F, sym)}` : `×${k}`}</span>}
+        </div>
+      ))}
+      <div className={`absolute ${compact ? 'top-0 h-5' : 'top-2.5 h-6'} w-0.5 bg-white`} style={{ left: X(v.price) }}>
+        {!compact && <span className="absolute -top-3 -translate-x-1/2 whitespace-nowrap text-[11px] font-semibold text-white">cours {money(v.price, sym)}</span>}
+      </div>
+    </div>
+  )
+}
+
+function Step({ n, title, tone, children }) {
+  return (
+    <div className="flex gap-3">
+      <span className={`mt-1 h-2.5 w-2.5 shrink-0 rounded-full ${DOT[tone] || DOT.na}`} />
+      <div className="min-w-0 space-y-1">
+        <h4 className="text-sm font-semibold text-white"><span className="text-gray-500">{n}</span> {title}</h4>
+        <div className="text-sm text-gray-300 leading-relaxed space-y-1">{children}</div>
+      </div>
+    </div>
+  )
+}
+
+function Drawer({ title, children, open: init = false }) {
+  const [open, setOpen] = useState(init)
+  return (
+    <section className="border-t border-gray-800 pt-3">
+      <button onClick={() => setOpen(o => !o)} className="text-sm text-sky-300 hover:text-white text-left">{open ? '▾' : '▸'} {title}</button>
+      {open && <div className="mt-3 space-y-2">{children}</div>}
+    </section>
+  )
+}
+
+function Supposes({ d }) {
+  const f = d.forward
+  return (
+    <>
+      <p>
+        Le cours vaut {d.pe_ttm ? <b className="text-white">{num(d.pe_ttm)} fois</b> : <b className="text-red-300">— (perte)</b>} le bénéfice des 12 derniers mois
+        {f?.pe ? <> et <b className="text-white">{num(f.pe)} fois</b> le bénéfice attendu par les analystes pour l'exercice suivant</> : null}.
+        {d.mult ? <> À ses pires jours de la décennie, le marché payait ce titre {num(d.mult)} fois son bénéfice moyen (marge de 20 % comprise){f?.ratio ? <> ; au bénéfice attendu, il se paie <b className={ratioColor(f.ratio)}>{times(f.ratio)}</b> ce multiple</> : null}.</> : null}
+      </p>
+      {!f && <p className="text-xs text-gray-500">Pas de consensus des analystes disponible pour ce titre.</p>}
+      <p className="text-xs text-gray-500">Repère central (la croissance que le prix suppose, comparée à celle que l'entreprise a déjà livrée) : en préparation.</p>
+    </>
+  )
+}
+
+export default function ValeurPanel({ ticker, name }) {
+  const [period, setPeriod] = useState('10y')
   const { data: d, err } = useValeur(ticker, period)
   if (err) return <p className="text-sm text-gray-500">Valeur indisponible pour {ticker} ({err}).</p>
   if (!d) return <p className="text-sm text-gray-500">Chargement…</p>
   if (!d.series) return <p className="text-sm text-gray-400">Pas d'analyse de valeur pour {ticker}{d.note ? ` : ${d.note}` : ''}.</p>
   const i0 = Math.max(0, d.series.m.indexOf(d.cumul?.m?.[0]))
-  const dg = d.degraded
   const L = d.labels || NASDAQ_LABELS
-  const usd = (x) => money(x, L.symbol)
+  const sym = L.symbol
   const eu = d.market === 'cac40'
+  const nm = name || d.name || ticker
+  const e = earnings(d), cy = cycle(d), pd = paid(d, sym)
+  const stepTwoTone = e.tone === 'ok' && cy.tone === 'warn' ? 'warn' : e.tone
 
   return (
     <div className="space-y-5">
-      <div className="flex flex-wrap items-center gap-3">
-        <div className="flex rounded border border-gray-700 overflow-hidden">
-          {PERIODS.filter(o => L.periods.includes(o.v)).map(o => <button key={o.v} onClick={() => setPeriod(o.v)} className={`px-2.5 py-1 text-xs ${period === o.v ? 'bg-sky-900 text-white' : 'text-gray-400 hover:text-white'}`}>{o.l}</button>)}
-        </div>
-        {d.note && <span className="text-xs text-amber-300">⚠ {d.note}</span>}
+      <div className="space-y-1">
+        <p className="text-sm text-gray-400">Cours au {monthFr(d.as_of)} : <b className="text-white">{money(d.price, sym)}</b>{d.note && <span className="ml-2 text-xs text-amber-300">⚠ {d.note}</span>}</p>
+        <Ruler v={d} sym={sym} />
       </div>
 
-      <section className="space-y-2">
-        <Sentence d={d} name={name || ticker} />
-        <Waterfall d={d} />
-        <p className="text-xs text-gray-500">Chaque marche multiplie la précédente : son ordre change sa hauteur en {eu ? 'euros' : 'dollars'}, pas son rendement annuel. {eu ? 'Bénéfice du dernier exercice publié' : 'Bénéfices des 12 derniers mois'} ({L.source}), {L.infl}, cours bruts{eu ? ' ; un exercice est compté connu 4 mois après sa clôture' : ''}.</p>
-      </section>
+      <div className="space-y-4">
+        <Step n="①" title="Les bénéfices tiennent-ils ?" tone={stepTwoTone}>
+          <p className={TONE[e.tone]}>{e.text}</p>
+          <p className={cy.tone === 'warn' ? TONE.warn : 'text-gray-400'}>{cy.text}</p>
+        </Step>
+        <Step n="②" title="Que payez-vous ?" tone={pd.tone}>
+          <p>{pd.text}</p>
+          {d.ratio != null && <p className="text-xs text-gray-500">Plancher = bénéfice moyen des 3 dernières années × le multiple le plus bas que le marché ait payé pour ce titre sur 10 ans (aux 5 % de mois les plus extrêmes près), moins 20 %. Fourchette avec une marge de 10 à 30 % : {money(d.floor_lo, sym)} à {money(d.floor_hi, sym)}.{!eu && " Sur 76 titres du Nasdaq de 2010 à 2026, le cours n'est passé sous son plancher que 2 % des mois."}</p>}
+        </Step>
+        <Step n="③" title="Que suppose le prix ?" tone="na">
+          <Supposes d={d} />
+        </Step>
+      </div>
 
-      <section className="space-y-2">
-        <h4 className="text-sm font-semibold text-white">Le cours face au plancher</h4>
-        <p className="text-sm text-gray-300">
-          Aujourd'hui : cours {usd(d.price)}{d.ratio ? <>, plancher {usd(d.floor)} ({multName(d)} de {num(d.mult)} × bénéfice moyen 3 ans ; {usd(d.floor_lo)} à {usd(d.floor_hi)} avec une marge de 30 % ou de 10 % au lieu de 20 %)</> : null}, soit{' '}
-          <b className={ratioColor(d.ratio, dg)}>{d.ratio ? `${times(d.ratio)} le plancher` : 'pas de plancher'}</b>.{' '}
-          {d.ratio == null ? (!d.why || d.why.startsWith('bénéfice')
-            ? "Bénéfice moyen sur 3 ans négatif ou nul : rien ne soutient le cours. Mesuré sur 2 118 titres du Nasdaq (2011-2025), après une chute de 20 % ou plus, une entreprise en perte a perdu plus de la moitié de sa valeur dans l'année 24 % du temps, contre 7 % pour une entreprise bénéficiaire."
-            : `Le multiple des pires jours se mesure sur 10 ans : ${d.why || 'historique insuffisant'}.`) : dg
-            ? <span className="text-red-400">L'état actuel est inférieur de plus de 10 % au meilleur état des 10 ans : le plancher est caduc.</span>
-            : 'Le plancher est valide : les bénéfices tiennent.'}
-        </p>
-        {d.ratio != null && <p className="text-sm text-gray-300">{d.ratio < 1 ? 'Le titre est payé aujourd\'hui moins cher que ses pires jours de la décennie.' : `Le titre est payé ${times(d.ratio)} ce qu'il valait lors de ses pires jours de la décennie (marge de 20 % comprise).`}</p>}
-        {L.floor_note && <p className="text-xs text-gray-500">{L.floor_note}</p>}
-        <p className="text-sm text-gray-300">Position dans le cycle : {d.cycle?.x != null
-          ? <>bénéfices actuels = <b className="text-white">{times(d.cycle.x)}</b> leur moyenne de cycle (10 derniers exercices, chacun en monnaie d'aujourd'hui : {usd(d.cycle.avg)} par action). Éclairage seul : n'entre dans aucun calcul.</>
-          : <span className="text-gray-500">non affichée — {d.cycle?.why || 'moins de 10 ans de bénéfices'}.</span>}</p>
-        <Legend items={[[C.sp, 'Cours'], [C.real, `Plancher : bénéfice moyen 3 ans × ${multName(d)} (marge de 10 à 30 %)`], [C.mult, "Si l'état avait tenu (meilleur des 10 ans, indexé, même multiple)", true], [C.bad, 'État dégradé : plancher caduc']]} />
-        <FloorChart s={d.series} i0={i0} sym={L.symbol} />
+      <Drawer title="Le cours face au plancher, mois par mois">
+        <Legend items={[[C.sp, 'Cours'], [C.real, 'Plancher (fourchette de 10 à 30 % de marge)'], [C.mult, 'Plancher si les bénéfices avaient tenu leur meilleur niveau', true], [C.bad, 'Bénéfices en recul : plancher non fiable']]} />
+        <FloorChart s={d.series} i0={i0} sym={sym} />
         <h4 className="text-sm font-semibold text-white pt-1">Combien de fois le plancher</h4>
         <RatioChart s={d.series} i0={i0} />
-        <p className="text-xs text-gray-500">Le rapport se lit sans l'effet de la croissance qui écrase les écarts sur la courbe du cours. Zone verte : sous le plancher. {!eu && "Avec le multiple des pires jours, sur 76 titres du Nasdaq de 2010 à 2026, le cours est passé sous son plancher 2 % des mois ; aujourd'hui il vaut 1,7 fois son plancher en médiane."}</p>
-      </section>
+        <p className="text-xs text-gray-500">Le rapport se lit sans l'effet de la croissance, qui écrase les écarts sur la courbe du cours. Zone verte : sous le plancher ; zone rouge : plus de 3 fois le plancher.</p>
+      </Drawer>
 
-      <section className="space-y-2">
-        <h4 className="text-sm font-semibold text-white">Le PER à terme : cher par rapport aux perspectives ?</h4>
-        <Forward d={d} />
-
-      </section>
-
-      <section className="space-y-2">
-        <button onClick={() => setMore(m => !m)} className="text-sm text-sky-300 hover:text-white">{more ? '▾' : '▸'} Quand la hausse a été méritée ou empruntée</button>
-        {more && d.cumul && (
+      <Drawer title="D'où vient la hausse passée : bénéfices ou humeur du marché">
+        <div className="flex rounded border border-gray-700 overflow-hidden w-fit">
+          {PERIODS.filter(o => L.periods.includes(o.v)).map(o => <button key={o.v} onClick={() => setPeriod(o.v)} className={`px-2.5 py-1 text-xs ${period === o.v ? 'bg-sky-900 text-white' : 'text-gray-400 hover:text-white'}`}>{o.l}</button>)}
+        </div>
+        <Sentence d={d} name={nm} />
+        <Waterfall d={d} />
+        <p className="text-xs text-gray-500">Une hausse est « méritée » quand elle vient des bénéfices, « empruntée » quand elle vient du multiple (le marché paie plus cher le même bénéfice). Chaque marche multiplie la précédente. {eu ? 'Bénéfice du dernier exercice publié' : 'Bénéfices des 12 derniers mois'} ({L.source}), {L.infl}, cours bruts{eu ? ' ; un exercice est compté connu 4 mois après sa clôture' : ''}.</p>
+        {d.cumul && (
           <>
-            <Legend items={[[C.infl, 'Inflation'], [C.real, 'Bénéfices réels'], [C.mult, 'Multiple'], [C.div, 'Dividendes'], ['#38bdf8', 'Total (somme des couches)'], [C.sp, L.ref, true], ...(L.home ? [[C.home, L.home, true]] : [])]} />
+            <Legend items={[[C.infl, 'Inflation'], [C.real, 'Bénéfices réels'], [C.mult, 'Multiple'], [C.div, 'Dividendes'], ['#38bdf8', 'Total'], [C.sp, L.ref, true], ...(L.home ? [[C.home, L.home, true]] : [])]} />
             <StackChart cu={d.cumul} />
-            <p className="text-xs text-gray-500">Facteur cumulé depuis le départ (échelle logarithmique) : les couches s'empilent et leur somme est le rendement total. Au-dessus de ×1, ce qui a fait monter ; en dessous, ce qui a fait baisser.</p>
+            <p className="text-xs text-gray-500">Facteur cumulé depuis le départ (échelle logarithmique) : au-dessus de ×1, ce qui a fait monter ; en dessous, ce qui a fait baisser.</p>
           </>
         )}
-      </section>
+      </Drawer>
+
+      <Drawer title="Ce qu'attendent les analystes">
+        <Forward d={d} />
+      </Drawer>
     </div>
   )
 }

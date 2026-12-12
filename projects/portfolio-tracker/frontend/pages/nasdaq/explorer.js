@@ -163,10 +163,10 @@ export default function Nasdaq() {
 
   const mainView = (
     <div className="pb-8">
-      <Link href="/nasdaq" className="text-sm text-gray-500 hover:text-white">← Ma liste</Link>
+      <Link href="/nasdaq" className="text-sm text-gray-500 hover:text-white">← Valeur et décision</Link>
       <div className="mt-4 mb-5 flex flex-wrap items-center gap-3">
         <span className="text-3xl">🫧</span>
-        <h1 className="text-2xl font-bold text-white">Suivi NASDAQ</h1>
+        <h1 className="text-2xl font-bold text-white">Découvrir le Nasdaq</h1>
         <span className="text-sm text-gray-400">
           {dateFr ? `Clôture du ${dateFr} · ${rawRows.length} entreprises` : 'Aucune donnée publiée'}
         </span>

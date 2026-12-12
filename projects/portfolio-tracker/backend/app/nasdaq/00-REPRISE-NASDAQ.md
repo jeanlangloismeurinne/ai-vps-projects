@@ -4,12 +4,30 @@
 ni n'écrit rien du reste du système. Ce qu'il fait et ce qui le garde : `ARCHITECTURE.md` (même dossier),
 `check_nasdaq_proba.py`, `check_nasdaq_valeur.py` (+ `negatif_nasdaq_valeur.sh`).
 
-## État (2026-11-22)
+## État (2026-12-12)
 
 - Migrations `nasdaq_01`, `nasdaq_02`, `nasdaq_03_valeur` appliquées en production.
-- « Valeur du temps passé » livrée : plancher indexé, décomposition de la hausse, PER à terme ; parcours C
-  (badge des cartes → onglet Valeur de la fiche ; page comparative `/nasdaq/valeur`). Maquette d'arbitrage :
+- « Valeur du temps passé » livrée : plancher indexé, décomposition de la hausse, PER à terme ; depuis le 2026-12-12
+  servie par le parcours de décision (fiche « Décision », page comparative `/nasdaq/valeur`). Maquette d'arbitrage :
   https://claude.ai/artifact/X9dAau3SQUAFSUBrJghf56.
+
+## Parcours de décision — roadmap (proposée et validée en phase 1 le 2026-12-12)
+
+But : un chemin de pensée du nom d'une entreprise à « acheter / attendre / revoir la thèse », outil simple.
+- **Phase 1 — LIVRÉE le 2026-12-12** : recherche unifiée Nasdaq + CAC 40, fiche unique ouverte sur « Décision »
+  (règle + trois questions, graphiques en tiroirs), cartes = position de valeur, probabilité de nouveau plus haut
+  déplacée dans « Élan du cours », vocabulaire (« caduc » → « non fiable », « ancienneté » → « mois effacés »),
+  version téléphone. Détail : `ARCHITECTURE.md` § Parcours de décision.
+- **Phase 0 — mesure (gratuite, à lancer)** : juste valeur candidate = prix qui, avec la croissance réelle déjà
+  livrée pendant 10 ans puis revente au multiple habituel (médiane bornée 12-30), rend autant que la référence ;
+  grille de verdict mesurée sur l'historique (rendement 3 ans contre la médiane des titres du même mois, comme le
+  plafond ; témoins Nvidia, Microsoft, semi-conducteurs, Cisco ; test négatif).
+- **Phase 2 — juste valeur** dans `valeur.py` (détenteur unique, check + mutations), repère central sur la règle, puis verdict.
+- **Phase 3 — décider et suivre** : journal des décisions (`nasdaq_decisions`), alertes (seuil franchi, bénéfices en recul).
+- **Arbitrages attendus de l'utilisateur** : (1) définition de la juste valeur et rendement exigé (référence ou
+  inflation + 5 %) ; (2) la vente ne se déclenche que par des bénéfices en recul, jamais par « cher » ; (3) garder ou
+  retirer la probabilité de nouveau plus haut ; (4) journal des décisions oui/non ; (5) seuils d'affichage du
+  cycle (1,5 / 0,8).
 
 ## Reste à faire
 

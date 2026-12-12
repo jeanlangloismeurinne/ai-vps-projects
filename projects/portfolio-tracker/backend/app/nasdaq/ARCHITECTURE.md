@@ -26,7 +26,7 @@ Régression logistique unique (IRLS numpy, ridge 1) sur six variables connues à
 - **Résultat par point** (`outcomes`) : 1 atteint / 0 manqué (fenêtre complète) / null en cours ; vert, rouge, gris côté front.
 - **Tables** (`nasdaq_02_watchlist_proba.sql`, à appliquer à la main) : `nasdaq_watchlist`, `nasdaq_proba_model` (un modèle par année), `nasdaq_proba_calib` (AUC, fiabilité, taux de réussite par seuil, hors échantillon).
 - **Cycle** : `ensure_models()` en fin de `run_daily` réapprend si aucun modèle n'existe pour l'année en cours (échec isolé : ne fait pas échouer le job).
-- **Front** : `pages/nasdaq/index.js` (accueil : cartes de la liste + recherche + « Explorer »), `pages/nasdaq/explorer.js` (graphiques, segmentation capitalisation par défaut) ; `SlidePanes.js` fait glisser la page vers la fiche (`?t=` en routage superficiel, le retour navigateur referme la fiche) ; `ProbaChart.js`, `ProbaPanel.js`, `WatchButton.js`.
+- **Front** : `ProbaPanel.js` vit dans l'onglet « Élan du cours » de la fiche (voir § Parcours de décision) ; `pages/nasdaq/explorer.js` (« Découvrir le Nasdaq » : graphiques, segmentation capitalisation par défaut) ; `SlidePanes.js` fait glisser la page vers la fiche (`?t=` en routage superficiel, le retour navigateur referme la fiche) ; `ProbaChart.js`, `WatchButton.js`.
 
 ## Valeur du temps passé (`valeur.py`, 2026-11-22)
 
@@ -36,7 +36,7 @@ Question : d'où vient la hausse du cours (inflation, croissance réelle des bé
 - **Tables** (`nasdaq_03_valeur.sql`, appliquée le 2026-11-22) : `nasdaq_valeur_series` (une ligne par titre, payload mensuel), `nasdaq_macro`, `nasdaq_forward`.
 - **Choix mesurés** (mémoire `project_nasdaq_valeur_temps_passe`) : plancher = moyenne 3 ans × multiple des pires jours (5ᵉ centile des multiples des 10 ans précédents × 0,8, bande = marge 0,7-0,9 ; remplace ×12/15/20 le 2026-11-23, percé 2 % des mois sur 76 titres) ; CAC 40 au même multiple propre (table des bénéfices 2010-2020 relevée à la main, `table_2010/`, le ×8 provisoire est retiré) ; « meilleur état des 10 ans » seulement en ligne fantôme ; décomposition et PER sur les 12 derniers mois ; bénéfice PUBLIÉ (arbitré le 2026-11-23 ; le retraitement est en roadmap, `00-REPRISE-CAC40.md`).
 - **API** : `/nasdaq/valeur/summary?period=3y|5y|10y|2010`, `/nasdaq/valeur/{t}`, `/nasdaq/valeur-status`, `POST /nasdaq/valeur/run`.
-- **Front** : onglet « Valeur » de la fiche (`ValeurPanel.js` : phrase, cascade, cours face au plancher, rapport au plancher, PER à terme, aire empilée repliée), badge des cartes (`ValeurBadge.js`, `?v=valeur` ouvre l'onglet), page comparative `pages/nasdaq/valeur.js`.
+- **Front** : onglet « Décision » de la fiche (`ValeurPanel.js`, voir § Parcours de décision), page comparative `pages/nasdaq/valeur.js` (« Comparer : d'où vient la hausse »).
 - **Garde** : `checks/check_nasdaq_valeur.py` (fixture réelle Nvidia : deux divisions, dont une au milieu d'un exercice) + `negatif_nasdaq_valeur.sh` (16 mutations).
 
 ## Valeur du temps passé — CAC 40 (`europe.py`, 2026-11-22)
@@ -50,3 +50,21 @@ Sous-projet `00-REPRISE-CAC40.md`. `europe.py` ne porte que des SOURCES ; les fo
 - **API** : `?market=nasdaq|cac40` sur `/nasdaq/valeur/summary`, `/valeur-status`, `POST /valeur/run` ; `/nasdaq/valeur/{t}` déduit le marché de la ligne. Rafraîchi chaque jour après le Nasdaq (`job.py`, échec isolé).
 - **Front** : choix Nasdaq | CAC 40 sur `pages/nasdaq/valeur.js` (`?m=cac40`), détail = `ValeurPanel` seul ; libellés venus de l'API.
 - **Garde** : `checks/check_cac40_valeur.py` (fixture réelle : Air Liquide, Bouygues, LVMH, TotalEnergies, Capgemini, Kering) + `negatif_cac40_valeur.sh` (27 mutations).
+
+## Parcours de décision (phase 1, 2026-12-12)
+
+Du nom d'une entreprise à une décision, sans calcul nouveau : l'écran met en mots les champs de `valeur.summary`.
+- **Accueil** `pages/nasdaq/index.js` (« Valeur et décision ») : recherche par nom ou symbole sur le Nasdaq publié ET le
+  CAC 40 (`/nasdaq/search` renvoie `market`), puis « Ma liste » : une carte = règle cours/plancher (`Ruler` compact),
+  prix payé, état des bénéfices, position dans le cycle. La probabilité de nouveau plus haut a quitté la carte.
+  La liste suivie accepte un titre du CAC 40 (`PUT /watchlist/{t}` : publié au Nasdaq OU présent dans `nasdaq_valeur_series`).
+- **Fiche unique** `TickerSheet.js` pour les deux marchés : onglet « Décision » par défaut (`ValeurPanel.js`) ;
+  « Élan du cours » (mois effacés, chutes brutales, probabilité de nouveau plus haut) seulement pour un titre de
+  l'instantané Nasdaq (`row`), ouvert par `?v=elan`.
+- **Décision** (`ValeurPanel.js`) : règle (plancher, fourchette, ×2, ×3, cours) puis trois questions — ① les
+  bénéfices tiennent-ils (`earnings` + `cycle`), ② que payez-vous (`paid`), ③ que suppose le prix (PER 12 mois,
+  PER à terme, rapport au multiple des pires jours ; « repère central : en préparation »). Graphiques existants en
+  tiroirs repliés (cours face au plancher, d'où vient la hausse avec le choix de période, analystes).
+- Seuils d'affichage seuls (aucun calcul) : cycle ≥ 1,5 → « soit croissance durable, soit haut de cycle » (orange) ;
+  < 0,8 → bas de cycle. Couleurs du prix payé = celles de `ratioColor` (≤ 2 vert, ≤ 3 orange, au-delà rouge ;
+  bénéfices en recul → rouge et règle grisée). Aucun check ne garde ces textes (affichage seul).

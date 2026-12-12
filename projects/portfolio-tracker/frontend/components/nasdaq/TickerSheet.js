@@ -40,49 +40,52 @@ function decimate(s) {
   return { d: pick(s.d), p: pick(s.p), a: pick(s.a), l: pick(s.l) }
 }
 
-export default function TickerSheet({ row, ticker, hot, onClose }) {
+// Une seule fiche pour les deux marchés. « Décision » d'abord ; « Élan du cours » n'existe que pour un titre suivi au
+// Nasdaq (`row` = sa ligne de l'instantané) : le CAC 40 n'a pas de suivi des cours quotidiens.
+export default function TickerSheet({ row, ticker, hot, onClose, name }) {
   const router = useRouter()
-  const [tab, setTab] = useState(router.query.v === 'valeur' ? 'valeur' : 'cours')
+  const [tab, setTab] = useState(router.query.v === 'elan' ? 'elan' : 'decision')
   const [range, setRange] = useState('1y')
   const [cache, setCache] = useState({})
   const [err, setErr] = useState(null)
   const key = `${ticker}:${range}`
   useEffect(() => {
-    if (cache[key]) return
+    if (cache[key] || !row || tab !== 'elan') return
     setErr(null)
     fetch(`${API}/nasdaq/series/${encodeURIComponent(ticker)}?range=${range}`)
       .then(r => (r.ok ? r.json() : Promise.reject(new Error(`HTTP ${r.status}`))))
       .then(j => setCache(c => ({ ...c, [key]: j })))
       .catch(e => setErr(String(e.message || e)))
-  }, [key]) // eslint-disable-line
+  }, [key, tab, !!row]) // eslint-disable-line
   const full = cache[key]
   const ev = useMemo(() => (full ? episodes(full, hot) : []), [full, hot])
   const s = useMemo(() => (full ? decimate(full) : null), [full])
-  if (!row) return null
+  const nm = (name || row?.name || ticker).replace(/ - .*$/, '')
   const head = (
-    <div className="flex items-center gap-3 mb-2 flex-wrap">
-      <h3 className="text-sm font-semibold text-white">{row.ticker} <span className="font-normal text-gray-400">{row.name.replace(/ - .*$/, '')}</span></h3>
-      <div className="flex rounded border border-gray-700 overflow-hidden">
-        {[['cours', 'Cours'], ['valeur', 'Valeur']].map(([v, l]) => (
+    <div className="flex items-center gap-3 mb-3 flex-wrap">
+      <h3 className="text-base font-semibold text-white">{nm} <span className="text-sm font-normal text-gray-500">{ticker}</span></h3>
+      {row && <div className="flex rounded border border-gray-700 overflow-hidden">
+        {[['decision', 'Décision'], ['elan', 'Élan du cours']].map(([v, l]) => (
           <button key={v} onClick={() => setTab(v)}
             className={`px-3 py-1 text-xs font-semibold ${tab === v ? 'bg-emerald-900 text-white' : 'text-gray-400 hover:text-white'}`}>{l}</button>
         ))}
-      </div>
-      {tab === 'cours' && <div className="flex rounded border border-gray-700 overflow-hidden">
+      </div>}
+      {tab === 'elan' && <div className="flex rounded border border-gray-700 overflow-hidden">
         {RANGES.map(o => (
           <button key={o.v} onClick={() => setRange(o.v)}
             className={`px-2.5 py-1 text-xs ${range === o.v ? 'bg-sky-900 text-white' : 'text-gray-400 hover:text-white'}`}>{o.l}</button>
         ))}
       </div>}
-      {tab === 'cours' && full && <span className="text-xs text-gray-500">{full.d.length} séances · sauts ≥ {hot} mois sur 5 séances en rouge{range !== '1y' ? ' (les 6 plus forts)' : ''}</span>}
+      {tab === 'elan' && full && <span className="text-xs text-gray-500">{full.d.length} séances · en rouge, les chutes brutales (≥ {hot} mois effacés en 5 séances){range !== '1y' ? ', les 6 plus fortes' : ''}</span>}
       <div className="ml-auto flex items-center gap-2">
         <WatchButton ticker={ticker} />
         <button onClick={onClose} className="text-xs px-2 py-1 rounded border border-gray-700 text-gray-300 hover:text-white">← Retour</button>
       </div>
     </div>
   )
-  if (tab === 'valeur') return <div>{head}<ValeurPanel ticker={ticker} name={row.name.replace(/ - .*$/, '')} /></div>
-  if (!s) return <div>{head}<p className="text-sm text-gray-500">{err ? `Série indisponible pour ${row.ticker} (${err}).` : 'Chargement…'}</p><ProbaPanel ticker={ticker} /></div>
+  if (tab === 'decision' || !row) return <div>{head}<ValeurPanel ticker={ticker} name={nm} /></div>
+  const intro = <p className="mb-2 text-xs text-gray-400 max-w-3xl">L'élan décrit le comportement du cours, pas la valeur de l'entreprise. « Mois effacés » : le cours est revenu au niveau où il était il y a autant de mois (0 = plus haut historique).</p>
+  if (!s) return <div>{head}{intro}<p className="text-sm text-gray-500">{err ? `Série indisponible pour ${row.ticker} (${err}).` : 'Chargement…'}</p><ProbaPanel ticker={ticker} /></div>
 
   const n = s.d.length
   const d0 = s.d[0], d1 = s.d[n - 1]
@@ -116,7 +119,8 @@ export default function TickerSheet({ row, ticker, hot, onClose }) {
   return (
     <div>
       {head}
-      <svg viewBox={`0 0 ${W} ${total}`} className="w-full" role="img" aria-label={`Ancienneté et cours de ${row.ticker}`}>
+      {intro}
+      <svg viewBox={`0 0 ${W} ${total}`} className="w-full" role="img" aria-label={`Mois effacés et cours de ${row.ticker}`}>
         {yTicksA.map(v => (
           <g key={v}>
             <line x1={ML} x2={W - MR} y1={ya(v)} y2={ya(v)} stroke={v === 12 ? '#7f1d1d' : '#1f2937'} strokeDasharray={v === 12 ? '4 3' : undefined} />
@@ -132,7 +136,7 @@ export default function TickerSheet({ row, ticker, hot, onClose }) {
         ))}
         <path d={agePath} fill="none" stroke="#38bdf8" strokeWidth="1.6" />
         {s.l.map((v, i) => v ? <circle key={i} cx={x(i)} cy={ya(ages[i])} r="1.8" fill="#ef4444" /> : null)}
-        <text x={W - MR} y={H1 + 12} fontSize="10" fill="#6b7280" textAnchor="end">Ancienneté du cours (mois) — pointillé : 12 mois, points rouges : plus bas historique</text>
+        <text x={W - MR} y={H1 + 12} fontSize="10" fill="#6b7280" textAnchor="end">Mois effacés — pointillé : 12 mois, points rouges : plus bas historique</text>
 
         {[pmin, useLog ? Math.sqrt(pmin * pmax) : (pmin + pmax) / 2, pmax].map((v, k) => (
           <g key={k}>

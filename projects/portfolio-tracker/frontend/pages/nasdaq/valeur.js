@@ -3,7 +3,7 @@ import { useRouter } from 'next/router'
 import { useEffect, useMemo, useState } from 'react'
 import SlidePanes, { useSelectedTicker } from '../../components/nasdaq/SlidePanes'
 import TickerSheet from '../../components/nasdaq/TickerSheet'
-import ValeurPanel, { C, LABELS, NASDAQ_LABELS, PERIODS, pct, times } from '../../components/nasdaq/ValeurPanel'
+import { C, LABELS, NASDAQ_LABELS, PERIODS, pct, times } from '../../components/nasdaq/ValeurPanel'
 
 const API = process.env.NEXT_PUBLIC_API_URL || 'http://localhost:8050'
 const LAYERS = ['infl', 'real', 'mult', 'div']
@@ -66,7 +66,7 @@ function Bars({ rows, sp, home, watch, onOpen, refLabel, homeLabel }) {
             <path d={`M${xt},${y + 3} l5,${RH / 2 - 3} l-5,${RH / 2 - 3} l-5,${-(RH / 2 - 3)} z`} fill="#38bdf8" stroke="#0c4a6e"><title>{`Total : ${pct(a.total)} par an`}</title></path>
             <text x={COL.total} y={mid(y)} fontSize="12" fill="#e5e7eb">{times(f.total)}</text>
             <text x={COL.an} y={mid(y)} fontSize="12" fill="#93c5fd">{pct(a.total)}</text>
-            <text x={COL.ratio} y={mid(y)} fontSize="12" fill={ratioHex(r.ratio, r.degraded)}>{r.ratio ? `${times(r.ratio)}${r.degraded ? ' · caduc' : ''}` : 'pas de plancher'}</text>
+            <text x={COL.ratio} y={mid(y)} fontSize="12" fill={ratioHex(r.ratio, r.degraded)}>{r.ratio ? `${times(r.ratio)}${r.degraded ? ' · non fiable' : ''}` : 'pas de plancher'}</text>
             {r.period.borrowed != null && <text x={COL.part} y={mid(y)} fontSize="12" fill={r.period.borrowed > 0.05 ? C.mult : C.real}>{r.period.borrowed > 0.05 ? `${Math.round(100 * r.period.borrowed)} % empruntée` : 'méritée'}</text>}
           </g>
         )
@@ -106,7 +106,7 @@ export default function NasdaqValeur() {
 
   const byTicker = useMemo(() => Object.fromEntries((snap?.rows || []).map(r => [r.ticker, r])), [snap])
   const eu = market === 'cac40'
-  const all = (sum?.rows || []).filter(r => eu || !onlyWatch || watch.has(r.ticker))
+  const all = (sum?.rows || []).filter(r => !onlyWatch || watch.has(r.ticker))
   const ok = all.filter(r => r.period?.ok).sort((a, b) => SORTS.find(s => s.v === sort).f(a) - SORTS.find(s => s.v === sort).f(b))
   const ko = all.filter(r => !r.period?.ok)
   // Un départ décalé a son propre S&P 500 : la référence commune se lit sur un titre au départ de la période.
@@ -115,16 +115,16 @@ export default function NasdaqValeur() {
 
   const mainView = (
     <div className="pb-8 space-y-4">
-      <Link href="/nasdaq" className="text-sm text-gray-500 hover:text-white">← Suivi NASDAQ</Link>
+      <Link href="/nasdaq" className="text-sm text-gray-500 hover:text-white">← Valeur et décision</Link>
       <div className="flex flex-wrap items-center gap-3">
-        <h1 className="text-2xl font-bold text-white">Valeur du temps passé</h1>
+        <h1 className="text-2xl font-bold text-white">Comparer : d'où vient la hausse</h1>
         <div className="flex rounded border border-gray-700 overflow-hidden">
           {MARKETS.map(([v, l]) => <button key={v} onClick={() => setMarket(v)} className={`px-2.5 py-1 text-xs ${market === v ? 'bg-emerald-900 text-white' : 'text-gray-400 hover:text-white'}`}>{l}</button>)}
         </div>
         <div className="flex rounded border border-gray-700 overflow-hidden">
           {PERIODS.filter(o => L.periods.includes(o.v)).map(o => <button key={o.v} onClick={() => setPeriod(o.v)} className={`px-2.5 py-1 text-xs ${per === o.v ? 'bg-sky-900 text-white' : 'text-gray-400 hover:text-white'}`}>{o.l}</button>)}
         </div>
-        {!eu && <div className="flex rounded border border-gray-700 overflow-hidden">
+        {<div className="flex rounded border border-gray-700 overflow-hidden">
           {[[false, 'Tous les titres'], [true, 'Ma liste']].map(([v, l]) => <button key={l} onClick={() => setOnlyWatch(v)} className={`px-2.5 py-1 text-xs ${onlyWatch === v ? 'bg-sky-900 text-white' : 'text-gray-400 hover:text-white'}`}>{l}</button>)}
         </div>}
         <label className="text-xs text-gray-400">Trier par{' '}
@@ -143,7 +143,7 @@ export default function NasdaqValeur() {
       {err && <div className="rounded border border-red-800 bg-red-950/40 p-3 text-sm text-red-300">Erreur de chargement : {err}</div>}
       {!sum ? <p className="text-sm text-gray-500">Chargement…</p> : ok.length === 0
         ? <p className="text-sm text-gray-500">Aucun titre décomposable{sum.running ? ' — rafraîchissement en cours' : ''}.</p>
-        : <div className="rounded-xl border border-gray-800 bg-gray-900/50 p-3 overflow-x-auto"><div className="min-w-[760px]"><Bars rows={ok} sp={sp} home={home} watch={eu ? new Set() : watch} onOpen={openTicker} refLabel={L.ref} homeLabel={L.home} /></div></div>}
+        : <div className="rounded-xl border border-gray-800 bg-gray-900/50 p-3 overflow-x-auto"><div className="min-w-[760px]"><Bars rows={ok} sp={sp} home={home} watch={watch} onOpen={openTicker} refLabel={L.ref} homeLabel={L.home} /></div></div>}
       {ok.some(r => r.period.shifted) && <p className="text-xs text-gray-500">* départ décalé au premier bénéfice positif mesurable.</p>}
       {ko.length > 0 && (
         <div className="rounded-xl border border-gray-800 bg-gray-900/50 p-3">
@@ -162,16 +162,7 @@ export default function NasdaqValeur() {
     <SlidePanes selected={selected} main={mainView}
       detail={(t) => (
         <section className="rounded-xl border border-gray-800 bg-gray-900/50 p-4 mb-8">
-          {eu ? (
-            // La fiche Nasdaq (`TickerSheet`) dépend du suivi des cours du Nasdaq : en CAC 40, la valeur seule.
-            <div className="space-y-3">
-              <div className="flex items-center justify-between">
-                <h2 className="text-lg font-semibold text-white">{(sum?.rows || []).find(r => r.ticker === t)?.name || t} <span className="text-sm text-gray-500">{t}</span></h2>
-                <button onClick={closeTicker} className="text-sm text-gray-400 hover:text-white">✕ Fermer</button>
-              </div>
-              <ValeurPanel key={t} ticker={t} market="cac40" name={(sum?.rows || []).find(r => r.ticker === t)?.name} />
-            </div>
-          ) : byTicker[t] ? <TickerSheet key={t} row={byTicker[t]} ticker={t} hot={6} onClose={closeTicker} /> : <p className="text-sm text-gray-500">Chargement…</p>}
+          <TickerSheet key={t} row={byTicker[t]} ticker={t} name={(sum?.rows || []).find(r => r.ticker === t)?.name} hot={6} onClose={closeTicker} />
         </section>
       )} />
   )
