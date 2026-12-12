@@ -33,6 +33,7 @@ from __future__ import annotations
 
 import asyncio
 import copy
+import dataclasses
 import json
 import os
 import re
@@ -407,8 +408,11 @@ c16, _, _ = relever(m16, avec_documents=False)
 check(c16 is not None and c16.statut_lecture == C.SANS_PASSAGE and not m16.appels and "aucun document" in c16.raison,
       "[G11] sans document : aucun appel au modèle, la raison est dite", str(c16))
 e = C.empreinte(carte) if carte else ()
-check(carte is not None and carte.modele in e and LE in e and "doc-xbrl" in e and carte.modele_classement in e
-      and carte.modele_classement,
+# Un seul modèle pour les trois lectures (référentiel 1.2.0) : « le modèle du classement est dans l'empreinte » se
+# prouve en le changeant seul, sinon la chaîne du relevé suffirait à faire passer le contrôle.
+e_autre = C.empreinte(dataclasses.replace(carte, modele_classement="modele-de-classement-distinct")) if carte else ()
+check(carte is not None and carte.modele in e and LE in e and "doc-xbrl" in e and carte.modele_classement
+      and e_autre != e and "modele-de-classement-distinct" in e_autre,
       "[G11] les modèles, la date et les comptes lus entrent dans l'empreinte", str(e))
 
 # ── [G13] vocabulaire standard ───────────────────────────────────────────────────────────────────────
@@ -451,8 +455,13 @@ ZA = (_forme("Zeta Analyzer"), _forme("hospital laboratories"))
 
 check(carte is not None and [a[0] for a in sim.appels] == ["listes", "elements", "classement"],
       "[G2c] le classement est une troisième lecture, distincte", str([a[0] for a in sim.appels]))
-check(len(sim.appels) > 2 and sim.appels[2][1] == ref()["classement"]["modele"],
-      "[G2c] le classement est lu par le modèle du classement", str(sim.appels[2][1] if len(sim.appels) > 2 else ""))
+# Les trois lectures partagent un modèle (référentiel 1.2.0) : le modèle du classement se prouve en le changeant seul.
+_r_cl = copy.deepcopy(ref())
+_r_cl["classement"]["modele"] = "modele-de-classement-distinct"
+_, sim_cl, _ = relever(referentiel_=_r_cl)
+check(len(sim_cl.appels) > 2 and sim_cl.appels[2][1] == "modele-de-classement-distinct"
+      and sim_cl.appels[1][1] == ref()["lecture"]["modele"],
+      "[G2c] le classement est lu par le modèle du classement", str([a[1] for a in sim_cl.appels]))
 check(len(sim.appels) > 2 and "{debats_max}" not in sim.appels[2][3]
       and f"au plus {ref()['classement']['debats_max']} débats" in sim.appels[2][3],
       "[G7] la consigne du classement porte le nombre de débats permis")
@@ -571,6 +580,13 @@ rl, mr = relire(carte, relecteur_juste)
 check(rl is not None and rl.statut == C.LUE and not rl.remarques and not rl.refus
       and mr.appels and mr.appels[0][1] == ref()["relecture"]["modele"],
       "[G8] une carte juste : aucune remarque, lue par le modèle du relecteur", str(rl))
+_r_rl = copy.deepcopy(ref())
+_r_rl["relecture"]["modele"] = "modele-de-relecture-distinct"
+_m_rl = Simule(relecteur=relecteur_juste)
+_rl2, _ = run(C.relire(carte, modele=_m_rl, referentiel_=_r_rl)) if carte else (None, None)
+check(_m_rl.appels and _m_rl.appels[0][1] == "modele-de-relecture-distinct"
+      and _rl2 is not None and _rl2.modele == "modele-de-relecture-distinct",
+      "[G8] le relecteur est lu par le modèle de la relecture (changé seul)", str(_m_rl.appels[:1]))
 fautes = lambda m: {"remarques": [  # noqa: E731
     {"nature": "oubli", "ligne": None, "nom": "Zeta Analyzer Ultra", "motif": "x"},
     {"nature": "oubli", "ligne": None, "nom": "Fictimab", "motif": "x"},
@@ -640,5 +656,10 @@ c43, _ = classe_avec(sans=[("Zeta Analyzer Pro", "hospital laboratories")])
 cmp5 = C.comparer(carte, c43) if carte and c43 else None
 check(cmp5 is not None and not cmp5.identique and not cmp5.propres_seulement_a and not cmp5.propres_seulement_b,
       "[G4] une carte non entièrement classée n'est la même qu'aucune", str(cmp5))
+
+# [G11] budget : les trois lectures sur un seul modèle Flash (arbitrage de l'utilisateur du 2026-12-12, référentiel 1.2.0).
+_modeles = {k: ref()[k]["modele"] for k in ("lecture", "classement", "relecture")}
+check(len(set(_modeles.values())) == 1 and all("-Flash" in m for m in _modeles.values()),
+      "[G11] relevé, classement et relecteur sur le même modèle Flash", str(_modeles))
 
 sys.exit(b.summary())

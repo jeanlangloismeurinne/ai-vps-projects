@@ -193,13 +193,21 @@ La charte dit qu'un module qui produit du sens est relu par un humain tant que s
    `mesure_gate_capacite4.py`. Gratuit.
 2. **Classer** — *construit hors ligne le 2026-12-12* (contrat 1.1.0, référentiel 1.1.0 ; `classement.py`,
    `relecture.py`, `coeur.comparer` ; `check_carte` 73/0, `negatif_carte` 61/61). Précisé à la construction :
-   le classement est une **troisième lecture** distincte (modèle du classement, V4-Pro), les règles de la
+   le classement est une **troisième lecture** distincte (modèle du classement, V4-Pro au lot 2 — V4.1-Flash depuis le référentiel 1.2.0, voir ci-dessous), les règles de la
    question 1 dans sa consigne ; le code ne garde que la structure — une ligne au classement refusé reste **non
    classée** et signalée, et une carte non entièrement classée n'est « la même » qu'aucune autre (G4) ; un segment
    découpé par produit ET par client voit le classement de ses lignes propres refusé (G6), jamais tranché par le
-   code ; les débats (≤ `debats_max` = 3) sont proposés par la même lecture, cités par M3 ; le relecteur (V4-Pro)
+   code ; les débats (≤ `debats_max` = 3) sont proposés par la même lecture, cités par M3 ; le relecteur (V4-Pro au lot 2 — V4.1-Flash depuis 1.2.0)
    ne reçoit que la carte et ses pièces, et sa mesure injecte les trois erreurs de G8 dans une copie (une
    nature non injectable sur une carte est nommée : la mesure ne suffit pas alors).
+   **Modèle unique, arbitrage de l'utilisateur du 2026-12-12** (référentiel de la carte 1.2.0) : relevé, classement
+   et relecteur tournent sur le meilleur DeepSeek Flash du catalogue DeepInfra (**V4.1-Flash-1017**, vérifié au
+   catalogue ce jour) pour ménager le budget ; V4-Pro (≈ 6× le prix en entrée) n'est plus utilisé par M6. La
+   recommandation de Q4 (« un modèle plus exigeant pour classer et relire ») est ainsi remplacée. L'indépendance
+   du relecteur tient à ce qu'il voit, pas à son modèle. Gardé par `check_carte` [G11] (les trois lectures sur un
+   même modèle Flash) ; les contrôles « lu par le modèle du classement / du relecteur » changent ce modèle seul
+   pour rester discriminants (`check_carte` 75/0, `negatif_carte` 64/64). Si le passage réel du lot 4 montre un
+   classement ou une relecture défaillants, la cause se nomme d'abord (consigne, pièces) avant de rouvrir le modèle.
 3. **Rangement en base** (migration 068), pas au chef de dossier, geste de validation, demande de documents à
    M2 (B6), écran avec surlignage et valeur de la source (K12/K14). Gratuit.
 4. **Passage réel** NVDA, RVMD (puis SpaceX) : crédit vérifié, deux passages, lecture **en texte** de chaque carte

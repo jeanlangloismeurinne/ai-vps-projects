@@ -58,6 +58,10 @@ mutations=(
 "$R¦            if isinstance(d, Depense):¦            if False:¦[G11] un échec du modèle"
 # [G11] le modèle est appelé même sans passage.
 "$R¦    if not passages:¦    if False:¦[G11] sans document : aucun appel"
+# [G11] le classement repasse sur V4-Pro.
+"$J¦    \"debats_max\": 3,¦    \"debats_max\": 3,\n    \"modele\": \"deepseek-ai/DeepSeek-V4-Pro-0813\",¦[G11] relevé, classement et relecteur sur le même modèle Flash"
+# [G11] le relecteur repasse sur V4-Pro.
+"$J¦    \"max_jetons\": 4000,¦    \"max_jetons\": 4000,\n    \"modele\": \"deepseek-ai/DeepSeek-V4-Pro-0813\",¦[G11] relevé, classement et relecteur sur le même modèle Flash"
 # [G11] la date sort de l'empreinte.
 "$K¦            carte.modele_classement, carte.le)¦            carte.le)¦[G11] les modèles, la date"
 # [G13] un mot maison entre dans une consigne.
@@ -69,6 +73,8 @@ mutations=(
 # [R] l'esperluette encodée n'est plus ramenée.
 "$C¦    t = t.replace(\"&amp;\", \"&\").replace(\"’\", \"'\")¦    t = t.replace(\"’\", \"'\")¦[R] forme comparable"
 # ── lot 2 ──
+# [G8] le relecteur est lu par le modèle du relevé.
+"$V¦            modele=str(rl[\"modele\"]), consigne=str(rl[\"consigne\"]), message=message(carte),¦            modele=str(r[\"lecture\"][\"modele\"]), consigne=str(rl[\"consigne\"]), message=message(carte),¦[G8] le relecteur est lu par le modèle de la relecture"
 # [G2c] le classement n'est plus appelé.
 "$L¦    if not elements:¦    if True:¦[G2c] le classement est une troisième lecture"
 # [G2c] le classement est lu par le modèle du relevé.

@@ -2,7 +2,7 @@
 id: reprise-cartes-provenance
 status: prompt-de-reprise
 created: 2026-08-19
-updated: 2026-12-12 (M6 lots 1-2 construits ; prochain : lot 3) — historique des mises à jour : `git log` de ce fichier
+updated: 2026-12-12 (M6 lots 1-2 construits, carte sur V4.1-Flash seul ; prochain : lot 3) — historique des mises à jour : `git log` de ce fichier
 project: portfolio-tracker
 role: >
   Prompt de reprise du chantier V3. Ne porte que l'ÉTAT, le PROCHAIN PAS et les pointeurs. Récit →
@@ -29,8 +29,10 @@ débats proposés (≤ 3, cités) ; **relecteur** indépendant + mesure par troi
 passages (Q2a). Détail : `M6-carte-sources-profit.md` §5. **Prochain pas : lot 3** (migration 068 `profits_*`,
 pas au chef de dossier, arrêt de relecture en interrupteur, geste de validation des débats, demande de documents à
 M2 / B6, écran avec surlignage et valeur de la source — gratuit). **Première mesure payante** au lot 4 (≤ 1 $) :
-vérifier le crédit DeepInfra par un appel minimal avant ; classement et relecteur sont sur V4-Pro (plus cher que
-Flash) — chiffrer la première lecture avant les deux passages.
+vérifier le crédit DeepInfra par un appel minimal avant ; chiffrer la première lecture avant les deux passages.
+**Modèle (arbitrage du 2026-12-12)** : TOUTES les lectures V3 sur le meilleur DeepSeek Flash (V4.1-Flash-1017) —
+carte 1.2.0 : classement et relecteur sortis de V4-Pro, gardé par `check_carte` [G11] ; à chaque module neuf,
+même règle (revérifier au catalogue DeepInfra qu'aucun Flash plus récent n'est sorti).
 
 **M5 « Filtres » ACCEPTÉ le 2026-12-12** (utilisateur) : F1-F12 tenus ; dossier archivé :
 `roadmap/archive/V3-M5-filtres.md`.

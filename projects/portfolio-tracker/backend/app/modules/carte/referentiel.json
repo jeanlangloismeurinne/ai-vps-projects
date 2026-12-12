@@ -1,6 +1,7 @@
 {
-  "version": "1.1.0",
+  "version": "1.2.0",
   "_note": "Paramètres de la carte des sources de profit (M6). Dossier : roadmap/V3/M6-carte-sources-profit.md. Le vocabulaire des expressions est celui des documents (anglais des dépôts) ; un kit de spécialité pourra en ajouter.",
+  "_modele": "Arbitrage de l'utilisateur du 2026-12-12 (référentiel 1.2.0) : les trois lectures — relevé, classement, relecteur — tournent sur le meilleur DeepSeek Flash du catalogue DeepInfra (V4.1-Flash-1017, vérifié au catalogue le même jour), V4-Pro n'est plus utilisé, pour ménager le budget. L'indépendance du relecteur tient à ce qu'il voit (la carte et ses pièces seulement), pas à son modèle. Gardé par check_carte [G11].",
   "lecture": {
     "modele": "deepseek-ai/DeepSeek-V4.1-Flash-1017",
     "temperature": 0.0,
@@ -39,7 +40,7 @@
   },
   "classement": {
     "_note": "Troisième lecture, distincte du relevé : le traitement de chaque ligne dans le futur modèle et les débats de la thèse. Règles : arbitrage du 2026-12-12, question 1 → a (roadmap/V3/M6-carte-sources-profit.md §4). Le code vérifie la structure (rattachement unique vers une ligne propre, un seul découpage par segment, débats cités) ; le sens est relu (relecteur, étalons).",
-    "modele": "deepseek-ai/DeepSeek-V4-Pro-0813",
+    "modele": "deepseek-ai/DeepSeek-V4.1-Flash-1017",
     "temperature": 0.0,
     "max_jetons": 8000,
     "debats_max": 3,
@@ -47,7 +48,7 @@
   },
   "relecture": {
     "_note": "Le relecteur indépendant (G8) : il ne voit que la carte et ses pièces (contrat.message_relecture). Mesuré sur trois erreurs injectées (oubli, marché inventé, double compte) ; seuil = part des erreurs injectées qu'il doit retrouver.",
-    "modele": "deepseek-ai/DeepSeek-V4-Pro-0813",
+    "modele": "deepseek-ai/DeepSeek-V4.1-Flash-1017",
     "temperature": 0.0,
     "max_jetons": 4000,
     "rappel_min": 1.0,
