@@ -1,6 +1,6 @@
 ---
 id: m6-carte-sources-profit
-status: OUVERT le 2026-12-12 — tri et acceptation écrits AVANT la construction ; questions §4 tranchées le même jour (1a, 2a, 3a avec cible d'autonomie, 4a avec budget 1 $) ; lots 1, 2, 3a, 3b et 3c construits le 2026-12-12 (3a-3b en production par accident à 13:22 ; 3c commité, pas déployé)
+status: OUVERT le 2026-12-12 — tri et acceptation écrits AVANT la construction ; questions §4 tranchées le même jour (1a, 2a, 3a avec cible d'autonomie, 4a avec budget 1 $) ; lots 1, 2, 3a, 3b et 3c construits le 2026-12-12 (3a-3b en production par accident à 13:22 ; 3c déployé le même jour, commit 5cb2449)
 created: 2026-12-12
 project: portfolio-tracker
 role: >

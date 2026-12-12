@@ -35,11 +35,11 @@ commités. Constaté à 13:40 : les trois dossiers ont demandé pour de vrai la 
 (NVDA, SpaceX répondus ; RVMD en cours), B6 a joué en réel (s201.q4cdn.com évaluée et admise, note 1,00 ; trois
 sources SpaceX à évaluer), la carte attend un modèle (« aucun modèle donné », aucune lecture payée) ; dépense ≈ 0,05 $.
 Lots 3a-3b commités juste après ; **décision de l'utilisateur (2026-12-12) : on laisse tourner** (comportement
-prévu, dépense bornée). **Lot 3c** (même jour, commité ; **déploiement refusé par le garde-fou de la session, à faire**) : l'écran de la carte sur la page de l'émetteur
+prévu, dépense bornée). **Lot 3c** (même jour, **déployé** au commit 5cb2449 : route `/v2/emetteurs/{e}/carte` à 200 sur NVDA et RVMD, écran présent dans le frontend ; la production est alignée sur le code commité) : l'écran de la carte sur la page de l'émetteur
 (`CarteEmetteur.js`, route `app/api/carte_v2.py`) — chaque pièce à sa place, lignes surlignées, page d'un PDF, valeur
 de la source ; validation carte + débats par `T.valider_carte` ; conv. #151. Au passage, les contrôles en base
 comptent leur résidu sur l'univers du test (`checks/_residu.py`) : la production écrit pendant qu'ils tournent.
-**Prochain pas : déployer le lot 3c** (`compose-deploy.sh portfolio-tracker`, backend et frontend), **puis le lot 4.**
+**Prochain pas : le lot 4** (premier passage payant, 1 $ au plus ; brancher `lecteur_carte` dans `app/main.py`, vérifier le crédit DeepInfra).
 **Première mesure payante** au lot 4 (≤ 1 $) : brancher `lecteur_carte` dans `app/main.py`, vérifier le crédit
 DeepInfra par un appel minimal, chiffrer la première lecture avant les deux passages.
 **Modèle (arbitrage du 2026-12-12)** : TOUTES les lectures V3 sur le meilleur DeepSeek Flash (V4.1-Flash-1017) —
