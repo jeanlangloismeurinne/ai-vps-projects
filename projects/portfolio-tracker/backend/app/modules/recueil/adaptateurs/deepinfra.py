@@ -22,9 +22,10 @@ def _ref() -> Mapping[str, Any]:
 
 
 class ModeleEnEchec(RuntimeError):
-    def __init__(self, motif: str, depense: Depense | None = None) -> None:
+    def __init__(self, motif: str, depense: Depense | None = None, texte: str = "") -> None:
         super().__init__(motif)
         self.depense = depense or Depense()
+        self.texte = texte   # ce que le modèle a écrit avant l'échec : pour le diagnostic, jamais rendu comme réponse
 
 
 def _cout(modele: str, usage: Mapping[str, Any]) -> Depense:
@@ -75,7 +76,8 @@ class ModeleDeepInfra:
             raise ModeleEnEchec(f"DeepInfra : réponse illisible ({type(exc).__name__})") from exc
         depense = _cout(modele, rep.get("usage") or {})
         if choix.get("finish_reason") == "length":
-            raise ModeleEnEchec(f"réponse coupée à {max_jetons} jetons", depense)
+            raise ModeleEnEchec(f"réponse coupée à {max_jetons} jetons", depense,
+                                texte=str((choix.get("message") or {}).get("content") or ""))
         try:
             objet = json.loads(choix["message"]["content"] or "")
         except (ValueError, KeyError, TypeError) as exc:

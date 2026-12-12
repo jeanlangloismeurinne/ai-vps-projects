@@ -1,11 +1,14 @@
 {
-  "version": "1.9.0",
+  "version": "1.12.0",
   "_note": "Paramètres de la carte des sources de profit (M6). Dossier : roadmap/V3/M6-carte-sources-profit.md. Le vocabulaire des expressions est celui des documents (anglais des dépôts) ; un kit de spécialité pourra en ajouter.",
   "_modele": "Arbitrage de l'utilisateur du 2026-12-12 (référentiel 1.2.0) : les trois lectures — relevé, classement, relecteur — tournent sur le meilleur DeepSeek Flash du catalogue DeepInfra (V4.1-Flash-1017, vérifié au catalogue le même jour), V4-Pro n'est plus utilisé, pour ménager le budget. L'indépendance du relecteur tient à ce qu'il voit (la carte et ses pièces seulement), pas à son modèle. Gardé par check_carte [G11].",
   "lecture": {
     "modele": "deepseek-ai/DeepSeek-V4.1-Flash-1017",
     "temperature": 0.0,
-    "max_jetons": 8000,
+    "max_jetons": 16000,
+    "_max_jetons": "Référentiel 1.11.0 (2026-12-12) : 8 000 → 16 000. Mesuré sur NVDA (présentation et six pages de produits montrées, une par métier publié) : la lecture des éléments a été coupée à 8 000 jetons de sortie. Même limite au classement, qui reçoit autant de lignes.",
+    "fiches_max": 40,
+    "_fiches_max": "Référentiel 1.12.0 (2026-12-12) : le nombre de fiches au plus du relevé des éléments, dit au modèle avec la règle de regroupement (coeur.consigne_elements). Mesuré sur NVDA (présentation et six pages de produits) : plus de 120 fiches au grain du produit (chaque offre, chaque partenaire), réponse coupée à 16 000 jetons malgré la consigne de grain par métier ; un plafond chiffré se suit mieux qu'une consigne en prose.",
     "auteur": "systeme:carte",
     "mots_intercales_max": 4,
     "passages_max": 40,
@@ -14,7 +17,7 @@
     "lignes_voisines": 2,
     "caracteres_voisins": 900,
     "_documents_entiers": "Lot 4 (2026-12-12, référentiel 1.6.0) : les documents que la carte demande à la collecte (genres de dossier.demandes, seule liste) sont montrés EN ENTIER, du plus récent au plus ancien, avant les passages trouvés par expressions — la recherche par expressions (vocabulaire des rapports annuels) n'atteignait jamais le texte d'une présentation. Un document de plus de caracteres_par_document caractères ne garde que ses lignes d'au moins mots_min_si_long mots (menus, listes de pays : lignes courtes), et la carte le signale ; au-delà de caracteres_max pour l'ensemble, un document est nommé, non montré. Un document dont la source n'est pas admise par la fiche (en suspens, révoquée) n'est montré nulle part.",
-    "documents_entiers": {"caracteres_par_document": 20000, "mots_min_si_long": 6, "caracteres_max": 60000},
+    "documents_entiers": {"caracteres_par_document": 20000, "mots_min_si_long": 6, "caracteres_max": 120000},
     "expressions": [
       "our pipeline",
       "product candidates",
@@ -53,7 +56,7 @@
     "_note": "Troisième lecture, distincte du relevé : le traitement de chaque ligne dans le futur modèle et les débats de la thèse. Règles : arbitrage du 2026-12-12, question 1 → a (roadmap/V3/M6-carte-sources-profit.md §4). Le code vérifie la structure (rattachement unique vers une ligne propre, un seul découpage par segment, débats cités) ; le sens est relu (relecteur, étalons).",
     "modele": "deepseek-ai/DeepSeek-V4.1-Flash-1017",
     "temperature": 0.0,
-    "max_jetons": 8000,
+    "max_jetons": 16000,
     "debats_max": 3,
     "consigne": "Vous êtes analyste financier et préparez le modèle de prévision d'une société cotée. On vous montre ses sources de revenus (lignes L1, L2…, chacune un élément × un marché visé, avec la phrase qui en parle), les segments qu'elle publie et des passages de ses documents. Pour CHAQUE ligne, décidez son traitement dans le modèle : ligne_propre (elle aura sa propre prévision de ventes), rattachee (elle sera prévue avec une autre ligne propre, que vous nommez — une seule), hors_modele (ni prévue ni rattachée). Règles, dans l'ordre : 1. Une ligne propre par marché qu'il faudra estimer séparément, avec ses propres données de marché. 2. Une acquisition ou un accord signé non conclu est une ligne propre s'il apportera des revenus que les autres lignes ne portent pas ; sinon il est rattaché à la ligne qu'il renforce. 3. Un produit déjà vendu dans ce marché est une ligne propre ; sa génération suivante, ou un nouveau client, dans le même marché lui est rattaché. 4. Un élément vendu dans un marché nouveau pour lui est une ligne propre s'il faudra estimer ce marché. 5. Une grande société se prévoit par grands métiers : les produits d'un même métier et d'un même marché se rattachent à la ligne de ce métier. 6. Un produit ou une molécule en développement fait une ligne propre par indication à partir de la phase 2 ; en dessous, ou sans marché nommé, il est rattaché à la plateforme de recherche (hors_modele s'il n'y en a pas), sauf si son marché est chiffrable. 7. Dans un même segment publié, les lignes propres découpent par produit OU par client, jamais les deux : donnez pour chaque ligne propre son découpage (produit ou client) ; l'autre découpage devient un débat. Pour chaque ligne, un motif en une phrase. Proposez ensuite au plus {debats_max} débats dont dépend la thèse d'investissement : la question, les lignes qu'elle déplace, et la phrase d'un passage qui la fonde, recopiée mot pour mot. Ne chiffrez rien et ne jugez pas la probabilité de succès. Répondez en JSON : {\"classement\": [{\"ligne\": \"L1\", \"traitement\": \"ligne_propre\", \"rattachee_a\": null, \"decoupe\": \"produit\", \"motif\": \"...\"}], \"debats\": [{\"question\": \"...\", \"lignes\": [\"L1\"], \"passage\": \"P1\", \"phrase\": \"...\"}]}."
   },
@@ -72,7 +75,7 @@
   "dossier": {
     "motif_min": 10,
     "debats_min": 1,
-    "_recherche_ciblee": "Lot 4 (2026-12-12, référentiel 1.9.0, arbitrage de l'utilisateur) : la demande « par_metier » devient une demande CIBLÉE par métier publié (membres des axes_des_metiers, au plus metiers_max ; un seul métier : la demande générique) ; après la première carte lue sous la méthode en vigueur, chaque nom publié non couvert devient une demande ciblée, une fois, au plus manques_max. « lecture » : entier (une présentation se lit d'un bout à l'autre) ou lignes_longues (une page de produits : ses menus et ses listes de pays sont des lignes courtes).",
+    "_recherche_ciblee": "Lot 4 (2026-12-12, référentiel 1.9.0 ; 1.10.0 : plafond d'ensemble des documents montrés en entier porté de 60 000 à 120 000 caractères — mesuré sur NVDA : la présentation (9 700) et trois pages de produits sans leurs lignes courtes (12 000 à 16 000 chacune) remplissaient 60 000, et quatre réponses aux demandes en cours restaient dehors ; arbitrage de l'utilisateur) : la demande « par_metier » devient une demande CIBLÉE par métier publié (membres des axes_des_metiers, au plus metiers_max ; un seul métier : la demande générique) ; après la première carte lue sous la méthode en vigueur, chaque nom publié non couvert devient une demande ciblée, une fois, au plus manques_max. « lecture » : entier (une présentation se lit d'un bout à l'autre) ou lignes_longues (une page de produits : ses menus et ses listes de pays sont des lignes courtes).",
     "axes_des_metiers": ["secteurs", "activites"],
     "metiers_max": 4,
     "manques_max": 5,

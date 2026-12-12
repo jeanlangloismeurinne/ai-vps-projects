@@ -856,7 +856,15 @@ def main() -> int:
             await fiches(ed)
             p = {"https://ir.fictive-privee.example": html(
                     '<a href="/products/zeta-lab/">Zeta Lab</a> <a href="/products/data-center/">Racks</a> '
-                    '<a href="/products/gaming/">Gaming</a> <a href="/products/command-center/">Command Center</a>'),
+                    '<a href="/products/gaming/">Gaming</a> <a href="/products/command-center/">Command Center</a> '
+                    '<a href="/data-center/products/racks/">Data Center racks</a> <a href="/data-center/">Data Center</a> '
+                    '<a href="/data-center/#top">Data Center overview</a> <a href="/x/">Data Center solutions</a> '
+                    '<a href="/lab-news/">Lab news</a>'),
+                 "https://ir.fictive-privee.example/data-center/#top": html("Our data center platform and systems."),
+                 "https://ir.fictive-privee.example/x/": html("Solutions."),
+                 "https://ir.fictive-privee.example/lab-news/": html("News from the lab."),
+                 "https://ir.fictive-privee.example/data-center/products/racks/": html("Data center racks."),
+                 "https://ir.fictive-privee.example/data-center/": html("Our data center platform and systems."),
                  "https://ir.fictive-privee.example/products/command-center/": html("Command center software."),
                  "https://ir.fictive-privee.example/products/zeta-lab/": html("Zeta Lab products for laboratories."),
                  "https://ir.fictive-privee.example/products/data-center/": html("Our data center racks and systems."),
@@ -866,10 +874,19 @@ def main() -> int:
             return rep
         return run(f())
     rep_dc = s_sujet("Data Center")
-    b.check(rep_dc is not None and [d.provenance.adresse for d in rep_dc.documents]
-            == ["https://ir.fictive-privee.example/products/data-center/"],
+    b.check(rep_dc is not None and len(rep_dc.documents) == 2 and all(
+                "data-center" in d.provenance.adresse for d in rep_dc.documents),
             "[B14] sur le site, une demande ciblée ne lit que les liens qui portent tous les mots du sujet",
             f"{rep_dc and [d.provenance.adresse for d in rep_dc.documents]}")
+    b.check(rep_dc is not None and [d.provenance.adresse for d in rep_dc.documents]
+            == ["https://ir.fictive-privee.example/data-center/", "https://ir.fictive-privee.example/products/data-center/"],
+            "[B14] la page consacrée au sujet d'abord (son adresse le nomme, la plus courte), une adresse une fois",
+            f"{rep_dc and [d.provenance.adresse for d in rep_dc.documents]}")
+    rep_zl = s_sujet("Zeta Lab")
+    b.check(rep_zl is not None and [d.provenance.adresse for d in rep_zl.documents]
+            == ["https://ir.fictive-privee.example/products/zeta-lab/"],
+            "[B14] un lien qui ne porte qu'un des mots du sujet n'est pas lu",
+            f"{rep_zl and [d.provenance.adresse for d in rep_zl.documents]}")
     rep_sans = s_sujet("")
     b.check(rep_sans is not None and len(rep_sans.documents) == 2,  # le nombre du genre plafonne
             "[B14] sans sujet, les mots du genre font foi (deux liens « products », le nombre du genre)",

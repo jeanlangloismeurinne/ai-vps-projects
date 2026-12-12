@@ -171,6 +171,12 @@ mutations=(
 "$C¦    return {str(d[\"genre\"]): str(d.get(\"lecture\") or \"entier\")¦    return {str(d[\"genre\"]): \"lignes_longues\"¦[L4] une page de produits (lecture « lignes_longues »)"
 "$C¦    return {str(d[\"genre\"]): str(d.get(\"lecture\") or \"entier\")¦    return {str(d[\"genre\"]): \"entier\"¦[L4] une page de produits (lecture « lignes_longues »)"
 "$R¦                                                lignes_longues=tuple(g for g, m in modes.items() if m == \"lignes_longues\"))¦                                                lignes_longues=tuple(modes))¦[L4] une page de produits (lecture « lignes_longues »)"
+"$KP¦    docs.sort(key=lambda x: rang[x[2][\"genre\"]])   # tri stable : la date reste l'ordre dans un genre¦    pass¦[L4] l'ordre des demandes prime la date"
+"$KP¦                  and (seulement is None or e in seulement)),¦                  ),¦[L4] seuls les documents qui répondent aux demandes en cours"
+"$R¦                                                exclues=exclues, seulement=documents_demandes,¦                                                exclues=exclues,¦[L4] seuls les documents qui répondent aux demandes en cours"
+"$C¦    if not isinstance(lec[\"fiches_max\"], int) or lec[\"fiches_max\"] < 1:¦    if False:¦[R] paramètres refusés : plafond de fiches nul"
+"$R¦                consigne=coeur.consigne_elements(lecture) if quoi == \"elements\" else str(lecture[consigne]), message=msg,¦                consigne=str(lecture[consigne]), message=msg,¦[L4] le plafond de fiches est dit au modèle"
+"$R¦    if isinstance(brut, list) and len(brut) > int(lecture[\"fiches_max\"]):¦    if False:¦[L4] un relevé qui dépasse le plafond de fiches"
 )
 HOTE_SI_SANS_CONTENEUR=0
 source "$(dirname "$0")/_negatif.sh"

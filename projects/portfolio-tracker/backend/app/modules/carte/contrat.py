@@ -195,17 +195,26 @@ def segments_publies(comptes: m4.Comptes | None) -> tuple[EntreeDeListe, ...]:
 
 
 async def relever(connaissance: Any, *, emetteur: str, comptes: m4.Comptes | None, modele: Modele, le: str,
-                  referentiel_: Mapping[str, Any] | None = None, fiche: Any = None) -> Carte:
+                  referentiel_: Mapping[str, Any] | None = None, fiche: Any = None,
+                  documents_demandes: frozenset[str] | None = None) -> Carte:
     """Relève la carte d'un émetteur : passages par la recherche en contexte de M3 (gratuite), deux lectures
     distinctes par le modèle (les listes que la société écrit ; les éléments × marchés), chaque phrase vérifiée
     contre le passage montré et citée par M3 (pièce rangée — en base, écriture en ajout seul), doublons fusionnés,
     puis le contrôle d'exhaustivité contre les listes de l'émetteur. `le` : la date du jour (aucune horloge).
     Montré au modèle (contrat 1.5.0) : les documents que la carte a demandés, EN ENTIER, puis les passages trouvés
     par expressions ; `fiche` (M1) : un document dont la source n'est pas admise n'est montré nulle part (sans
-    fiche, rien n'est écarté et la carte le signale)."""
+    fiche, rien n'est écarté et la carte le signale). `documents_demandes` (lot 4) : seuls ces documents (les
+    réponses aux demandes en cours de la carte, `documents_des_demandes`) sont montrés en entier."""
     from . import releve
     return await releve.relever(connaissance, emetteur=emetteur, comptes=comptes, modele=modele, le=le,
-                                ref=referentiel_, fiche=fiche)
+                                ref=referentiel_, fiche=fiche, documents_demandes=documents_demandes)
+
+
+async def documents_des_demandes(recueil_depot: Any, emetteur: str, demandes: Sequence[DemandeDeLaCarte]
+                                 ) -> frozenset[str]:
+    """Les documents (empreintes) de la dernière réponse de la collecte à chacune de ces demandes de la carte."""
+    from . import dossier
+    return await dossier.documents_des_demandes(recueil_depot, emetteur, demandes)
 
 
 def empreinte(carte: Carte) -> tuple:
@@ -473,7 +482,7 @@ def depot_base(connexion: Any) -> Depot:
 async def etablir_au_dossier(depot: Depot, *, comptes: m4.Comptes | None, connaissance: Any, emetteur: str,
                              modele: Modele | None, le: str, releve_permis: bool, echecs: int,
                              vue_recueil: Any, vue_lecture: Any, fiche: Any = None,
-                             releve_si_perimee: bool = False) -> VueCarte:
+                             releve_si_perimee: bool = False, recueil_depot: Any = None) -> VueCarte:
     """La carte d'un émetteur à ce passage : relevée (payante : trois lectures, puis le relecteur) seulement si
     c'est permis (tri des filtres fait, pas de la carte pas encore fait, dossier hors pause), une fois ses demandes
     à la collecte réglées et chaque document collecté mis en lecture (`vue_recueil`, `vue_lecture` : lus par
@@ -486,7 +495,7 @@ async def etablir_au_dossier(depot: Depot, *, comptes: m4.Comptes | None, connai
     return await dossier.etablir_au_dossier(depot, comptes=comptes, connaissance=connaissance, emetteur=emetteur,
                                             modele=modele, le=le, releve_permis=releve_permis, echecs=echecs,
                                             vue_recueil=vue_recueil, vue_lecture=vue_lecture, fiche=fiche,
-                                            releve_si_perimee=releve_si_perimee)
+                                            releve_si_perimee=releve_si_perimee, recueil_depot=recueil_depot)
 
 
 def demandes_du_dossier(comptes: m4.Comptes, ref: Mapping[str, Any] | None = None) -> tuple[DemandeDeLaCarte, ...]:
@@ -552,5 +561,5 @@ __all__ = [
     "relever", "empreinte", "AUTEUR_SYSTEME", "DEBAT_PROPOSE", "DEBAT_DU_GERANT", "ORIGINES_DEBAT",
     "ValidationRefusee", "CarteRangee", "DebatValide", "Validation", "VueCarte", "EnvoiCarte", "Depot",
     "DepotMemoire", "depot_base", "etablir_au_dossier", "pas_carte", "ranger_envoi", "carte_en_vigueur", "valider",
-    "validation_en_vigueur", "vue_ecran",
+    "validation_en_vigueur", "vue_ecran", "documents_des_demandes",
 ]

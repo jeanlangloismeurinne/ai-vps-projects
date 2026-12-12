@@ -157,9 +157,10 @@ def _garder(lignes: Sequence[str], par_document: int, mots_min: int, toujours: b
 
 
 async def entiers(depot: Any, *, emetteur: str, genres: Sequence[str], lecture: Mapping[str, Any],
-                  exclues: frozenset[str] = frozenset(), lignes_longues: Sequence[str] = ()):
-    """Les documents des `genres` donnés, montrés EN ENTIER (lecture courante de chacun), du plus récent au plus
-    ancien, sous les plafonds de `lecture["documents_entiers"]` (`caracteres_par_document`, `mots_min_si_long`,
+                  exclues: frozenset[str] = frozenset(), lignes_longues: Sequence[str] = (),
+                  seulement: frozenset[str] | None = None):
+    """Les documents des `genres` donnés, montrés EN ENTIER (lecture courante de chacun), dans l'ordre des genres
+    puis du plus récent au plus ancien, sous les plafonds de `lecture["documents_entiers"]` (`caracteres_par_document`, `mots_min_si_long`,
     `caracteres_max`). Rend (passages, omis) : un passage par document (même forme que `candidats`, `debut`=1,
     `fin`=dernière ligne, `coupe` vrai si des lignes ont été retirées) ; `omis` : (empreinte, adresse, motif) de
     chaque document de ces genres non montré — jamais tu."""
@@ -167,10 +168,15 @@ async def entiers(depot: Any, *, emetteur: str, genres: Sequence[str], lecture: 
     par_document, mots_min, plafond = (int(regles["caracteres_par_document"]), int(regles["mots_min_si_long"]),
                                        int(regles["caracteres_max"]))
     from . import coeur
-    voulus = set(genres)
+    # Ordre : celui des `genres` donnés (le premier compte le plus : une présentation passe avant une page de
+    # produits), puis du plus récent au plus ancien dans un genre (2026-12-12 : des pages datées de leur collecte
+    # passaient pour plus récentes que la présentation et la privaient du plafond).
+    rang = {g: i for i, g in enumerate(dict.fromkeys(genres))}
     docs = sorted(((l["publie_le"] or "", e, l) for e, l in (await coeur._lectures_courantes(depot, emetteur)).items()
-                   if l["genre"] in voulus and l.get("statut") == _LUE_M3 and e not in exclues),
+                  if l["genre"] in rang and l.get("statut") == _LUE_M3 and e not in exclues
+                  and (seulement is None or e in seulement)),
                   key=lambda x: (x[0], x[1]), reverse=True)
+    docs.sort(key=lambda x: rang[x[2]["genre"]])   # tri stable : la date reste l'ordre dans un genre
     passages: list[dict[str, Any]] = []
     omis: list[tuple[str, str, str]] = []
     total = 0
@@ -183,7 +189,7 @@ async def entiers(depot: Any, *, emetteur: str, genres: Sequence[str], lecture: 
             continue
         if total + len(texte) > plafond:
             omis.append((empreinte, l["adresse"], f"plafond de {plafond} caractères atteint par des documents "
-                                                   "plus récents"))
+                                                   "prioritaires"))
             continue
         total += len(texte)
         passages.append({"id": f"D{len(passages) + 1}", "empreinte": empreinte, "lecteur": l["lecteur"],

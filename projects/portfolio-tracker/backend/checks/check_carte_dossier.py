@@ -30,6 +30,7 @@ from __future__ import annotations
 import asyncio
 import copy
 import json
+import re
 import sys
 from pathlib import Path
 
@@ -753,7 +754,7 @@ def _corps() -> None:
     # est redemandée — interrupteur `relire_dossier_termine` coupé. Une carte relue n'est pas touchée.
     async def s_non_relue(relue):
         m = CF.Simule()
-        monde = await monde_carte(m, avec_lot3b=False)
+        monde = await monde_carte(m, avec_lot3b=not relue)
         await jusqu_a(monde, CD.ARRET_ACTE_HUMAIN)
         if relue:
             c = await C.carte_en_vigueur(monde.cartes, DOSSIER)
@@ -774,10 +775,19 @@ def _corps() -> None:
         finally:
             CC.referentiel, CDOS.metiers = anc_r, anc_m
         sujets = [x for _, x in monde.outils.adaptateurs[0].sujets]
+        if not relue:
+            dernier = [a[2] for a in m.appels if a[0] == "elements"][-1]
+            avant = [a[2] for a in m.appels[:n_avant] if a[0] == "elements"][-1]
+            return n_avant, len(m.appels), e2, sujets, (avant, dernier)
         return n_avant, len(m.appels), e2, sujets
     r, _ = run(s_non_relue(False))
     if r:
-        n_avant, n_apres, e2, sujets = r
+        n_avant, n_apres, e2, sujets, (avant, dernier) = r
+        entier = re.compile(r"\(liste_des_programmes_ou_produits, [^)]*document")
+        b.check(bool(entier.search(avant)) and not entier.search(dernier),
+                "[N] la carte refaite ne montre plus en entier les documents d'une demande abandonnée (la liste "
+                "générique, remplacée par les demandes par métier)", f"{bool(entier.search(avant))} "
+                                                                      f"{bool(entier.search(dernier))}")
         b.check({"Alpha", "Beta"} <= set(sujets) and n_apres == n_avant + 4,
                 "[N] une carte non relue, méthode changée, de nouveaux documents à demander : les demandes partent et "
                 "la carte se relève (interrupteur coupé)", f"{sujets} {n_avant} {n_apres}")

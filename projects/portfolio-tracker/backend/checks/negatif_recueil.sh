@@ -130,8 +130,8 @@ mutations=(
 # l'index en erreur passe pour un dépôt sans données.
 "$SEC¦            return Trouvaille(raison=\"injoignable\", detail=f\"index du dépôt {acc} : réponse {lu.statut}\")¦            return Trouvaille()¦[B12] l'index injoignable deux fois"
 # [B14] (contrat 1.1.0) la recherche ciblée.
-"$SITE¦                       if (all(m in _plat(texte + \" \" + a) for m in sujet) if sujet¦                       if (any(m in _plat(texte + \" \" + a) for m in sujet) if False¦[B14] sur le site, une demande ciblée"
-"$SITE¦                       if (all(m in _plat(texte + \" \" + a) for m in sujet) if sujet¦                       if (any(m in _plat(texte + \" \" + a) for m in sujet) if sujet¦[B14] sur le site, une demande ciblée"
+"$SITE¦                       if (all(m in _plat(texte + \" \" + a) for m in sujet) if sujet¦                       if (any(m in _plat(texte + \" \" + a) for m in sujet) if False¦[B14] la page consacrée au sujet d'abord"
+"$SITE¦                       if (all(m in _plat(texte + \" \" + a) for m in sujet) if sujet¦                       if (any(m in _plat(texte + \" \" + a) for m in sujet) if sujet¦[B14] un lien qui ne porte qu'un des mots"
 "$WEB¦                   if appel.demande.sujet else regle[\"requete\"]¦                   if False else regle[\"requete\"]¦[B14] sur le web, la requête"
 "$K¦        return f\"{base}|{self.sujet}\" if self.sujet else base¦        return f\"{base}|{self.sujet}\"¦[B14] la clé d'une demande sans sujet"
 "$K¦        return f\"{base}|{self.sujet}\" if self.sujet else base¦        return base¦[B14] la clé d'une demande sans sujet"
@@ -140,6 +140,9 @@ mutations=(
 "$C¦        if demande.sujet != demande.sujet.strip() or not mots or len(mots) > int(referentiel()[\"sujet_mots_max\"]) \\¦        if demande.sujet != demande.sujet.strip() or not mots \\¦[B14] un sujet trop long, ou sans lettre"
 "$K¦VERSIONS_LUES = (\"1.0.0\", \"1.1.0\")¦VERSIONS_LUES = (\"1.1.0\",)¦[B14] une réponse rangée en 1.0.0"
 "$C¦        if r.get(\"version_contrat\") not in VERSIONS_LUES:¦        if False:¦[B14] une réponse rangée en 1.0.0"
+"$SITE¦            retenus = list(dict.fromkeys(a.split(\"#\", 1)[0] for a in retenus))   # une adresse, une fois¦            pass¦[B14] la page consacrée au sujet d'abord"
+"$SITE¦                retenus.sort(key=lambda a: (not all(m in _plat(_chemin(a)) for m in sujet), _chemin(a).count(\"/\")))¦                pass¦[B14] la page consacrée au sujet d'abord"
+"$SITE¦                retenus.sort(key=lambda a: (not all(m in _plat(_chemin(a)) for m in sujet), _chemin(a).count(\"/\")))¦                retenus.sort(key=lambda a: _chemin(a).count(\"/\"))¦[B14] la page consacrée au sujet d'abord"
 )
 source "$(dirname "$0")/_negatif.sh"
 run_mutations

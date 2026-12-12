@@ -224,6 +224,7 @@ check(refuse(lambda r: r["lecture"].__setitem__("expressions", [])), "[R] param�
 check(refuse(lambda r: r["lecture"].__setitem__("consigne_elements", r["lecture"]["consigne_elements"].replace(
     "accord_non_conclu", "accord"))), "[R] paramètres refusés : la consigne ne nomme pas un statut")
 check(refuse(lambda r: r["lecture"].pop("passages_max")), "[R] paramètres refusés : plafond de passages absent")
+check(refuse(lambda r: r["lecture"].update(fiches_max=0)), "[R] paramètres refusés : plafond de fiches nul")
 check(refuse(lambda r: r["couverture"].pop("alias_mots_max")), "[R] paramètres refusés : alias sans plafond de mots")
 check(refuse(lambda r: r["lecture"].pop("documents_entiers")), "[R] paramètres refusés : documents entiers sans plafonds")
 check(refuse(lambda r: r["lecture"]["documents_entiers"].__setitem__("caracteres_max", 10)),
@@ -518,8 +519,51 @@ m_pl = Simule()
 msg_pl = m_pl.appels[0][2] if m_pl.appels else ""
 check(PRESENTATION[2] in msg_pl and PAGE[-1] not in msg_pl
       and c_pl is not None and any("non montré" in s and "doc-page" in s and "plafond" in s for s in c_pl.signaux),
-      "[L4] au-delà du plafond d'ensemble, le document le plus ancien est nommé, non montré",
+      "[L4] au-delà du plafond d'ensemble, le document le moins prioritaire est nommé, non montré",
       str(c_pl.signaux if c_pl else None))
+
+
+
+async def relever_seulement(modele, seulement):
+    d = await depot_l4()
+    return await C.relever(d, emetteur=EMETTEUR, comptes=comptes(), modele=modele, le=LE,
+                           referentiel_=ref_l4(caracteres_par_document=20000, caracteres_max=40000), fiche=FICHE,
+                           documents_demandes=seulement)
+
+
+m_ss = Simule()
+c_ss, _ = run(relever_seulement(m_ss, frozenset({"doc-presentation"})))
+msg_ss = m_ss.appels[0][2] if m_ss.appels else ""
+check(PRESENTATION[2] in msg_ss and "page sans ses lignes" not in msg_ss
+      and not re.search(r"\(liste_des_programmes_ou_produits, [^)]*document", msg_ss),
+      "[L4] seuls les documents qui répondent aux demandes en cours sont montrés en entier (une page d'une demande "
+      "abandonnée ne l'est plus)", msg_ss[:500])
+
+m_fm = Simule()
+r_fm = ref_l4()
+r_fm["lecture"]["fiches_max"] = 2
+(c_fm, _), _ = run(relever_l4(m_fm, r=r_fm))
+consigne_fm = next((a[3] for a in m_fm.appels if a[0] == "elements"), "")
+check("Au plus 2 fiches" in consigne_fm and "regroupez" in consigne_fm,
+      "[L4] le plafond de fiches est dit au modèle avec la règle de regroupement", consigne_fm[-200:])
+check(c_fm is not None and any("fiches rendues pour 2 au plus" in x for x in c_fm.signaux),
+      "[L4] un relevé qui dépasse le plafond de fiches est signalé (toutes gardées)", str(c_fm.signaux if c_fm else None))
+
+async def relever_page_recente(modele, r):
+    d = await depot_fictif()
+    for lec, lignes in (lecture_m3("doc-presentation", "presentation_aux_investisseurs", "2026-11-20", PRESENTATION),
+                        lecture_m3("doc-page", "liste_des_programmes_ou_produits", "2026-12-10", PAGE)):
+        await d.ranger_lecture(lec, lignes)
+    return await C.relever(d, emetteur=EMETTEUR, comptes=comptes(), modele=modele, le=LE, referentiel_=r,
+                           fiche=FICHE)
+
+
+m_pr = Simule()
+c_pr, _ = run(relever_page_recente(m_pr, ref_l4(caracteres_par_document=150, caracteres_max=150)))
+msg_pr = m_pr.appels[0][2] if m_pr.appels else ""
+check(PRESENTATION[2] in msg_pr and PAGE[-1] not in msg_pr,
+      "[L4] l'ordre des demandes prime la date : une page de produits plus récente ne prive pas la présentation du "
+      "plafond", str(c_pr.signaux if c_pr else None))
 r_sans = ref_l4()
 r_sans["dossier"]["demandes"] = []
 m_sd = Simule()

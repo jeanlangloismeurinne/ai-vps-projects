@@ -2,7 +2,7 @@
 id: reprise-cartes-provenance
 status: prompt-de-reprise
 created: 2026-08-19
-updated: 2026-12-12 (M6 lots 1 à 3c construits, 3a-3b en production, 3c commité non déployé ; prochain : déployer 3c puis lot 4, payant) — historique des mises à jour : `git log` de ce fichier
+updated: 2026-12-12 (M6 lot 4 en cours : recherche ciblée construite et déployée ; décision A/B/C à rendre) — historique des mises à jour : `git log` de ce fichier
 project: portfolio-tracker
 role: >
   Prompt de reprise du chantier V3. Ne porte que l'ÉTAT, le PROCHAIN PAS et les pointeurs. Récit →
@@ -18,46 +18,26 @@ role: >
 
 ## ➜ Prochain pas
 
-**M6 « Carte des sources de profit » OUVERT le 2026-12-12** : tri de l'ancien code et acceptation G1-G14 écrits
-AVANT la construction — `roadmap/V3/M6-carte-sources-profit.md`. Questions du §4 **tranchées le même jour** (1a, 2a ;
-3a avec arrêt de relecture en interrupteur, cible : autonomie sans arrêt ; 4a, budget de la première mesure ≤ 1 $).
-**Lots 1, 2, 3a, 3b et 3c construits le 2026-12-12** (`app/modules/carte/`, contrat 1.4.0, référentiel 1.5.0) :
-relevé, classement, débats, relecteur, `comparer` (lots 1-2) ; la carte dans le dossier, migration **068 `profits_*`
-APPLIQUÉE**, arrêt pour votre relecture (interrupteur), validation carte + débats (lot 3a) ; **lot 3b** : la carte
-demande à M2 la présentation aux investisseurs (depuis la clôture) et la **liste des programmes ou produits** (genre
-neuf), n'est relevée qu'une fois ces demandes réglées et leurs documents lus ; **les PDF se gardent bruts et se lisent
-par M3** (lecteur 1.3.0, `pypdf` épinglé ; arbitrage de l'utilisateur « lire nous-mêmes », conv. #150) ; une page
-refusée d'un lieu de la fiche = texte du moteur, en entier, après les originaux ; le suivi de l'évaluation des
-sources passe après la carte. Détail : `M6-carte-sources-profit.md` §5, `app/modules/carte/ARCHITECTURE.md`.
-**EN PRODUCTION PAR ACCIDENT depuis le 2026-12-12 13:22** : un déploiement de la session NASDAQ
-(`compose-deploy.sh` construit l'image depuis le répertoire de travail) a embarqué les lots 3a et 3b, alors non
-commités. Constaté à 13:40 : les trois dossiers ont demandé pour de vrai la présentation et la liste des programmes
-(NVDA, SpaceX répondus ; RVMD en cours), B6 a joué en réel (s201.q4cdn.com évaluée et admise, note 1,00 ; trois
-sources SpaceX à évaluer), la carte attend un modèle (« aucun modèle donné », aucune lecture payée) ; dépense ≈ 0,05 $.
-Lots 3a-3b commités juste après ; **décision de l'utilisateur (2026-12-12) : on laisse tourner** (comportement
-prévu, dépense bornée). **Lot 3c** (même jour, **déployé** au commit 5cb2449 : route `/v2/emetteurs/{e}/carte` à 200 sur NVDA et RVMD, écran présent dans le frontend ; la production est alignée sur le code commité) : l'écran de la carte sur la page de l'émetteur
-(`CarteEmetteur.js`, route `app/api/carte_v2.py`) — chaque pièce à sa place, lignes surlignées, page d'un PDF, valeur
-de la source ; validation carte + débats par `T.valider_carte` ; conv. #151. Au passage, les contrôles en base
-comptent leur résidu sur l'univers du test (`checks/_residu.py`) : la production écrit pendant qu'ils tournent.
-**Lot 4 commencé le 2026-12-12 (commit dfc2b67)** — mesure à la main, HORS de la tâche de fond
-(`tools/mesurer_carte.sh a-blanc|credit|passage|reproduire|montrer`, plafonné ; `lecteur_carte` PAS branché dans
-`app/main.py`, sinon un déploiement relèverait tous les dossiers d'un coup). Avant toute dépense (à blanc) : les
-documents demandés n'atteignaient jamais le modèle → montrés EN ENTIER (M3 `documents_en_entier`), source non
-admise montrée nulle part (`documents_non_admis`) ; check_carte [L4], negatif 80/80. **Premières cartes payées**
-(rangées, dossiers arrêtés pour votre relecture — NE PAS les valider) : NVDA 0,0095 $, RVMD 0,0053 $. Lecture :
-- **NVDA inutilisable** : 25 lignes sur 35 viennent de deux pages produits prises au hasard par M2 (DSX, IGX) et
-  de leur menu (relevé comme « énumération ») ; relevé au grain produit, pas des métiers (règle 5 seulement au
-  classement) ; Data Center découpé par produit ET client → 12 lignes non classées (garde juste, effet massif) ;
-  marchés « China » tirés de phrases de restrictions d'export. Gaming, Networking, Pro Viz absents.
-- **RVMD proche du juste** : molécules × indications ; défaut = un même produit sous plusieurs noms (marque,
-  DCI, code : « zoldonrasib (RMC-9805) », RMC-6236) → doublons et un nom de liste non couvert.
-- **Relecteur efficace** : 19 remarques NVDA, 5 RVMD, presque toutes justes.
-**Prochain pas : arbitrer avec l'utilisateur** (1) recherche ciblée des documents de la carte (question posée le
-2026-12-12 : la carte demande des genres, pas des réponses — NVDA en est la preuve) ; (2) grain des métiers dès le
-relevé pour une grande société ; (3) fusion des alias d'un même produit (règle de forme) ; puis rejouer NVDA, RVMD,
-puis SpaceX (attend votre arbitrage de content.spacex.com : sa fiche n'a aucun lieu de publication). Dettes vues :
-les documents demandés ne sont pas datés par M2 ; trois fichiers NASDAQ non commités d'une autre session ont empêché
-le déploiement (la production tourne sur 5cb2449 ; sans effet : pas de modèle pour la carte).
+**M6 « Carte des sources de profit » OUVERT le 2026-12-12** (`roadmap/V3/M6-carte-sources-profit.md` ; détail du
+construit : `app/modules/carte/ARCHITECTURE.md` ; récit des lots 1 à 4 : archive, « 2026-12-12 — M6 lots 1 à 4 »).
+Lots 1, 2, 3a, 3b, 3c construits et en production. **Lot 4 en cours** (mesure payante à la main, HORS tâche de fond :
+`tools/mesurer_carte.sh a-blanc|credit|passage|reproduire|montrer` ; `lecteur_carte` PAS branché dans `app/main.py`).
+Construit au lot 4 : documents demandés montrés en entier, dans l'ordre des demandes, seuls ceux qui répondent aux
+demandes EN COURS ; source non admise montrée nulle part ; noms d'un même élément fusionnés ; recherche ciblée (M2
+contrat 1.1.0, `Demande.sujet` : une demande par métier publié, puis les manques de la première carte, une fois) ;
+une carte non relue suit la méthode en vigueur ; plafond de 40 fiches (référentiel carte 1.12.0).
+**En production : commit 3d096d4** (référentiel 1.9.0) ; le dépôt est plus loin (1.12.0) — sans effet tant que la
+carte n'a pas de modèle en production. **Dépense du lot 4 : ≈ 0,06 $** (modèles ≈ 0,045 $, web 0,014 $).
+**État des dossiers** : NVDA arrêté en « échec répété » (deux relevés coupés à 8 000 puis 16 000 jetons : plus de 120
+fiches au grain du produit) ; RVMD arrêté pour votre relecture d'une carte de la méthode 1.8.0 ; NE PAS valider.
+**Mesure qui décide la suite (NVDA, `reproduire`, 0,0078 $)** : avec le plafond, 41 lignes, mais toujours au grain du
+produit et dominées par la page réseau ; ni Gaming ni lignes de métier ; presque tout non classé. Les pages de
+produits, même ciblées par métier, noient la lecture d'une grande société.
+**Prochain pas : décision de l'utilisateur** — (A) une société qui publie plusieurs métiers ne lit pas ses pages de
+produits en entier (rapport annuel + présentation ; pages par expressions seulement) ; (B) garder la recherche ciblée
+mais vers la page de présentation du métier (choix du lien déjà construit pour les prochaines collectes) ; (C)
+changer la FORME de la réponse : métier → marchés → gammes (#68). Recommandé : A, puis C si le grain reste produit.
+Puis rejouer NVDA (geste « relancer »), RVMD, SpaceX (attend votre arbitrage de content.spacex.com).
 **Modèle (arbitrage du 2026-12-12)** : TOUTES les lectures V3 sur le meilleur DeepSeek Flash (V4.1-Flash-1017) —
 carte 1.2.0 : classement et relecteur sortis de V4-Pro, gardé par `check_carte` [G11] ; à chaque module neuf,
 même règle (revérifier au catalogue DeepInfra qu'aucun Flash plus récent n'est sorti).

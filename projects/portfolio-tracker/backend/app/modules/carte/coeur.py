@@ -14,9 +14,16 @@ from . import contrat as C
 
 _REF = Path(__file__).with_name("referentiel.json")
 _CLES_LECTURE = ("modele", "temperature", "max_jetons", "auteur", "mots_intercales_max", "passages_max",
-                 "lignes_voisines", "caracteres_voisins", "expressions", "consigne_listes", "consigne_elements")
+                 "lignes_voisines", "caracteres_voisins", "expressions", "consigne_listes", "consigne_elements",
+                 "fiches_max")
 _CLES_CLASSEMENT = ("modele", "temperature", "max_jetons", "debats_max", "consigne")
 _CLES_RELECTURE = ("modele", "temperature", "max_jetons", "rappel_min", "consigne")
+
+
+def consigne_elements(lecture: Mapping[str, Any]) -> str:
+    """La consigne du relevé des éléments, et le plafond de fiches (détenteur unique : `lecture.fiches_max`)."""
+    return (f"{lecture['consigne_elements']} Au plus {int(lecture['fiches_max'])} fiches : au-delà, regroupez sous une "
+            f"seule fiche les produits d'une même gamme ou d'un même métier qui visent le même marché.")
 
 
 def genres_entiers(r: Mapping[str, Any]) -> dict[str, str]:
@@ -37,6 +44,8 @@ def valider(r: Mapping[str, Any]) -> None:
     manque = [k for k in _CLES_LECTURE if k not in lec]
     if manque:
         raise C.ReferentielInvalide(f"lecture : paramètre(s) absent(s) {manque}")
+    if not isinstance(lec["fiches_max"], int) or lec["fiches_max"] < 1:
+        raise C.ReferentielInvalide("lecture : fiches_max, un entier d'au moins 1")
     if not lec["expressions"] or not all(isinstance(e, str) and e.strip() for e in lec["expressions"]):
         raise C.ReferentielInvalide("lecture : aucune expression, ou une expression vide")
     for statut in C.STATUTS:

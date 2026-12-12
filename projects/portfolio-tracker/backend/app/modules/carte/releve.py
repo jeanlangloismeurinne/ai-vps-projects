@@ -224,11 +224,13 @@ def _fondre_sans_marche(elements: list[C.Element], groupes: Mapping[str, str] | 
 
 # ── Le relevé ────────────────────────────────────────────────────────────────────────────────────────
 
-async def montres(depot: Any, *, emetteur: str, comptes: Any, fiche: Any, r: Mapping[str, Any]
-                  ) -> tuple[list[dict[str, Any]], int, list[str]]:
+async def montres(depot: Any, *, emetteur: str, comptes: Any, fiche: Any, r: Mapping[str, Any],
+                  documents_demandes: frozenset[str] | None = None) -> tuple[list[dict[str, Any]], int, list[str]]:
     """Ce que la carte montre au modèle (gratuit) : d'abord les documents qu'elle a demandés, EN ENTIER (M3) ;
     puis les passages trouvés par expressions dans les autres. Un document d'une source non admise par la fiche
-    n'est montré nulle part. Rend (passages renumérotés P1…, documents lus, signaux : chaque document écarté,
+    n'est montré nulle part. `documents_demandes` (lot 4) : les documents qui répondent aux demandes EN COURS de la
+    carte — seuls ceux-là sont montrés en entier ; un document d'une demande abandonnée ne passe plus que par les
+    expressions. None : tous les documents des genres demandés (appel hors dossier). Rend (passages renumérotés P1…, documents lus, signaux : chaque document écarté,
     omis ou coupé, nommé)."""
     lecture = r["lecture"]
     signaux: list[str] = []
@@ -241,7 +243,7 @@ async def montres(depot: Any, *, emetteur: str, comptes: Any, fiche: Any, r: Map
         signaux += [f"document non montré, source non admise : {a} ({m})" for _, a, m in non_admis]
     modes = coeur.genres_entiers(r)
     entiers, omis = await K.documents_en_entier(depot, emetteur=emetteur, genres=tuple(modes), lecture=lecture,
-                                                exclues=exclues,
+                                                exclues=exclues, seulement=documents_demandes,
                                                 lignes_longues=tuple(g for g, m in modes.items() if m == "lignes_longues"))
     signaux += [f"document demandé non montré : {a} ({m})" for _, a, m in omis]
     signaux += [f"document montré sans ses lignes courtes : {p['adresse']}" for p in entiers if p["coupe"]]
@@ -254,11 +256,13 @@ async def montres(depot: Any, *, emetteur: str, comptes: Any, fiche: Any, r: Map
 
 
 async def relever(depot: Any, *, emetteur: str, comptes: Any, modele: C.Modele, le: str,
-                  ref: Mapping[str, Any] | None = None, fiche: Any = None) -> C.Carte:
+                  ref: Mapping[str, Any] | None = None, fiche: Any = None,
+                  documents_demandes: frozenset[str] | None = None) -> C.Carte:
     r = _ref(ref)
     lecture = r["lecture"]
     segments = coeur.segments_publies(comptes)
-    passages, documents, signaux_montres = await montres(depot, emetteur=emetteur, comptes=comptes, fiche=fiche, r=r)
+    passages, documents, signaux_montres = await montres(depot, emetteur=emetteur, comptes=comptes, fiche=fiche, r=r,
+                                                         documents_demandes=documents_demandes)
     base = dict(emetteur=emetteur, comptes_document=getattr(comptes, "document", "") or "",
                 version_referentiel=str(r["version"]), modele=str(lecture["modele"]), le=le, documents=documents,
                 passages=len(passages))
@@ -277,7 +281,8 @@ async def relever(depot: Any, *, emetteur: str, comptes: Any, modele: C.Modele, 
     for quoi, consigne in (("listes", "consigne_listes"), ("elements", "consigne_elements")):
         try:
             objet, depense = await modele.completer(
-                modele=str(lecture["modele"]), consigne=str(lecture[consigne]), message=msg,
+                modele=str(lecture["modele"]),
+                consigne=coeur.consigne_elements(lecture) if quoi == "elements" else str(lecture[consigne]), message=msg,
                 temperature=float(lecture["temperature"]), max_jetons=int(lecture["max_jetons"]))
         except Exception as exc:  # noqa: BLE001 — un échec du modèle est nommé, jamais tu ; sa dépense comptée
             d = getattr(exc, "depense", None)
@@ -292,6 +297,9 @@ async def relever(depot: Any, *, emetteur: str, comptes: Any, modele: C.Modele, 
     listes_doc = await _listes(depot, emetteur=emetteur, objet=reponses["listes"], par_id=par_id, lecture=lecture,
                                le=le, refus=refus)
     brut = reponses["elements"].get("elements") if isinstance(reponses["elements"], Mapping) else None
+    if isinstance(brut, list) and len(brut) > int(lecture["fiches_max"]):
+        signaux.append(f"{len(brut)} fiches rendues pour {int(lecture['fiches_max'])} au plus : le grain demandé n'a "
+                       f"pas été suivi (toutes gardées)")
     groupes = coeur.alias([str(e.get("nom") or "") for e in (brut if isinstance(brut, list) else ())
                            if isinstance(e, Mapping)] + [x.nom for x in listes_doc],
                           [p["texte"] for p in passages], int(r["couverture"]["alias_mots_max"]))

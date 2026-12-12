@@ -269,6 +269,7 @@ async def _passer(monde: Monde, dossier: str, *, le: str) -> Passage:
                                and (noms_pas["carte"] not in etat_c.faits
                                     or bool(referentiel()["relire_dossier_termine"]))),
                 releve_si_perimee=not pause and noms_pas["filtres"] in etat_c.faits and non_relue,
+                recueil_depot=monde.recueil,
                 echecs=dict(etat_c.echecs).get(noms_pas["carte"], 0))
         if vue_carte.erreur:
             pannes.append(f"carte : {vue_carte.erreur}")

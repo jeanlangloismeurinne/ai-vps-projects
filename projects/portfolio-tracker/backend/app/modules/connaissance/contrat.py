@@ -262,17 +262,19 @@ async def passages_en_contexte(depot: Depot, *, emetteur: str, expressions: Sequ
 
 
 async def documents_en_entier(depot: Depot, *, emetteur: str, genres: Sequence[str], lecture: Mapping[str, Any],
-                              exclues: frozenset[str] = frozenset(), lignes_longues: Sequence[str] = ()
+                              exclues: frozenset[str] = frozenset(), lignes_longues: Sequence[str] = (),
+                              seulement: frozenset[str] | None = None
                               ) -> tuple[list[dict[str, Any]], tuple[tuple[str, str, str], ...]]:
     """Les documents des genres donnés montrés EN ENTIER — comme un analyste lit une présentation, d'un bout à
     l'autre, et non par mots-clés — du plus récent au plus ancien, sous les plafonds de
     `lecture["documents_entiers"]` ; un document trop long ne garde que ses lignes d'au moins `mots_min_si_long`
     mots (règle de forme : menus et listes sont des lignes courtes), et le dit (`coupe`). Rend (passages, omis) :
     chaque document non montré est nommé avec son motif. `lignes_longues` : les genres dont un document ne garde
-    jamais que ses lignes longues, quelle que soit sa taille (une page de produits). Gratuit, reproductible."""
+    jamais que ses lignes longues, quelle que soit sa taille (une page de produits). `seulement` : si donné, les
+    seuls documents candidats (ceux qui répondent aux demandes en cours de l'appelant). Gratuit, reproductible."""
     from . import passages
     return await passages.entiers(depot, emetteur=emetteur, genres=genres, lecture=lecture, exclues=exclues,
-                                  lignes_longues=lignes_longues)
+                                  lignes_longues=lignes_longues, seulement=seulement)
 
 
 async def documents_non_admis(depot: Depot, *, emetteur: str, fiche: Any) -> tuple[tuple[str, str, str], ...]:

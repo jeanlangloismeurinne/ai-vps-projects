@@ -103,6 +103,9 @@ mutations=(
 "$D¦        releve_permis = releve_permis or (releve_si_perimee and courante is None and bool(rangees))¦        releve_permis = releve_permis or releve_si_perimee¦[N] une carte non relue se refait seulement si sa clé a changé"
 "$D¦        releve_permis = releve_permis or (releve_si_perimee and courante is None and bool(rangees))¦        releve_permis = releve_permis or (releve_si_perimee and courante is None)¦[N] une carte non relue se refait seulement si sa clé a changé"
 "$D¦        releve_permis = releve_permis or (releve_si_perimee and courante is None and bool(rangees))¦        releve_permis = releve_permis or (releve_si_perimee and bool(rangees))¦[N] une carte non relue se refait seulement si sa clé a changé"
+"$TE¦                recueil_depot=monde.recueil,¦                recueil_depot=None,¦[N] la carte refaite ne montre plus en entier"
+"$D¦                       else await documents_des_demandes(recueil_depot, emetteur, demandes))¦                       else None)¦[N] la carte refaite ne montre plus en entier"
+"$D¦    return frozenset(doc.empreinte for rep in recueil.reponses if rep.demande.cle in cles for doc in rep.documents)¦    return frozenset(doc.empreinte for rep in recueil.reponses for doc in rep.documents)¦[N] la carte refaite ne montre plus en entier"
 )
 source "$(dirname "$0")/_negatif.sh"
 run_mutations

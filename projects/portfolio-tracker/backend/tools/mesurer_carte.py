@@ -76,6 +76,10 @@ class _Plafonne:
             objet, d = await self._m.completer(modele=modele, consigne=consigne, message=message,
                                                temperature=temperature, max_jetons=max_jetons)
         except ModeleEnEchec as exc:
+            if getattr(exc, "texte", ""):
+                chemin = Path("/app/tools/.coupee.txt")
+                chemin.write_text(exc.texte, encoding="utf-8")
+                print(f"  réponse coupée gardée pour diagnostic : {chemin} ({len(exc.texte)} car.)")
             self.total += exc.depense.modeles_usd
             print(f"  [{self.nom} #{self.appels}] {modele} — {taille} car. — ÉCHEC : {exc} — "
                   f"{exc.depense.modeles_usd:.5f} $ (cumul {self.total:.4f} $)", flush=True)
@@ -165,6 +169,13 @@ async def _comptes(monde: T.Monde, dossier: str) -> Any:
     return e.comptes if e is not None else (await COMPTES.vue_comptes(monde.recueil, dossier)).comptes
 
 
+async def _documents_demandes(monde: T.Monde, dossier: str, comptes: Any) -> frozenset[str]:
+    """Comme le dossier : seules les réponses aux demandes EN COURS de la carte sont montrées en entier."""
+    from app.modules.carte import dossier as CARTE_DOSSIER
+    demandes = CARTE_DOSSIER.toutes_les_demandes(comptes, await CARTE_DOSSIER.rangement.rangees(monde.cartes, dossier))
+    return await CARTE.documents_des_demandes(monde.recueil, dossier, demandes)
+
+
 async def a_blanc(conn: Any, dossier: str) -> None:
     monde = T.monde_en_base(conn)
     le = _le()
@@ -185,7 +196,8 @@ async def a_blanc(conn: Any, dossier: str) -> None:
                   f"erreur « {vue.erreur} », demandes {[(d.genre if hasattr(d, 'genre') else d) for d in vue.demandes]}")
             enr = _Enregistreur()
             carte = await CARTE.relever(monde.connaissance, emetteur=dossier, comptes=comptes, modele=enr, le=le,
-                                        fiche=await E.lire_fiche(monde.emetteurs, dossier))
+                                        fiche=await E.lire_fiche(monde.emetteurs, dossier),
+                                        documents_demandes=await _documents_demandes(monde, dossier, comptes))
             print(f"  relevé à blanc : {carte.passages} passages, {carte.documents} documents, "
                   f"{len(carte.listes)} entrées de listes (segments publiés), statut {carte.statut_lecture}")
             for sg in carte.signaux:
@@ -241,8 +253,10 @@ async def reproduire(conn: Any, dossier: str, plafond: float) -> None:
     lecteur = _reel(plafond, "second relevé")
     try:
         async with conn.transaction():
-            carte = await CARTE.relever(monde.connaissance, emetteur=dossier, comptes=await _comptes(monde, dossier),
-                                        modele=lecteur, le=_le(), fiche=await E.lire_fiche(monde.emetteurs, dossier))
+            comptes = await _comptes(monde, dossier)
+            carte = await CARTE.relever(monde.connaissance, emetteur=dossier, comptes=comptes,
+                                        modele=lecteur, le=_le(), fiche=await E.lire_fiche(monde.emetteurs, dossier),
+                                        documents_demandes=await _documents_demandes(monde, dossier, comptes))
             raise _Annule
     except _Annule:
         pass

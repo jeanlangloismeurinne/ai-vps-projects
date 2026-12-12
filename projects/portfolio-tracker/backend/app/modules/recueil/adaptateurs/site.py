@@ -26,6 +26,12 @@ def _url(adresse: str) -> str:
 
 
 
+def _chemin(adresse: str) -> str:
+    """Le chemin d'une adresse, sans le domaine ni la requête (« /fr-fr/data-center/ »)."""
+    reste = adresse.split("://", 1)[-1]
+    return "/" + reste.split("/", 1)[1].split("#", 1)[0].split("?", 1)[0].strip("/") if "/" in reste else "/"
+
+
 def _plat(texte: str) -> str:
     """Texte et adresse d'un lien, sans casse, les séparateurs d'adresse en espaces (« data-center » → « data center »)."""
     return " ".join(re.findall(r"\w+", texte.casefold().replace("_", " ")))
@@ -83,6 +89,11 @@ class SiteEmetteur:
             retenus = [a for a, texte in vus
                        if (all(m in _plat(texte + " " + a) for m in sujet) if sujet
                            else any(m in (texte + " " + a).casefold() for m in mots))]
+            retenus = list(dict.fromkeys(a.split("#", 1)[0] for a in retenus))   # une adresse, une fois
+            if sujet:
+                # La page CONSACRÉE au sujet d'abord : son adresse le nomme, et la plus courte (la présentation d'un
+                # métier avant les pages de ses produits) ; à égalité, l'ordre de la page.
+                retenus.sort(key=lambda a: (not all(m in _plat(_chemin(a)) for m in sujet), _chemin(a).count("/")))
             for a in retenus:
                 if sum(1 for x in t.trouves) >= regle["nombre"]:
                     break

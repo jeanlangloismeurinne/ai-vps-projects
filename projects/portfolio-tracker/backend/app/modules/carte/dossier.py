@@ -133,6 +133,13 @@ def toutes_les_demandes(comptes: Any, rangees: Sequence[C.CarteRangee], ref: Map
     return demandes + tuple(d for d in demandes_des_manques(rangees, ref) if (d.genre, d.depuis, d.sujet) not in deja)
 
 
+async def documents_des_demandes(recueil_depot: Any, emetteur: str, demandes: Sequence[C.DemandeDeLaCarte]
+                                 ) -> frozenset[str]:
+    cles = {d.cle for d in _collecte(emetteur, demandes)}
+    recueil = await R.lire_recueil(recueil_depot, emetteur)
+    return frozenset(doc.empreinte for rep in recueil.reponses if rep.demande.cle in cles for doc in rep.documents)
+
+
 def _collecte(emetteur: str, demandes: Sequence[C.DemandeDeLaCarte]) -> list[R.Demande]:
     return [R.Demande(genre=d.genre, emetteur=emetteur, depuis=d.depuis, sujet=d.sujet) for d in demandes]
 
@@ -172,7 +179,8 @@ class _SansModele:
 
 async def etablir_au_dossier(depot: Any, *, comptes: Any, connaissance: Any, emetteur: str, modele: Any, le: str,
                              releve_permis: bool, echecs: int, vue_recueil: Any, vue_lecture: Any,
-                             fiche: Any = None, releve_si_perimee: bool = False) -> C.VueCarte:
+                             fiche: Any = None, releve_si_perimee: bool = False,
+                             recueil_depot: Any = None) -> C.VueCarte:
     try:
         rangees = await rangement.rangees(depot, emetteur)
         declarees = await depot.declarees(emetteur)
@@ -209,8 +217,11 @@ async def etablir_au_dossier(depot: Any, *, comptes: Any, connaissance: Any, eme
                        else f"carte relevée après la mise en lecture de {len(a_lire)} document(s)")
         elif a_relever:
             lecteur = modele if modele is not None else _SansModele()
+            # Seules les réponses aux demandes EN COURS sont montrées en entier (sans dépôt de la collecte : toutes).
+            montrer = (None if recueil_depot is None
+                       else await documents_des_demandes(recueil_depot, emetteur, demandes))
             carte = await C.relever(connaissance, emetteur=emetteur, comptes=comptes, modele=lecteur, le=le,
-                                    fiche=fiche)
+                                    fiche=fiche, documents_demandes=montrer)
             if isinstance(lecteur, _SansModele) and lecteur.appele:
                 attente, sans_modele = "carte : aucun modèle donné à ce passage", True
             else:
