@@ -12,6 +12,9 @@ J="app/modules/carte/referentiel.json"
 K="app/modules/carte/contrat.py"
 L="app/modules/carte/classement.py"
 V="app/modules/carte/relecture.py"
+D="app/modules/carte/dossier.py"
+KP="app/modules/connaissance/passages.py"
+KC="app/modules/connaissance/coeur.py"
 
 mutations=(
 # [G2] une seule lecture : les listes ne sont plus lues à part.
@@ -133,6 +136,23 @@ mutations=(
 "$C¦            if mot not in bloc[\"consigne\"]:¦            if False:¦[R] paramètres refusés : la consigne du classement"
 "$C¦    if not 0.0 < float(r[\"relecture\"][\"rappel_min\"]) <= 1.0:¦    if False:¦[R] paramètres refusés : seuil du relecteur nul"
 "$C¦        if not isinstance(bloc, Mapping):¦        if bloc is None and False:¦[R] paramètres refusés : section du relecteur absente"
+# [L4] (lot 4) les documents demandés ne sont plus lus en entier.
+"$R¦genres=coeur.genres_entiers(r),¦genres=(),¦[L4] la présentation demandée est montrée en entier"
+"$R¦list(entiers) + list(trouves)¦list(trouves) + list(entiers)¦[L4] les documents demandés passent avant"
+"$KP¦        if len(_mots(l)) < mots_min:¦        if False:¦[L4] une page trop longue ne garde que"
+"$R¦for p in entiers if p[\"coupe\"]]¦for p in entiers if False]¦[L4] la page coupée est signalée"
+"$R¦        exclues = frozenset(e for e, _, _ in non_admis)¦        exclues = frozenset()¦[L4] un document d'une source non admise"
+"$KP¦            if p.empreinte in exclues:¦            if False:¦[L4] un document d'une source non admise"
+"$KC¦        if not q.admise:¦        if False:¦[L4] un document d'une source non admise"
+"$R¦source non admise : {a} ({m})\" for _, a, m in non_admis]¦source non admise : {a} ({m})\" for _, a, m in ()]¦[L4] le document écarté est nommé"
+"$R¦        signaux.append(\"aucune fiche donnée : la source des documents n'a pas été vérifiée\")¦        pass¦[L4] sans fiche"
+"$KP¦        if total + len(texte) > plafond:¦        if False:¦[L4] au-delà du plafond"
+"$R¦non montré : {a} ({m})\" for _, a, m in omis]¦non montré : {a} ({m})\" for _, a, m in ()]¦[L4] au-delà du plafond"
+"$D¦\"ecartes\": ecartes,¦\"ecartes\": None,¦[L4] une source admise après coup"
+"$D¦    methode[\"genres_entiers\"] = list(coeur.genres_entiers(r))¦    pass¦[L4] les genres lus en entier entrent"
+"$C¦    return tuple(dict.fromkeys(str(d[\"genre\"]) for d in (r.get(\"dossier\") or {}).get(\"demandes\") or ()))¦    return (\"presentation_aux_investisseurs\", \"liste_des_programmes_ou_produits\")¦[L4] sans demande de la carte"
+"$C¦    if not isinstance(de, Mapping) or any(¦    if de is None and False and any(¦[R] paramètres refusés : documents entiers sans plafonds"
+"$C¦    if int(de[\"caracteres_max\"]) < int(de[\"caracteres_par_document\"]):¦    if False:¦[R] paramètres refusés : plafond d'ensemble"
 )
 HOTE_SI_SANS_CONTENEUR=0
 source "$(dirname "$0")/_negatif.sh"

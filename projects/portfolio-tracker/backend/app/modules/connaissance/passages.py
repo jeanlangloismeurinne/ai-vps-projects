@@ -83,15 +83,19 @@ def _fenetre(lignes: tuple[str, ...], ligne: int, voisines: int, cars: int) -> t
     return debut, fin
 
 
-async def candidats(depot: Any, *, emetteur: str, expressions: Sequence[str], lecture: Mapping[str, Any]):
+async def candidats(depot: Any, *, emetteur: str, expressions: Sequence[str], lecture: Mapping[str, Any],
+                    exclues: frozenset[str] = frozenset()):
     """Les passages à montrer : liste de dicts {id, empreinte, lecteur, genre, publie_le, adresse, debut, fin,
     texte}, dans l'ordre des expressions puis du plus récent. `lecture` porte `mots_intercales_max`,
-    `passages_max`, `lignes_voisines`, `caracteres_voisins`."""
+    `passages_max`, `lignes_voisines`, `caracteres_voisins`. `exclues` : les documents (empreintes) à ne pas
+    montrer — montrés ailleurs en entier, ou d'une source non admise ; ils restent comptés parmi les lus."""
     lues = await _lectures_lues(depot, emetteur)
     retenus: dict[str, tuple[tuple, C.Passage]] = {}
     for rang, expression in enumerate(expressions):
         forme = _mots(expression)
         for p in await C.chercher(depot, emetteur=emetteur, mots=expression):
+            if p.empreinte in exclues:
+                continue
             texte = C.normaliser(p.texte)
             # M3 cherche tous les mots n'importe où : ici, dans l'ordre, à peu de mots d'écart
             if not _dans_l_ordre(forme, _mots(texte), int(lecture["mots_intercales_max"])):
@@ -118,3 +122,60 @@ async def candidats(depot: Any, *, emetteur: str, expressions: Sequence[str], le
                          "fin": fin, "texte": "\n".join(lignes[debut - 1:fin])})
     documents = len({e for e, _ in lues})
     return passages, documents
+
+
+# ── Les documents montrés EN ENTIER (gratuit) ───────────────────────────────────────────────────────
+
+def _garder(lignes: Sequence[str], par_document: int, mots_min: int) -> tuple[str, bool]:
+    """Le texte montré d'un document : entier s'il tient sous `par_document` caractères ; sinon, ses seules
+    lignes d'au moins `mots_min` mots (un menu, une liste de pays, un en-tête de tableau sont des lignes courtes),
+    coupé à la dernière ligne entière sous le plafond. Rend (texte, coupé ?). Une règle de FORME : aucun site
+    n'est nommé."""
+    texte = "\n".join(lignes)
+    if len(texte) <= par_document:
+        return texte, False
+    gardees, total = [], 0
+    for l in lignes:
+        if len(_mots(l)) < mots_min:
+            continue
+        if total + len(l) + 1 > par_document:
+            break
+        gardees.append(l)
+        total += len(l) + 1
+    return "\n".join(gardees), True
+
+
+async def entiers(depot: Any, *, emetteur: str, genres: Sequence[str], lecture: Mapping[str, Any],
+                  exclues: frozenset[str] = frozenset()):
+    """Les documents des `genres` donnés, montrés EN ENTIER (lecture courante de chacun), du plus récent au plus
+    ancien, sous les plafonds de `lecture["documents_entiers"]` (`caracteres_par_document`, `mots_min_si_long`,
+    `caracteres_max`). Rend (passages, omis) : un passage par document (même forme que `candidats`, `debut`=1,
+    `fin`=dernière ligne, `coupe` vrai si des lignes ont été retirées) ; `omis` : (empreinte, adresse, motif) de
+    chaque document de ces genres non montré — jamais tu."""
+    regles = lecture["documents_entiers"]
+    par_document, mots_min, plafond = (int(regles["caracteres_par_document"]), int(regles["mots_min_si_long"]),
+                                       int(regles["caracteres_max"]))
+    from . import coeur
+    voulus = set(genres)
+    docs = sorted(((l["publie_le"] or "", e, l) for e, l in (await coeur._lectures_courantes(depot, emetteur)).items()
+                   if l["genre"] in voulus and l.get("statut") == _LUE_M3 and e not in exclues),
+                  key=lambda x: (x[0], x[1]), reverse=True)
+    passages: list[dict[str, Any]] = []
+    omis: list[tuple[str, str, str]] = []
+    total = 0
+    for _, empreinte, l in docs:
+        lignes = tuple(await C.lire_lignes(depot, empreinte, l["lecteur"]))
+        texte, coupe = _garder(lignes, par_document, mots_min)
+        if not texte.strip():
+            omis.append((empreinte, l["adresse"], f"aucune ligne d'au moins {mots_min} mots dans un document de "
+                                                   f"plus de {par_document} caractères"))
+            continue
+        if total + len(texte) > plafond:
+            omis.append((empreinte, l["adresse"], f"plafond de {plafond} caractères atteint par des documents "
+                                                   "plus récents"))
+            continue
+        total += len(texte)
+        passages.append({"id": f"D{len(passages) + 1}", "empreinte": empreinte, "lecteur": l["lecteur"],
+                         "genre": l["genre"], "publie_le": l["publie_le"], "adresse": l["adresse"], "debut": 1,
+                         "fin": len(lignes), "texte": texte, "coupe": coupe})
+    return passages, tuple(omis)

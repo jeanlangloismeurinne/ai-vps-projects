@@ -26,6 +26,11 @@ le modèle est SIMULÉ (il répond ce qu'un lecteur répondrait, ou se trompe ex
   [G4]  deux passages : lignes propres identiques → même carte, les variations des autres lignes listées ;
         une ligne propre en moins, un segment changé, une ligne non classée → pas la même carte
   [R]   paramètres incohérents refusés à la lecture
+  — lot 4 —
+  [L4]  ce qui est montré au modèle : les documents demandés par la carte EN ENTIER, avant les passages trouvés par
+        expressions ; trop longs, sans leurs lignes courtes (signalé) ; au-delà du plafond, nommés ; un document
+        d'une source non admise par la fiche n'est montré nulle part (nommé) ; sans fiche, signalé ; admission et
+        genres lus en entier dans la clé de relevé
 
 La société fictive et ses documents sont fictifs.
 """
@@ -217,6 +222,9 @@ check(refuse(lambda r: r["lecture"].__setitem__("expressions", [])), "[R] param�
 check(refuse(lambda r: r["lecture"].__setitem__("consigne_elements", r["lecture"]["consigne_elements"].replace(
     "accord_non_conclu", "accord"))), "[R] paramètres refusés : la consigne ne nomme pas un statut")
 check(refuse(lambda r: r["lecture"].pop("passages_max")), "[R] paramètres refusés : plafond de passages absent")
+check(refuse(lambda r: r["lecture"].pop("documents_entiers")), "[R] paramètres refusés : documents entiers sans plafonds")
+check(refuse(lambda r: r["lecture"]["documents_entiers"].__setitem__("caracteres_max", 10)),
+      "[R] paramètres refusés : plafond d'ensemble sous le plafond par document")
 check(refuse(lambda r: r["classement"].__setitem__("consigne", r["classement"]["consigne"].replace(
     "rattachee", "rattachée"))), "[R] paramètres refusés : la consigne du classement ne nomme pas un traitement")
 check(refuse(lambda r: r["relecture"].__setitem__("rappel_min", 0)), "[R] paramètres refusés : seuil du relecteur nul")
@@ -438,6 +446,103 @@ c43, _ = classe_avec(sans=[("Zeta Analyzer Pro", "hospital laboratories")])
 cmp5 = C.comparer(carte, c43) if carte and c43 else None
 check(cmp5 is not None and not cmp5.identique and not cmp5.propres_seulement_a and not cmp5.propres_seulement_b,
       "[G4] une carte non entièrement classée n'est la même qu'aucune", str(cmp5))
+
+# ── [L4] ce que la carte montre au modèle (lot 4, référentiel 1.6.0) ─────────────────────────────────────────
+# Les documents qu'elle demande sont montrés EN ENTIER (une présentation n'emploie pas le vocabulaire des rapports
+# annuels : la recherche par expressions ne l'atteignait jamais) ; un document trop long ne garde que ses lignes
+# longues ; un document d'une source non admise par la fiche n'est montré nulle part.
+from app.modules.carte import dossier as CDOS  # noqa: E402
+from app.modules.emetteurs import contrat as E  # noqa: E402
+
+PRESENTATION = ["Investor Presentation", "Q3 2026",
+                "Zeta Lab Suite now serves research laboratories across Europe and Japan.", "$1.2B"]
+MENU = ["Home", "Products", "Support", "Careers", "Contact", "Afghanistan", "Albania", "Algeria"]
+PAGE = MENU * 6 + ["The Zeta Cloud service gives hospital laboratories remote access to every analyzer result."]
+SUSPENS = ["Our products include the Phantom Device, sold to veterinary clinics."]
+FICHE = E.Fiche(emetteur=EMETTEUR, raison_sociale="Fictive", lieux=(E.Lieu("site", "ex.test"),))
+
+
+def ref_l4(**de):
+    r = ref()
+    r["lecture"]["documents_entiers"] = {"caracteres_par_document": 300, "mots_min_si_long": 6,
+                                         "caracteres_max": 5000, **de}
+    return r
+
+
+async def depot_l4():
+    d = await depot_fictif()
+    for lec, lignes, adresse in (
+            (*lecture_m3("doc-presentation", "presentation_aux_investisseurs", "2026-11-20", PRESENTATION), ""),
+            (*lecture_m3("doc-page", "liste_des_programmes_ou_produits", "2026-11-01", PAGE), ""),
+            (*lecture_m3("doc-suspens", "presentation_aux_investisseurs", "2026-11-25", SUSPENS),
+             "https://suspens.test/deck")):
+        await d.ranger_lecture({**lec, "adresse": adresse or lec["adresse"]}, lignes)
+    return d
+
+
+async def relever_l4(modele, *, fiche=FICHE, r=None):
+    d = await depot_l4()
+    carte = await C.relever(d, emetteur=EMETTEUR, comptes=comptes(), modele=modele, le=LE,
+                            referentiel_=r or ref_l4(), fiche=fiche)
+    return carte, d
+
+
+ZETA_LAB = el(PRESENTATION[2], "Zeta Lab Suite", "research laboratories", "vendu", ["Instruments"])
+m_l4 = Simule(elements=ELEMENTS + [ZETA_LAB])
+(c_l4, d_l4), _ = run(relever_l4(m_l4))
+msg_l4 = m_l4.appels[0][2] if m_l4.appels else ""
+check(PRESENTATION[2] in msg_l4 and msg_l4.count(PRESENTATION[2]) == 1,
+      "[L4] la présentation demandée est montrée en entier, une fois, sans qu'aucune expression ne l'atteigne")
+check(bool(re.search(r"^\[P1\] \(presentation_aux_investisseurs, publié le 2026-11-20, document entier\)", msg_l4, re.M)),
+      "[L4] les documents demandés passent avant les passages trouvés par expressions", msg_l4[:300])
+z = elt(c_l4, "Zeta Lab Suite", "research laboratories")
+check(z is not None and z.pieces and z.pieces[0].origines.get("document") == "doc-presentation",
+      "[L4] une ligne relevée dans la présentation entière est citée par M3", str(z))
+check(PAGE[-1] in msg_l4 and not re.search(r"^Afghanistan$", msg_l4, re.M) and "Careers" not in msg_l4,
+      "[L4] une page trop longue ne garde que ses lignes longues (menus et pays retirés)")
+check(c_l4 is not None and any("sans ses lignes courtes" in s and "doc-page" in s for s in c_l4.signaux),
+      "[L4] la page coupée est signalée", str(c_l4.signaux if c_l4 else None))
+check("Phantom Device" not in msg_l4 and all("Phantom Device" not in a[2] for a in m_l4.appels),
+      "[L4] un document d'une source non admise n'est montré à aucune lecture (même atteint par une expression)")
+check(c_l4 is not None and any("source non admise" in s and "suspens.test" in s for s in c_l4.signaux),
+      "[L4] le document écarté est nommé avec sa source", str(c_l4.signaux if c_l4 else None))
+m_sf = Simule()
+(c_sf, _), _ = run(relever_l4(m_sf, fiche=None))
+check(c_sf is not None and any("aucune fiche" in s for s in c_sf.signaux),
+      "[L4] sans fiche, rien n'est écarté et la carte le dit", str(c_sf.signaux if c_sf else None))
+m_pl = Simule()
+(c_pl, _), _ = run(relever_l4(m_pl, r=ref_l4(caracteres_par_document=150, caracteres_max=150)))
+msg_pl = m_pl.appels[0][2] if m_pl.appels else ""
+check(PRESENTATION[2] in msg_pl and PAGE[-1] not in msg_pl
+      and c_pl is not None and any("non montré" in s and "doc-page" in s and "plafond" in s for s in c_pl.signaux),
+      "[L4] au-delà du plafond d'ensemble, le document le plus ancien est nommé, non montré",
+      str(c_pl.signaux if c_pl else None))
+r_sans = ref_l4()
+r_sans["dossier"]["demandes"] = []
+m_sd = Simule()
+(c_sd, _), _ = run(relever_l4(m_sd, r=r_sans))
+check(bool(m_sd.appels) and PRESENTATION[2] not in m_sd.appels[0][2],
+      "[L4] sans demande de la carte, aucun document n'est lu en entier (la règle simple)")
+
+
+async def _cles():
+    d = await depot_l4()
+    admise = dataclasses.replace(FICHE, sources=(E.SourceAdmise(
+        source="suspens.test", portee="generale", natures=("mesure", "evenement", "interpretation"), niveau="B",
+        auteur="vous", critere="", motif="admise après lecture", le=LE, rang=1),))
+    r = ref_l4()
+    sans_entier = copy.deepcopy(r)
+    sans_entier["dossier"]["demandes"] = sans_entier["dossier"]["demandes"][:1]
+    return (await CDOS.cle_de_releve(d, EMETTEUR, comptes(), r, fiche=FICHE),
+            await CDOS.cle_de_releve(d, EMETTEUR, comptes(), r, fiche=admise),
+            await CDOS.cle_de_releve(d, EMETTEUR, comptes(), sans_entier, fiche=FICHE))
+
+
+cles, _ = run(_cles())
+check(cles is not None and cles[0] != cles[1],
+      "[L4] une source admise après coup change la clé de relevé (la carte sera relevée avec son document)")
+check(cles is not None and cles[0] != cles[2],
+      "[L4] les genres lus en entier entrent dans la clé de relevé")
 
 # [G11] budget : les trois lectures sur un seul modèle Flash (arbitrage de l'utilisateur du 2026-12-12, référentiel 1.2.0).
 _modeles = {k: ref()[k]["modele"] for k in ("lecture", "classement", "relecture")}

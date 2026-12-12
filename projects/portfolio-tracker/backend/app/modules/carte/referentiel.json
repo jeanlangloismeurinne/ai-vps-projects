@@ -1,5 +1,5 @@
 {
-  "version": "1.5.0",
+  "version": "1.6.0",
   "_note": "Paramètres de la carte des sources de profit (M6). Dossier : roadmap/V3/M6-carte-sources-profit.md. Le vocabulaire des expressions est celui des documents (anglais des dépôts) ; un kit de spécialité pourra en ajouter.",
   "_modele": "Arbitrage de l'utilisateur du 2026-12-12 (référentiel 1.2.0) : les trois lectures — relevé, classement, relecteur — tournent sur le meilleur DeepSeek Flash du catalogue DeepInfra (V4.1-Flash-1017, vérifié au catalogue le même jour), V4-Pro n'est plus utilisé, pour ménager le budget. L'indépendance du relecteur tient à ce qu'il voit (la carte et ses pièces seulement), pas à son modèle. Gardé par check_carte [G11].",
   "lecture": {
@@ -11,6 +11,8 @@
     "passages_max": 40,
     "lignes_voisines": 2,
     "caracteres_voisins": 900,
+    "_documents_entiers": "Lot 4 (2026-12-12, référentiel 1.6.0) : les documents que la carte demande à la collecte (genres de dossier.demandes, seule liste) sont montrés EN ENTIER, du plus récent au plus ancien, avant les passages trouvés par expressions — la recherche par expressions (vocabulaire des rapports annuels) n'atteignait jamais le texte d'une présentation. Un document de plus de caracteres_par_document caractères ne garde que ses lignes d'au moins mots_min_si_long mots (menus, listes de pays : lignes courtes), et la carte le signale ; au-delà de caracteres_max pour l'ensemble, un document est nommé, non montré. Un document dont la source n'est pas admise par la fiche (en suspens, révoquée) n'est montré nulle part.",
+    "documents_entiers": {"caracteres_par_document": 20000, "mots_min_si_long": 6, "caracteres_max": 60000},
     "expressions": [
       "our pipeline",
       "product candidates",

@@ -66,11 +66,29 @@ Dossier d'ouverture, tri, arbitrages et acceptation (G1-G14) : `roadmap/V3/M6-ca
   y rencontre des sources que la collecte initiale n'avait pas vues : sinon leur jugement ne serait jamais déclaré).
 - Les PDF (présentations, tableaux de programmes) : gardés bruts par M2, lus par M3 (lecteur 1.3.0), conv. #150.
 
+## Ce que la carte montre au modèle (lot 4, 2026-12-12 ; contrat 1.5.0, référentiel 1.6.0)
+
+- Constat gratuit avant la première dépense (outil `tools/mesurer_carte.sh a-blanc`) : les 40 passages trouvés par
+  expressions venaient tous des rapports annuels et trimestriels ; la présentation de NVDA (185 lignes) n'en donnait
+  aucun, même sans plafond — les expressions sont le vocabulaire des rapports, pas celui des diapositives.
+- `releve.montres` : d'abord les documents des genres que la carte DEMANDE (`coeur.genres_entiers`, tirés de
+  `dossier.demandes`, seule liste) montrés **en entier** par M3 (`K.documents_en_entier`, plafonds
+  `lecture.documents_entiers`) ; un document trop long ne garde que ses lignes d'au moins `mots_min_si_long` mots
+  (règle de forme : menus, listes de pays) et la carte le signale ; au-delà du plafond d'ensemble, nommé. Puis les
+  passages par expressions dans les AUTRES documents. Identifiants renumérotés P1….
+- Un document dont la source n'est pas admise par la fiche (M1 `qualifier`, via `K.documents_non_admis`) n'est
+  montré nulle part, et la carte le nomme ; sans fiche, rien n'est écarté et la carte le signale. L'étude passe la
+  fiche ; la clé de relevé porte les documents écartés (une admission après coup fait relever la carte) et les
+  genres lus en entier.
+- Gardé par `check_carte` [L4] et ses mutations dans `negatif_carte.sh`.
+
 ## Ce qui n'existe PAS encore
 
 - **Lot 3c** : l'écran (carte, relecture, débats, validation ; lignes surlignées dans le document, valeur de la
   source — K12/K14) et la route d'API de la validation.
-- **Lot 4** : le modèle réel donné au déclencheur (`lecteur_carte` dans `app/main.py`) ; passage réel NVDA, RVMD.
+- **Lot 4, suite** : le passage réel NVDA, RVMD se fait à la main (`tools/mesurer_carte.sh passage TICKER`,
+  plafonné), HORS de la tâche de fond ; `lecteur_carte` n'entre dans `app/main.py` qu'après la relecture des
+  cartes (sinon le prochain déploiement relèverait tous les dossiers d'un coup).
   **Ne pas déployer ce code avant** : sans `lecteur_carte`, les trois vrais dossiers (terminés) reprendraient pour le
   pas nouveau et noteraient « carte : aucun modèle » à chaque passage.
 

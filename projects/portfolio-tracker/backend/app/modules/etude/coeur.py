@@ -258,7 +258,7 @@ async def _passer(monde: Monde, dossier: str, *, le: str) -> Passage:
         async with monde.transaction():
             vue_carte = await CARTE.etablir_au_dossier(
                 depot_carte, comptes=comptes_f, connaissance=monde.connaissance, emetteur=dossier,
-                modele=monde.lecteur_carte, le=le,
+                modele=monde.lecteur_carte, le=le, fiche=await _fiche(monde, dossier),
                 vue_recueil=await R.vue_travaux(monde.recueil, dossier),
                 vue_lecture=await K.vue_lecture(monde.connaissance, recueil_depot=monde.recueil, emetteur=dossier),
                 releve_permis=(not pause and noms_pas["filtres"] in etat_c.faits

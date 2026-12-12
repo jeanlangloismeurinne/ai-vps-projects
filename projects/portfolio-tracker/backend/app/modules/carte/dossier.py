@@ -66,14 +66,20 @@ def _collecte(emetteur: str, demandes: Sequence[C.DemandeDeLaCarte]) -> list[R.D
 
 
 async def cle_de_releve(connaissance: Any, emetteur: str, comptes: Any,
-                        ref: Mapping[str, Any] | None = None) -> str:
-    """Ce qui dit si une carte est à relever de nouveau : les documents lus par M3 pour l'émetteur, les segments
-    publiés lus dans les comptes de M4 (seule chose que la carte en lit), et la méthode (référentiel, hors notes et
-    hors la section de la validation)."""
+                        ref: Mapping[str, Any] | None = None, *, fiche: Any = None) -> str:
+    """Ce qui dit si une carte est à relever de nouveau : les documents lus par M3 pour l'émetteur, ceux dont la
+    source n'est pas admise par la fiche (une source admise après coup fait relever la carte), les segments publiés
+    lus dans les comptes de M4 (seule chose que la carte en lit), et la méthode (référentiel, hors notes et hors
+    les sections sans effet sur la lecture — sauf les genres que la carte lit en entier, tirés de ses demandes)."""
+    from . import coeur
     r = ref if ref is not None else C.referentiel()
     documents = sorted(f"{e}:{l}" for e, l in await K.lectures_lues(connaissance, emetteur))
+    ecartes = (None if fiche is None else
+               sorted(e for e, _, _ in await K.documents_non_admis(connaissance, emetteur=emetteur, fiche=fiche)))
     methode = {k: v for k, v in r.items() if not k.startswith("_") and k not in _SECTIONS_SANS_EFFET}
-    texte = json.dumps({"documents": documents, "segments": S.vers_dict(C.segments_publies(comptes)),
+    methode["genres_entiers"] = list(coeur.genres_entiers(r))
+    texte = json.dumps({"documents": documents, "ecartes": ecartes,
+                        "segments": S.vers_dict(C.segments_publies(comptes)),
                         "methode": methode}, ensure_ascii=False, sort_keys=True)
     return hashlib.sha256(texte.encode("utf-8")).hexdigest()
 
@@ -93,7 +99,8 @@ class _SansModele:
 
 
 async def etablir_au_dossier(depot: Any, *, comptes: Any, connaissance: Any, emetteur: str, modele: Any, le: str,
-                             releve_permis: bool, echecs: int, vue_recueil: Any, vue_lecture: Any) -> C.VueCarte:
+                             releve_permis: bool, echecs: int, vue_recueil: Any, vue_lecture: Any,
+                             fiche: Any = None) -> C.VueCarte:
     try:
         rangees = await rangement.rangees(depot, emetteur)
         declarees = await depot.declarees(emetteur)
@@ -112,7 +119,7 @@ async def etablir_au_dossier(depot: Any, *, comptes: Any, connaissance: Any, eme
         suivi = R.suivre_demandes(_collecte(emetteur, demandes), vue_recueil, R.Envoi(), relancer_echouees=False)
         a_lire = set(vue_lecture.documents) - set(vue_lecture.lus)
         pret = not suivi.lancees and not suivi.attendues and not suivi.echouees and not a_lire
-        cle = await cle_de_releve(connaissance, emetteur, comptes)
+        cle = await cle_de_releve(connaissance, emetteur, comptes, fiche=fiche)
         courantes = [x for x in rangees if x.cle == cle]
         courante = courantes[-1] if courantes else None
         attente, sans_modele = "", False
@@ -127,7 +134,8 @@ async def etablir_au_dossier(depot: Any, *, comptes: Any, connaissance: Any, eme
                        else f"carte relevée après la mise en lecture de {len(a_lire)} document(s)")
         elif a_relever:
             lecteur = modele if modele is not None else _SansModele()
-            carte = await C.relever(connaissance, emetteur=emetteur, comptes=comptes, modele=lecteur, le=le)
+            carte = await C.relever(connaissance, emetteur=emetteur, comptes=comptes, modele=lecteur, le=le,
+                                    fiche=fiche)
             if isinstance(lecteur, _SansModele) and lecteur.appele:
                 attente, sans_modele = "carte : aucun modèle donné à ce passage", True
             else:

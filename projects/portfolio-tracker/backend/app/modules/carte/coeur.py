@@ -19,6 +19,12 @@ _CLES_CLASSEMENT = ("modele", "temperature", "max_jetons", "debats_max", "consig
 _CLES_RELECTURE = ("modele", "temperature", "max_jetons", "rappel_min", "consigne")
 
 
+def genres_entiers(r: Mapping[str, Any]) -> tuple[str, ...]:
+    """Les genres de documents montrés en entier : ceux que la carte demande à la collecte (`dossier.demandes`,
+    seule liste — un genre demandé pour la carte est un genre qu'elle lit d'un bout à l'autre)."""
+    return tuple(dict.fromkeys(str(d["genre"]) for d in (r.get("dossier") or {}).get("demandes") or ()))
+
+
 def valider(r: Mapping[str, Any]) -> None:
     """Lève `ReferentielInvalide` sur des paramètres incomplets : une lecture réglée de travers aurait l'air juste."""
     if not str(r.get("version", "")).strip():
@@ -51,6 +57,13 @@ def valider(r: Mapping[str, Any]) -> None:
         raise C.ReferentielInvalide("classement : debats_max absent ou nul")
     if not 0.0 < float(r["relecture"]["rappel_min"]) <= 1.0:
         raise C.ReferentielInvalide("relecture : rappel_min hors de ]0, 1]")
+    de = lec.get("documents_entiers")
+    if not isinstance(de, Mapping) or any(int(de.get(k, 0)) < 1 for k in
+                                          ("caracteres_par_document", "mots_min_si_long", "caracteres_max")):
+        raise C.ReferentielInvalide("lecture : documents_entiers (caracteres_par_document, mots_min_si_long, "
+                                    "caracteres_max, chacun au moins 1)")
+    if int(de["caracteres_max"]) < int(de["caracteres_par_document"]):
+        raise C.ReferentielInvalide("lecture : documents_entiers.caracteres_max sous caracteres_par_document")
     ec = r.get("ecran")
     if not isinstance(ec, Mapping) or int(ec.get("lignes_autour", -1)) < 0 or int(ec.get("lignes_citees_max", 0)) < 1:
         raise C.ReferentielInvalide("ecran : lignes_autour (au moins 0) et lignes_citees_max (au moins 1)")

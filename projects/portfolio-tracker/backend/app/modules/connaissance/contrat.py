@@ -34,7 +34,8 @@ from .citation import (  # noqa: F401 — exposés par le contrat (détenteur un
     normaliser,
 )
 
-VERSION_CONTRAT = "1.1.0"   # 1.1.0 (2026-12-12) : `passages_en_contexte`, reprise de M5 pour M5 et M6
+VERSION_CONTRAT = "1.2.0"   # 1.1.0 (2026-12-12) : `passages_en_contexte`, reprise de M5 pour M5 et M6 ;
+                            # 1.2.0 (2026-12-12) : `documents_en_entier`, `documents_non_admis`, `exclues`
 NOM_DU_MODULE = "connaissance"
 
 LUE = "lue"
@@ -249,12 +250,35 @@ async def lectures_lues(depot: Depot, emetteur: str) -> dict[tuple[str, str], Ma
 
 
 async def passages_en_contexte(depot: Depot, *, emetteur: str, expressions: Sequence[str],
-                               lecture: Mapping[str, Any]) -> tuple[list[dict[str, Any]], int]:
+                               lecture: Mapping[str, Any],
+                               exclues: frozenset[str] = frozenset()) -> tuple[list[dict[str, Any]], int]:
     """Les passages où figurent les mots d'une des expressions, dans l'ordre, à peu de mots d'écart, montrés
     avec leurs lignes voisines ; la même phrase dans plusieurs dépôts gardée dans le plus récent (#111) ; au plus
-    `passages_max` passages. Rend (passages, nombre de documents lus). Gratuit, reproductible."""
+    `passages_max` passages. `exclues` : documents à ne pas montrer (montrés en entier ailleurs, ou d'une source
+    non admise). Rend (passages, nombre de documents lus). Gratuit, reproductible."""
     from . import passages
-    return await passages.candidats(depot, emetteur=emetteur, expressions=expressions, lecture=lecture)
+    return await passages.candidats(depot, emetteur=emetteur, expressions=expressions, lecture=lecture,
+                                    exclues=exclues)
+
+
+async def documents_en_entier(depot: Depot, *, emetteur: str, genres: Sequence[str], lecture: Mapping[str, Any],
+                              exclues: frozenset[str] = frozenset()
+                              ) -> tuple[list[dict[str, Any]], tuple[tuple[str, str, str], ...]]:
+    """Les documents des genres donnés montrés EN ENTIER — comme un analyste lit une présentation, d'un bout à
+    l'autre, et non par mots-clés — du plus récent au plus ancien, sous les plafonds de
+    `lecture["documents_entiers"]` ; un document trop long ne garde que ses lignes d'au moins `mots_min_si_long`
+    mots (règle de forme : menus et listes sont des lignes courtes), et le dit (`coupe`). Rend (passages, omis) :
+    chaque document non montré est nommé avec son motif. Gratuit, reproductible."""
+    from . import passages
+    return await passages.entiers(depot, emetteur=emetteur, genres=genres, lecture=lecture, exclues=exclues)
+
+
+async def documents_non_admis(depot: Depot, *, emetteur: str, fiche: Any) -> tuple[tuple[str, str, str], ...]:
+    """Les documents lus (lecture courante) dont la source n'est pas admise par la fiche de l'émetteur (M1) pour
+    la nature de leur genre : (empreinte, adresse, motif). Un document d'une source en suspens attend votre
+    arbitrage : on ne le montre pas à un modèle d'ici là. Gratuit."""
+    from . import coeur
+    return coeur.documents_non_admis(await coeur._lectures_courantes(depot, emetteur), fiche)
 
 
 async def vue_ecran(depot: Depot, *, recueil_depot: Any, emetteurs_depot: Any, emetteur: str) -> dict[str, Any]:
@@ -289,7 +313,7 @@ def pas_lecture(nom: str, vue: VueLecture, *, apres: tuple[str, ...]) -> Pas:
 __all__ = [
     "VERSION_CONTRAT", "NOM_DU_MODULE", "LUE", "IMPOSSIBLE", "SANS_OBJET", "PieceRefusee", "Lecture",
     "Piece", "Valeur", "PieceLue", "Passage", "Connaissance", "Depot", "DepotMemoire", "depot_base",
-    "passages_en_contexte", "lectures_lues",
+    "passages_en_contexte", "lectures_lues", "documents_en_entier", "documents_non_admis",
     "lire_connaissance", "lire_lignes", "lire_documents", "citer", "chercher", "vue_ecran",
     "VueLecture", "vue_lecture", "pas_lecture", "normaliser", "extrait_introuvable", "etablir_extraits",
     "EXTRAIT_MIN_CARS", "CONTEXTE_MAX_CARS",

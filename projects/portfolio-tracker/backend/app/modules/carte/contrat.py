@@ -27,7 +27,7 @@ from typing import Any, Mapping, Protocol, Sequence
 from app.modules.chef_de_dossier.contrat import Depense
 from app.modules.comptes import contrat as m4
 
-VERSION_CONTRAT = "1.4.0"
+VERSION_CONTRAT = "1.5.0"
 NOM_DU_MODULE = "carte"
 
 # Le statut d'un élément (fermé ; arbitrage du 2026-12-12, question 1 → a).
@@ -195,14 +195,17 @@ def segments_publies(comptes: m4.Comptes | None) -> tuple[EntreeDeListe, ...]:
 
 
 async def relever(connaissance: Any, *, emetteur: str, comptes: m4.Comptes | None, modele: Modele, le: str,
-                  referentiel_: Mapping[str, Any] | None = None) -> Carte:
+                  referentiel_: Mapping[str, Any] | None = None, fiche: Any = None) -> Carte:
     """Relève la carte d'un émetteur : passages par la recherche en contexte de M3 (gratuite), deux lectures
     distinctes par le modèle (les listes que la société écrit ; les éléments × marchés), chaque phrase vérifiée
     contre le passage montré et citée par M3 (pièce rangée — en base, écriture en ajout seul), doublons fusionnés,
-    puis le contrôle d'exhaustivité contre les listes de l'émetteur. `le` : la date du jour (aucune horloge)."""
+    puis le contrôle d'exhaustivité contre les listes de l'émetteur. `le` : la date du jour (aucune horloge).
+    Montré au modèle (contrat 1.5.0) : les documents que la carte a demandés, EN ENTIER, puis les passages trouvés
+    par expressions ; `fiche` (M1) : un document dont la source n'est pas admise n'est montré nulle part (sans
+    fiche, rien n'est écarté et la carte le signale)."""
     from . import releve
     return await releve.relever(connaissance, emetteur=emetteur, comptes=comptes, modele=modele, le=le,
-                                ref=referentiel_)
+                                ref=referentiel_, fiche=fiche)
 
 
 def empreinte(carte: Carte) -> tuple:
@@ -465,7 +468,7 @@ def depot_base(connexion: Any) -> Depot:
 
 async def etablir_au_dossier(depot: Depot, *, comptes: m4.Comptes | None, connaissance: Any, emetteur: str,
                              modele: Modele | None, le: str, releve_permis: bool, echecs: int,
-                             vue_recueil: Any, vue_lecture: Any) -> VueCarte:
+                             vue_recueil: Any, vue_lecture: Any, fiche: Any = None) -> VueCarte:
     """La carte d'un émetteur à ce passage : relevée (payante : trois lectures, puis le relecteur) seulement si
     c'est permis (tri des filtres fait, pas de la carte pas encore fait, dossier hors pause), une fois ses demandes
     à la collecte réglées et chaque document collecté mis en lecture (`vue_recueil`, `vue_lecture` : lus par
@@ -475,7 +478,7 @@ async def etablir_au_dossier(depot: Depot, *, comptes: m4.Comptes | None, connai
     from . import dossier
     return await dossier.etablir_au_dossier(depot, comptes=comptes, connaissance=connaissance, emetteur=emetteur,
                                             modele=modele, le=le, releve_permis=releve_permis, echecs=echecs,
-                                            vue_recueil=vue_recueil, vue_lecture=vue_lecture)
+                                            vue_recueil=vue_recueil, vue_lecture=vue_lecture, fiche=fiche)
 
 
 def demandes_du_dossier(comptes: m4.Comptes, ref: Mapping[str, Any] | None = None) -> tuple[DemandeDeLaCarte, ...]:

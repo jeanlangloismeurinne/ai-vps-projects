@@ -189,6 +189,22 @@ async def lire_connaissance(depot: Depot, *, recueil_depot: Any, emetteurs_depot
         pieces=tuple(PieceLue(p, _valeur(fiche, p, natures)) for p in pieces))
 
 
+def documents_non_admis(lectures: Mapping[str, Mapping[str, Any]], fiche: E.Fiche) -> tuple[tuple[str, str, str], ...]:
+    """Les documents (empreinte, adresse, motif) dont la source n'est pas admise par la fiche pour la nature de
+    leur genre — en suspens, révoquée, inconnue : M1 le dit (`qualifier`), M3 ne fait que le demander."""
+    natures = {nom: g["nature"] for nom, g in R.genres().items()}
+    rendus = []
+    for empreinte, l in sorted(lectures.items()):
+        nature = natures.get(l["genre"])
+        if nature is None:
+            rendus.append((empreinte, l["adresse"], f"genre de document inconnu de la collecte : {l['genre']}"))
+            continue
+        q = E.qualifier(fiche, l["adresse"], nature)
+        if not q.admise:
+            rendus.append((empreinte, l["adresse"], q.motif))
+    return tuple(rendus)
+
+
 # ── Chercher par les mots ────────────────────────────────────────────────────────────────────
 
 async def chercher(depot: Depot, *, emetteur: str, mots: str, genre: str = "") -> list[Passage]:

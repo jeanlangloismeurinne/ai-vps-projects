@@ -43,7 +43,9 @@ def _dans(aiguille: str, botte: str) -> bool:
 
 def message(passages: Sequence[Mapping[str, Any]], segments: Sequence[C.EntreeDeListe]) -> str:
     segs = "\n".join(f"- {s.membre} : {s.nom} (axe {s.axe})" for s in segments) or "(aucun segment publié)"
-    corps = "\n\n".join(f"[{p['id']}] ({p['genre']}, publié le {p['publie_le'] or 'date inconnue'})\n{p['texte']}"
+    corps = "\n\n".join(f"[{p['id']}] ({p['genre']}, publié le {p['publie_le'] or 'date inconnue'}"
+                        + (", document entier" if "coupe" in p and not p["coupe"] else
+                           ", document sans ses lignes courtes" if p.get("coupe") else "") + f")\n{p['texte']}"
                         for p in passages)
     return f"Segments publiés par la société :\n{segs}\n\nPassages :\n\n{corps}"
 
@@ -196,19 +198,45 @@ async def _elements(depot: Any, *, emetteur: str, objet: Any, par_id: Mapping[st
 
 # ── Le relevé ────────────────────────────────────────────────────────────────────────────────────────
 
+async def montres(depot: Any, *, emetteur: str, comptes: Any, fiche: Any, r: Mapping[str, Any]
+                  ) -> tuple[list[dict[str, Any]], int, list[str]]:
+    """Ce que la carte montre au modèle (gratuit) : d'abord les documents qu'elle a demandés, EN ENTIER (M3) ;
+    puis les passages trouvés par expressions dans les autres. Un document d'une source non admise par la fiche
+    n'est montré nulle part. Rend (passages renumérotés P1…, documents lus, signaux : chaque document écarté,
+    omis ou coupé, nommé)."""
+    lecture = r["lecture"]
+    signaux: list[str] = []
+    exclues: frozenset[str] = frozenset()
+    if fiche is None:
+        signaux.append("aucune fiche donnée : la source des documents n'a pas été vérifiée")
+    else:
+        non_admis = await K.documents_non_admis(depot, emetteur=emetteur, fiche=fiche)
+        exclues = frozenset(e for e, _, _ in non_admis)
+        signaux += [f"document non montré, source non admise : {a} ({m})" for _, a, m in non_admis]
+    entiers, omis = await K.documents_en_entier(depot, emetteur=emetteur, genres=coeur.genres_entiers(r),
+                                                lecture=lecture, exclues=exclues)
+    signaux += [f"document demandé non montré : {a} ({m})" for _, a, m in omis]
+    signaux += [f"document montré sans ses lignes courtes (trop long) : {p['adresse']}" for p in entiers if p["coupe"]]
+    expressions = list(lecture["expressions"]) + [s.nom for s in coeur.segments_publies(comptes)]
+    trouves, documents = await K.passages_en_contexte(
+        depot, emetteur=emetteur, expressions=expressions, lecture=lecture,
+        exclues=exclues | frozenset(p["empreinte"] for p in entiers) | frozenset(e for e, _, _ in omis))
+    passages = [{**p, "id": f"P{i}"} for i, p in enumerate(list(entiers) + list(trouves), 1)]
+    return passages, documents, signaux
+
+
 async def relever(depot: Any, *, emetteur: str, comptes: Any, modele: C.Modele, le: str,
-                  ref: Mapping[str, Any] | None = None) -> C.Carte:
+                  ref: Mapping[str, Any] | None = None, fiche: Any = None) -> C.Carte:
     r = _ref(ref)
     lecture = r["lecture"]
     segments = coeur.segments_publies(comptes)
-    expressions = list(lecture["expressions"]) + [s.nom for s in segments]
-    passages, documents = await K.passages_en_contexte(depot, emetteur=emetteur, expressions=expressions,
-                                                       lecture=lecture)
+    passages, documents, signaux_montres = await montres(depot, emetteur=emetteur, comptes=comptes, fiche=fiche, r=r)
     base = dict(emetteur=emetteur, comptes_document=getattr(comptes, "document", "") or "",
                 version_referentiel=str(r["version"]), modele=str(lecture["modele"]), le=le, documents=documents,
                 passages=len(passages))
     if not passages:
-        return C.Carte(elements=(), listes=coeur.couvrir((), segments, r), non_nommes=None, refus=(), signaux=(),
+        return C.Carte(elements=(), listes=coeur.couvrir((), segments, r), non_nommes=None, refus=(),
+                       signaux=tuple(signaux_montres),
                        statut_lecture=C.SANS_PASSAGE, raison=(
                            f"aucun passage sur ce que la société vend ou prépare dans les {documents} document(s) lu(s)"
                            if documents else "aucun document lu pour cet émetteur"), **base)
@@ -216,7 +244,7 @@ async def relever(depot: Any, *, emetteur: str, comptes: Any, modele: C.Modele, 
     msg = message(passages, segments)
     total = Depense()
     refus: list[str] = []
-    signaux: list[str] = []
+    signaux: list[str] = list(signaux_montres)
     reponses: dict[str, Any] = {}
     for quoi, consigne in (("listes", "consigne_listes"), ("elements", "consigne_elements")):
         try:
@@ -228,7 +256,8 @@ async def relever(depot: Any, *, emetteur: str, comptes: Any, modele: C.Modele, 
             if isinstance(d, Depense):
                 total = _somme(total, d)
             return C.Carte(elements=(), listes=coeur.couvrir((), segments, r), non_nommes=None, refus=tuple(refus),
-                           signaux=(), statut_lecture=C.EN_ECHEC, raison=f"lecture des {quoi} en échec : {exc}",
+                           signaux=tuple(signaux), statut_lecture=C.EN_ECHEC,
+                           raison=f"lecture des {quoi} en échec : {exc}",
                            depense=total, **base)
         total = _somme(total, depense)
         reponses[quoi] = objet
