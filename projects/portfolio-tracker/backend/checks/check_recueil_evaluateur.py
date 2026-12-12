@@ -37,6 +37,8 @@ title/publishedDate`, `costDollars.total`, `statuses[]` ; DeepInfra : `choices[0
        s'il est complet (question du référentiel, réponse motivée exigée) ; une publication déclarée
        incomplète ne compte pas : échec nommé qui la désigne, avec la dépense, rien n'est transmis à
        M1 ; la coupe faite par l'équipe est dite au modèle, une page courte n'en porte pas mention
+  [X6] une page d'un lieu de la fiche qui refuse la lecture n'est pas un aperçu : son texte est demandé au moteur,
+       EN ENTIER, seulement si les originaux ne suffisent pas, rangé en texte brut avec la mention (M6 lot 3b)
 
     python3 checks/check_recueil_evaluateur.py
 """
@@ -610,6 +612,62 @@ def main() -> int:
     tr = run(web(net), n=5)
     b.check(not tr.trouves and "sans titre" in tr.detail and not [c for c in net.vers(U_RECH) if c.get("excludeDomains")],
             "[P5] un aperçu sans titre : nommé, aucune recherche payée", f"{tr.detail}")
+
+    # ── [X6] un lieu de la fiche qui refuse la lecture n'est pas un aperçu (M6 lot 3b, 2026-12-12) ───────────
+    # Forme réelle relevée le 2026-12-12 : les pages du site investisseurs de NVDA répondent 403, le PDF de sa
+    # présentation (hébergé ailleurs) se télécharge.
+    WJ = json.loads((MODULE / "adaptateurs" / "web.json").read_text(encoding="utf-8"))
+    VRAI_PDF = (BACKEND / "checks" / "fixtures" / "connaissance" / "programmes_rvmd_2026-11.pdf").read_bytes()
+    REF1 = "https://investor.visa.com/news/presentations/2026"
+    REF2 = "https://investor.visa.com/news/presentations/2025"
+    PDF1 = "https://cdn.hebergeur.example/visa/q4-presentation.pdf"
+    PDF2 = "https://cdn.hebergeur.example/visa/q3-presentation.pdf"
+
+    async def web_genre(net, genre):
+        appel = AD.Appel(demande=R.Demande(genre, "V"), fiche=FicheV(), genre={}, transport=net,
+                         moteur=X.MoteurExa(net, "clef"), deja=lambda _: _vide(), le=JOUR)
+        return await Web().chercher(appel)
+
+    def monde_refus(restreints, ouverts, contenus=None, pdfs=(PDF1,)):
+        pages = {u: AD.Lu(403) for u in (REF1, REF2)}
+        pages.update({u: AD.Lu(200, VRAI_PDF, "application/pdf") for u in pdfs})
+        envois = {U_RECH: [exa_recherche(*[(u, "T", "") for u in restreints]),
+                           exa_recherche(*[(u, "T", "") for u in ouverts])]}
+        if contenus is not None:
+            envois[U_CONT] = [contenus]
+        return Reseau(pages, envois)
+
+    net = monde_refus([REF1], [PDF1], exa_contenus({REF1: "Visa investor presentation, full text from the engine."}))
+    tr = run(web_genre(net, "presentation_aux_investisseurs"), n=5)
+    adr = [t.provenance.adresse for t in tr.trouves]
+    t1 = tr.trouves[1] if len(tr.trouves) > 1 else None
+    b.check(adr == [PDF1, REF1] and tr.trouves[0].type_media == "application/pdf",
+            "[X6] l'original d'abord (le PDF hébergé ailleurs), puis le texte du moteur pour la page refusée du lieu de la fiche",
+            f"{adr} {tr.raison} {tr.detail}")
+    b.check(t1 is not None and t1.type_media.startswith("text/plain") and t1.provenance.mention == WJ["mention_texte_du_moteur"]
+            and t1.contenu == b"Visa investor presentation, full text from the engine.",
+            "[X6] le texte du moteur est rangé en texte brut, avec la mention « original non obtenu »", f"{t1}")
+    cont = net.vers(U_CONT)
+    b.check(len(cont) == 1 and cont[0]["urls"] == [REF1] and cont[0]["text"]["maxCharacters"] == WJ["caracteres_texte_entier"]
+            and WJ["caracteres_texte_entier"] > EXA["caracteres_par_page"],
+            "[X6] le texte est demandé en entier (pas coupé comme une publication qu'un modèle juge)", f"{cont}")
+    b.check(not [c for c in net.vers(U_RECH) if c.get("excludeDomains")],
+            "[X6] une page refusée d'un lieu de la fiche n'est pas suivie comme un aperçu (aucune recherche par son titre)")
+    b.check(abs(tr.depense.web_usd - (0.007 * 2 + 0.001)) < 1e-9, "[X6] le texte du moteur est payé et compté", f"{tr.depense}")
+
+    net = monde_refus([REF1], [PDF1, PDF2], pdfs=(PDF1, PDF2))
+    tr = run(web_genre(net, "liste_des_programmes_ou_produits"), n=5)
+    b.check([t.provenance.adresse for t in tr.trouves] == [PDF1, PDF2] and not net.vers(U_CONT),
+            "[X6] les originaux suffisent : le moteur n'est pas payé pour la page refusée", f"{tr.trouves}")
+
+    net = monde_refus([REF1, REF2], [], exa_contenus({REF2: "texte"}, erreurs=[REF1]), pdfs=())
+    tr = run(web_genre(net, "presentation_aux_investisseurs"), n=5)
+    b.check([t.provenance.adresse for t in tr.trouves] == [REF2],
+            "[X6] une page dont le moteur ne rend pas le texte n'est pas rangée ; l'autre l'est", f"{tr}")
+    net = monde_refus([REF1], [], exa_contenus({}, erreurs=[REF1]), pdfs=())
+    tr = run(web_genre(net, "presentation_aux_investisseurs"), n=5)
+    b.check(not tr.trouves and tr.raison == "injoignable" and REF1 in tr.detail,
+            "[X6] rien d'autre : indisponibilité « injoignable » qui nomme la page refusée", f"{tr.raison} {tr.detail}")
 
     # [P6] l'évaluateur remplace l'aperçu par sa reprise et rejuge une fois. L'aperçu qui finit sur
     # une phrase entière (coupé AVANT le corps) : rien ne le signale avant le modèle, c'est lui qui le dit.

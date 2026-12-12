@@ -27,7 +27,7 @@ from typing import Any, Mapping, Protocol, Sequence
 from app.modules.chef_de_dossier.contrat import Depense
 from app.modules.comptes import contrat as m4
 
-VERSION_CONTRAT = "1.2.0"
+VERSION_CONTRAT = "1.3.0"
 NOM_DU_MODULE = "carte"
 
 # Le statut d'un élément (fermé ; arbitrage du 2026-12-12, question 1 → a).
@@ -363,6 +363,15 @@ class Validation:
 
 
 @dataclass(frozen=True)
+class DemandeDeLaCarte:
+    """Ce que la carte demande à la collecte (genre de M2), au fil de son pas : `depuis` vide pour un genre
+    « dernier », la clôture des derniers comptes de M4 sinon ; `motif` : pourquoi (lot 3b, contrat 1.3.0)."""
+    genre: str
+    depuis: str
+    motif: str
+
+
+@dataclass(frozen=True)
 class VueCarte:
     """Ce que le pas de la carte sait à ce passage (calculé par l'appelant, avant le pas) : la carte en vigueur,
     si elle est à jour, ce qui l'attend ou l'a fait échouer, la dépense que le chef ne connaît pas encore."""
@@ -374,6 +383,7 @@ class VueCarte:
     echec: str = ""
     a_declarer: tuple[tuple[int, Depense], ...] = ()
     erreur: str = ""
+    demandes: tuple[DemandeDeLaCarte, ...] = ()
 
 
 @dataclass
@@ -454,22 +464,35 @@ def depot_base(connexion: Any) -> Depot:
 
 
 async def etablir_au_dossier(depot: Depot, *, comptes: m4.Comptes | None, connaissance: Any, emetteur: str,
-                             modele: Modele | None, le: str, releve_permis: bool, echecs: int) -> VueCarte:
+                             modele: Modele | None, le: str, releve_permis: bool, echecs: int,
+                             vue_recueil: Any, vue_lecture: Any) -> VueCarte:
     """La carte d'un émetteur à ce passage : relevée (payante : trois lectures, puis le relecteur) seulement si
-    c'est permis (tri des filtres fait, pas de la carte pas encore fait, dossier hors pause), et si les documents
-    lus, les comptes ou la méthode ont changé depuis la dernière ; après un échec, relevée de nouveau tant que le
-    pas n'a pas échoué deux fois. Rangée avec sa dépense, réussie ou non. Sans modèle : elle attend."""
+    c'est permis (tri des filtres fait, pas de la carte pas encore fait, dossier hors pause), une fois ses demandes
+    à la collecte réglées et chaque document collecté mis en lecture (`vue_recueil`, `vue_lecture` : lus par
+    l'appelant), et si les documents lus, les comptes ou la méthode ont changé depuis la dernière ; après un échec,
+    relevée de nouveau tant que le pas n'a pas échoué deux fois. Rangée avec sa dépense, réussie ou non. Sans
+    modèle : elle attend."""
     from . import dossier
     return await dossier.etablir_au_dossier(depot, comptes=comptes, connaissance=connaissance, emetteur=emetteur,
-                                            modele=modele, le=le, releve_permis=releve_permis, echecs=echecs)
+                                            modele=modele, le=le, releve_permis=releve_permis, echecs=echecs,
+                                            vue_recueil=vue_recueil, vue_lecture=vue_lecture)
 
 
-def pas_carte(nom: str, vue: VueCarte | None, envoi: EnvoiCarte, *, apres: tuple[str, ...] = ()) -> Any:
-    """Le pas de la carte déclaré au chef de dossier : il attend la carte, déclare sa dépense une fois, et rend
-    « fait » (ou « indisponible » quand une liste de l'émetteur reste non couverte, une ligne non classée, ou
-    aucun passage). Votre relecture, si l'interrupteur la demande, suit (acte « lecture:<pas> »)."""
+def demandes_du_dossier(comptes: m4.Comptes, ref: Mapping[str, Any] | None = None) -> tuple[DemandeDeLaCarte, ...]:
+    """Ce que la carte demande à la collecte pour ces comptes (référentiel, section `dossier.demandes`)."""
     from . import dossier
-    return dossier.pas_carte(nom, vue, envoi, apres=apres)
+    return dossier.demandes_du_dossier(comptes, ref)
+
+
+def pas_carte(nom: str, vue: VueCarte | None, envoi: EnvoiCarte, *, apres: tuple[str, ...] = (),
+              vue_recueil: Any = None, envoi_recueil: Any = None) -> Any:
+    """Le pas de la carte déclaré au chef de dossier : il demande ses documents à la collecte (dans `envoi_recueil`,
+    rangé par l'appelant) et les suit, attend la carte, déclare sa dépense une fois (et celle de ses demandes), et
+    rend « fait » (ou « indisponible » quand une liste de l'émetteur reste non couverte, une ligne non classée,
+    aucun passage, ou qu'un document demandé n'existe pas). Votre relecture, si l'interrupteur la demande, suit
+    (acte « lecture:<pas> »)."""
+    from . import dossier
+    return dossier.pas_carte(nom, vue, envoi, apres=apres, vue_recueil=vue_recueil, envoi_recueil=envoi_recueil)
 
 
 async def ranger_envoi(depot: Depot, envoi: EnvoiCarte) -> None:
@@ -505,7 +528,7 @@ async def vue_ecran(depot: Depot, emetteur: str) -> dict[str, Any]:
 
 
 __all__ = [
-    "VERSION_CONTRAT", "NOM_DU_MODULE", "VENDU", "EN_DEVELOPPEMENT", "ACCORD_NON_CONCLU", "PLATEFORME", "STATUTS",
+    "VERSION_CONTRAT", "NOM_DU_MODULE", "DemandeDeLaCarte", "demandes_du_dossier", "VENDU", "EN_DEVELOPPEMENT", "ACCORD_NON_CONCLU", "PLATEFORME", "STATUTS",
     "ORIGINES", "LIGNE_PROPRE", "RATTACHEE", "HORS_MODELE", "TRAITEMENTS", "DECOUPES", "OUBLI",
     "MARCHE_NON_SOUTENU", "DOUBLE_COMPTE", "CLASSEMENT", "NATURES", "Debat", "Remarque", "Relecture", "Injection",
     "MesureRelecteur", "Comparaison", "message_relecture", "relire", "mesurer_relecteur", "comparer",

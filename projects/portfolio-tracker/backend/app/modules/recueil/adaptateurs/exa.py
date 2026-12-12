@@ -80,12 +80,14 @@ class MoteurExa:
                      for x in rep.get("results") or [] if isinstance(x, dict) and x.get("url")]
         return resultats, self._cout(rep, float(_ref()["cout_de_repli_usd"]["recherche"]))
 
-    async def contenus(self, adresses: Sequence[str]) -> tuple[list[Texte], Depense]:
+    async def contenus(self, adresses: Sequence[str], *, caracteres: int | None = None) -> tuple[list[Texte], Depense]:
+        """Le texte des pages. `caracteres` : ce qu'on demande au plus par page (à défaut `caracteres_par_page`) —
+        un document qu'on rangera en entier se demande en entier ; une publication qu'un modèle juge, coupée."""
         adresses = [a for a in dict.fromkeys(adresses) if a]
         if not adresses:
             return [], Depense()
-        rep = await self._demander("contenus", {"urls": adresses,
-                                                "text": {"maxCharacters": int(_ref()["caracteres_par_page"])}})
+        plafond = int(caracteres if caracteres is not None else _ref()["caracteres_par_page"])
+        rep = await self._demander("contenus", {"urls": adresses, "text": {"maxCharacters": plafond}})
         textes = []
         for x in rep.get("results") or []:
             if not isinstance(x, dict):

@@ -14,6 +14,7 @@ C="app/modules/recueil/coeur.py"
 SEC="app/modules/recueil/adaptateurs/registre_sec.py"
 SECJ="app/modules/recueil/adaptateurs/registre_sec.json"
 SITE="app/modules/recueil/adaptateurs/site.py"
+SITEJ="app/modules/recueil/adaptateurs/site.json"
 WEB="app/modules/recueil/adaptateurs/web.py"
 AD="app/modules/recueil/adaptateurs/__init__.py"
 REF="app/modules/recueil/referentiel.json"
@@ -102,8 +103,14 @@ mutations=(
 "$AD¦    if lu.statut in PASSAGERES:¦    if False:¦[B11] une erreur passagère"
 # [B11] un document vide est rangé.
 "$C¦        if not contenu.strip():¦        if False:¦[B11] le cœur refuse lui-même un document vide"
-# [B11] un PDF est lu comme une page.
-"$AD¦    if lu.contenu[:5] == b\"%PDF-\" or tm == \"application/pdf\":¦    if False:¦[B11]"
+# [B13] un contenu annoncé PDF qui n'en est pas un est lu comme une page.
+"$AD¦    if lu.contenu[:5] == b\"%PDF-\" or tm == \"application/pdf\":¦    if False:¦[B13] un contenu annoncé PDF"
+# [B13] un PDF n'est plus gardé, même quand l'adaptateur le lit (retour à l'avant lot 3b).
+"$AD¦        if \"application/pdf\" in formats_lus and lu.contenu[:5] == b\"%PDF-\":¦        if False:¦[B13] un PDF du site"
+# [B13] le site ne lit plus les PDF.
+"$SITEJ¦\"application/json\", \"application/pdf\"]¦\"application/json\"]¦[B13] un PDF du site"
+# [B13] un document annoncé PDF est rangé sans que son contenu en soit un.
+"$AD¦        if \"application/pdf\" in formats_lus and lu.contenu[:5] == b\"%PDF-\":¦        if \"application/pdf\" in formats_lus:¦[B13] un contenu annoncé PDF"
 # [B11] la priorité des raisons met l'injoignable devant l'illisible.
 "$REF¦\"homonyme\", \"illisible\", \"apercu\", \"trop_volumineux\", \"injoignable\",¦\"homonyme\", \"injoignable\", \"illisible\", \"apercu\", \"trop_volumineux\",¦[B11] un document vide"
 # ── [B12] (M4, lot 2) les données détaillées d'un rapport ──

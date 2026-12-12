@@ -20,6 +20,10 @@ simulé). Rougi par `negatif_carte_dossier.sh`.
   [L]  un dossier terminé dont la méthode change, `relire_dossier_termine` allumé : la carte relevée de nouveau,
        le pas rouvert, votre relecture REDEMANDÉE (un pas rouvert redemande sa relecture, chef de dossier)
   [K]  pause de dépense : rien n'est relevé
+  [Q]  (lot 3b) ce que la carte demande à la collecte : la présentation aux investisseurs depuis la clôture, la liste
+       des programmes ou produits ; une demande mal formée refusée au référentiel ; la carte n'est relevée qu'une
+       fois ses demandes réglées (ni en cours, ni en échec) ET chaque document collecté mis en lecture ; le pas lance, suit, relance un échec à
+       son exécution, rend votre acte, déclare la dépense web une fois ; introuvable → « indisponible » nommé
 """
 from __future__ import annotations
 
@@ -65,18 +69,57 @@ def bon_debat(carte, i=1):
     return {"question": d.question, "lignes": [list(x) for x in d.lignes], "propose": i}
 
 
-async def etablir(depot, kd, *, modele, permis=True, echecs=0, comptes="defaut"):
+def vue_recueil(statut=R.REPONDUE, **champs):
+    """Les travaux de la collecte pour les demandes de la carte : tous au même statut (réglés par défaut)."""
+    return R.VueTravaux({d.cle: {"cle": d.cle, "statut": statut, **champs}
+                         for d in CDOS._collecte(EM, C.demandes_du_dossier(CF.comptes()))})
+
+
+REGLEE = vue_recueil()
+TOUT_LU = K.VueLecture()
+
+
+async def etablir(depot, kd, *, modele, permis=True, echecs=0, comptes="defaut", recueil=REGLEE, lecture=TOUT_LU):
     return await C.etablir_au_dossier(depot, comptes=CF.comptes() if comptes == "defaut" else comptes,
                                       connaissance=kd, emetteur=EM, modele=modele, le=JOUR, releve_permis=permis,
-                                      echecs=echecs)
+                                      echecs=echecs, vue_recueil=recueil, vue_lecture=lecture)
+
+
+def pas_de(v, envoi, recueil=REGLEE, envoi_recueil=None):
+    return C.pas_carte("carte", v, envoi, vue_recueil=recueil,
+                       envoi_recueil=R.Envoi() if envoi_recueil is None else envoi_recueil)
 
 
 # ── Le dossier conduit par le déclencheur : le monde (partagé avec `check_carte_persist.py`) ────────
 
+PROGRAMMES_PDF = (BACKEND / "checks" / "fixtures" / "connaissance" / "programmes_rvmd_2026-11.pdf").read_bytes()
+INCONNUE_CARTE = "cdn.inconnu-carte.example"
+
+
 class CollecteCarte(FDK.CollecteFiltres):
-    """La collecte du dossier, dont les annonces importantes parlent aussi de ce que la société vend."""
+    """La collecte du dossier, dont les annonces importantes parlent aussi de ce que la société vend ; elle sait
+    aussi ce que la carte demande (lot 3b) : la liste des programmes, un PDF réel sur le site de la société ET sa
+    copie sur un hébergeur inconnu (source rencontrée) ; aucune présentation publiée depuis la clôture."""
+
+    avec_lot3b = True   # coupé : ce que la carte demande n'existe pas (indisponible) — aucun document nouveau
+
+    def sait(self, genre):
+        return super().sait(genre) or genre in ("liste_des_programmes_ou_produits", "presentation_aux_investisseurs")
 
     async def chercher(self, appel):
+        if appel.demande.genre == "liste_des_programmes_ou_produits" and not self.avec_lot3b:
+            self.appels.append((appel.demande.genre, appel.demande.depuis))
+            return AD.Trouvaille(raison="rien_publie", detail="aucune liste publiée")
+        if appel.demande.genre == "liste_des_programmes_ou_produits":
+            self.appels.append((appel.demande.genre, appel.demande.depuis))
+            prov = lambda adr: R.Provenance(adaptateur="site_simule", adresse=adr, identifiant=adr, partie="page")  # noqa: E731
+            return AD.Trouvaille(trouves=[
+                AD.Trouve(prov(f"https://{KD.SITE}/pipeline.pdf"), PROGRAMMES_PDF, "application/pdf"),
+                AD.Trouve(prov(f"https://{INCONNUE_CARTE}/pipeline.pdf"), PROGRAMMES_PDF + b"\n%copie", "application/pdf")],
+                depense=CD.Depense(web_usd=0.008))
+        if appel.demande.genre == "presentation_aux_investisseurs":
+            self.appels.append((appel.demande.genre, appel.demande.depuis))
+            return AD.Trouvaille(raison="rien_publie", detail="aucune présentation depuis la clôture")
         if appel.demande.genre != FDK.ANNONCES:
             return await super().chercher(appel)
         self.appels.append((appel.demande.genre, appel.demande.depuis))
@@ -86,14 +129,39 @@ class CollecteCarte(FDK.CollecteFiltres):
         return AD.Trouvaille(trouves=[t], depense=CD.Depense())
 
 
-async def monde_carte(lecteur_carte, cartes=None):
+class sans_demandes:
+    """Le référentiel de la carte sans demande à la collecte, le temps d'un scénario."""
+
+    def __enter__(self):
+        from app.modules.carte import coeur as CC
+        ref = copy.deepcopy(C.referentiel())
+        ref["dossier"]["demandes"] = []
+        self.ancien, CC.referentiel = CC.referentiel, (lambda: copy.deepcopy(ref))
+        return self
+
+    def __exit__(self, *_):
+        from app.modules.carte import coeur as CC
+        CC.referentiel = self.ancien
+
+
+def _collecte_carte(journal, avec_lot3b):
+    c = CollecteCarte(journal)
+    c.avec_lot3b = avec_lot3b
+    return c
+
+
+async def monde_carte(lecteur_carte, cartes=None, avec_lot3b=True):
+    """`avec_lot3b` coupé : les documents que la carte demande n'existent pas. Sert aux scénarios d'un dossier
+    TERMINÉ que l'on relit ([L]) : sinon les documents arrivés pour la carte changent aussi la clé de lecture des
+    filtres, qui se relisent et rouvrent la carte par dépendance (règle des filtres : point ouvert, 00-REPRISE),
+    et le scénario ne prouverait plus que la carte se rouvre d'elle-même."""
     journal = []
     ed, rd, kd, td = E.DepotMemoire(), R.DepotMemoire(), K.DepotMemoire(), T.DepotMemoire()
     chef = CD.RangementMemoire()
     await E.etablir_fiche(ed, DOSSIER, raison_sociale="Fictive Dossier Corp", auteur=E.UTILISATEUR,
                           motif="ouverture", le="2026-12-01", lieux=[("site", KD.SITE)])
     monde = T.Monde(etude=td, chef=chef, emetteurs=ed, recueil=rd, connaissance=kd,
-                    outils=Outils([CollecteCarte(journal)]), evaluateur=Evaluateur(),
+                    outils=Outils([_collecte_carte(journal, avec_lot3b)]), evaluateur=Evaluateur(),
                     transaction=transaction_memoire(chef, ed, rd, kd), comptes=M4.DepotMemoire(),
                     filtres=F.DepotMemoire(), lecteur_filtres=FDK.Lecteur(journal),
                     cartes=C.DepotMemoire() if cartes is None else cartes,
@@ -208,7 +276,7 @@ def _corps() -> None:
         m = CF.Simule(echec=CF.EchecAvecDepense("le fournisseur ne répond plus"))
         v1 = await etablir(depot, kd, modele=m)
         envoi = C.EnvoiCarte(EM)
-        pas = C.pas_carte("carte", v1, envoi)
+        pas = pas_de(v1, envoi)
         r1 = pas.executer(CD.Contexte(EM))
         r2 = pas.executer(CD.Contexte(EM))       # l'automate rejoue le pas dans le même passage
         v2 = await etablir(depot, kd, modele=m, echecs=1)
@@ -239,14 +307,14 @@ def _corps() -> None:
         depot, kd = C.DepotMemoire(), await CF.depot_fictif()
         v = await etablir(depot, kd, modele=CF.Simule())
         envoi = C.EnvoiCarte(EM)
-        pas = C.pas_carte("carte", v, envoi)
+        pas = pas_de(v, envoi)
         r1, r2 = pas.executer(CD.Contexte(EM)), pas.executer(CD.Contexte(EM))
         await C.ranger_envoi(depot, envoi)
         v_apres = await etablir(depot, kd, modele=CF.Simule())
         incomplet = CF.Simule(classement={k: x for k, x in CF.CLASSEMENT.items() if k[0] != "Fictinib"})
         d2 = C.DepotMemoire()
         vi = await etablir(d2, kd, modele=incomplet)
-        ri = C.pas_carte("carte", vi, C.EnvoiCarte(EM)).executer(CD.Contexte(EM))
+        ri = pas_de(vi, C.EnvoiCarte(EM)).executer(CD.Contexte(EM))
         return v, r1, r2, v_apres, ri
     r, _ = run(s_pas())
     if r:
@@ -328,6 +396,103 @@ def _corps() -> None:
     else:
         b.check(False, "[V] le scénario de la validation a planté")
 
+    # ── [Q] ce que la carte demande à la collecte (lot 3b) ─────────────────────────────────────────────
+    ref = C.referentiel()
+    refus = []
+    for mauvaise in ({"genre": "inconnu", "depuis": "", "motif": "m"},
+                     {"genre": "presentation_aux_investisseurs", "depuis": "", "motif": "m"},
+                     {"genre": "liste_des_programmes_ou_produits", "depuis": "cloture", "motif": "m"},
+                     {"genre": "liste_des_programmes_ou_produits", "depuis": "", "motif": " "}):
+        r2 = copy.deepcopy(ref)
+        r2["dossier"]["demandes"] = [mauvaise]
+        try:
+            CDOS._demandes_du_referentiel(r2)
+            refus.append(None)
+        except C.ReferentielInvalide as exc:
+            refus.append(str(exc))
+    r2 = copy.deepcopy(ref)
+    r2["dossier"]["demandes"] = [ref["dossier"]["demandes"][1]] * 2
+    try:
+        CDOS._demandes_du_referentiel(r2)
+        refus.append(None)
+    except C.ReferentielInvalide as exc:
+        refus.append(str(exc))
+    b.check(all(refus), "[Q] une demande mal formée est refusée au référentiel (genre inconnu de la collecte, « depuis » "
+                        "contraire à l'étendue du genre, motif vide, genre demandé deux fois)", f"{refus}")
+    genres = {x["genre"]: x["depuis"] for x in ref["dossier"]["demandes"]}
+    b.check(genres == {"presentation_aux_investisseurs": "cloture", "liste_des_programmes_ou_produits": ""},
+            "[Q] la carte demande la présentation aux investisseurs depuis la clôture et la liste des programmes ou "
+            "produits (question 4 → a)", f"{genres}")
+    b.check([d.genre for d in C.demandes_du_dossier(CF.comptes())] == ["liste_des_programmes_ou_produits"],
+            "[Q] sans clôture connue, rien n'est demandé « depuis » : la présentation n'est pas demandée",
+            f"{C.demandes_du_dossier(CF.comptes())}")
+
+    async def s_attend():
+        kd = await CF.depot_fictif()
+        rendus = {}
+        for nom, recueil, lecture in (("jamais_lancee", R.VueTravaux({}), TOUT_LU),
+                                      ("en_cours", vue_recueil(R.LANCEE), TOUT_LU),
+                                      ("non_lu", REGLEE, K.VueLecture(documents=("e1", "e2"), lus=frozenset({"e1"}))),
+                                      ("indisponible", vue_recueil(indisponible="rien_publie : rien"), TOUT_LU),
+                                      ("echouee", vue_recueil(R.ECHOUEE, motif="panne"), TOUT_LU)):
+            m, depot = CF.Simule(), C.DepotMemoire()
+            v = await etablir(depot, kd, modele=m, recueil=recueil, lecture=lecture)
+            rendus[nom] = (v, len(m.appels), len(await depot.cartes(EM)))
+        return rendus
+    r, _ = run(s_attend())
+    r = r or {}
+    att = {k: r[k] for k in ("jamais_lancee", "en_cours") if k in r}
+    b.check(len(att) == 2 and all(v.attente.startswith("carte relevée après l'arrivée") and n == 0 and c == 0
+                                  for v, n, c in att.values()),
+            "[Q] la carte n'est pas relevée tant qu'une de ses demandes n'a pas répondu (aucun appel, rien de rangé)",
+            f"{[(v.attente, n, c) for v, n, c in att.values()]}")
+    v, n, c = r.get("non_lu", (None, -1, -1))
+    b.check(v is not None and "mise en lecture de 1 document" in v.attente and n == 0 and c == 0,
+            "[Q] ni tant qu'un document collecté n'est pas mis en lecture (sinon relevée deux fois, payée deux fois)",
+            f"{v and v.attente} {n} {c}")
+    b.check("indisponible" in r and r["indisponible"][1] > 0 and r["indisponible"][2] == 1,
+            "[Q] une demande réglée (rendue, ou indisponible : nommée) laisse relever la carte", f"{r.get('indisponible')}")
+    v, n, c = r.get("echouee", (None, -1, -1))
+    b.check(v is not None and "relance de la collecte en échec" in v.attente and n == 0 and c == 0,
+            "[Q] une demande en échec : la carte attend sa relance (sinon relevée sans le document, puis de nouveau)",
+            f"{v and v.attente} {n} {c}")
+
+    def issue(recueil, *, executer, envoi_recueil=None, v=None):
+        vue = v if v is not None else C.VueCarte(EM, demandes=C.demandes_du_dossier(CF.comptes()))
+        er = R.Envoi() if envoi_recueil is None else envoi_recueil
+        pas = pas_de(vue, C.EnvoiCarte(EM), recueil, er)
+        return (pas.executer if executer else pas.suivre)(CD.Contexte(EM)), er
+    lance, er = issue(R.VueTravaux({}), executer=True)
+    b.check(lance.issue == CD.EN_COURS and "liste_des_programmes_ou_produits" in lance.motif
+            and "seule liste à jour" in lance.motif
+            and [d.genre for d in er.a_lancer] == ["liste_des_programmes_ou_produits"],
+            "[Q] le pas lance ses demandes (dans l'envoi de la collecte, rangé par l'appelant) et dit pourquoi",
+            f"{lance} {er.a_lancer}")
+    paye = vue_recueil(R.REPONDUE, depense={"modeles_usd": 0.0, "web_usd": 0.011})
+    p1, er1 = issue(paye, executer=False)
+    p2, _ = issue(R.VueTravaux({k: {**t, "declare": t["depense"]} for k, t in paye.travaux.items()}), executer=False)
+    b.check(abs(p1.depense.web_usd - 0.011) < 1e-9 and p2.depense.total_usd == 0 and er1.declare,
+            "[Q] la dépense web de ses demandes est déclarée une fois, par le détenteur de la collecte (G11)",
+            f"{p1.depense} {p2.depense}")
+    ech, _ = issue(vue_recueil(R.ECHOUEE, motif="registre muet"), executer=False)
+    rel, er2 = issue(vue_recueil(R.ECHOUEE, motif="registre muet"), executer=True)
+    b.check(ech.issue == CD.ECHEC and "registre muet" in ech.motif and rel.issue == CD.EN_COURS and er2.a_lancer,
+            "[Q] une demande en échec : l'échec remonte au suivi ; à l'exécution du pas, relancée", f"{ech} {rel}")
+    acte, _ = issue(vue_recueil(R.REPONDUE, acte_attendu="acte:homonyme"), executer=False)
+    b.check(acte.issue == CD.ACTE_HUMAIN and acte.acte == "acte:homonyme",
+            "[Q] une demande qui attend votre acte : le pas vous le rend", f"{acte}")
+
+    async def s_indispo():
+        depot, kd = C.DepotMemoire(), await CF.depot_fictif()
+        recueil = vue_recueil(indisponible="rien_publie : la société ne publie pas de liste")
+        v = await etablir(depot, kd, modele=CF.Simule(), recueil=recueil)
+        return issue(recueil, executer=False, v=v)[0]
+    ind, _ = run(s_indispo())
+    b.check(ind is not None and ind.issue in (CD.INDISPONIBLE,) and "rien n'a répondu" in ind.motif
+            and "ne publie pas de liste" in ind.motif and ind.motif.startswith("carte :"),
+            "[Q] la carte relevée, un document demandé introuvable : « indisponible », la réserve le nomme ; le dossier "
+            "continue", f"{ind}")
+
     # ── [B] [L] [K] le dossier, conduit par le déclencheur (monde : `monde_carte`, plus haut) ───────────
     async def s_bout():
         m = CF.Simule()
@@ -359,12 +524,25 @@ def _corps() -> None:
         e_val = await etat(monde)
         fin = await jusqu_a(monde, CD.ARRET_PARCOURS_TERMINE)
         declarees = await monde.cartes.declarees(DOSSIER)
+        lot3b = {"collecte": [a for a in monde.outils.adaptateurs[0].appels if a[0] in (
+                     "liste_des_programmes_ou_produits", "presentation_aux_investisseurs")],
+                 "lectures": [l for l in (await K.lire_connaissance(monde.connaissance, recueil_depot=monde.recueil,
+                                                                    emetteurs_depot=monde.emetteurs,
+                                                                    emetteur=DOSSIER)).lectures
+                              if l.genre == "liste_des_programmes_ou_produits"],
+                 "cle_carte": c.cle if c else "",
+                 "cle_fin": await CDOS.cle_de_releve(monde.connaissance, DOSSIER,
+                                                    (await M4.lire_comptes_classes(monde.comptes, DOSSIER)).comptes),
+                 "motif_arret": dict(arret.motifs).get("carte", "") if hasattr(arret, "motifs") else "",
+                 "evaluees": list(monde.evaluateur.appels),
+                 "dep_evaluation": dict(fin.depense_par_pas).get(TC.referentiel()["pas"]["evaluation"]),
+                 "ordre": [n for n in fin.faits]}
         return (arret, ordre_filtres, cartes, c, appels_arret, appels_apres, perimee, e_refus, val, e_val, fin,
-                declarees, len(m.appels), [a[0] for a in m.appels])
+                declarees, len(m.appels), [a[0] for a in m.appels], lot3b)
     r, _ = run(s_bout())
     if r:
         (arret, ordre_filtres, cartes, c, appels_arret, appels_apres, perimee, e_refus, val, e_val, fin, declarees,
-         appels_fin, quoi) = r
+         appels_fin, quoi, lot3b) = r
         b.check(arret.arret and arret.arret.motif == CD.ARRET_ACTE_HUMAIN and arret.arret.cle == "lecture:carte"
                 and ordre_filtres and "carte" in arret.faits,
                 "[B] après le tri des filtres, la carte relevée ; le dossier s'arrête pour votre relecture",
@@ -374,16 +552,52 @@ def _corps() -> None:
                 "[B] une carte relevée et relue par le relecteur dans la même étape", f"{cartes} {quoi}")
         b.check(appels_apres == appels_arret == 4,
                 "[B] des passages de plus pendant l'attente ne relèvent rien", f"{appels_arret} {appels_apres}")
-        b.check(abs(depense_carte(arret) - 4 * COUT) < 1e-9 and len(declarees) == 1,
-                "[B] la dépense de la carte déclarée au chef de dossier une fois (G11)", f"{depense_carte(arret)}")
+        b.check(abs(depense_carte(arret) - (4 * COUT + 0.008)) < 1e-9 and len(declarees) == 1,
+                "[B] la dépense de la carte déclarée au chef de dossier une fois — ses lectures et le web de ses "
+                "demandes (G11)", f"{depense_carte(arret)}")
         b.check(perimee and "refaite" in perimee and "lecture:carte" not in e_refus.actes_accomplis,
                 "[B] une validation sur une autre carte : refusée, l'acte n'est pas enregistré", f"{perimee}")
         b.check(val.auteur == "gerant" and "lecture:carte" in e_val.actes_accomplis,
                 "[B] votre validation enregistre l'acte de relecture", f"{e_val.actes_accomplis}")
         b.check(fin.arret and fin.arret.motif == CD.ARRET_PARCOURS_TERMINE and appels_fin == 4,
                 "[B] le dossier finit ; rien n'est relu", f"{fin.arret} {appels_fin}")
+        col = dict(lot3b["collecte"])
+        b.check(set(col) == {"liste_des_programmes_ou_produits", "presentation_aux_investisseurs"}
+                and col["liste_des_programmes_ou_produits"] == "" and col["presentation_aux_investisseurs"]
+                and len(lot3b["collecte"]) == 2,
+                "[Q] bout en bout : la carte demande ses documents une fois chacun, la présentation depuis la clôture",
+                f"{lot3b['collecte']}")
+        lus = lot3b["lectures"]
+        b.check(len(lus) == 2 and all(l.statut == K.LUE and l.pages == ((1, 1),) for l in lus),
+                "[Q] bout en bout : le PDF des programmes est collecté brut et mis en lecture (M3, page gardée)",
+                f"{[(l.adresse, l.statut, l.detail, l.pages) for l in lus]}")
+        b.check(len(cartes) == 1 and lot3b["cle_carte"] == lot3b["cle_fin"],
+                "[Q] bout en bout : la carte est relevée UNE fois, sur les documents demandés déjà lus (sa clé est celle "
+                "de la fin du dossier)", f"{len(cartes)}")
+        b.check(INCONNUE_CARTE in lot3b["evaluees"] and lot3b["evaluees"].count(INCONNUE_CARTE) == 1,
+                "[Q] bout en bout (B6) : la source inconnue rencontrée par la demande de la carte est jugée, une fois",
+                f"{lot3b['evaluees']}")
+        dep = lot3b["dep_evaluation"]
+        total = dep.total_usd if isinstance(dep, CD.Depense) else float(dep or 0.0)
+        b.check(abs(total - 0.01 * len(lot3b["evaluees"])) < 1e-9 and lot3b["ordre"].index("carte") < lot3b["ordre"].index(TC.referentiel()["pas"]["evaluation"]),
+                "[Q] bout en bout (G11) : son jugement est déclaré au dossier — le suivi de l'évaluation passe après "
+                "la carte", f"{dep} {lot3b['ordre']} {lot3b['evaluees']}")
     else:
         b.check(False, "[B] le scénario bout en bout a planté")
+
+    async def s_ordre():
+        m = CF.Simule()
+        monde = await monde_carte(m)
+        for _ in range(14):
+            faits_avant = (await etat(monde)).faits
+            await T.passer(monde, DOSSIER, le=JOUR)
+            if await monde.cartes.cartes(DOSSIER):
+                return "filtres" in faits_avant
+        return None
+    with sans_demandes():
+        r, _ = run(s_ordre())
+    b.check(r is True, "[B] sans demande à la collecte aussi, la carte n'est relevée qu'après le tri des filtres "
+                       "(avec ses demandes, elle attend de toute façon leurs documents, lancés par son pas)", f"{r}")
 
     async def s_coupe():
         with relecture(carte=False):
@@ -396,7 +610,7 @@ def _corps() -> None:
 
     async def s_relire():
         m = CF.Simule()
-        monde = await monde_carte(m)
+        monde = await monde_carte(m, avec_lot3b=False)
         e = await jusqu_a(monde, CD.ARRET_ACTE_HUMAIN)
         c = await C.carte_en_vigueur(monde.cartes, DOSSIER)
         await T.valider_carte(monde, DOSSIER, carte=c.empreinte, auteur="gerant", motif="carte relue contre le rapport",
@@ -432,7 +646,7 @@ def _corps() -> None:
     async def s_relire_coupe():
         m = CF.Simule()
         with relecture(carte=False):
-            monde = await monde_carte(m)
+            monde = await monde_carte(m, avec_lot3b=False)
             await jusqu_a(monde, CD.ARRET_PARCOURS_TERMINE)
             n_avant = len(m.appels)
             ref_carte = copy.deepcopy(C.referentiel())
@@ -453,6 +667,8 @@ def _corps() -> None:
     async def s_pause():
         m = CF.Simule()
         monde = await monde_carte(m)
+        # Sans demande à la collecte (référentiel coupé) : avec ses demandes, la carte attend de toute façon leurs
+        # documents, que la pause empêche de collecter — la garde de la pause ne serait plus éprouvée.
         # le dossier en pause de dépense dès la carte : on la pose sur l'état rangé avant le passage du relevé
         for _ in range(14):
             e = await etat(monde)
@@ -467,7 +683,8 @@ def _corps() -> None:
         await monde.chef.refermer(DOSSIER, depot)
         await T.passer(monde, DOSSIER, le=JOUR)
         return len(m.appels), await monde.cartes.cartes(DOSSIER)
-    r, _ = run(s_pause())
+    with sans_demandes():
+        r, _ = run(s_pause())
     b.check(r is not None and r[0] == 0 and not r[1],
             "[K] en pause de dépense : la carte n'est pas relevée", f"{r}")
 

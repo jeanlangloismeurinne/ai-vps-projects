@@ -8,6 +8,7 @@ l'évaluateur ; l'adaptateur ne juge rien.
 """
 from __future__ import annotations
 
+from dataclasses import replace
 from typing import Any, Mapping
 
 from app.modules.chef_de_dossier.contrat import Depense
@@ -22,6 +23,10 @@ PARTIE = "page"
 
 def _ref() -> Mapping[str, Any]:
     return referentiel_de("web.json")
+
+
+def _url(adresse: str) -> str:
+    return adresse if "//" in adresse else "https://" + adresse
 
 
 class Web:
@@ -52,6 +57,12 @@ class Web:
         t = Trouvaille(depense=depense, rencontrees=[r.adresse for r in resultats])
         notes: list[str] = []
         suivis = 0
+        # Une page d'un lieu de la fiche qui refuse la lecture directe n'est pas un aperçu d'article payant : la
+        # société ne vend pas ses pages. Son texte est demandé au moteur, en entier, mais APRÈS les originaux
+        # (M6 lot 3b, 2026-12-12 : chez NVDA, les pages du site investisseurs refusent, le PDF de la présentation,
+        # hébergé ailleurs, se lit) — l'original d'abord, le texte d'un tiers seulement pour compléter.
+        hotes_de_la_fiche = {E.domaine(_url(l.adresse)) for l in appel.fiche.lieux} - {None}
+        refusees: list[tuple[Resultat, Provenance]] = []
         for r in resultats:
             if len(t.trouves) >= regle["nombre"]:
                 break
@@ -64,6 +75,11 @@ class Web:
                 t.trouves.append(Trouve(prov, None, "", deja))
                 continue
             lu = await lire_avec_reprise(appel.transport, r.adresse)
+            if (lu.statut in apercus.ref()["acces_refuses"] and hasattr(appel.moteur, "contenus")
+                    and E.domaine(r.adresse) in hotes_de_la_fiche):
+                refusees.append((r, prov))
+                notes.append(f"refus {r.adresse} ({lu.statut}) : lieu de la fiche, texte demandé au moteur s'il manque")
+                continue
             if lu.statut in apercus.ref()["acces_refuses"] and hasattr(appel.moteur, "contenus"):
                 # Accès refusé : au mieux un aperçu, qui n'est jamais rangé (P1) ; il sert de signal (P2, P3).
                 if suivis >= int(apercus.ref()["suivis_max_par_demande"]):
@@ -85,6 +101,9 @@ class Web:
                 notes.append(f"illisible {r.adresse} ({pourquoi})")
                 continue
             t.trouves.append(Trouve(prov, lu.contenu, lu.type_media or "text/html"))
+        manque = regle["nombre"] - len(t.trouves)
+        if refusees and manque > 0:
+            await self._texte_du_moteur(appel, refusees[:manque], t, notes)
         if t.trouves:
             return t
         if not resultats:
@@ -94,6 +113,27 @@ class Web:
                             "rien_publie")
             t.detail = " ; ".join(notes) or "aucun résultat dans la période demandée"
         return t
+
+    async def _texte_du_moteur(self, appel: Appel, refusees: list[tuple[Resultat, Provenance]], t: Trouvaille,
+                               notes: list[str]) -> None:
+        """Le texte, rendu par le moteur, des pages d'un lieu de la fiche qui refusent la lecture directe : demandé
+        en entier (`caracteres_texte_entier`), rangé en texte brut avec sa mention ; l'original n'a pas été obtenu."""
+        adresses = [r.adresse for r, _ in refusees]
+        try:
+            textes, depense = await appel.moteur.contenus(adresses, caracteres=int(_ref()["caracteres_texte_entier"]))
+        except MoteurInjoignable as exc:
+            notes.append(f"injoignable : texte des pages refusées, moteur de recherche : {exc}")
+            return
+        t.depense = t.depense.plus(depense)
+        par = {x.adresse: x for x in textes}
+        for r, prov in refusees:
+            x = par.get(r.adresse)
+            if x is None or not x.texte.strip():
+                notes.append(f"injoignable {r.adresse} : refusée en direct, le moteur n'en rend pas le texte")
+                continue
+            t.trouves.append(Trouve(replace(prov, publie_le=prov.publie_le or x.publie_le,
+                                            mention=_ref()["mention_texte_du_moteur"]),
+                                    x.texte.encode("utf-8"), "text/plain; charset=utf-8"))
 
     async def _suivre(self, appel: Appel, r: Resultat, domaines: list[str]) -> tuple[Trouve | None, str, Depense]:
         """Un aperçu (page à l'accès refusé) : son texte par le moteur, puis UNE recherche par son titre

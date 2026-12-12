@@ -43,13 +43,15 @@ def referentiel() -> Mapping[str, Any]:
     ref = json.loads(Path(__file__).with_name("referentiel.json").read_text(encoding="utf-8"))
     defauts = []
     lec = ref["lecteur"]
-    for cle in ("formats_html", "formats_texte", "formats_sans_objet"):
-        if set(lec[cle]) & {f for k in ("formats_html", "formats_texte", "formats_sans_objet")
-                            if k != cle for f in lec[k]}:
+    familles = ("formats_html", "formats_texte", "formats_sans_objet", "formats_pdf")
+    for cle in familles:
+        if set(lec[cle]) & {f for k in familles if k != cle for f in lec[k]}:
             defauts.append(f"un format est rangé dans deux familles ({cle})")
     if set(lec["muets"]) & set(lec["blocs"]):
         defauts.append("un élément est à la fois muet et bloc")
-    for raison in ("vide", "format_non_lu", "sans_objet"):
+    if not str(lec["pdf"].get("bibliotheque", "")).strip() or not str(lec["pdf"].get("version_bibliotheque", "")).strip():
+        defauts.append("lecteur PDF : bibliothèque et sa version à nommer")
+    for raison in ("vide", "format_non_lu", "sans_objet", "pdf_sans_texte"):
         if raison not in ref["raisons"]:
             defauts.append(f"raison « {raison} » sans libellé")
     if defauts:
@@ -94,6 +96,7 @@ async def lire_documents(depot: Depot, *, recueil_depot: Any, emetteur: str, le:
         lecture = Lecture(
             empreinte=d.empreinte, emetteur=emetteur, genre=d.genre, lecteur=regles["version"],
             statut=texte.statut, nb_lignes=len(texte.lignes), raison=texte.raison, detail=texte.detail,
+            pages=texte.pages,
             adresse=d.provenance.adresse, publie_le=d.provenance.publie_le, faits_au=d.provenance.faits_au,
             lue_le=le)
         await depot.ranger_lecture(asdict(lecture), texte.lignes)

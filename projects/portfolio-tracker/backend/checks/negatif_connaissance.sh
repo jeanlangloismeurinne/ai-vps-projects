@@ -86,6 +86,22 @@ mutations=(
 "$C¦        if not vue.documents:¦        if False:¦[K9] aucun document collecté"
 # [K3] le caractère nul passe tel quel : la base refuserait de ranger la lecture.
 "$L¦            return contenu.decode(enc).replace(\"\\x00\", \"\\ufffd\")¦            return contenu.decode(enc)¦[K3] un caractère nul se lit"
+# [K3] un PDF n'est plus lu (retour au lecteur 1.2.0).
+"$L¦        return _lire_pdf(contenu, regles[\"pdf\"])¦        return Texte(IMPOSSIBLE, raison=\"format_non_lu\", detail=\"document PDF\")¦[K3] PDF réel (tableau des programmes de RVMD)"
+# [K3] un PDF ne se reconnaît plus qu'à son type annoncé.
+"$L¦    if contenu[:5] == b\"%PDF-\" or tm in regles[\"formats_pdf\"]:¦    if tm in regles[\"formats_pdf\"]:¦[K3] un PDF se reconnaît à son contenu"
+# [K3] la première ligne de chaque page est décalée.
+"$L¦            pages.append((numero, len(lignes) + 1))¦            pages.append((numero, len(lignes)))¦[K3] PDF réel : une page"
+# [K3] une page blanche garde une entrée de page.
+"$L¦        if lu:¦        if True:¦[K3] PDF de plusieurs pages"
+# [K3] un PDF sans texte passe pour vide (raison non nommée).
+"$L¦        return Texte(IMPOSSIBLE, raison=\"pdf_sans_texte\"¦        return Texte(IMPOSSIBLE, raison=\"vide\"¦[K3] PDF sans texte"
+# [K3] un PDF chiffré n'est plus nommé.
+"$L¦        if lecteur.is_encrypted:¦        if False:¦[K3] PDF chiffré"
+# [K3] la version de la bibliothèque n'est plus vérifiée.
+"$L¦    if pypdf.__version__ != regle[\"version_bibliotheque\"]:¦    if False:¦[K3] bibliothèque PDF d'une autre version"
+# [K3] relue en JSON, une lecture de PDF ne revient plus à l'identique.
+"$K¦        object.__setattr__(self, \"pages\", tuple((int(p), int(l)) for p, l in self.pages))¦        pass¦[K3] les pages d'une lecture reviennent"
 )
 
 source "$(dirname "$0")/_negatif.sh"

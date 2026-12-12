@@ -2,9 +2,9 @@
 
 Dossier d'ouverture, tri, arbitrages et acceptation (G1-G14) : `roadmap/V3/M6-carte-sources-profit.md`.
 
-## Ce qui existe (lots 1, 2 et 3a, 2026-12-12, hors ligne)
+## Ce qui existe (lots 1, 2, 3a et 3b, 2026-12-12, hors ligne)
 
-- `contrat.py` (1.2.0) — l'objet `Carte` (éléments × marchés avec leur traitement, listes de l'émetteur avec leur
+- `contrat.py` (1.3.0) — l'objet `Carte` (éléments × marchés avec leur traitement, listes de l'émetteur avec leur
   couverture, éléments comptés non nommés, débats, refus, signaux, dépense, empreinte) ; `relever` ;
   `segments_publies` ; `relire`, `mesurer_relecteur`, `message_relecture` ; `comparer` ; le dossier (lot 3) :
   `CarteRangee`, `Validation`, `DebatValide`, `VueCarte`, `EnvoiCarte`, `Depot`/`DepotMemoire`/`depot_base`,
@@ -51,10 +51,23 @@ Dossier d'ouverture, tri, arbitrages et acceptation (G1-G14) : `roadmap/V3/M6-ca
   3 → a ; cible : le couper quand les étalons le justifient), `etude.valider_carte` (validation + acte, une
   transaction). Chez le chef de dossier : un pas rouvert redemande votre relecture.
 
+## Ce que la carte demande à la collecte (lot 3b, 2026-12-12 ; contrat 1.3.0, référentiel 1.4.0)
+
+- `dossier.demandes` du référentiel : la **présentation aux investisseurs** depuis la clôture des derniers comptes
+  (rien demandé « depuis » sans clôture connue) et la **liste des programmes ou des produits** (genre neuf de M2) ;
+  chaque demande validée contre les genres de la collecte (étendue, motif, un genre une fois).
+- `etablir_au_dossier` reçoit `vue_recueil` et `vue_lecture` : la carte n'est relevée qu'une fois ses demandes
+  **réglées** (ni en cours, ni en échec : un échec attend sa relance) ET chaque document collecté **mis en lecture**
+  — sinon relevée sans eux, puis de nouveau à leur arrivée (payée deux fois).
+- `pas_carte` lance ses demandes (dans l'`Envoi` de M2 que l'appelant range), les suit par `R.suivre_demandes`
+  (détenteur unique : la dépense web déclarée une fois), relance un échec à son exécution, rend l'acte que la
+  collecte attend de vous, et nomme un document introuvable en réserve (« indisponible », le dossier continue).
+- Chez l'étude : le suivi de l'évaluation des sources inconnues (`pas_evaluation`) passe **après la carte** (le web
+  y rencontre des sources que la collecte initiale n'avait pas vues : sinon leur jugement ne serait jamais déclaré).
+- Les PDF (présentations, tableaux de programmes) : gardés bruts par M2, lus par M3 (lecteur 1.3.0), conv. #150.
+
 ## Ce qui n'existe PAS encore
 
-- **Lot 3b** : demande de documents à M2 (présentation aux investisseurs, page des programmes ou des produits du
-  site de l'émetteur) et B6 (une source inconnue part à l'évaluateur).
 - **Lot 3c** : l'écran (carte, relecture, débats, validation ; lignes surlignées dans le document, valeur de la
   source — K12/K14) et la route d'API de la validation.
 - **Lot 4** : le modèle réel donné au déclencheur (`lecteur_carte` dans `app/main.py`) ; passage réel NVDA, RVMD.
@@ -64,7 +77,9 @@ Dossier d'ouverture, tri, arbitrages et acceptation (G1-G14) : `roadmap/V3/M6-ca
 ## Gardé par
 
 - `checks/check_carte.py` (sans base, modèle simulé) + `checks/negatif_carte.sh` — lots 1 et 2.
-- `checks/check_carte_dossier.py` + `checks/negatif_carte_dossier.sh` — lot 3a (sans base, déclencheur compris).
+- `checks/check_carte_dossier.py` + `checks/negatif_carte_dossier.sh` — lots 3a et 3b (sans base, déclencheur
+  compris ; [Q] : les demandes, le vrai PDF des programmes de RVMD de bout en bout, une source inconnue jugée et
+  déclarée).
 - `checks/check_carte_persist.py` + `checks/negatif_carte_persist.sh` — en base (transaction annulée ; négatif sur
   base jetable, code et migration mutés).
 - Société fictive et modèle simulé partagés : `checks/_carte_fictive.py`.

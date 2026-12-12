@@ -3813,3 +3813,32 @@ modèle juge comme avant et la recherche n'est pas repayée (M2 §8, `[P8]`).
 **Construit (2026-11-19, hors ligne + essais réels en mémoire).** `recueil/adaptateurs/apercus.py`
 (+ `apercus.json`), branché dans `web.py` et `evaluateur.py` ; preuve `check_recueil_evaluateur.py`
 [X5] [P1]-[P7], `negatif_recueil_evaluateur.sh`. Détail et mesures : `roadmap/archive/V3-M2-collecte-sources.md` §7.
+
+### #150 — un PDF se garde brut et se lit par la base de connaissance ; une page d'un lieu de la fiche qui refuse la lecture : son texte par le moteur, en entier, après les originaux (M6 lot 3b, accord de l'utilisateur du 2026-12-12)
+
+**Logique de fonds.** Le documentaliste télécharge la présentation aux investisseurs et le tableau des
+programmes, le plus souvent des PDF, et l'analyste les lit en entier, en citant la page. Quand le site de la
+société refuse de servir le document, il le cherche chez l'hébergeur du fichier. À défaut, il prend le texte
+d'un agrégateur en notant que ce n'est pas l'original. Il ne force jamais un site qui refuse les robots.
+
+**Règle.** La collecte range un PDF brut, octet pour octet, quand l'adaptateur le déclare lisible
+(`application/pdf` dans ses formats : site et web). Un contenu annoncé PDF qui n'en est pas un est illisible,
+et la raison est nommée. La base de connaissance le lit (lecteur 1.3.0) page après page, une ligne par ligne
+de texte extraite, en gardant la première ligne de chaque page (`Lecture.pages`). La bibliothèque et sa
+version sont au référentiel (`pypdf` 7.3.1, épinglée aussi dans `requirements.txt`). Une autre version rend la
+lecture impossible, nommée : sous un même numéro de lecteur, jamais d'autres lignes (K2). Un PDF chiffré,
+abîmé ou sans texte (pages en image) est impossible, nommé. Une page d'un **lieu de la fiche** qui refuse la
+lecture directe n'est pas un aperçu d'article payant (#149), car la société ne vend pas ses pages. Son texte
+est demandé au moteur **en entier** (`caracteres_texte_entier`), **seulement si les originaux trouvés ne
+suffisent pas**, et il est rangé en texte brut avec la mention « original non obtenu ». La collecte se présente
+comme un robot, honnêtement : jamais de déguisement en navigateur.
+
+**Mesuré (2026-12-12, sonde à 0,028 $).** Les pages du site investisseurs de NVDA répondent 403. Le moteur
+trouve la présentation trimestrielle de NVDA (PDF sur l'hébergeur de son site investisseurs), la présentation
+et le tableau des programmes de RVMD (PDF), et tous se téléchargent en direct. La page des programmes de RVMD
+est composée par script : lue directement, elle ne porte aucun nom de molécule.
+
+**Construit (2026-12-12, hors ligne).** `connaissance/lecteur.py` (`_lire_pdf`), `recueil/adaptateurs/web.py`
+(`_texte_du_moteur`), `exa.contenus(caracteres=…)`, genre `liste_des_programmes_ou_produits` (référentiel de
+la collecte 1.3.0). Preuve : `check_connaissance.py` [K3] (PDF réel de RVMD en fixture), `check_recueil.py`
+[B13], `check_recueil_evaluateur.py` [X6], et leurs `negatif_*.sh`.

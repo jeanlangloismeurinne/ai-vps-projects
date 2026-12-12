@@ -112,7 +112,6 @@ def parcours(dossier: str, *, fiche: Any, demandes: Sequence[R.Demande], vue_rec
     return [
         E.pas_fiche(fiche),
         R.pas_collecte(noms["collecte"], list(demandes), vue_recueil, envoi),
-        R.pas_evaluation(noms["evaluation"], dossier, vue_recueil, envoi, apres=(noms["collecte"],)),
         K.pas_lecture(noms["lecture"], vue_lecture, apres=(noms["collecte"],)),
         COMPTES.pas_comptes(noms["comptes"], dossier, vue_comptes, vue_recueil, envoi, apres=(noms["collecte"],)),
         FILTRES.pas_filtres(noms["filtres"], dossier, vue_filtres, vue_recueil, envoi,
@@ -121,7 +120,12 @@ def parcours(dossier: str, *, fiche: Any, demandes: Sequence[R.Demande], vue_rec
         # La carte après le tri : le gérant a vu les filtres avant la dépense (M6, lot 3).
         CARTE.pas_carte(noms["carte"], vue_carte,
                         envoi_carte if envoi_carte is not None else CARTE.EnvoiCarte(dossier, []),
-                        apres=(noms["comptes"], noms["lecture"], noms["filtres"])),
+                        apres=(noms["comptes"], noms["lecture"], noms["filtres"]),
+                        vue_recueil=vue_recueil, envoi_recueil=envoi),
+        # Le suivi de l'évaluation des sources inconnues après le DERNIER pas qui demande à la collecte (la carte,
+        # M6 lot 3b : le web y rencontre des sources que la collecte initiale n'avait pas vues) ; sinon fait trop
+        # tôt, il ne déclarerait jamais ce que l'évaluateur coûte ensuite. Personne n'en dépend : il ne retient rien.
+        R.pas_evaluation(noms["evaluation"], dossier, vue_recueil, envoi, apres=(noms["collecte"], noms["carte"])),
     ]
 
 
@@ -255,6 +259,8 @@ async def _passer(monde: Monde, dossier: str, *, le: str) -> Passage:
             vue_carte = await CARTE.etablir_au_dossier(
                 depot_carte, comptes=comptes_f, connaissance=monde.connaissance, emetteur=dossier,
                 modele=monde.lecteur_carte, le=le,
+                vue_recueil=await R.vue_travaux(monde.recueil, dossier),
+                vue_lecture=await K.vue_lecture(monde.connaissance, recueil_depot=monde.recueil, emetteur=dossier),
                 releve_permis=(not pause and noms_pas["filtres"] in etat_c.faits
                                and (noms_pas["carte"] not in etat_c.faits
                                     or bool(referentiel()["relire_dossier_termine"]))),

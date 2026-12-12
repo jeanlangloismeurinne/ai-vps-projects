@@ -14,15 +14,53 @@ import json
 from typing import Any, Mapping, Sequence
 
 from app.modules.chef_de_dossier.contrat import (
-    ECHEC, ECHECS_AVANT_ARRET, EN_COURS, FAIT, INDISPONIBLE, Depense, Pas, Resultat,
+    ACTE_HUMAIN, ECHEC, ECHECS_AVANT_ARRET, EN_COURS, FAIT, INDISPONIBLE, Depense, Pas, Resultat,
 )
+from app.modules.comptes import contrat as m4
 from app.modules.connaissance import contrat as K
+from app.modules.recueil import contrat as R
 
 from . import contrat as C
 from . import rangement
 from . import serialisation as S
 
-_SECTIONS_SANS_EFFET = ("dossier",)   # ce qui ne change pas une carte relevée (la validation, pas le relevé)
+_SECTIONS_SANS_EFFET = ("dossier",)   # ce qui ne change pas une carte relevée (la validation, les demandes : ce
+                                      # qu'elles rapportent change la carte par les documents lus, pas par elles)
+DEPUIS_LA_CLOTURE = "cloture"
+
+
+def _demandes_du_referentiel(ref: Mapping[str, Any] | None = None) -> list[Mapping[str, Any]]:
+    r = ref if ref is not None else C.referentiel()
+    genres = R.genres()
+    rendues = r["dossier"].get("demandes", [])
+    for x in rendues:
+        g = genres.get(x.get("genre"))
+        if g is None:
+            raise C.ReferentielInvalide(f"demande de la carte : genre inconnu de la collecte {x.get('genre')!r}")
+        if x.get("depuis") not in ("", DEPUIS_LA_CLOTURE):
+            raise C.ReferentielInvalide(f"demande de la carte : « depuis » vaut \"\" ou « {DEPUIS_LA_CLOTURE} » ({x})")
+        if (g["etendue"] == "depuis") != (x["depuis"] == DEPUIS_LA_CLOTURE):
+            raise C.ReferentielInvalide(f"demande de la carte : le genre {x['genre']!r} s'étend « {g['etendue']} », "
+                                        f"« depuis » ne va pas ({x})")
+        if not str(x.get("motif", "")).strip():
+            raise C.ReferentielInvalide(f"demande de la carte : motif absent ({x})")
+    if len({x["genre"] for x in rendues}) != len(rendues):
+        raise C.ReferentielInvalide("demande de la carte : un genre demandé deux fois")
+    return list(rendues)
+
+
+def demandes_du_dossier(comptes: Any, ref: Mapping[str, Any] | None = None) -> tuple[C.DemandeDeLaCarte, ...]:
+    cloture = m4.cloture(comptes)
+    rendues = []
+    for x in _demandes_du_referentiel(ref):
+        if x["depuis"] == DEPUIS_LA_CLOTURE and not cloture:
+            continue          # sans clôture connue, rien à demander « depuis » : la carte se relève sans
+        rendues.append(C.DemandeDeLaCarte(genre=x["genre"], depuis=cloture if x["depuis"] else "", motif=x["motif"]))
+    return tuple(rendues)
+
+
+def _collecte(emetteur: str, demandes: Sequence[C.DemandeDeLaCarte]) -> list[R.Demande]:
+    return [R.Demande(genre=d.genre, emetteur=emetteur, depuis=d.depuis) for d in demandes]
 
 
 async def cle_de_releve(connaissance: Any, emetteur: str, comptes: Any,
@@ -53,17 +91,25 @@ class _SansModele:
 
 
 async def etablir_au_dossier(depot: Any, *, comptes: Any, connaissance: Any, emetteur: str, modele: Any, le: str,
-                             releve_permis: bool, echecs: int) -> C.VueCarte:
+                             releve_permis: bool, echecs: int, vue_recueil: Any, vue_lecture: Any) -> C.VueCarte:
     try:
         rangees = await rangement.rangees(depot, emetteur)
         declarees = await depot.declarees(emetteur)
 
+        demandes: tuple[C.DemandeDeLaCarte, ...] = ()
+
         def vue(**k: Any) -> C.VueCarte:
             return C.VueCarte(emetteur, a_declarer=tuple((x.rang, x.depense()) for x in rangees
-                                                         if x.rang not in declarees), **k)
+                                                         if x.rang not in declarees), demandes=demandes, **k)
 
         if comptes is None:
             return vue(attente="comptes pas encore établis par M4")
+        demandes = demandes_du_dossier(comptes)
+        # Les demandes réglées (rendues ou indisponibles) et chaque document collecté mis en lecture : sinon la carte
+        # serait relevée sans eux, puis relevée et payée de nouveau à leur arrivée (sa clé change).
+        suivi = R.suivre_demandes(_collecte(emetteur, demandes), vue_recueil, R.Envoi(), relancer_echouees=False)
+        a_lire = set(vue_lecture.documents) - set(vue_lecture.lus)
+        pret = not suivi.lancees and not suivi.attendues and not suivi.echouees and not a_lire
         cle = await cle_de_releve(connaissance, emetteur, comptes)
         courantes = [x for x in rangees if x.cle == cle]
         courante = courantes[-1] if courantes else None
@@ -73,6 +119,10 @@ async def etablir_au_dossier(depot: Any, *, comptes: Any, connaissance: Any, eme
         a_relever = courante is None or (bool(courante.en_echec()) and echecs < ECHECS_AVANT_ARRET)
         if a_relever and not releve_permis:
             attente = "" if courante is not None else "relevé de la carte non permis à ce passage"
+        elif a_relever and not pret:
+            attente = ("carte relevée après l'arrivée des documents demandés" if suivi.lancees or suivi.attendues
+                       else "carte relevée après la relance de la collecte en échec" if suivi.echouees
+                       else f"carte relevée après la mise en lecture de {len(a_lire)} document(s)")
         elif a_relever:
             lecteur = modele if modele is not None else _SansModele()
             carte = await C.relever(connaissance, emetteur=emetteur, comptes=comptes, modele=lecteur, le=le)
@@ -111,18 +161,53 @@ def bilan(r: C.CarteRangee) -> tuple[str, list[str]]:
     return texte, restes
 
 
-def pas_carte(nom: str, vue: C.VueCarte | None, envoi: C.EnvoiCarte, *, apres: tuple[str, ...] = ()) -> Pas:
+def _dit(d: C.DemandeDeLaCarte) -> str:
+    return f"« {d.genre} » depuis le {d.depuis}" if d.depuis else f"« {d.genre} »"
 
-    def avancer(suivi_: bool) -> Resultat:
+
+def pas_carte(nom: str, vue: C.VueCarte | None, envoi: C.EnvoiCarte, *, apres: tuple[str, ...] = (),
+              vue_recueil: Any = None, envoi_recueil: Any = None) -> Pas:
+
+    def avancer(relancer: bool, suivi_: bool) -> Resultat:
         if vue is None:
             return Resultat(EN_COURS, motif="carte à établir au passage suivant")
         # La dépense que le chef ne connaît pas encore : déclarée quelle que soit l'issue, une seule fois même si
         # l'automate rejoue le pas dans le passage.
         nouvelles = [(r, d) for r, d in vue.a_declarer if r not in envoi.declarees]
         envoi.declarees.extend(r for r, _ in nouvelles)
-        depense = _somme([d for _, d in nouvelles])
+        lecture = _somme([d for _, d in nouvelles])
         if vue.erreur:
-            return Resultat(ECHEC, depense=depense, motif=f"carte non établie : {vue.erreur}")
+            return Resultat(ECHEC, depense=lecture, motif=f"carte non établie : {vue.erreur}")
+        # Les documents que la carte demande à la collecte (lot 3b) : lancés par ce pas, suivis à chaque passage ;
+        # leur dépense (le web) est déclarée par le même détenteur que celle de la collecte (`suivre_demandes`).
+        indisponibles: tuple = ()
+        if vue.demandes:
+            if vue_recueil is None or envoi_recueil is None:
+                return Resultat(ECHEC, depense=lecture, motif="carte : demandes à la collecte sans suivi de la collecte")
+            motifs = {(d.genre, d.depuis): d.motif for d in vue.demandes}
+            try:
+                s = R.suivre_demandes(_collecte(vue.emetteur, vue.demandes), vue_recueil, envoi_recueil,
+                                      relancer_echouees=relancer)
+            except R.DemandeRefusee as exc:
+                return Resultat(ECHEC, depense=lecture, motif=f"demande refusée par la collecte : {exc}")
+            depense = Depense(modeles_usd=lecture.modeles_usd + s.depense.modeles_usd,
+                              web_usd=lecture.web_usd + s.depense.web_usd)
+            if s.lancees:
+                return Resultat(EN_COURS, depense=depense, nouveau=suivi_,
+                                motif="demandé au fil du dossier : " + " ; ".join(
+                                    f"{_dit(d)} — {motifs[(d.genre, d.depuis)]}" for d in s.lancees))
+            if s.echouees:
+                d, pourquoi = s.echouees[0]
+                return Resultat(ECHEC, depense=depense, motif=f"collecte de {_dit(d)} en échec : {pourquoi}")
+            if s.attendues:
+                return Resultat(EN_COURS, depense=depense,
+                                motif=f"carte : {len(vue.demandes) - len(s.attendues)}/{len(vue.demandes)} demandes répondues")
+            if s.actes:
+                return Resultat(ACTE_HUMAIN, depense=depense, acte=s.actes[0],
+                                motif="la collecte demandée par la carte attend votre acte")
+            indisponibles = s.indisponibles
+        else:
+            depense = lecture
         if vue.echec:
             if envoi.echec_signale:   # rejoué dans le même passage : la carte ne se relève pas ici
                 return Resultat(EN_COURS, depense=depense, motif="carte à relever au passage suivant")
@@ -132,9 +217,10 @@ def pas_carte(nom: str, vue: C.VueCarte | None, envoi: C.EnvoiCarte, *, apres: t
             return Resultat(EN_COURS, depense=depense, nouveau=suivi_ and depense.total_usd > 0,
                             motif=vue.attente or "carte à relever")
         texte, restes = bilan(vue.rangee)
+        restes += [f"{_dit(d)} : rien n'a répondu ({pourquoi})" for d, pourquoi in indisponibles]
         if restes:
             return Resultat(INDISPONIBLE, depense=depense, motif=f"{texte} ; reste : " + " ; ".join(restes))
         return Resultat(FAIT, depense=depense, motif=texte)
 
     return Pas(nom=nom, module=C.NOM_DU_MODULE, apres=tuple(apres),
-               executer=lambda ctx: avancer(False), suivre=lambda ctx: avancer(True))
+               executer=lambda ctx: avancer(True, False), suivre=lambda ctx: avancer(False, True))

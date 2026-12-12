@@ -2,7 +2,7 @@
 id: reprise-cartes-provenance
 status: prompt-de-reprise
 created: 2026-08-19
-updated: 2026-12-12 (M6 lots 1, 2 et 3a construits, 068 appliquée ; prochain : lot 3b) — historique des mises à jour : `git log` de ce fichier
+updated: 2026-12-12 (M6 lots 1, 2, 3a et 3b construits, 068 appliquée ; prochain : lot 3c) — historique des mises à jour : `git log` de ce fichier
 project: portfolio-tracker
 role: >
   Prompt de reprise du chantier V3. Ne porte que l'ÉTAT, le PROCHAIN PAS et les pointeurs. Récit →
@@ -21,16 +21,21 @@ role: >
 **M6 « Carte des sources de profit » OUVERT le 2026-12-12** : tri de l'ancien code et acceptation G1-G14 écrits
 AVANT la construction — `roadmap/V3/M6-carte-sources-profit.md`. Questions du §4 **tranchées le même jour** (1a, 2a ;
 3a avec arrêt de relecture en interrupteur, cible : autonomie sans arrêt ; 4a, budget de la première mesure ≤ 1 $).
-**Lots 1, 2 et 3a construits hors ligne le 2026-12-12** (`app/modules/carte/`, contrat 1.2.0, référentiel 1.3.0) :
-relevé élément × marché, classement, débats, relecteur, `comparer` (lots 1-2 : `check_carte` 75/0, `negatif_carte`
-64/64) ; **lot 3a** : la carte dans le dossier — migration **068 `profits_*` APPLIQUÉE le 2026-12-12** (additive),
-relevée une fois après le tri des filtres, relecteur dans la même étape, dépense déclarée une fois, **arrêt pour
-votre relecture** (interrupteur `lecture_humaine.carte` de l'étude, 1.5.0), **validation carte + débats** en un lot
-(`etude.valider_carte`) ; un pas rouvert redemande sa relecture (`check_carte_dossier` 36/0, négatif 33/33 ;
-`check_carte_persist` 73/0 en base). Détail : `M6-carte-sources-profit.md` §5 et `app/modules/carte/ARCHITECTURE.md`.
-**Code PAS déployé** (sans modèle donné au déclencheur, les trois vrais dossiers noteraient une panne à chaque
-passage). **Prochain pas : lot 3b** (demande de documents à M2 : présentation aux investisseurs, page des programmes
-ou produits ; B6), puis **3c** (écran et route de la validation ; surlignage, valeur de la source), gratuits.
+**Lots 1, 2, 3a et 3b construits hors ligne le 2026-12-12** (`app/modules/carte/`, contrat 1.3.0, référentiel 1.4.0) :
+relevé, classement, débats, relecteur, `comparer` (lots 1-2) ; la carte dans le dossier, migration **068 `profits_*`
+APPLIQUÉE**, arrêt pour votre relecture (interrupteur), validation carte + débats (lot 3a) ; **lot 3b** : la carte
+demande à M2 la présentation aux investisseurs (depuis la clôture) et la **liste des programmes ou produits** (genre
+neuf), n'est relevée qu'une fois ces demandes réglées et leurs documents lus ; **les PDF se gardent bruts et se lisent
+par M3** (lecteur 1.3.0, `pypdf` épinglé ; arbitrage de l'utilisateur « lire nous-mêmes », conv. #150) ; une page
+refusée d'un lieu de la fiche = texte du moteur, en entier, après les originaux ; le suivi de l'évaluation des
+sources passe après la carte. Détail : `M6-carte-sources-profit.md` §5, `app/modules/carte/ARCHITECTURE.md`.
+**EN PRODUCTION PAR ACCIDENT depuis le 2026-12-12 13:22** : un déploiement de la session NASDAQ
+(`compose-deploy.sh` construit l'image depuis le répertoire de travail) a embarqué les lots 3a et 3b, alors non
+commités. Constaté à 13:40 : les trois dossiers ont demandé pour de vrai la présentation et la liste des programmes
+(NVDA, SpaceX répondus ; RVMD en cours), B6 a joué en réel (s201.q4cdn.com évaluée et admise, note 1,00 ; trois
+sources SpaceX à évaluer), la carte attend un modèle (« aucun modèle donné », aucune lecture payée) ; dépense ≈ 0,05 $.
+Lots 3a-3b commités juste après. Décision de l'utilisateur sur la suite : voir la conversation du 2026-12-12. **Prochain pas : lot 3c** (écran et route de la
+validation ; lignes surlignées, page d'un PDF, valeur de la source), gratuit.
 **Première mesure payante** au lot 4 (≤ 1 $) : brancher `lecteur_carte` dans `app/main.py`, vérifier le crédit
 DeepInfra par un appel minimal, chiffrer la première lecture avant les deux passages.
 **Modèle (arbitrage du 2026-12-12)** : TOUTES les lectures V3 sur le meilleur DeepSeek Flash (V4.1-Flash-1017) —
@@ -67,6 +72,12 @@ payante avant le module M6 (carte).**
 - Interrupteur `porte_admet_reponses_refusees` : devient sans objet avec l'ancien architecte (à retirer à son tri).
 - NASDAQ : sous-projet indépendant, hors chantier V3 — sa reprise : `backend/app/nasdaq/00-REPRISE-NASDAQ.md`.
 - 26 contrôles sans test négatif à leur nom ; deux modèles épinglés dans le code : soldés module par module.
+- **Clé de lecture des filtres trop large** (constaté au lot 3b de M6, 2026-12-12) : elle contient TOUS les documents
+  lus ; un document arrivé pour un autre module (présentation, PDF des programmes) fait relire les filtres (payant)
+  quand `relire_dossier_termine` est allumé, et rouvre la carte par dépendance. Piste : la clé ne porte que les
+  genres que les filtres lisent (#108). À trancher avant d'allumer l'interrupteur.
+- **Lecteur de M3 passé en 1.3.0** : au déploiement, tous les documents sont relus (gratuit, lignes HTML identiques) ;
+  les clés de lecture de M5/M6 changent (sans effet tant que `relire_dossier_termine` est coupé).
 - **Rejeu d'un pas en échec dans le même passage** (constaté au lot 3 de M5, 2026-12-11) : l'automate
   rejoue aussitôt un pas en échec ; `recueil._declarer` compare à la vue figée du passage → une collecte en
   échec avec dépense serait **déclarée deux fois**. Non corrigé (M2 accepté) : contrôle rouge d'abord.

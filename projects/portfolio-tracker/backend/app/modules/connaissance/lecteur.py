@@ -14,7 +14,11 @@ les balises font les lignes (lecteur 1.2.0 ; relevé sur une procuration réelle
 ligne, où chaque cellule finissait seule sur sa ligne). Ce qui est masqué (style display:none), les scripts, les styles et l'en-tête
 des données structurées ne sont pas lus : un lecteur ne les voit pas.
 
-Bibliothèque standard seulement ; tout ce qui décrit la façon de lire vient du référentiel.
+Un PDF (lecteur 1.3.0, M6 lot 3b) : page après page, une ligne par ligne de texte extraite par la bibliothèque
+nommée au référentiel, à la version qu'il nomme (une autre version rend la lecture impossible, nommée : sous un
+même numéro de lecteur, jamais d'autres lignes, K2) ; la première ligne de chaque page est gardée (`pages`).
+
+Bibliothèque standard seulement, sauf la lecture des PDF ; tout ce qui décrit la façon de lire vient du référentiel.
 """
 from __future__ import annotations
 
@@ -35,6 +39,7 @@ class Texte:
     lignes: tuple[str, ...] = ()
     raison: str = ""
     detail: str = ""
+    pages: tuple[tuple[int, int], ...] = ()   # (numéro de page, numéro de sa première ligne) — un PDF seulement
 
 
 class _Lecteur(HTMLParser):
@@ -162,8 +167,8 @@ def lire(contenu: bytes, type_media: str, regles: Mapping[str, Any]) -> Texte:
     tm = (type_media or "").split(";")[0].strip().lower()
     if tm in regles["formats_sans_objet"]:
         return Texte(SANS_OBJET, raison="sans_objet")
-    if contenu[:5] == b"%PDF-":
-        return Texte(IMPOSSIBLE, raison="format_non_lu", detail="document PDF")
+    if contenu[:5] == b"%PDF-" or tm in regles["formats_pdf"]:
+        return _lire_pdf(contenu, regles["pdf"])
     if tm in regles["formats_html"] or (not tm and b"<" in contenu[:2048]):
         p = _Lecteur(regles)
         try:
@@ -179,3 +184,36 @@ def lire(contenu: bytes, type_media: str, regles: Mapping[str, Any]) -> Texte:
     if not lignes:
         return Texte(IMPOSSIBLE, raison="vide")
     return Texte(LUE, lignes=lignes)
+
+
+def _lire_pdf(contenu: bytes, regle: Mapping[str, Any]) -> Texte:
+    """Les lignes d'un PDF, page après page. Ce qu'on ne sait pas lire se nomme : bibliothèque absente ou d'une
+    autre version, fichier abîmé ou chiffré, pages sans texte (image)."""
+    try:
+        import pypdf  # la seule bibliothèque hors standard du module : elle EST la façon de lire un PDF
+    except ImportError:
+        return Texte(IMPOSSIBLE, raison="format_non_lu", detail=f"lecteur PDF : {regle['bibliotheque']} absente")
+    if pypdf.__version__ != regle["version_bibliotheque"]:
+        return Texte(IMPOSSIBLE, raison="format_non_lu",
+                     detail=f"lecteur PDF : {regle['bibliotheque']} {regle['version_bibliotheque']} attendue, "
+                            f"{pypdf.__version__} installée")
+    import io
+    try:
+        lecteur = pypdf.PdfReader(io.BytesIO(contenu))
+        if lecteur.is_encrypted:
+            return Texte(IMPOSSIBLE, raison="format_non_lu", detail="PDF chiffré")
+        textes = [p.extract_text() or "" for p in lecteur.pages]
+    except Exception as exc:  # noqa: BLE001 — un PDF abîmé : on le dit, on ne range rien
+        return Texte(IMPOSSIBLE, raison="format_non_lu", detail=f"PDF illisible : {type(exc).__name__}: {exc}")
+    lignes: list[str] = []
+    pages: list[tuple[int, int]] = []
+    for numero, texte in enumerate(textes, 1):
+        # Une tabulation n'ouvre pas de cellule dans un PDF (aucune structure de tableau n'en sort) ; un
+        # caractère nul se lit « \ufffd », comme dans un document HTML.
+        lu = _lignes(texte.replace("\t", " ").replace("\x00", "\ufffd"))
+        if lu:
+            pages.append((numero, len(lignes) + 1))
+            lignes.extend(lu)
+    if not lignes:
+        return Texte(IMPOSSIBLE, raison="pdf_sans_texte", detail=f"{len(textes)} page(s), aucune avec du texte")
+    return Texte(LUE, lignes=tuple(lignes), pages=tuple(pages))

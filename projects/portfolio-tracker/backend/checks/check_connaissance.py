@@ -13,7 +13,9 @@ et `negatif_connaissance.sh` prouve que chacune vire au rouge.
        texte brut ; données structurées « sans objet » ; vide → impossible nommé ;
        un caractère nul se lit « \ufffd » (sinon la base refuserait la lecture) ; procuration réelle
        mise en forme ligne à ligne : une rangée par ligne, saut de ligne dans une cellule = espace,
-       tiret seul = cellule ; bloc préformaté : son retour à la ligne reste
+       tiret seul = cellule ; bloc préformaté : son retour à la ligne reste ; PDF réel (tableau des programmes
+       de RVMD) lu en lignes, page par page, la première ligne de chaque page gardée ; PDF sans texte, chiffré,
+       abîmé, ou bibliothèque d'une autre version : impossible nommé (lecteur 1.3.0)
   [K4] une pièce ne dit que ce que son document écrit : mot pour mot, texte du DOCUMENT ; court et
        unique → sa ligne ; ambigu ou introuvable → refusé ; une ligne répétée nomme ses autres lignes
   [K5] la même pièce citée deux fois n'est rangée qu'une fois
@@ -65,6 +67,9 @@ INCONNUE = "blog-inconnu.example"
 SANS_LECTURE = {"emetteurs": False, "recueil": False, "connaissance": False, "test": False}
 COMMUNIQUE = (BACKEND / "checks" / "fixtures" / "connaissance" / "communique_ex991.htm").read_bytes()
 PROCURATION = (BACKEND / "checks" / "fixtures" / "connaissance" / "procuration_def14a_tableau.htm").read_bytes()
+# Le tableau des programmes de Revolution Medicines publié en PDF sur son site (novembre 2026), téléchargé tel quel
+# le 2026-12-12 par la sonde du lot 3b de M6 (adresse trouvée par le moteur de recherche).
+PROGRAMMES_PDF = (BACKEND / "checks" / "fixtures" / "connaissance" / "programmes_rvmd_2026-11.pdf").read_bytes()
 
 RAPPORT = """<html><head><title>Rapport annuel fictif</title><style>p{color:red}</style>
 <script>var cache = "SCRIPT-NON-LU";</script></head><body>
@@ -261,6 +266,55 @@ def main() -> int:
             for c, t in ((b"<p>Revenue\x00 $12</p>", "text/html"), (b"Revenue\x00 $12", "text/plain"))]
     b.check(nuls == [("Revenue\ufffd $12",)] * 2,
             "[K3] un caractère nul se lit « \ufffd » (comme un navigateur) : la base peut ranger la lecture", f"{nuls}")
+
+    # PDF (lecteur 1.3.0) : le tableau des programmes réel, puis les cas qu'on ne sait pas lire.
+    import io
+    import pypdf
+    pdf = KL.lire(PROGRAMMES_PDF, "application/pdf", regles)
+    b.check(pdf.statut == K.LUE and pdf.lignes[:2] == ("Molecule Target Trial Treatment Setting Regimen Status",
+                                                         "RASONQUE® (daraxonrasib) MULTI 2L metastatic Mono"),
+            "[K3] PDF réel (tableau des programmes de RVMD) : lu en lignes, mot pour mot", f"{pdf.statut} {pdf.detail} {pdf.lignes[:2]}")
+    b.check(pdf.pages == ((1, 1),) and len(pdf.lignes) == 40,
+            "[K3] PDF réel : une page, sa première ligne gardée", f"{pdf.pages} {len(pdf.lignes)}")
+    b.check(KL.lire(PROGRAMMES_PDF, "", regles) == pdf,
+            "[K3] un PDF se reconnaît à son contenu, sans type annoncé ; deux lectures identiques")
+
+    def ecrit(pages_source: int, *, blanches: int = 0, mot_de_passe: str = "") -> bytes:
+        w = pypdf.PdfWriter()
+        for _ in range(pages_source):
+            w.add_page(pypdf.PdfReader(io.BytesIO(PROGRAMMES_PDF)).pages[0])
+        for _ in range(blanches):
+            w.add_blank_page(width=612, height=792)
+        if mot_de_passe:
+            w.encrypt(mot_de_passe)
+        sortie = io.BytesIO()
+        w.write(sortie)
+        return sortie.getvalue()
+
+    trois = KL.lire(ecrit(2, blanches=1), "application/pdf", regles)
+    b.check(trois.statut == K.LUE and trois.pages == ((1, 1), (2, 41)) and len(trois.lignes) == 80,
+            "[K3] PDF de plusieurs pages : chaque page qui a du texte garde sa première ligne, une page blanche n'en a pas",
+            f"{trois.pages} {len(trois.lignes)}")
+    blanc = KL.lire(ecrit(0, blanches=2), "application/pdf", regles)
+    b.check(blanc.statut == K.IMPOSSIBLE and blanc.raison == "pdf_sans_texte" and "2 page" in blanc.detail,
+            "[K3] PDF sans texte (pages en image) : impossible, raison nommée", f"{blanc}")
+    chiffre = KL.lire(ecrit(1, mot_de_passe="secret"), "application/pdf", regles)
+    b.check(chiffre.statut == K.IMPOSSIBLE and chiffre.raison == "format_non_lu" and "chiffré" in chiffre.detail,
+            "[K3] PDF chiffré : impossible, nommé", f"{chiffre}")
+    abime = KL.lire(PROGRAMMES_PDF[:2000], "application/pdf", regles)
+    b.check(abime.statut == K.IMPOSSIBLE and abime.raison == "format_non_lu" and abime.detail.startswith("PDF illisible"),
+            "[K3] PDF abîmé : impossible, nommé, jamais une exception", f"{abime}")
+    autre = KL.lire(PROGRAMMES_PDF, "application/pdf", {**regles, "pdf": {**regles["pdf"], "version_bibliotheque": "0.0.1"}})
+    b.check(autre.statut == K.IMPOSSIBLE and "0.0.1 attendue" in autre.detail and not autre.lignes,
+            "[K3] bibliothèque PDF d'une autre version que le référentiel : impossible, nommé (K2 : jamais d'autres lignes "
+            "sous le même lecteur)", f"{autre}")
+    from dataclasses import asdict as _asdict
+    import json as _json
+    lu_pdf = K.Lecture(empreinte="e", emetteur=EMETTEUR, genre="presentation_aux_investisseurs", lecteur="1.3.0",
+                       statut=K.LUE, nb_lignes=80, raison="", detail="", adresse="", publie_le="", faits_au="",
+                       lue_le=JOUR, pages=trois.pages)
+    b.check(K.Lecture(**_json.loads(_json.dumps(_asdict(lu_pdf)))) == lu_pdf,
+            "[K3] les pages d'une lecture reviennent à l'identique après un passage en JSON (base)")
 
     # ── [K1] rien sans origine ──────────────────────────────────────────────────────────────
     async def citer(nom, extrait, **kw):

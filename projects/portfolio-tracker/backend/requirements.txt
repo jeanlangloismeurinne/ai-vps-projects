@@ -16,3 +16,7 @@ redis==5.0.8
 # explicitement, parce qu'un chargeur load-bearing adossé à une transitive casse le jour où la
 # transitive s'en va, et l'erreur se lit alors comme un bug du référentiel.
 PyYAML==6.0.3
+# Lecture des PDF par la base de connaissance (M3, lecteur 1.3.0 ; M6 lot 3b, 2026-12-12) : présentations aux
+# investisseurs et tableaux de programmes. Pur Python. La version est aussi au référentiel du lecteur : une autre
+# version y rend la lecture impossible, nommée (K2) — les deux se changent ensemble.
+pypdf==7.3.1

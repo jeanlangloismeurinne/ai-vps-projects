@@ -52,6 +52,14 @@ referentiel.json  la façon de lire (blocs, muets, masques, cellules, décodages
   l'ouverture de M6, qui en a besoin aussi : un seul détenteur. Gardée chez ses lecteurs :
   `check_filtres_lecture.py` [L1] (mutations dans `negatif_filtres_lecture.sh`, visant ce fichier) et `check_carte.py`.
 
+**Lecteur 1.3.0 (M6 lot 3b, 2026-12-12 ; conv. #150)** : un PDF se lit page après page (`pypdf`, version épinglée au
+référentiel ET dans `requirements.txt` ; une autre version rend la lecture impossible, nommée — K2) ; la première
+ligne de chaque page est gardée (`Lecture.pages`, pour situer une pièce par sa page) ; PDF chiffré, abîmé ou sans
+texte : impossible, nommé (`pdf_sans_texte`). Seule bibliothèque hors standard du module. Preuve : `[K3]` sur le
+tableau des programmes réel de RVMD (`checks/fixtures/connaissance/programmes_rvmd_2026-11.pdf`). La montée de
+version relit tous les documents (gratuit) : les lignes HTML sont identiques, les clés de lecture des modules qui
+lisent M3 changent.
+
 ## Invariant → assert garant
 
 Contrôle : `checks/check_connaissance.py` (49 vérifications le 2026-11-21 ; communiqué réel

@@ -1,12 +1,17 @@
 {
-  "version": "1.0.0",
+  "version": "1.1.0",
   "_lisez_moi": "Référentiel de l'adaptateur « web » : comment un genre de document se cherche avec un moteur de recherche. Les domaines de la fiche d'abord, le web ouvert ensuite (#133).",
   "genres": {
     "derniers_comptes_annuels": {"requete": "{raison_sociale} annual report audited financial statements", "nombre": 3},
     "comptes_intermediaires": {"requete": "{raison_sociale} quarterly results interim report", "nombre": 3},
     "annonces_importantes": {"requete": "{raison_sociale} press release announces", "nombre": 5},
     "document_de_convocation": {"requete": "{raison_sociale} proxy statement annual meeting", "nombre": 2},
-    "presentation_aux_investisseurs": {"requete": "{raison_sociale} investor presentation", "nombre": 3}
+    "presentation_aux_investisseurs": {"requete": "{raison_sociale} investor presentation", "nombre": 3},
+    "liste_des_programmes_ou_produits": {"requete": "{raison_sociale} pipeline programs products", "nombre": 2}
   },
-  "formats_lus": ["text/", "application/xhtml", "application/xml"]
+  "_formats_lus": "Un PDF se garde brut et se lit par la base de connaissance (lecteur 1.3.0) : mesuré le 2026-12-12, les présentations de NVDA et RVMD et le tableau des programmes de RVMD sont des PDF que le moteur trouve et qui se téléchargent en direct.",
+  "formats_lus": ["text/", "application/xhtml", "application/xml", "application/pdf"],
+  "_texte_du_moteur": "Une page d'un lieu de la fiche qui refuse la lecture directe (le site investisseurs de NVDA et de RVMD répond 403, mesuré le 2026-12-12) : son texte est demandé au moteur, en entier, seulement si les originaux ne suffisent pas ; il est rangé en texte brut, avec la mention.",
+  "caracteres_texte_entier": 400000,
+  "mention_texte_du_moteur": "Texte de la page rendu par le moteur de recherche : la page refuse la lecture directe, l'original n'a pas été obtenu."
 }

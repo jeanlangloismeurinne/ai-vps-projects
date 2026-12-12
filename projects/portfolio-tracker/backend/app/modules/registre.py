@@ -112,8 +112,8 @@ MODULES: tuple[Module, ...] = (
         # `carte_` écarté (2026-12-12) : il percute la « carte » de l'ancienne collecte.
         prefixe_tables="profits_",
         # M3 : la recherche en contexte et la citation vérifiée ; M4 : les segments publiés ; le chef de
-        # dossier : la dépense et le pas (lot 3).
-        lit=("connaissance", "comptes", "chef_de_dossier"),
+        # dossier : la dépense et le pas (lot 3) ; M2 : ses demandes de documents au fil du dossier (lot 3b).
+        lit=("connaissance", "comptes", "chef_de_dossier", "recueil"),
     ),
 )
 

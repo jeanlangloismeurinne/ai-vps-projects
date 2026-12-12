@@ -243,13 +243,17 @@ def texte_de(contenu: bytes) -> str:
 
 
 def lisible(lu: Lu, formats_lus: Sequence[str]) -> str:
-    """Vide si le contenu est lisible ; sinon la raison, en clair. Un PDF (format non lu) ou une page
-    vide n'est jamais rangé comme bon."""
+    """Vide si le contenu est lisible ; sinon la raison, en clair. Une page vide n'est jamais rangée comme
+    bonne ; un PDF ne l'est que si l'adaptateur le lit (`application/pdf` dans ses formats : il est gardé brut,
+    la base de connaissance le met en lecture — M6 lot 3b, 2026-12-12)."""
     if not lu.contenu.strip():
         return "contenu vide"
     tm = (lu.type_media or "").split(";")[0].strip().lower()
     if lu.contenu[:5] == b"%PDF-" or tm == "application/pdf":
-        return "document PDF : format non lu"
+        if "application/pdf" in formats_lus and lu.contenu[:5] == b"%PDF-":
+            return ""
+        return "document PDF : format non lu" if lu.contenu[:5] == b"%PDF-" or "application/pdf" not in formats_lus \
+            else "annoncé PDF, le contenu n'en est pas un"
     if tm and not any(tm.startswith(f) for f in formats_lus):
         return f"format non lu ({tm})"
     return ""

@@ -179,6 +179,20 @@ mutations=(
 "$EV¦             \"publications\": [{\"numero\": 1,¦             \"publications\": [{\"numero\": \"<numéro>\",¦[V5] le format montre le numéro"
 # [V7] la consigne est écrite dans le code.
 "$EV¦            objet, d = await self._modele.completer(modele=ref[\"modele\"], consigne=ref[\"consigne\"],¦            objet, d = await self._modele.completer(modele=ref[\"modele\"], consigne=\"Vous évaluez une source.\",¦[V7] la consigne et le modèle sont ceux du référentiel"
+# [X6] une page refusée d'un lieu de la fiche est traitée comme un aperçu d'article payant.
+"$WEB¦                    and E.domaine(r.adresse) in hotes_de_la_fiche):¦                    and False):¦[X6] l'original d'abord"
+# [X6] le moteur est payé pour la page refusée même quand les originaux suffisent.
+"$WEB¦        manque = regle[\"nombre\"] - len(t.trouves)¦        manque = regle[\"nombre\"]¦[X6] les originaux suffisent"
+# [X6] le texte est demandé coupé, comme une publication qu'un modèle juge.
+"$WEB¦caracteres=int(_ref()[\"caracteres_texte_entier\"])¦caracteres=None¦[X6] le texte est demandé en entier"
+# [X6] Exa ignore le plafond demandé.
+"$X¦        plafond = int(caracteres if caracteres is not None else _ref()[\"caracteres_par_page\"])¦        plafond = int(_ref()[\"caracteres_par_page\"])¦[X6] le texte est demandé en entier"
+# [X6] le texte du moteur est rangé sans sa mention.
+"$WEB¦                                            mention=_ref()[\"mention_texte_du_moteur\"]),¦                                            mention=prov.mention),¦[X6] le texte du moteur est rangé"
+# [X6] la dépense du texte du moteur n'est pas comptée.
+"$WEB¦        t.depense = t.depense.plus(depense)¦        pass¦[X6] le texte du moteur est payé"
+# [X6] l'échec du moteur ne se nomme plus.
+"$WEB¦                notes.append(f\"injoignable {r.adresse} : refusée en direct, le moteur n'en rend pas le texte\")¦                pass¦[X6] rien d'autre"
 )
 source "$(dirname "$0")/_negatif.sh"
 run_mutations

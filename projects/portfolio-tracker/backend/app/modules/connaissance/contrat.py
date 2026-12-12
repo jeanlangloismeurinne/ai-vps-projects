@@ -65,6 +65,12 @@ class Lecture:
     publie_le: str
     faits_au: str
     lue_le: str
+    # Un PDF : le numéro (à partir de 1) de la première ligne de chaque page qui a du texte, avec son numéro
+    # de page — une pièce se situe par sa page (lecteur 1.3.0). Vide pour tout autre document.
+    pages: tuple[tuple[int, int], ...] = ()
+
+    def __post_init__(self) -> None:   # relue en JSON, une paire revient en liste : la même lecture, la même forme
+        object.__setattr__(self, "pages", tuple((int(p), int(l)) for p, l in self.pages))
 
 
 @dataclass(frozen=True)

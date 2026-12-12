@@ -540,10 +540,18 @@ EXPECT = {
 }
 
 
+# Les lectures réelles ont été copiées de la production sous le lecteur 1.2.0. Le lecteur 1.3.0 (M6 lot 3b) n'a
+# changé que la lecture des PDF : les lignes d'un document HTML ou texte sont les mêmes. Elles valent donc lecture
+# courante ; une copie faite sous une autre version échoue ici, nommée, au lieu de passer pour courante.
+MEMES_LIGNES_HTML = {"1.2.0", "1.3.0"}
+
+
 async def _reel(em):
     d = K.DepotMemoire()
     for x in REELLES:
-        await d.ranger_lecture(x["lecture"], x["lignes"])
+        if x["lecture"]["lecteur"] not in MEMES_LIGNES_HTML or REF_M3_LECTEUR not in MEMES_LIGNES_HTML:
+            raise RuntimeError(f"lecture réelle du lecteur {x['lecture']['lecteur']} : à recopier sous {REF_M3_LECTEUR}")
+        await d.ranger_lecture({**x["lecture"], "lecteur": REF_M3_LECTEUR}, x["lignes"])
     m = Simule(EXPECT.get(em, {}))
     lu = await F.lire_textes(d, emetteur=em, modele=m, le=LE)
     return lu, m

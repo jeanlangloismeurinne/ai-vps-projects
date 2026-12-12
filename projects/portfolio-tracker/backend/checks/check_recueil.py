@@ -20,7 +20,8 @@ qu'elle prouve, et `negatif_recueil.sh` prouve que chacune vire au rouge.
   [B9]  la dépense est déclarée au chef de dossier : web et évaluateur ; registre et site à 0
   [B10] la fiche se complète depuis le registre ; votre correction tient ; les lieux ne sont
         jamais touchés ; un homonyme n'est jamais tranché (acte attendu)
-  [B11] dans le doute, indisponible : PDF, page vide, registre en erreur deux fois
+  [B11] dans le doute, indisponible : format non lu, page vide, registre en erreur deux fois
+  [B13] un PDF se garde brut (lu par M3, lecteur 1.3.0) ; annoncé PDF sans l'être : illisible, nommé
   [B12] (M4, lot 2) les données détaillées d'un rapport : l'instance et les fichiers qui portent les
         arbres de calcul (fichier de calcul OU schéma qui les embarque), lus dans l'index du dépôt, rangés
         bruts comme parties du dépôt ; un amendement sans données détaillées est passé, pas une panne ;
@@ -177,11 +178,13 @@ def monde() -> dict[str, list[AD.Lu] | AD.Lu]:
         ("GRAPHIC", "logo.jpg", b"begin 644 logo.jpg"))
     # La société sans registre : son site et le web.
     p["https://ir.fictive-privee.example"] = html(
-        '<a href="/ar2025.pdf">Annual Report 2025</a>'
+        '<a href="/ar2025.doc">Annual Report 2025</a>'
         '<a href="/news/q3.html">Press release: third quarter</a>'
         '<a href="https://ir.partenaire-cote.example/">Our partner</a>'
         '<a href="/pres.html">Investor presentation</a>')
-    p["https://ir.fictive-privee.example/ar2025.pdf"] = AD.Lu(200, b"%PDF-1.7 ...", "application/pdf")
+    # Un format que la collecte ne range pas (document Word) : la raison est nommée, la collecte passe au web.
+    # (Jusqu'au 2026-12-12, c'était un PDF ; un PDF se garde désormais brut, lu par M3 — M6 lot 3b.)
+    p["https://ir.fictive-privee.example/ar2025.doc"] = AD.Lu(200, b"\xd0\xcf\x11\xe0 Word ...", "application/msword")
     p["https://ir.fictive-privee.example/news/q3.html"] = html("communiqué du troisième trimestre")
     p["https://ir.fictive-privee.example/pres.html"] = html("")
     p["https://fictive-privee.example"] = html("accueil")
@@ -816,11 +819,33 @@ def main() -> int:
     pdf_rep = rendus["derniers_comptes_annuels"]
     essais_site = [m for a, m in pdf_rep.essais if a == "site_emetteur"]
     b.check(pdf_rep.documents and pdf_rep.documents[0].provenance.adaptateur == "web"
-            and any(m.startswith("illisible") and "PDF" in m for m in essais_site),
-            "[B11] un PDF n'est pas lu : la raison est nommée et gardée, la collecte passe au web",
+            and any(m.startswith("illisible") and "application/msword" in m for m in essais_site),
+            "[B11] un format non lu : la raison est nommée et gardée, la collecte passe au web",
             f"{pdf_rep.essais}")
-    b.check(not any(d.type_media == "application/pdf" for r in rendus.values() for d in r.documents),
-            "[B11] aucun PDF rangé")
+    b.check(not any(d.type_media == "application/msword" for r in rendus.values() for d in r.documents),
+            "[B11] aucun document d'un format non lu rangé")
+
+    # [B13] un PDF se garde brut (M6 lot 3b, 2026-12-12) : la base de connaissance le lit ; un contenu annoncé PDF qui
+    # n'en est pas un est illisible, nommé.
+    vrai_pdf = (BACKEND / "checks" / "fixtures" / "connaissance" / "programmes_rvmd_2026-11.pdf").read_bytes()
+
+    async def s_pdf(contenu):
+        ed, rd = E.DepotMemoire(), R.DepotMemoire()
+        await fiches(ed)
+        p = {"https://ir.fictive-privee.example": html('<a href="/pipeline.pdf">Our pipeline</a>'),
+             "https://ir.fictive-privee.example/pipeline.pdf": AD.Lu(200, contenu, "application/pdf")}
+        rep = await R.collecter(R.Demande("liste_des_programmes_ou_produits", "FICTIVE-PRIVEE"), depot=rd,
+                                emetteurs_depot=ed, outils=Outils(Transport(p)), le=JOUR)
+        brut = await R.lire_contenu(rd, rep.documents[0].empreinte) if rep.documents else b""
+        return rep, brut
+    rep, brut = run(s_pdf(vrai_pdf), n=2)
+    b.check(rep.documents and rep.documents[0].type_media == "application/pdf" and brut == vrai_pdf
+            and rep.documents[0].provenance.adaptateur == "site_emetteur",
+            "[B13] un PDF du site (tableau des programmes) est rangé brut, octet pour octet", f"{rep}")
+    rep, _ = run(s_pdf(b"<html>Access Denied</html>"), n=2)
+    b.check(not rep.documents and rep.indisponibilite is not None and rep.indisponibilite.raison == "illisible"
+            and any("n'en est pas un" in m for _, m in rep.essais),
+            "[B13] un contenu annoncé PDF qui n'en est pas un : illisible, nommé, jamais rangé", f"{rep}")
 
     verifier_detail(b)
     return b.summary()

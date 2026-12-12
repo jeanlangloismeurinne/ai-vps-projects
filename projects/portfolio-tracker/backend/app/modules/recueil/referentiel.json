@@ -1,5 +1,5 @@
 {
-  "version": "1.2.0",
+  "version": "1.3.0",
   "genres": {
     "derniers_comptes_annuels": {
       "libelle": "Les derniers comptes annuels audités publiés par la société.",
@@ -40,6 +40,11 @@
       "libelle": "Les données détaillées des seuls rapports annuels publiés depuis une date (mêmes fichiers que les rapports périodiques) : ce qu'on demande pour remonter aux exercices antérieurs sans reprendre chaque trimestre (M4, demandes au fil du dossier).",
       "nature": "mesure",
       "etendue": "depuis"
+    },
+    "liste_des_programmes_ou_produits": {
+      "libelle": "La liste que la société publie de ses programmes en développement ou de ses produits (tableau des programmes, gamme), la plus récente : ce qu'on demande pour dresser la carte des sources de profit (M6).",
+      "nature": "interpretation",
+      "etendue": "dernier"
     },
     "page_web": {
       "libelle": "Une page précise, à l'adresse donnée par la demande.",

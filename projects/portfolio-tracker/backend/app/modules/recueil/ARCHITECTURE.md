@@ -86,6 +86,13 @@ modèle le juge, et s'il le déclare aperçu, la recherche n'est pas repayée. M
   `donnees_detaillees_des_rapports_annuels` (les seuls rapports annuels, pour remonter aux exercices
   antérieurs sans reprendre chaque trimestre). Preuve : `check_comptes_dossier.py` [P] [B].
 
+**Ce que M6 a ajouté (lot 3b, 2026-12-12 ; référentiel 1.3.0, `site.json`/`web.json` 1.1.0 ; conv. #150)** : le genre
+`liste_des_programmes_ou_produits` (étendue « dernier ») ; un **PDF se garde brut** quand l'adaptateur le lit (site,
+web), lu ensuite par M3 — un contenu annoncé PDF qui n'en est pas un est illisible, nommé (`[B13]`) ; une page d'un
+**lieu de la fiche qui refuse la lecture** n'est pas un aperçu : son texte est demandé au moteur **en entier**
+(`caracteres_texte_entier`), seulement si les originaux ne suffisent pas, rangé en texte brut avec sa mention
+(`[X6]`, `exa.contenus(caracteres=…)`). Mesuré le 2026-12-12 : les PDF de NVDA et RVMD se téléchargent en direct.
+
 ## Invariant → assert garant
 
 Contrôle : `checks/check_recueil.py` (société fictive) ; test négatif : `checks/negatif_recueil.sh`

@@ -1,5 +1,5 @@
 {
-  "version": "1.3.0",
+  "version": "1.4.0",
   "_note": "Paramètres de la carte des sources de profit (M6). Dossier : roadmap/V3/M6-carte-sources-profit.md. Le vocabulaire des expressions est celui des documents (anglais des dépôts) ; un kit de spécialité pourra en ajouter.",
   "_modele": "Arbitrage de l'utilisateur du 2026-12-12 (référentiel 1.2.0) : les trois lectures — relevé, classement, relecteur — tournent sur le meilleur DeepSeek Flash du catalogue DeepInfra (V4.1-Flash-1017, vérifié au catalogue le même jour), V4-Pro n'est plus utilisé, pour ménager le budget. L'indépendance du relecteur tient à ce qu'il voit (la carte et ses pièces seulement), pas à son modèle. Gardé par check_carte [G11].",
   "lecture": {
@@ -55,8 +55,15 @@
     "consigne": "Vous êtes directeur de la recherche d'un fonds. On vous montre la carte des sources de revenus d'une société cotée préparée par un analyste : chaque ligne (élément × marché visé, statut, traitement dans le modèle, segments publiés) avec les phrases des documents qui la fondent, puis les phrases où la société énumère ce qu'elle vend ou prépare. Relisez la carte contre ces phrases seulement et relevez ses erreurs : oubli (un produit, une molécule, un métier ou un accord que les phrases présentent comme source de revenus et qu'aucune ligne ne porte — donnez le nom tel qu'écrit) ; marche_non_soutenu (le marché d'une ligne que ses phrases n'écrivent pas) ; double_compte (la même source de revenus portée par deux lignes propres — donnez l'une des deux) ; classement (un traitement contraire aux règles : génération suivante non rattachée au produit qu'elle remplace, ligne propre sans marché à estimer, rattachement à une ligne qui ne la porte pas). Pour chaque erreur : la ligne visée (L1…, null pour un oubli), le nom pour un oubli, un motif en une phrase. Ne relevez rien que les phrases ne permettent d'établir ; une carte juste n'a aucune remarque. Répondez en JSON : {\"remarques\": [{\"nature\": \"oubli\", \"ligne\": null, \"nom\": \"...\", \"motif\": \"...\"}]}."
   },
   "_dossier": "Lot 3 (2026-12-12, référentiel 1.3.0) : la carte dans le dossier. La carte n'est relevée qu'une fois le tri des filtres fait (le gérant a vu les filtres avant la dépense) ; une carte relevée est relue par le relecteur indépendant dans la même étape et rangée avec sa dépense. Votre validation (question 3 → a) porte sur la carte ET les débats, en un lot : signée, motivée (au moins motif_min caractères), sur la carte que vous avez vue ; les débats retenus sont entre debats_min et le plafond du classement (debats_max), chacun nommant au moins une ligne de la carte.",
+  "_demandes": "Lot 3b (2026-12-12, référentiel 1.4.0 ; question 4 → a) : ce que la carte demande à la collecte, au fil de son pas — la présentation aux investisseurs publiée depuis la clôture des derniers comptes, et la liste des programmes ou des produits que la société publie (la source d'origine d'abord : registre, site de la société, le web seulement à défaut, #133). La carte n'est relevée qu'une fois ces demandes réglées (rendues ou indisponibles, nommées) et leurs documents mis en lecture : sinon elle serait relevée deux fois, payée deux fois. Une demande indisponible est une réserve du pas, pas un arrêt.",
   "dossier": {
     "motif_min": 10,
-    "debats_min": 1
+    "debats_min": 1,
+    "demandes": [
+      {"genre": "presentation_aux_investisseurs", "depuis": "cloture",
+       "motif": "la présentation la plus récente énumère les métiers, les produits et les programmes que la société met en avant"},
+      {"genre": "liste_des_programmes_ou_produits", "depuis": "",
+       "motif": "la liste des programmes ou des produits que la société publie : souvent la seule liste à jour"}
+    ]
   }
 }

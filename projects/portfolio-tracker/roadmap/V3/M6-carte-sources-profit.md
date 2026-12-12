@@ -1,6 +1,6 @@
 ---
 id: m6-carte-sources-profit
-status: OUVERT le 2026-12-12 — tri et acceptation écrits AVANT la construction ; questions §4 tranchées le même jour (1a, 2a, 3a avec cible d'autonomie, 4a avec budget 1 $) ; lots 1, 2 et 3a construits hors ligne le 2026-12-12
+status: OUVERT le 2026-12-12 — tri et acceptation écrits AVANT la construction ; questions §4 tranchées le même jour (1a, 2a, 3a avec cible d'autonomie, 4a avec budget 1 $) ; lots 1, 2, 3a et 3b construits hors ligne le 2026-12-12
 created: 2026-12-12
 project: portfolio-tracker
 role: >
@@ -224,7 +224,21 @@ La charte dit qu'un module qui produit du sens est relu par un humain tant que s
      l'acte se donne par le geste générique ; la société fictive de la carte est partagée (`checks/_carte_fictive.py`).
      **Pas déployé** (voir `app/modules/carte/ARCHITECTURE.md` : sans modèle donné au déclencheur, les vrais
      dossiers noteraient une panne à chaque passage).
-   - **3b** — demande de documents à M2 (présentation aux investisseurs, page des programmes ou des produits), B6.
+   - **3b — construit le 2026-12-12** (contrat de la carte 1.3.0, référentiel 1.4.0 ; collecte 1.3.0 ; lecteur de M3
+     1.3.0 ; conv. #150). **Constat qui a élargi le lot** (sonde gratuite puis payante, 0,028 $) : les sites
+     investisseurs de NVDA et RVMD refusent la lecture directe (403), la page des programmes de RVMD est composée par
+     script, et les présentations comme le tableau des programmes sont des **PDF** — que le système ne lisait pas.
+     **Arbitrage de l'utilisateur (2026-12-12)** : « lire nous-mêmes » — le PDF gardé brut et lu par M3, page gardée ;
+     le moteur trouve l'adresse du fichier, qu'on télécharge en direct (mesuré : ça marche pour les deux) ; une page
+     d'un lieu de la fiche qui refuse : texte du moteur, en entier, après les originaux, mention « original non
+     obtenu » ; jamais de déguisement en navigateur. Construit : genre `liste_des_programmes_ou_produits` ; la carte
+     demande la présentation depuis la clôture et cette liste, n'est relevée qu'une fois ses demandes réglées et
+     leurs documents lus ; le pas lance, suit, relance, déclare le web une fois, nomme l'introuvable en réserve ; le
+     suivi de l'évaluation des sources (B6) passe après la carte pour que le jugement des sources qu'elle rencontre
+     soit déclaré. Preuves : `check_connaissance` 63/0 (négatif 43/43), `check_recueil` 70/0 (53/53),
+     `check_recueil_evaluateur` 109/0 (87/87), `check_carte_dossier` 54/0 (50/50), `negatif_etude` 33/33. **G9 en
+     réel** (une évaluation rangée au journal des sources) se constate au lot 4. Pas déployé (image reconstruite
+     avec `pypdf`, conteneur de production inchangé).
    - **3c** — l'écran (carte, relecture, débats, validation, lignes surlignées, valeur de la source) et sa route.
 4. **Passage réel** NVDA, RVMD (puis SpaceX) : crédit vérifié, deux passages, lecture **en texte** de chaque carte
    contre ses pièces avant toute conclusion ; G12 contre l'ancien système ; étalons relus par vous. Payant (≤ 1 $, arbitrage du 2026-12-12).

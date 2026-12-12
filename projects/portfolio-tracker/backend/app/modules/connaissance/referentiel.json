@@ -2,10 +2,13 @@
   "version": "1.0.0",
   "_lecteur": "La version du lecteur fait partie de l'identité d'une lecture : un lecteur amélioré produit une lecture NOUVELLE, à côté ; les pièces déjà citées gardent la leur (K2). Toute modification de la façon de lire (blocs, éléments muets, cellules, décodage) monte cette version.",
   "lecteur": {
-    "version": "1.2.0",
+    "version": "1.3.0",
     "formats_html": ["text/html", "application/xhtml+xml"],
     "formats_texte": ["text/plain"],
     "formats_sans_objet": ["application/json", "application/xml", "text/xml"],
+    "_pdf": "Un PDF (présentation aux investisseurs, tableau des programmes : M6 lot 3b, 2026-12-12 ; lecteur 1.3.0) se lit page après page, une ligne par ligne de texte que la bibliothèque extrait ; le numéro de la première ligne de chaque page est gardé avec la lecture (une pièce se situe par sa page). La bibliothèque fait partie de la façon de lire : une autre version que celle-ci rend la lecture impossible, nommée, jamais des lignes différentes sous le même numéro de lecteur (K2).",
+    "formats_pdf": ["application/pdf"],
+    "pdf": {"bibliotheque": "pypdf", "version_bibliotheque": "7.3.1"},
     "blocs": ["p", "div", "br", "li", "tr", "h1", "h2", "h3", "h4", "h5", "h6", "section", "article",
               "table", "header", "footer", "blockquote", "pre", "hr", "dt", "dd", "ul", "ol", "title"],
     "muets": ["script", "style", "head", "noscript", "template", "ix:header", "svg"],
@@ -19,6 +22,7 @@
   "raisons": {
     "vide": "Le document ne contient aucun texte lisible : aucune pièce ne peut en être tirée.",
     "format_non_lu": "Le document est dans un format que le lecteur ne sait pas lire : aucune pièce ne peut en être tirée.",
+    "pdf_sans_texte": "Le PDF ne contient aucun texte que la bibliothèque sache extraire (pages en image) : aucune pièce ne peut en être tirée.",
     "sans_objet": "Données structurées : elles ne se lisent pas en lignes de texte ; le module qui les comprend (les comptes) les lit lui-même."
   },
   "recherche": {
