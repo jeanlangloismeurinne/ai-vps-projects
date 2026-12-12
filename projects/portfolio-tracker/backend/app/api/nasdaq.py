@@ -6,7 +6,7 @@
   GET  /nasdaq/history/{t}     historique quotidien des deux indicateurs d'un titre
   GET  /nasdaq/series/{t}      idem pour un titre sur 1y / 5y / max (fiche)
   GET  /nasdaq/watchlist       titres suivis (cartes de l'accueil) ; PUT/DELETE /watchlist/{t}
-  GET  /nasdaq/search?q=       recherche parmi les titres publiés
+  GET  /nasdaq/search?q=       recherche par nom ou symbole, Nasdaq publié et CAC 40 (champ `market`)
   GET  /nasdaq/proba/{t}       courbe de probabilité de nouveau plus haut à 12 mois (point par point, passé seul)
   GET  /nasdaq/proba-calib     qualité du modèle mesurée hors échantillon
   GET  /nasdaq/series          ancienneté et multiple de chaque titre aux ~260 dernières séances (reconstitués des cours)
@@ -181,7 +181,9 @@ async def watchlist() -> dict:
 async def watchlist_add(ticker: str) -> None:
     t = _tk(ticker)
     async with get_db_session() as conn:
-        if t not in await _published(conn, [t]):
+        # Une entreprise suivie est soit publiée au suivi du Nasdaq, soit présente à la valeur (CAC 40 compris).
+        if t not in await _published(conn, [t]) and not await conn.fetchval(
+                "SELECT 1 FROM nasdaq_valeur_series WHERE ticker = $1", t):
             raise HTTPException(status_code=404, detail=f"Titre `{ticker}` absent du suivi.")
         await conn.execute("INSERT INTO nasdaq_watchlist (ticker) VALUES ($1) ON CONFLICT DO NOTHING", t)
 
@@ -202,10 +204,16 @@ async def search(q: str = "", limit: int = 8) -> list[dict]:
             "SELECT run_date FROM nasdaq_runs WHERE status='ok' ORDER BY run_date DESC, id DESC LIMIT 1")
         if not run_date:
             return []
+        # Les deux marchés dans une seule liste : le Nasdaq par l'instantané publié, le CAC 40 par la table de valeur
+        # (son nom vit dans le payload). Un symbole qui commence par la saisie passe devant un nom qui la contient.
         rows = await conn.fetch(
-            """SELECT ticker, name, market_cap FROM nasdaq_indicators
-               WHERE run_date = $1 AND (ticker ILIKE $2 OR name ILIKE $3)
-               ORDER BY (ticker ILIKE $2) DESC, market_cap DESC NULLS LAST LIMIT $4""",
+            """SELECT ticker, name, market_cap, market FROM (
+                   SELECT ticker, name, market_cap, 'nasdaq' AS market FROM nasdaq_indicators WHERE run_date = $1
+                   UNION ALL
+                   SELECT ticker, payload->>'name', NULL, 'cac40' FROM nasdaq_valeur_series
+                   WHERE payload->>'market' = 'cac40') u
+               WHERE ticker ILIKE $2 OR name ILIKE $3
+               ORDER BY (ticker ILIKE $2) DESC, market_cap DESC NULLS LAST, name LIMIT $4""",
             run_date, q + "%", "%" + q + "%", min(max(limit, 1), 20))
     return [dict(r) for r in rows]
 
