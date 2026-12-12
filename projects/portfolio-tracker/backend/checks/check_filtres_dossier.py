@@ -1,5 +1,5 @@
 """Contrôle de M5, lot 3 — les filtres dans le dossier (acceptation F7, F9 et F11 en partie,
-`roadmap/V3/M5-filtres.md`). Société fictive et fixtures réelles, sans base, sans réseau, sans dépense (le
+`roadmap/archive/V3-M5-filtres.md`). Société fictive et fixtures réelles, sans base, sans réseau, sans dépense (le
 modèle est simulé). Rougi par `negatif_filtres_dossier.sh`.
 
   [D]  les demandes des filtres : les annonces importantes depuis la clôture de M4, la dernière convocation ;

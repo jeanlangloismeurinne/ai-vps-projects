@@ -1,6 +1,6 @@
 ---
 id: m5-filtres
-status: OUVERT le 2026-12-06 — tri et acceptation écrits AVANT la construction ; quatre questions TRANCHÉES le même jour (1a, 2b, 3a, 4a)
+status: ACCEPTÉ le 2026-12-12 par l'utilisateur (F1-F12 tenus ; seuils de la dette et niveaux des natures lues confirmés tels que construits ; interrupteur relire_dossier_termine coupé en développement, à allumer en production) — archivé
 created: 2026-12-06
 project: portfolio-tracker
 role: >
@@ -163,7 +163,7 @@ ce qui fixe les questions 1 et 3.
 | 1 | Contrat 1.0.0, référentiel (seuils, exclusions), autonomie, dette, hors compétence, calculés sur les comptes de M4 ; société fictive | F1, F2, F4, F6 (hors réel) | **construit hors ligne le 2026-12-06** : `check_filtres.py` 71 ok (fictif + fixtures réelles NVDA, RVMD, SpaceX copiées des versions classées en production, JPM), `negatif_filtres.sh` 31/31 ; charte 34 ok |
 | 2 | Lecture des textes (si question 1 a) : passages candidats par la recherche de M3, choix et qualification par un modèle simulé dans les contrôles, citation vérifiée par M3 ; clauses, qui décide, prévision de la direction | F3 (fictif), F5 | **construit hors ligne le 2026-12-06** : `check_filtres_lecture.py` 61 ok (fictif + lectures réelles NVDA, RVMD, SpaceX copiées de la production), `negatif_filtres_lecture.sh` 25/25 ; lot 1 : 73 ok, 30/30 |
 | 3 | Pas du chef de dossier, geste du gérant, attente avant la première dépense (selon question 2), versions et rangement en base (migration 067, préfixe `filtres_`) ; **besoins de collecte des filtres** (document de convocation, annonces importantes — constaté au lot 2) | F7, F9 | **3a construit hors ligne le 2026-12-11** (en mémoire : `check_filtres_dossier.py`, `negatif_filtres_dossier.sh`) ; **3b écrit** (migration 067, `depot_base.py`, `check_filtres_persist.py`) — à éprouver sur base jetable, puis appliquer |
-| 4 | Écran, passage réel NVDA, RVMD, SpaceX, contrôle par l'ancien système, dépense mesurée | F3, F8, F10, F11, F12 | **commencé le 2026-12-11** : 067 appliquée, lecteur réel branché, route + écran F10 déployés ; restent passage réel, F8, F11, lecture de l'écran |
+| 4 | Écran, passage réel NVDA, RVMD, SpaceX, contrôle par l'ancien système, dépense mesurée | F3, F8, F10, F11, F12 | **fait le 2026-12-11** : 067 appliquée, lecteur réel branché, route + écran F10 déployés, passage réel, F8, F11, écran lu par l'utilisateur ; relecture d'acceptation (paramètres 1.3.0) |
 
 **Constaté en construisant le lot 1 (2026-12-06)** :
 - **RVMD réel, sans lecture** : 30 mois sur le constaté, mais **à surveiller** pour l'accélération (+58 % :
@@ -280,3 +280,18 @@ ce qui fixe les questions 1 et 3.
   « continuer » de l'utilisateur sur RVMD porte sur la version précédente : l'écran le dit (F9).
 - **Reste** : coupé, l'interrupteur laisse une version se reclasser sous des paramètres neufs sur une lecture
   faite par la méthode précédente (dit au référentiel de l'étude) ; à allumer pour de bon en production.
+
+## Acceptation (2026-12-12, utilisateur)
+
+**M5 accepté.** F1-F12 tenus (preuves : « Constaté » ci-dessus, lots 1 à 4 ; suite au commit `e775bc6`, seul rouge
+connu `check_signature_modele_persist`). Arbitrages rendus à l'acceptation :
+- **Seuils de la dette confirmés tels que construits** (lot 1) : alerte quand la part à un an dépasse les
+  liquidités ; à surveiller quand la société est endettée en net et consomme du cash, ou quand la dette nette
+  dépasse 3 années de flux disponible. Paramètres 1.3.0 inchangés (seuls les commentaires du référentiel disent
+  l'arbitrage).
+- **Niveaux attachés aux natures lues confirmés tels que construits** (lot 2).
+- Interrupteur `relire_dossier_termine` : coupé en développement, **à allumer en production** (arbitrage du
+  2026-12-11) — reporté dans la reprise.
+
+Rien de l'ancien code à supprimer : les questions `qf_4`, `qf_7`, `qf_8`, `ma_6` ont encore leur lecteur dans
+l'ancien enchaînement (tri, § 1).

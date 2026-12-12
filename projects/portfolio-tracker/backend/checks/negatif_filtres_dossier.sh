@@ -1,6 +1,6 @@
 #!/usr/bin/env bash
 # TEST NÉGATIF de `check_filtres_dossier.py` — les filtres dans le dossier (M5, lot 3 : demandes au fil du
-# dossier, lecture faite une fois et déclarée une fois, versions, geste du gérant ; `roadmap/V3/M5-filtres.md`
+# dossier, lecture faite une fois et déclarée une fois, versions, geste du gérant ; `roadmap/archive/V3-M5-filtres.md`
 # F7, F9, F11). Chaque mutation exige exit≠0 + FAIL sur l'assert NOMMÉ + bilan atteint (harnais `_negatif.sh`).
 #   bash checks/negatif_filtres_dossier.sh
 set -u

@@ -2,7 +2,7 @@
 id: reprise-cartes-provenance
 status: prompt-de-reprise
 created: 2026-08-19
-updated: 2026-12-11 (M5 lot 4 fait : passage réel, F8, lecture 1.3.0, relecture des dossiers terminés ; prochain : acceptation de M5) — historique des mises à jour : `git log` de ce fichier
+updated: 2026-12-12 (M5 ACCEPTÉ ; prochain : ouverture de M6) — historique des mises à jour : `git log` de ce fichier
 project: portfolio-tracker
 role: >
   Prompt de reprise du chantier V3. Ne porte que l'ÉTAT, le PROCHAIN PAS et les pointeurs. Récit →
@@ -18,38 +18,25 @@ role: >
 
 ## ➜ Prochain pas
 
-**M3 ACCEPTÉ le 2026-11-28** (utilisateur) : **l'affichage de pièces RÉELLES à l'écran (K12, K14) reste
-À FAIRE**, ligne d'acceptation du premier module qui cite (M6, ou le lot de ressaisie de M4 s'il vient
-avant) ; dossier archivé : `roadmap/archive/V3-M3-base-connaissance.md`.
+**M5 « Filtres » ACCEPTÉ le 2026-12-12** (utilisateur) : F1-F12 tenus en réel sur NVDA, RVMD, SpaceX ; seuils de la
+dette et niveaux des natures lues **confirmés tels que construits** ; dossier archivé :
+`roadmap/archive/V3-M5-filtres.md` (§ « Acceptation »). **Prochain pas : ouvrir M6 « Carte des sources de profit »**
+— tri de l'ancien code puis acceptation écrite AVANT la construction (charte 6 et 7), en reprenant
+`07-avant-comite.md` § « À l'ouverture de M6 » (B6 réelle ; K12/K14 restants) et les orientations ci-dessous.
+**Première mesure payante** du plan : vérifier le crédit DeepInfra par un appel minimal avant.
 
-**M2 ACCEPTÉ le 2026-11-28** (utilisateur) ; l'évaluation réelle d'une source (B6, payante) est une
-ligne d'acceptation de M6 (`07-avant-comite.md` § « À l'ouverture de M6 ») ; dossier archivé :
-`roadmap/archive/V3-M2-collecte-sources.md`.
+**M3 ACCEPTÉ le 2026-11-28** (utilisateur) : pièces réelles à l'écran **en partie soldées par M5** (extrait, lignes,
+date, période) ; **restent** les lignes surlignées dans le document et ce que vaut la source — M6 ; dossier archivé :
+`roadmap/archive/V3-M3-base-connaissance.md`.
 
 **M4 « Comptes et segments » ACCEPTÉ le 2026-12-05** (utilisateur) : C1-C12 tenus, passage réel NVDA, RVMD,
 SpaceX au contrat 2.5.1 ; **relecture humaine des comptes laissée débrayée** (« sans arrêt de validation
 humain ») ; option C reportée avec déclencheur (plan 07) ; rien de l'ancien code à supprimer (tout a encore un
 lecteur dans l'ancien enchaînement) ; dossier archivé : `roadmap/archive/V3-M4-comptes-segments.md`.
 
-**M5 « Filtres » OUVERT le 2026-12-06** (plan, acceptation F1-F12, questions tranchées 1a/2b/3a/4a :
-`roadmap/V3/M5-filtres.md`). **Lots 1 et 2 construits hors ligne le 2026-12-06** (autonomie, dette, hors
-compétence ; lecture des textes, modèle simulé). **Lot 3 construit hors ligne le 2026-12-11** : les filtres
-demandent au fil de leur pas la dernière convocation et les annonces importantes depuis la clôture de M4 ; la
-lecture se fait une fois, les pièces arrivées, rangée avec sa dépense et déclarée une fois au chef de dossier ;
-versions classées quand elles changent (F9) ; geste du gérant « continuer / arrêter » (un dossier arrêté n'est
-plus passé, F7) ; `check_filtres_dossier.py` + `negatif_filtres_dossier.sh` 23/23 ; **migration 067 écrite et
-éprouvée sur base jetable** puis **APPLIQUÉE en production le 2026-12-11** (`check_filtres_persist` 95 ok sur la vraie base).
-**Lot 4 commencé le 2026-12-11** : modèle réel de M2 (`recueil.modele_reel`) donné au déclencheur comme lecteur des
-filtres ; route `/v2/emetteurs/{e}/filtres` (+ geste) ; écran F10 (`FiltresEmetteur.js`) ; backend ET frontend
-déployés (frontend reconstruit à 20:15 après l'OOM du VPS qui avait tué le premier build).
-**Lot 4 fait le 2026-12-11** : passage réel NVDA/RVMD/SpaceX (F3, F11, F12 tenus ; écran F10 lu par l'utilisateur) ;
-F8 a trouvé la prévision de RVMD en base mais non lue → lecture par proximité, « guidance », la plus récente fait
-foi (paramètres 1.3.0) ; un dossier terminé se relit quand la méthode ou les documents changent (interrupteur
-`relire_dossier_termine`, **coupé en développement** sur arbitrage de l'utilisateur, à allumer en production ;
-geste `CD.rouvrir`) ; relecture d'acceptation faite : RVMD 19,9 mois sur la prévision (2,2 Md$). Détail :
-`M5-filtres.md`, « Constaté au passage réel du lot 4 ». **Prochain pas : acceptation de M5 par l'utilisateur**, puis
-archivage du plan et ouverture de M6. À faire confirmer :
-seuils de la dette (lot 1), niveaux attachés aux natures lues (lot 2) — `M5-filtres.md`, « Constaté ».
+M5 en bref (détail : son dossier archivé) : cinq filtres calculés sur les comptes de M4 et lus dans les documents
+(recherche par proximité, la plus récente fait foi, paramètres 1.3.0) ; geste du gérant continuer/arrêter ; versions
+classées ; migration 067 ; écran F10. RVMD autonomie 19,9 mois sur la prévision de la direction, à surveiller.
 **Ergonomie** : écrans de vérification par module seulement ; le parcours d'investissement se construit
 backend fini, décrit sur papier avant M11 (plan 07).
 
@@ -70,7 +57,7 @@ payante avant le module M6 (carte).**
 
 ## Reste ouvert (ne s'archive pas)
 
-- **À FAIRE : pièces réelles à l'écran de l'étude** (M3 accepté sans, 2026-11-28) — premier module qui cite ;
+- **À FAIRE : lignes surlignées dans le document et valeur de la source à l'écran** (reste de K12/K14 après M5) ;
   **B6 réelle** (évaluation d'une source rencontrée) — M6. Les deux : `07-avant-comite.md` § « À l'ouverture de M6 ».
 
 - L'ancien chantier « découpage » (B4g) est **clos sans suite** : ses acquis (inventaire, arbre, premier niveau
@@ -90,6 +77,9 @@ payante avant le module M6 (carte).**
   se connecte en `portfolio_user`, que le privilège seul arrête) — M5 vérifie le trigger posé ; à reporter chez M4.
 - `backend/tools/mesure_gate_capacite4.py` ne compile pas (erreur d'indentation, relevée par la garde des
   accès le 2026-11-13) : outil de l'ancien enchaînement, à supprimer ou réparer au tri de M6.
+- **Interrupteur `relire_dossier_termine` (référentiel de l'étude)** : COUPÉ en développement (arbitrage du
+  2026-12-11), **à allumer à la mise en production** ; coupé, une version des filtres peut se reclasser sous des
+  paramètres neufs sur une lecture faite par la méthode précédente.
 - Chef de dossier : rangement en base (migration 063, appliquée le 2026-11-16) ; déclencheur (module
   `etude`) et gestes à l'écran en production depuis le 2026-11-22.
 
@@ -139,7 +129,7 @@ l'exigence (plancher, nature, champs requis) · dégrader le tier d'une source s
 
 ## À lire selon le besoin
 
-`07-avant-comite.md` (LE plan : modules M0-M11) · `M5-filtres.md` (module en cours) · `M1-fiche-emetteur.md` (tri et acceptation de M1) · `EVALUATION-ARCHITECTURE-2026-11-13.md` (audit, cible en blocs, arbitrages rendus) · `roadmap/archive/V3-05-frameworks-complets.md` (ancien détail) · `03-spec-frameworks.md`
+`07-avant-comite.md` (LE plan : modules M0-M11) · `M1-fiche-emetteur.md` (tri et acceptation de M1) · `EVALUATION-ARCHITECTURE-2026-11-13.md` (audit, cible en blocs, arbitrages rendus) · `roadmap/archive/V3-05-frameworks-complets.md` (ancien détail) · `03-spec-frameworks.md`
 §1/§2/§4 (spec, tableaux des questions) · `06-regle-fraicheur.md` (fraîcheur) · `04-taxonomie-evenements.md`
 · `principe-directeur.md` · `doctrine-trois-axes.md` · `METHODE-TEST.md` · `ARCHITECTURE-CIBLE.md` + les
 `ARCHITECTURE.md` de module · `00-REPRISE-ARCHIVE.md` quand le *pourquoi* manque.

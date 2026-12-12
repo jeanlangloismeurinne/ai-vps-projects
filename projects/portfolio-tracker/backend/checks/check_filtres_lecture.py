@@ -1,6 +1,6 @@
 """Contrôle du module « Filtres » (M5), lot 2 — la lecture des textes, sans base, sans réseau, sans dépense :
 le modèle est SIMULÉ (il répond ce qu'un lecteur répondrait, ou se trompe exprès). Acceptation :
-`roadmap/V3/M5-filtres.md` §3. Rougi par `negatif_filtres_lecture.sh`.
+`roadmap/archive/V3-M5-filtres.md` §3. Rougi par `negatif_filtres_lecture.sh`.
 
   [L1]  passages candidats : les mots de l'expression dans l'ordre, à peu de mots d'écart (des qualificatifs
         s'intercalent : « expects full year 2026 GAAP operating expenses ») ; forme nominale « guidance » ; la même

@@ -1,7 +1,7 @@
 """Cœur des filtres (M5) — pur : ni base, ni réseau, ni modèle. Il lit les comptes de M4 par leur contrat,
 les paramètres du fonds dans `referentiel.json`, et ne nomme aucune ligne, aucun seuil, aucune société.
 
-Les règles (dossier `roadmap/V3/M5-filtres.md`) :
+Les règles (dossier `roadmap/archive/V3-M5-filtres.md`) :
 - autonomie : liquidités au dernier bilan / consommation retenue × 12 ; consommation retenue = la plus
   forte du constaté (− flux disponible sur la dernière période de douze mois) et de la prévision de la
   direction (#105) ; une hausse de la consommation sur un an, ou le passage de la génération à la

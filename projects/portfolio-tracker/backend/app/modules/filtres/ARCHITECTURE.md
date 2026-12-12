@@ -1,7 +1,7 @@
 # Filtres — `app/modules/filtres/`
 
 Contrat **1.2.0**, paramètres 1.3.0. Module M5 du plan `roadmap/V3/07-avant-comite.md` ; tri, questions
-tranchées (2026-12-06 : 1a, 2b, 3a, 4a) et acceptation (F1-F12) : `roadmap/V3/M5-filtres.md`. **État : lots 1
+tranchées (2026-12-06 : 1a, 2b, 3a, 4a) et acceptation (F1-F12) : `roadmap/archive/V3-M5-filtres.md`. **ACCEPTÉ le 2026-12-12** (utilisateur). **État : lots 1
 et 2 construits hors ligne le 2026-12-06** (autonomie, dette, hors compétence ; lecture des textes avec un
 modèle simulé) ; **lot 3 construit hors ligne le 2026-12-11** (le dossier : besoins de collecte, pas du chef de
 dossier, lecture faite une fois et déclarée une fois, versions, geste du gérant ; migration 067 écrite) ; **lot 4 le 2026-12-11** :
@@ -43,8 +43,8 @@ prévision à la main ET une lecture : refusé).
 - **Dette** (#104) : brute = part à un an + au-delà + autres financements portant intérêt (convention de M4) ;
   obligations locatives montrées, non comptées ; nette = brute − liquidités, **non établie** si un placement
   n'est pas relevé. Alerte : la part à un an dépasse les liquidités. À surveiller : endettée en net et consomme
-  du cash, ou dette nette au-delà de 3 années de flux disponible (choix par défaut du lot 1, à revoir avec le
-  gérant), ou capacité de remboursement non mesurable.
+  du cash, ou dette nette au-delà de 3 années de flux disponible (posés au lot 1, confirmés par le
+  gérant le 2026-12-12), ou capacité de remboursement non mesurable.
 - **Hors compétence** : famille de comptes sans grille (M4), ou spécialité exclue par le fonds (liste vide).
 - **Lecture des textes** (`lecture.py`, question 1 → a) : la recherche par les mots de M3 sort les lignes qui
   contiennent une **expression** du référentiel, ses mots **dans l'ordre**, au plus `mots_intercales_max` mots

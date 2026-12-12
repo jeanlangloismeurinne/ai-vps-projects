@@ -1,5 +1,5 @@
 """Contrôle du module « Filtres » (M5), lot 1 — société fictive et fixtures réelles, sans base, sans réseau,
-sans dépense. Acceptation : `roadmap/V3/M5-filtres.md` §3. Rougi par `negatif_filtres.sh`.
+sans dépense. Acceptation : `roadmap/archive/V3-M5-filtres.md` §3. Rougi par `negatif_filtres.sh`.
 
   [T0]  ni réseau, ni base, ni modèle dans le module ; il ne lit les autres modules que par leur contrat
   [F1]  le cœur ne nomme aucune ligne des comptes ni aucun seuil : les paramètres du fonds décident

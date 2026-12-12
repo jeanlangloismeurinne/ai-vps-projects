@@ -1,6 +1,6 @@
 #!/usr/bin/env bash
 # TEST NÉGATIF de `check_filtres.py` — au moins une mutation par garde du module des filtres (M5, lot 1 :
-# `roadmap/V3/M5-filtres.md` §3, F1-F6), chacune exigeant exit≠0 + FAIL sur l'assert NOMMÉ + bilan atteint
+# `roadmap/archive/V3-M5-filtres.md` §3, F1-F6), chacune exigeant exit≠0 + FAIL sur l'assert NOMMÉ + bilan atteint
 # (harnais `_negatif.sh`).
 #   bash checks/negatif_filtres.sh
 set -u

@@ -1,6 +1,6 @@
 #!/usr/bin/env bash
 # TEST NÉGATIF de `check_filtres_lecture.py` — au moins une mutation par garde de la lecture des textes (M5,
-# lot 2 : `roadmap/V3/M5-filtres.md` §3), chacune exigeant exit≠0 + FAIL sur l'assert NOMMÉ + bilan atteint
+# lot 2 : `roadmap/archive/V3-M5-filtres.md` §3), chacune exigeant exit≠0 + FAIL sur l'assert NOMMÉ + bilan atteint
 # (harnais `_negatif.sh`).
 #   bash checks/negatif_filtres_lecture.sh
 set -u
