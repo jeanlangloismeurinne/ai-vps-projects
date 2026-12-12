@@ -53,6 +53,21 @@ But : un chemin de pensée du nom d'une entreprise à « acheter / attendre / re
   Schéma du raisonnement dans la fiche (tiroir « Comment l'outil raisonne »), chemin du titre entouré.
   Check 71 ok, 57 mutations.
 
+- **Scénario de repli — LIVRÉ le 2026-12-12** (question de l'utilisateur sur Nvidia : la moyenne plate sur 10 ans prend la
+  croissance de fond pour du cycle ; il faudrait un socle hors cycle qui tienne compte de l'extension du marché).
+  Mesure d'abord (scratchpad `socle/socle.py`, 61 titres, 4 794 mois-titres 2019-2026) : (A) cours ÷ socle (BPA × (1 − chute
+  habituelle)) ne trie pas mieux que le PER brut ; (T) BPA ÷ tendance robuste : être au-dessus de sa tendance annonce
+  plutôt MIEUX (+4,5 % à 36 mois, c'est de l'élan) ; parmi les « pic » (x > 3, 14 titres), ceux très au-dessus de leur
+  tendance ont continué (NVDA, CDNS, MPWR), les autres ont reculé — trop peu de cas pour une règle. Plancher à multiple
+  élevé (> 25) percé : +38 % à 36 mois mais un seul épisode (AMZN, NFLX, AMD en 2022) ; plafonner le multiple à 15 aggrave
+  (on retient INTC, EBAY, CMCSA). Conclusion : rien ne bat l'existant, le cas qui compte (premier retournement de l'ère
+  IA) n'est pas dans les données. Arbitrage : afficher un scénario de repli historique, sans toucher aux calculs —
+  `valeur.bust_floor` (voir `ARCHITECTURE.md`). Pourquoi le multiple des pires jours peut être élevé : il rapporte le
+  cours à la moyenne 3 ans, en retard sur un bénéfice qui croît de 50 %/an (NVDA : 14 jusqu'en 2023, 28 aujourd'hui).
+  Check 87 ok, 69 mutations.
+- Branches Yahoo : absentes de TOUTES les séries jusqu'au rafraîchissement du 2026-12-12 au soir (relancé à la main) ;
+  76 titres sur 93 en ont une, 17 restent sans branche (non investigué). CAC 40 pas encore rafraîchi.
+
 ## Reste à faire
 
 - Bénéfice publié ou ajusté : arbitré le 2026-11-23, PUBLIÉ ; le retraitement (plus-values sur participations

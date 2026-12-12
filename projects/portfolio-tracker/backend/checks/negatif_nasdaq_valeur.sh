@@ -3,7 +3,7 @@
 #
 #   bash checks/negatif_nasdaq_valeur.sh
 #
-# SATISFIABILITÉ mesurée avant toute mutation : 71 ok / 0 FAIL (2026-12-12, zones du cycle).
+# SATISFIABILITÉ mesurée avant toute mutation : 87 ok / 0 FAIL (2026-12-12, scénario de repli).
 # ⚠️ LA MUTATION QUI COMPTE est la n°1 : elle remet le défaut du premier essai (divisions d'actions
 # ajustées APRÈS l'addition des quatre trimestres), qui allumait « plancher caduc » chez Apple et Nvidia.
 set -u
@@ -71,6 +71,18 @@ mutations=(
   "$VA¦\"check\": payload.get(\"check\"), \"industry\": payload.get(\"industry\")}¦\"check\": payload.get(\"check\")}¦la branche de la série arrive jusqu'au calcul du cycle (assemble → summary)"
   "$VA¦cycle_position(d[\"e\"], d[\"cpi\"], d.get(\"industry\"))¦cycle_position(d[\"e\"], d[\"cpi\"])¦la branche de la série arrive jusqu'au calcul du cycle (assemble → summary)"
   "$VA¦\"cycle_low\": CYCLE_LOW, \"cycle_high\": CYCLE_HIGH¦\"cycle_low\": 0.8, \"cycle_high\": 1.5¦seuils exposés au schéma = constantes du calcul (0,6 / 3 / 0,9 / 2,5 / 5ᵉ centile × 0,8)"
+  "$VA¦BUST_MIN_DROP = 0.15 ¦BUST_MIN_DROP = 0.10 ¦recul de 14 % ignoré"
+  "$VA¦BUST_LAG = 6 ¦BUST_LAG = 7 ¦creux + 7 mois : ignoré"
+  "$VA¦BUST_LAG = 6 ¦BUST_LAG = 5 ¦creux + 6 mois : retenu"
+  "$VA¦ and tri + BUST_LAG <= n:¦:¦creux suivi de moins de 6 mois : pas encore compté"
+  "$VA¦\"mult\": min(lows) / e[pki]¦\"mult\": min(lows) / e[tri]¦un retournement de −50 % détecté"
+  "$VA¦    re = [e[k] / cpi[k] if¦    re = [e[k] if¦recul RÉEL compté"
+  "$VA¦k_mid, k_lo, k_hi = float(np.median(ms)), min(ms), max(ms)¦k_mid, k_lo, k_hi = float(min(ms)), min(ms), max(ms)¦trois retournements, multiple médian 15"
+  "$VA¦    if not base[\"cyclical\"]:¦    if False:¦hors branche cyclique, pas de scénario"
+  "$VA¦\"socle\": e[n] * (1 - drop)¦\"socle\": e[n]¦plancher = bénéfice actuel × multiple"
+  "$VA¦    if e[n] is None or e[n] <= 0 or not p[n]:¦    if e[n] is None or not p[n]:¦bénéfice actuel négatif : pas de scénario"
+  "$VA¦\"bust\": bust_floor(¦\"bust_off\": bust_floor(¦le résumé porte bust"
+  "$VA¦\"bust_min_drop\": BUST_MIN_DROP, \"bust_lag\": BUST_LAG}¦\"bust_min_drop\": 0.2, \"bust_lag\": BUST_LAG}¦seuils du repli exposés"
 )
 
 source "$(dirname "$0")/_negatif.sh"

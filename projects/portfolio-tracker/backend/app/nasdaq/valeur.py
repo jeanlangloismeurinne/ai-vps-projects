@@ -258,13 +258,61 @@ def cycle_position(e: list, cpi: list, industry: str | None = None) -> dict:
     return {**base, "x": x, "avg": avg, "zone": zone, "why": None}
 
 
+# Scénario de repli (arbitré le 2026-12-12) : un plancher qui suit la dynamique du cycle, appris des retournements
+# passés du titre. Mesure du même jour (78 titres, toutes branches, hors échantillon) : percé dans les 3 ans 17 % des mois.
+BUST_MIN_DROP = 0.15   # recul du bénéfice 12 mois (inflation retirée) sous son pic compté comme un retournement
+BUST_LAG = 6           # mois après le creux du bénéfice où l'on cherche encore le plus bas du cours
+
+
+def bust_floor(e: list, p: list, cpi: list, months: list | None = None, industry: str | None = None) -> dict:
+    """Scénario de repli, branches cycliques seulement (repère, jamais un verdict). Retournements passés TERMINÉS du
+    titre : bénéfice 12 mois réel tombé d'au moins `BUST_MIN_DROP` sous son pic, puis revenu au pic, et creux suivi
+    d'au moins `BUST_LAG` mois connus. Pour chacun : multiple de repli = plus bas du cours du pic au creux + `BUST_LAG`
+    mois ÷ bénéfice 12 mois du pic. Plancher de repli = bénéfice 12 mois actuel × médiane des multiples (fourchette :
+    le plus bas et le plus haut) ; socle = bénéfice actuel après la chute médiane. Rien de l'avenir n'entre."""
+    base = {"industry": industry, "cyclical": (industry in CYCLICAL_INDUSTRIES) if industry else None}
+    if not industry:
+        return {**base, "ok": False, "why": "branche d'activité inconnue"}
+    if not base["cyclical"]:
+        return {**base, "ok": False, "why": "hors branche cyclique"}
+    n = len(e) - 1
+    if e[n] is None or e[n] <= 0 or not p[n]:
+        return {**base, "ok": False, "why": "bénéfice des 12 derniers mois négatif, nul ou inconnu"}
+    re = [e[k] / cpi[k] if e[k] is not None and cpi[k] else None for k in range(n + 1)]
+    eps: list[dict] = []
+    pk = pki = tr = tri = None
+    for k in range(n + 1):
+        v = re[k]
+        if v is None:
+            continue
+        if pk is None or v >= pk:
+            if pk is not None and pk > 0 and tr is not None and tr < pk * (1 - BUST_MIN_DROP) and tri + BUST_LAG <= n:
+                lows = [p[j] for j in range(pki, tri + BUST_LAG + 1) if p[j]]
+                if lows:
+                    eps.append({"peak": months[pki] if months else pki, "trough": months[tri] if months else tri,
+                                "drop": 1 - max(tr, 0) / pk, "mult": min(lows) / e[pki]})
+            pk, pki, tr, tri = v, k, None, None
+        elif tr is None or v < tr:
+            tr, tri = v, k
+    if not eps:
+        return {**base, "ok": False, "why": "aucun retournement terminé dans l'historique du titre"}
+    ms = [x["mult"] for x in eps]
+    k_mid, k_lo, k_hi = float(np.median(ms)), min(ms), max(ms)
+    drop = float(np.median([x["drop"] for x in eps]))
+    floor = e[n] * k_mid
+    return {**base, "ok": True, "why": None, "episodes": eps, "eps": e[n], "drop": drop, "socle": e[n] * (1 - drop),
+            "mult": k_mid, "mult_lo": k_lo, "mult_hi": k_hi,
+            "floor": floor, "floor_lo": e[n] * k_lo, "floor_hi": e[n] * k_hi, "ratio": p[n] / floor}
+
+
 def thresholds() -> dict:
     """Les seuils que la fiche applique, lus par le schéma du raisonnement : un seul détenteur, ce fichier."""
     return {"degraded_below": DEGRADED_BELOW, "own_years": OWN_WINDOW // 12, "own_min_years": OWN_MIN // 12,
             "own_pct": OWN_PCT, "own_margin": OWN_MARGIN, "own_sens": list(OWN_SENS),
             "cycle_low": CYCLE_LOW, "cycle_high": CYCLE_HIGH, "cyclical_industries": sorted(CYCLICAL_INDUSTRIES),
             "growth_r": GROWTH_R, "growth_years": GROWTH_YEARS, "exit_bounds": list(EXIT_BOUNDS),
-            "growth_min_years": GROWTH_MIN_MONTHS // 12, "growth_alert": GROWTH_ALERT}
+            "growth_min_years": GROWTH_MIN_MONTHS // 12, "growth_alert": GROWTH_ALERT,
+            "bust_min_drop": BUST_MIN_DROP, "bust_lag": BUST_LAG}
 
 
 def floor_series(e: list, p: list, cpi: list) -> dict:
@@ -367,6 +415,7 @@ def summary(d: dict, fwd: dict | None, market: str = "nasdaq") -> dict:
          "floor_lo": fl["lo"][n], "floor_hi": fl["hi"][n], "mult": k, "why": fl["why"][n],
          "cycle": cycle_position(d["e"], d["cpi"], d.get("industry")),
          "growth": growth_gap(d["e"], d["p"], d["cpi"], d["m"]),
+         "bust": bust_floor(d["e"], d["p"], d["cpi"], d["m"], d.get("industry")),
          "eps_ttm": d["e"][n], "pe_ttm": d["p"][n] / d["e"][n] if d["e"][n] and d["e"][n] > 0 else None,
          "check": d.get("check"),
          "periods": {k: decompose(d, k) if k in mk["periods"] else {"ok": False, "reason": mk["no_history"]} for k in PERIODS}}

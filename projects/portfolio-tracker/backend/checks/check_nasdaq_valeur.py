@@ -269,6 +269,78 @@ check("le résumé porte growth, identique à growth_gap, avec le mois de dépar
       and sg["growth"].get("since") == mg[24])
 check("le résumé porte growth même si refusé", isinstance((s or {}).get("growth"), dict) and s["growth"].get("ok") is False)
 
+# ── scénario de repli (`bust_floor`, arbitré le 2026-12-12) : plancher appris des retournements passés ──
+def serie_repli(segs, cpis=None):
+    """segs = [(mois, bénéfice, cours)] ; cpi constant sauf `cpis` (même longueur)."""
+    e, p = [], []
+    for k, ev, pv in segs:
+        e += [ev] * k
+        p += [pv] * k
+    return e, p, cpis or [100.0] * len(e)
+
+SEMI = "Semiconductors"
+# pic à 2 (cours 40), chute à 1 (−50 %, cours 30, plus bas 16 au creux), retour à 2 puis 3 aujourd'hui (cours 90)
+eR, pR, cR = serie_repli([(12, 2.0, 40.0), (6, 1.0, 30.0), (12, 2.0, 50.0), (12, 3.0, 90.0)])
+pR[15] = 16.0
+b1 = safe(V.bust_floor, eR, pR, cR, None, SEMI) or {"ok": False}
+check("repli : un retournement de −50 % détecté, multiple = plus bas du cours ÷ bénéfice du pic (16 ÷ 2 = 8)",
+      b1.get("ok") and len(b1["episodes"]) == 1 and abs(b1["drop"] - 0.5) < 1e-9 and abs(b1["mult"] - 8) < 1e-9)
+check("repli : plancher = bénéfice actuel × multiple (3 × 8 = 24), rapport = cours ÷ plancher, socle = 3 × 0,5",
+      b1.get("ok") and abs(b1["floor"] - 24) < 1e-9 and abs(b1["ratio"] - 90 / 24) < 1e-9 and abs(b1["socle"] - 1.5) < 1e-9)
+check("repli : hors branche cyclique, pas de scénario, raison dite",
+      (safe(V.bust_floor, eR, pR, cR, None, "Software—Application") or {}).get("why") == "hors branche cyclique")
+bu = safe(V.bust_floor, eR, pR, cR, None, None) or {}
+check("repli : branche inconnue, pas de scénario, raison dite", bu.get("ok") is False and "inconnue" in (bu.get("why") or ""))
+# chute non terminée (bénéfice pas revenu au pic) : ne compte pas
+eO, pO, cO = serie_repli([(12, 2.0, 40.0), (12, 1.0, 20.0), (12, 1.5, 30.0)])
+bo = safe(V.bust_floor, eO, pO, cO, None, SEMI) or {}
+check("repli : chute non terminée (bénéfice pas revenu au pic) : aucun retournement, raison dite",
+      bo.get("ok") is False and "aucun retournement" in (bo.get("why") or ""))
+# seuil de 15 % : −14 % ne compte pas, −16 % compte
+for dr, want in ((0.14, False), (0.16, True)):
+    eS, pS, cS = serie_repli([(12, 2.0, 40.0), (6, 2.0 * (1 - dr), 35.0), (24, 2.0, 40.0)])
+    check(f"repli : recul de {int(dr * 100)} % {'compté' if want else 'ignoré'} (seuil 15 %)",
+          (safe(V.bust_floor, eS, pS, cS, None, SEMI) or {}).get("ok") is want)
+# le plus bas du cours se cherche jusqu'au creux + 6 mois, pas au-delà
+eL, pL, cL = serie_repli([(12, 2.0, 40.0), (6, 1.0, 30.0), (24, 2.0, 50.0)])
+creux = 12  # premier mois au plus bas
+pL[creux + 6] = 10.0
+check("repli : plus bas du cours au creux + 6 mois : retenu (10 ÷ 2 = 5)",
+      abs((safe(V.bust_floor, eL, pL, cL, None, SEMI) or {}).get("mult", 0) - 5) < 1e-9)
+pL[creux + 6], pL[creux + 7] = 50.0, 10.0
+check("repli : plus bas du cours au creux + 7 mois : ignoré (30 ÷ 2 = 15)",
+      abs((safe(V.bust_floor, eL, pL, cL, None, SEMI) or {}).get("mult", 0) - 15) < 1e-9)
+# un creux trop récent (moins de 6 mois connus après) ne compte pas encore
+eT, pT, cT = serie_repli([(12, 2.0, 40.0), (1, 1.0, 30.0), (4, 2.0, 50.0)])
+check("repli : creux suivi de moins de 6 mois : pas encore compté",
+      (safe(V.bust_floor, eT, pT, cT, None, SEMI) or {}).get("ok") is False)
+# inflation retirée : bénéfice nominal stable mais inflation +25 % = recul réel de 20 %, compté
+eI, pI, _ = serie_repli([(12, 1.0, 20.0), (12, 1.0, 15.0), (24, 1.3, 26.0)])
+cI = [100.0] * 12 + [125.0] * 36
+check("repli : recul RÉEL compté (bénéfice nominal stable, inflation +25 %)",
+      (safe(V.bust_floor, eI, pI, cI, None, SEMI) or {}).get("ok") is True)
+check("repli : le même recul sans inflation n'existe pas",
+      (safe(V.bust_floor, eI, pI, [100.0] * 48, None, SEMI) or {}).get("ok") is False)
+# plusieurs retournements : médiane des multiples, fourchette = plus bas et plus haut
+eM, pM, cM = serie_repli([(12, 2.0, 40.0), (6, 1.0, 20.0), (12, 2.0, 40.0), (6, 1.0, 30.0), (12, 2.0, 40.0),
+                          (6, 1.0, 50.0), (12, 2.0, 60.0)])
+bm = safe(V.bust_floor, eM, pM, cM, None, SEMI) or {}
+check("repli : trois retournements, multiple médian 15, fourchette 10 à 20 (le cours du mois du pic entre dans la fenêtre)",
+      bm.get("ok") and len(bm["episodes"]) == 3 and abs(bm["mult"] - 15) < 1e-9
+      and abs(bm["mult_lo"] - 10) < 1e-9 and abs(bm["mult_hi"] - 20) < 1e-9)
+eN = list(eR)
+eN[-1] = -0.5
+check("repli : bénéfice actuel négatif : pas de scénario, raison dite",
+      "négatif" in ((safe(V.bust_floor, eN, pR, cR, None, SEMI) or {}).get("why") or ""))
+mR = [f"{2020 + j // 12}-{j % 12 + 1:02d}" for j in range(len(eR))]
+sR = safe(V.summary, {"ticker": "X", "m": mR, "p": pR, "tr": pR, "e": eR, "cpi": cR, "sp": [1000.0] * len(eR),
+                      "industry": SEMI}, None) or {}
+check("le résumé porte bust, identique à bust_floor, épisodes datés par leurs mois",
+      (sR.get("bust") or {}).get("ok") is True and abs(sR["bust"]["floor"] - 24) < 1e-9
+      and sR["bust"]["episodes"][0]["peak"] == mR[11] and sR["bust"]["episodes"][0]["trough"] == mR[12])
+check("seuils du repli exposés au schéma = constantes du calcul (15 %, 6 mois)",
+      V.thresholds().get("bust_min_drop") == 0.15 and V.thresholds().get("bust_lag") == 6)
+
 # ── contrôle croisé : un bénéfice désavoué par Yahoo ne s'affiche pas ──
 check("contrôle croisé en défaut : analyse masquée", V.usable({"m": [], "check": {"ok": False}}) is False)
 check("contrôle croisé réussi ou absent : analyse affichée",
