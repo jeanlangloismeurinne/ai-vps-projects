@@ -37,7 +37,7 @@ Question : d'où vient la hausse du cours (inflation, croissance réelle des bé
 - **Choix mesurés** (mémoire `project_nasdaq_valeur_temps_passe`) : plancher = moyenne 3 ans × multiple des pires jours (5ᵉ centile des multiples des 10 ans précédents × 0,8, bande = marge 0,7-0,9 ; remplace ×12/15/20 le 2026-11-23, percé 2 % des mois sur 76 titres) ; CAC 40 au même multiple propre (table des bénéfices 2010-2020 relevée à la main, `table_2010/`, le ×8 provisoire est retiré) ; « meilleur état des 10 ans » seulement en ligne fantôme ; décomposition et PER sur les 12 derniers mois ; bénéfice PUBLIÉ (arbitré le 2026-11-23 ; le retraitement est en roadmap, `00-REPRISE-CAC40.md`).
 - **API** : `/nasdaq/valeur/summary?period=3y|5y|10y|2010`, `/nasdaq/valeur/{t}`, `/nasdaq/valeur-status`, `POST /nasdaq/valeur/run`.
 - **Front** : onglet « Décision » de la fiche (`ValeurPanel.js`, voir § Parcours de décision), page comparative `pages/nasdaq/valeur.js` (« Comparer : d'où vient la hausse »).
-- **Garde** : `checks/check_nasdaq_valeur.py` (fixture réelle Nvidia : deux divisions, dont une au milieu d'un exercice) + `negatif_nasdaq_valeur.sh` (16 mutations).
+- **Garde** : `checks/check_nasdaq_valeur.py` (fixture réelle Nvidia : deux divisions, dont une au milieu d'un exercice) + `negatif_nasdaq_valeur.sh` (48 mutations).
 
 ## Valeur du temps passé — CAC 40 (`europe.py`, 2026-11-22)
 
@@ -63,8 +63,17 @@ Du nom d'une entreprise à une décision, sans calcul nouveau : l'écran met en 
   l'instantané Nasdaq (`row`), ouvert par `?v=elan`.
 - **Décision** (`ValeurPanel.js`) : règle (plancher, fourchette, ×2, ×3, cours) puis trois questions — ① les
   bénéfices tiennent-ils (`earnings` + `cycle`), ② que payez-vous (`paid`), ③ que suppose le prix (PER 12 mois,
-  PER à terme, rapport au multiple des pires jours ; « repère central : en préparation »). Graphiques existants en
+  PER à terme, rapport au multiple des pires jours ; repère central = `growth_gap`, phase 2 ci-dessous). Graphiques existants en
   tiroirs repliés (cours face au plancher, d'où vient la hausse avec le choix de période, analystes).
+- **Repère central, phase 2** (`valeur.growth_gap`, mesure du 2026-12-12 : un repère, jamais un verdict). Au dernier mois :
+  croissance supposée = `((cours ÷ moyenne 3 ans) ÷ M × (1 + GROWTH_R)^GROWTH_YEARS)^(1/GROWTH_YEARS) − 1`, où M = médiane des
+  multiples passés du titre bornée à `EXIT_BOUNDS` ; croissance livrée = croissance réelle annuelle de la moyenne 3 ans du
+  premier mois exploitable à aujourd'hui ; `ratio = ((1+supposée)/(1+livrée))^GROWTH_YEARS` (cours ÷ juste valeur), `alert` si
+  `ratio > GROWTH_ALERT`. Constantes : `GROWTH_R = 0,05`, `GROWTH_YEARS = 10`, `EXIT_BOUNDS = (12, 30)`, `GROWTH_MIN_MONTHS = 60`,
+  `GROWTH_MIN_MULTS = 36`, `GROWTH_ALERT = 2,5`. Refus dits en français (moins de 5 ans, bénéfices négatifs, bénéfices en recul
+  au dernier mois). Seul ratio > 2,5 a un suivi défavorable (−9 % à 3 ans). Porté par `summary["growth"]`, affiché en ③
+  (`Growth` dans `ValeurPanel.js`) : une phrase grise, plus une ligne orange si alerte. Garde : `check_nasdaq_valeur.py`
+  (valeurs posées à la main sur série construite, refus, fixture Nvidia) + 11 mutations de `negatif_nasdaq_valeur.sh`.
 - Seuils d'affichage seuls (aucun calcul) : cycle ≥ 1,5 → « soit croissance durable, soit haut de cycle » (orange) ;
   < 0,8 → bas de cycle. Couleurs du prix payé = celles de `ratioColor` (≤ 2 vert, ≤ 3 orange, au-delà rouge ;
   bénéfices en recul → rouge et règle grisée). Aucun check ne garde ces textes (affichage seul).

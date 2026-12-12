@@ -3,7 +3,7 @@
 #
 #   bash checks/negatif_nasdaq_valeur.sh
 #
-# SATISFIABILITÉ mesurée avant toute mutation : 46 ok / 0 FAIL (2026-11-22).
+# SATISFIABILITÉ mesurée avant toute mutation : 61 ok / 0 FAIL (2026-12-12).
 # ⚠️ LA MUTATION QUI COMPTE est la n°1 : elle remet le défaut du premier essai (divisions d'actions
 # ajustées APRÈS l'addition des quatre trimestres), qui allumait « plancher caduc » chez Apple et Nvidia.
 set -u
@@ -51,6 +51,17 @@ mutations=(
   "$VA¦out[\"ghost\"].append(best * cpi[i] * k if best and k else None)¦out[\"ghost\"].append(best * cpi[i] * 0.1 if best and k else None)¦fantôme = meilleur état réel indexé × le même multiple (au-dessus du plancher quand l'état se dégrade)"
   "$VA¦\"ratio\": pe / k if pe and k else None}¦\"ratio\": pe / 15 if pe and k else None}¦rapport au plancher = PER à terme / multiple des pires jours"
   "$VA¦else own[\"why\"][i]))¦else None))¦sans multiple des pires jours : la raison est portée par la série"
+  "$VA¦GROWTH_R = 0.05¦GROWTH_R = 0.07¦croissance supposée = 5 % quand le cours est au multiple de revente (20 ÷ 20)"
+  "$VA¦EXIT_BOUNDS = (12, 30)¦EXIT_BOUNDS = (12, 1e9)¦multiple de revente borné à 30 (multiple passé 40)"
+  "$VA¦EXIT_BOUNDS = (12, 30)¦EXIT_BOUNDS = (0, 30)¦multiple de revente borné à 12 (multiple passé 8)"
+  "$VA¦\"alert\": ratio > GROWTH_ALERT}¦\"alert\": ratio < GROWTH_ALERT}¦alerte vraie juste au-dessus de 2,5"
+  "$VA¦\"alert\": ratio > GROWTH_ALERT}¦\"alert\": ratio < GROWTH_ALERT}¦alerte fausse juste au-dessous de 2,5"
+  "$VA¦** (1 / GROWTH_YEARS) - 1¦** (1 / 12) - 1¦croissance supposée = 5 % quand le cours est au multiple de revente (20 ÷ 20)"
+  "$VA¦yrs = (n - first) / 12¦yrs = (n - first - 12) / 12¦croissance livrée = (1,002^12 − 1) par an, depuis le premier mois exploitable (24)"
+  "$VA¦ratio = ((1 + implied) / (1 + delivered)) ** GROWTH_YEARS¦ratio = ((1 + implied) / (1 + delivered)) ** 5¦rapport cours / juste valeur = (pe ÷ M) × (1,05 ÷ (1 + livrée))^10"
+  "$VA¦GROWTH_MIN_MONTHS = 60¦GROWTH_MIN_MONTHS = 36¦historique de 59 mois : refusé, raison « moins de 5 ans »"
+  "$VA¦    if mult[n] is None:¦    if False:¦bénéfices en recul au dernier mois : refusé, raison dite"
+  "$VA¦         \"growth\": growth_gap(d[\"e\"], d[\"p\"], d[\"cpi\"], d[\"m\"]),¦         \"growth_off\": growth_gap(d[\"e\"], d[\"p\"], d[\"cpi\"], d[\"m\"]),¦le résumé porte growth même si refusé"
 )
 
 source "$(dirname "$0")/_negatif.sh"

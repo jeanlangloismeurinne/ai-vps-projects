@@ -9,6 +9,9 @@ Détenteur unique des formules (les écrans ne font que dessiner) :
   caduc         = moyenne 3 ans ≤ 0, ou état réel < 90 % du meilleur des 10 ans ;
   décomposition = cours₁/cours₀ = inflation × bénéfices réels × multiple (état des 12 derniers mois),
                   et rendement total = cours × dividendes réinvestis ; S&P 500 dividendes réinvestis en regard.
+  croissance    = `growth_gap` : croissance réelle annuelle que le cours suppose sur 10 ans (rendement réel exigé 5 %, revente au multiple
+                  médian passé du titre borné 12-30) face à celle déjà livrée (premier mois exploitable → t, ≥ 5 ans) ;
+                  mesure 2026-12-12 : un repère, jamais un verdict ; seul ratio > 2,5 a un suivi défavorable, −9 % à 3 ans.
 Mesures qui ont fixé ces choix : mémoire `project_nasdaq_valeur_temps_passe` (test de percée 2009-2026).
 """
 from __future__ import annotations
@@ -146,6 +149,13 @@ def _a3(e: list, i: int):
     return (e[i] + e[i - 12] + e[i - 24]) / 3
 
 
+GROWTH_R = 0.05            # rendement réel annuel exigé
+GROWTH_YEARS = 10          # horizon de la croissance supposée
+EXIT_BOUNDS = (12, 30)     # bornes du multiple de revente (médiane des multiples passés du titre)
+GROWTH_MIN_MONTHS = 60     # moins de 5 ans depuis le premier mois exploitable : pas de croissance livrée
+GROWTH_MIN_MULTS = 36      # moins de multiples passés (mois non dégradés) : pas de multiple de revente
+GROWTH_ALERT = 2.5         # cours ÷ juste valeur au-delà duquel on signale (mesure 2026-12-12)
+
 OWN_WINDOW = 120   # mois précédents où l'on mesure les multiples du titre
 OWN_MIN = 36       # moins de multiples que cela : pas de plancher
 OWN_PCT = 5        # centile des multiples (le plus bas que le titre ait connu, aux valeurs aberrantes près)
@@ -185,6 +195,40 @@ def own_floor(e: list, p: list, cpi: list) -> dict:
             out["ratio"].append(p[i] / (k * a3[i]) if p[i] else None)
             out["why"].append(None)
     return out
+
+
+def growth_gap(e: list, p: list, cpi: list, months: list | None = None) -> dict:
+    """Croissance supposée par le prix face à la croissance livrée, au dernier mois n (mesure 2026-12-12, un repère).
+    implied = croissance réelle annuelle qui, sur `GROWTH_YEARS` ans puis revente au multiple médian passé M (borné `EXIT_BOUNDS`),
+    rend `GROWTH_R` réel ; delivered = croissance réelle annuelle de la moyenne 3 ans du premier mois exploitable à n ;
+    ratio = ((1+implied)/(1+delivered))^GROWTH_YEARS ; alert si ratio > `GROWTH_ALERT`. `months` (facultatif) donne `since`."""
+    n = len(p) - 1
+    a3 = [_a3(e, i) for i in range(n + 1)]
+    real = [a3[i] / cpi[i] if a3[i] is not None and a3[i] > 0 and cpi[i] else None for i in range(n + 1)]
+    if real[n] is None:
+        return {"ok": False, "reason": "bénéfices négatifs, nuls ou inconnus"}
+    if not p[n]:
+        return {"ok": False, "reason": "cours inconnu"}
+    mult: list[float | None] = []
+    for i in range(n + 1):
+        win = [r for r in real[max(0, i - BEST_WINDOW + 1):i + 1] if r is not None]
+        good = bool(real[i] and p[i] and real[i] >= DEGRADED_BELOW * max(win))
+        mult.append(p[i] / a3[i] if good else None)
+    if mult[n] is None:
+        return {"ok": False, "reason": "bénéfices en recul : la croissance livrée n'a pas de sens ici"}
+    first = next(i for i in range(n + 1) if real[i])
+    if n - first < GROWTH_MIN_MONTHS:
+        return {"ok": False, "reason": "historique de bénéfices trop court (moins de 5 ans)"}
+    past = [x for x in mult[first:n] if x is not None]
+    if len(past) < GROWTH_MIN_MULTS:
+        return {"ok": False, "reason": "historique de bénéfices trop court ou trop souvent en recul pour juger le multiple"}
+    yrs = (n - first) / 12
+    delivered = (real[n] / real[first]) ** (1 / yrs) - 1
+    m_exit = min(EXIT_BOUNDS[1], max(EXIT_BOUNDS[0], float(np.median(past))))
+    implied = (mult[n] / m_exit * (1 + GROWTH_R) ** GROWTH_YEARS) ** (1 / GROWTH_YEARS) - 1
+    ratio = ((1 + implied) / (1 + delivered)) ** GROWTH_YEARS
+    return {"ok": True, "implied": implied, "delivered": delivered, "years": yrs, "since": months[first] if months else None,
+            "exit_mult": m_exit, "ratio": ratio, "alert": ratio > GROWTH_ALERT}
 
 
 def cycle_position(e: list, cpi: list) -> dict:
@@ -298,6 +342,7 @@ def summary(d: dict, fwd: dict | None, market: str = "nasdaq") -> dict:
          "ratio": fl["ratio"][n], "degraded": fl["degraded"][n], "floor": fl["mid"][n],
          "floor_lo": fl["lo"][n], "floor_hi": fl["hi"][n], "mult": k, "why": fl["why"][n],
          "cycle": cycle_position(d["e"], d["cpi"]),
+         "growth": growth_gap(d["e"], d["p"], d["cpi"], d["m"]),
          "eps_ttm": d["e"][n], "pe_ttm": d["p"][n] / d["e"][n] if d["e"][n] and d["e"][n] > 0 else None,
          "check": d.get("check"),
          "periods": {k: decompose(d, k) if k in mk["periods"] else {"ok": False, "reason": mk["no_history"]} for k in PERIODS}}

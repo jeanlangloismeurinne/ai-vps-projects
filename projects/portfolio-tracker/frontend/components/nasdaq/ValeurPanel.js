@@ -356,6 +356,28 @@ function Drawer({ title, children, open: init = false }) {
   )
 }
 
+// Pourcentage entier, signe explicite, vrai signe moins (−3 %).
+const pctInt = (x) => `${x < 0 ? '−' : '+'}${Math.abs(Math.round(100 * x))} %`
+
+// Ne calcule rien : met en mots `growth` (valeur.growth_gap). Repère, jamais un verdict : texte gris, sauf l'alerte.
+function Growth({ g }) {
+  if (!g) return null
+  if (!g.ok) return <p className="text-xs text-gray-500">Croissance supposée par le prix : non calculable — {g.reason}</p>
+  return (
+    <>
+      <p className="text-xs text-gray-400">
+        Le prix suppose environ {pctInt(g.implied)} par an de bénéfices (hors inflation) pendant 10 ans, puis une revente à ×{num(g.exit_mult, 0)}.
+        L'entreprise a livré {pctInt(g.delivered)} par an depuis {g.since ? g.since.slice(0, 4) : 'ses premiers bénéfices'}.
+      </p>
+      {g.alert && (
+        <p className={`text-xs ${TONE.warn}`}>
+          À vérifier : le prix suppose une croissance nettement supérieure à celle déjà livrée. Historiquement, ces titres ont fait un peu moins bien que les autres (médiane −9 % sur 3 ans) ; ce n'est pas un signal de vente.
+        </p>
+      )}
+    </>
+  )
+}
+
 function Supposes({ d }) {
   const f = d.forward
   return (
@@ -366,7 +388,7 @@ function Supposes({ d }) {
         {d.mult ? <> À ses pires jours de la décennie, le marché payait ce titre {num(d.mult)} fois son bénéfice moyen (marge de 20 % comprise){f?.ratio ? <> ; au bénéfice attendu, il se paie <b className={ratioColor(f.ratio)}>{times(f.ratio)}</b> ce multiple</> : null}.</> : null}
       </p>
       {!f && <p className="text-xs text-gray-500">Pas de consensus des analystes disponible pour ce titre.</p>}
-      <p className="text-xs text-gray-500">Repère central (la croissance que le prix suppose, comparée à celle que l'entreprise a déjà livrée) : en préparation.</p>
+      <Growth g={d.growth} />
     </>
   )
 }

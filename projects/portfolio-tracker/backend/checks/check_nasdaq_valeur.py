@@ -178,6 +178,70 @@ check("rapport au plancher = PER à terme / multiple des pires jours",
       s["forward"].get("ratio") is not None and abs(s["forward"]["ratio"] - p[-1] / 2.0 / k_own) < 1e-9)
 check("le résumé dit quel multiple il applique (propre au titre)", s.get("mult") == k_own and "mult_kind" not in s)
 
+# ── croissance supposée par le prix face à celle livrée (`growth_gap`, mesure 2026-12-12) ──
+# Série construite : bénéfice +0,2 % par mois, inflation nulle, multiple passé constant `c` ; valeurs attendues posées ICI à la main.
+NG = 150
+eg3 = [1.002 ** j for j in range(NG)]
+a3h = [None] * 24 + [(eg3[j] + eg3[j - 12] + eg3[j - 24]) / 3 for j in range(24, NG)]
+flat3 = [100.0] * NG
+
+
+def prix_croissance(c: float, pe_n: float, n_mois: int = NG, e_last: float | None = None):
+    """(e, p, cpi) : multiple passé `c` partout, multiple `pe_n` au dernier mois."""
+    ee = eg3[:n_mois] if e_last is None else eg3[:n_mois - 1] + [e_last]
+    aa = [None] * 24 + [(ee[j] + ee[j - 12] + ee[j - 24]) / 3 for j in range(24, n_mois)]
+    pp = [20.0] * 24 + [aa[j] * c for j in range(24, n_mois - 1)] + [aa[-1] * pe_n]
+    return ee, pp, flat3[:n_mois]
+
+
+g_liv = 1.002 ** 12 - 1                      # croissance réelle annuelle livrée, connue par construction
+k_gap = (1.05 / (1 + g_liv)) ** 10           # ratio = (pe / M) × k_gap quand le multiple passé est constant
+
+g0 = safe(V.growth_gap, *prix_croissance(20, 20)) or {"ok": False}
+check("croissance : calculable sur 12 ans d'historique", g0.get("ok") is True)
+check("croissance livrée = (1,002^12 − 1) par an, depuis le premier mois exploitable (24)",
+      g0.get("ok") and abs(g0["delivered"] - g_liv) < 1e-9 and abs(g0["years"] - 125 / 12) < 1e-9)
+check("croissance supposée = 5 % quand le cours est au multiple de revente (20 ÷ 20)",
+      g0.get("ok") and abs(g0["implied"] - 0.05) < 1e-9 and abs(g0["exit_mult"] - 20) < 1e-9)
+check("rapport cours / juste valeur = (pe ÷ M) × (1,05 ÷ (1 + livrée))^10",
+      g0.get("ok") and abs(g0["ratio"] - k_gap) < 1e-9)
+check("croissance : sous 2,5 pas d'alerte (rapport ≈ 1,28)", g0.get("ok") and g0["alert"] is False)
+g30 = safe(V.growth_gap, *prix_croissance(40, 40)) or {"ok": False}
+want30 = ((40 / 30) * 1.05 ** 10) ** 0.1 - 1
+check("multiple de revente borné à 30 (multiple passé 40)",
+      g30.get("ok") and abs(g30["exit_mult"] - 30) < 1e-9 and abs(g30["implied"] - want30) < 1e-9)
+g12 = safe(V.growth_gap, *prix_croissance(8, 8)) or {"ok": False}
+want12 = ((8 / 12) * 1.05 ** 10) ** 0.1 - 1
+check("multiple de revente borné à 12 (multiple passé 8)",
+      g12.get("ok") and abs(g12["exit_mult"] - 12) < 1e-9 and abs(g12["implied"] - want12) < 1e-9)
+pe_seuil = 20 * 2.5 / k_gap                  # pe où le rapport vaut exactement 2,5
+ga = safe(V.growth_gap, *prix_croissance(20, pe_seuil * 1.02)) or {"ok": False}
+gb = safe(V.growth_gap, *prix_croissance(20, pe_seuil * 0.98)) or {"ok": False}
+check("alerte vraie juste au-dessus de 2,5", ga.get("ok") and ga["ratio"] > 2.5 and ga["alert"] is True)
+check("alerte fausse juste au-dessous de 2,5", gb.get("ok") and gb["ratio"] < 2.5 and gb["alert"] is False)
+check("historique de 60 mois depuis le premier mois exploitable : calculable",
+      (safe(V.growth_gap, *prix_croissance(20, 20, 85)) or {}).get("ok") is True)
+gs = safe(V.growth_gap, *prix_croissance(20, 20, 84)) or {"ok": True}
+check("historique de 59 mois : refusé, raison « moins de 5 ans »", gs["ok"] is False and "moins de 5 ans" in gs.get("reason", ""))
+gd = safe(V.growth_gap, *prix_croissance(20, 20, e_last=0.1)) or {"ok": True}
+check("bénéfices en recul au dernier mois : refusé, raison dite", gd["ok"] is False and "en recul" in gd.get("reason", ""))
+gn = safe(V.growth_gap, *prix_croissance(20, 20, e_last=-9.0)) or {"ok": True}
+check("bénéfices négatifs : refusé, raison dite", gn["ok"] is False and "négatifs" in gn.get("reason", ""))
+# fixture réelle Nvidia (2021-2025) : moins de 5 ans de bénéfices connus, donc refus
+mn = [f"{2021 + j // 12}-{j % 12 + 1:02d}" for j in range(60)]
+sn = V.state_by_month(ttm, mn)
+gnv = safe(V.growth_gap, sn, [100.0] * 60, [100.0] * 60) or {"ok": True}
+check("Nvidia (fixture réelle 2021-2025) : historique trop court, refusé, raison dite",
+      gnv["ok"] is False and "moins de 5 ans" in gnv.get("reason", ""))
+# le résumé porte growth, calculé sur les mêmes séries, avec le mois de départ
+mg = [f"{2010 + j // 12}-{j % 12 + 1:02d}" for j in range(NG)]
+eg_, pg_, cg_ = prix_croissance(20, 20)
+sg = safe(V.summary, {"ticker": "X", "m": mg, "p": pg_, "tr": pg_, "e": eg_, "cpi": cg_, "sp": [1000.0] * NG}, None) or {}
+check("le résumé porte growth, identique à growth_gap, avec le mois de départ (2012-01)",
+      isinstance(sg.get("growth"), dict) and sg["growth"].get("ok") is True and abs(sg["growth"]["ratio"] - k_gap) < 1e-9
+      and sg["growth"].get("since") == mg[24])
+check("le résumé porte growth même si refusé", isinstance((s or {}).get("growth"), dict) and s["growth"].get("ok") is False)
+
 # ── contrôle croisé : un bénéfice désavoué par Yahoo ne s'affiche pas ──
 check("contrôle croisé en défaut : analyse masquée", V.usable({"m": [], "check": {"ok": False}}) is False)
 check("contrôle croisé réussi ou absent : analyse affichée",
