@@ -2,7 +2,7 @@
 id: reprise-cartes-provenance
 status: prompt-de-reprise
 created: 2026-08-19
-updated: 2026-12-12 (M6 ouvert, questions tranchées ; prochain : lot 1) — historique des mises à jour : `git log` de ce fichier
+updated: 2026-12-12 (M6 lot 1 construit ; prochain : lot 2) — historique des mises à jour : `git log` de ce fichier
 project: portfolio-tracker
 role: >
   Prompt de reprise du chantier V3. Ne porte que l'ÉTAT, le PROCHAIN PAS et les pointeurs. Récit →
@@ -21,9 +21,13 @@ role: >
 **M6 « Carte des sources de profit » OUVERT le 2026-12-12** : tri de l'ancien code et acceptation G1-G14 écrits
 AVANT la construction — `roadmap/V3/M6-carte-sources-profit.md`. Questions du §4 **tranchées le même jour** (1a, 2a ;
 3a avec arrêt de relecture en interrupteur, cible : autonomie sans arrêt ; 4a, budget de la première mesure ≤ 1 $).
-**Prochain pas : lot 1 (squelette gratuit, société fictive). Préfixe des tables :
-`profits_` (`carte_` percute l'ancienne collecte). **Première mesure payante** au lot 4 : vérifier le crédit
-DeepInfra par un appel minimal avant.
+**Lot 1 construit hors ligne le 2026-12-12** (`app/modules/carte/`, `check_carte` 35/0, `negatif_carte` 27/27) :
+relevé élément × marché en deux lectures distinctes (énumérations de la société, puis carte), citations M3, contrôle
+d'exhaustivité contre segments publiés et énumérations ; recherche par proximité remontée chez M3
+(`passages_en_contexte`, `lectures_lues`, contrat 1.1.0), M5 la lit par contrat (`negatif_filtres_lecture` 31/31) ;
+`mesure_gate_capacite4.py` supprimé. **Prochain pas : lot 2** (classement ligne propre / rattachée / hors modèle,
+débats, relecteur, deux passages comparés — gratuit). Préfixe des tables : `profits_`. **Première mesure payante**
+au lot 4 (≤ 1 $) : vérifier le crédit DeepInfra par un appel minimal avant.
 
 **M5 « Filtres » ACCEPTÉ le 2026-12-12** (utilisateur) : F1-F12 tenus ; dossier archivé :
 `roadmap/archive/V3-M5-filtres.md`.
@@ -78,8 +82,6 @@ payante avant le module M6 (carte).**
   échec avec dépense serait **déclarée deux fois**. Non corrigé (M2 accepté) : contrôle rouge d'abord.
 - `negatif_comptes_persist.sh` : la mutation « trigger d'ajout seul retiré » ne peut pas rougir (le contrôle
   se connecte en `portfolio_user`, que le privilège seul arrête) — M5 vérifie le trigger posé ; à reporter chez M4.
-- `backend/tools/mesure_gate_capacite4.py` ne compile pas (erreur d'indentation, relevée par la garde des
-  accès le 2026-11-13) : outil de l'ancien enchaînement, à supprimer ou réparer au tri de M6.
 - **Interrupteur `relire_dossier_termine` (référentiel de l'étude)** : COUPÉ en développement (arbitrage du
   2026-12-11), **à allumer à la mise en production** ; coupé, une version des filtres peut se reclasser sous des
   paramètres neufs sur une lecture faite par la méthode précédente.

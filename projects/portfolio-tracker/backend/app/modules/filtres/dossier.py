@@ -18,10 +18,10 @@ from app.modules.chef_de_dossier.contrat import (
     ACTE_HUMAIN, ECHEC, ECHECS_AVANT_ARRET, EN_COURS, FAIT, INDISPONIBLE, Depense, Pas, Resultat,
 )
 from app.modules.comptes import contrat as m4
+from app.modules.connaissance import contrat as K
 from app.modules.recueil import contrat as R
 
 from . import contrat as F
-from . import lecture as L
 from . import rangement
 
 DEPUIS_LA_CLOTURE = "cloture"
@@ -67,7 +67,7 @@ async def cle_de_lecture(connaissance: Any, emetteur: str, ref: Mapping[str, Any
     """Ce qui dit si une lecture est à refaire : les documents lus par M3 pour l'émetteur et la méthode de
     lecture (la section `lecture` du référentiel : expressions, natures, consigne, modèle, plafonds)."""
     r = ref if ref is not None else F.referentiel()
-    documents = sorted(f"{e}:{l}" for e, l in await L._lectures_lues(connaissance, emetteur))
+    documents = sorted(f"{e}:{l}" for e, l in await K.lectures_lues(connaissance, emetteur))
     texte = json.dumps({"documents": documents, "lecture": r["lecture"], "unites": r["unites_de_montant"]},
                        ensure_ascii=False, sort_keys=True)
     return hashlib.sha256(texte.encode("utf-8")).hexdigest()

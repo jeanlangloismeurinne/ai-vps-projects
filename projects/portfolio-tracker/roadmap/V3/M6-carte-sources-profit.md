@@ -35,7 +35,11 @@ Pour chaque émetteur, **un seul objet** (contrat `carte`, version 1) :
   - ses **pièces** : extrait mot pour mot cité par M3, lignes, date, valeur de la source.
 - **Le contrôle d'exhaustivité** : chaque élément des **listes de l'émetteur** (segments et marchés publiés,
   tableau de programmes ou gamme du rapport annuel, communiqués postérieurs) avec la ligne qui le couvre,
-  ou le motif qui l'écarte. Ces listes sont relevées par le code dans les documents, pas déclarées par le modèle.
+  ou le motif qui l'écarte. Les segments publiés sont relevés par le code (comptes de M4) ; les énumérations
+  écrites (programmes, gamme) par une **lecture distincte** de celle qui dresse la carte, chaque nom vérifié mot
+  pour mot dans sa phrase citée (précisé au lot 1, 2026-12-12 : aucun code ne sait reconnaître un nom de
+  produit dans un texte sans se caler sur un secteur ; deux lectures séparées évitent de vérifier la carte
+  contre sa propre réponse).
 - **Les débats de la thèse proposés** (peu nombreux), chacun nommant les lignes qu'il déplace et sa pièce ;
   vous les complétez et validez **en un lot** (geste daté, motivé).
 - **La mesure de qualité** : deux passages comparés, relecteur indépendant, écart aux étalons.
@@ -181,7 +185,10 @@ La charte dit qu'un module qui produit du sens est relu par un humain tant que s
 
 ## 5. Construction, lot par lot (proposé, ajusté après les réponses)
 
-1. **Squelette** : registre, contrat `carte` 1.0.0, société fictive, relever (repris de l'inventaire, entrée M3),
+1. **Squelette** — *construit hors ligne le 2026-12-12* (`app/modules/carte/`, `check_carte.py`,
+   `negatif_carte.sh`) ; la recherche par proximité de M5 est remontée chez M3 (`passages_en_contexte`, contrat
+   1.1.0), détenteur unique pour M5 et M6, mutations de M5 rebranchées ; un élément se rattache à au plus un
+   membre **par axe** publié (NVDA publie segments ET marchés, qui se croisent). Était prévu : registre, contrat `carte` 1.0.0, société fictive, relever (repris de l'inventaire, entrée M3),
    listes de l'émetteur relevées par le code, contrôle d'exhaustivité, `negatif_carte.sh` ; suppression de
    `mesure_gate_capacite4.py`. Gratuit.
 2. **Classer** : règles de l'arbre au référentiel (question 1), rattachement unique, débats proposés,

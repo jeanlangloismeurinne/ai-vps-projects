@@ -46,6 +46,12 @@ referentiel.json  la façon de lire (blocs, muets, masques, cellules, décodages
 - **Chercher** : par les mots (tous), classement par occurrences, puis document le plus récent, puis
   ligne ; gratuit. Par le sens : quand M6/M8 en auront besoin (arbitrage du 2026-11-21).
 
+- `passages.py` (contrat 1.1.0, 2026-12-12) — `passages_en_contexte` : les lignes où les mots d'une expression
+  sont dans l'ordre, à peu de mots d'écart, montrées avec leurs voisines ; la même phrase gardée dans le dépôt le
+  plus récent (#111) ; plafond de passages montrés. Reprise telle quelle de la lecture des filtres (M5) à
+  l'ouverture de M6, qui en a besoin aussi : un seul détenteur. Gardée chez ses lecteurs :
+  `check_filtres_lecture.py` [L1] (mutations dans `negatif_filtres_lecture.sh`, visant ce fichier) et `check_carte.py`.
+
 ## Invariant → assert garant
 
 Contrôle : `checks/check_connaissance.py` (49 vérifications le 2026-11-21 ; communiqué réel

@@ -1,0 +1,40 @@
+{
+  "version": "1.0.0",
+  "_note": "Paramètres de la carte des sources de profit (M6). Dossier : roadmap/V3/M6-carte-sources-profit.md. Le vocabulaire des expressions est celui des documents (anglais des dépôts) ; un kit de spécialité pourra en ajouter.",
+  "lecture": {
+    "modele": "deepseek-ai/DeepSeek-V4.1-Flash-1017",
+    "temperature": 0.0,
+    "max_jetons": 8000,
+    "auteur": "systeme:carte",
+    "mots_intercales_max": 4,
+    "passages_max": 40,
+    "lignes_voisines": 2,
+    "caracteres_voisins": 900,
+    "expressions": [
+      "our pipeline",
+      "product candidates",
+      "our products",
+      "product portfolio",
+      "we sell",
+      "our platform",
+      "reportable segments",
+      "operating segments",
+      "end markets",
+      "agreement to acquire",
+      "definitive agreement",
+      "collaboration agreement",
+      "license agreement",
+      "approved by",
+      "phase 3",
+      "phase 2",
+      "began shipping",
+      "launched"
+    ],
+    "consigne_listes": "Vous êtes analyste financier. On vous montre des passages des documents d'une société cotée. Relevez uniquement les ÉNUMÉRATIONS que la société écrit elle-même de ce qu'elle vend ou prépare : ses segments, ses marchés, sa gamme de produits, son portefeuille de produits en développement. Pour chaque énumération : l'identifiant du passage, la phrase recopiée mot pour mot, et la liste des noms tels qu'écrits dans la phrase (le nom seul, sans description). N'inventez aucun nom ; ne relevez pas un nom cité en passant hors d'une énumération. Répondez en JSON : {\"listes\": [{\"passage\": \"P1\", \"phrase\": \"...\", \"noms\": [\"...\"]}]}.",
+    "consigne_elements": "Vous êtes analyste financier. On vous montre des passages des documents d'une société cotée et les segments qu'elle publie. Relevez chaque source de revenus actuelle ou future : un produit ou une gamme vendu, un produit ou une molécule en développement, une acquisition ou un accord signé non encore conclu, une plateforme de recherche. Une fiche = un élément × un marché visé : le même élément dans deux marchés fait deux fiches sous le même nom. Recopiez mot pour mot : le nom (le nom seul), le marché visé s'il est écrit (sinon null), et la phrase qui en parle. Indiquez le statut (vendu, en_developpement, accord_non_conclu, plateforme), le stade tel qu'écrit, le dernier et le prochain jalon avec leur date telle qu'écrite, l'origine (interne, acquisition, licence, partenariat, non_dit) et les segments publiés qui le contiennent (leurs identifiants tels que donnés, au plus un par axe ; liste vide si aucun). Si la société compte des éléments sans les nommer, donnez leur nombre et la phrase. Ne jugez ni le succès ni la taille du marché. Répondez en JSON : {\"elements\": [{\"passage\": \"P1\", \"phrase\": \"...\", \"nom\": \"...\", \"marche\": null, \"statut\": \"...\", \"stade\": \"...\", \"dernier_jalon\": {\"libelle\": \"...\", \"date\": \"...\"}, \"prochain_jalon\": null, \"origine\": \"...\", \"segments\": []}], \"non_nommes\": {\"nombre\": 3, \"passage\": \"P2\", \"phrase\": \"...\"}}."
+  },
+  "couverture": {
+    "_note": "Un nom de liste est couvert par un élément dont le nom le contient, ou qu'il contient (forme comparable : casse, espaces, ponctuation). Un segment publié est couvert par un élément rattaché à lui.",
+    "nom_min_caracteres": 3
+  }
+}

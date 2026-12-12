@@ -164,11 +164,12 @@ base et interrogent EDGAR. Chacun a son lanceur versionné, pour la raison de `r
 l'invocation fait partie du test, et l'ordre des `--env-file` y est load-bearing.
 
 ```bash
-bash tools/mesure_gate.sh          # « combien de champs basculeraient » — contre-calcul indépendant
+# (supprimé le 2026-12-12) bash tools/mesure_gate.sh — « combien de champs basculeraient »
 bash tools/acceptation_gate.sh     # le DELTA de verdict — la porte elle-même, sur les rapports persistés
 ```
 
-Ils sont **complémentaires et volontairement redondants**. `mesure_gate_capacite4.py` croise
+Ils étaient **complémentaires et volontairement redondants** (`mesure_gate_capacite4.py`, qui ne compilait
+plus, a été supprimé le 2026-12-12 à l'ouverture de M6). `mesure_gate_capacite4.py` croisait
 l'index, les planchers et l'axe d'actualité *sans passer par la porte* : sa divergence d'avec elle
 serait le signal que la porte a cessé d'être le détenteur unique (#46). `acceptation_capacite4.py`
 appelle au contraire la fonction de production, `curator._apply_deterministic_overrides`, sur le

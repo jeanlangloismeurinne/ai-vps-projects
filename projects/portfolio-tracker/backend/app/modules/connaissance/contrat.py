@@ -34,7 +34,7 @@ from .citation import (  # noqa: F401 — exposés par le contrat (détenteur un
     normaliser,
 )
 
-VERSION_CONTRAT = "1.0.0"
+VERSION_CONTRAT = "1.1.0"   # 1.1.0 (2026-12-12) : `passages_en_contexte`, reprise de M5 pour M5 et M6
 NOM_DU_MODULE = "connaissance"
 
 LUE = "lue"
@@ -236,6 +236,21 @@ async def chercher(depot: Depot, *, emetteur: str, mots: str, genre: str = "") -
     return await coeur.chercher(depot, emetteur=emetteur, mots=mots, genre=genre)
 
 
+async def lectures_lues(depot: Depot, emetteur: str) -> dict[tuple[str, str], Mapping[str, Any]]:
+    """Les lectures « lue » de cet émetteur, par (document, lecteur) : ce sur quoi la recherche en contexte porte."""
+    from . import passages
+    return await passages._lectures_lues(depot, emetteur)
+
+
+async def passages_en_contexte(depot: Depot, *, emetteur: str, expressions: Sequence[str],
+                               lecture: Mapping[str, Any]) -> tuple[list[dict[str, Any]], int]:
+    """Les passages où figurent les mots d'une des expressions, dans l'ordre, à peu de mots d'écart, montrés
+    avec leurs lignes voisines ; la même phrase dans plusieurs dépôts gardée dans le plus récent (#111) ; au plus
+    `passages_max` passages. Rend (passages, nombre de documents lus). Gratuit, reproductible."""
+    from . import passages
+    return await passages.candidats(depot, emetteur=emetteur, expressions=expressions, lecture=lecture)
+
+
 async def vue_ecran(depot: Depot, *, recueil_depot: Any, emetteurs_depot: Any, emetteur: str) -> dict[str, Any]:
     """Ce que l'écran montre pour un émetteur. Aucun module ne s'appuie sur cette vue."""
     from . import coeur
@@ -268,6 +283,7 @@ def pas_lecture(nom: str, vue: VueLecture, *, apres: tuple[str, ...]) -> Pas:
 __all__ = [
     "VERSION_CONTRAT", "NOM_DU_MODULE", "LUE", "IMPOSSIBLE", "SANS_OBJET", "PieceRefusee", "Lecture",
     "Piece", "Valeur", "PieceLue", "Passage", "Connaissance", "Depot", "DepotMemoire", "depot_base",
+    "passages_en_contexte", "lectures_lues",
     "lire_connaissance", "lire_lignes", "lire_documents", "citer", "chercher", "vue_ecran",
     "VueLecture", "vue_lecture", "pas_lecture", "normaliser", "extrait_introuvable", "etablir_extraits",
     "EXTRAIT_MIN_CARS", "CONTEXTE_MAX_CARS",

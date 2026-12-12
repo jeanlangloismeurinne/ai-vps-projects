@@ -103,6 +103,17 @@ MODULES: tuple[Module, ...] = (
         # besoins initiaux des modules consommateurs ; les filtres (M5) et le geste « arrêter » du gérant.
         lit=("chef_de_dossier", "emetteurs", "recueil", "connaissance", "comptes", "filtres"),
     ),
+    Module(
+        nom="carte",
+        rend="La carte des sources de profit d'un émetteur : chaque élément (métier, produit, molécule, "
+             "accord) × le marché qu'il vise, cité mot pour mot, rattaché aux segments publiés, et le "
+             "contrôle qu'aucun élément des listes de la société n'est oublié.",
+        # `carte_` écarté (2026-12-12) : il percute la « carte » de l'ancienne collecte.
+        prefixe_tables="profits_",
+        # M3 : la recherche en contexte et la citation vérifiée ; M4 : les segments publiés ; le chef de
+        # dossier : la dépense (et le pas, lot 3).
+        lit=("connaissance", "comptes", "chef_de_dossier"),
+    ),
 )
 
 

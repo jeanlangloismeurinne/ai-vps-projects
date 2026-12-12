@@ -9,16 +9,19 @@ CHECK="checks/check_filtres_lecture.py"
 L="app/modules/filtres/lecture.py"
 C="app/modules/filtres/coeur.py"
 J="app/modules/filtres/referentiel.json"
+# La recherche en contexte vit chez M3 depuis le 2026-12-12 (détenteur unique, partagé avec M6) : ses gardes
+# se mutent chez leur détenteur et rougissent ici, chez le lecteur.
+P="app/modules/connaissance/passages.py"
 
 mutations=(
 # [L1] l'ordre et l'écart ne sont plus exigés : les mots épars passent.
-"$L¦            if not _dans_l_ordre(forme, _mots(texte), int(lecture[\"mots_intercales_max\"])):¦            if False:¦[L1] mots épars dans une ligne"
+"$P¦            if not _dans_l_ordre(forme, _mots(texte), int(lecture[\"mots_intercales_max\"])):¦            if False:¦[L1] mots épars dans une ligne"
 # [L1] l'ordre n'est plus exigé (chaque mot cherché depuis le début de la ligne) : les mots dans le désordre passent.
-"$L¦            suivant = next((i for i in range(position + 1, min(len(mots), position + 2 + ecart))¦            suivant = next((i for i in range(0, min(len(mots), position + 2 + ecart))¦[L1] mots épars dans une ligne"
+"$P¦            suivant = next((i for i in range(position + 1, min(len(mots), position + 2 + ecart))¦            suivant = next((i for i in range(0, min(len(mots), position + 2 + ecart))¦[L1] mots épars dans une ligne"
 # [L1] un mot court vaut pour tout mot qui commence par lui (« b » → « by »).
-"$L¦    return mot == attendu or (len(attendu) >= 4 and mot.startswith(attendu))¦    return mot.startswith(attendu)¦[L1] un mot court de l'expression"
+"$P¦    return mot == attendu or (len(attendu) >= 4 and mot.startswith(attendu))¦    return mot.startswith(attendu)¦[L1] un mot court de l'expression"
 # [L1] l'écart n'est plus borné : des mots éloignés forment l'expression.
-"$L¦            suivant = next((i for i in range(position + 1, min(len(mots), position + 2 + ecart))¦            suivant = next((i for i in range(position + 1, len(mots))¦[L1] les mots de l'expression trop éloignés"
+"$P¦            suivant = next((i for i in range(position + 1, min(len(mots), position + 2 + ecart))¦            suivant = next((i for i in range(position + 1, len(mots))¦[L1] les mots de l'expression trop éloignés"
 # [L1] retour à l'expression d'un seul tenant (aucun mot intercalé) : la prévision qualifiée n'est plus vue.
 "$J¦    \"mots_intercales_max\": 5,¦    \"mots_intercales_max\": 0,¦[L1] des qualificatifs entre les mots"
 # [L1] la forme nominale retirée du vocabulaire : « operating expense guidance » n'est plus vue.
@@ -26,13 +29,13 @@ mutations=(
 # [F3] la plus récente ne fait plus foi : les deux rapports sont cités.
 "$L¦        constats = _la_plus_recente_fait_foi(constats, sujet)¦        pass¦[F3] la même déclaration dans deux rapports"
 # [L1] la phrase répétée est gardée dans le plus ancien dépôt.
-"$L¦            if deja is None or (cle[1], cle[0]) < (deja[0][1], deja[0][0]):¦            if deja is None or (cle[1], cle[0]) > (deja[0][1], deja[0][0]):¦[L1] la même phrase dans deux dépôts"
+"$P¦            if deja is None or (cle[1], cle[0]) < (deja[0][1], deja[0][0]):¦            if deja is None or (cle[1], cle[0]) > (deja[0][1], deja[0][0]):¦[L1] la même phrase dans deux dépôts"
 # [L1] plus de lignes voisines.
-"$L¦        debut, fin = _fenetre(lignes, p.ligne, int(lecture[\"lignes_voisines\"]), int(lecture[\"caracteres_voisins\"]))¦        debut, fin = p.ligne, p.ligne¦[L1] le passage est montré avec ses lignes voisines"
+"$P¦        debut, fin = _fenetre(lignes, p.ligne, int(lecture[\"lignes_voisines\"]), int(lecture[\"caracteres_voisins\"]))¦        debut, fin = p.ligne, p.ligne¦[L1] le passage est montré avec ses lignes voisines"
 # [L1] plus de plafond.
-"$L¦        if len(passages) >= int(lecture[\"passages_max\"]):¦        if False:¦[L1] le nombre de passages montrés est plafonné"
+"$P¦        if len(passages) >= int(lecture[\"passages_max\"]):¦        if False:¦[L1] le nombre de passages montrés est plafonné"
 # [L1] le plafond s'applique avant la fusion des fenêtres (SpaceX : 6 passages au lieu de 12).
-"$L¦    ordonnes = [p for _, p in sorted(retenus.values(), key=lambda x: x[0])]¦    ordonnes = [p for _, p in sorted(retenus.values(), key=lambda x: x[0])][:6]¦[L1] le nombre de passages montrés est plafonné"
+"$P¦    ordonnes = [p for _, p in sorted(retenus.values(), key=lambda x: x[0])]¦    ordonnes = [p for _, p in sorted(retenus.values(), key=lambda x: x[0])][:6]¦[L1] le nombre de passages montrés est plafonné"
 # [L1] le modèle est appelé même sans passage.
 "$L¦        if not passages:¦        if False:¦[L1] sans passage : aucun appel au modèle"
 # [L2] un passage inconnu est accepté (le premier montré à sa place).
@@ -74,7 +77,7 @@ mutations=(
 # [R] le vocabulaire ne trouve plus la phrase RVMD « aucun covenant financier ». Depuis la recherche par
 # proximité (lot 4), elle a DEUX chemins : « financial covenant », et la fenêtre voisine de « events of default »
 # (mesuré : retirer l'une seule ne la fait pas disparaître) — la mutation coupe les deux.
-"$L¦        forme = _mots(expression)¦        forme = [\"\\0\"] if expression in (\"financial covenant\", \"event of default\") else _mots(expression)¦[R] RVMD clauses"
+"$P¦        forme = _mots(expression)¦        forme = [\"\\0\"] if expression in (\"financial covenant\", \"event of default\") else _mots(expression)¦[R] RVMD clauses"
 )
 HOTE_SI_SANS_CONTENEUR=0
 source "$(dirname "$0")/_negatif.sh"
