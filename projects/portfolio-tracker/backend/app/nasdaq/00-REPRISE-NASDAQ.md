@@ -6,6 +6,7 @@ ni n'écrit rien du reste du système. Ce qu'il fait et ce qui le garde : `ARCHI
 
 ## État (2026-12-12)
 
+- Phase 2 (croissance supposée par le prix) : DÉPLOYÉE le 2026-12-12 (commit 668231d), vérifiée en conteneur et sur l'API : 93 titres, 43 calculés, 1 alerte (Walmart ×4,1 : suppose +17 %/an, livré +2 %), 36 refus nommés (20 bénéfices en recul, 11 historique court, 5 bénéfices négatifs), 14 sans données de valeur (déjà sans plancher).
 - Migrations `nasdaq_01`, `nasdaq_02`, `nasdaq_03_valeur` appliquées en production.
 - « Valeur du temps passé » livrée : plancher indexé, décomposition de la hausse, PER à terme ; depuis le 2026-12-12
   servie par le parcours de décision (fiche « Décision », page comparative `/nasdaq/valeur`). Maquette d'arbitrage :
@@ -26,7 +27,12 @@ But : un chemin de pensée du nom d'une entreprise à « acheter / attendre / re
   l'annule (+0 %). Seul le haut tient dans toutes les variantes : R > 2,5 → −9 % à 36 mois (18 titres). Tests négatifs
   passés (permutation 0/20 ; g futur double l'écart). R > 1 équivaut à « croissance exigée > livrée » (piste D du
   plafond) : la JV est la même information en dollars, pas un verdict d'achat.
-- **Phase 2 — juste valeur** dans `valeur.py` (détenteur unique, check + mutations), repère central sur la règle, puis verdict.
+- **Phase 2 — CODÉE le 2026-12-12 (arbitrage : pas de juste valeur ni de verdict)** : `valeur.growth_gap` →
+  `summary.growth` = croissance réelle que le prix suppose (10 ans, 5 % réel exigé, revente au multiple médian
+  passé borné 12-30) face à celle livrée depuis le premier mois exploitable ; alerte orange « à vérifier, pas un
+  signal de vente » si ((1+supposée)/(1+livrée))^10 > 2,5. Refusée si le mois courant est dégradé (bénéfices en
+  recul), à la différence de la mesure (Cisco, TXN, Qualcomm refusés aujourd'hui). Question ③ de la fiche.
+  Check 61 ok, 48 mutations. Prochain pas : phase 3, ou arbitrages (2)-(5) ci-dessous ; l'arbitrage (1) est tranché (pas de juste valeur).
 - **Phase 3 — décider et suivre** : journal des décisions (`nasdaq_decisions`), alertes (seuil franchi, bénéfices en recul).
 - **Arbitrages attendus de l'utilisateur** : (1) définition de la juste valeur et rendement exigé (référence ou
   inflation + 5 %) ; (2) la vente ne se déclenche que par des bénéfices en recul, jamais par « cher » ; (3) garder ou
