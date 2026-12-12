@@ -1,5 +1,5 @@
 {
-  "version": "1.6.0",
+  "version": "1.8.0",
   "_note": "Paramètres de la carte des sources de profit (M6). Dossier : roadmap/V3/M6-carte-sources-profit.md. Le vocabulaire des expressions est celui des documents (anglais des dépôts) ; un kit de spécialité pourra en ajouter.",
   "_modele": "Arbitrage de l'utilisateur du 2026-12-12 (référentiel 1.2.0) : les trois lectures — relevé, classement, relecteur — tournent sur le meilleur DeepSeek Flash du catalogue DeepInfra (V4.1-Flash-1017, vérifié au catalogue le même jour), V4-Pro n'est plus utilisé, pour ménager le budget. L'indépendance du relecteur tient à ce qu'il voit (la carte et ses pièces seulement), pas à son modèle. Gardé par check_carte [G11].",
   "lecture": {
@@ -9,6 +9,8 @@
     "auteur": "systeme:carte",
     "mots_intercales_max": 4,
     "passages_max": 40,
+    "_tour_par_expression": "Lot 4 (référentiel 1.8.0) : mesuré sur NVDA le 2026-12-12, « our products » donnait 38 passages et remplissait le plafond avant que « market platforms » (la phrase où la société décrit ses métiers) soit lue. Chaque expression prend un passage à son tour.",
+    "tour_par_expression": true,
     "lignes_voisines": 2,
     "caracteres_voisins": 900,
     "_documents_entiers": "Lot 4 (2026-12-12, référentiel 1.6.0) : les documents que la carte demande à la collecte (genres de dossier.demandes, seule liste) sont montrés EN ENTIER, du plus récent au plus ancien, avant les passages trouvés par expressions — la recherche par expressions (vocabulaire des rapports annuels) n'atteignait jamais le texte d'une présentation. Un document de plus de caracteres_par_document caractères ne garde que ses lignes d'au moins mots_min_si_long mots (menus, listes de pays : lignes courtes), et la carte le signale ; au-delà de caracteres_max pour l'ensemble, un document est nommé, non montré. Un document dont la source n'est pas admise par la fiche (en suspens, révoquée) n'est montré nulle part.",
@@ -31,14 +33,21 @@
       "phase 3",
       "phase 2",
       "began shipping",
-      "launched"
+      "launched",
+      "market platforms",
+      "our businesses",
+      "lines of business",
+      "markets we serve",
+      "we serve customers"
     ],
     "consigne_listes": "Vous êtes analyste financier. On vous montre des passages des documents d'une société cotée. Relevez uniquement les ÉNUMÉRATIONS que la société écrit elle-même de ce qu'elle vend ou prépare : ses segments, ses marchés, sa gamme de produits, son portefeuille de produits en développement. Pour chaque énumération : l'identifiant du passage, la phrase recopiée mot pour mot, et la liste des noms tels qu'écrits dans la phrase (le nom seul, sans description). N'inventez aucun nom ; ne relevez pas un nom cité en passant hors d'une énumération. Répondez en JSON : {\"listes\": [{\"passage\": \"P1\", \"phrase\": \"...\", \"noms\": [\"...\"]}]}.",
-    "consigne_elements": "Vous êtes analyste financier. On vous montre des passages des documents d'une société cotée et les segments qu'elle publie. Relevez chaque source de revenus actuelle ou future : un produit ou une gamme vendu, un produit ou une molécule en développement, une acquisition ou un accord signé non encore conclu, une plateforme de recherche. Une fiche = un élément × un marché visé : le même élément dans deux marchés fait deux fiches sous le même nom. Recopiez mot pour mot : le nom (le nom seul), le marché visé s'il est écrit (sinon null), et la phrase qui en parle. Indiquez le statut (vendu, en_developpement, accord_non_conclu, plateforme), le stade tel qu'écrit, le dernier et le prochain jalon avec leur date telle qu'écrite, l'origine (interne, acquisition, licence, partenariat, non_dit) et les segments publiés qui le contiennent (leurs identifiants tels que donnés, au plus un par axe ; liste vide si aucun). Si la société compte des éléments sans les nommer, donnez leur nombre et la phrase. Ne jugez ni le succès ni la taille du marché. Répondez en JSON : {\"elements\": [{\"passage\": \"P1\", \"phrase\": \"...\", \"nom\": \"...\", \"marche\": null, \"statut\": \"...\", \"stade\": \"...\", \"dernier_jalon\": {\"libelle\": \"...\", \"date\": \"...\"}, \"prochain_jalon\": null, \"origine\": \"...\", \"segments\": []}], \"non_nommes\": {\"nombre\": 3, \"passage\": \"P2\", \"phrase\": \"...\"}}."
+    "consigne_elements": "Vous êtes analyste financier. On vous montre des passages des documents d'une société cotée et les segments qu'elle publie. Relevez chaque source de revenus actuelle ou future : un métier, un produit ou une gamme vendu, un produit ou une molécule en développement, une acquisition ou un accord signé non encore conclu, une plateforme de recherche. Le grain : quand la société présente elle-même ses ventes par métiers (activités, plateformes de marché, divisions, gammes), relevez une fiche par métier et par marché qu'elle décrit ; un produit vendu de ce métier n'a sa propre fiche que s'il vise un marché que le métier ne nomme pas ; une génération de produit n'est pas un métier. Une fiche = un élément × un marché visé : le même élément dans deux marchés fait deux fiches sous le même nom. Recopiez mot pour mot : le nom (le nom seul), le marché visé s'il est écrit (sinon null), et la phrase qui en parle. Indiquez le statut (vendu, en_developpement, accord_non_conclu, plateforme), le stade tel qu'écrit, le dernier et le prochain jalon avec leur date telle qu'écrite, l'origine (interne, acquisition, licence, partenariat, non_dit) et les segments publiés qui le contiennent (leurs identifiants tels que donnés, au plus un par axe ; liste vide si aucun). Si la société compte des éléments sans les nommer, donnez leur nombre et la phrase. Ne jugez ni le succès ni la taille du marché. Répondez en JSON : {\"elements\": [{\"passage\": \"P1\", \"phrase\": \"...\", \"nom\": \"...\", \"marche\": null, \"statut\": \"...\", \"stade\": \"...\", \"dernier_jalon\": {\"libelle\": \"...\", \"date\": \"...\"}, \"prochain_jalon\": null, \"origine\": \"...\", \"segments\": []}], \"non_nommes\": {\"nombre\": 3, \"passage\": \"P2\", \"phrase\": \"...\"}}."
   },
   "couverture": {
     "_note": "Un nom de liste est couvert par un élément dont le nom le contient, ou qu'il contient (forme comparable : casse, espaces, ponctuation). Un segment publié est couvert par un élément rattaché à lui.",
-    "nom_min_caracteres": 3
+    "nom_min_caracteres": 3,
+    "_alias_mots_max": "Lot 4 (référentiel 1.7.0) : « A (B) » écrit comme nom, ou dans un passage montré quand A est déjà un nom de la carte, fait de A et B deux noms du même élément si B a au plus alias_mots_max mots (une marque, sa dénomination commune, son code de développement). Les lignes d'un même élément sous ses noms fusionnent ; une ligne sans marché est fondue dans ses lignes à marché.",
+    "alias_mots_max": 4
   },
   "classement": {
     "_note": "Troisième lecture, distincte du relevé : le traitement de chaque ligne dans le futur modèle et les débats de la thèse. Règles : arbitrage du 2026-12-12, question 1 → a (roadmap/V3/M6-carte-sources-profit.md §4). Le code vérifie la structure (rattachement unique vers une ligne propre, un seul découpage par segment, débats cités) ; le sens est relu (relecteur, étalons).",

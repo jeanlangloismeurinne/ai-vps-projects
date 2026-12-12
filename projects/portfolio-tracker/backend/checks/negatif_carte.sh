@@ -28,7 +28,7 @@ mutations=(
 # [G3] un segment est couvert dès qu'il existe une ligne, rattachée ou non.
 "$C¦            par = tuple(el.cle() for el in elements if seg.membre in el.segments)¦            par = tuple(el.cle() for el in elements)¦[G3] un segment publié sans aucune ligne"
 # [G3] un nom de liste est couvert par n'importe quelle ligne.
-"$C¦            par = tuple(el.cle() for el in elements if _couvre(el.nom, e.nom, minimum))¦            par = tuple(el.cle() for el in elements)¦[G3] un élément oublié par la carte"
+"$C¦            par = tuple(el.cle() for el in elements if _couvre(el.nom, e.nom, minimum)¦            par = tuple(el.cle() for el in elements if True¦[G3] un élément oublié par la carte"
 # [G3] un nom de liste qui désigne un segment n'est plus rapproché de lui.
 "$C¦        seg = e if e.source == C.SEGMENT_PUBLIE else membre_de(e.nom, segments)¦        seg = e if e.source == C.SEGMENT_PUBLIE else None¦[G3] fictif complet"
 # [G3] un élément sans segment n'est plus signalé.
@@ -153,6 +153,18 @@ mutations=(
 "$C¦    return tuple(dict.fromkeys(str(d[\"genre\"]) for d in (r.get(\"dossier\") or {}).get(\"demandes\") or ()))¦    return (\"presentation_aux_investisseurs\", \"liste_des_programmes_ou_produits\")¦[L4] sans demande de la carte"
 "$C¦    if not isinstance(de, Mapping) or any(¦    if de is None and False and any(¦[R] paramètres refusés : documents entiers sans plafonds"
 "$C¦    if int(de[\"caracteres_max\"]) < int(de[\"caracteres_par_document\"]):¦    if False:¦[R] paramètres refusés : plafond d'ensemble"
+# [L4] (référentiel 1.7.0) les noms d'un même élément.
+"$R¦        cle = (coeur.canon(nom, groupes), coeur.forme(marche))¦        cle = (coeur.forme(nom), coeur.forme(marche))¦[L4] « Fictinib » et « Fictinib (FX-305) »"
+"$C¦                        or (groupes and canon(el.nom, groupes) == canon(e.nom, groupes)))¦                        )¦[L4] un code écrit « nom (code) »"
+"$C¦                if a in connus:¦                if True:¦[L4] « A (B) » dans un texte relie B"
+"$C¦        return bool(t) and len(t.split()) <= mots_max and bool(re.search(r\"[a-z]\", t))¦        return bool(t)¦[L4] « A (B) » dans un texte relie B"
+"$C¦            parent[max(ra, rb)] = min(ra, rb)¦            pass¦[L4] « Fictinib » et « Fictinib (FX-305) »"
+"$R¦        if el.marche or j is None:¦        if True:¦[L4] la ligne restée sans marché est fondue"
+"$C¦    if int(r.get(\"couverture\", {}).get(\"alias_mots_max\", 0)) < 1:¦    if False:¦[R] paramètres refusés : alias sans plafond"
+"$KP¦    if lecture.get(\"tour_par_expression\"):¦    if False:¦[L4] au tour par expression"
+"$KP¦            tour.append(((rangs[cle[0]], cle[0]), p))¦            tour.append(((cle[0], rangs[cle[0]]), p))¦[L4] au tour par expression"
+"$KP¦    if lecture.get(\"tour_par_expression\"):¦    if True:¦[L4] sans tour (M5)"
+"$J¦    \"tour_par_expression\": true,¦    \"tour_par_expression\": false,¦[L4] la carte lit au tour"
 )
 HOTE_SI_SANS_CONTENEUR=0
 source "$(dirname "$0")/_negatif.sh"

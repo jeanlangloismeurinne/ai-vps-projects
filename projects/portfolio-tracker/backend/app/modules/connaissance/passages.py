@@ -86,8 +86,9 @@ def _fenetre(lignes: tuple[str, ...], ligne: int, voisines: int, cars: int) -> t
 async def candidats(depot: Any, *, emetteur: str, expressions: Sequence[str], lecture: Mapping[str, Any],
                     exclues: frozenset[str] = frozenset()):
     """Les passages à montrer : liste de dicts {id, empreinte, lecteur, genre, publie_le, adresse, debut, fin,
-    texte}, dans l'ordre des expressions puis du plus récent. `lecture` porte `mots_intercales_max`,
-    `passages_max`, `lignes_voisines`, `caracteres_voisins`. `exclues` : les documents (empreintes) à ne pas
+    texte}, dans l'ordre des expressions puis du plus récent — ou, si `lecture["tour_par_expression"]` est vrai,
+    un passage par expression à tour de rôle. `lecture` porte `mots_intercales_max`, `passages_max`,
+    `lignes_voisines`, `caracteres_voisins`. `exclues` : les documents (empreintes) à ne pas
     montrer — montrés ailleurs en entier, ou d'une source non admise ; ils restent comptés parmi les lus."""
     lues = await _lectures_lues(depot, emetteur)
     retenus: dict[str, tuple[tuple, C.Passage]] = {}
@@ -106,6 +107,16 @@ async def candidats(depot: Any, *, emetteur: str, expressions: Sequence[str], le
             if deja is None or (cle[1], cle[0]) < (deja[0][1], deja[0][0]):
                 retenus[texte] = (cle, p)
     ordonnes = [p for _, p in sorted(retenus.values(), key=lambda x: x[0])]
+    if lecture.get("tour_par_expression"):
+        # Chaque expression prend un passage à son tour (le plus récent d'abord) : une expression fréquente
+        # n'épuise plus le plafond avant que les suivantes soient lues. Débrayable : absent, l'ordre des
+        # expressions fait foi (M5).
+        rangs: dict[int, int] = {}
+        tour = []
+        for cle, p in sorted(retenus.values(), key=lambda x: x[0]):
+            rangs[cle[0]] = rangs.get(cle[0], -1) + 1
+            tour.append(((rangs[cle[0]], cle[0]), p))
+        ordonnes = [p for _, p in sorted(tour, key=lambda x: x[0])]
     passages, couverts = [], set()
     for p in ordonnes:
         if len(passages) >= int(lecture["passages_max"]):     # le plafond porte sur ce qui est MONTRÉ

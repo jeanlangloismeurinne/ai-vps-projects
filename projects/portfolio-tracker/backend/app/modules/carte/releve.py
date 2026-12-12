@@ -106,7 +106,8 @@ async def _listes(depot: Any, *, emetteur: str, objet: Any, par_id: Mapping[str,
 
 async def _elements(depot: Any, *, emetteur: str, objet: Any, par_id: Mapping[str, Mapping[str, Any]],
                     segments: Sequence[C.EntreeDeListe], lecture: Mapping[str, Any], le: str, refus: list[str],
-                    signaux: list[str]) -> tuple[list[C.Element], C.NonNommes | None]:
+                    signaux: list[str], groupes: Mapping[str, str] | None = None
+                    ) -> tuple[list[C.Element], C.NonNommes | None]:
     liste = objet.get("elements") if isinstance(objet, Mapping) else None
     if not isinstance(liste, list):
         refus.append("éléments : la réponse ne porte pas de liste « elements »")
@@ -161,7 +162,7 @@ async def _elements(depot: Any, *, emetteur: str, objet: Any, par_id: Mapping[st
         nouveau = C.Element(nom=nom, marche=marche, statut=statut, origine=origine, segments=tuple(rattaches),
                             stade=str(e.get("stade") or "").strip(), dernier_jalon=_jalon(e.get("dernier_jalon")),
                             prochain_jalon=_jalon(e.get("prochain_jalon")), pieces=(piece,))
-        cle = nouveau.cle()
+        cle = (coeur.canon(nom, groupes), coeur.forme(marche))   # un même élément sous ses différents noms
         deja = fusion.get(cle)
         if deja is None:
             fusion[cle] = nouveau
@@ -173,7 +174,7 @@ async def _elements(depot: Any, *, emetteur: str, objet: Any, par_id: Mapping[st
                                 segments=deja.segments or nouveau.segments, stade=deja.stade or nouveau.stade,
                                 dernier_jalon=deja.dernier_jalon or nouveau.dernier_jalon,
                                 prochain_jalon=deja.prochain_jalon or nouveau.prochain_jalon, pieces=pieces)
-    elements = list(fusion.values())
+    elements = _fondre_sans_marche(list(fusion.values()), groupes, signaux)
     for el in elements:
         if segments and not el.segments:
             signaux.append(f"« {el.nom} » : rattaché à aucun segment publié")
@@ -194,6 +195,31 @@ async def _elements(depot: Any, *, emetteur: str, objet: Any, par_id: Mapping[st
             except K.PieceRefusee as exc:
                 refus.append(f"non nommés : citation refusée par la base de connaissance — {exc}")
     return elements, non_nommes
+
+
+def _fondre_sans_marche(elements: list[C.Element], groupes: Mapping[str, str] | None,
+                        signaux: list[str]) -> list[C.Element]:
+    """Un élément relevé sans marché ET avec un ou plusieurs marchés (sous l'un de ses noms) ferait compter deux
+    fois la même source : la ligne sans marché est fondue dans la première ligne à marché, ses pièces réunies, et
+    la carte le signale."""
+    avec: dict[str, int] = {}
+    for i, el in enumerate(elements):
+        if el.marche:
+            avec.setdefault(coeur.canon(el.nom, groupes), i)
+    garde = list(elements)
+    retires = set()
+    for i, el in enumerate(elements):
+        j = avec.get(coeur.canon(el.nom, groupes))
+        if el.marche or j is None:
+            continue
+        cible = garde[j]
+        vues = {y.origines["piece"] for y in cible.pieces}
+        garde[j] = C.Element(**{**{f: getattr(cible, f) for f in cible.__dataclass_fields__},
+                                "pieces": cible.pieces + tuple(x for x in el.pieces if x.origines["piece"] not in vues)})
+        retires.add(i)
+        signaux.append(f"« {el.nom} » sans marché : fondu dans « {cible.nom} » × « {cible.marche} » "
+                       "(le même élément, relevé aussi avec son marché)")
+    return [el for i, el in enumerate(garde) if i not in retires]
 
 
 # ── Le relevé ────────────────────────────────────────────────────────────────────────────────────────
@@ -263,8 +289,13 @@ async def relever(depot: Any, *, emetteur: str, comptes: Any, modele: C.Modele, 
         reponses[quoi] = objet
     listes_doc = await _listes(depot, emetteur=emetteur, objet=reponses["listes"], par_id=par_id, lecture=lecture,
                                le=le, refus=refus)
+    brut = reponses["elements"].get("elements") if isinstance(reponses["elements"], Mapping) else None
+    groupes = coeur.alias([str(e.get("nom") or "") for e in (brut if isinstance(brut, list) else ())
+                           if isinstance(e, Mapping)] + [x.nom for x in listes_doc],
+                          [p["texte"] for p in passages], int(r["couverture"]["alias_mots_max"]))
     elements, non_nommes = await _elements(depot, emetteur=emetteur, objet=reponses["elements"], par_id=par_id,
-                                           segments=segments, lecture=lecture, le=le, refus=refus, signaux=signaux)
+                                           segments=segments, lecture=lecture, le=le, refus=refus, signaux=signaux,
+                                           groupes=groupes)
     base["modele_classement"] = str(r["classement"]["modele"])
 
     async def citer(p: Mapping[str, Any], phrase: str) -> C.Piece:
@@ -278,11 +309,11 @@ async def relever(depot: Any, *, emetteur: str, comptes: Any, modele: C.Modele, 
         d = getattr(exc, "depense", None)
         if isinstance(d, Depense):
             total = _somme(total, d)
-        listes = coeur.couvrir(elements, tuple(segments) + tuple(listes_doc), r)
+        listes = coeur.couvrir(elements, tuple(segments) + tuple(listes_doc), r, groupes)
         return C.Carte(elements=tuple(elements), listes=listes, non_nommes=non_nommes, refus=tuple(refus),
                        signaux=tuple(signaux), statut_lecture=C.EN_ECHEC, raison=f"lecture du classement en échec : {exc}",
                        depense=total, **base)
     total = _somme(total, depense_cl)
-    listes = coeur.couvrir(elements, tuple(segments) + tuple(listes_doc), r)
+    listes = coeur.couvrir(elements, tuple(segments) + tuple(listes_doc), r, groupes)
     return C.Carte(elements=tuple(elements), listes=listes, non_nommes=non_nommes, refus=tuple(refus),
                    signaux=tuple(signaux), statut_lecture=C.LUE, raison="", depense=total, debats=debats, **base)

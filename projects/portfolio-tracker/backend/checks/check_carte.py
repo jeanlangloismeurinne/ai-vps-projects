@@ -137,9 +137,11 @@ check(carte is not None and all(e.pieces and e.pieces[0].origines.get("piece") a
       "[G5] chaque élément a sa pièce citée par M3 (identifiant, lignes)")
 
 c5, _, _ = relever(Simule(elements=[{**ELEMENTS[3], "marche": "severe asthma"}, *ELEMENTS[4:]]))
-f = elt(c5, "Fictimab", "")
-check(f is not None and any("severe asthma" in s and "retiré" in s for s in c5.signaux),
+check(c5 is not None and any("severe asthma" in s and "retiré" in s for s in c5.signaux)
+      and not any(e.marche == "severe asthma" for e in c5.elements),
       "[G5] un marché non recopié du passage est retiré et signalé", str(c5 and c5.signaux))
+check(c5 is not None and elt(c5, "Fictimab", "") is None and any("fondu" in s for s in c5.signaux),
+      "[L4] la ligne restée sans marché est fondue dans les lignes à marché du même élément", str(c5 and c5.signaux))
 
 c6, _, _ = relever(Simule(elements=[*ELEMENTS, el(L3, "Zeta Analyzer Max", None, "vendu", ["Instruments"])]))
 check(c6 is not None and any("Zeta Analyzer Max" in r and "pas écrit" in r for r in c6.refus) and len(c6.elements) == 7,
@@ -222,6 +224,7 @@ check(refuse(lambda r: r["lecture"].__setitem__("expressions", [])), "[R] param�
 check(refuse(lambda r: r["lecture"].__setitem__("consigne_elements", r["lecture"]["consigne_elements"].replace(
     "accord_non_conclu", "accord"))), "[R] paramètres refusés : la consigne ne nomme pas un statut")
 check(refuse(lambda r: r["lecture"].pop("passages_max")), "[R] paramètres refusés : plafond de passages absent")
+check(refuse(lambda r: r["couverture"].pop("alias_mots_max")), "[R] paramètres refusés : alias sans plafond de mots")
 check(refuse(lambda r: r["lecture"].pop("documents_entiers")), "[R] paramètres refusés : documents entiers sans plafonds")
 check(refuse(lambda r: r["lecture"]["documents_entiers"].__setitem__("caracteres_max", 10)),
       "[R] paramètres refusés : plafond d'ensemble sous le plafond par document")
@@ -543,6 +546,63 @@ check(cles is not None and cles[0] != cles[1],
       "[L4] une source admise après coup change la clé de relevé (la carte sera relevée avec son document)")
 check(cles is not None and cles[0] != cles[2],
       "[L4] les genres lus en entier entrent dans la clé de relevé")
+
+# ── [L4] un même élément sous plusieurs noms (référentiel 1.7.0) ──────────────────────────────────────────
+ALIAS_DOC = ["Fictinib (FX-305) enrolled its first psoriasis patient.",
+             "Our product candidates are FX-305 and FX-990."]
+
+
+async def relever_alias(modele):
+    d = await depot_fictif()
+    lec, lignes = lecture_m3("doc-alias", "annonces_importantes", "2026-12-01", ALIAS_DOC)
+    await d.ranger_lecture(lec, lignes)
+    return await C.relever(d, emetteur=EMETTEUR, comptes=comptes(), modele=modele, le=LE)
+
+
+m_al = Simule(elements=ELEMENTS + [el(ALIAS_DOC[0], "Fictinib (FX-305)", "psoriasis", "en_developpement",
+                                     ["Therapeutics"])],
+              listes=LISTES + [(ALIAS_DOC[1], ["FX-305", "FX-990"])])
+c_al, _ = run(relever_alias(m_al))
+fx = [e for e in (c_al.elements if c_al else ()) if "fictinib" in _forme(e.nom)]
+check(len(fx) == 1 and len(fx[0].pieces) == 2,
+      "[L4] « Fictinib » et « Fictinib (FX-305) » dans le même marché font une seule ligne, pièces réunies",
+      str([(e.nom, e.marche, len(e.pieces)) for e in fx]))
+check(liste(c_al, "FX-305") is not None and liste(c_al, "FX-305").couvert_par,
+      "[L4] un code écrit « nom (code) » dans un passage est couvert par la ligne du nom", str(liste(c_al, "FX-305")))
+check(liste(c_al, "FX-990") is not None and not liste(c_al, "FX-990").couvert_par,
+      "[L4] un code sans lien écrit reste non couvert")
+check(elt(c_al, "Zeta Analyzer", "hospital laboratories") is not None
+      and elt(c_al, "Zeta Analyzer Pro", "hospital laboratories") is not None,
+      "[L4] deux produits distincts dont l'un contient le nom de l'autre ne fusionnent pas")
+from app.modules.carte import coeur as CCOEUR  # noqa: E402
+g = CCOEUR.alias(["Rasonque", "daraxonrasib"], ["RASONQUE (daraxonrasib) is approved.",
+                                                  "Rasonque (51%) of sales.", "the inhibitor (RMC-1) is new"], 4)
+check(g.get("rasonque") == g.get("daraxonrasib") and "51" not in g and "rmc 1" not in g,
+      "[L4] « A (B) » dans un texte relie B à A seulement si A est un nom de la carte et B un nom (pas un nombre)",
+      str(g))
+
+# ── [L4] chaque expression prend un passage à son tour (référentiel 1.8.0) ───────────────────────────────────
+TOUR_DOC = ["Alpha widgets sold well.", "x", "x", "Alpha widgets again.", "x", "x", "Alpha widgets third.", "x", "x",
+            "Our market platforms are Instruments and Therapeutics.", "x"]
+
+
+async def _tour(tour):
+    d = K.DepotMemoire()
+    lec, lignes = lecture_m3("doc-tour", "derniers_comptes_annuels", "2026-02-25", TOUR_DOC)
+    await d.ranger_lecture(lec, lignes)
+    lecture = {**ref()["lecture"], "passages_max": 2, "lignes_voisines": 0, "tour_par_expression": tour}
+    ps, _ = await K.passages_en_contexte(d, emetteur=EMETTEUR, expressions=["alpha widgets", "market platforms"],
+                                         lecture=lecture)
+    return [p["texte"] for p in ps]
+
+
+avec_tour, _ = run(_tour(True))
+sans_tour, _ = run(_tour(False))
+check(avec_tour is not None and any("market platforms" in t for t in avec_tour),
+      "[L4] au tour par expression, une expression fréquente n'épuise pas le plafond", str(avec_tour))
+check(sans_tour is not None and not any("market platforms" in t for t in sans_tour),
+      "[L4] sans tour (M5), l'ordre des expressions fait foi", str(sans_tour))
+check(bool(ref()["lecture"].get("tour_par_expression")), "[L4] la carte lit au tour par expression")
 
 # [G11] budget : les trois lectures sur un seul modèle Flash (arbitrage de l'utilisateur du 2026-12-12, référentiel 1.2.0).
 _modeles = {k: ref()[k]["modele"] for k in ("lecture", "classement", "relecture")}

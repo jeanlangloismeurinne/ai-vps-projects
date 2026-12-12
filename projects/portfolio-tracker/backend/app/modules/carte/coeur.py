@@ -42,6 +42,8 @@ def valider(r: Mapping[str, Any]) -> None:
             raise C.ReferentielInvalide(f"la consigne ne nomme pas le statut {statut!r}")
     if int(r.get("couverture", {}).get("nom_min_caracteres", 0)) < 1:
         raise C.ReferentielInvalide("couverture : nom_min_caracteres absent ou nul")
+    if int(r.get("couverture", {}).get("alias_mots_max", 0)) < 1:
+        raise C.ReferentielInvalide("couverture : alias_mots_max absent ou nul")
     for section, cles, mots in (("classement", _CLES_CLASSEMENT, C.TRAITEMENTS + C.DECOUPES),
                                 ("relecture", _CLES_RELECTURE, C.NATURES)):
         bloc = r.get(section)
@@ -125,6 +127,68 @@ def membre_de(texte: str, segments: Sequence[C.EntreeDeListe]) -> C.EntreeDeList
     return None
 
 
+# ── Les noms d'un même élément (lot 4) ───────────────────────────────────────────────────────────────
+
+_NOM_ET_AUTRE = re.compile(r"^(.+?)\s*\(([^()]+)\)\s*$")
+_PARENTHESE = re.compile(r"([^()\n]{1,200}?)\s*\(([^()\n]{1,80})\)")
+
+
+def alias(noms: Sequence[str], textes: Sequence[str], mots_max: int) -> dict[str, str]:
+    """Les noms qui désignent le même élément, par une règle de FORME : « A (B) » écrit comme nom, ou écrit dans
+    un passage montré quand A (ses derniers mots) est déjà un nom de la carte et B un nom court (au plus `mots_max`
+    mots, avec une lettre). Ainsi une marque, sa dénomination commune et son code de développement se rejoignent.
+    Rend forme → forme canonique du groupe (la plus petite dans l'ordre alphabétique) ; un nom seul est son propre
+    canon."""
+    parent: dict[str, str] = {}
+
+    def trouver(x: str) -> str:
+        parent.setdefault(x, x)
+        while parent[x] != x:
+            parent[x] = parent[parent[x]]
+            x = parent[x]
+        return x
+
+    def unir(a: str, b: str) -> None:
+        ra, rb = trouver(a), trouver(b)
+        if ra != rb:
+            parent[max(ra, rb)] = min(ra, rb)
+
+    def court(t: str) -> bool:
+        return bool(t) and len(t.split()) <= mots_max and bool(re.search(r"[a-z]", t))
+
+    connus = set()
+    for n in noms:
+        f = forme(n)
+        if not f:
+            continue
+        connus.add(f)
+        trouver(f)
+        m = _NOM_ET_AUTRE.match(n or "")
+        if m:
+            a, b = forme(m.group(1)), forme(m.group(2))
+            for x in (a, b):
+                if court(x):
+                    connus.add(x)
+                    unir(f, x)
+    for t in textes:
+        for m in _PARENTHESE.finditer(t or ""):
+            b = forme(m.group(2))
+            if not court(b):
+                continue
+            mots = forme(m.group(1)).split()
+            for k in range(min(mots_max, len(mots)), 0, -1):
+                a = " ".join(mots[-k:])
+                if a in connus:
+                    unir(a, b)
+                    break
+    return {x: trouver(x) for x in list(parent)}
+
+
+def canon(nom: str, groupes: Mapping[str, str] | None) -> str:
+    f = forme(nom)
+    return (groupes or {}).get(f, f)
+
+
 # ── Le contrôle d'exhaustivité (G3) ──────────────────────────────────────────────────────────────────
 
 def _couvre(nom_element: str, nom_liste: str, minimum: int) -> bool:
@@ -135,7 +199,7 @@ def _couvre(nom_element: str, nom_liste: str, minimum: int) -> bool:
 
 
 def couvrir(elements: Sequence[C.Element], listes: Sequence[C.EntreeDeListe],
-            ref: Mapping[str, Any]) -> tuple[C.EntreeDeListe, ...]:
+            ref: Mapping[str, Any], groupes: Mapping[str, str] | None = None) -> tuple[C.EntreeDeListe, ...]:
     """Chaque entrée de liste avec les clés des éléments qui la couvrent : un segment publié par un élément
     rattaché à lui (un nom écrit qui désigne un segment publié aussi) ; un autre nom écrit par un élément dont le
     nom le contient ou qu'il contient."""
@@ -148,7 +212,8 @@ def couvrir(elements: Sequence[C.Element], listes: Sequence[C.EntreeDeListe],
             # un segment publié, ou un nom écrit qui en désigne un : couvert par les lignes qui s'y rattachent
             par = tuple(el.cle() for el in elements if seg.membre in el.segments)
         else:
-            par = tuple(el.cle() for el in elements if _couvre(el.nom, e.nom, minimum))
+            par = tuple(el.cle() for el in elements if _couvre(el.nom, e.nom, minimum)
+                        or (groupes and canon(el.nom, groupes) == canon(e.nom, groupes)))
         out.append(C.EntreeDeListe(source=e.source, nom=e.nom, axe=e.axe, membre=e.membre, piece=e.piece,
                                    couvert_par=tuple(dict.fromkeys(par))))
     return tuple(out)
