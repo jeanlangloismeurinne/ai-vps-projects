@@ -18,10 +18,14 @@ But : un chemin de pensée du nom d'une entreprise à « acheter / attendre / re
   (règle + trois questions, graphiques en tiroirs), cartes = position de valeur, probabilité de nouveau plus haut
   déplacée dans « Élan du cours », vocabulaire (« caduc » → « non fiable », « ancienneté » → « mois effacés »),
   version téléphone. Détail : `ARCHITECTURE.md` § Parcours de décision.
-- **Phase 0 — mesure (gratuite, à lancer)** : juste valeur candidate = prix qui, avec la croissance réelle déjà
-  livrée pendant 10 ans puis revente au multiple habituel (médiane bornée 12-30), rend autant que la référence ;
-  grille de verdict mesurée sur l'historique (rendement 3 ans contre la médiane des titres du même mois, comme le
-  plafond ; témoins Nvidia, Microsoft, semi-conducteurs, Cisco ; test négatif).
+- **Phase 0 — mesure FAITE le 2026-12-12** (scratchpad `jv/jv.py`, 61 titres, 5 480 mois-titres 2017-2026) :
+  JV = moyenne 3 ans × (1+g)^10 × M ÷ (1+r)^10, g = croissance réelle livrée (plus longue durée), M = médiane propre
+  bornée 12-30, r = 5 % réel (A) ou S&P 10 ans glissants (B, médiane 10,9 %). Critère : 36 mois contre la médiane du mois.
+  Résultat : le milieu de la grille (0,7-1,5) ne départage RIEN (−2 à 0 %) ; quintile bas +18 % (A) mais porté par
+  2022-2026 et par les hyper-croissances extrapolées (Nvidia, Micron g = 60-165 %/an → R ≈ 0,02) : plafonner g à 15 %
+  l'annule (+0 %). Seul le haut tient dans toutes les variantes : R > 2,5 → −9 % à 36 mois (18 titres). Tests négatifs
+  passés (permutation 0/20 ; g futur double l'écart). R > 1 équivaut à « croissance exigée > livrée » (piste D du
+  plafond) : la JV est la même information en dollars, pas un verdict d'achat.
 - **Phase 2 — juste valeur** dans `valeur.py` (détenteur unique, check + mutations), repère central sur la règle, puis verdict.
 - **Phase 3 — décider et suivre** : journal des décisions (`nasdaq_decisions`), alertes (seuil franchi, bénéfices en recul).
 - **Arbitrages attendus de l'utilisateur** : (1) définition de la juste valeur et rendement exigé (référence ou
