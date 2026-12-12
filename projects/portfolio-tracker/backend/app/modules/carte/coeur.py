@@ -51,6 +51,9 @@ def valider(r: Mapping[str, Any]) -> None:
         raise C.ReferentielInvalide("classement : debats_max absent ou nul")
     if not 0.0 < float(r["relecture"]["rappel_min"]) <= 1.0:
         raise C.ReferentielInvalide("relecture : rappel_min hors de ]0, 1]")
+    ec = r.get("ecran")
+    if not isinstance(ec, Mapping) or int(ec.get("lignes_autour", -1)) < 0 or int(ec.get("lignes_citees_max", 0)) < 1:
+        raise C.ReferentielInvalide("ecran : lignes_autour (au moins 0) et lignes_citees_max (au moins 1)")
     d = r.get("dossier")
     if not isinstance(d, Mapping):
         raise C.ReferentielInvalide("section « dossier » absente")

@@ -34,6 +34,7 @@ from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 from _harness import Bilan, table_absente  # noqa: E402
+import _residu as RS  # noqa: E402 — le résidu compté sur l'univers du test (la production écrit pendant)
 
 BACKEND = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(BACKEND))
@@ -292,7 +293,7 @@ async def main() -> None:
                                      + (f" — tables absentes : {', '.join(absentes)}" if absentes else "")):
             await conn.close()
             return
-        avant = [await conn.fetchval(f"SELECT count(*) FROM {t}") for t in TABLES]
+        avant = [await RS.compte(conn, t) for t in TABLES]
         try:
             tr = conn.transaction()
             await tr.start()
@@ -312,7 +313,7 @@ async def main() -> None:
         except Exception as exc:  # noqa: BLE001 — un plantage est un échec NOMMÉ, le bilan est atteint
             b.check(False, f"section interrompue{etiquette} — {type(exc).__name__}: {exc}")
         finally:
-            apres = [await conn.fetchval(f"SELECT count(*) FROM {t}") for t in TABLES]
+            apres = [await RS.compte(conn, t) for t in TABLES]
             b.check(apres == avant, f"[P0]{etiquette} aucun résidu : les transactions sont annulées")
             await conn.close()
 

@@ -1,0 +1,338 @@
+// La carte des sources de profit d'un émetteur, sur la page de l'émetteur (M6 lot 3c : G7, G10). Chaque élément
+// (métier, produit, molécule, accord) × le marché qu'il vise, son statut, son traitement dans le futur modèle, les
+// segments publiés qui le contiennent ; chaque phrase citée se montre à sa place dans le document, ses lignes
+// surlignées, avec sa page et ce que vaut sa source aujourd'hui. Puis : la couverture des listes de la société, la
+// relecture indépendante, les débats proposés, et votre validation (carte + débats retenus, en un lot).
+// Tout vient de GET /v2/emetteurs/{e}/carte ; rien de payant ne part d'ici.
+import { useState, useEffect, useCallback } from 'react'
+import { Card, CardHeader, CardBody, Badge, EmptyState } from './index'
+
+const API = process.env.NEXT_PUBLIC_API_URL || 'http://localhost:8050'
+
+const INPUT = 'w-full rounded-lg bg-gray-950 border border-gray-700 px-3 py-1.5 text-sm text-gray-200 focus:outline-none focus:border-emerald-600'
+const BTN = 'px-3 py-1.5 text-xs font-semibold rounded-lg text-white disabled:opacity-50'
+
+// Le vocabulaire du contrat, dit comme dans un fonds (affichage seulement).
+const STATUTS = {
+  vendu: { libelle: 'vendu', variant: 'emerald' },
+  en_developpement: { libelle: 'en développement', variant: 'sky' },
+  accord_non_conclu: { libelle: 'accord non conclu', variant: 'amber' },
+  plateforme: { libelle: 'plateforme', variant: 'gray' },
+}
+const TRAITEMENTS = { ligne_propre: 'ligne propre', rattachee: 'rattachée', hors_modele: 'hors modèle' }
+const NATURES = {
+  oubli: 'oubli', marche_non_soutenu: 'marché non soutenu par sa pièce',
+  double_compte: 'compté deux fois', classement: 'classement contraire aux règles',
+}
+
+const fr = (v, d = 0) => Number(v).toLocaleString('fr-FR', { minimumFractionDigits: d, maximumFractionDigits: d })
+const cle = (nom, marche) => `${nom}␟${marche || ''}`
+
+function detailDe(data, code) {
+  const d = data && data.detail
+  if (typeof d === 'string') return d
+  if (Array.isArray(d)) return d.map(x => x.msg).join(' ; ')
+  return `Refusé (code ${code}).`
+}
+
+function Titre({ children }) {
+  return <h3 className="text-xs font-semibold text-gray-400 uppercase tracking-wide">{children}</h3>
+}
+
+// Ce que vaut la source aujourd'hui (M3) : admise ou non, son niveau, une révocation signalée.
+function ValeurSource({ v }) {
+  if (!v) return <Badge variant="red">source non qualifiée</Badge>
+  if (v.revoquee_le) return <Badge variant="red">source révoquée le {v.revoquee_le}</Badge>
+  return <Badge variant={v.admise ? 'emerald' : 'amber'}>{v.admise ? `source admise${v.niveau ? ` · ${v.niveau}` : ''}` : 'source non admise'}</Badge>
+}
+
+// Une phrase citée : à sa place dans le document, ses lignes surlignées.
+function Piece({ p, ecran }) {
+  const o = p.origines || {}
+  const x = (ecran || {})[o.piece] || null
+  const [ouvert, setOuvert] = useState(false)
+  const pages = x && x.pages ? (x.pages.debut === x.pages.fin ? `page ${x.pages.debut}` : `pages ${x.pages.debut}-${x.pages.fin}`) : ''
+  return (
+    <li className="space-y-1">
+      <blockquote className="border-l-2 border-sky-700 pl-3 text-xs text-gray-200 italic">« {p.libelle} »</blockquote>
+      <div className="pl-3 flex flex-wrap items-center gap-2 text-[11px] text-gray-500">
+        {o.genre && <span>{o.genre.replace(/_/g, ' ')}</span>}
+        {o.publie_le && <span>publié le {o.publie_le}</span>}
+        {o.lignes && <span>lignes {o.lignes}</span>}
+        {pages && <span className="text-gray-300">{pages}</span>}
+        {x && <ValeurSource v={x.valeur} />}
+        {o.adresse ? <a href={o.adresse} target="_blank" rel="noreferrer" className="text-sky-400 hover:underline">document</a> : <span>document sans adresse</span>}
+        {x && x.contexte && x.contexte.length > 0 && (
+          <button className="text-sky-400 hover:underline" onClick={() => setOuvert(!ouvert)}>
+            {ouvert ? 'masquer le passage' : 'voir dans le document'}
+          </button>
+        )}
+      </div>
+      {x && x.manque && <p className="pl-3 text-[11px] text-red-400">{x.manque}</p>}
+      {x && x.note_page && <p className="pl-3 text-[11px] text-amber-400">{x.note_page}</p>}
+      {x && x.valeur && !x.valeur.admise && <p className="pl-3 text-[11px] text-amber-400">{x.valeur.motif}</p>}
+      {ouvert && x && (
+        <div className="ml-3 rounded-lg border border-gray-800 bg-gray-950 p-2 font-mono text-[11px] leading-5 overflow-x-auto">
+          {x.contexte.map(l => (
+            <div key={l.n} className={`flex gap-3 ${l.citee ? 'bg-amber-900/40 text-amber-100' : 'text-gray-500'}`}>
+              <span className="w-10 shrink-0 text-right text-gray-600 select-none">{l.n}</span>
+              <span className="whitespace-pre-wrap">{l.texte}</span>
+            </div>
+          ))}
+          {x.lignes_coupees && <p className="text-gray-500 mt-1">… la citation continue au-delà (coupée à l'écran)</p>}
+          {x.autres_lignes && x.autres_lignes.length > 0 && (
+            <p className="text-gray-500 mt-1">Le même texte figure aussi lignes {x.autres_lignes.join(', ')}.</p>
+          )}
+        </div>
+      )}
+    </li>
+  )
+}
+
+function Pieces({ pieces, ecran }) {
+  if (!pieces || pieces.length === 0) return null
+  return (
+    <details className="text-xs">
+      <summary className="cursor-pointer text-gray-500 hover:text-gray-300">{pieces.length} pièce(s)</summary>
+      <ul className="mt-2 space-y-3">{pieces.map((p, i) => <Piece key={i} p={p} ecran={ecran} />)}</ul>
+    </details>
+  )
+}
+
+function Jalon({ j, quand }) {
+  if (!j) return null
+  return <span>{quand} : {j.libelle}{j.date ? ` (${j.date})` : ''}</span>
+}
+
+function Element({ e, ecran, remarques }) {
+  const s = STATUTS[e.statut] || { libelle: e.statut, variant: 'gray' }
+  return (
+    <div className="rounded-xl border border-gray-800 p-3 space-y-2">
+      <div className="flex flex-wrap items-center justify-between gap-2">
+        <span className="text-sm font-medium text-gray-100">
+          {e.nom}{e.marche ? <span className="text-gray-400"> × {e.marche}</span> : <span className="text-gray-600"> × marché non nommé</span>}
+        </span>
+        <span className="flex gap-1">
+          <Badge variant={s.variant}>{s.libelle}</Badge>
+          {e.traitement ? <Badge variant="gray">{TRAITEMENTS[e.traitement] || e.traitement}{e.decoupe ? ` · par ${e.decoupe}` : ''}</Badge>
+            : <Badge variant="amber">non classé</Badge>}
+        </span>
+      </div>
+      <div className="text-xs text-gray-400 flex flex-wrap gap-x-4 gap-y-1">
+        <span>Origine : {e.origine === 'non_dit' ? 'non dite' : e.origine}</span>
+        {e.stade && <span>Stade : {e.stade}</span>}
+        <span>Segments : {e.segments && e.segments.length ? e.segments.join(' · ') : <span className="text-amber-400">non rattaché</span>}</span>
+        {e.rattachee_a && <span>Rattachée à : {e.rattachee_a[0]}{e.rattachee_a[1] ? ` × ${e.rattachee_a[1]}` : ''}</span>}
+        <Jalon j={e.dernier_jalon} quand="Dernier jalon" />
+        <Jalon j={e.prochain_jalon} quand="Prochain jalon" />
+      </div>
+      {remarques.length > 0 && (
+        <ul className="text-xs text-amber-300 space-y-0.5">
+          {remarques.map((r, i) => <li key={i}>Relecteur — {NATURES[r.nature] || r.nature} : {r.motif}</li>)}
+        </ul>
+      )}
+      <Pieces pieces={e.pieces} ecran={ecran} />
+    </div>
+  )
+}
+
+function Listes({ listes, ecran }) {
+  if (!listes || listes.length === 0) return null
+  const non = listes.filter(l => !l.couvert_par || l.couvert_par.length === 0)
+  return (
+    <div className="space-y-2">
+      <Titre>Ce que la société énumère, et ce qui le couvre</Titre>
+      <p className="text-xs text-gray-400">
+        {listes.length} élément(s) des listes de la société ·{' '}
+        {non.length === 0 ? <span className="text-emerald-400">tous couverts par la carte</span>
+          : <span className="text-red-400">{non.length} non couvert(s)</span>}
+      </p>
+      <ul className="text-xs space-y-2">
+        {listes.map((l, i) => (
+          <li key={i} className="space-y-1">
+            <span className={l.couvert_par && l.couvert_par.length ? 'text-gray-300' : 'text-red-400'}>
+              {l.nom}
+            </span>
+            <span className="text-gray-500">
+              {' '}· {l.source === 'segment_publie' ? `segment publié ${l.membre}${l.axe ? ` (axe ${l.axe})` : ''}` : 'liste écrite par la société'}
+              {' '}· {l.couvert_par && l.couvert_par.length
+                ? `couvert par ${l.couvert_par.map(c => c[0] + (c[1] ? ` × ${c[1]}` : '')).join(', ')}`
+                : 'NON COUVERT'}
+            </span>
+            {l.piece && <ul className="mt-1"><Piece p={l.piece} ecran={ecran} /></ul>}
+          </li>
+        ))}
+      </ul>
+    </div>
+  )
+}
+
+// ── Votre validation : la carte vue et les débats retenus, en un lot ─────────────────────────────
+
+function Validation({ vue, emetteur, onFait }) {
+  const c = vue.carte
+  const carte = c.carte
+  const regles = vue.regles_validation || { motif_min: 1, debats_min: 1, debats_max: 3 }
+  const proposes = carte.debats || []
+  const [retenus, setRetenus] = useState(() => proposes.map(d => ({ question: d.question, garde: true })))
+  const [miens, setMiens] = useState([])
+  const [motif, setMotif] = useState('')
+  const [err, setErr] = useState(null)
+  const [envoi, setEnvoi] = useState(false)
+  const elements = carte.elements || []
+
+  const nb = retenus.filter(r => r.garde).length + miens.length
+  const envoyer = async () => {
+    setEnvoi(true); setErr(null)
+    const debats = [
+      ...proposes.map((d, i) => retenus[i].garde ? { question: retenus[i].question, lignes: d.lignes, propose: i + 1 } : null).filter(Boolean),
+      ...miens.map(m => ({ question: m.question, lignes: m.lignes.map(k => k.split('␟')) })),
+    ]
+    try {
+      const r = await fetch(`${API}/v2/emetteurs/${encodeURIComponent(emetteur)}/carte/validation`, {
+        method: 'POST', headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ carte: c.empreinte, motif, debats }),
+      })
+      const data = await r.json().catch(() => null)
+      if (!r.ok) { setErr(detailDe(data, r.status)); return }
+      setMotif(''); setMiens([]); onFait(data)
+    } catch (e) { setErr(String(e)) } finally { setEnvoi(false) }
+  }
+
+  return (
+    <div className="space-y-3">
+      <Titre>Les débats de la thèse, et votre validation</Titre>
+      <p className="text-xs text-gray-500">
+        Retenez entre {regles.debats_min} et {regles.debats_max} débats : ceux que la carte propose (avec leur pièce) et les vôtres.
+        Chaque débat nomme les lignes de la carte qu'il déplace.
+      </p>
+      {proposes.map((d, i) => (
+        <div key={i} className="rounded-lg border border-gray-800 p-2 space-y-1">
+          <label className="flex items-start gap-2 text-xs text-gray-200">
+            <input type="checkbox" checked={retenus[i].garde}
+              onChange={e => setRetenus(retenus.map((r, j) => j === i ? { ...r, garde: e.target.checked } : r))} />
+            <input className={INPUT} value={retenus[i].question}
+              onChange={e => setRetenus(retenus.map((r, j) => j === i ? { ...r, question: e.target.value } : r))} />
+          </label>
+          <p className="text-[11px] text-gray-500 pl-5">Déplace : {d.lignes.map(l => l[0] + (l[1] ? ` × ${l[1]}` : '')).join(' · ')}</p>
+          <ul className="pl-5"><Piece p={d.piece} ecran={vue.pieces} /></ul>
+        </div>
+      ))}
+      {miens.map((m, i) => (
+        <div key={`m${i}`} className="rounded-lg border border-sky-900 p-2 space-y-1">
+          <div className="flex gap-2">
+            <input className={INPUT} placeholder="Votre question" value={m.question}
+              onChange={e => setMiens(miens.map((x, j) => j === i ? { ...x, question: e.target.value } : x))} />
+            <button className="text-xs text-red-400" onClick={() => setMiens(miens.filter((_, j) => j !== i))}>retirer</button>
+          </div>
+          <select multiple className={`${INPUT} h-24`} value={m.lignes}
+            onChange={e => setMiens(miens.map((x, j) => j === i ? { ...x, lignes: Array.from(e.target.selectedOptions).map(o => o.value) } : x))}>
+            {elements.map(el => (
+              <option key={cle(el.nom, el.marche)} value={cle(el.nom, el.marche)}>{el.nom}{el.marche ? ` × ${el.marche}` : ''}</option>
+            ))}
+          </select>
+          <p className="text-[11px] text-gray-500">Les lignes qu'il déplace (plusieurs : Ctrl ou ⌘).</p>
+        </div>
+      ))}
+      <button className="text-xs text-sky-400 hover:underline" onClick={() => setMiens([...miens, { question: '', lignes: [] }])}>
+        + ajouter votre débat
+      </button>
+      <textarea className={INPUT} rows={2} value={motif} onChange={e => setMotif(e.target.value)}
+        placeholder={`Pourquoi vous validez cette carte (au moins ${regles.motif_min} caractères)`} />
+      <div className="flex items-center gap-3">
+        <button className={`${BTN} bg-emerald-700 hover:bg-emerald-600`} disabled={envoi || c.carte.statut_lecture !== 'lue'} onClick={envoyer}>
+          Valider la carte et {nb} débat(s)
+        </button>
+        {c.carte.statut_lecture !== 'lue' && <span className="text-xs text-amber-400">une carte non lue ne se valide pas</span>}
+      </div>
+      {err && <p className="text-xs text-red-400">{err}</p>}
+    </div>
+  )
+}
+
+export default function CarteEmetteur({ emetteur }) {
+  const [vue, setVue] = useState(null)
+  const [err, setErr] = useState(null)
+
+  const charger = useCallback(async () => {
+    try {
+      const r = await fetch(`${API}/v2/emetteurs/${encodeURIComponent(emetteur)}/carte`)
+      const data = await r.json().catch(() => null)
+      if (!r.ok) { setErr(detailDe(data, r.status)); return }
+      setVue(data); setErr(null)
+    } catch (e) { setErr(String(e)) }
+  }, [emetteur])
+  useEffect(() => { charger() }, [charger])
+
+  const c = vue && vue.carte
+  const carte = c && c.carte
+  const rel = c && c.relecture
+  const remarques = (rel && rel.remarques) || []
+  // la clé de chaque élément vient du serveur (même ordre que les éléments) : c'est elle que le relecteur désigne
+  const cles = (c && c.cles) || []
+  const surLigne = i => remarques.filter(r => r.ligne && cles[i] && cle(r.ligne[0], r.ligne[1]) === cle(cles[i][0], cles[i][1]))
+  const oublis = remarques.filter(r => !r.ligne)
+  const ve = vue && vue.validation_en_vigueur
+
+  return (
+    <Card>
+      <CardHeader title="Carte des sources de profit"
+        subtitle={c ? `Relevée le ${c.le} · ${carte.documents} document(s) lu(s), ${carte.passages} passage(s)${carte.modele ? ` · ${carte.modele}` : ''}` : 'Ce qui fait gagner de l’argent à la société, et ce qu’elle prépare'}
+        action={ve ? <Badge variant={ve.sur_la_carte_en_vigueur ? 'emerald' : 'amber'}>{ve.sur_la_carte_en_vigueur ? 'validée' : 'validée sur une carte précédente'}</Badge>
+          : c ? <Badge variant="amber">à valider</Badge> : null} />
+      <CardBody className="space-y-4">
+        {err && <p className="text-xs text-red-400">{err}</p>}
+        {!err && !vue && <p className="text-sm text-gray-500">Chargement…</p>}
+        {vue && !c && <EmptyState title="Aucune carte relevée" description="La carte se relève au passage du dossier, une fois les filtres triés et les documents qu'elle demande arrivés et lus." />}
+        {c && carte.statut_lecture !== 'lue' && (
+          <p className="text-xs text-amber-400">Carte {carte.statut_lecture.replace(/_/g, ' ')} : {carte.raison}</p>
+        )}
+        {c && (
+          <>
+            {carte.non_nommes && (
+              <div className="text-xs text-gray-300 space-y-1">
+                <p>La société compte aussi <span className="text-gray-100">{carte.non_nommes.nombre}</span> élément(s) sans les nommer un à un.</p>
+                <ul><Piece p={carte.non_nommes.piece} ecran={vue.pieces} /></ul>
+              </div>
+            )}
+            <div className="space-y-2">
+              <Titre>Éléments × marchés ({carte.elements.length})</Titre>
+              <div className="space-y-2">{carte.elements.map((e, i) => <Element key={i} e={e} ecran={vue.pieces} remarques={surLigne(i)} />)}</div>
+            </div>
+            <Listes listes={carte.listes} ecran={vue.pieces} />
+            {(carte.signaux.length > 0 || carte.refus.length > 0) && (
+              <details className="text-xs">
+                <summary className="cursor-pointer text-gray-500 hover:text-gray-300">{carte.signaux.length} signal(aux) · {carte.refus.length} proposition(s) écartée(s)</summary>
+                <ul className="mt-2 list-disc pl-5 space-y-0.5 text-amber-300">{carte.signaux.map((s, i) => <li key={`s${i}`}>{s}</li>)}</ul>
+                <ul className="mt-2 list-disc pl-5 space-y-0.5 text-gray-400">{carte.refus.map((s, i) => <li key={`r${i}`}>{s}</li>)}</ul>
+              </details>
+            )}
+            <div className="space-y-1">
+              <Titre>Relecture indépendante</Titre>
+              {!rel ? <p className="text-xs text-gray-500">Pas de relecture pour cette carte.</p>
+                : rel.statut !== 'lue' ? <p className="text-xs text-amber-400">Relecture {rel.statut.replace(/_/g, ' ')} : {rel.raison}</p>
+                : remarques.length === 0 ? <p className="text-xs text-emerald-400">Le relecteur ne relève rien ({rel.modele}).</p>
+                : <p className="text-xs text-amber-300">{remarques.length} remarque(s) du relecteur ({rel.modele}), montrée(s) sur leur ligne.</p>}
+              {oublis.length > 0 && (
+                <ul className="text-xs text-red-300 list-disc pl-5">{oublis.map((r, i) => <li key={i}>Oubli : {r.nom} — {r.motif}</li>)}</ul>
+              )}
+            </div>
+            {ve && (
+              <div className="space-y-1 text-xs text-gray-300">
+                <Titre>Validation en vigueur</Titre>
+                <p>par {ve.auteur} le {ve.le} — « {ve.motif} »
+                  {!ve.sur_la_carte_en_vigueur && <span className="text-amber-400"> · la carte a été refaite depuis : à revalider</span>}</p>
+                <ul className="list-disc pl-5 text-gray-400">{ve.debats.map((d, i) => <li key={i}>{d.question} <span className="text-gray-600">({d.origine === 'propose' ? 'proposé' : 'le vôtre'})</span></li>)}</ul>
+              </div>
+            )}
+            {(!ve || !ve.sur_la_carte_en_vigueur) && <Validation key={c.empreinte} vue={vue} emetteur={emetteur} onFait={setVue} />}
+            <p className="text-[11px] text-gray-500">
+              Dépense de cette carte : {fr(c.depense_usd, 4)} $ · empreinte <span className="font-mono">{c.empreinte.slice(0, 12)}</span>
+              {vue.cartes.length > 1 ? ` · ${vue.cartes.length} cartes relevées` : ''}
+            </p>
+          </>
+        )}
+      </CardBody>
+    </Card>
+  )
+}

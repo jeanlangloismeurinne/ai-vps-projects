@@ -5,6 +5,7 @@ import { Card, CardHeader, CardBody, Badge, KeyValue, Dl, EmptyState, ErrorState
 import EtudeEmetteur from '../../../components/v2/EtudeEmetteur'
 import ComptesEmetteur from '../../../components/v2/ComptesEmetteur'
 import FiltresEmetteur from '../../../components/v2/FiltresEmetteur'
+import CarteEmetteur from '../../../components/v2/CarteEmetteur'
 
 const API = process.env.NEXT_PUBLIC_API_URL || 'http://localhost:8050'
 
@@ -337,6 +338,7 @@ export default function FicheEmetteur() {
           <EtudeEmetteur emetteur={emetteur} />
           <ComptesEmetteur emetteur={emetteur} />
           <FiltresEmetteur emetteur={emetteur} />
+          <CarteEmetteur emetteur={emetteur} />
           {/* key : le formulaire repart des valeurs de la révision en vigueur après chaque correction */}
           <Corriger key={vue.fiche.revision} f={vue.fiche} emetteur={emetteur} onFait={setVue} />
           <SourcesAdmises sources={vue.fiche.sources} />

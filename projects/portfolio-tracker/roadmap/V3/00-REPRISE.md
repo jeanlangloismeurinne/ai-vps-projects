@@ -2,7 +2,7 @@
 id: reprise-cartes-provenance
 status: prompt-de-reprise
 created: 2026-08-19
-updated: 2026-12-12 (M6 lots 1, 2, 3a et 3b construits, 068 appliquée ; prochain : lot 3c) — historique des mises à jour : `git log` de ce fichier
+updated: 2026-12-12 (M6 lots 1 à 3c construits, 3a-3b en production, 3c commité non déployé ; prochain : déployer 3c puis lot 4, payant) — historique des mises à jour : `git log` de ce fichier
 project: portfolio-tracker
 role: >
   Prompt de reprise du chantier V3. Ne porte que l'ÉTAT, le PROCHAIN PAS et les pointeurs. Récit →
@@ -21,7 +21,7 @@ role: >
 **M6 « Carte des sources de profit » OUVERT le 2026-12-12** : tri de l'ancien code et acceptation G1-G14 écrits
 AVANT la construction — `roadmap/V3/M6-carte-sources-profit.md`. Questions du §4 **tranchées le même jour** (1a, 2a ;
 3a avec arrêt de relecture en interrupteur, cible : autonomie sans arrêt ; 4a, budget de la première mesure ≤ 1 $).
-**Lots 1, 2, 3a et 3b construits hors ligne le 2026-12-12** (`app/modules/carte/`, contrat 1.3.0, référentiel 1.4.0) :
+**Lots 1, 2, 3a, 3b et 3c construits le 2026-12-12** (`app/modules/carte/`, contrat 1.4.0, référentiel 1.5.0) :
 relevé, classement, débats, relecteur, `comparer` (lots 1-2) ; la carte dans le dossier, migration **068 `profits_*`
 APPLIQUÉE**, arrêt pour votre relecture (interrupteur), validation carte + débats (lot 3a) ; **lot 3b** : la carte
 demande à M2 la présentation aux investisseurs (depuis la clôture) et la **liste des programmes ou produits** (genre
@@ -34,8 +34,12 @@ sources passe après la carte. Détail : `M6-carte-sources-profit.md` §5, `app/
 commités. Constaté à 13:40 : les trois dossiers ont demandé pour de vrai la présentation et la liste des programmes
 (NVDA, SpaceX répondus ; RVMD en cours), B6 a joué en réel (s201.q4cdn.com évaluée et admise, note 1,00 ; trois
 sources SpaceX à évaluer), la carte attend un modèle (« aucun modèle donné », aucune lecture payée) ; dépense ≈ 0,05 $.
-Lots 3a-3b commités juste après. Décision de l'utilisateur sur la suite : voir la conversation du 2026-12-12. **Prochain pas : lot 3c** (écran et route de la
-validation ; lignes surlignées, page d'un PDF, valeur de la source), gratuit.
+Lots 3a-3b commités juste après ; **décision de l'utilisateur (2026-12-12) : on laisse tourner** (comportement
+prévu, dépense bornée). **Lot 3c** (même jour, commité ; **déploiement refusé par le garde-fou de la session, à faire**) : l'écran de la carte sur la page de l'émetteur
+(`CarteEmetteur.js`, route `app/api/carte_v2.py`) — chaque pièce à sa place, lignes surlignées, page d'un PDF, valeur
+de la source ; validation carte + débats par `T.valider_carte` ; conv. #151. Au passage, les contrôles en base
+comptent leur résidu sur l'univers du test (`checks/_residu.py`) : la production écrit pendant qu'ils tournent.
+**Prochain pas : déployer le lot 3c** (`compose-deploy.sh portfolio-tracker`, backend et frontend), **puis le lot 4.**
 **Première mesure payante** au lot 4 (≤ 1 $) : brancher `lecteur_carte` dans `app/main.py`, vérifier le crédit
 DeepInfra par un appel minimal, chiffrer la première lecture avant les deux passages.
 **Modèle (arbitrage du 2026-12-12)** : TOUTES les lectures V3 sur le meilleur DeepSeek Flash (V4.1-Flash-1017) —

@@ -31,6 +31,7 @@ from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 from _harness import Bilan, table_absente  # noqa: E402
+import _residu as RS  # noqa: E402 — le résidu compté sur l'univers du test (la production écrit pendant)
 
 BACKEND = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(BACKEND))
@@ -204,8 +205,10 @@ async def _verifier_fusion_sources(conn, etiquette: str) -> None:
     await rd_mem.marquer_source("fusion.example", {"statut": "evaluee", "issue": "admise"})
     await rd_base.marquer_source("fusion.example", {"statut": "evaluee", "issue": "admise"})
     for rd, nom in ((rd_mem, "mémoire"), (rd_base, "base")):
-        s = (await rd.sources_rencontrees())[0]
-        b.check(s["statut"] == "evaluee" and s["issue"] == "admise" and s["nature"] == "mesure",
+        # Filtrée à CETTE source : la base de production range ses vraies sources rencontrées (depuis le
+        # 2026-12-12) — la première ligne de la table n'est pas forcément celle de l'essai.
+        s = next((x for x in await rd.sources_rencontrees() if x["source"] == "fusion.example"), {})
+        b.check(s.get("statut") == "evaluee" and s.get("issue") == "admise" and s.get("nature") == "mesure",
                 f"[R5]{etiquette} marquer_source fusionne les champs donnés, garde le reste ({nom})")
     # Filtré à CETTE source : la base porte déjà celles d'autres sections de la même transaction
     # (`_comparer`) — comparer la table ENTIÈRE comparerait des univers différents, pas la garde.
@@ -228,7 +231,7 @@ async def main() -> None:
                                      + (f" — tables absentes : {', '.join(absentes)}" if absentes else "")):
             await conn.close()
             return
-        avant = [await conn.fetchval(f"SELECT count(*) FROM {t}") for t in TABLES]
+        avant = [await RS.compte(conn, t) for t in TABLES]
         tr = conn.transaction()
         await tr.start()
         try:
@@ -245,7 +248,7 @@ async def main() -> None:
             b.check(False, f"section interrompue{etiquette} — {type(exc).__name__}: {exc}")
         finally:
             await tr.rollback()
-            apres = [await conn.fetchval(f"SELECT count(*) FROM {t}") for t in TABLES]
+            apres = [await RS.compte(conn, t) for t in TABLES]
             b.check(apres == avant, f"[R0]{etiquette} aucun résidu : la transaction est annulée")
             await conn.close()
 

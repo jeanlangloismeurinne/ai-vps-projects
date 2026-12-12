@@ -1,6 +1,6 @@
 ---
 id: m6-carte-sources-profit
-status: OUVERT le 2026-12-12 — tri et acceptation écrits AVANT la construction ; questions §4 tranchées le même jour (1a, 2a, 3a avec cible d'autonomie, 4a avec budget 1 $) ; lots 1, 2, 3a et 3b construits hors ligne le 2026-12-12
+status: OUVERT le 2026-12-12 — tri et acceptation écrits AVANT la construction ; questions §4 tranchées le même jour (1a, 2a, 3a avec cible d'autonomie, 4a avec budget 1 $) ; lots 1, 2, 3a, 3b et 3c construits le 2026-12-12 (3a-3b en production par accident à 13:22 ; 3c commité, pas déployé)
 created: 2026-12-12
 project: portfolio-tracker
 role: >
@@ -237,9 +237,19 @@ La charte dit qu'un module qui produit du sens est relu par un humain tant que s
      suivi de l'évaluation des sources (B6) passe après la carte pour que le jugement des sources qu'elle rencontre
      soit déclaré. Preuves : `check_connaissance` 63/0 (négatif 43/43), `check_recueil` 70/0 (53/53),
      `check_recueil_evaluateur` 109/0 (87/87), `check_carte_dossier` 54/0 (50/50), `negatif_etude` 33/33. **G9 en
-     réel** (une évaluation rangée au journal des sources) se constate au lot 4. Pas déployé (image reconstruite
-     avec `pypdf`, conteneur de production inchangé).
-   - **3c** — l'écran (carte, relecture, débats, validation, lignes surlignées, valeur de la source) et sa route.
+     réel** : constaté le 2026-12-12 à 13:32, en production par accident (s201.q4cdn.com, hébergeur de la
+     présentation de NVDA, évaluée sur 3 publications, note 1,00, admise) — voir `00-REPRISE.md`.
+   - **3c — construit le 2026-12-12** (contrat de la carte 1.4.0, référentiel 1.5.0 ; conv. #151). Route
+     `GET /v2/emetteurs/{e}/carte` et `POST …/carte/validation` (`app/api/carte_v2.py`, par le geste
+     `T.valider_carte` : validation et acte « relire la carte » ensemble) ; écran `CarteEmetteur.js` sur la page de
+     l'émetteur. **G10** : chaque pièce (éléments, listes, non nommés, débats proposés et validés) se montre à sa
+     place, ses lignes surlignées (lues dans la lecture sous laquelle elle a été citée), sa page dans un PDF, ce
+     que vaut sa source aujourd'hui ; une pièce inconnue ou une lecture disparue est nommée. Le réglage de l'écran
+     et le numéro de version sortent de la clé de relevé (un affichage ne fait pas repayer une lecture). Au
+     passage : les contrôles en base comptent leur résidu sur l'univers du test (`checks/_residu.py`), la
+     production écrivant désormais pendant qu'ils tournent. Preuves : `check_carte_api` 23/0 (négatif 24/24),
+     `check_residu_persist` 5/0 (7/7), `check_carte_dossier` 55/0 (52/52), `check_carte` 75/0 (64/64).
+     **G7 sur NVDA et RVMD** (le geste joué) attend une vraie carte : lot 4.
 4. **Passage réel** NVDA, RVMD (puis SpaceX) : crédit vérifié, deux passages, lecture **en texte** de chaque carte
    contre ses pièces avant toute conclusion ; G12 contre l'ancien système ; étalons relus par vous. Payant (≤ 1 $, arbitrage du 2026-12-12).
 5. **Acceptation** puis suppression de l'inventaire de l'ancien code.

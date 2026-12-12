@@ -129,3 +129,10 @@ négatif : `checks/negatif_connaissance_persist.sh`.
 - **L'évaluation des sources** se paie dès que la collecte a rencontré une source, avant que son pas
   soit lancé ; sa dépense est déclarée au dossier quand le pas la suit (bornée : une évaluation par
   source).
+
+## Les contrôles en base pendant que la tâche de fond écrit (2026-12-12, conv. #151)
+
+Depuis que le déclencheur fait avancer de vrais dossiers, la production écrit pendant qu'un contrôle en base tourne.
+« Aucun résidu » se compte sur l'univers du test (`checks/_residu.py` : sociétés `FICTIVE-…`, domaines d'essai,
+documents fictifs), pour les six contrôles `*_persist` des modules reconstruits. Preuve du compte :
+`check_residu_persist.py` [U1]-[U4], `negatif_residu_persist.sh`.

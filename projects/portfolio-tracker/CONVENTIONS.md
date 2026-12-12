@@ -3842,3 +3842,29 @@ est composée par script : lue directement, elle ne porte aucun nom de molécule
 (`_texte_du_moteur`), `exa.contenus(caracteres=…)`, genre `liste_des_programmes_ou_produits` (référentiel de
 la collecte 1.3.0). Preuve : `check_connaissance.py` [K3] (PDF réel de RVMD en fixture), `check_recueil.py`
 [B13], `check_recueil_evaluateur.py` [X6], et leurs `negatif_*.sh`.
+
+### #151 — l'écran montre une citation à sa place, dans la lecture sous laquelle elle a été citée ; un contrôle en base compte son résidu sur l'univers du test (M6 lot 3c, 2026-12-12)
+
+**Logique de fonds.** Le gérant qui relit la carte ne croit pas une phrase sur parole : il la voit dans le
+document, entourée de ses voisines, avec la page à ouvrir, et il sait si la source tient encore.
+
+**Règle (écran).** Une pièce se montre par ses lignes lues dans la lecture SOUS LAQUELLE elle a été citée (son
+lecteur), jamais dans la courante : une nouvelle version du lecteur ne déplace pas un surlignage. Sa page ne se dit
+que si cette lecture est la courante (M3 ne garde les pages que des courantes) ; sinon l'écran dit pourquoi. Une
+pièce inconnue de M3, ou dont la lecture a disparu, est nommée, jamais omise. Les clés des éléments (forme
+comparable) sont servies par le serveur : l'écran ne recopie pas la règle de forme. Un réglage d'affichage et un
+numéro de version ne changent pas la clé de relevé d'une carte (un affichage ne fait pas repayer une lecture).
+
+**Règle (contrôles en base).** Depuis que la tâche de fond fait avancer de vrais dossiers, la production écrit
+PENDANT qu'un contrôle tourne. « Aucun résidu » se compte donc sur l'univers du test : les sociétés `FICTIVE-…`,
+les domaines réservés aux essais (RFC 2606) pour les sources, le document pour les lignes et contenus
+(`checks/_residu.py`, détenteur unique). Une table inconnue du compte est refusée. Une lecture « la première ligne
+de la table » suppose une table vide : elle se filtre sur ce que l'essai a écrit.
+
+**Mesuré (2026-12-12).** La suite complète rougissait sur `check_connaissance_persist` [P0] (`recueil_documents`
+passé de 118 à 123 pendant le contrôle : la collecte de NVDA) et `check_recueil_persist` [R5] (une vraie source
+rencontrée en tête de table).
+
+**Construit.** `carte/ecran.py`, `app/api/carte_v2.py`, `frontend/components/v2/CarteEmetteur.js`,
+`checks/_residu.py`. Preuve : `check_carte_api.py` [A1]-[A6], `check_residu_persist.py` [U1]-[U4], et leurs
+`negatif_*.sh`.

@@ -24,8 +24,10 @@ from . import contrat as C
 from . import rangement
 from . import serialisation as S
 
-_SECTIONS_SANS_EFFET = ("dossier",)   # ce qui ne change pas une carte relevée (la validation, les demandes : ce
-                                      # qu'elles rapportent change la carte par les documents lus, pas par elles)
+# Ce qui ne change pas une carte relevée : la validation et les demandes (ce qu'elles rapportent change la carte par
+# les documents lus, pas par elles), l'écran (lot 3c : un réglage d'affichage ne fait pas repayer une lecture) et le
+# numéro de version (le contenu de la méthode est dans la clé ; un numéro seul ne relit rien).
+_SECTIONS_SANS_EFFET = ("dossier", "ecran", "version")
 DEPUIS_LA_CLOTURE = "cloture"
 
 

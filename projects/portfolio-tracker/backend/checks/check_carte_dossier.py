@@ -216,6 +216,10 @@ def _corps() -> None:
         r_dossier["dossier"]["motif_min"] = 25
         cle_a = await CDOS.cle_de_releve(kd, EM, CF.comptes())
         cle_dossier = await CDOS.cle_de_releve(kd, EM, CF.comptes(), r_dossier)
+        r_ecran = copy.deepcopy(C.referentiel())
+        r_ecran["ecran"]["lignes_autour"] = int(r_ecran["ecran"]["lignes_autour"]) + 3
+        r_ecran["version"] = r_ecran["version"] + "-essai"
+        cle_ecran = await CDOS.cle_de_releve(kd, EM, CF.comptes(), r_ecran)
         r_lecture = copy.deepcopy(C.referentiel())
         r_lecture["lecture"]["passages_max"] = int(r_lecture["lecture"]["passages_max"]) + 1
         cle_lecture = await CDOS.cle_de_releve(kd, EM, CF.comptes(), r_lecture)
@@ -224,15 +228,16 @@ def _corps() -> None:
                                     ["Communiqué fictif deux.", "Our products include the Zeta Analyzer 3."])
         await kd.ranger_lecture(lec, lignes)
         v3 = await etablir(depot, kd, modele=m)
-        return n1, n2, v2, cle_a, cle_dossier, cle_lecture, cle_comptes, v3, len(m.appels), await depot.cartes(EM)
+        return n1, n2, v2, cle_a, cle_dossier, cle_ecran, cle_lecture, cle_comptes, v3, len(m.appels), await depot.cartes(EM)
     r, _ = run(s_une_fois())
     if r:
-        n1, n2, v2, cle_a, cle_dossier, cle_lecture, cle_comptes, v3, n3, cartes = r
+        n1, n2, v2, cle_a, cle_dossier, cle_ecran, cle_lecture, cle_comptes, v3, n3, cartes = r
         b.check(n1 == 4,
                 "[R] un relevé : trois lectures et le relecteur, dans la même étape", f"{n1}")
         b.check(n2 == n1 and v2.a_jour and len(cartes) == 2,
                 "[R] mêmes documents, mêmes comptes, même méthode : rien n'est relu", f"{n1} {n2}")
         b.check(cle_dossier == cle_a, "[R] la section de la validation ne change pas la clé de relevé")
+        b.check(cle_ecran == cle_a, "[R] l'écran et le numéro de version ne changent pas la clé de relevé (lot 3c)")
         b.check(cle_lecture != cle_a and cle_comptes != cle_a,
                 "[R] une méthode de relevé ou des segments publiés changés : la clé change")
         b.check(n3 == n1 + 4 and v3.a_jour and v3.rangee.rang == cartes[-1]["rang"],

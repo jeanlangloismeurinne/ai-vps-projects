@@ -120,13 +120,28 @@ async def validation_en_vigueur(depot: Any, emetteur: str) -> C.Validation | Non
     return None if not lignes else S.depuis_dict(C.Validation, dict(lignes[-1]))
 
 
-async def vue_ecran(depot: Any, emetteur: str) -> dict[str, Any]:
+async def vue_ecran(depot: Any, emetteur: str, *, connaissance: Any = None,
+                    connaissance_depot: Any = None) -> dict[str, Any]:
+    if (connaissance is None) != (connaissance_depot is None):
+        raise ValueError("l'écran de la carte reçoit la connaissance ET son dépôt, ou aucun des deux")
     c = await derniere(depot, emetteur)
     v = await validation_en_vigueur(depot, emetteur)
+    pieces = None
+    if connaissance is not None:
+        from . import ecran
+        validations = [S.depuis_dict(C.Validation, dict(x)) for x in await depot.validations(emetteur)]
+        pieces = await ecran.pieces_a_l_ecran(ecran.pieces_de(None if c is None else c.carte, validations),
+                                              connaissance=connaissance, connaissance_depot=connaissance_depot)
+    section = _section()
     return {
+        "pieces": pieces,
+        "regles_validation": {k: int(section[k]) for k in ("motif_min", "debats_min", "debats_max")},
         "emetteur": emetteur,
         "carte": None if c is None else {"rang": c.rang, "le": c.le, "empreinte": c.empreinte,
                                          "carte": S.vers_dict(c.carte),
+                                         # la clé de chaque élément (même ordre) : ce que les remarques du
+                                         # relecteur et les débats désignent — l'écran ne recalcule pas la forme
+                                         "cles": [list(e.cle()) for e in c.carte.elements],
                                          "relecture": None if c.relecture is None else S.vers_dict(c.relecture),
                                          "depense_usd": c.depense().total_usd, "en_echec": list(c.en_echec())},
         "cartes": [{"rang": h["rang"], "le": h["le"], "empreinte": h["empreinte"]} for h in await depot.cartes(emetteur)],

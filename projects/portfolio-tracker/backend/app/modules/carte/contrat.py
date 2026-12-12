@@ -27,7 +27,7 @@ from typing import Any, Mapping, Protocol, Sequence
 from app.modules.chef_de_dossier.contrat import Depense
 from app.modules.comptes import contrat as m4
 
-VERSION_CONTRAT = "1.3.0"
+VERSION_CONTRAT = "1.4.0"
 NOM_DU_MODULE = "carte"
 
 # Le statut d'un élément (fermé ; arbitrage du 2026-12-12, question 1 → a).
@@ -521,10 +521,14 @@ async def validation_en_vigueur(depot: Depot, emetteur: str) -> Validation | Non
     return await rangement.validation_en_vigueur(depot, emetteur)
 
 
-async def vue_ecran(depot: Depot, emetteur: str) -> dict[str, Any]:
-    """Ce que l'écran montrera (lot 3c) : la carte en vigueur et sa relecture, l'historique, les validations."""
+async def vue_ecran(depot: Depot, emetteur: str, *, connaissance: Any = None,
+                    connaissance_depot: Any = None) -> dict[str, Any]:
+    """Ce que l'écran montre (lot 3c) : la carte en vigueur et sa relecture, l'historique, les validations et,
+    avec la connaissance de M3 (`lire_connaissance`) et son dépôt, `pieces` : pour chaque pièce citée, ses lignes
+    surlignées dans le document, sa page et ce que vaut sa source aujourd'hui (G10). Les deux ou aucun."""
     from . import rangement
-    return await rangement.vue_ecran(depot, emetteur)
+    return await rangement.vue_ecran(depot, emetteur, connaissance=connaissance,
+                                     connaissance_depot=connaissance_depot)
 
 
 __all__ = [

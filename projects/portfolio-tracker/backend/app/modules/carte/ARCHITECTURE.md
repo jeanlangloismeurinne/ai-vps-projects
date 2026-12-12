@@ -2,7 +2,7 @@
 
 Dossier d'ouverture, tri, arbitrages et acceptation (G1-G14) : `roadmap/V3/M6-carte-sources-profit.md`.
 
-## Ce qui existe (lots 1, 2, 3a et 3b, 2026-12-12, hors ligne)
+## Ce qui existe (lots 1, 2, 3a, 3b et 3c, 2026-12-12)
 
 - `contrat.py` (1.3.0) — l'objet `Carte` (éléments × marchés avec leur traitement, listes de l'émetteur avec leur
   couverture, éléments comptés non nommés, débats, refus, signaux, dépense, empreinte) ; `relever` ;
@@ -74,9 +74,21 @@ Dossier d'ouverture, tri, arbitrages et acceptation (G1-G14) : `roadmap/V3/M6-ca
   **Ne pas déployer ce code avant** : sans `lecteur_carte`, les trois vrais dossiers (terminés) reprendraient pour le
   pas nouveau et noteraient « carte : aucun modèle » à chaque passage.
 
+## L'écran (lot 3c, 2026-12-12 ; contrat 1.4.0, référentiel 1.5.0)
+
+- `ecran.py` : `pieces_de` (toutes les pièces que l'écran montre), `page_de`, `pieces_a_l_ecran` — par pièce M3 :
+  les lignes autour (`ecran.lignes_autour`), les siennes surlignées (au plus `ecran.lignes_citees_max`, coupure
+  dite), lues dans la lecture SOUS LAQUELLE elle a été citée ; la page si cette lecture est la courante (sinon
+  dit pourquoi) ; `valeur` (M3, au jour de la lecture). Pièce inconnue ou lecture disparue : `manque` nommé.
+- `vue_ecran(depot, e, connaissance=, connaissance_depot=)` (les deux ou aucun) : + `pieces`, `regles_validation`
+  (bornes du référentiel), `carte.cles` (clé de chaque élément, ce que désignent relecteur et débats).
+- Route `app/api/carte_v2.py` ; écran `frontend/components/v2/CarteEmetteur.js`. `ecran` et `version` hors de la
+  clé de relevé (`dossier._SECTIONS_SANS_EFFET`).
+
 ## Gardé par
 
 - `checks/check_carte.py` (sans base, modèle simulé) + `checks/negatif_carte.sh` — lots 1 et 2.
+- `checks/check_carte_api.py` + `checks/negatif_carte_api.sh` — lot 3c (route et vue des pièces, hors ligne).
 - `checks/check_carte_dossier.py` + `checks/negatif_carte_dossier.sh` — lots 3a et 3b (sans base, déclencheur
   compris ; [Q] : les demandes, le vrai PDF des programmes de RVMD de bout en bout, une source inconnue jugée et
   déclarée).
