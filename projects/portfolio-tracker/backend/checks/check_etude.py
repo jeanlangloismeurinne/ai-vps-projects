@@ -12,8 +12,9 @@ sans réseau, sans dépense. Acceptation : `roadmap/archive/V3-M3-base-connaissa
   [K11] les besoins : deux modules qui se recoupent → chaque genre une fois ; un troisième ne change
         aucun code ; un besoin mal formé ou d'un genre inconnu est refusé avec son module ; le besoin
         réel des comptes est celui de l'arbitrage (dernier annuel + données structurées)
-  [L1]  un seul arrêt pour vous : après la collecte (fiche, évaluation des sources, mise en lecture ne
-        s'arrêtent pas) ; rétablir une relecture = basculer une valeur
+  [L1]  un seul arrêt pour vous : la relecture de la carte (M6, question 3 → a, 2026-12-12) — la collecte n'est
+        plus relue depuis le 2026-11-22 ; fiche, évaluation des sources, mise en lecture, comptes et filtres ne
+        s'arrêtent pas ; rétablir ou couper une relecture = basculer une valeur
   [T1]  les gestes : acte non attendu, pause non posée, dossier non étudié → refus nommés
   [T2]  le journal des passages : seul un passage qui a fait quelque chose est noté ; une panne en
         route se dit dans le passage et n'empêche pas d'avancer
@@ -284,8 +285,8 @@ def main() -> int:
                                                                f"{EMETTEUR}|donnees_comptables_structurees"]),
             "[K10] la tâche de fond relève les collectes lancées, chaque besoin une fois",
             f"{simule and simule.appels}")
-    b.check(actes == [],
-            "[L1] aucun arrêt pour vous : le dossier va au bout seul (collecte non relue depuis le 2026-11-22)",
+    b.check(actes == ["lecture:carte"],
+            "[L1] un seul arrêt pour vous : la relecture de la carte (collecte non relue depuis le 2026-11-22)",
             f"{actes}")
     fin = etats[-1] if etats else None
     b.check(fin and fin.arret and fin.arret.motif == CD.ARRET_PARCOURS_TERMINE
@@ -304,11 +305,12 @@ def main() -> int:
     # ── [L1] rétablir une relecture = basculer une valeur ───────────────────────────────────
     table = T.lecture_humaine()
     b.check(table.get("recueil") is False and table.get("recueil:evaluation_des_sources") is False
-            and table.get("emetteurs") is False and table.get("connaissance") is False,
-            "[L1] les interrupteurs en vigueur : rien n'est relu", f"{table}")
+            and table.get("emetteurs") is False and table.get("connaissance") is False
+            and table.get("comptes") is False and table.get("filtres") is False and table.get("carte") is True,
+            "[L1] les interrupteurs en vigueur : seule la carte est relue (question 3 → a)", f"{table}")
 
     async def s_relecture_retablie():
-        with relecture(recueil=True):
+        with relecture(recueil=True, carte=False):
             monde, _ = await nouveau_monde()
             await T.mettre_a_l_etude(monde, EMETTEUR, par="gerant", motif="initiation", le=JOUR)
             actes = []
@@ -323,7 +325,7 @@ def main() -> int:
             return actes
     actes2 = run(s_relecture_retablie())
     b.check(actes2 == ["lecture:collecte"],
-            "[L1] rétablir la relecture de la collecte : une valeur, un arrêt", f"{actes2}")
+            "[L1] rétablir la relecture de la collecte (celle de la carte coupée) : une valeur, un arrêt", f"{actes2}")
 
     # ── [K10] ensemble ou pas du tout ───────────────────────────────────────────────────────
     class ChefQuiRefuse(CD.RangementMemoire):
@@ -497,6 +499,9 @@ def main() -> int:
         relu = await T.passer(monde, EMETTEUR, le=JOUR)             # la lecture reprend
         # M5 (lot 3, 2026-12-11) : les filtres demandent la convocation au fil du dossier ; elle est relevée
         # au passage suivant, et le parcours se termine — un passage noté de plus avant le passage vide.
+        await T.passer(monde, EMETTEUR, le=JOUR)
+        # M6 (lot 3, 2026-12-12) : la carte se relève une fois le tri des filtres fait — un passage de plus,
+        # au bout duquel le dossier attend votre relecture de la carte.
         suite = await T.passer(monde, EMETTEUR, le=JOUR)
         n = len(await monde.etude.passages(EMETTEUR))
         vide = await T.passer(monde, EMETTEUR, le=JOUR)             # attend votre relecture : rien de neuf
@@ -505,7 +510,7 @@ def main() -> int:
         return n, vide, n_apres, casse, relu, lues, suite
     r = run(s_journal())
     n, vide, n_apres, casse, relu, lues, suite = r if r else (0, None, -1, None, None, [], None)
-    b.check(n == 4 and vide and vide.issue == T.RIEN_DE_NEUF and n_apres == n,
+    b.check(n == 5 and vide and vide.issue == T.RIEN_DE_NEUF and n_apres == n,
             "[T2] seul un passage qui a fait quelque chose est noté", f"{n} {vide} {n_apres}")
     b.check(casse and "mise en lecture" in casse.detail and "disque plein" in casse.detail,
             "[T2] une panne en route se dit dans le passage", f"{casse and casse.detail}")

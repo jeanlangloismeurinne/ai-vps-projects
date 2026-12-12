@@ -359,8 +359,8 @@ def relancer(etat: EtatDossier, pas: str | None = None) -> EtatDossier:
 
 def rouvrir(etat: EtatDossier, pas: str, parcours: Sequence[Pas], *, motif: str) -> EtatDossier:
     """Ce qu'un pas fait a produit est périmé (la méthode de lecture des filtres a changé, de nouveaux documents
-    sont arrivés — M5 lot 4, 2026-12-11) : le pas et tout ce qui en dépend ne sont plus faits ; le reste reste
-    fait. Le dossier, s'il était terminé, reprend au passage suivant pour eux seuls. Le motif est obligatoire."""
+    sont arrivés — M5 lot 4, 2026-12-11) : le pas et tout ce qui en dépend ne sont plus faits, et votre relecture
+    de chacun est redemandée ; le reste reste fait. Le dossier, s'il était terminé, reprend au passage suivant pour eux seuls. Le motif est obligatoire."""
     if pas not in etat.faits:
         raise GesteRefuse(f"le pas {pas!r} n'est pas fait : il n'y a rien à rouvrir")
     if not motif.strip():
@@ -377,8 +377,11 @@ def rouvrir(etat: EtatDossier, pas: str, parcours: Sequence[Pas], *, motif: str)
     arret = None if etat.arret is not None and etat.arret.motif == ARRET_PARCOURS_TERMINE else etat.arret
     dependants = [n for n in rouverts[1:] if n in etat.faits]
     detail = motif + (f" ; repassent aussi : {', '.join(dependants)}" if dependants else "")
+    # Ce qui a été relu ne l'a été que sur ce que le pas avait produit : un pas rouvert redemande votre relecture
+    # (M6 lot 3, 2026-12-12 — une carte refaite n'est pas celle que vous avez validée).
+    actes = tuple(a for a in etat.actes_accomplis if a not in {_cle_lecture(n) for n in rouverts})
     return _journal(replace(etat, faits=faits, reserves=tuple(r for r in etat.reserves if r[0] not in rouverts),
-                            arret=arret), pas, "pas_rouvert", detail=detail)
+                            arret=arret, actes_accomplis=actes), pas, "pas_rouvert", detail=detail)
 
 
 def conduire(depot: Depot, dossier: str, parcours: Sequence[Pas], *, palier_usd: float = PALIER_USD,

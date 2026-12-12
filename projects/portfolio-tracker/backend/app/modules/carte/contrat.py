@@ -14,16 +14,20 @@ Lot 2 (2026-12-12, contrat 1.1.0) : CLASSER (ligne propre, rattachée, hors mod�
 règles de la question 1 au référentiel), les débats de la thèse proposés ; RELIRE (relecteur indépendant, qui ne
 voit que la carte et ses pièces) et mesurer le relecteur sur des erreurs injectées ; COMPARER deux passages
 (question 2 → a).
+Lot 3 (2026-12-12, contrat 1.2.0) : la carte DANS LE DOSSIER — relevée une fois le tri des filtres fait, relue par le
+relecteur dans la même étape, rangée avec sa dépense (tables `profits_*`, migration 068) et déclarée une fois au
+chef de dossier ; votre VALIDATION de la carte et des débats en un lot (question 3 → a ; l'arrêt pour relecture
+est l'interrupteur `carte` de l'étude).
 """
 from __future__ import annotations
 
-from dataclasses import dataclass
-from typing import Any, Mapping, Protocol
+from dataclasses import dataclass, field
+from typing import Any, Mapping, Protocol, Sequence
 
 from app.modules.chef_de_dossier.contrat import Depense
 from app.modules.comptes import contrat as m4
 
-VERSION_CONTRAT = "1.1.0"
+VERSION_CONTRAT = "1.2.0"
 NOM_DU_MODULE = "carte"
 
 # Le statut d'un élément (fermé ; arbitrage du 2026-12-12, question 1 → a).
@@ -295,6 +299,211 @@ def comparer(a: Carte, b: Carte) -> Comparaison:
     return coeur.comparer(a, b)
 
 
+# ── Le dossier (lot 3, 2026-12-12) : la carte relevée une fois, rangée, déclarée ; votre validation ─────────
+
+AUTEUR_SYSTEME = "systeme"
+DEBAT_PROPOSE = "propose"          # proposé par le classement, avec sa pièce
+DEBAT_DU_GERANT = "gerant"         # écrit par vous à la validation (sans pièce : c'est votre question)
+ORIGINES_DEBAT = (DEBAT_PROPOSE, DEBAT_DU_GERANT)
+
+
+class ValidationRefusee(ValueError):
+    """Une validation mal formée (sans auteur, signée du système, sans motif, débats hors des bornes ou nommant
+    une ligne inconnue) ou qui ne porte pas sur la carte en vigueur."""
+
+
+@dataclass(frozen=True)
+class CarteRangee:
+    """Une carte relevée et sa relecture indépendante, rangées avec leur dépense (réussies ou non : une dépense
+    ne se perd pas). `cle` : les documents lus par M3, les comptes lus et la méthode (référentiel) — une carte ne
+    se relève que si l'un d'eux change. `empreinte` : le JSON canonique de la carte et de sa relecture, ce que
+    votre validation désigne."""
+    rang: int
+    emetteur: str
+    cle: str
+    le: str
+    empreinte: str
+    carte: Carte
+    relecture: Relecture | None = None
+
+    def depense(self) -> Depense:
+        r = self.relecture.depense if self.relecture is not None else Depense()
+        return Depense(modeles_usd=self.carte.depense.modeles_usd + r.modeles_usd,
+                       web_usd=self.carte.depense.web_usd + r.web_usd)
+
+    def en_echec(self) -> tuple[str, ...]:
+        rendus = []
+        if self.carte.statut_lecture == EN_ECHEC:
+            rendus.append(f"carte : {self.carte.raison}")
+        if self.relecture is not None and self.relecture.statut == EN_ECHEC:
+            rendus.append(f"relecteur : {self.relecture.raison}")
+        return tuple(rendus)
+
+
+@dataclass(frozen=True)
+class DebatValide:
+    """Un débat que vous retenez : la question, les lignes qu'il déplace (clés de la carte), son origine
+    (proposé ou le vôtre) et, proposé, sa pièce."""
+    question: str
+    lignes: tuple[tuple[str, str], ...]
+    origine: str
+    piece: Piece | None = None
+
+
+@dataclass(frozen=True)
+class Validation:
+    """Votre validation de la carte et des débats, en un lot (G7) : signée, motivée, datée, sur la carte que vous
+    avez vue (son empreinte). Jamais prise par le système. La plus récente est en vigueur."""
+    emetteur: str
+    auteur: str
+    motif: str
+    le: str
+    carte: str
+    debats: tuple[DebatValide, ...]
+
+
+@dataclass(frozen=True)
+class VueCarte:
+    """Ce que le pas de la carte sait à ce passage (calculé par l'appelant, avant le pas) : la carte en vigueur,
+    si elle est à jour, ce qui l'attend ou l'a fait échouer, la dépense que le chef ne connaît pas encore."""
+    emetteur: str
+    rangee: CarteRangee | None = None
+    a_jour: bool = False
+    attente: str = ""
+    sans_modele: bool = False
+    echec: str = ""
+    a_declarer: tuple[tuple[int, Depense], ...] = ()
+    erreur: str = ""
+
+
+@dataclass
+class EnvoiCarte:
+    """Ce que le pas a déclaré au chef de dossier, rangé avec l'état du dossier (même transaction) ; un rejeu du
+    pas dans le même passage ne déclare rien deux fois, et l'échec n'est rendu qu'une fois."""
+    emetteur: str
+    declarees: list[int] = field(default_factory=list)
+    echec_signale: bool = False
+
+
+class Depot(Protocol):
+    """Le rangement de la carte (tables `profits_*`, migration 068) : tout en ajout seul."""
+
+    async def ranger_carte(self, ligne: Mapping[str, Any]) -> int: ...
+
+    async def cartes(self, emetteur: str) -> Sequence[Mapping[str, Any]]: ...
+
+    async def carte(self, emetteur: str, rang: int) -> Mapping[str, Any] | None: ...
+
+    async def declarer(self, emetteur: str, rangs: Sequence[int]) -> None: ...
+
+    async def declarees(self, emetteur: str) -> set[int]: ...
+
+    async def ajouter_validation(self, ligne: Mapping[str, Any]) -> None: ...
+
+    async def validations(self, emetteur: str) -> Sequence[Mapping[str, Any]]: ...
+
+
+class DepotMemoire:
+    """Le même rangement en mémoire (contrôles ; passage sans base). Ajout seul, ordre d'arrivée."""
+
+    def __init__(self) -> None:
+        self.lignes: dict[str, list[dict[str, Any]]] = {"cartes": [], "declarations": [], "validations": []}
+
+    def _ajouter(self, table: str, ligne: Mapping[str, Any]) -> int:
+        import json
+        rang = sum(len(v) for v in self.lignes.values()) + 1
+        self.lignes[table].append({"rang": rang, **json.loads(json.dumps(dict(ligne)))})
+        return rang
+
+    def _de(self, table: str, emetteur: str) -> list[dict[str, Any]]:
+        return [l for l in self.lignes[table] if l["emetteur"] == emetteur]
+
+    async def ranger_carte(self, ligne: Mapping[str, Any]) -> int:
+        return self._ajouter("cartes", ligne)
+
+    async def cartes(self, emetteur: str) -> Sequence[Mapping[str, Any]]:
+        return [{"rang": l["rang"], "cle": l["cle"], "le": l["le"], "empreinte": l["empreinte"]}
+                for l in self._de("cartes", emetteur)]
+
+    async def carte(self, emetteur: str, rang: int) -> Mapping[str, Any] | None:
+        for l in self._de("cartes", emetteur):
+            if l["rang"] == rang:
+                return {k: v for k, v in l.items() if k != "rang"}
+        return None
+
+    async def declarer(self, emetteur: str, rangs: Sequence[int]) -> None:
+        for r in rangs:
+            if int(r) in await self.declarees(emetteur):
+                raise ValueError(f"carte {r} déjà déclarée")   # la base refuse aussi (unicité)
+            self._ajouter("declarations", {"emetteur": emetteur, "carte": int(r)})
+
+    async def declarees(self, emetteur: str) -> set[int]:
+        return {l["carte"] for l in self._de("declarations", emetteur)}
+
+    async def ajouter_validation(self, ligne: Mapping[str, Any]) -> None:
+        self._ajouter("validations", ligne)
+
+    async def validations(self, emetteur: str) -> Sequence[Mapping[str, Any]]:
+        return [{k: v for k, v in l.items() if k != "rang"} for l in self._de("validations", emetteur)]
+
+
+def depot_base(connexion: Any) -> Depot:
+    """Le rangement en base sur une connexion que l'appelant possède (migration 068)."""
+    from .depot_base import DepotBase
+    return DepotBase(connexion)
+
+
+async def etablir_au_dossier(depot: Depot, *, comptes: m4.Comptes | None, connaissance: Any, emetteur: str,
+                             modele: Modele | None, le: str, releve_permis: bool, echecs: int) -> VueCarte:
+    """La carte d'un émetteur à ce passage : relevée (payante : trois lectures, puis le relecteur) seulement si
+    c'est permis (tri des filtres fait, pas de la carte pas encore fait, dossier hors pause), et si les documents
+    lus, les comptes ou la méthode ont changé depuis la dernière ; après un échec, relevée de nouveau tant que le
+    pas n'a pas échoué deux fois. Rangée avec sa dépense, réussie ou non. Sans modèle : elle attend."""
+    from . import dossier
+    return await dossier.etablir_au_dossier(depot, comptes=comptes, connaissance=connaissance, emetteur=emetteur,
+                                            modele=modele, le=le, releve_permis=releve_permis, echecs=echecs)
+
+
+def pas_carte(nom: str, vue: VueCarte | None, envoi: EnvoiCarte, *, apres: tuple[str, ...] = ()) -> Any:
+    """Le pas de la carte déclaré au chef de dossier : il attend la carte, déclare sa dépense une fois, et rend
+    « fait » (ou « indisponible » quand une liste de l'émetteur reste non couverte, une ligne non classée, ou
+    aucun passage). Votre relecture, si l'interrupteur la demande, suit (acte « lecture:<pas> »)."""
+    from . import dossier
+    return dossier.pas_carte(nom, vue, envoi, apres=apres)
+
+
+async def ranger_envoi(depot: Depot, envoi: EnvoiCarte) -> None:
+    """Range ce que le pas a déclaré (à appeler dans la transaction qui range l'état du dossier)."""
+    if envoi.declarees:
+        await depot.declarer(envoi.emetteur, sorted(set(envoi.declarees)))
+
+
+async def carte_en_vigueur(depot: Depot, emetteur: str) -> CarteRangee | None:
+    """La dernière carte rangée, relue à l'identique."""
+    from . import rangement
+    return await rangement.derniere(depot, emetteur)
+
+
+async def valider(depot: Depot, emetteur: str, *, carte: str, auteur: str, motif: str, le: str,
+                  debats: Sequence[Mapping[str, Any]]) -> Validation:
+    """Votre validation de la carte `carte` (son empreinte, celle que vous avez vue) et des débats retenus.
+    `debats` : chacun `{"question", "lignes": [[nom, marche], …]}` et, pour un débat proposé, `"propose": i`
+    (son rang dans les débats de la carte : sa pièce suit). Refusée si la carte n'est plus celle en vigueur."""
+    from . import rangement
+    return await rangement.valider(depot, emetteur, carte=carte, auteur=auteur, motif=motif, le=le, debats=debats)
+
+
+async def validation_en_vigueur(depot: Depot, emetteur: str) -> Validation | None:
+    from . import rangement
+    return await rangement.validation_en_vigueur(depot, emetteur)
+
+
+async def vue_ecran(depot: Depot, emetteur: str) -> dict[str, Any]:
+    """Ce que l'écran montrera (lot 3c) : la carte en vigueur et sa relecture, l'historique, les validations."""
+    from . import rangement
+    return await rangement.vue_ecran(depot, emetteur)
+
+
 __all__ = [
     "VERSION_CONTRAT", "NOM_DU_MODULE", "VENDU", "EN_DEVELOPPEMENT", "ACCORD_NON_CONCLU", "PLATEFORME", "STATUTS",
     "ORIGINES", "LIGNE_PROPRE", "RATTACHEE", "HORS_MODELE", "TRAITEMENTS", "DECOUPES", "OUBLI",
@@ -302,5 +511,8 @@ __all__ = [
     "MesureRelecteur", "Comparaison", "message_relecture", "relire", "mesurer_relecteur", "comparer",
     "SEGMENT_PUBLIE", "LISTE_DU_DOCUMENT", "ReferentielInvalide", "Modele", "Piece", "Jalon", "Element",
     "EntreeDeListe", "NonNommes", "Carte", "LUE", "SANS_PASSAGE", "EN_ECHEC", "referentiel", "segments_publies",
-    "relever", "empreinte",
+    "relever", "empreinte", "AUTEUR_SYSTEME", "DEBAT_PROPOSE", "DEBAT_DU_GERANT", "ORIGINES_DEBAT",
+    "ValidationRefusee", "CarteRangee", "DebatValide", "Validation", "VueCarte", "EnvoiCarte", "Depot",
+    "DepotMemoire", "depot_base", "etablir_au_dossier", "pas_carte", "ranger_envoi", "carte_en_vigueur", "valider",
+    "validation_en_vigueur", "vue_ecran",
 ]

@@ -541,8 +541,12 @@ def _corps() -> None:
 
 
 def main() -> int:
+    # Ce contrôle mène le dossier au bout pour les filtres : la relecture de la carte (M6, question 3 → a) coupée le
+    # temps du contrôle ; son arrêt est prouvé par `check_etude` [L1] et `check_carte_dossier`.
+    from check_etude import relecture
     try:
-        _corps()
+        with relecture(carte=False):
+            _corps()
     except Exception as exc:  # noqa: BLE001 — un plantage est un échec NOMMÉ, le bilan est atteint
         b.check(False, f"contrôle interrompu — {type(exc).__name__}: {exc}")
     return b.summary()

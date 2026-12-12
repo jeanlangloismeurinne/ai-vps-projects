@@ -58,7 +58,9 @@ valeurs en vigueur sont une donnée du déclencheur (`app/modules/etude/referent
 ## Les gestes passent par le contrat (2026-11-21)
 
 `contrat.avancer`, `enregistrer_acte`, `lever_pause`, `relancer`, `rouvrir` (2026-12-11, M5 lot 4 : ce qu'un pas
-fait a produit est périmé — lui et ce qui en dépend repassent, motif obligatoire, au journal `pas_rouvert`),
+fait a produit est périmé — lui et ce qui en dépend repassent, motif obligatoire, au journal `pas_rouvert` ;
+depuis M6 lot 3, 2026-12-12, votre relecture de chacun est redemandée : une carte refaite n'est pas celle que vous
+avez validée — garde `check_carte_dossier.py` [L], mutation dans `negatif_carte_dossier.sh`),
 `afficher` délèguent à l'automate :
 le déclencheur et l'écran n'importent que le contrat (charte, point 2). `contrat.RangementMemoire` a
 l'interface du rangement en base (`ouvrir` / `refermer`, refus de deux passages partis de la même

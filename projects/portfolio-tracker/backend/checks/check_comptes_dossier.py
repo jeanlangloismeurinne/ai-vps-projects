@@ -362,4 +362,9 @@ def main() -> int:
 
 
 if __name__ == "__main__":
-    sys.exit(main())
+    # Ce contrôle mène le dossier au bout pour les comptes : la relecture de la carte (M6, question 3 → a) coupée le
+    # temps du contrôle ; son arrêt est prouvé par `check_etude` [L1] et `check_carte_dossier`.
+    from check_etude import relecture
+    with relecture(carte=False):
+        code = main()
+    sys.exit(code)

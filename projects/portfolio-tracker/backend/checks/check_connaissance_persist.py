@@ -319,6 +319,8 @@ async def main() -> None:
 
 # Le geste en base se prouve sur un arrêt : la collecte relue le temps du contrôle, quelle que soit la
 # valeur en vigueur (débrayée le 2026-11-22).
-with CE.relecture(recueil=True):
+# La relecture de la carte (M6) coupée : ce contrôle prouve l'arrêt de la collecte ; celui de la carte est prouvé par
+# `check_carte_dossier` et `check_carte_persist`.
+with CE.relecture(recueil=True, carte=False):
     asyncio.run(main())
 sys.exit(b.summary())

@@ -1,0 +1,229 @@
+"""Le rangement EN BASE de la carte (module M6, tables de la migration 068) contre une VRAIE base où elle est
+appliquée. Tout se joue dans UNE transaction annulée à la fin : zéro résidu. Société fictive de la carte : aucun
+réseau, aucun modèle réel, aucune dépense.
+
+  [B0] la migration 068 est appliquée ICI (sinon : échec NOMMÉ, jamais un saut) ; aucun résidu
+  [B1] les MÊMES gestes (deux cartes relevées dont une en échec puis une refaite, une déclaration, une validation
+       avec un débat proposé et le vôtre) joués sur `DepotMemoire` et sur le dépôt base rendent la MÊME vue de
+       l'écran, la MÊME carte relue (avec sa relecture), la MÊME validation en vigueur
+  [B2] les trois registres sont en ajout seul : la base refuse UPDATE et DELETE, et le trigger qui le garantit
+       aussi contre le propriétaire des tables est posé
+  [B3] la base refuse ce que le contrat refuse : clé, empreinte, date, contenu qui contredit ses colonnes, statut
+       inconnu, dépense négative ; une carte déclarée deux fois, ou pour un autre émetteur ; une validation
+       signée du système, sans motif, sans carte vue, sans débat ou avec trop de débats
+  [B4] même résultat que la connexion ait ou non le codec JSON du service
+  [B5] le passage du déclencheur avec la carte rangée en base (collecte et modèles simulés) : même carte, même
+       dépense déclarée une fois qu'en mémoire, le dossier arrêté pour votre relecture ; votre validation rangée
+
+Lancer : `bash checks/avec_base.sh check_carte_persist` (VPS, une fois 068 appliquée), ou sur une base jetable où
+063 → 068 sont appliquées : `CHECK_DB_URL=postgresql://… python3 checks/check_carte_persist.py`.
+"""
+from __future__ import annotations
+
+import asyncio
+import json
+import os
+import sys
+from pathlib import Path
+
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+from _harness import Bilan, table_absente  # noqa: E402
+
+BACKEND = Path(__file__).resolve().parent.parent
+sys.path.insert(0, str(BACKEND))
+
+b = Bilan()
+_db_url = os.environ.get("CHECK_DB_URL", "")
+if not _db_url or "@" not in _db_url:
+    b.check(False, "§persistance non exécutée — CHECK_DB_URL absente ou factice ; l'état persisté "
+                   "n'a PAS été mesuré")
+    sys.exit(b.summary())
+
+import asyncpg  # noqa: E402
+
+import _carte_fictive as CF  # noqa: E402 — la société fictive de la carte (détenteur unique)
+import check_carte_dossier as CDK  # noqa: E402 — le monde du déclencheur avec la carte (détenteur unique)
+from app.modules.carte import contrat as C  # noqa: E402
+from app.modules.carte import serialisation as S  # noqa: E402
+from app.modules.chef_de_dossier import contrat as CD  # noqa: E402
+from app.modules.etude import contrat as T  # noqa: E402
+
+TABLES = ("profits_cartes", "profits_declarations", "profits_validations")
+E_ = CF.EMETTEUR
+JOUR = CF.LE
+
+
+async def _refuse(conn, sql: str, *args) -> bool:
+    """Vrai si la base refuse l'instruction (jouée sous un point de reprise : la transaction survit)."""
+    try:
+        async with conn.transaction():
+            await conn.execute(sql, *args)
+    except asyncpg.PostgresError:
+        return True
+    return False
+
+
+async def _gestes(depot) -> tuple:
+    kd = await CF.depot_fictif()
+    await CDK.etablir(depot, kd, modele=CF.Simule(echec=CF.EchecAvecDepense("panne simulée")))
+    v = await CDK.etablir(depot, kd, modele=CF.Simule(), echecs=1)
+    await depot.declarer(E_, [v.rangee.rang])
+    mien = {"question": "Omega Diagnostics se conclura-t-il au premier semestre ?", "lignes": [["Omega Diagnostics", ""]]}
+    try:     # un refus est un RÉSULTAT (comparé), pas un plantage : la base qui servirait une autre carte se voit
+        await C.valider(depot, E_, carte=v.rangee.empreinte, auteur="gerant", motif="carte relue contre le rapport",
+                        le=JOUR, debats=[CDK.bon_debat(v.rangee.carte), mien])
+        # une seconde validation : la plus récente est en vigueur (l'ordre de la base est celui du rang)
+        await C.valider(depot, E_, carte=v.rangee.empreinte, auteur="gerant", motif="débat d'acquisition seul retenu",
+                        le=JOUR, debats=[mien])
+        refus = ""
+    except C.ValidationRefusee as exc:
+        refus = str(exc)
+    ecran = await C.vue_ecran(depot, E_)
+    ecran["refus"] = refus
+    for x in ecran["validations"]:      # le rang est celui de la base ou de la mémoire : il n'est pas comparé
+        x.pop("rang", None)
+    for x in ecran["cartes"]:
+        x.pop("rang", None)
+    if ecran["carte"]:
+        ecran["carte"].pop("rang", None)
+    return (ecran, await C.carte_en_vigueur(depot, E_), await C.validation_en_vigueur(depot, E_),
+            len(await depot.cartes(E_)), len(await depot.declarees(E_)))
+
+
+async def _comparer(conn, etiquette: str) -> tuple:
+    mem = await _gestes(C.DepotMemoire())
+    base = await _gestes(C.depot_base(conn))
+    b.check(mem[0] == base[0], f"[B1]{etiquette} même vue de l'écran en base et en mémoire")
+    b.check(base[1] is not None and mem[1].carte == base[1].carte and mem[1].relecture == base[1].relecture
+            and mem[1].empreinte == base[1].empreinte,
+            f"[B1]{etiquette} même carte relue (avec sa relecture) en base et en mémoire")
+    b.check(mem[2] == base[2] and base[2] is not None and base[2].motif == "débat d'acquisition seul retenu"
+            and len(base[0]["validations"]) == 2 and base[0]["validations"][0]["debats"][0]["piece"] is not None,
+            f"[B1]{etiquette} même validation en vigueur (la plus récente) ; le débat proposé garde sa pièce")
+    b.check(base[3] == 2 and base[4] == 1 and base[0]["validation_en_vigueur"]["sur_la_carte_en_vigueur"] is True,
+            f"[B1]{etiquette} deux cartes rangées (l'échec garde sa dépense), une déclarée, la validation sur la "
+            "carte en vigueur")
+    return base[0], base[2]
+
+
+async def _verifier_ajout_seul(conn, etiquette: str) -> None:
+    for t in TABLES:
+        n = await conn.fetchval("SELECT count(*) FROM pg_trigger WHERE tgrelid = $1::regclass AND tgname = $2",
+                                f"public.{t}", f"{t}_immuable")
+        b.check(n == 1, f"[B2]{etiquette} {t} : le trigger d'ajout seul est posé")
+        b.check(await _refuse(conn, f"UPDATE {t} SET emetteur = emetteur WHERE emetteur = $1", E_),
+                f"[B2]{etiquette} {t} : UPDATE refusé")
+        b.check(await _refuse(conn, f"DELETE FROM {t} WHERE emetteur = $1", E_),
+                f"[B2]{etiquette} {t} : DELETE refusé")
+
+
+async def _verifier_contraintes(conn, etiquette: str) -> None:
+    depot = C.DepotMemoire()
+    v = await CDK.etablir(depot, await CF.depot_fictif(), modele=CF.Simule())
+    ligne = (await depot.carte(E_, v.rangee.rang))
+    bon = dict(ligne)
+    carte = bon["carte"]
+
+    async def car(l, emetteur=E_, cle="c" * 64, le=JOUR, empreinte="e" * 64):
+        l = {**l, "emetteur": l.get("emetteur", emetteur)}
+        return await _refuse(conn, "INSERT INTO profits_cartes (emetteur, cle, le, empreinte, contenu) "
+                                   "VALUES ($1, $2, $3, $4, $5::text::jsonb)", emetteur, cle, le, empreinte,
+                             json.dumps(l))
+    bon = {**bon, "cle": "c" * 64, "empreinte": "e" * 64}
+    b.check(not await car(bon), f"[B3]{etiquette} (témoin) une carte bien formée est acceptée")
+    b.check(await car({**bon, "cle": "k"}, cle="k"), f"[B3]{etiquette} carte : clé mal formée refusée")
+    b.check(await car({**bon, "empreinte": "x"}, empreinte="x"), f"[B3]{etiquette} carte : empreinte mal formée refusée")
+    b.check(await car({**bon, "le": "hier", "carte": {**carte, "le": "hier"}}, le="hier"),
+            f"[B3]{etiquette} carte : date mal formée refusée")
+    b.check(await car({**bon, "emetteur": "AUTRE"}), f"[B3]{etiquette} carte : contenu qui contredit ses colonnes refusé")
+    b.check(await car({**bon, "carte": {**carte, "emetteur": "AUTRE"}}),
+            f"[B3]{etiquette} carte : carte d'un autre émetteur refusée")
+    b.check(await car({**bon, "carte": {**carte, "statut_lecture": "devinee"}}),
+            f"[B3]{etiquette} carte : statut inconnu refusé")
+    b.check(await car({**bon, "carte": {**carte, "depense": {"modeles_usd": -1, "web_usd": 0}}}),
+            f"[B3]{etiquette} carte : dépense négative refusée")
+    b.check(await car({**bon, "relecture": {**bon["relecture"], "depense": {"modeles_usd": -1, "web_usd": 0}}}),
+            f"[B3]{etiquette} carte : dépense négative du relecteur refusée")
+    b.check(not await car({**bon, "relecture": None}), f"[B3]{etiquette} (témoin) une carte sans relecture est acceptée")
+
+    sql = ("INSERT INTO profits_cartes (emetteur, cle, le, empreinte, contenu) VALUES ($1, $2, $3, $4, $5::text::jsonb) "
+           "RETURNING rang")
+    rang = await conn.fetchval(sql, E_, "c" * 64, JOUR, "e" * 64, json.dumps(bon))
+    decl = "INSERT INTO profits_declarations (emetteur, carte) VALUES ($1, $2)"
+    b.check(not await _refuse(conn, decl, E_, rang), f"[B3]{etiquette} (témoin) une carte déclarée une fois est acceptée")
+    b.check(await _refuse(conn, decl, E_, rang),
+            f"[B3]{etiquette} une carte déclarée deux fois : refusée (sa dépense compterait double)")
+    autre = await conn.fetchval(sql, E_, "c" * 64, JOUR, "e" * 64, json.dumps(bon))
+    b.check(await _refuse(conn, decl, "AUTRE", autre), f"[B3]{etiquette} une carte déclarée pour un autre émetteur : refusée")
+
+    val = {"emetteur": E_, "auteur": "gerant", "motif": "une raison suffisante", "le": JOUR, "carte": "e" * 64,
+           "debats": [{"question": "q", "lignes": [["a", ""]], "origine": "gerant", "piece": None}]}
+
+    async def va(l, emetteur=E_):
+        return await _refuse(conn, "INSERT INTO profits_validations (emetteur, contenu) VALUES ($1, $2::text::jsonb)",
+                             emetteur, json.dumps(l))
+    b.check(not await va(val), f"[B3]{etiquette} (témoin) une validation bien formée est acceptée")
+    b.check(await va({**val, "auteur": "systeme"}), f"[B3]{etiquette} validation signée du système : refusée")
+    b.check(await va({**val, "motif": "court"}), f"[B3]{etiquette} validation sans motif suffisant : refusée")
+    b.check(await va({**val, "carte": ""}), f"[B3]{etiquette} validation sans carte vue : refusée")
+    b.check(await va({**val, "debats": []}), f"[B3]{etiquette} validation sans débat : refusée")
+    b.check(await va({**val, "debats": val["debats"] * 4}), f"[B3]{etiquette} validation avec trop de débats : refusée")
+    b.check(await va(val, emetteur="AUTRE"), f"[B3]{etiquette} validation qui contredit sa colonne : refusée")
+
+
+async def _verifier_passage(conn, etiquette: str) -> None:
+    """[B5] le déclencheur, la carte rangée en base, collecte et modèles simulés."""
+    async def jouer(depot):
+        m = CF.Simule()
+        monde = await CDK.monde_carte(m, cartes=depot)
+        e = await CDK.jusqu_a(monde, CD.ARRET_ACTE_HUMAIN)
+        c = await C.carte_en_vigueur(depot, CDK.DOSSIER)
+        await T.valider_carte(monde, CDK.DOSSIER, carte=c.empreinte, auteur="gerant",
+                              motif="carte relue contre le rapport", le=JOUR, debats=[CDK.bon_debat(c.carte)])
+        fin = await CDK.jusqu_a(monde, CD.ARRET_PARCOURS_TERMINE)
+        return (c.carte, c.empreinte, len(await depot.declarees(CDK.DOSSIER)), CDK.depense_carte(e),
+                e.arret.cle if e.arret else "", fin.arret.motif if fin.arret else "", len(m.appels),
+                (await C.validation_en_vigueur(depot, CDK.DOSSIER)).carte)
+    mem = await jouer(C.DepotMemoire())
+    base = await jouer(C.depot_base(conn))
+    b.check(mem == base and mem[2] == 1 and mem[4] == "lecture:carte" and mem[5] == CD.ARRET_PARCOURS_TERMINE
+            and mem[7] == mem[1],
+            f"[B5]{etiquette} le passage range en base la même carte, la même dépense déclarée une fois, s'arrête pour "
+            "votre relecture et range votre validation, comme en mémoire")
+
+
+async def main() -> None:
+    url = _db_url.replace("+asyncpg", "")
+    precedent = None
+    for avec_codec in (False, True):
+        conn = await asyncpg.connect(url)
+        etiquette = " (codec JSON)" if avec_codec else ""
+        if avec_codec:
+            await conn.set_type_codec("jsonb", encoder=json.dumps, decoder=json.loads, schema="pg_catalog")
+        absentes = [t for t in TABLES if await table_absente(conn, t)]
+        if not b.check(not absentes, f"[B0]{etiquette} migration 068 appliquée sur cette base"
+                                     + (f" — tables absentes : {', '.join(absentes)}" if absentes else "")):
+            await conn.close()
+            return
+        avant = [await conn.fetchval(f"SELECT count(*) FROM {t}") for t in TABLES]
+        tr = conn.transaction()
+        await tr.start()
+        try:
+            base = await _comparer(conn, etiquette)
+            await _verifier_ajout_seul(conn, etiquette)
+            await _verifier_contraintes(conn, etiquette)
+            await _verifier_passage(conn, etiquette)
+            if precedent is not None:
+                b.check(precedent == base, "[B4] même résultat avec et sans codec JSON sur la connexion")
+            precedent = base
+        except Exception as exc:  # noqa: BLE001 — un plantage est un échec NOMMÉ, le bilan est atteint
+            b.check(False, f"section interrompue{etiquette} — {type(exc).__name__}: {exc}")
+        finally:
+            await tr.rollback()
+            apres = [await conn.fetchval(f"SELECT count(*) FROM {t}") for t in TABLES]
+            b.check(apres == avant, f"[B0]{etiquette} aucun résidu : la transaction est annulée")
+            await conn.close()
+
+
+asyncio.run(main())
+sys.exit(b.summary())

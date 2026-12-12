@@ -100,8 +100,9 @@ MODULES: tuple[Module, ...] = (
              "tâche de fond a relevé, lu et fait avancer, et les gestes qui lèvent un arrêt.",
         prefixe_tables="etude_",
         # Le parcours qu'il conduit : la fiche, la collecte, la lecture, l'état du dossier ; et les
-        # besoins initiaux des modules consommateurs ; les filtres (M5) et le geste « arrêter » du gérant.
-        lit=("chef_de_dossier", "emetteurs", "recueil", "connaissance", "comptes", "filtres"),
+        # besoins initiaux des modules consommateurs ; les filtres (M5) et le geste « arrêter » du gérant ; la carte
+        # (M6) : son pas, et votre validation de la carte et des débats.
+        lit=("chef_de_dossier", "emetteurs", "recueil", "connaissance", "comptes", "filtres", "carte"),
     ),
     Module(
         nom="carte",
@@ -111,7 +112,7 @@ MODULES: tuple[Module, ...] = (
         # `carte_` écarté (2026-12-12) : il percute la « carte » de l'ancienne collecte.
         prefixe_tables="profits_",
         # M3 : la recherche en contexte et la citation vérifiée ; M4 : les segments publiés ; le chef de
-        # dossier : la dépense (et le pas, lot 3).
+        # dossier : la dépense et le pas (lot 3).
         lit=("connaissance", "comptes", "chef_de_dossier"),
     ),
 )

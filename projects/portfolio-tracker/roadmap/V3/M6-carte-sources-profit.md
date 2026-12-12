@@ -1,6 +1,6 @@
 ---
 id: m6-carte-sources-profit
-status: OUVERT le 2026-12-12 — tri et acceptation écrits AVANT la construction ; questions §4 tranchées le même jour (1a, 2a, 3a avec cible d'autonomie, 4a avec budget 1 $) ; lots 1 et 2 construits hors ligne le 2026-12-12
+status: OUVERT le 2026-12-12 — tri et acceptation écrits AVANT la construction ; questions §4 tranchées le même jour (1a, 2a, 3a avec cible d'autonomie, 4a avec budget 1 $) ; lots 1, 2 et 3a construits hors ligne le 2026-12-12
 created: 2026-12-12
 project: portfolio-tracker
 role: >
@@ -209,7 +209,23 @@ La charte dit qu'un module qui produit du sens est relu par un humain tant que s
    pour rester discriminants (`check_carte` 75/0, `negatif_carte` 64/64). Si le passage réel du lot 4 montre un
    classement ou une relecture défaillants, la cause se nomme d'abord (consigne, pièces) avant de rouvrir le modèle.
 3. **Rangement en base** (migration 068), pas au chef de dossier, geste de validation, demande de documents à
-   M2 (B6), écran avec surlignage et valeur de la source (K12/K14). Gratuit.
+   M2 (B6), écran avec surlignage et valeur de la source (K12/K14). Gratuit. **Découpé en trois** (2026-12-12 : M5
+   lot 3 seul faisait ~1 900 lignes sans l'écran) :
+   - **3a — construit le 2026-12-12** (contrat 1.2.0, référentiel de la carte 1.3.0, de l'étude 1.5.0) : migration
+     068 `profits_cartes`, `profits_declarations`, `profits_validations` (**appliquée le 2026-12-12**, additive) ;
+     carte **relevée une fois** (clé : documents lus, segments publiés, méthode), **après le tri des filtres**, hors
+     pause, le relecteur dans la même étape, rangée avec sa dépense réussie ou non, **déclarée une fois** au chef de
+     dossier ; pas `carte` (« indisponible » avec ce qui reste) ; **arrêt pour votre relecture** = interrupteur
+     `lecture_humaine.carte` (true) ; **votre validation** carte + débats en un lot (`etude.valider_carte` : rangée
+     et acte enregistré dans une transaction ; sur la carte en vigueur seulement ; 1 à 3 débats, proposés avec leur
+     pièce ou les vôtres) ; un pas rouvert redemande sa relecture (chef de dossier). `check_carte_dossier` 36/0,
+     `negatif_carte_dossier` 33/33 ; `check_carte_persist` 73/0 sur la vraie base, `negatif_carte_persist` 5/5 +
+     22/0 sur base jetable. Précisé à la construction : une carte non lue (aucun passage, échec) ne se valide pas —
+     l'acte se donne par le geste générique ; la société fictive de la carte est partagée (`checks/_carte_fictive.py`).
+     **Pas déployé** (voir `app/modules/carte/ARCHITECTURE.md` : sans modèle donné au déclencheur, les vrais
+     dossiers noteraient une panne à chaque passage).
+   - **3b** — demande de documents à M2 (présentation aux investisseurs, page des programmes ou des produits), B6.
+   - **3c** — l'écran (carte, relecture, débats, validation, lignes surlignées, valeur de la source) et sa route.
 4. **Passage réel** NVDA, RVMD (puis SpaceX) : crédit vérifié, deux passages, lecture **en texte** de chaque carte
    contre ses pièces avant toute conclusion ; G12 contre l'ancien système ; étalons relus par vous. Payant (≤ 1 $, arbitrage du 2026-12-12).
 5. **Acceptation** puis suppression de l'inventaire de l'ancien code.

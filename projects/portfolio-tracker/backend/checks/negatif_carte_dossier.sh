@@ -1,0 +1,62 @@
+#!/usr/bin/env bash
+# TEST NÉGATIF de `check_carte_dossier.py` — la carte dans le dossier (M6 lot 3 : `roadmap/V3/M6-carte-sources-profit.md`
+# §5) : au moins une mutation par garde, chacune exigeant exit≠0 + FAIL sur l'assert NOMMÉ + bilan atteint (harnais
+# `_negatif.sh`).
+#   bash checks/negatif_carte_dossier.sh
+set -u
+cd "$(dirname "$0")/.." || exit 1
+CHECK="checks/check_carte_dossier.py"
+D="app/modules/carte/dossier.py"
+G="app/modules/carte/rangement.py"
+SE="app/modules/carte/serialisation.py"
+CO="app/modules/carte/contrat.py"
+TE="app/modules/etude/coeur.py"
+TJ="app/modules/etude/referentiel.json"
+AU="app/modules/chef_de_dossier/automate.py"
+
+mutations=(
+# [S] relecture à l'identique
+"$SE¦    if type_ is tuple:      # un tuple sans type d'éléments¦    if type_ is tuple and False:      # un tuple sans type d'éléments¦[S] la carte rangée, avec sa relecture"
+"$G¦                         relecture=None if rl is None else S.depuis_dict(C.Relecture, rl))¦                         relecture=None)¦[S] la carte rangée, avec sa relecture"
+# [R] relevée une fois, et de nouveau quand ce qu'elle lit change
+"$D¦    documents = sorted(f\"{e}:{l}\" for e, l in await K.lectures_lues(connaissance, emetteur))¦    documents = []¦[R] un document lu de plus"
+"$D¦    methode = {k: v for k, v in r.items() if not k.startswith(\"_\") and k not in _SECTIONS_SANS_EFFET}¦    methode = {}¦[R] une méthode de relevé ou des segments publiés changés"
+"$D¦    texte = json.dumps({\"documents\": documents, \"segments\": S.vers_dict(C.segments_publies(comptes)),¦    texte = json.dumps({\"documents\": documents, \"segments\": [],¦[R] une méthode de relevé ou des segments publiés changés"
+"$D¦_SECTIONS_SANS_EFFET = (\"dossier\",)¦_SECTIONS_SANS_EFFET = ()¦[R] la section de la validation"
+"$D¦        courantes = [x for x in rangees if x.cle == cle]¦        courantes = []¦[R] mêmes documents, mêmes comptes"
+# [P] permis, comptes, modèle
+"$D¦        if a_relever and not releve_permis:¦        if False:¦[P] relevé non permis"
+"$D¦        if comptes is None:¦        if False:¦[P] sans comptes de M4"
+"$D¦            if isinstance(lecteur, _SansModele) and lecteur.appele:¦            if False:¦[P] sans modèle"
+# [E] échecs
+"$D¦        a_relever = courante is None or (bool(courante.en_echec()) and echecs < ECHECS_AVANT_ARRET)¦        a_relever = courante is None¦[E] relevée de nouveau après un échec"
+"$D¦        a_relever = courante is None or (bool(courante.en_echec()) and echecs < ECHECS_AVANT_ARRET)¦        a_relever = courante is None or bool(courante.en_echec())¦[E] relevée de nouveau après un échec, plus après deux"
+"$D¦            if envoi.echec_signale:¦            if False:¦[E] l'échec rendu une fois"
+"$CO¦        if self.relecture is not None and self.relecture.statut == EN_ECHEC:¦        if False:¦[E] un relecteur en échec"
+# [D] le pas
+"$D¦        nouvelles = [(r, d) for r, d in vue.a_declarer if r not in envoi.declarees]¦        nouvelles = list(vue.a_declarer)¦[D] la dépense de la carte et du relecteur"
+"$CO¦        r = self.relecture.depense if self.relecture is not None else Depense()¦        r = Depense()¦[D] la dépense de la carte et du relecteur"
+"$D¦for e in c.non_classes()]¦for e in ()]¦[D] une ligne non classée"
+"$D¦    if restes:¦    if restes or True:¦[D] tout couvert et classé"
+# [V] votre validation
+"$G¦    if not auteur.strip() or auteur.strip() == C.AUTEUR_SYSTEME:¦    if not auteur.strip():¦[V] système, sans motif"
+"$G¦    if carte != en_vigueur.empreinte:¦    if False:¦[V] système, sans motif"
+"$G¦        if inconnues:¦        if False:¦[V] système, sans motif"
+"$G¦    if not int(section[\"debats_min\"]) <= len(debats) <= int(section[\"debats_max\"]):¦    if False:¦[V] système, sans motif"
+"$G¦    if en_vigueur.carte.statut_lecture != C.LUE:¦    if False:¦[V] une carte non lue"
+"$G¦                                    piece=carte.debats[propose - 1].piece))¦                                    piece=None))¦[V] un débat proposé garde sa pièce"
+"$G¦\"sur_la_carte_en_vigueur\": c is not None and v.carte == c.empreinte¦\"sur_la_carte_en_vigueur\": c is not None¦[V] la carte refaite"
+# [B] le dossier, conduit par le déclencheur
+"$TE¦                releve_permis=(not pause and noms_pas[\"filtres\"] in etat_c.faits¦                releve_permis=(not pause¦[B] après le tri des filtres"
+"$TJ¦    \"carte\": true¦    \"carte\": false¦[B] après le tri des filtres"
+"$TE¦            await CARTE.ranger_envoi(depot_carte, envoi_carte)¦            pass¦[B] la dépense de la carte déclarée"
+"$TE¦            etat = CD.enregistrer_acte(etat, cle)   # votre relecture de la carte : l'acte attendu¦            pass¦[B] votre validation enregistre l'acte"
+# [L] un dossier terminé dont la méthode change
+"$TE¦            if vue_carte is not None and vue_carte.a_declarer and referentiel()[\"pas\"][\"carte\"] in debut.faits:¦            if False:¦[L] méthode changée, interrupteur allumé"
+"$AU¦    actes = tuple(a for a in etat.actes_accomplis if a not in {_cle_lecture(n) for n in rouverts})¦    actes = etat.actes_accomplis¦[L] la carte refaite : votre relecture est redemandée"
+"$TE¦                               and (noms_pas[\"carte\"] not in etat_c.faits¦                               and (True¦[L] interrupteur \`relire_dossier_termine\` coupé"
+# [K] pause de dépense
+"$TE¦                releve_permis=(not pause and¦                releve_permis=(True and¦[K] en pause de dépense"
+)
+source "$(dirname "$0")/_negatif.sh"
+run_mutations

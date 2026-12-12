@@ -51,6 +51,13 @@ def valider(r: Mapping[str, Any]) -> None:
         raise C.ReferentielInvalide("classement : debats_max absent ou nul")
     if not 0.0 < float(r["relecture"]["rappel_min"]) <= 1.0:
         raise C.ReferentielInvalide("relecture : rappel_min hors de ]0, 1]")
+    d = r.get("dossier")
+    if not isinstance(d, Mapping):
+        raise C.ReferentielInvalide("section « dossier » absente")
+    if int(d.get("motif_min", 0)) < 1:
+        raise C.ReferentielInvalide("dossier : motif_min d'une validation, au moins 1")
+    if not 0 <= int(d.get("debats_min", -1)) <= int(r["classement"]["debats_max"]):
+        raise C.ReferentielInvalide("dossier : debats_min entre 0 et le plafond du classement (debats_max)")
 
 
 @lru_cache(maxsize=1)

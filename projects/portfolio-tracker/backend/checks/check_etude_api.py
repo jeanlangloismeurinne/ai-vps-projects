@@ -131,7 +131,9 @@ def main() -> int:
             "[E4] l'acte attendu est enregistré", f"{r.status_code} {r.text[:300]}")
     asyncio.run(T.traiter_les_dossiers(monde, le=F.JOUR))
     # M5 (lot 3, 2026-12-11) : les filtres demandent la convocation au fil du dossier ; elle est relevée au
-    # passage d'après — deux passages mènent le dossier au bout.
+    # passage d'après ; M6 (lot 3, 2026-12-12) : la carte se relève une fois le tri des filtres fait — trois
+    # passages mènent le dossier au bout.
+    asyncio.run(T.traiter_les_dossiers(monde, le=F.JOUR))
     asyncio.run(T.traiter_les_dossiers(monde, le=F.JOUR))
     fin = cl.get(url).json()["etude"]["etat"]["arret"] or {}
     b.check(fin.get("motif") == "parcours_termine", "[E4] les passages suivants mènent le dossier au bout", f"{fin}")
@@ -178,7 +180,8 @@ def main() -> int:
 
 if __name__ == "__main__":
     # L'écran se prouve sur un arrêt : la collecte relue le temps du contrôle, quelle que soit la valeur
-    # en vigueur (débrayée le 2026-11-22).
-    with F.relecture(recueil=True):
+    # en vigueur (débrayée le 2026-11-22). La relecture de la carte (M6) coupée : l'écran de la carte a son contrôle,
+    # et ce scénario mène le dossier au bout après l'acte de la collecte.
+    with F.relecture(recueil=True, carte=False):
         code = main()
     sys.exit(code)

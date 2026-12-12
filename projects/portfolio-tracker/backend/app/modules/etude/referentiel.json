@@ -1,15 +1,16 @@
 {
-  "version": "1.4.0",
-  "_lecture_humaine": "Les interrupteurs de relecture humaine (principe 3 : la relecture est la règle simple, s'en passer le raffinement). Un module ou un pas (« module:pas ») absent est RELU. Arbitrage de l'utilisateur du 2026-11-21 : le dossier s'arrêtait une fois, après la collecte (vous validiez les documents trouvés ou introuvables) — débrayé le 2026-11-22 après le premier vrai dossier (NVDA : une validation sans rien à juger) ; le raffinement « ne s'arrêter qu'en cas de doute » est à la feuille de route du module recueil (ARCHITECTURE.md) ; la fiche (M1, acceptée) et la mise en lecture (M3, code sans modèle, contrôlée par K13) ne s'arrêtent pas ; le suivi de l'évaluation des sources ne s'arrête pas non plus (vous suivez les sources dans leur registre, #145). Les comptes (M4, lot 4, 2026-12-05) ne s'arrêtent pas encore : ils ne sont pas montrés à l'écran avant le lot 5 — une relecture de ce qu'on ne voit pas n'en est pas une ; à rétablir (true) avec l'écran des comptes si l'on veut les valider. Les filtres (M5, lot 3, 2026-12-11) ne s'arrêtent pas non plus (question 2 → b : aucune attente pendant la construction) : vous les voyez et vous arrêtez le dossier par votre geste « arrêter » ; à rouvrir au parcours d'investissement. Rétablir une relecture : basculer la valeur à true.",
+  "version": "1.5.0",
+  "_lecture_humaine": "Les interrupteurs de relecture humaine (principe 3 : la relecture est la règle simple, s'en passer le raffinement). Un module ou un pas (« module:pas ») absent est RELU. Arbitrage de l'utilisateur du 2026-11-21 : le dossier s'arrêtait une fois, après la collecte (vous validiez les documents trouvés ou introuvables) — débrayé le 2026-11-22 après le premier vrai dossier (NVDA : une validation sans rien à juger) ; le raffinement « ne s'arrêter qu'en cas de doute » est à la feuille de route du module recueil (ARCHITECTURE.md) ; la fiche (M1, acceptée) et la mise en lecture (M3, code sans modèle, contrôlée par K13) ne s'arrêtent pas ; le suivi de l'évaluation des sources ne s'arrête pas non plus (vous suivez les sources dans leur registre, #145). Les comptes (M4, lot 4, 2026-12-05) ne s'arrêtent pas encore : ils ne sont pas montrés à l'écran avant le lot 5 — une relecture de ce qu'on ne voit pas n'en est pas une ; à rétablir (true) avec l'écran des comptes si l'on veut les valider. Les filtres (M5, lot 3, 2026-12-11) ne s'arrêtent pas non plus (question 2 → b : aucune attente pendant la construction) : vous les voyez et vous arrêtez le dossier par votre geste « arrêter » ; à rouvrir au parcours d'investissement. La carte des sources de profit (M6, lot 3, 2026-12-12) S'ARRÊTE pour votre relecture (question 3 → a) : vous validez la carte et les débats en un lot (geste de validation, qui enregistre l'acte) ; cible de l'utilisateur : l'autonomie sans arrêt — couper (false) quand les étalons montrent un taux d'erreur faible (G8). Un pas rouvert (carte refaite) redemande votre relecture. Rétablir une relecture : basculer la valeur à true.",
   "lecture_humaine": {
     "emetteurs": false,
     "recueil": false,
     "recueil:evaluation_des_sources": false,
     "connaissance": false,
     "comptes": false,
-    "filtres": false
+    "filtres": false,
+    "carte": true
   },
-  "_relire_dossier_termine": "Un dossier au parcours terminé est relu quand la méthode de lecture des filtres ou les documents lus changent (le pas des filtres est rouvert, la dépense déclarée au chef de dossier). Arbitrage de l'utilisateur du 2026-12-11 : en production, un changement de méthode entraîne relecture (true) ; en phase de développement, coupé (false) — on ne relit que lorsqu'un contrôle d'acceptation en a besoin, en l'allumant le temps d'un passage. Coupé, une version des filtres peut se reclasser sous des paramètres neufs sur une lecture faite par la méthode précédente.",
+  "_relire_dossier_termine": "Un dossier au parcours terminé est relu quand la méthode de lecture des filtres ou de la carte (M6), les comptes lus par la carte, ou les documents lus changent (le pas des filtres est rouvert, la dépense déclarée au chef de dossier). Arbitrage de l'utilisateur du 2026-12-11 : en production, un changement de méthode entraîne relecture (true) ; en phase de développement, coupé (false) — on ne relit que lorsqu'un contrôle d'acceptation en a besoin, en l'allumant le temps d'un passage. Coupé, une version des filtres peut se reclasser sous des paramètres neufs sur une lecture faite par la méthode précédente.",
   "relire_dossier_termine": false,
   "_passage": "La durée qu'un passage sur un dossier ne dépasse pas : au-delà il est arrêté, noté « interrompu », et le dossier reprend au passage suivant (un blocage, réseau ou autre, ne reste jamais muet et ne retient pas les autres dossiers). Calibrée large : une collecte de rapport annuel lit quelques documents, chaque lecture réseau a son propre délai de 60 s. La tâche de fond repasse toutes les « intervalle_min » minutes.",
   "passage": {
@@ -22,11 +23,13 @@
     "evaluation": "evaluation_des_sources",
     "lecture": "lecture",
     "comptes": "comptes",
-    "filtres": "filtres"
+    "filtres": "filtres",
+    "carte": "carte"
   },
   "_libelles_actes": "Ce que l'écran dit de l'acte qui vous revient, en mots de gérant (M3 K12). La clé est celle de l'acte attendu par le dossier ; une clé absente se montre avec le libellé du chef de dossier, tel quel. Les documents « introuvables » sont les demandes que la collecte a déclarées indisponibles, raison nommée.",
   "libelles_actes": {
-    "lecture:collecte": "Valider les documents trouvés ou introuvables"
+    "lecture:collecte": "Valider les documents trouvés ou introuvables",
+    "lecture:carte": "Valider la carte des sources de profit et les débats de la thèse"
   },
   "_passages_a_l_ecran": "Combien des derniers passages qui ont fait quelque chose l'écran montre (les plus récents d'abord).",
   "passages_a_l_ecran": 10

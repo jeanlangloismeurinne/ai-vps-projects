@@ -178,6 +178,8 @@ class Monde:
     comptes: Any = None     # le classement des comptes (M4) ; absent : les comptes ne sont pas classés
     filtres: Any = None     # le rangement des filtres (M5) ; absent : rangés en mémoire le temps du passage
     lecteur_filtres: Any = None  # le modèle qui lit les textes pour les filtres (M5) ; absent : la lecture attend
+    cartes: Any = None      # le rangement de la carte (M6) ; absent : rangée en mémoire le temps du passage
+    lecteur_carte: Any = None  # le modèle qui relève, classe et relit la carte (M6) ; absent : la carte attend
 
 
 # ── LA lecture ──────────────────────────────────────────────────────────────────────────────
@@ -215,7 +217,7 @@ async def traiter_les_dossiers(monde: Monde, *, le: str, delai_par_dossier_s: fl
 
 
 def monde_en_base(connexion: Any, *, outils: Any = None, evaluateur: Any = None,
-                  lecteur_filtres: Any = None) -> Monde:
+                  lecteur_filtres: Any = None, lecteur_carte: Any = None) -> Monde:
     """Le monde de la tâche planifiée : tous les dépôts en base sur UNE connexion que l'appelant
     possède (les transactions du passage s'y ouvrent). `outils` et `evaluateur` : ceux de la collecte
     (`recueil.outils_reels`, `recueil.evaluateur_reel`), construits par l'appelant avec les clefs du
@@ -223,6 +225,7 @@ def monde_en_base(connexion: Any, *, outils: Any = None, evaluateur: Any = None,
     from app.modules.chef_de_dossier import contrat as CD
     from app.modules.comptes import contrat as COMPTES
     from app.modules.connaissance import contrat as K
+    from app.modules.carte import contrat as CARTE
     from app.modules.filtres import contrat as FILTRES
     from app.modules.emetteurs import contrat as E
     from app.modules.recueil import contrat as R
@@ -230,7 +233,16 @@ def monde_en_base(connexion: Any, *, outils: Any = None, evaluateur: Any = None,
                  recueil=R.depot_base(connexion), connaissance=K.depot_base(connexion), outils=outils,
                  evaluateur=evaluateur, transaction=connexion.transaction,
                  comptes=COMPTES.depot_base(connexion), filtres=FILTRES.depot_base(connexion),
-                 lecteur_filtres=lecteur_filtres)
+                 lecteur_filtres=lecteur_filtres, cartes=CARTE.depot_base(connexion), lecteur_carte=lecteur_carte)
+
+
+async def valider_carte(monde: Monde, dossier: str, *, carte: str, auteur: str, motif: str, le: str,
+                        debats: Any) -> Any:
+    """Vous validez la carte des sources de profit et les débats retenus, en un lot (M6, G7) : la validation est
+    rangée chez la carte et, si le dossier attend votre relecture de la carte, l'acte est enregistré — ensemble ou
+    pas du tout. Refusée (motif nommé) si la carte n'est plus celle que vous avez vue."""
+    from . import coeur
+    return await coeur.valider_carte(monde, dossier, carte=carte, auteur=auteur, motif=motif, le=le, debats=debats)
 
 
 async def enregistrer_acte(monde: Monde, dossier: str, cle: str, *, le: str) -> str:

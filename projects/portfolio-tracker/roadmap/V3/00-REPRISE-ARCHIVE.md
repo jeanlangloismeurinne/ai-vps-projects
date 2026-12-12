@@ -7281,3 +7281,27 @@ pas demandés (aucun besoin déclaré). 0 pièce de connaissance : normal avant 
 l'utilisateur) : un dossier va au bout sans arrêt ; le raffinement « en cas de doute seulement » est à
 la feuille de route du module (`app/modules/recueil/ARCHITECTURE.md`). Contrôles qui jouent le geste à
 l'écran : relecture rétablie le temps du contrôle (`check_etude.relecture`).
+
+## 2026-12-12 — sorti de la reprise (modules acceptés M1, M3, M4)
+
+**M3 ACCEPTÉ le 2026-11-28** (utilisateur) : pièces réelles à l'écran **en partie soldées par M5** (extrait, lignes,
+date, période) ; **restent** les lignes surlignées dans le document et ce que vaut la source — M6 ; dossier archivé :
+`roadmap/archive/V3-M3-base-connaissance.md`.
+
+**M4 « Comptes et segments » ACCEPTÉ le 2026-12-05** (utilisateur) : C1-C12 tenus, passage réel NVDA, RVMD,
+SpaceX au contrat 2.5.1 ; **relecture humaine des comptes laissée débrayée** (« sans arrêt de validation
+humain ») ; option C reportée avec déclencheur (plan 07) ; rien de l'ancien code à supprimer (tout a encore un
+lecteur dans l'ancien enchaînement) ; dossier archivé : `roadmap/archive/V3-M4-comptes-segments.md`.
+
+M5 en bref (détail : son dossier archivé) : cinq filtres calculés sur les comptes de M4 et lus dans les documents
+(recherche par proximité, la plus récente fait foi, paramètres 1.3.0) ; geste du gérant continuer/arrêter ; versions
+classées ; migration 067 ; écran F10. RVMD autonomie 19,9 mois sur la prévision de la direction, à surveiller.
+**Ergonomie** : écrans de vérification par module seulement ; le parcours d'investissement se construit
+backend fini, décrit sur papier avant M11 (plan 07).
+
+Sortis le 2026-11-29 vers l'archive (« 2026-11-29 — sorti de la reprise ») : la mise en production de M2/M3 et de
+l'étude (2026-11-22), les trois vrais dossiers NVDA/RVMD/SpaceX, K13 et le lecteur 1.2.0.
+
+M1 accepté sur le VPS le 2026-11-16 (reste à l'écran : admettre, révoquer, corriger sur de vraies
+décisions ; puis archiver `M1-fiche-emetteur.md`). Modèles : Sonnet pour les rangements en base, Opus
+pour ce qui demande du jugement (évaluateur, consignes).

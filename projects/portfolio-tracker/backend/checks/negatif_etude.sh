@@ -61,11 +61,11 @@ mutations=(
 # [K10] lever la pause ne lève rien.
 "$C¦                etat = CD.lever_pause(etat)¦                pass¦[K10] la pause levée, le travail payant reprend"
 # [L1] l'évaluation des sources appelle une relecture.
-"$J¦    \"recueil:evaluation_des_sources\": false,¦    \"recueil:evaluation_des_sources\": true,¦[L1] aucun arrêt pour vous"
+"$J¦    \"recueil:evaluation_des_sources\": false,¦    \"recueil:evaluation_des_sources\": true,¦[L1] un seul arrêt pour vous"
 # [L1] les interrupteurs ne sont plus transmis : tout est relu.
-"$C¦            apres = CD.avancer(debut, pas, lecture_humaine=referentiel()[\"lecture_humaine\"])¦            apres = CD.avancer(debut, pas, lecture_humaine=None)¦[L1] aucun arrêt pour vous"
+"$C¦            apres = CD.avancer(debut, pas, lecture_humaine=referentiel()[\"lecture_humaine\"])¦            apres = CD.avancer(debut, pas, lecture_humaine=None)¦[L1] un seul arrêt pour vous"
 # [L1] la collecte est relue de nouveau (la valeur débrayée le 2026-11-22 ne tient plus).
-"$J¦    \"recueil\": false,¦    \"recueil\": true,¦[L1] aucun arrêt pour vous"
+"$J¦    \"recueil\": false,¦    \"recueil\": true,¦[L1] un seul arrêt pour vous"
 # [T1] un geste sur une société non étudiée passe.
 "$C¦        raise GesteRefuse(f\"« {dossier} » n'est pas à l'étude\")¦        pass¦[T1] un geste sur une société non étudiée est refusé"
 # [T1] le refus du chef de dossier n'est plus traduit (il fuit tel quel).

@@ -233,5 +233,9 @@ async def main() -> None:
             await conn.close()
 
 
-asyncio.run(main())
+# Le passage [B5] mène le dossier au bout pour les filtres : la relecture de la carte (M6) coupée le temps du contrôle
+# (son arrêt est prouvé par `check_carte_dossier` et `check_carte_persist`).
+from check_etude import relecture  # noqa: E402
+with relecture(carte=False):
+    asyncio.run(main())
 sys.exit(b.summary())

@@ -12,6 +12,8 @@ Un passage, dans cet ordre (M3 §2 ; arbitrages du 2026-11-21) :
      puis ÉTABLIR LES COMPTES (M4, gratuit) tant que leur pas n'est pas fait ;
      puis ÉTABLIR LES FILTRES (M5) : gratuits, sauf la lecture des textes, faite une fois quand leur pas
      l'attend et hors pause de dépense ;
+     puis RELEVER LA CARTE (M6) : payante, une fois le tri des filtres fait, hors pause de dépense, et
+     seulement si les documents, les comptes ou la méthode ont changé ;
   4. AVANCER ET RANGER, dans UNE transaction : l'état du dossier (chef de dossier) et ce que ses pas
      ont décidé (les demandes à lancer, la dépense déclarée) sont rangés ensemble ou pas du tout.
 
@@ -30,6 +32,7 @@ from dataclasses import asdict
 from pathlib import Path
 from typing import Any, Mapping, Sequence
 
+from app.modules.carte import contrat as CARTE
 from app.modules.chef_de_dossier import contrat as CD
 from app.modules.comptes import contrat as COMPTES
 from app.modules.connaissance import contrat as K
@@ -99,7 +102,9 @@ def parcours(dossier: str, *, fiche: Any, demandes: Sequence[R.Demande], vue_rec
              vue_lecture: K.VueLecture, envoi: R.Envoi,
              vue_comptes: COMPTES.VueComptes | None = None,
              vue_filtres: FILTRES.VueFiltres | None = None,
-             envoi_filtres: FILTRES.EnvoiFiltres | None = None) -> list[CD.Pas]:
+             envoi_filtres: FILTRES.EnvoiFiltres | None = None,
+             vue_carte: CARTE.VueCarte | None = None,
+             envoi_carte: CARTE.EnvoiCarte | None = None) -> list[CD.Pas]:
     """Le parcours d'un dossier aujourd'hui : la fiche, la collecte des besoins, le suivi de
     l'évaluation des sources qu'elle rencontre, la mise en lecture, les comptes (M4, qui demandent au
     fil du dossier ce qui leur manque). Chaque module accepté y ajoutera son pas."""
@@ -113,6 +118,10 @@ def parcours(dossier: str, *, fiche: Any, demandes: Sequence[R.Demande], vue_rec
         FILTRES.pas_filtres(noms["filtres"], dossier, vue_filtres, vue_recueil, envoi,
                             envoi_filtres if envoi_filtres is not None else FILTRES.EnvoiFiltres(dossier, []),
                             apres=(noms["comptes"], noms["lecture"])),
+        # La carte après le tri : le gérant a vu les filtres avant la dépense (M6, lot 3).
+        CARTE.pas_carte(noms["carte"], vue_carte,
+                        envoi_carte if envoi_carte is not None else CARTE.EnvoiCarte(dossier, []),
+                        apres=(noms["comptes"], noms["lecture"], noms["filtres"])),
     ]
 
 
@@ -205,11 +214,11 @@ async def _passer(monde: Monde, dossier: str, *, le: str) -> Passage:
     # terminé se relit quand sa clé de lecture change (méthode ou documents) si l'interrupteur
     # `relire_dossier_termine` est allumé (production) ; la relecture rouvre alors le pas (étape 4).
     vue_filtres = None
+    comptes_f = None
     depot_filtres = monde.filtres if monde.filtres is not None else FILTRES.DepotMemoire()
     try:
         etat_f = await _peek(monde, dossier)
         nom_f = referentiel()["pas"]["filtres"]
-        comptes_f = None
         if monde.comptes is not None:
             e = await COMPTES.lire_comptes_classes(monde.comptes, dossier)
             comptes_f = None if e is None else e.comptes
@@ -233,6 +242,30 @@ async def _passer(monde: Monde, dossier: str, *, le: str) -> Passage:
     except Exception as exc:  # noqa: BLE001
         pannes.append(f"filtres : {type(exc).__name__}: {exc}")
 
+    # 3 quater. Relever la carte (M6) : payante (trois lectures et le relecteur), une fois le tri des filtres
+    # fait, hors pause de dépense, quand son pas l'attend ; rangée avec sa dépense. Un dossier terminé se relève
+    # quand sa clé change (documents, comptes, méthode) si `relire_dossier_termine` est allumé.
+    vue_carte = None
+    depot_carte = monde.cartes if monde.cartes is not None else CARTE.DepotMemoire()
+    try:
+        etat_c = await _peek(monde, dossier)
+        noms_pas = referentiel()["pas"]
+        pause = etat_c.arret is not None and etat_c.arret.motif == CD.ARRET_PAUSE_DEPENSE
+        async with monde.transaction():
+            vue_carte = await CARTE.etablir_au_dossier(
+                depot_carte, comptes=comptes_f, connaissance=monde.connaissance, emetteur=dossier,
+                modele=monde.lecteur_carte, le=le,
+                releve_permis=(not pause and noms_pas["filtres"] in etat_c.faits
+                               and (noms_pas["carte"] not in etat_c.faits
+                                    or bool(referentiel()["relire_dossier_termine"]))),
+                echecs=dict(etat_c.echecs).get(noms_pas["carte"], 0))
+        if vue_carte.erreur:
+            pannes.append(f"carte : {vue_carte.erreur}")
+        elif vue_carte.sans_modele:
+            pannes.append(vue_carte.attente)
+    except Exception as exc:  # noqa: BLE001
+        pannes.append(f"carte : {type(exc).__name__}: {exc}")
+
     # 4. Avancer et ranger, ensemble ou pas du tout.
     avant = apres = None
     try:
@@ -241,6 +274,7 @@ async def _passer(monde: Monde, dossier: str, *, le: str) -> Passage:
             avant = CD.lire_etat(depot, dossier)
             envoi = R.Envoi()
             envoi_filtres = FILTRES.EnvoiFiltres(dossier, [])
+            envoi_carte = CARTE.EnvoiCarte(dossier, [])
             fiche = await _fiche(monde, dossier)
             demandes = rassembler(besoins_des_consommateurs(), dossier)
             pas = parcours(dossier, fiche=fiche, demandes=demandes,
@@ -248,17 +282,24 @@ async def _passer(monde: Monde, dossier: str, *, le: str) -> Passage:
                            vue_lecture=await K.vue_lecture(monde.connaissance, recueil_depot=monde.recueil,
                                                           emetteur=dossier),
                            envoi=envoi, vue_comptes=vue_comptes, vue_filtres=vue_filtres,
-                           envoi_filtres=envoi_filtres)
+                           envoi_filtres=envoi_filtres, vue_carte=vue_carte, envoi_carte=envoi_carte)
             debut = avant
             if vue_filtres is not None and vue_filtres.a_declarer and referentiel()["pas"]["filtres"] in avant.faits:
                 # Une lecture refaite sur un pas déjà fait : sa dépense est à déclarer, le pas repasse.
                 debut = CD.rouvrir(avant, referentiel()["pas"]["filtres"], pas,
                                    motif="lecture des textes refaite : la méthode de lecture ou les documents lus "
                                          "ont changé")
+            if vue_carte is not None and vue_carte.a_declarer and referentiel()["pas"]["carte"] in debut.faits:
+                # Une carte relevée de nouveau sur un pas déjà fait : sa dépense est à déclarer, le pas repasse
+                # (et votre relecture, si l'interrupteur la demande, est redemandée).
+                debut = CD.rouvrir(debut, referentiel()["pas"]["carte"], pas,
+                                   motif="carte relevée de nouveau : les documents, les comptes ou la méthode ont "
+                                         "changé")
             apres = CD.avancer(debut, pas, lecture_humaine=referentiel()["lecture_humaine"])
             depot.ranger(dossier, apres.vers_dict())
             await R.ranger_envoi(monde.recueil, envoi)
             await FILTRES.ranger_envoi(depot_filtres, envoi_filtres)
+            await CARTE.ranger_envoi(depot_carte, envoi_carte)
             await monde.chef.refermer(dossier, depot)
     except Exception as exc:  # noqa: BLE001 — rien n'est rangé ; le passage suivant reprendra
         pannes.append(f"avancement du dossier : {type(exc).__name__}: {exc}")
@@ -333,6 +374,31 @@ async def geste(monde: Monde, dossier: str, quoi: str, *, le: str, cle: str = ""
         depot.ranger(dossier, etat.vers_dict())
         await monde.chef.refermer(dossier, depot)
     return CD.afficher(etat)
+
+
+async def valider_carte(monde: Monde, dossier: str, *, carte: str, auteur: str, motif: str, le: str,
+                        debats: Any) -> CARTE.Validation:
+    """Votre validation de la carte et des débats (rangée chez la carte) et, si le dossier attend votre relecture
+    de la carte, l'acte enregistré : dans UNE transaction, ensemble ou pas du tout."""
+    if await monde.etude.etude(dossier) is None:
+        raise GesteRefuse(f"« {dossier} » n'est pas à l'étude")
+    if monde.cartes is None:
+        raise GesteRefuse("aucun rangement de la carte n'est donné : rien à valider")
+    cle = f"lecture:{referentiel()['pas']['carte']}"
+    async with monde.transaction():
+        depot = await monde.chef.ouvrir(dossier)
+        etat = CD.lire_etat(depot, dossier)
+        try:
+            v = await CARTE.valider(monde.cartes, dossier, carte=carte, auteur=auteur, motif=motif, le=le,
+                                    debats=debats)
+        except CARTE.ValidationRefusee as exc:
+            raise GesteRefuse(str(exc)) from exc
+        attendu = etat.arret is not None and any(a.cle == cle for a in etat.arret.attentes)
+        if attendu:
+            etat = CD.enregistrer_acte(etat, cle)   # votre relecture de la carte : l'acte attendu
+            depot.ranger(dossier, etat.vers_dict())
+            await monde.chef.refermer(dossier, depot)
+    return v
 
 
 # ── La lecture ───────────────────────────────────────────────────────────────────────────────

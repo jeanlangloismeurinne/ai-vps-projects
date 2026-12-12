@@ -2,7 +2,7 @@
 id: reprise-cartes-provenance
 status: prompt-de-reprise
 created: 2026-08-19
-updated: 2026-12-12 (M6 lots 1-2 construits, carte sur V4.1-Flash seul ; prochain : lot 3) — historique des mises à jour : `git log` de ce fichier
+updated: 2026-12-12 (M6 lots 1, 2 et 3a construits, 068 appliquée ; prochain : lot 3b) — historique des mises à jour : `git log` de ce fichier
 project: portfolio-tracker
 role: >
   Prompt de reprise du chantier V3. Ne porte que l'ÉTAT, le PROCHAIN PAS et les pointeurs. Récit →
@@ -21,15 +21,18 @@ role: >
 **M6 « Carte des sources de profit » OUVERT le 2026-12-12** : tri de l'ancien code et acceptation G1-G14 écrits
 AVANT la construction — `roadmap/V3/M6-carte-sources-profit.md`. Questions du §4 **tranchées le même jour** (1a, 2a ;
 3a avec arrêt de relecture en interrupteur, cible : autonomie sans arrêt ; 4a, budget de la première mesure ≤ 1 $).
-**Lots 1 et 2 construits hors ligne le 2026-12-12** (`app/modules/carte/`, contrat et référentiel 1.1.0,
-`check_carte` 73/0, `negatif_carte` 61/61) : relevé élément × marché (deux lectures distinctes, citations M3,
-exhaustivité contre segments publiés et énumérations) ; **classement** en troisième lecture (ligne propre /
-rattachée / hors modèle, règles Q1 en consigne, structure gardée par le code — une ligne refusée reste non classée) ;
-débats proposés (≤ 3, cités) ; **relecteur** indépendant + mesure par trois erreurs injectées ; `comparer` deux
-passages (Q2a). Détail : `M6-carte-sources-profit.md` §5. **Prochain pas : lot 3** (migration 068 `profits_*`,
-pas au chef de dossier, arrêt de relecture en interrupteur, geste de validation des débats, demande de documents à
-M2 / B6, écran avec surlignage et valeur de la source — gratuit). **Première mesure payante** au lot 4 (≤ 1 $) :
-vérifier le crédit DeepInfra par un appel minimal avant ; chiffrer la première lecture avant les deux passages.
+**Lots 1, 2 et 3a construits hors ligne le 2026-12-12** (`app/modules/carte/`, contrat 1.2.0, référentiel 1.3.0) :
+relevé élément × marché, classement, débats, relecteur, `comparer` (lots 1-2 : `check_carte` 75/0, `negatif_carte`
+64/64) ; **lot 3a** : la carte dans le dossier — migration **068 `profits_*` APPLIQUÉE le 2026-12-12** (additive),
+relevée une fois après le tri des filtres, relecteur dans la même étape, dépense déclarée une fois, **arrêt pour
+votre relecture** (interrupteur `lecture_humaine.carte` de l'étude, 1.5.0), **validation carte + débats** en un lot
+(`etude.valider_carte`) ; un pas rouvert redemande sa relecture (`check_carte_dossier` 36/0, négatif 33/33 ;
+`check_carte_persist` 73/0 en base). Détail : `M6-carte-sources-profit.md` §5 et `app/modules/carte/ARCHITECTURE.md`.
+**Code PAS déployé** (sans modèle donné au déclencheur, les trois vrais dossiers noteraient une panne à chaque
+passage). **Prochain pas : lot 3b** (demande de documents à M2 : présentation aux investisseurs, page des programmes
+ou produits ; B6), puis **3c** (écran et route de la validation ; surlignage, valeur de la source), gratuits.
+**Première mesure payante** au lot 4 (≤ 1 $) : brancher `lecteur_carte` dans `app/main.py`, vérifier le crédit
+DeepInfra par un appel minimal, chiffrer la première lecture avant les deux passages.
 **Modèle (arbitrage du 2026-12-12)** : TOUTES les lectures V3 sur le meilleur DeepSeek Flash (V4.1-Flash-1017) —
 carte 1.2.0 : classement et relecteur sortis de V4-Pro, gardé par `check_carte` [G11] ; à chaque module neuf,
 même règle (revérifier au catalogue DeepInfra qu'aucun Flash plus récent n'est sorti).
@@ -37,27 +40,8 @@ même règle (revérifier au catalogue DeepInfra qu'aucun Flash plus récent n'e
 **M5 « Filtres » ACCEPTÉ le 2026-12-12** (utilisateur) : F1-F12 tenus ; dossier archivé :
 `roadmap/archive/V3-M5-filtres.md`.
 
-**M3 ACCEPTÉ le 2026-11-28** (utilisateur) : pièces réelles à l'écran **en partie soldées par M5** (extrait, lignes,
-date, période) ; **restent** les lignes surlignées dans le document et ce que vaut la source — M6 ; dossier archivé :
-`roadmap/archive/V3-M3-base-connaissance.md`.
-
-**M4 « Comptes et segments » ACCEPTÉ le 2026-12-05** (utilisateur) : C1-C12 tenus, passage réel NVDA, RVMD,
-SpaceX au contrat 2.5.1 ; **relecture humaine des comptes laissée débrayée** (« sans arrêt de validation
-humain ») ; option C reportée avec déclencheur (plan 07) ; rien de l'ancien code à supprimer (tout a encore un
-lecteur dans l'ancien enchaînement) ; dossier archivé : `roadmap/archive/V3-M4-comptes-segments.md`.
-
-M5 en bref (détail : son dossier archivé) : cinq filtres calculés sur les comptes de M4 et lus dans les documents
-(recherche par proximité, la plus récente fait foi, paramètres 1.3.0) ; geste du gérant continuer/arrêter ; versions
-classées ; migration 067 ; écran F10. RVMD autonomie 19,9 mois sur la prévision de la direction, à surveiller.
-**Ergonomie** : écrans de vérification par module seulement ; le parcours d'investissement se construit
-backend fini, décrit sur papier avant M11 (plan 07).
-
-Sortis le 2026-11-29 vers l'archive (« 2026-11-29 — sorti de la reprise ») : la mise en production de M2/M3 et de
-l'étude (2026-11-22), les trois vrais dossiers NVDA/RVMD/SpaceX, K13 et le lecteur 1.2.0.
-
-M1 accepté sur le VPS le 2026-11-16 (reste à l'écran : admettre, révoquer, corriger sur de vraies
-décisions ; puis archiver `M1-fiche-emetteur.md`). Modèles : Sonnet pour les rangements en base, Opus
-pour ce qui demande du jugement (évaluateur, consignes).
+M1 (2026-11-16), M3 (2026-11-28), M4 (2026-12-05) acceptés : leur état et ce qui en reste ouvert sont dans
+l'archive (« 2026-12-12 — sorti de la reprise ») et leurs dossiers `roadmap/archive/V3-M*.md`.
 
 **M0 « Fondations » : ACCEPTÉ** (hors ligne le 2026-11-13, rejoué sur le VPS le 2026-11-16).
 
@@ -69,6 +53,7 @@ payante avant le module M6 (carte).**
 
 ## Reste ouvert (ne s'archive pas)
 
+- **M1** : reste à l'écran — admettre, révoquer, corriger sur de vraies décisions, puis archiver `M1-fiche-emetteur.md`.
 - **À FAIRE : lignes surlignées dans le document et valeur de la source à l'écran** (reste de K12/K14 après M5) ;
   **B6 réelle** (évaluation d'une source rencontrée) — M6. Les deux : `07-avant-comite.md` § « À l'ouverture de M6 ».
 
@@ -101,7 +86,7 @@ payante avant le module M6 (carte).**
 - **Chapitres instruits de l'ancien enchaînement** (NVDA, RVMD, MSFT, mesurés le 2026-10-16/17) : archive, « 2026-11-21 — sorti de la reprise » ; ils ne sont pas repris (charte 7).
 - **Suite** `bash backend/checks/run_all.sh` (rouge connu : `check_signature_modele_persist`, données de l'ancien enchaînement) : total, date et commit du dernier passage dans `backend/checks/LIGNE_DE_BASE.md` (écrit par le lanceur — seule source du chiffre, ne pas le recopier ici). Négatifs (2026-10-23, après B4f : explorateur 5/5, architecte 51/51, modèle 71/71, architecture 6/6, périmètre 32/32, ventilation 19/19 — les négatifs se lancent DEPUIS `backend/`).
 - **Production** : rebuild de sécurité du 31/10 (`46a663f`) — embarque B4d, #143, B4f, B4g et le maillon 1 (vérifié fichier par fichier le 2026-11-16) ; M1 pas encore déployé. Migration 062 appliquée. Détail des déploiements et porte de l'architecte NVDA : archive, « 2026-11-13 — sortis de la reprise ».
-- **Migration 063 APPLIQUÉE le 2026-11-16** (fiches des émetteurs, journal des sources avec évaluations et mises en suspens, état des dossiers) ; **064** (`recueil_*`) et **065** (`connaissance_*`, `etude_*`) APPLIQUÉES le 2026-11-22 ; prochaine : 068 (067 = filtres de M5, appliquée le 2026-12-11 ; 066 = classement des comptes, appliquée le 2026-12-05 ; 062 = PV de l'architecture, appliquée le 2026-10-22 ; 061 = registres du classeur : architectures, fourchettes, scénarios, déplacements ; 060 = geste `retablir` au PV ; 059 = classement décidé par le comité ; 058 = geste `reinitialiser` au PV ; 056/057 = prompt search-worker v5/v6). Catalogue d'événements **1.7.0** ; notes flash 1.7.0 : RVMD #730-#739,
+- **Migration 063 APPLIQUÉE le 2026-11-16** (fiches des émetteurs, journal des sources avec évaluations et mises en suspens, état des dossiers) ; **064** (`recueil_*`) et **065** (`connaissance_*`, `etude_*`) APPLIQUÉES le 2026-11-22 ; prochaine : 069 (068 = carte de M6, `profits_*`, appliquée le 2026-12-12 ; 067 = filtres de M5, appliquée le 2026-12-11 ; 066 = classement des comptes, appliquée le 2026-12-05 ; 062 = PV de l'architecture, appliquée le 2026-10-22 ; 061 = registres du classeur : architectures, fourchettes, scénarios, déplacements ; 060 = geste `retablir` au PV ; 059 = classement décidé par le comité ; 058 = geste `reinitialiser` au PV ; 056/057 = prompt search-worker v5/v6). Catalogue d'événements **1.7.0** ; notes flash 1.7.0 : RVMD #730-#739,
   NVDA #740-#745, MSFT #746-#750.
 - **Réglage `v2_auto_enabled` = FALSE** (le matin ne fait que recenser). Crédit DeepInfra : vérifier par
   un appel minimal avant toute grosse dépense.

@@ -66,6 +66,17 @@ dont le chef ne connaît pas la dépense rouvre le pas (`CD.rouvrir`) pour qu'el
 développement : on l'allume le temps d'un passage quand un contrôle d'acceptation exige la relecture.
 Garde : `check_filtres_dossier.py` [L], `negatif_filtres_dossier.sh`.
 
+**La carte des sources de profit (M6 lot 3, 2026-12-12, référentiel 1.5.0)** : pas `carte` APRÈS les comptes, la
+lecture ET les filtres (le gérant voit le tri avant la dépense). Étape 3 quater : `carte.etablir_au_dossier`, relevé
+permis hors pause de dépense, une fois le pas des filtres fait, tant que le pas de la carte ne l'est pas (ou
+`relire_dossier_termine` allumé) ; `Monde.cartes` (rangement, `monde_en_base` le construit) et `Monde.lecteur_carte`
+(le modèle ; absent, la carte attend et la panne est dite). Une carte relevée de nouveau sur un pas fait rouvre le
+pas (et redemande votre relecture). **La relecture de la carte est la seule allumée** (`lecture_humaine.carte` =
+true, question 3 → a) : le dossier s'arrête sur l'acte `lecture:carte` ; **`contrat.valider_carte`** range votre
+validation (carte vue + débats) chez la carte et enregistre l'acte, dans une transaction. Une carte non lue (aucun
+passage, échec) ne se valide pas : l'acte se donne alors par `enregistrer_acte`. Garde : `check_carte_dossier.py`
+[B] [L] [K], `negatif_carte_dossier.sh` ; en base : `check_carte_persist.py` [B5].
+
 ## Comment c'est construit
 
 ```
