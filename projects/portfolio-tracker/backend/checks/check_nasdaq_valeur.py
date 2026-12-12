@@ -169,6 +169,33 @@ check("moins de 10 ans de bénéfices : non affiché, raison dite", cy4["x"] is 
 cy5 = safe(V.cycle_position, [-1.0] * 119 + [1.0], [100.0] * 120) or {"x": 1, "why": ""}
 check("moyenne de cycle négative : « pas de moyenne de cycle (pertes) »", cy5["x"] is None and "pertes" in cy5["why"])
 
+# zones du cycle (seuils remesurés le 2026-12-12) : creux < 0,6, pic > 3, bornes exclues ; branche cyclique a priori
+def zone_a(x_cible: float, industry=None):
+    """Neuf exercices à 1, le dernier à b : x = b / ((9 + b) / 10). On résout b pour viser x."""
+    b = 9 * x_cible / (10 - x_cible)
+    return safe(V.cycle_position, [1.0] * 108 + [b] * 12, [100.0] * 120, industry) or {"zone": "?", "x": None}
+check("x = 0,59 : creux", zone_a(0.59)["zone"] == "creux")
+check("x = 0,61 : normal (le creux s'arrête à 0,6)", zone_a(0.61)["zone"] == "normal")
+check("x = 2,99 : normal (1,5 n'est plus un seuil)", zone_a(2.99)["zone"] == "normal")
+check("x = 3,01 : pic", zone_a(3.01)["zone"] == "pic")
+check("pic dans une branche cyclique (Semiconductors) : cyclical vrai, branche rendue",
+      zone_a(3.5, "Semiconductors").get("cyclical") is True and zone_a(3.5, "Semiconductors").get("industry") == "Semiconductors")
+check("pic hors branche cyclique (Software - Application) : cyclical faux", zone_a(3.5, "Software - Application").get("cyclical") is False)
+check("branche inconnue : cyclical None (on ne tranche pas)", zone_a(3.5).get("cyclical") is None)
+check("moins de 10 ans : zone None, branche quand même rendue",
+      (safe(V.cycle_position, [2.0] * 100, [100.0] * 100, "Steel") or {}).get("zone", 1) is None
+      and (safe(V.cycle_position, [2.0] * 100, [100.0] * 100, "Steel") or {}).get("cyclical") is True)
+th = safe(V.thresholds) or {}
+check("seuils exposés au schéma = constantes du calcul (0,6 / 3 / 0,9 / 2,5 / 5ᵉ centile × 0,8)",
+      th.get("cycle_low") == 0.6 and th.get("cycle_high") == 3.0 and th.get("degraded_below") == 0.9
+      and th.get("growth_alert") == 2.5 and th.get("own_pct") == 5 and th.get("own_margin") == 0.8
+      and "Semiconductors" in th.get("cyclical_industries", []))
+_pl = {"m": [f"{2000 + j // 12}-{j % 12 + 1:02d}" for j in range(40)], "p": [10.0] * 40, "tr": [10.0] * 40, "e": [1.0] * 40, "industry": "Steel"}
+_mc = {"m": _pl["m"], "cpi": [100.0] * 40, "sp": [1.0] * 40}
+check("la branche de la série arrive jusqu'au calcul du cycle (assemble → summary)",
+      ((safe(V.assemble, "X", _pl, _mc) or {}).get("industry") == "Steel")
+      and (((safe(V.summary, safe(V.assemble, "X", _pl, _mc), None) or {}).get("cycle") or {}).get("cyclical") is True))
+
 # ── PER à terme ──
 s = safe(V.summary, d, {"fwd_eps": 2.0, "fwd_lo": 1.0, "fwd_hi": 4.0, "n_analysts": 10}) or {"forward": {"pe": 0, "pe_lo": 0, "pe_hi": 0, "ratio": 0}}
 check("PER à terme = cours / bénéfice attendu", abs(s["forward"]["pe"] - p[-1] / 2.0) < 1e-9)

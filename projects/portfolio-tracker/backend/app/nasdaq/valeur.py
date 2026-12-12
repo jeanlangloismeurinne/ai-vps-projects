@@ -162,6 +162,16 @@ OWN_PCT = 5        # centile des multiples (le plus bas que le titre ait connu, 
 OWN_MARGIN = 0.8   # marge sous ce multiple
 OWN_SENS = (0.7, 0.9)  # sensibilité affichée : la même règle avec ces marges
 
+# Position dans le cycle (mesure 2026-12-12, 61 titres, 2019-2026 : `00-REPRISE-NASDAQ.md`). Seuils d'éclairage, jamais un verdict.
+CYCLE_LOW = 0.6    # bénéfice 12 mois < 0,6 × moyenne 10 ans : creux (le bénéfice a rebondi ×2,7 en 3 ans, le cours n'a pas fait mieux)
+CYCLE_HIGH = 3.0   # > 3 × : pic (−12 % à 3 ans contre la médiane du mois) ; 1,5-3 ne dit rien (c'est la moitié des mois)
+# Branches Yahoo (`industry`) dont le bénéfice suit un cycle de matières ou de capacités. Liste fixée A PRIORI (avant de
+# regarder la suite) ; au-dessus de 3, le bénéfice y a reculé d'au moins 25 % en 3 ans dans 72 % des cas (4 titres).
+CYCLICAL_INDUSTRIES = frozenset({
+    "Semiconductors", "Semiconductor Equipment & Materials", "Oil & Gas E&P", "Oil & Gas Integrated", "Steel",
+    "Specialty Chemicals", "Auto Manufacturers", "Auto Parts", "Farm & Heavy Construction Machinery",
+    "Building Products & Equipment", "Engineering & Construction"})
+
 
 def own_floor(e: list, p: list, cpi: list) -> dict:
     """Plancher PROPRE AU TITRE (arbitré le 2026-11-23, remplace le multiple de 15) : à t, 5ᵉ centile de ses multiples
@@ -231,16 +241,30 @@ def growth_gap(e: list, p: list, cpi: list, months: list | None = None) -> dict:
             "exit_mult": m_exit, "ratio": ratio, "alert": ratio > GROWTH_ALERT}
 
 
-def cycle_position(e: list, cpi: list) -> dict:
-    """Position dans le cycle (arbitré le 2026-11-23, éclairage seul) : bénéfice des 12 derniers mois ÷ moyenne des
-    10 derniers exercices, chacun remis en monnaie d'aujourd'hui. `x` est None et `why` le dit s'il manque un exercice."""
+def cycle_position(e: list, cpi: list, industry: str | None = None) -> dict:
+    """Position dans le cycle (arbitré le 2026-11-23, seuils remesurés le 2026-12-12, éclairage seul) : bénéfice des
+    12 derniers mois ÷ moyenne des 10 derniers exercices, chacun remis en monnaie d'aujourd'hui. `x` est None et `why`
+    le dit s'il manque un exercice. `zone` : creux (< CYCLE_LOW), pic (> CYCLE_HIGH), sinon normal. `cyclical` : la
+    branche Yahoo est dans CYCLICAL_INDUSTRIES (None si la branche est inconnue)."""
+    base = {"industry": industry, "cyclical": (industry in CYCLICAL_INDUSTRIES) if industry else None}
     n = len(e) - 1
     if n < 108 or any(e[n - 12 * k] is None or not cpi[n - 12 * k] for k in range(10)):
-        return {"x": None, "why": "moins de 10 ans de bénéfices"}
+        return {**base, "x": None, "zone": None, "why": "moins de 10 ans de bénéfices"}
     avg = sum(e[n - 12 * k] * cpi[n] / cpi[n - 12 * k] for k in range(10)) / 10
     if avg <= 0:
-        return {"x": None, "why": "pas de moyenne de cycle (pertes)"}
-    return {"x": e[n] / avg, "avg": avg, "why": None}
+        return {**base, "x": None, "zone": None, "why": "pas de moyenne de cycle (pertes)"}
+    x = e[n] / avg
+    zone = "creux" if x < CYCLE_LOW else "pic" if x > CYCLE_HIGH else "normal"
+    return {**base, "x": x, "avg": avg, "zone": zone, "why": None}
+
+
+def thresholds() -> dict:
+    """Les seuils que la fiche applique, lus par le schéma du raisonnement : un seul détenteur, ce fichier."""
+    return {"degraded_below": DEGRADED_BELOW, "own_years": OWN_WINDOW // 12, "own_min_years": OWN_MIN // 12,
+            "own_pct": OWN_PCT, "own_margin": OWN_MARGIN, "own_sens": list(OWN_SENS),
+            "cycle_low": CYCLE_LOW, "cycle_high": CYCLE_HIGH, "cyclical_industries": sorted(CYCLICAL_INDUSTRIES),
+            "growth_r": GROWTH_R, "growth_years": GROWTH_YEARS, "exit_bounds": list(EXIT_BOUNDS),
+            "growth_min_years": GROWTH_MIN_MONTHS // 12, "growth_alert": GROWTH_ALERT}
 
 
 def floor_series(e: list, p: list, cpi: list) -> dict:
@@ -341,7 +365,7 @@ def summary(d: dict, fwd: dict | None, market: str = "nasdaq") -> dict:
     s = {"ticker": d["ticker"], "as_of": d["m"][n], "price": d["p"][n],
          "ratio": fl["ratio"][n], "degraded": fl["degraded"][n], "floor": fl["mid"][n],
          "floor_lo": fl["lo"][n], "floor_hi": fl["hi"][n], "mult": k, "why": fl["why"][n],
-         "cycle": cycle_position(d["e"], d["cpi"]),
+         "cycle": cycle_position(d["e"], d["cpi"], d.get("industry")),
          "growth": growth_gap(d["e"], d["p"], d["cpi"], d["m"]),
          "eps_ttm": d["e"][n], "pe_ttm": d["p"][n] / d["e"][n] if d["e"][n] and d["e"][n] > 0 else None,
          "check": d.get("check"),
@@ -393,7 +417,7 @@ def assemble(ticker: str, payload: dict, macro: dict) -> dict | None:
     if any(c is None for c in cpi):
         return None
     return {"ticker": ticker, "m": m, "p": pick(payload["p"]), "tr": pick(payload["tr"]), "e": pick(payload["e"]),
-            "cpi": cpi, "sp": sp, "home": home, "check": payload.get("check")}
+            "cpi": cpi, "sp": sp, "home": home, "check": payload.get("check"), "industry": payload.get("industry")}
 
 
 # ───────────────────────────── collecte ─────────────────────────────
@@ -484,7 +508,8 @@ def _yahoo_sync(symbol: str) -> dict:
     except Exception:  # noqa: BLE001
         pass
     try:
-        res["trailing_eps"] = tk.info.get("trailingEps")
+        inf = tk.info
+        res["trailing_eps"], res["industry"] = inf.get("trailingEps"), inf.get("industry")
     except Exception:  # noqa: BLE001
         pass
     return {k: (None if isinstance(v, float) and not math.isfinite(v) else v) for k, v in res.items()}
@@ -582,7 +607,8 @@ async def refresh(tickers: list[str] | None = None) -> dict:
                             ok = eps_check(ours, ref)
                             payload = {"m": months, "p": [float(x) for x in pr["p"].values],
                                        "tr": [None if x != x else float(x) for x in pr["tr"].values], "e": e,
-                                       "check": {"ours": ours, "yahoo": ref, "ok": ok, "currency": cur}}
+                                       "check": {"ours": ours, "yahoo": ref, "ok": ok, "currency": cur},
+                                       "industry": yh.get("industry")}
                             if not ok:
                                 note = "bénéfice des 12 derniers mois incohérent avec Yahoo (certificat de dépôt, devise ou élément exceptionnel)"
                     async with get_db_session() as conn:
@@ -666,7 +692,7 @@ async def read_one(ticker: str, period: str = "10y") -> dict | None:
     market = market_of(payload)
     macro = macros.get(market)
     item = {"ticker": ticker, "note": notes.get(ticker), "market": market, "name": (payload or {}).get("name"),
-            "labels": labels(market)}
+            "labels": labels(market), "thresholds": thresholds()}
     d = assemble(ticker, payload, macro) if usable(payload) and macro else None
     if not d:
         return item

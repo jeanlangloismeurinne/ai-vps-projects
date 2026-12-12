@@ -6,6 +6,8 @@ ni n'écrit rien du reste du système. Ce qu'il fait et ce qui le garde : `ARCHI
 
 ## État (2026-12-12)
 
+- Seuils du cycle (creux 0,6 / pic 3 / branche cyclique) et schéma du raisonnement dans la fiche : voir « Parcours de décision ».
+
 - Phase 2 (croissance supposée par le prix) : DÉPLOYÉE le 2026-12-12 (commit 668231d), vérifiée en conteneur et sur l'API : 93 titres, 43 calculés, 1 alerte (Walmart ×4,1 : suppose +17 %/an, livré +2 %), 36 refus nommés (20 bénéfices en recul, 11 historique court, 5 bénéfices négatifs), 14 sans données de valeur (déjà sans plancher).
 - Migrations `nasdaq_01`, `nasdaq_02`, `nasdaq_03_valeur` appliquées en production.
 - « Valeur du temps passé » livrée : plancher indexé, décomposition de la hausse, PER à terme ; depuis le 2026-12-12
@@ -32,12 +34,24 @@ But : un chemin de pensée du nom d'une entreprise à « acheter / attendre / re
   passé borné 12-30) face à celle livrée depuis le premier mois exploitable ; alerte orange « à vérifier, pas un
   signal de vente » si ((1+supposée)/(1+livrée))^10 > 2,5. Refusée si le mois courant est dégradé (bénéfices en
   recul), à la différence de la mesure (Cisco, TXN, Qualcomm refusés aujourd'hui). Question ③ de la fiche.
-  Check 61 ok, 48 mutations. Prochain pas : phase 3, ou arbitrages (2)-(5) ci-dessous ; l'arbitrage (1) est tranché (pas de juste valeur).
-- **Phase 3 — décider et suivre** : journal des décisions (`nasdaq_decisions`), alertes (seuil franchi, bénéfices en recul).
-- **Arbitrages attendus de l'utilisateur** : (1) définition de la juste valeur et rendement exigé (référence ou
-  inflation + 5 %) ; (2) la vente ne se déclenche que par des bénéfices en recul, jamais par « cher » ; (3) garder ou
-  retirer la probabilité de nouveau plus haut ; (4) journal des décisions oui/non ; (5) seuils d'affichage du
-  cycle (1,5 / 0,8).
+  Check 61 ok, 48 mutations. Prochain pas : phase 3 (alertes « bénéfices en recul »).
+- **Phase 3 — suivre** : alertes « bénéfices en recul » seulement (pas de journal, pas d'alerte « cher », arbitrage du 2026-12-12).
+- **Arbitrages du 2026-12-12 (2ᵉ tour)** : (1) pas de juste valeur affichée ; (2) seule une baisse des bénéfices
+  déclenche « revoir la thèse », jamais « cher » : l'écart supposée/livrée > 2,5 reste un repère orange dans la fiche,
+  sans alerte ; (3) la probabilité de nouveau plus haut reste dans « Élan du cours », hors décision ; (4) PAS de journal
+  des décisions : la phase 3 se réduit aux alertes « bénéfices en recul » ; (5) seuils du cycle : remesurés puis
+  livrés (ci-dessous).
+- **Seuils du cycle — LIVRÉS le 2026-12-12** (arbitrage (5) : « remesurer d'abord », puis accord sur la proposition) :
+  creux < 0,6, pic > 3, branche cyclique (Yahoo `industry`, liste a priori) ; plus de seuil 1,5 / 0,8. Mesures (scratchpad
+  `cyc/cyc.py` à `cyc6.py`, 61 titres, 4 901 mois-titres 2019-2026 seulement) : médiane de x = 1,5 (l'ancien orange
+  s'allumait sur la moitié des mois) ; 1,5-3 → +5 à +14 % à 36 mois contre la médiane du mois ; > 3 → −12 %, et dans une
+  branche cyclique le bénéfice recule ≥ 25 % en 3 ans dans 72 % des cas (4 titres : AMD, FANG, MPWR, NVDA ; même résultat
+  avec la liste par branche qu'avec la liste à la main) ; < 0,6 → bénéfice ×2,7 en 3 ans mais cours neutre (PER 12 mois
+  ×2,1 son habituel : le marché anticipe). ⚠️ Faux départ écarté : « PER moyenne 3 ans sous son habituel » semblait
+  départager le creux (+11 % / −18 %) ; c'était un regard vers l'avenir (médiane sur toute l'histoire du titre) ; avec la
+  seule médiane passée, −14 % / −11 % = bruit (`cyc5.py`). Tous les mois du creux sont déjà « bénéfices en recul ».
+  Schéma du raisonnement dans la fiche (tiroir « Comment l'outil raisonne »), chemin du titre entouré.
+  Check 71 ok, 57 mutations.
 
 ## Reste à faire
 

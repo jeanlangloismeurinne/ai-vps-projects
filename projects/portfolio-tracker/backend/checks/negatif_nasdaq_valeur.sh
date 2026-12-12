@@ -3,7 +3,7 @@
 #
 #   bash checks/negatif_nasdaq_valeur.sh
 #
-# SATISFIABILITÉ mesurée avant toute mutation : 61 ok / 0 FAIL (2026-12-12).
+# SATISFIABILITÉ mesurée avant toute mutation : 71 ok / 0 FAIL (2026-12-12, zones du cycle).
 # ⚠️ LA MUTATION QUI COMPTE est la n°1 : elle remet le défaut du premier essai (divisions d'actions
 # ajustées APRÈS l'addition des quatre trimestres), qui allumait « plancher caduc » chez Apple et Nvidia.
 set -u
@@ -45,7 +45,7 @@ mutations=(
   "$VA¦for k in range(10)) / 10¦for k in range(10)) / 9¦bénéfices constants et prix stables : position = 1"
   "$VA¦    if n < 108 or any(¦    if n < 50 or any(¦moins de 10 ans de bénéfices : non affiché, raison dite"
   "$VA¦    if avg <= 0:¦    if avg <= -1e9:¦moyenne de cycle négative : « pas de moyenne de cycle (pertes) »"
-  "$VA¦return {\"x\": e[n] / avg, \"avg\": avg¦return {\"x\": e[n] / avg * 1.1, \"avg\": avg¦bénéfice 12 mois triplé sur le dernier mois seulement : x = 3 / moyenne des 10 exercices"
+  "$VA¦    x = e[n] / avg¦    x = e[n] / avg * 1.1¦bénéfice 12 mois triplé sur le dernier mois seulement : x = 3 / moyenne des 10 exercices"
   "$VA¦OWN_SENS = (0.7, 0.9)¦OWN_SENS = (0.6, 1.0)¦bande = la même règle avec une marge de 0,7 et de 0,9 au lieu de 0,8"
   "$VA¦out[\"mid\"].append(a3[i] * k if k else None)¦out[\"mid\"].append(a3[i] * 15 if k else None)¦plancher central = moyenne des états à t, t-12, t-24 × multiple des pires jours"
   "$VA¦out[\"ghost\"].append(best * cpi[i] * k if best and k else None)¦out[\"ghost\"].append(best * cpi[i] * 0.1 if best and k else None)¦fantôme = meilleur état réel indexé × le même multiple (au-dessus du plancher quand l'état se dégrade)"
@@ -62,6 +62,15 @@ mutations=(
   "$VA¦GROWTH_MIN_MONTHS = 60¦GROWTH_MIN_MONTHS = 36¦historique de 59 mois : refusé, raison « moins de 5 ans »"
   "$VA¦    if mult[n] is None:¦    if False:¦bénéfices en recul au dernier mois : refusé, raison dite"
   "$VA¦         \"growth\": growth_gap(d[\"e\"], d[\"p\"], d[\"cpi\"], d[\"m\"]),¦         \"growth_off\": growth_gap(d[\"e\"], d[\"p\"], d[\"cpi\"], d[\"m\"]),¦le résumé porte growth même si refusé"
+  "$VA¦CYCLE_LOW = 0.6 ¦CYCLE_LOW = 0.8 ¦x = 0,61 : normal (le creux s'arrête à 0,6)"
+  "$VA¦CYCLE_HIGH = 3.0 ¦CYCLE_HIGH = 1.5 ¦x = 2,99 : normal (1,5 n'est plus un seuil)"
+  "$VA¦\"pic\" if x > CYCLE_HIGH¦\"pic\" if x >= 1¦x = 2,99 : normal (1,5 n'est plus un seuil)"
+  "$VA¦zone = \"creux\" if x < CYCLE_LOW¦zone = \"creux\" if x <= 0¦x = 0,59 : creux"
+  "$VA¦\"Semiconductors\", \"Semiconductor Equipment¦\"Semiconductor Equipment¦pic dans une branche cyclique (Semiconductors) : cyclical vrai, branche rendue"
+  "$VA¦(industry in CYCLICAL_INDUSTRIES) if industry else None¦(industry in CYCLICAL_INDUSTRIES)¦branche inconnue : cyclical None (on ne tranche pas)"
+  "$VA¦\"check\": payload.get(\"check\"), \"industry\": payload.get(\"industry\")}¦\"check\": payload.get(\"check\")}¦la branche de la série arrive jusqu'au calcul du cycle (assemble → summary)"
+  "$VA¦cycle_position(d[\"e\"], d[\"cpi\"], d.get(\"industry\"))¦cycle_position(d[\"e\"], d[\"cpi\"])¦la branche de la série arrive jusqu'au calcul du cycle (assemble → summary)"
+  "$VA¦\"cycle_low\": CYCLE_LOW, \"cycle_high\": CYCLE_HIGH¦\"cycle_low\": 0.8, \"cycle_high\": 1.5¦seuils exposés au schéma = constantes du calcul (0,6 / 3 / 0,9 / 2,5 / 5ᵉ centile × 0,8)"
 )
 
 source "$(dirname "$0")/_negatif.sh"

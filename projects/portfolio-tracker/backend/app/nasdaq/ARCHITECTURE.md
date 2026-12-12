@@ -74,6 +74,14 @@ Du nom d'une entreprise à une décision, sans calcul nouveau : l'écran met en 
   au dernier mois). Seul ratio > 2,5 a un suivi défavorable (−9 % à 3 ans). Porté par `summary["growth"]`, affiché en ③
   (`Growth` dans `ValeurPanel.js`) : une phrase grise, plus une ligne orange si alerte. Garde : `check_nasdaq_valeur.py`
   (valeurs posées à la main sur série construite, refus, fixture Nvidia) + 11 mutations de `negatif_nasdaq_valeur.sh`.
-- Seuils d'affichage seuls (aucun calcul) : cycle ≥ 1,5 → « soit croissance durable, soit haut de cycle » (orange) ;
-  < 0,8 → bas de cycle. Couleurs du prix payé = celles de `ratioColor` (≤ 2 vert, ≤ 3 orange, au-delà rouge ;
-  bénéfices en recul → rouge et règle grisée). Aucun check ne garde ces textes (affichage seul).
+- **Position dans le cycle** (`valeur.cycle_position`, seuils remesurés le 2026-12-12 : `00-REPRISE-NASDAQ.md`) : x = BPA
+  12 mois ÷ moyenne réelle des 10 derniers exercices ; `zone` creux (< `CYCLE_LOW` = 0,6), pic (> `CYCLE_HIGH` = 3), sinon
+  normal ; `cyclical` = branche Yahoo (`industry`, stockée dans la série par `_yahoo_sync` / `_yahoo_eu_sync` à chaque
+  rafraîchissement) ∈ `CYCLICAL_INDUSTRIES` (liste fixée a priori), None si branche inconnue. Le texte (`cycle()` de
+  `ValeurPanel.js`) : creux = PER 12 mois trompeur, pas un signal d'achat ; pic cyclique = probable haut de cycle (orange) ;
+  pic hors cyclique = croissance probablement durable, renvoi à ③. Gardé par `check_nasdaq_valeur.py` (bornes 0,59/0,61/2,99/3,01,
+  branche, transmission série → résumé) + 9 mutations.
+- **Schéma du raisonnement** (`Reasoning` de `ValeurPanel.js`, tiroir « Comment l'outil raisonne ») : les trois questions,
+  tous leurs cas, le cadre bleu sur le chemin du titre. Seuils de calcul lus dans `thresholds()` (renvoyé par `read_one`,
+  détenteur unique `valeur.py`) ; seuils de couleur du prix payé = `PAID_OK`/`PAID_WARN` (2 / 3, affichage seul, non gardés
+  par un check), aussi utilisés par `ratioColor` et `paid()`.

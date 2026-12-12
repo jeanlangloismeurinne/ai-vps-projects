@@ -17,9 +17,12 @@ export const multName = () => 'multiple des pires jours'
 export const noFloor = (v) => v?.note ? 'valeur indisponible' : `pas de plancher${v?.why ? ` (${v.why})` : ''}`
 const monthFr = (m) => m ? `${m.slice(5)}/${m.slice(0, 4)}` : ''
 
+// Seuils d'affichage du prix payé (cours ÷ plancher) : couleur seule, aucun calcul. Lus aussi par le schéma du raisonnement.
+export const PAID_OK = 2, PAID_WARN = 3
+
 export function ratioColor(r, degraded) {
   if (degraded || r == null) return 'text-red-400'
-  return r <= 2 ? 'text-emerald-300' : r <= 3 ? 'text-amber-300' : 'text-red-300'
+  return r <= PAID_OK ? 'text-emerald-300' : r <= PAID_WARN ? 'text-amber-300' : 'text-red-300'
 }
 
 export function useValeur(ticker, period) {
@@ -266,45 +269,51 @@ function Forward({ d }) {
 // ───────────────────────── Le parcours de décision ─────────────────────────
 // Trois questions, dans l'ordre où elles se posent : les bénéfices tiennent-ils ? que paie-t-on ? que suppose le prix ?
 // Ces fonctions ne calculent rien : elles mettent en mots les champs que l'API calcule (`valeur.summary`).
-// Les seuils du cycle (1,5 et 0,8) ne servent qu'à choisir une phrase ; ils n'entrent dans aucun calcul.
+// La zone du cycle (creux / normal / pic) et la branche cyclique viennent de l'API (`valeur.cycle_position`), seuils compris.
 
 export const TONE = { ok: 'text-emerald-300', warn: 'text-amber-300', bad: 'text-red-400', na: 'text-gray-400' }
 const DOT = { ok: 'bg-emerald-400', warn: 'bg-amber-400', bad: 'bg-red-500', na: 'bg-gray-500' }
-const CYCLE_HIGH = 1.5, CYCLE_LOW = 0.8
 
 // ② Les bénéfices tiennent-ils ? `short` pour la carte, `text` pour la fiche.
 export function earnings(v) {
-  if (!v || (v.ratio == null && v.price == null)) return { tone: 'na', short: 'données indisponibles', text: v?.note ? `Données indisponibles : ${v.note}.` : 'Données indisponibles.' }
+  if (!v || (v.ratio == null && v.price == null)) return { tone: 'na', branch: 'na', short: 'données indisponibles', text: v?.note ? `Données indisponibles : ${v.note}.` : 'Données indisponibles.' }
   if (v.ratio == null) {
     const why = v.why || ''
-    if (why.startsWith('titre trop récent')) return { tone: 'na', short: 'historique trop court', text: `On ne peut pas encore juger : ${why}.` }
-    if (why.startsWith('bénéfices en recul')) return { tone: 'bad', short: 'bénéfices en recul', text: `Non. Les bénéfices ont reculé la plupart des 10 dernières années (${why.replace(/^bénéfices en recul sur la plupart des 10 dernières années /, '')}) : il n'y a pas de prix de référence.` }
-    return { tone: 'bad', short: 'pertes', text: "Non. Le bénéfice moyen des 3 dernières années est négatif ou nul : rien ne soutient le cours. Mesuré sur 2 118 titres du Nasdaq (2011-2025) : après une chute de 20 % ou plus, une entreprise en perte a perdu plus de la moitié de sa valeur dans l'année 24 % du temps, contre 7 % pour une entreprise bénéficiaire." }
+    if (why.startsWith('titre trop récent')) return { tone: 'na', branch: 'court', short: 'historique trop court', text: `On ne peut pas encore juger : ${why}.` }
+    if (why.startsWith('bénéfices en recul')) return { tone: 'bad', branch: 'recul', short: 'bénéfices en recul', text: `Non. Les bénéfices ont reculé la plupart des 10 dernières années (${why.replace(/^bénéfices en recul sur la plupart des 10 dernières années /, '')}) : il n'y a pas de prix de référence.` }
+    return { tone: 'bad', branch: 'pertes', short: 'pertes', text: "Non. Le bénéfice moyen des 3 dernières années est négatif ou nul : rien ne soutient le cours. Mesuré sur 2 118 titres du Nasdaq (2011-2025) : après une chute de 20 % ou plus, une entreprise en perte a perdu plus de la moitié de sa valeur dans l'année 24 % du temps, contre 7 % pour une entreprise bénéficiaire." }
   }
-  if (v.degraded) return { tone: 'bad', short: 'bénéfices en recul', text: "Non. Les bénéfices (moyenne des 3 dernières années, inflation retirée) sont à plus de 10 % sous leur meilleur niveau des 10 dernières années. Le plancher, qui repose sur eux, n'est pas fiable." }
-  return { tone: 'ok', short: 'bénéfices solides', text: 'Oui. Les bénéfices (moyenne des 3 dernières années, inflation retirée) restent à moins de 10 % de leur meilleur niveau des 10 dernières années.' }
+  if (v.degraded) return { tone: 'bad', branch: 'recul', short: 'bénéfices en recul', text: "Non. Les bénéfices (moyenne des 3 dernières années, inflation retirée) sont à plus de 10 % sous leur meilleur niveau des 10 dernières années. Le plancher, qui repose sur eux, n'est pas fiable." }
+  return { tone: 'ok', branch: 'solide', short: 'bénéfices solides', text: 'Oui. Les bénéfices (moyenne des 3 dernières années, inflation retirée) restent à moins de 10 % de leur meilleur niveau des 10 dernières années.' }
 }
 
-// Position dans le cycle : éclaire ②, ne change aucun chiffre.
+// Position dans le cycle : éclaire ①, ne change aucun chiffre. Mesure du 2026-12-12 (61 titres, 2019-2026) :
+// entre les deux seuils rien ne départage ; au creux le bénéfice rebondit mais le cours l'a déjà anticipé ;
+// au pic, seule la branche (cyclique ou non) dit si le bénéfice tiendra.
 export function cycle(v) {
   const c = v?.cycle
-  if (!c || c.x == null) return { tone: 'na', short: null, text: `Position dans le cycle non mesurée : ${c?.why || 'moins de 10 ans de bénéfices'}.` }
-  // Au-dessus : croissance durable OU haut de cycle ; les comptes seuls ne les distinguent pas, la phrase dit les deux.
-  if (c.x >= CYCLE_HIGH) return { tone: 'warn', short: `bénéfices ${times(c.x)} leur moyenne 10 ans`, text: `Les bénéfices des 12 derniers mois valent ${times(c.x)} leur moyenne des 10 derniers exercices (inflation retirée). Soit l'entreprise a durablement grandi, soit elle est en haut de cycle : dans ce second cas, le plancher, qui repose sur ces années fortes, baisserait au retournement.` }
-  if (c.x < CYCLE_LOW) return { tone: 'ok', short: `bas de cycle (${times(c.x)})`, text: `Les bénéfices des 12 derniers mois ne valent que ${times(c.x)} leur moyenne des 10 derniers exercices (inflation retirée) : l'entreprise est probablement en bas de cycle, et le plancher plutôt prudent.` }
-  return { tone: 'na', short: null, text: `Les bénéfices des 12 derniers mois valent ${times(c.x)} leur moyenne des 10 derniers exercices (inflation retirée) : rien d'exceptionnel dans un sens ou dans l'autre.` }
+  if (!c || c.x == null) return { tone: 'na', short: null, branch: 'na', text: `Position dans le cycle non mesurée : ${c?.why || 'moins de 10 ans de bénéfices'}.` }
+  const lead = `Le bénéfice des 12 derniers mois vaut ${times(c.x)} sa moyenne des 10 derniers exercices (inflation retirée)`
+  if (c.zone === 'creux') return { tone: 'na', short: `bénéfice au creux (${times(c.x)})`, branch: 'creux', text: `${lead} : il est au creux. Le PER des 12 derniers mois paraît donc cher à tort. Sur 14 titres mesurés, le bénéfice a ensuite rebondi (médiane ×2,7 en 3 ans), mais le cours n'a pas fait mieux que les autres : le marché anticipe le rebond. Ce n'est pas un signal d'achat ; la vraie question est de savoir si la baisse est passagère, et l'outil ne peut pas le dire.` }
+  if (c.zone === 'pic') {
+    if (c.cyclical) return { tone: 'warn', short: `pic de cycle probable (${times(c.x)})`, branch: 'pic-cyclique', text: `${lead}, dans une branche cyclique (${c.industry}) : probable haut de cycle. Sur les titres cycliques mesurés à ce niveau, le bénéfice a reculé d'au moins 25 % dans les 3 ans 7 fois sur 10. Le PER des 12 derniers mois et le plancher, qui reposent sur ces années fortes, paraissent favorables à tort.` }
+    if (c.cyclical === false) return { tone: 'na', short: `bénéfice exceptionnel (${times(c.x)})`, branch: 'pic-durable', text: `${lead}, hors branche cyclique (${c.industry}) : la croissance est probablement durable (historiquement le bénéfice a tenu, ×1,3 en 3 ans). Le risque est dans le prix payé : voir la question ③.` }
+    return { tone: 'warn', short: `bénéfice exceptionnel (${times(c.x)})`, branch: 'pic-inconnu', text: `${lead}. La branche d'activité est inconnue : l'outil ne peut pas dire s'il s'agit d'un haut de cycle ou d'une croissance durable.` }
+  }
+  return { tone: 'na', short: null, branch: 'normal', text: `${lead} : rien d'exceptionnel dans un sens ou dans l'autre, le PER des 12 derniers mois est lisible tel quel.` }
 }
 
 // ③ Ce que l'on paie, rapporté au prix des pires jours.
 export function paid(v, sym = '$') {
-  if (!v || v.ratio == null) return { tone: 'na', short: 'pas de plancher', text: "Pas de prix plancher : la question précédente dit pourquoi." }
+  if (!v || v.ratio == null) return { tone: 'na', branch: 'none', short: 'pas de plancher', text: "Pas de prix plancher : la question précédente dit pourquoi." }
   const r = v.ratio
-  const tone = v.degraded ? 'bad' : r <= 2 ? 'ok' : r <= 3 ? 'warn' : 'bad'
+  const tone = v.degraded ? 'bad' : r <= PAID_OK ? 'ok' : r <= PAID_WARN ? 'warn' : 'bad'
   const short = r < 1 ? `sous le plancher (${times(r, 2)})` : `${times(r)} le plancher`
   const base = r < 1
     ? `Le cours (${money(v.price, sym)}) est sous le plancher (${money(v.floor, sym)}) : le titre est payé moins cher qu'à ses pires jours de la décennie.`
     : `Le cours (${money(v.price, sym)}) vaut ${times(r)} le plancher (${money(v.floor, sym)}), soit ${Math.round(100 * (r - 1))} % au-dessus de ce que le marché a payé pour ce titre à ses pires jours de la décennie.`
-  return { tone, short, text: v.degraded ? `${base} Mais ce plancher n'est pas fiable : les bénéfices reculent.` : base }
+  const branch = v.degraded ? 'fragile' : r < 1 ? 'sous' : r <= PAID_OK ? 'ok' : r <= PAID_WARN ? 'warn' : 'bad'
+  return { tone, branch, short, text: v.degraded ? `${base} Mais ce plancher n'est pas fiable : les bénéfices reculent.` : base }
 }
 
 // Règle horizontale, échelle logarithmique : le plancher et sa fourchette, les seuils ×2 et ×3, le cours.
@@ -393,6 +402,107 @@ function Supposes({ d }) {
   )
 }
 
+// ───────────────────────── Le schéma du raisonnement ─────────────────────────
+// Montre TOUTE la logique de la fiche, cas et seuils compris, et entoure le chemin suivi par ce titre.
+// Aucun seuil n'est écrit ici : ceux du calcul viennent de l'API (`valeur.thresholds`), ceux de couleur de PAID_OK/PAID_WARN.
+const RING = { ok: 'border-emerald-500/60', warn: 'border-amber-500/60', bad: 'border-red-500/60', na: 'border-gray-600' }
+
+function Box({ tone = 'na', active, title, children }) {
+  return (
+    <div className={`relative rounded-md border px-2.5 py-2 text-xs leading-snug ${RING[tone]} ${active ? 'bg-sky-950/60 ring-2 ring-sky-400' : 'bg-gray-900/40 opacity-80'}`}>
+      {active && <span className="absolute -top-2 right-2 rounded bg-sky-500 px-1.5 text-[10px] font-semibold text-gray-950">ce titre</span>}
+      <div className="flex items-center gap-1.5 font-semibold text-gray-100"><span className={`h-2 w-2 shrink-0 rounded-full ${DOT[tone]}`} />{title}</div>
+      <div className="mt-0.5 text-gray-400">{children}</div>
+    </div>
+  )
+}
+
+function Stage({ n, q, how, children }) {
+  return (
+    <div className="space-y-2">
+      <div className="flex items-start gap-2">
+        <span className="mt-0.5 flex h-5 w-5 shrink-0 items-center justify-center rounded-full bg-sky-900 text-[11px] font-bold text-white">{n}</span>
+        <div>
+          <div className="text-sm font-semibold text-white">{q}</div>
+          {how && <div className="text-xs text-gray-500">{how}</div>}
+        </div>
+      </div>
+      <div className="pl-7 space-y-2">{children}</div>
+    </div>
+  )
+}
+
+const Down = ({ label }) => <div className="pl-2 text-xs text-gray-500">│<br />▼ {label}</div>
+const fr = (x, d = 1) => x == null ? '—' : x.toLocaleString('fr-FR', { maximumFractionDigits: d })
+
+export function Reasoning({ d, e, cy, pd }) {
+  const T = d.thresholds
+  if (!T) return null
+  const g = d.growth
+  const gb = !g ? null : !g.ok ? 'refus' : g.alert ? 'alerte' : 'repere'
+  const low = fr(T.cycle_low), high = fr(T.cycle_high)
+  return (
+    <div className="space-y-3">
+      <p className="text-xs text-gray-400">
+        L'outil pose trois questions dans l'ordre. À chaque question, il range le titre dans un seul cas selon des seuils fixes ;
+        le cadre bleu montre le chemin suivi par ce titre. Il ne conclut jamais « acheter » ni « vendre » : il dit ce que les chiffres
+        établissent et ce qu'ils ne peuvent pas dire.
+      </p>
+      <div className="rounded-md border border-gray-700 bg-gray-900/40 px-2.5 py-2 text-xs text-gray-400">
+        <b className="text-gray-200">Point de départ.</b> Le bénéfice par action publié, mois par mois tel qu'il était connu à la date de dépôt des comptes,
+        les cours bruts et l'inflation. L'outil en tire le <b className="text-gray-200">bénéfice moyen des 3 dernières années</b> (lisse une année
+        exceptionnelle) et le <b className="text-gray-200">multiple</b> = cours ÷ ce bénéfice moyen.
+      </div>
+
+      <Stage n="1" q="Les bénéfices tiennent-ils ?" how={`On compare le bénéfice moyen des 3 ans, inflation retirée, à son meilleur niveau des ${T.own_years} dernières années.`}>
+        <div className="grid gap-2 sm:grid-cols-2 lg:grid-cols-4">
+          <Box tone="bad" active={e.branch === 'pertes'} title="Pertes">Bénéfice moyen 3 ans ≤ 0. Rien ne soutient le cours : pas de plancher, on s'arrête.</Box>
+          <Box tone="na" active={e.branch === 'court'} title="Historique trop court">Moins de {T.own_min_years} ans de mois exploitables sur {T.own_years} ans : on ne juge pas.</Box>
+          <Box tone="bad" active={e.branch === 'recul'} title="Bénéfices en recul">Moins de {fr(100 * T.degraded_below, 0)} % du meilleur niveau des {T.own_years} ans. Seule situation qui invite à revoir la thèse ; le plancher n'est plus fiable.</Box>
+          <Box tone="ok" active={e.branch === 'solide'} title="Bénéfices solides">À {fr(100 * T.degraded_below, 0)} % ou plus du meilleur niveau. On passe au prix.</Box>
+        </div>
+        <div className="text-xs text-gray-500">Repère complémentaire : <b className="text-gray-300">position dans le cycle</b> = bénéfice des 12 derniers mois ÷ moyenne des 10 derniers exercices (inflation retirée). Il dit quel PER croire, pas quand acheter.</div>
+        <div className="grid gap-2 sm:grid-cols-2 lg:grid-cols-4">
+          <Box tone="na" active={cy.branch === 'creux'} title={`Creux : moins de ${low}`}>PER des 12 mois trompeur (paraît cher). Le bénéfice a rebondi (×2,7 en 3 ans, 14 titres) mais le cours l'avait anticipé : pas un signal d'achat.</Box>
+          <Box tone="na" active={cy.branch === 'normal'} title={`Normal : de ${low} à ${high}`}>PER des 12 mois lisible tel quel. Rien ne départage la suite dans cette zone (83 % des mois).</Box>
+          <Box tone="warn" active={cy.branch === 'pic-cyclique' || cy.branch === 'pic-inconnu'} title={`Pic, branche cyclique : plus de ${high}`}>Semi-conducteurs, énergie, chimie, acier, automobile, machines, construction. Bénéfice en recul ≥ 25 % dans les 3 ans 7 fois sur 10 (4 titres) : PER et plancher flatteurs.{cy.branch === 'pic-inconnu' && ' Ici la branche est inconnue : on ne tranche pas.'}</Box>
+          <Box tone="na" active={cy.branch === 'pic-durable'} title={`Pic, autre branche : plus de ${high}`}>Croissance probablement durable (bénéfice ×1,3 en 3 ans, 10 titres). Le risque est dans le prix : question 3.</Box>
+        </div>
+        {cy.branch === 'na' && <p className="text-xs text-gray-500">Ce titre : position dans le cycle non mesurée ({d.cycle?.why || 'moins de 10 ans de bénéfices'}).</p>}
+      </Stage>
+
+      <Down label="si les bénéfices tiennent" />
+
+      <Stage n="2" q="Que payez-vous ?" how={`Plancher = bénéfice moyen 3 ans × le multiple le plus bas payé sur ${T.own_years} ans (${T.own_pct}ᵉ centile), moins ${fr(100 * (1 - T.own_margin), 0)} %. On regarde combien de fois le cours vaut ce plancher.`}>
+        <div className="grid gap-2 sm:grid-cols-2 lg:grid-cols-5">
+          <Box tone="ok" active={pd.branch === 'sous'} title="Sous le plancher">Moins cher qu'aux pires jours de la décennie (2 % des mois sur 76 titres).</Box>
+          <Box tone="ok" active={pd.branch === 'ok'} title={`De 1 à ${PAID_OK} fois`}>Prix proche de ce que le marché paie au plus bas.</Box>
+          <Box tone="warn" active={pd.branch === 'warn'} title={`De ${PAID_OK} à ${PAID_WARN} fois`}>Le prix intègre déjà une bonne part d'optimisme.</Box>
+          <Box tone="bad" active={pd.branch === 'bad'} title={`Plus de ${PAID_WARN} fois`}>Le prix suppose une forte croissance : question 3. Ce n'est jamais, seul, un signal de vente.</Box>
+          <Box tone="bad" active={pd.branch === 'fragile' || pd.branch === 'none'} title="Plancher non fiable ou absent">Les bénéfices reculent ou manquent : la règle est grisée.</Box>
+        </div>
+      </Stage>
+
+      <Down label="dans tous les cas où le calcul est possible" />
+
+      <Stage n="3" q="Que suppose le prix ?" how={`Croissance annuelle des bénéfices (hors inflation) que le cours suppose sur ${T.growth_years} ans pour rapporter ${fr(100 * T.growth_r, 0)} % par an au-dessus de l'inflation, avec une revente au multiple habituel du titre (borné de ${T.exit_bounds[0]} à ${T.exit_bounds[1]}). On la compare à la croissance déjà livrée.`}>
+        <div className="grid gap-2 sm:grid-cols-3">
+          <Box tone="na" active={gb === 'refus'} title="Non calculable">Moins de {T.growth_min_years} ans d'historique, pertes ou bénéfices en recul : la croissance livrée n'aurait pas de sens.</Box>
+          <Box tone="na" active={gb === 'repere'} title={`Écart jusqu'à ${fr(T.growth_alert)}`}>Une phrase grise : supposée vs livrée. Dans cette zone, l'écart ne départage pas la suite.</Box>
+          <Box tone="warn" active={gb === 'alerte'} title={`Écart au-delà de ${fr(T.growth_alert)}`}>« À vérifier » : le prix suppose bien plus que ce qui a été livré. Ces titres ont fait −9 % sur 3 ans contre les autres ; pas un signal de vente.</Box>
+        </div>
+        <p className="text-xs text-gray-500">Écart = ((1 + croissance supposée) ÷ (1 + croissance livrée)) puissance {T.growth_years}, soit le nombre de fois que le cours dépasse ce que la croissance passée justifierait.</p>
+      </Stage>
+
+      <div className="rounded-md border border-gray-700 px-2.5 py-2 text-xs text-gray-400">
+        <b className="text-gray-200">Ce que l'outil ne fait pas.</b> Il n'affiche pas de juste valeur et ne donne pas de verdict. « Cher » ne déclenche jamais
+        une alerte : sur les mesures, un titre cher l'est souvent resté. Seuls des bénéfices en recul invitent à revoir la thèse.
+        Les chiffres entre parenthèses viennent de mesures sur les titres actuels du Nasdaq (survivants, surtout 2019-2026) : ce sont des repères, pas des promesses.
+      </div>
+    </div>
+  )
+}
+
 export default function ValeurPanel({ ticker, name }) {
   const [period, setPeriod] = useState('10y')
   const { data: d, err } = useValeur(ticker, period)
@@ -427,6 +537,10 @@ export default function ValeurPanel({ ticker, name }) {
           <Supposes d={d} />
         </Step>
       </div>
+
+      <Drawer title="Comment l'outil raisonne : le schéma, ses cas et ses seuils">
+        <Reasoning d={d} e={e} cy={cy} pd={pd} />
+      </Drawer>
 
       <Drawer title="Le cours face au plancher, mois par mois">
         <Legend items={[[C.sp, 'Cours'], [C.real, 'Plancher (fourchette de 10 à 30 % de marge)'], [C.mult, 'Plancher si les bénéfices avaient tenu leur meilleur niveau', true], [C.bad, 'Bénéfices en recul : plancher non fiable']]} />

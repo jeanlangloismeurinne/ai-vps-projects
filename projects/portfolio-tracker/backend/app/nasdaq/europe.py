@@ -360,6 +360,7 @@ def _yahoo_eu_sync(symbol: str) -> dict:
     try:
         inf = tk.info
         res["trailing_eps"], res["fin_cur"] = inf.get("trailingEps"), inf.get("financialCurrency") or "EUR"
+        res["industry"] = inf.get("industry")
     except Exception:  # noqa: BLE001
         pass
     try:
@@ -412,6 +413,7 @@ def build(symbol: str, pr: dict | None, esef_cached: dict | None, fx: Fx) -> tup
     esef = _esef_sync(lei, esef_cached) if lei else {"ids": [], "filings": []}
     payload["esef"] = esef
     yh = _yahoo_eu_sync(symbol)
+    payload["industry"] = yh.get("industry")
     es = adjust_esef(first_published(esef["filings"]), pr["splits"] if pr else [])
     tb = adjust_esef(table_points(TABLE_ROWS.get(symbol)), pr["splits"] if pr else [])
     es, warn_tb = with_table(es, tb)
