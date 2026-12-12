@@ -9,8 +9,11 @@ Dossier d'ouverture, arbitrages et acceptation (G1-G14) : `roadmap/V3/M6-carte-s
 Seul fichier du module qu'un autre module, l'ancien code ou l'API a le droit d'importer.
 
 Lot 1 (2026-12-12) : RELEVER — les éléments × marchés, cités mot pour mot par M3 ; les listes de l'émetteur
-(segments publiés par les comptes de M4, listes écrites dans ses documents) ; le contrôle d'exhaustivité. Le
-classement (ligne propre, rattachée, hors modèle), les débats et le relecteur viennent au lot 2.
+(segments publiés par les comptes de M4, listes écrites dans ses documents) ; le contrôle d'exhaustivité.
+Lot 2 (2026-12-12, contrat 1.1.0) : CLASSER (ligne propre, rattachée, hors modèle — troisième lecture distincte,
+règles de la question 1 au référentiel), les débats de la thèse proposés ; RELIRE (relecteur indépendant, qui ne
+voit que la carte et ses pièces) et mesurer le relecteur sur des erreurs injectées ; COMPARER deux passages
+(question 2 → a).
 """
 from __future__ import annotations
 
@@ -20,7 +23,7 @@ from typing import Any, Mapping, Protocol
 from app.modules.chef_de_dossier.contrat import Depense
 from app.modules.comptes import contrat as m4
 
-VERSION_CONTRAT = "1.0.0"
+VERSION_CONTRAT = "1.1.0"
 NOM_DU_MODULE = "carte"
 
 # Le statut d'un élément (fermé ; arbitrage du 2026-12-12, question 1 → a).
@@ -35,6 +38,23 @@ ORIGINES = ("interne", "acquisition", "licence", "partenariat", "non_dit")
 # D'où vient une entrée des listes de l'émetteur.
 SEGMENT_PUBLIE = "segment_publie"            # un membre d'un découpage publié (comptes de M4), relevé par le code
 LISTE_DU_DOCUMENT = "liste_du_document"      # un nom d'une énumération écrite par la société, recopié et vérifié
+
+
+# Le traitement d'une ligne dans le futur modèle (arbitrage du 2026-12-12, question 1 → a).
+LIGNE_PROPRE = "ligne_propre"                # aura sa propre prévision de ventes
+RATTACHEE = "rattachee"                      # prévue avec une autre ligne (génération suivante, nouveau client)
+HORS_MODELE = "hors_modele"                  # ni prévue, ni rattachée (motif dit)
+TRAITEMENTS = (LIGNE_PROPRE, RATTACHEE, HORS_MODELE)
+
+# L'axe par lequel une ligne propre découpe son segment : un segment n'en a qu'un (G6, [S19]).
+DECOUPES = ("produit", "client")
+
+# Ce que le relecteur peut relever (fermé).
+OUBLI = "oubli"                              # un élément que les pièces nomment et que la carte n'a pas
+MARCHE_NON_SOUTENU = "marche_non_soutenu"    # un marché que la pièce de la ligne n'écrit pas
+DOUBLE_COMPTE = "double_compte"              # la même source de revenus comptée dans deux lignes propres
+CLASSEMENT = "classement"                    # un traitement contraire aux règles
+NATURES = (OUBLI, MARCHE_NON_SOUTENU, DOUBLE_COMPTE, CLASSEMENT)
 
 
 class ReferentielInvalide(Exception):
@@ -77,6 +97,11 @@ class Element:
     dernier_jalon: Jalon | None = None
     prochain_jalon: Jalon | None = None
     pieces: tuple[Piece, ...] = ()
+    # le classement (lot 2) — vide : non classé
+    traitement: str = ""
+    rattachee_a: tuple[str, str] | None = None   # la clé de la ligne propre qui la porte (une seule)
+    decoupe: str = ""                            # pour une ligne propre : produit ou client
+    motif: str = ""
 
     def cle(self) -> tuple[str, str]:
         from . import coeur
@@ -104,6 +129,14 @@ class NonNommes:
 
 
 @dataclass(frozen=True)
+class Debat:
+    """Un débat dont dépend la thèse : la question, les lignes qu'il déplace (leurs clés), sa pièce."""
+    question: str
+    lignes: tuple[tuple[str, str], ...]
+    piece: Piece
+
+
+@dataclass(frozen=True)
 class Carte:
     """La carte d'un émetteur. `refus` : ce que le modèle a proposé et que le code a écarté, motif nommé
     (#128 : une proposition fautive ne fait pas tomber la carte) ; `signaux` : ce qui est gardé mais mérite
@@ -123,7 +156,16 @@ class Carte:
     modele: str
     le: str
     depense: Depense = Depense()
+    debats: tuple[Debat, ...] = ()
+    modele_classement: str = ""
     version_contrat: str = VERSION_CONTRAT
+
+    def non_classes(self) -> tuple[Element, ...]:
+        """Les lignes sans traitement (classement refusé ou absent) : signalées, jamais devinées."""
+        return tuple(e for e in self.elements if e.traitement not in TRAITEMENTS)
+
+    def lignes_propres(self) -> tuple[Element, ...]:
+        return tuple(e for e in self.elements if e.traitement == LIGNE_PROPRE)
 
     def non_couverts(self) -> tuple[EntreeDeListe, ...]:
         """Les éléments des listes de l'émetteur qu'aucune ligne ne couvre (G3 : doit être vide)."""
@@ -160,13 +202,105 @@ async def relever(connaissance: Any, *, emetteur: str, comptes: m4.Comptes | Non
 
 
 def empreinte(carte: Carte) -> tuple:
-    """Ce qui dit sous quelle méthode la carte a été relevée : contrat, paramètres, comptes, modèle, date."""
-    return (carte.version_contrat, carte.version_referentiel, carte.comptes_document, carte.modele, carte.le)
+    """Ce qui dit sous quelle méthode la carte a été relevée : contrat, paramètres, comptes, modèles, date."""
+    return (carte.version_contrat, carte.version_referentiel, carte.comptes_document, carte.modele,
+            carte.modele_classement, carte.le)
+
+
+# ── Le relecteur (G8) ────────────────────────────────────────────────────────────────────────────────
+
+@dataclass(frozen=True)
+class Remarque:
+    """Ce que le relecteur relève : sa nature (`NATURES`), la ligne visée (clé ; None pour un oubli), le nom
+    oublié (écrit dans une pièce de la carte), le motif en une phrase."""
+    nature: str
+    ligne: tuple[str, str] | None
+    nom: str
+    motif: str
+
+
+@dataclass(frozen=True)
+class Relecture:
+    """La relecture indépendante d'une carte : le relecteur ne voit que la carte et ses pièces."""
+    emetteur: str
+    remarques: tuple[Remarque, ...]
+    refus: tuple[str, ...]
+    statut: str                      # lue | en_echec
+    raison: str
+    modele: str
+    carte: tuple                     # l'empreinte de la carte relue
+    depense: Depense = Depense()
+
+
+@dataclass(frozen=True)
+class Injection:
+    """Une erreur injectée dans une carte pour mesurer le relecteur, et s'il l'a retrouvée."""
+    nature: str
+    ligne: tuple[str, str] | None
+    nom: str
+    detail: str
+    trouvee: bool = False
+
+
+@dataclass(frozen=True)
+class MesureRelecteur:
+    """Les erreurs injectées (élément oublié, marché inventé, double compte), celles retrouvées, les natures
+    qu'on n'a pas pu injecter sur cette carte (nommées), le rappel et le seuil du référentiel."""
+    injections: tuple[Injection, ...]
+    impossibles: tuple[str, ...]
+    rappel: float
+    seuil: float
+    relecture: Relecture
+
+    def suffit(self) -> bool:
+        return bool(self.injections) and not self.impossibles and self.rappel >= self.seuil
+
+
+def message_relecture(carte: Carte) -> str:
+    """Ce que voit le relecteur : la carte et ses pièces, rien d'autre (son indépendance tient à ce message)."""
+    from . import relecture
+    return relecture.message(carte)
+
+
+async def relire(carte: Carte, *, modele: Modele, referentiel_: Mapping[str, Any] | None = None) -> Relecture:
+    """Le relecteur indépendant lit la carte et ses pièces ; chaque remarque est vérifiée par le code (ligne
+    connue, nature fermée, nom oublié écrit dans une pièce) ; une remarque fautive est refusée et nommée."""
+    from . import relecture
+    return await relecture.relire(carte, modele=modele, ref=referentiel_)
+
+
+async def mesurer_relecteur(carte: Carte, *, modele: Modele,
+                            referentiel_: Mapping[str, Any] | None = None) -> MesureRelecteur:
+    """Injecte dans une copie de la carte un élément oublié, un marché inventé, un double compte ; fait relire
+    la copie ; dit lesquels le relecteur retrouve. Une nature qu'on ne peut injecter sur cette carte est nommée
+    (la mesure ne suffit pas alors)."""
+    from . import relecture
+    return await relecture.mesurer(carte, modele=modele, ref=referentiel_)
+
+
+# ── Deux passages comparés (G4, question 2 → a) ─────────────────────────────────────────────────────
+
+@dataclass(frozen=True)
+class Comparaison:
+    """Deux cartes du même émetteur : les lignes propres (clé et segments) doivent être identiques ; le reste
+    peut varier, chaque variation listée."""
+    identique: bool
+    propres_seulement_a: tuple[tuple[str, str], ...]
+    propres_seulement_b: tuple[tuple[str, str], ...]
+    variations: tuple[str, ...]
+
+
+def comparer(a: Carte, b: Carte) -> Comparaison:
+    from . import coeur
+    return coeur.comparer(a, b)
 
 
 __all__ = [
     "VERSION_CONTRAT", "NOM_DU_MODULE", "VENDU", "EN_DEVELOPPEMENT", "ACCORD_NON_CONCLU", "PLATEFORME", "STATUTS",
-    "ORIGINES", "SEGMENT_PUBLIE", "LISTE_DU_DOCUMENT", "ReferentielInvalide", "Modele", "Piece", "Jalon", "Element",
+    "ORIGINES", "LIGNE_PROPRE", "RATTACHEE", "HORS_MODELE", "TRAITEMENTS", "DECOUPES", "OUBLI",
+    "MARCHE_NON_SOUTENU", "DOUBLE_COMPTE", "CLASSEMENT", "NATURES", "Debat", "Remarque", "Relecture", "Injection",
+    "MesureRelecteur", "Comparaison", "message_relecture", "relire", "mesurer_relecteur", "comparer",
+    "SEGMENT_PUBLIE", "LISTE_DU_DOCUMENT", "ReferentielInvalide", "Modele", "Piece", "Jalon", "Element",
     "EntreeDeListe", "NonNommes", "Carte", "LUE", "SANS_PASSAGE", "EN_ECHEC", "referentiel", "segments_publies",
     "relever", "empreinte",
 ]

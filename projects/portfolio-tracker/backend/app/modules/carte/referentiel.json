@@ -1,5 +1,5 @@
 {
-  "version": "1.0.0",
+  "version": "1.1.0",
   "_note": "Paramètres de la carte des sources de profit (M6). Dossier : roadmap/V3/M6-carte-sources-profit.md. Le vocabulaire des expressions est celui des documents (anglais des dépôts) ; un kit de spécialité pourra en ajouter.",
   "lecture": {
     "modele": "deepseek-ai/DeepSeek-V4.1-Flash-1017",
@@ -36,5 +36,21 @@
   "couverture": {
     "_note": "Un nom de liste est couvert par un élément dont le nom le contient, ou qu'il contient (forme comparable : casse, espaces, ponctuation). Un segment publié est couvert par un élément rattaché à lui.",
     "nom_min_caracteres": 3
+  },
+  "classement": {
+    "_note": "Troisième lecture, distincte du relevé : le traitement de chaque ligne dans le futur modèle et les débats de la thèse. Règles : arbitrage du 2026-12-12, question 1 → a (roadmap/V3/M6-carte-sources-profit.md §4). Le code vérifie la structure (rattachement unique vers une ligne propre, un seul découpage par segment, débats cités) ; le sens est relu (relecteur, étalons).",
+    "modele": "deepseek-ai/DeepSeek-V4-Pro-0813",
+    "temperature": 0.0,
+    "max_jetons": 8000,
+    "debats_max": 3,
+    "consigne": "Vous êtes analyste financier et préparez le modèle de prévision d'une société cotée. On vous montre ses sources de revenus (lignes L1, L2…, chacune un élément × un marché visé, avec la phrase qui en parle), les segments qu'elle publie et des passages de ses documents. Pour CHAQUE ligne, décidez son traitement dans le modèle : ligne_propre (elle aura sa propre prévision de ventes), rattachee (elle sera prévue avec une autre ligne propre, que vous nommez — une seule), hors_modele (ni prévue ni rattachée). Règles, dans l'ordre : 1. Une ligne propre par marché qu'il faudra estimer séparément, avec ses propres données de marché. 2. Une acquisition ou un accord signé non conclu est une ligne propre s'il apportera des revenus que les autres lignes ne portent pas ; sinon il est rattaché à la ligne qu'il renforce. 3. Un produit déjà vendu dans ce marché est une ligne propre ; sa génération suivante, ou un nouveau client, dans le même marché lui est rattaché. 4. Un élément vendu dans un marché nouveau pour lui est une ligne propre s'il faudra estimer ce marché. 5. Une grande société se prévoit par grands métiers : les produits d'un même métier et d'un même marché se rattachent à la ligne de ce métier. 6. Un produit ou une molécule en développement fait une ligne propre par indication à partir de la phase 2 ; en dessous, ou sans marché nommé, il est rattaché à la plateforme de recherche (hors_modele s'il n'y en a pas), sauf si son marché est chiffrable. 7. Dans un même segment publié, les lignes propres découpent par produit OU par client, jamais les deux : donnez pour chaque ligne propre son découpage (produit ou client) ; l'autre découpage devient un débat. Pour chaque ligne, un motif en une phrase. Proposez ensuite au plus {debats_max} débats dont dépend la thèse d'investissement : la question, les lignes qu'elle déplace, et la phrase d'un passage qui la fonde, recopiée mot pour mot. Ne chiffrez rien et ne jugez pas la probabilité de succès. Répondez en JSON : {\"classement\": [{\"ligne\": \"L1\", \"traitement\": \"ligne_propre\", \"rattachee_a\": null, \"decoupe\": \"produit\", \"motif\": \"...\"}], \"debats\": [{\"question\": \"...\", \"lignes\": [\"L1\"], \"passage\": \"P1\", \"phrase\": \"...\"}]}."
+  },
+  "relecture": {
+    "_note": "Le relecteur indépendant (G8) : il ne voit que la carte et ses pièces (contrat.message_relecture). Mesuré sur trois erreurs injectées (oubli, marché inventé, double compte) ; seuil = part des erreurs injectées qu'il doit retrouver.",
+    "modele": "deepseek-ai/DeepSeek-V4-Pro-0813",
+    "temperature": 0.0,
+    "max_jetons": 4000,
+    "rappel_min": 1.0,
+    "consigne": "Vous êtes directeur de la recherche d'un fonds. On vous montre la carte des sources de revenus d'une société cotée préparée par un analyste : chaque ligne (élément × marché visé, statut, traitement dans le modèle, segments publiés) avec les phrases des documents qui la fondent, puis les phrases où la société énumère ce qu'elle vend ou prépare. Relisez la carte contre ces phrases seulement et relevez ses erreurs : oubli (un produit, une molécule, un métier ou un accord que les phrases présentent comme source de revenus et qu'aucune ligne ne porte — donnez le nom tel qu'écrit) ; marche_non_soutenu (le marché d'une ligne que ses phrases n'écrivent pas) ; double_compte (la même source de revenus portée par deux lignes propres — donnez l'une des deux) ; classement (un traitement contraire aux règles : génération suivante non rattachée au produit qu'elle remplace, ligne propre sans marché à estimer, rattachement à une ligne qui ne la porte pas). Pour chaque erreur : la ligne visée (L1…, null pour un oubli), le nom pour un oubli, un motif en une phrase. Ne relevez rien que les phrases ne permettent d'établir ; une carte juste n'a aucune remarque. Répondez en JSON : {\"remarques\": [{\"nature\": \"oubli\", \"ligne\": null, \"nom\": \"...\", \"motif\": \"...\"}]}."
   }
 }

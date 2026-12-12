@@ -1,4 +1,5 @@
-"""Contrôle du module « Carte des sources de profit » (M6), lot 1 — le relevé, sans base, sans réseau, sans dépense :
+"""Contrôle du module « Carte des sources de profit » (M6), lots 1 et 2 — relevé, classement, débats, relecteur,
+deux passages comparés ; sans base, sans réseau, sans dépense :
 le modèle est SIMULÉ (il répond ce qu'un lecteur répondrait, ou se trompe exprès). Acceptation :
 `roadmap/V3/M6-carte-sources-profit.md` §3. Rougi par `negatif_carte.sh`.
 
@@ -13,6 +14,17 @@ le modèle est SIMULÉ (il répond ce qu'un lecteur répondrait, ou se trompe ex
   [G11] la dépense des deux lectures est portée ; un échec du modèle est nommé et sa dépense comptée ; sans
         passage : aucun appel ; le modèle et la date entrent dans l'empreinte
   [G13] vocabulaire standard dans les consignes (aucun mot maison)
+  — lot 2 —
+  [G2c] classement : la génération suivante rattachée au produit vendu, chaque ligne classée avec son motif ;
+        traitement, découpage ou motif absents, rattachement vers une ligne inconnue, elle-même ou une ligne non
+        propre → refusé, la ligne reste non classée et signalée ; échec du modèle nommé, relevé gardé
+  [G6c] un segment découpé par produit ET par client : le classement de ses lignes propres est refusé
+  [G7]  débats proposés : lignes connues, phrase recopiée d'un passage et citée par M3, au plus `debats_max`
+  [G8]  relecteur : il ne voit que la carte et ses pièces ; remarques vérifiées (nature, ligne, nom oublié écrit
+        et non porté) ; la mesure injecte oubli, marché inventé, double compte — un relecteur juste les retrouve
+        tous (rappel 1, suffit), un relecteur aveugle aucun ; une nature non injectable est nommée
+  [G4]  deux passages : lignes propres identiques → même carte, les variations des autres lignes listées ;
+        une ligne propre en moins, un segment changé, une ligne non classée → pas la même carte
   [R]   paramètres incohérents refusés à la lecture
 
 La société fictive et ses documents sont fictifs.
@@ -151,22 +163,86 @@ ELEMENTS = [
 NON_NOMMES = {"nombre": 3, "phrase": ANNUEL[6]}
 
 
+# Le classement attendu de la société fictive (L1… dans l'ordre de la carte) : (nom, marché) → traitement,
+# rattachement (nom, marché), découpage.
+CLASSEMENT = {
+    ("Zeta Analyzer", "hospital laboratories"): ("ligne_propre", None, "produit"),
+    ("Zeta Analyzer Pro", "hospital laboratories"): ("rattachee", ("Zeta Analyzer", "hospital laboratories"), ""),
+    ("Zeta Analyzer 2", "hospital laboratories"): ("rattachee", ("Zeta Analyzer", "hospital laboratories"), ""),
+    ("Fictimab", "moderate asthma"): ("ligne_propre", None, "produit"),
+    ("Fictimab", "chronic urticaria"): ("ligne_propre", None, "produit"),
+    ("Fictinib", "psoriasis"): ("ligne_propre", None, "produit"),
+    ("Omega Diagnostics", ""): ("ligne_propre", None, "produit"),
+}
+DEBATS = [{"question": "Le Zeta Analyzer 2 remplace-t-il le Zeta Analyzer chez les laboratoires ?",
+           "lignes": [("Zeta Analyzer", "hospital laboratories"), ("Zeta Analyzer 2", "hospital laboratories")],
+           "phrase": COMMUNIQUE[2]}]
+
+
+def lignes_du_message(message: str) -> dict[tuple[str, str], str]:
+    """(nom, marché) → L… tels que montrés au classement ou au relecteur."""
+    out = {}
+    for lid, nom, marche in re.findall(r"^\[(L\d+)\] (.+?) — marché : (.+?) — ", message, flags=re.M):
+        out[(_forme(nom), _forme("" if marche == "non nommé" else marche))] = lid
+    return out
+
+
+def classement_simule(message, table, debats):
+    ids = lignes_du_message(message)
+    cl = []
+    for (nom, marche), (t, vers, dec) in table.items():
+        lid = ids.get((_forme(nom), _forme(marche)))
+        if lid is None:
+            continue
+        cl.append({"ligne": lid, "traitement": t, "decoupe": dec or None, "motif": f"motif de {nom}",
+                   "rattachee_a": ids.get((_forme(vers[0]), _forme(vers[1])), "L?") if vers else None})
+    return {"classement": cl, "debats": [
+        {"question": d["question"], "lignes": [ids.get((_forme(n), _forme(m)), "L?") for n, m in d["lignes"]],
+         "passage": d.get("passage") or ou(message, d["phrase"]), "phrase": d["phrase"]} for d in debats]}
+
+
+def relecteur_juste(message):
+    """Un relecteur simulé qui connaît la vraie carte : il relève ce qui s'en écarte."""
+    vrais = {(_forme(n), _forme(m)) for n, m in CLASSEMENT}
+    montres = lignes_du_message(message)
+    noms_montres = {k[0] for k in montres}
+    rem = []
+    for n, m in CLASSEMENT:
+        if _forme(n) not in noms_montres and K.normaliser(n) in K.normaliser(message):
+            rem.append({"nature": "oubli", "ligne": None, "nom": n, "motif": "nommé dans une pièce"})
+    for (n, m), lid in montres.items():
+        if (n, m) not in vrais and any(v[0] == n for v in vrais):
+            nature = "double_compte" if m == "" else "marche_non_soutenu"
+            rem.append({"nature": nature, "ligne": lid, "nom": None, "motif": "écart à la pièce"})
+    return {"remarques": rem}
+
+
 class Simule:
     """Répond aux deux lectures (reconnues à leur consigne) : les énumérations, puis les éléments. `elements` /
     `listes` / `non_nommes` remplacent la table ; `brut` impose une réponse ; `echec` lève."""
 
-    def __init__(self, elements=None, listes=None, non_nommes=NON_NOMMES, brut=None, echec=None):
+    def __init__(self, elements=None, listes=None, non_nommes=NON_NOMMES, brut=None, echec=None, classement=None,
+                 debats=None, relecteur=relecteur_juste, echec_sur=None):
         self.elements = ELEMENTS if elements is None else elements
         self.listes = LISTES if listes is None else listes
+        self.classement = CLASSEMENT if classement is None else classement
+        self.debats = DEBATS if debats is None else debats
+        self.relecteur = relecteur
         self.non_nommes, self.brut, self.echec, self.appels = non_nommes, brut or {}, echec, []
+        self.echec_sur = echec_sur
 
     async def completer(self, *, modele, consigne, message, temperature, max_jetons):
-        quoi = "listes" if "ÉNUMÉRATIONS" in consigne else "elements"
-        self.appels.append((quoi, modele, message))
-        if self.echec is not None:
+        quoi = ("listes" if "ÉNUMÉRATIONS" in consigne else "classement" if "décidez son traitement" in consigne
+                else "relecture" if "directeur de la recherche" in consigne else "elements")
+        self.appels.append((quoi, modele, message, consigne))
+        if self.echec is not None and self.echec_sur in (None, quoi):
             raise self.echec
         if quoi in self.brut:
             return self.brut[quoi], Depense(modeles_usd=COUT)
+        if quoi == "classement":
+            return classement_simule(message, self.classement, self.debats), Depense(modeles_usd=COUT)
+        if quoi == "relecture":
+            return self.relecteur(message), Depense(modeles_usd=COUT)
         if quoi == "listes":
             return {"listes": [{"passage": ou(message, ph), "phrase": ph, "noms": noms} for ph, noms in self.listes]}, \
                 Depense(modeles_usd=COUT)
@@ -229,7 +305,7 @@ z2 = elt(carte, "Zeta Analyzer 2", "hospital laboratories")
 check(z2 is not None and z2.segments == ("Instruments",) and z2.pieces
       and z2.pieces[0].origines["document"] == "doc-communique",
       "[G2] fictif : la génération suivante, lue dans le communiqué le plus récent", str(z2))
-check(sim.appels and [a[0] for a in sim.appels] == ["listes", "elements"],
+check(sim.appels and [a[0] for a in sim.appels][:2] == ["listes", "elements"],
       "[G2] deux lectures distinctes : les énumérations, puis les éléments", str([a[0] for a in sim.appels]))
 
 # ── [G3] exhaustivité ────────────────────────────────────────────────────────────────────────────────
@@ -320,8 +396,8 @@ check(c14 is not None and len(c14.elements) == 7,
 
 # ── [G11] dépense, échec, empreinte ─────────────────────────────────────────────────────────────────
 
-check(carte is not None and abs(carte.depense.modeles_usd - 2 * COUT) < 1e-9,
-      "[G11] la dépense des deux lectures est portée par la carte", str(carte and carte.depense))
+check(carte is not None and abs(carte.depense.modeles_usd - 3 * COUT) < 1e-9,
+      "[G11] la dépense des trois lectures est portée par la carte", str(carte and carte.depense))
 c15, _, _ = relever(Simule(echec=EchecAvecDepense("délai dépassé")))
 check(c15 is not None and c15.statut_lecture == C.EN_ECHEC and "délai dépassé" in c15.raison
       and abs(c15.depense.modeles_usd - 0.002) < 1e-9,
@@ -331,13 +407,15 @@ c16, _, _ = relever(m16, avec_documents=False)
 check(c16 is not None and c16.statut_lecture == C.SANS_PASSAGE and not m16.appels and "aucun document" in c16.raison,
       "[G11] sans document : aucun appel au modèle, la raison est dite", str(c16))
 e = C.empreinte(carte) if carte else ()
-check(carte is not None and carte.modele in e and LE in e and "doc-xbrl" in e,
-      "[G11] le modèle, la date et les comptes lus entrent dans l'empreinte", str(e))
+check(carte is not None and carte.modele in e and LE in e and "doc-xbrl" in e and carte.modele_classement in e
+      and carte.modele_classement,
+      "[G11] les modèles, la date et les comptes lus entrent dans l'empreinte", str(e))
 
 # ── [G13] vocabulaire standard ───────────────────────────────────────────────────────────────────────
 
 INTERDITS = ("classeur", "archétype", "archetype", "horloge", "chemise", "framework", "maillon", "socle", "gabarit")
-consignes = " ".join(ref()["lecture"][k] for k in ("consigne_listes", "consigne_elements")).casefold()
+consignes = " ".join([ref()["lecture"][k] for k in ("consigne_listes", "consigne_elements")]
+                     + [ref()["classement"]["consigne"], ref()["relecture"]["consigne"]]).casefold()
 check(not [m for m in INTERDITS if m in consignes], "[G13] aucun mot maison dans les consignes",
       str([m for m in INTERDITS if m in consignes]))
 
@@ -353,7 +431,214 @@ check(refuse(lambda r: r["lecture"].__setitem__("expressions", [])), "[R] param�
 check(refuse(lambda r: r["lecture"].__setitem__("consigne_elements", r["lecture"]["consigne_elements"].replace(
     "accord_non_conclu", "accord"))), "[R] paramètres refusés : la consigne ne nomme pas un statut")
 check(refuse(lambda r: r["lecture"].pop("passages_max")), "[R] paramètres refusés : plafond de passages absent")
+check(refuse(lambda r: r["classement"].__setitem__("consigne", r["classement"]["consigne"].replace(
+    "rattachee", "rattachée"))), "[R] paramètres refusés : la consigne du classement ne nomme pas un traitement")
+check(refuse(lambda r: r["relecture"].__setitem__("rappel_min", 0)), "[R] paramètres refusés : seuil du relecteur nul")
+check(refuse(lambda r: r.pop("relecture")), "[R] paramètres refusés : section du relecteur absente")
 check(_forme("Compute &amp; Networking") == _forme("compute & networking"),
       "[R] forme comparable : l'esperluette encodée vaut l'esperluette")
+
+# ══ Lot 2 ════════════════════════════════════════════════════════════════════════════════════════════
+
+def tr(c, nom, marche=""):
+    e = elt(c, nom, marche)
+    return (e.traitement, e.rattachee_a, e.decoupe) if e else ("absente", None, "")
+
+
+ZA = (_forme("Zeta Analyzer"), _forme("hospital laboratories"))
+
+# ── [G2c] classement ─────────────────────────────────────────────────────────────────────────────────
+
+check(carte is not None and [a[0] for a in sim.appels] == ["listes", "elements", "classement"],
+      "[G2c] le classement est une troisième lecture, distincte", str([a[0] for a in sim.appels]))
+check(len(sim.appels) > 2 and sim.appels[2][1] == ref()["classement"]["modele"],
+      "[G2c] le classement est lu par le modèle du classement", str(sim.appels[2][1] if len(sim.appels) > 2 else ""))
+check(len(sim.appels) > 2 and "{debats_max}" not in sim.appels[2][3]
+      and f"au plus {ref()['classement']['debats_max']} débats" in sim.appels[2][3],
+      "[G7] la consigne du classement porte le nombre de débats permis")
+check(carte is not None and not carte.non_classes() and all(e.motif for e in carte.elements),
+      "[G2c] fictif : chaque ligne est classée, avec son motif", str(carte and carte.non_classes()))
+check(tr(carte, "Zeta Analyzer 2", "hospital laboratories") == (C.RATTACHEE, ZA, ""),
+      "[G2c] la génération suivante est rattachée au produit vendu", str(tr(carte, "Zeta Analyzer 2", "hospital laboratories")))
+check(tr(carte, "Fictimab", "chronic urticaria") == (C.LIGNE_PROPRE, None, "produit")
+      and len(carte.lignes_propres()) == 5,
+      "[G2c] fictif : cinq lignes propres, une par marché à estimer", str(carte and len(carte.lignes_propres())))
+
+
+def classe_avec(**modif):
+    table = dict(CLASSEMENT)
+    table.update(modif.get("table", {}))
+    for k in modif.get("sans", ()):
+        table.pop(k)
+    c, m, exc = relever(Simule(classement=table, debats=modif.get("debats", DEBATS)))
+    return c, exc
+
+
+Z2 = ("Zeta Analyzer 2", "hospital laboratories")
+c20, exc = classe_avec(table={Z2: ("rattachee", ("Fictinib", "psoriasis"), "")})
+check(c20 is not None and tr(c20, *Z2) == (C.RATTACHEE, (_forme("Fictinib"), _forme("psoriasis")), ""),
+      "[G2c] un rattachement vers une autre ligne propre est gardé tel quel (le sens se relit)", repr(exc))
+c21, _ = classe_avec(table={Z2: ("rattachee", Z2, "")})
+check(c21 is not None and tr(c21, *Z2)[0] == "" and any("elle-même" in r for r in c21.refus)
+      and any("Zeta Analyzer 2" in s and "non classée" in s for s in c21.signaux),
+      "[G2c] une ligne rattachée à elle-même est refusée, non classée et signalée", str(c21 and c21.refus))
+c22, _ = classe_avec(table={Z2: ("rattachee", ("Zeta Analyzer Pro", "hospital laboratories"), "")})
+check(c22 is not None and tr(c22, *Z2)[0] == "" and any("pas une ligne propre" in r for r in c22.refus),
+      "[G2c] une ligne rattachée à une ligne non propre est refusée (pas de chaîne)", str(c22 and c22.refus))
+c23, _ = classe_avec(table={Z2: ("rattachee", ("Zeta Analyzer Max", "x"), "")})
+check(c23 is not None and tr(c23, *Z2)[0] == "" and any("ligne inconnue" in r for r in c23.refus),
+      "[G2c] une ligne rattachée à une ligne inconnue est refusée", str(c23 and c23.refus))
+c24, _ = classe_avec(table={Z2: ("abandonnee", None, "")})
+check(c24 is not None and tr(c24, *Z2)[0] == "" and any("traitement hors de la liste" in r for r in c24.refus),
+      "[G2c] un traitement hors de la liste est refusé", str(c24 and c24.refus))
+c25, _ = classe_avec(table={("Fictinib", "psoriasis"): ("ligne_propre", None, "")})
+check(c25 is not None and tr(c25, "Fictinib", "psoriasis")[0] == "" and any("sans découpage" in r for r in c25.refus),
+      "[G2c] une ligne propre sans découpage est refusée", str(c25 and c25.refus))
+c26, _ = classe_avec(sans=[("Fictinib", "psoriasis")])
+check(c26 is not None and tr(c26, "Fictinib", "psoriasis")[0] == "" and c26.non_classes()
+      and any("Fictinib" in s and "non classée" in s for s in c26.signaux),
+      "[G2c] une ligne que le classement omet reste non classée, signalée", str(c26 and c26.signaux))
+sans_motif = Simule()
+_orig = sans_motif.completer
+
+
+async def _sans_motif(**k):
+    o, d = await _orig(**k)
+    if k["consigne"].find("décidez son traitement") >= 0:
+        for x in o["classement"]:
+            if x["ligne"] == "L1":
+                x["motif"] = " "
+    return o, d
+sans_motif.completer = _sans_motif
+c27, _, _ = relever(sans_motif)
+check(c27 is not None and any("sans motif" in r for r in c27.refus) and tr(c27, "Zeta Analyzer", "hospital laboratories")[0] == ""
+      and tr(c27, *Z2)[0] == "",
+      "[G2c] un traitement sans motif est refusé ; ce qui s'y rattache reste non classé", str(c27 and c27.refus))
+c28, _, _ = relever(Simule(echec=EchecAvecDepense("délai dépassé"), echec_sur="classement"))
+check(c28 is not None and c28.statut_lecture == C.EN_ECHEC and "classement" in c28.raison and len(c28.elements) == 7
+      and len(c28.non_classes()) == 7 and abs(c28.depense.modeles_usd - (2 * COUT + 0.002)) < 1e-9,
+      "[G2c] un échec du classement est nommé, le relevé gardé non classé, la dépense comptée", str(c28 and (c28.raison, c28.depense)))
+m29 = Simule(elements=[{**e, "passage": "P99"} for e in ELEMENTS])
+c29, _, _ = relever(m29)
+check(c29 is not None and not c29.elements and "classement" not in [a[0] for a in m29.appels],
+      "[G2c] sans ligne retenue : le classement n'est pas appelé", str(m29.appels and [a[0] for a in m29.appels]))
+c30, _, _ = relever(Simule(brut={"classement": {"rien": []}}))
+check(c30 is not None and c30.statut_lecture == C.LUE and any("« classement »" in r for r in c30.refus)
+      and len(c30.non_classes()) == 7,
+      "[G2c] un classement hors contrat ne fait pas tomber la carte (#128)", str(c30 and c30.refus))
+
+# ── [G6c] un seul découpage par segment ──────────────────────────────────────────────────────────────
+
+c31, _ = classe_avec(table={("Omega Diagnostics", ""): ("ligne_propre", None, "client")})
+check(c31 is not None and any("Instruments" in r and "découpé deux fois" in r for r in c31.refus)
+      and tr(c31, "Omega Diagnostics")[0] == "" and tr(c31, "Zeta Analyzer", "hospital laboratories")[0] == ""
+      and tr(c31, "Fictimab", "moderate asthma")[0] == C.LIGNE_PROPRE,
+      "[G6c] un segment découpé par produit ET par client : ses lignes propres ne sont pas classées, les autres si",
+      str(c31 and c31.refus))
+
+# ── [G7] débats ──────────────────────────────────────────────────────────────────────────────────────
+
+d = carte.debats[0] if carte is not None and carte.debats else None
+check(d is not None and len(carte.debats) == 1 and set(d.lignes) == {ZA, (_forme("Zeta Analyzer 2"), _forme("hospital laboratories"))}
+      and d.piece.origines.get("piece") and d.piece.libelle == COMMUNIQUE[2],
+      "[G7] un débat proposé nomme ses lignes et sa pièce citée par M3", str(carte and carte.debats))
+trop = [DEBATS[0]] * (ref()["classement"]["debats_max"] + 1)
+c32, _ = classe_avec(debats=trop)
+check(c32 is not None and len(c32.debats) == ref()["classement"]["debats_max"] and any("au-delà" in r for r in c32.refus),
+      "[G7] au plus debats_max débats : l'excédent est refusé et nommé", str(c32 and c32.refus))
+c33, _ = classe_avec(debats=[{**DEBATS[0], "phrase": "Zeta Analyzer 2 will replace everything.", "passage": "P1"}])
+check(c33 is not None and not c33.debats and any("débat 1" in r and "passage" in r for r in c33.refus),
+      "[G7] un débat dont la phrase n'est pas recopiée d'un passage est refusé", str(c33 and c33.refus))
+c34, _ = classe_avec(debats=[{**DEBATS[0], "lignes": [("Zeta Analyzer Max", "x")]}])
+check(c34 is not None and not c34.debats and any("débat 1" in r and "inconnues" in r for r in c34.refus),
+      "[G7] un débat qui nomme une ligne inconnue est refusé", str(c34 and c34.refus))
+
+# ── [G8] relecteur ───────────────────────────────────────────────────────────────────────────────────
+
+msg = C.message_relecture(carte) if carte else ""
+check(carte is not None and "Rapport annuel fictif" not in msg and "Rien d'autre" not in msg
+      and ANNUEL[4] in msg and ANNUEL[3] in msg,
+      "[G8] le relecteur ne voit que la carte et ses pièces (pas les passages du relevé)", msg[:200])
+
+
+def relire(c, relecteur):
+    m = Simule(relecteur=relecteur)
+    rl, exc = run(C.relire(c, modele=m))
+    return rl, m
+
+
+rl, mr = relire(carte, relecteur_juste)
+check(rl is not None and rl.statut == C.LUE and not rl.remarques and not rl.refus
+      and mr.appels and mr.appels[0][1] == ref()["relecture"]["modele"],
+      "[G8] une carte juste : aucune remarque, lue par le modèle du relecteur", str(rl))
+fautes = lambda m: {"remarques": [  # noqa: E731
+    {"nature": "oubli", "ligne": None, "nom": "Zeta Analyzer Ultra", "motif": "x"},
+    {"nature": "oubli", "ligne": None, "nom": "Fictimab", "motif": "x"},
+    {"nature": "marche_non_soutenu", "ligne": "L42", "nom": None, "motif": "x"},
+    {"nature": "avis", "ligne": "L1", "nom": None, "motif": "x"},
+    {"nature": "classement", "ligne": "L2", "nom": None, "motif": ""},
+    {"nature": "classement", "ligne": "L3", "nom": None, "motif": "génération suivante"}]}
+rl2, _ = relire(carte, fautes)
+check(rl2 is not None and len(rl2.remarques) == 1 and rl2.remarques[0].ligne == (_forme("Zeta Analyzer 2"), ZA[1])
+      and len(rl2.refus) == 5 and any("écrit dans aucune" in r for r in rl2.refus)
+      and any("déjà porté" in r for r in rl2.refus) and any("ligne inconnue" in r for r in rl2.refus)
+      and any("nature hors" in r for r in rl2.refus) and any("sans motif" in r for r in rl2.refus),
+      "[G8] remarques vérifiées : oubli non écrit ou déjà porté, ligne inconnue, nature hors liste, sans motif → refusés",
+      str(rl2 and rl2.refus))
+
+mes, _ = run(C.mesurer_relecteur(carte, modele=Simule()))
+check(mes is not None and sorted(i.nature for i in mes.injections) == sorted(C.NATURES[:3]) and not mes.impossibles,
+      "[G8] la mesure injecte un oubli, un marché inventé, un double compte", str(mes and mes.injections))
+check(mes is not None and all(i.trouvee for i in mes.injections) and mes.rappel == 1.0 and mes.suffit(),
+      "[G8] un relecteur juste retrouve les trois erreurs injectées (rappel 1, suffit)",
+      str(mes and [(i.nature, i.trouvee) for i in mes.injections]))
+mes2, _ = run(C.mesurer_relecteur(carte, modele=Simule(relecteur=lambda m: {"remarques": []})))
+check(mes2 is not None and mes2.rappel == 0.0 and not mes2.suffit() and mes2.seuil == ref()["relecture"]["rappel_min"],
+      "[G8] un relecteur aveugle n'en retrouve aucune : la mesure ne suffit pas", str(mes2 and mes2.rappel))
+
+
+def relecteur_decale(message):
+    """Il vise les bonnes lignes sous une autre nature, et les autres lignes sous la nature attendue."""
+    juste = relecteur_juste(message)["remarques"]
+    montres = lignes_du_message(message)
+    visees = {r["ligne"] for r in juste}
+    noms_vises = {k[0] for k, lid in montres.items() if lid in visees}  # « l'une des deux lignes » d'un double compte
+    rem = [{**r, "nature": "classement"} for r in juste if r["ligne"]]
+    rem += [{"nature": n, "ligne": lid, "nom": None, "motif": "leurre"} for k, lid in montres.items()
+            if k[0] not in noms_vises for n in ("marche_non_soutenu", "double_compte")]
+    return {"remarques": rem}
+
+
+mes4, _ = run(C.mesurer_relecteur(carte, modele=Simule(relecteur=relecteur_decale)))
+check(mes4 is not None and mes4.rappel == 0.0 and mes4.relecture.remarques,
+      "[G8] une remarque d'une autre nature, ou sur une autre ligne, ne retrouve pas l'erreur injectée",
+      str(mes4 and [(i.nature, i.trouvee) for i in mes4.injections]))
+seule = carte and C.Carte(**{**carte.__dict__, "elements": (elt(carte, "Fictinib", "psoriasis"),), "listes": ()})
+mes3, _ = run(C.mesurer_relecteur(seule, modele=Simule()))
+check(mes3 is not None and set(mes3.impossibles) == {C.OUBLI, C.MARCHE_NON_SOUTENU}
+      and [i.nature for i in mes3.injections] == [C.DOUBLE_COMPTE] and not mes3.suffit(),
+      "[G8] une nature qu'on ne peut injecter sur cette carte est nommée, la mesure ne suffit pas",
+      str(mes3 and mes3.impossibles))
+
+# ── [G4] deux passages comparés ──────────────────────────────────────────────────────────────────────
+
+cmp1 = C.comparer(carte, carte) if carte else None
+check(cmp1 is not None and cmp1.identique and not cmp1.variations, "[G4] une carte est la même qu'elle-même")
+c40, _ = classe_avec(table={("Zeta Analyzer Pro", "hospital laboratories"): ("hors_modele", None, "")})
+cmp2 = C.comparer(carte, c40) if carte and c40 else None
+check(cmp2 is not None and cmp2.identique and any("Zeta Analyzer Pro" in v and "hors_modele" in v for v in cmp2.variations),
+      "[G4] une ligne rattachée devenue hors modèle : même carte, variation listée", str(cmp2))
+c41, _ = classe_avec(table={("Omega Diagnostics", ""): ("hors_modele", None, "")})
+cmp3 = C.comparer(carte, c41) if carte and c41 else None
+check(cmp3 is not None and not cmp3.identique and cmp3.propres_seulement_a == ((_forme("Omega Diagnostics"), ""),),
+      "[G4] une ligne propre en moins : pas la même carte, la ligne nommée", str(cmp3))
+c42, _, _ = relever(Simule(elements=[{**e, "segments": ["Instruments"]} if e["nom"] == "Fictinib" else e for e in ELEMENTS]))
+cmp4 = C.comparer(carte, c42) if carte and c42 else None
+check(cmp4 is not None and not cmp4.identique and any("Fictinib" in v and "rattachée à" in v for v in cmp4.variations),
+      "[G4] une ligne propre rattachée à un autre segment : pas la même carte", str(cmp4))
+c43, _ = classe_avec(sans=[("Zeta Analyzer Pro", "hospital laboratories")])
+cmp5 = C.comparer(carte, c43) if carte and c43 else None
+check(cmp5 is not None and not cmp5.identique and not cmp5.propres_seulement_a and not cmp5.propres_seulement_b,
+      "[G4] une carte non entièrement classée n'est la même qu'aucune", str(cmp5))
 
 sys.exit(b.summary())

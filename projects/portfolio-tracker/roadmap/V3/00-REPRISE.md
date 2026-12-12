@@ -2,7 +2,7 @@
 id: reprise-cartes-provenance
 status: prompt-de-reprise
 created: 2026-08-19
-updated: 2026-12-12 (M6 lot 1 construit ; prochain : lot 2) — historique des mises à jour : `git log` de ce fichier
+updated: 2026-12-12 (M6 lots 1-2 construits ; prochain : lot 3) — historique des mises à jour : `git log` de ce fichier
 project: portfolio-tracker
 role: >
   Prompt de reprise du chantier V3. Ne porte que l'ÉTAT, le PROCHAIN PAS et les pointeurs. Récit →
@@ -21,13 +21,16 @@ role: >
 **M6 « Carte des sources de profit » OUVERT le 2026-12-12** : tri de l'ancien code et acceptation G1-G14 écrits
 AVANT la construction — `roadmap/V3/M6-carte-sources-profit.md`. Questions du §4 **tranchées le même jour** (1a, 2a ;
 3a avec arrêt de relecture en interrupteur, cible : autonomie sans arrêt ; 4a, budget de la première mesure ≤ 1 $).
-**Lot 1 construit hors ligne le 2026-12-12** (`app/modules/carte/`, `check_carte` 35/0, `negatif_carte` 27/27) :
-relevé élément × marché en deux lectures distinctes (énumérations de la société, puis carte), citations M3, contrôle
-d'exhaustivité contre segments publiés et énumérations ; recherche par proximité remontée chez M3
-(`passages_en_contexte`, `lectures_lues`, contrat 1.1.0), M5 la lit par contrat (`negatif_filtres_lecture` 31/31) ;
-`mesure_gate_capacite4.py` supprimé. **Prochain pas : lot 2** (classement ligne propre / rattachée / hors modèle,
-débats, relecteur, deux passages comparés — gratuit). Préfixe des tables : `profits_`. **Première mesure payante**
-au lot 4 (≤ 1 $) : vérifier le crédit DeepInfra par un appel minimal avant.
+**Lots 1 et 2 construits hors ligne le 2026-12-12** (`app/modules/carte/`, contrat et référentiel 1.1.0,
+`check_carte` 73/0, `negatif_carte` 61/61) : relevé élément × marché (deux lectures distinctes, citations M3,
+exhaustivité contre segments publiés et énumérations) ; **classement** en troisième lecture (ligne propre /
+rattachée / hors modèle, règles Q1 en consigne, structure gardée par le code — une ligne refusée reste non classée) ;
+débats proposés (≤ 3, cités) ; **relecteur** indépendant + mesure par trois erreurs injectées ; `comparer` deux
+passages (Q2a). Détail : `M6-carte-sources-profit.md` §5. **Prochain pas : lot 3** (migration 068 `profits_*`,
+pas au chef de dossier, arrêt de relecture en interrupteur, geste de validation des débats, demande de documents à
+M2 / B6, écran avec surlignage et valeur de la source — gratuit). **Première mesure payante** au lot 4 (≤ 1 $) :
+vérifier le crédit DeepInfra par un appel minimal avant ; classement et relecteur sont sur V4-Pro (plus cher que
+Flash) — chiffrer la première lecture avant les deux passages.
 
 **M5 « Filtres » ACCEPTÉ le 2026-12-12** (utilisateur) : F1-F12 tenus ; dossier archivé :
 `roadmap/archive/V3-M5-filtres.md`.

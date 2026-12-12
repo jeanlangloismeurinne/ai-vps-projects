@@ -12,7 +12,8 @@ communiqués, phrase à l'appui ; le directeur de la recherche la compare aux li
 3. le code vérifie chaque proposition (passage montré, phrase dans le passage, nom et marché dans la phrase ou
    le passage, statut et origine dans les listes fermées, segments publiés au plus un par axe), la fait citer par
    M3, fusionne les doublons ; une proposition fautive est refusée et nommée, les autres gardées (#128) ;
-4. le contrôle d'exhaustivité (coeur.couvrir).
+4. le contrôle d'exhaustivité (coeur.couvrir) ;
+5. (lot 2) le classement et les débats : troisième lecture, distincte (`classement.py`).
 """
 from __future__ import annotations
 
@@ -22,7 +23,7 @@ from typing import Any, Mapping, Sequence
 from app.modules.chef_de_dossier.contrat import Depense
 from app.modules.connaissance import contrat as K
 
-from . import coeur
+from . import classement, coeur
 from . import contrat as C
 
 
@@ -235,6 +236,24 @@ async def relever(depot: Any, *, emetteur: str, comptes: Any, modele: C.Modele, 
                                le=le, refus=refus)
     elements, non_nommes = await _elements(depot, emetteur=emetteur, objet=reponses["elements"], par_id=par_id,
                                            segments=segments, lecture=lecture, le=le, refus=refus, signaux=signaux)
+    base["modele_classement"] = str(r["classement"]["modele"])
+
+    async def citer(p: Mapping[str, Any], phrase: str) -> C.Piece:
+        return await _citer(depot, emetteur=emetteur, p=p, phrase=phrase, auteur=str(lecture["auteur"]), le=le)
+
+    try:
+        elements, debats, depense_cl = await classement.classer(
+            depot, emetteur=emetteur, elements=elements, segments=segments, passages=passages, modele=modele,
+            ref=r, citer=citer, refus=refus, signaux=signaux)
+    except Exception as exc:  # noqa: BLE001 — le relevé payé est gardé, non classé ; l'échec nommé, sa dépense comptée
+        d = getattr(exc, "depense", None)
+        if isinstance(d, Depense):
+            total = _somme(total, d)
+        listes = coeur.couvrir(elements, tuple(segments) + tuple(listes_doc), r)
+        return C.Carte(elements=tuple(elements), listes=listes, non_nommes=non_nommes, refus=tuple(refus),
+                       signaux=tuple(signaux), statut_lecture=C.EN_ECHEC, raison=f"lecture du classement en échec : {exc}",
+                       depense=total, **base)
+    total = _somme(total, depense_cl)
     listes = coeur.couvrir(elements, tuple(segments) + tuple(listes_doc), r)
     return C.Carte(elements=tuple(elements), listes=listes, non_nommes=non_nommes, refus=tuple(refus),
-                   signaux=tuple(signaux), statut_lecture=C.LUE, raison="", depense=total, **base)
+                   signaux=tuple(signaux), statut_lecture=C.LUE, raison="", depense=total, debats=debats, **base)

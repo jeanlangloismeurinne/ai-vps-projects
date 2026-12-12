@@ -1,4 +1,5 @@
-"""Le cœur de la carte (M6, lot 1) : les paramètres, les segments publiés, le contrôle d'exhaustivité. Pur."""
+"""Le cœur de la carte (M6) : les paramètres, les segments publiés, le contrôle d'exhaustivité (lot 1), la
+comparaison de deux passages (lot 2). Pur."""
 from __future__ import annotations
 
 import copy
@@ -14,6 +15,8 @@ from . import contrat as C
 _REF = Path(__file__).with_name("referentiel.json")
 _CLES_LECTURE = ("modele", "temperature", "max_jetons", "auteur", "mots_intercales_max", "passages_max",
                  "lignes_voisines", "caracteres_voisins", "expressions", "consigne_listes", "consigne_elements")
+_CLES_CLASSEMENT = ("modele", "temperature", "max_jetons", "debats_max", "consigne")
+_CLES_RELECTURE = ("modele", "temperature", "max_jetons", "rappel_min", "consigne")
 
 
 def valider(r: Mapping[str, Any]) -> None:
@@ -33,6 +36,21 @@ def valider(r: Mapping[str, Any]) -> None:
             raise C.ReferentielInvalide(f"la consigne ne nomme pas le statut {statut!r}")
     if int(r.get("couverture", {}).get("nom_min_caracteres", 0)) < 1:
         raise C.ReferentielInvalide("couverture : nom_min_caracteres absent ou nul")
+    for section, cles, mots in (("classement", _CLES_CLASSEMENT, C.TRAITEMENTS + C.DECOUPES),
+                                ("relecture", _CLES_RELECTURE, C.NATURES)):
+        bloc = r.get(section)
+        if not isinstance(bloc, Mapping):
+            raise C.ReferentielInvalide(f"section « {section} » absente")
+        manque = [k for k in cles if k not in bloc]
+        if manque:
+            raise C.ReferentielInvalide(f"{section} : paramètre(s) absent(s) {manque}")
+        for mot in mots:  # une consigne qui ne nomme pas une valeur fermée la ferait refuser à chaque réponse
+            if mot not in bloc["consigne"]:
+                raise C.ReferentielInvalide(f"la consigne du {section} ne nomme pas {mot!r}")
+    if int(r["classement"]["debats_max"]) < 1:
+        raise C.ReferentielInvalide("classement : debats_max absent ou nul")
+    if not 0.0 < float(r["relecture"]["rappel_min"]) <= 1.0:
+        raise C.ReferentielInvalide("relecture : rappel_min hors de ]0, 1]")
 
 
 @lru_cache(maxsize=1)
@@ -111,3 +129,47 @@ def couvrir(elements: Sequence[C.Element], listes: Sequence[C.EntreeDeListe],
         out.append(C.EntreeDeListe(source=e.source, nom=e.nom, axe=e.axe, membre=e.membre, piece=e.piece,
                                    couvert_par=tuple(dict.fromkeys(par))))
     return tuple(out)
+
+
+# ── Deux passages comparés (G4, question 2 → a) ─────────────────────────────────────────────────────
+
+def _decrire(e: C.Element) -> str:
+    return f"« {e.nom} »" + (f" × « {e.marche} »" if e.marche else "")
+
+
+def comparer(a: C.Carte, b: C.Carte) -> C.Comparaison:
+    """Les lignes propres doivent être identiques (clé et segments publiés) ; une carte non entièrement classée
+    n'est identique à aucune. Le reste (lignes rattachées, hors modèle, rattachements, découpages) peut varier :
+    chaque variation est listée, pour être lue."""
+    pa = {e.cle(): e for e in a.lignes_propres()}
+    pb = {e.cle(): e for e in b.lignes_propres()}
+    seul_a = tuple(k for k in pa if k not in pb)
+    seul_b = tuple(k for k in pb if k not in pa)
+    variations: list[str] = []
+    for k in pa.keys() & pb.keys():
+        if set(pa[k].segments) != set(pb[k].segments):
+            variations.append(f"{_decrire(pa[k])} : ligne propre rattachée à {list(pa[k].segments)} puis "
+                              f"{list(pb[k].segments)}")
+        if pa[k].decoupe != pb[k].decoupe:
+            variations.append(f"{_decrire(pa[k])} : découpage {pa[k].decoupe!r} puis {pb[k].decoupe!r}")
+    segments_differents = any(set(pa[k].segments) != set(pb[k].segments) for k in pa.keys() & pb.keys())
+    ea = {e.cle(): e for e in a.elements}
+    eb = {e.cle(): e for e in b.elements}
+    for k in sorted(ea.keys() | eb.keys()):
+        x, y = ea.get(k), eb.get(k)
+        if x is None or y is None:
+            e = x or y
+            variations.append(f"{_decrire(e)} ({e.traitement or 'non classé'}) : seulement dans le "
+                              f"{'premier' if y is None else 'second'} passage")
+            continue
+        if x.traitement != y.traitement:
+            variations.append(f"{_decrire(x)} : {x.traitement or 'non classé'} puis {y.traitement or 'non classé'}")
+        elif x.traitement == C.RATTACHEE and x.rattachee_a != y.rattachee_a:
+            variations.append(f"{_decrire(x)} : rattachée à {x.rattachee_a} puis {y.rattachee_a}")
+    for c, nom in ((a, "premier"), (b, "second")):
+        for e in c.non_classes():
+            variations.append(f"{_decrire(e)} : non classé au {nom} passage")
+    identique = (not seul_a and not seul_b and not segments_differents and not a.non_classes()
+                 and not b.non_classes() and bool(pa))
+    return C.Comparaison(identique=identique, propres_seulement_a=seul_a, propres_seulement_b=seul_b,
+                         variations=tuple(dict.fromkeys(variations)))

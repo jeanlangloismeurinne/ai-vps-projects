@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# TEST NÉGATIF de `check_carte.py` — au moins une mutation par garde du relevé de la carte (M6, lot 1 :
+# TEST NÉGATIF de `check_carte.py` — au moins une mutation par garde de la carte (M6, lots 1 et 2 :
 # `roadmap/V3/M6-carte-sources-profit.md` §3), chacune exigeant exit≠0 + FAIL sur l'assert NOMMÉ + bilan atteint
 # (harnais `_negatif.sh`).
 #   bash checks/negatif_carte.sh
@@ -10,6 +10,8 @@ R="app/modules/carte/releve.py"
 C="app/modules/carte/coeur.py"
 J="app/modules/carte/referentiel.json"
 K="app/modules/carte/contrat.py"
+L="app/modules/carte/classement.py"
+V="app/modules/carte/relecture.py"
 
 mutations=(
 # [G2] une seule lecture : les listes ne sont plus lues à part.
@@ -48,14 +50,16 @@ mutations=(
 "$R¦            if seg is None:¦            if seg is None and False:¦[G6] un segment non publié"
 # [G6] plus de fusion des doublons.
 "$R¦        deja = fusion.get(cle)¦        deja = None\n        cle = (cle, i)¦[G6] le même élément × marché relevé deux fois"
-# [G11] la dépense de la seconde lecture se perd.
-"$R¦        total = _somme(total, depense)¦        total = depense¦[G11] la dépense des deux lectures"
+# [G11] la dépense de la lecture des éléments se perd.
+"$R¦        total = _somme(total, depense)¦        total = depense¦[G11] la dépense des trois lectures"
+# [G11] la dépense du classement se perd.
+"$R¦    total = _somme(total, depense_cl)¦    pass¦[G11] la dépense des trois lectures"
 # [G11] un échec du modèle n'est plus compté.
 "$R¦            if isinstance(d, Depense):¦            if False:¦[G11] un échec du modèle"
 # [G11] le modèle est appelé même sans passage.
 "$R¦    if not passages:¦    if False:¦[G11] sans document : aucun appel"
 # [G11] la date sort de l'empreinte.
-"$K¦    return (carte.version_contrat, carte.version_referentiel, carte.comptes_document, carte.modele, carte.le)¦    return (carte.version_contrat, carte.version_referentiel, carte.comptes_document)¦[G11] le modèle, la date"
+"$K¦            carte.modele_classement, carte.le)¦            carte.le)¦[G11] les modèles, la date"
 # [G13] un mot maison entre dans une consigne.
 "$J¦Vous êtes analyste financier. On vous montre des passages des documents d'une société cotée et les segments¦Vous êtes analyste financier. On vous montre des passages du classeur d'une société cotée et les segments¦[G13] aucun mot maison"
 # [R] des paramètres incomplets passent.
@@ -64,6 +68,65 @@ mutations=(
 "$C¦    if not lec[\"expressions\"] or¦    if False and¦[R] paramètres refusés : aucune expression"
 # [R] l'esperluette encodée n'est plus ramenée.
 "$C¦    t = t.replace(\"&amp;\", \"&\").replace(\"’\", \"'\")¦    t = t.replace(\"’\", \"'\")¦[R] forme comparable"
+# ── lot 2 ──
+# [G2c] le classement n'est plus appelé.
+"$L¦    if not elements:¦    if True:¦[G2c] le classement est une troisième lecture"
+# [G2c] le classement est lu par le modèle du relevé.
+"$L¦        modele=str(cl[\"modele\"]), consigne=consigne,¦        modele=str(ref[\"lecture\"][\"modele\"]), consigne=consigne,¦[G2c] le classement est lu par le modèle du classement"
+# [G2c] un rattachement à soi-même passe.
+"$L¦        if vers == lid:¦        if False:¦[G2c] une ligne rattachée à elle-même"
+# [G2c] un rattachement vers une ligne non propre passe (chaîne).
+"$L¦        elif cible is None or cible[\"traitement\"] != C.LIGNE_PROPRE:¦        elif cible is None:¦[G2c] une ligne rattachée à une ligne non propre"
+# [G2c] un traitement hors liste passe.
+"$L¦        if t not in C.TRAITEMENTS:¦        if False:¦[G2c] un traitement hors de la liste"
+# [G2c] un traitement sans motif passe.
+"$L¦        if not motif:¦        if False:¦[G2c] un traitement sans motif"
+# [G2c] une ligne propre sans découpage passe.
+"$L¦        if t == C.LIGNE_PROPRE and decoupe not in C.DECOUPES:¦        if False:¦[G2c] une ligne propre sans découpage"
+# [G2c] une ligne non classée n'est plus signalée.
+"$L¦            signaux.append(f\"« {e.nom} »\" + (f\" × « {e.marche} »\" if e.marche else \"\") + \" : non classée\")¦            pass¦[G2c] une ligne que le classement omet"
+# [G2c] un échec du classement fait tomber le relevé.
+"$R¦    except Exception as exc:  # noqa: BLE001 — le relevé payé est gardé¦    except ZeroDivisionError as exc:  # noqa: BLE001 — le relevé payé est gardé¦[G2c] un échec du classement"
+# [G2c] un classement hors contrat fait tomber la carte.
+"$L¦        refus.append(\"classement : la réponse ne porte pas de liste « classement »\")¦        raise ValueError(\"hors contrat\")¦[G2c] un classement hors contrat"
+# [G6c] un segment découpé deux fois passe.
+"$L¦        if len(decoupes) > 1:¦        if False:¦[G6c] un segment découpé par produit ET par client"
+# [G7] plus de plafond de débats.
+"$L¦        if len(out) >= maximum:¦        if False:¦[G7] au plus debats_max"
+# [G7] la phrase d'un débat n'est plus confrontée au passage.
+"$L¦        if p is None or not (phrase.strip() and K.normaliser(phrase) in K.normaliser(p[\"texte\"])):¦        if p is None:¦[G7] un débat dont la phrase"
+# [G7] une ligne inconnue dans un débat passe.
+"$L¦        if not lids or inconnues:¦        if False:¦[G7] un débat qui nomme une ligne inconnue"
+# [G7] le gabarit du nombre de débats part tel quel.
+"$L¦    consigne = str(cl[\"consigne\"]).replace(\"{debats_max}\", str(int(cl[\"debats_max\"])))¦    consigne = str(cl[\"consigne\"])¦[G7] la consigne du classement porte le nombre"
+# [G8] le relecteur voit les passages du relevé (la carte entière avec ses phrases voisines) : on lui montre le message du classement.
+"$V¦    enums = list(dict.fromkeys(e.piece.libelle for e in carte.listes¦    enums = [\"Rapport annuel fictif.\"] + list(dict.fromkeys(e.piece.libelle for e in carte.listes¦[G8] le relecteur ne voit que la carte"
+# [G8] un oubli non écrit dans les pièces passe.
+"$V¦            if not nom or not any(K.normaliser(nom) in K.normaliser(t) for t in textes):¦            if not nom:¦[G8] remarques vérifiées"
+# [G8] un oubli déjà porté passe.
+"$V¦            if porte:¦            if False:¦[G8] remarques vérifiées"
+# [G8] une nature hors liste passe.
+"$V¦        if nature not in C.NATURES:¦        if False:¦[G8] remarques vérifiées"
+# [G8] le relecteur est lu par le modèle du relevé.
+"$V¦            modele=str(rl[\"modele\"]), consigne=str(rl[\"consigne\"]), message=message(carte),¦            modele=\"x\", consigne=str(rl[\"consigne\"]), message=message(carte),¦[G8] une carte juste"
+# [G8] l'oubli n'est plus injecté.
+"$V¦    if choisi is None:¦    if True:¦[G8] la mesure injecte"
+# [G8] toute remarque de la bonne nature compte comme trouvée.
+"$V¦        elif r.ligne == inj.ligne:¦        elif True:¦[G8] une remarque d'une autre nature"
+"$V¦        if r.nature != inj.nature:¦        if False:¦[G8] une remarque d'une autre nature"
+"$V¦            if r.ligne is not None and r.ligne[0] == coeur.forme(inj.nom):¦            if r.ligne is not None:¦[G8] une remarque d'une autre nature"
+# [G8] une nature non injectable n'empêche plus la mesure de suffire.
+"$K¦        return bool(self.injections) and not self.impossibles and self.rappel >= self.seuil¦        return bool(self.injections) and self.rappel >= self.seuil¦[G8] une nature qu'on ne peut injecter"
+"$V¦        impossibles.append(C.MARCHE_NON_SOUTENU)¦        pass¦[G8] une nature qu'on ne peut injecter"
+# [G4] seules les clés comptent, pas les segments.
+"$C¦    identique = (not seul_a and not seul_b and not segments_differents and not a.non_classes()¦    identique = (not seul_a and not seul_b and not a.non_classes()¦[G4] une ligne propre rattachée à un autre segment"
+"$C¦                 and not b.non_classes() and bool(pa))¦                 and bool(pa))¦[G4] une carte non entièrement classée"
+"$C¦    seul_a = tuple(k for k in pa if k not in pb)¦    seul_a = ()¦[G4] une ligne propre en moins"
+"$C¦            variations.append(f\"{_decrire(x)} : {x.traitement or 'non classé'} puis {y.traitement or 'non classé'}\")¦            pass¦[G4] une ligne rattachée devenue hors modèle"
+# [R] référentiel du lot 2.
+"$C¦            if mot not in bloc[\"consigne\"]:¦            if False:¦[R] paramètres refusés : la consigne du classement"
+"$C¦    if not 0.0 < float(r[\"relecture\"][\"rappel_min\"]) <= 1.0:¦    if False:¦[R] paramètres refusés : seuil du relecteur nul"
+"$C¦        if not isinstance(bloc, Mapping):¦        if bloc is None and False:¦[R] paramètres refusés : section du relecteur absente"
 )
 HOTE_SI_SANS_CONTENEUR=0
 source "$(dirname "$0")/_negatif.sh"

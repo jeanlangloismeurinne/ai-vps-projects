@@ -1,6 +1,6 @@
 ---
 id: m6-carte-sources-profit
-status: OUVERT le 2026-12-12 — tri et acceptation écrits AVANT la construction ; questions §4 tranchées le même jour (1a, 2a, 3a avec cible d'autonomie, 4a avec budget 1 $)
+status: OUVERT le 2026-12-12 — tri et acceptation écrits AVANT la construction ; questions §4 tranchées le même jour (1a, 2a, 3a avec cible d'autonomie, 4a avec budget 1 $) ; lots 1 et 2 construits hors ligne le 2026-12-12
 created: 2026-12-12
 project: portfolio-tracker
 role: >
@@ -191,8 +191,15 @@ La charte dit qu'un module qui produit du sens est relu par un humain tant que s
    membre **par axe** publié (NVDA publie segments ET marchés, qui se croisent). Était prévu : registre, contrat `carte` 1.0.0, société fictive, relever (repris de l'inventaire, entrée M3),
    listes de l'émetteur relevées par le code, contrôle d'exhaustivité, `negatif_carte.sh` ; suppression de
    `mesure_gate_capacite4.py`. Gratuit.
-2. **Classer** : règles de l'arbre au référentiel (question 1), rattachement unique, débats proposés,
-   relecteur, deux passages comparés — modèles simulés. Gratuit.
+2. **Classer** — *construit hors ligne le 2026-12-12* (contrat 1.1.0, référentiel 1.1.0 ; `classement.py`,
+   `relecture.py`, `coeur.comparer` ; `check_carte` 73/0, `negatif_carte` 61/61). Précisé à la construction :
+   le classement est une **troisième lecture** distincte (modèle du classement, V4-Pro), les règles de la
+   question 1 dans sa consigne ; le code ne garde que la structure — une ligne au classement refusé reste **non
+   classée** et signalée, et une carte non entièrement classée n'est « la même » qu'aucune autre (G4) ; un segment
+   découpé par produit ET par client voit le classement de ses lignes propres refusé (G6), jamais tranché par le
+   code ; les débats (≤ `debats_max` = 3) sont proposés par la même lecture, cités par M3 ; le relecteur (V4-Pro)
+   ne reçoit que la carte et ses pièces, et sa mesure injecte les trois erreurs de G8 dans une copie (une
+   nature non injectable sur une carte est nommée : la mesure ne suffit pas alors).
 3. **Rangement en base** (migration 068), pas au chef de dossier, geste de validation, demande de documents à
    M2 (B6), écran avec surlignage et valeur de la source (K12/K14). Gratuit.
 4. **Passage réel** NVDA, RVMD (puis SpaceX) : crédit vérifié, deux passages, lecture **en texte** de chaque carte
