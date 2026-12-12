@@ -1013,6 +1013,14 @@ Une ligne par point traité, pour ne pas le re-diagnostiquer. Le détail vit à 
   revenus). Section §12 **conservée** : elle documente le repli et la trajectoire du blocage.
   Enseignement : re-tester le chemin nominal une fois par session avant de dérouler un repli.
 
+## `compose-deploy.sh` embarque le travail NON COMMITÉ d'une autre session (constaté le 2026-12-12)
+
+Le script commite les seuls fichiers passés en `-f`, mais l'image se construit depuis le RÉPERTOIRE DE TRAVAIL
+(`COPY . .`). Deux sessions sur le même projet : le déploiement NASDAQ de 13:20 a mis en production les lots 3a-3b
+de la carte (M6), non commités et explicitement « à ne pas déployer » — collectes réelles lancées sur trois dossiers.
+Piste : construire depuis un `git worktree` de HEAD (ou `git stash -u` des fichiers non passés en `-f`), ou refuser
+le déploiement si `git status` montre des fichiers modifiés hors `-f` dans le dossier du projet.
+
 ## Voir aussi
 
 - `DEPLOY.md` — protocole de déploiement nominal.
