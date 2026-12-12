@@ -19,10 +19,12 @@ _CLES_CLASSEMENT = ("modele", "temperature", "max_jetons", "debats_max", "consig
 _CLES_RELECTURE = ("modele", "temperature", "max_jetons", "rappel_min", "consigne")
 
 
-def genres_entiers(r: Mapping[str, Any]) -> tuple[str, ...]:
-    """Les genres de documents montrés en entier : ceux que la carte demande à la collecte (`dossier.demandes`,
-    seule liste — un genre demandé pour la carte est un genre qu'elle lit d'un bout à l'autre)."""
-    return tuple(dict.fromkeys(str(d["genre"]) for d in (r.get("dossier") or {}).get("demandes") or ()))
+def genres_entiers(r: Mapping[str, Any]) -> dict[str, str]:
+    """Les genres de documents montrés d'un bloc, et comment : ceux que la carte demande à la collecte
+    (`dossier.demandes`, seule liste), chacun avec sa `lecture` — « entier », ou « lignes_longues » (sans ses lignes
+    courtes : menus, listes de pays)."""
+    return {str(d["genre"]): str(d.get("lecture") or "entier")
+            for d in (r.get("dossier") or {}).get("demandes") or ()}
 
 
 def valider(r: Mapping[str, Any]) -> None:

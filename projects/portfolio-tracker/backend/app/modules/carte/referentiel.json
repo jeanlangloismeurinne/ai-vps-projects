@@ -1,5 +1,5 @@
 {
-  "version": "1.8.0",
+  "version": "1.9.0",
   "_note": "Paramètres de la carte des sources de profit (M6). Dossier : roadmap/V3/M6-carte-sources-profit.md. Le vocabulaire des expressions est celui des documents (anglais des dépôts) ; un kit de spécialité pourra en ajouter.",
   "_modele": "Arbitrage de l'utilisateur du 2026-12-12 (référentiel 1.2.0) : les trois lectures — relevé, classement, relecteur — tournent sur le meilleur DeepSeek Flash du catalogue DeepInfra (V4.1-Flash-1017, vérifié au catalogue le même jour), V4-Pro n'est plus utilisé, pour ménager le budget. L'indépendance du relecteur tient à ce qu'il voit (la carte et ses pièces seulement), pas à son modèle. Gardé par check_carte [G11].",
   "lecture": {
@@ -72,10 +72,14 @@
   "dossier": {
     "motif_min": 10,
     "debats_min": 1,
+    "_recherche_ciblee": "Lot 4 (2026-12-12, référentiel 1.9.0, arbitrage de l'utilisateur) : la demande « par_metier » devient une demande CIBLÉE par métier publié (membres des axes_des_metiers, au plus metiers_max ; un seul métier : la demande générique) ; après la première carte lue sous la méthode en vigueur, chaque nom publié non couvert devient une demande ciblée, une fois, au plus manques_max. « lecture » : entier (une présentation se lit d'un bout à l'autre) ou lignes_longues (une page de produits : ses menus et ses listes de pays sont des lignes courtes).",
+    "axes_des_metiers": ["secteurs", "activites"],
+    "metiers_max": 4,
+    "manques_max": 5,
     "demandes": [
-      {"genre": "presentation_aux_investisseurs", "depuis": "cloture",
+      {"genre": "presentation_aux_investisseurs", "depuis": "cloture", "lecture": "entier",
        "motif": "la présentation la plus récente énumère les métiers, les produits et les programmes que la société met en avant"},
-      {"genre": "liste_des_programmes_ou_produits", "depuis": "",
+      {"genre": "liste_des_programmes_ou_produits", "depuis": "", "lecture": "lignes_longues", "par_metier": true,
        "motif": "la liste des programmes ou des produits que la société publie : souvent la seule liste à jour"}
     ]
   }

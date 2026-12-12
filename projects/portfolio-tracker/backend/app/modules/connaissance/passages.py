@@ -137,13 +137,13 @@ async def candidats(depot: Any, *, emetteur: str, expressions: Sequence[str], le
 
 # ── Les documents montrés EN ENTIER (gratuit) ───────────────────────────────────────────────────────
 
-def _garder(lignes: Sequence[str], par_document: int, mots_min: int) -> tuple[str, bool]:
+def _garder(lignes: Sequence[str], par_document: int, mots_min: int, toujours: bool = False) -> tuple[str, bool]:
     """Le texte montré d'un document : entier s'il tient sous `par_document` caractères ; sinon, ses seules
     lignes d'au moins `mots_min` mots (un menu, une liste de pays, un en-tête de tableau sont des lignes courtes),
     coupé à la dernière ligne entière sous le plafond. Rend (texte, coupé ?). Une règle de FORME : aucun site
     n'est nommé."""
     texte = "\n".join(lignes)
-    if len(texte) <= par_document:
+    if len(texte) <= par_document and not toujours:
         return texte, False
     gardees, total = [], 0
     for l in lignes:
@@ -157,7 +157,7 @@ def _garder(lignes: Sequence[str], par_document: int, mots_min: int) -> tuple[st
 
 
 async def entiers(depot: Any, *, emetteur: str, genres: Sequence[str], lecture: Mapping[str, Any],
-                  exclues: frozenset[str] = frozenset()):
+                  exclues: frozenset[str] = frozenset(), lignes_longues: Sequence[str] = ()):
     """Les documents des `genres` donnés, montrés EN ENTIER (lecture courante de chacun), du plus récent au plus
     ancien, sous les plafonds de `lecture["documents_entiers"]` (`caracteres_par_document`, `mots_min_si_long`,
     `caracteres_max`). Rend (passages, omis) : un passage par document (même forme que `candidats`, `debut`=1,
@@ -176,7 +176,7 @@ async def entiers(depot: Any, *, emetteur: str, genres: Sequence[str], lecture: 
     total = 0
     for _, empreinte, l in docs:
         lignes = tuple(await C.lire_lignes(depot, empreinte, l["lecteur"]))
-        texte, coupe = _garder(lignes, par_document, mots_min)
+        texte, coupe = _garder(lignes, par_document, mots_min, toujours=l["genre"] in lignes_longues)
         if not texte.strip():
             omis.append((empreinte, l["adresse"], f"aucune ligne d'au moins {mots_min} mots dans un document de "
                                                    f"plus de {par_document} caractères"))

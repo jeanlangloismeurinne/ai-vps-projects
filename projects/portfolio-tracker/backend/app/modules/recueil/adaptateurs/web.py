@@ -40,7 +40,8 @@ class Web:
         if appel.moteur is None:
             return Trouvaille(raison="non_applicable", detail="aucun moteur de recherche n'est branché")
         regle = _ref()["genres"][appel.demande.genre]
-        requete = regle["requete"].format(raison_sociale=appel.fiche.raison_sociale)
+        requete = (regle["requete_sujet"].format(raison_sociale=appel.fiche.raison_sociale, sujet=appel.demande.sujet)
+                   if appel.demande.sujet else regle["requete"].format(raison_sociale=appel.fiche.raison_sociale))
         domaines = sorted({l.adresse.split("/", 1)[0] for l in appel.fiche.lieux})
         depense = Depense()
         resultats: list[Resultat] = []

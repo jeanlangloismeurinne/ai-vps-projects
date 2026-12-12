@@ -847,6 +847,88 @@ def main() -> int:
             and any("n'en est pas un" in m for _, m in rep.essais),
             "[B13] un contenu annoncé PDF qui n'en est pas un : illisible, nommé, jamais rangé", f"{rep}")
 
+    # [B14] la recherche CIBLÉE (contrat 1.1.0, M6 lot 4, 2026-12-12) : une demande porte un sujet ; sur le site, seuls
+    # les liens qui portent tous ses mots sont lus ; sur le web, la requête nomme le sujet ; la clé d'une demande sans
+    # sujet ne change pas ; un sujet sur un genre qui ne l'admet pas, ou trop long, est refusé.
+    def s_sujet(sujet):
+        async def f():
+            ed, rd = E.DepotMemoire(), R.DepotMemoire()
+            await fiches(ed)
+            p = {"https://ir.fictive-privee.example": html(
+                    '<a href="/products/zeta-lab/">Zeta Lab</a> <a href="/products/data-center/">Racks</a> '
+                    '<a href="/products/gaming/">Gaming</a> <a href="/products/command-center/">Command Center</a>'),
+                 "https://ir.fictive-privee.example/products/command-center/": html("Command center software."),
+                 "https://ir.fictive-privee.example/products/zeta-lab/": html("Zeta Lab products for laboratories."),
+                 "https://ir.fictive-privee.example/products/data-center/": html("Our data center racks and systems."),
+                 "https://ir.fictive-privee.example/products/gaming/": html("Gaming cards.")}
+            rep = await R.collecter(R.Demande("liste_des_programmes_ou_produits", "FICTIVE-PRIVEE", sujet=sujet),
+                                    depot=rd, emetteurs_depot=ed, outils=Outils(Transport(p)), le=JOUR)
+            return rep
+        return run(f())
+    rep_dc = s_sujet("Data Center")
+    b.check(rep_dc is not None and [d.provenance.adresse for d in rep_dc.documents]
+            == ["https://ir.fictive-privee.example/products/data-center/"],
+            "[B14] sur le site, une demande ciblée ne lit que les liens qui portent tous les mots du sujet",
+            f"{rep_dc and [d.provenance.adresse for d in rep_dc.documents]}")
+    rep_sans = s_sujet("")
+    b.check(rep_sans is not None and len(rep_sans.documents) == 2,  # le nombre du genre plafonne
+            "[B14] sans sujet, les mots du genre font foi (deux liens « products », le nombre du genre)",
+            f"{rep_sans and [d.provenance.adresse for d in rep_sans.documents]}")
+    from app.modules.recueil import coeur as RC
+    WEB = json.loads((MODULE / "adaptateurs" / "web.json").read_text(encoding="utf-8"))
+    req_sujet = WEB["genres"]["liste_des_programmes_ou_produits"]["requete_sujet"].format(
+        raison_sociale="Société Fictive Privée", sujet="Data Center")
+
+    async def s_web_sujet():
+        ed, rd = E.DepotMemoire(), R.DepotMemoire()
+        await fiches(ed)
+        m = Moteur({(req_sujet, False): [AD.Resultat("https://www.fictive-privee.example/dc.html", "dc", "2026-03-01")]})
+        p = {"https://www.fictive-privee.example/dc.html": html("Data center racks, our products.")}
+        rep = await R.collecter(R.Demande("liste_des_programmes_ou_produits", "FICTIVE-PRIVEE", sujet="Data Center"),
+                                depot=rd, emetteurs_depot=ed,
+                                outils=Outils(Transport(p), moteur=m), le=JOUR)
+        return rep, m.appels
+    rep_w, appels_w = run(s_web_sujet(), n=2)
+    b.check(any(r == req_sujet for r, _ in appels_w) and "Data Center" in req_sujet,
+            "[B14] sur le web, la requête d'une demande ciblée nomme son sujet", f"{appels_w}")
+    d0 = R.Demande("liste_des_programmes_ou_produits", "X")
+    b.check(d0.cle == "X|liste_des_programmes_ou_produits||" and
+            R.Demande("liste_des_programmes_ou_produits", "X", sujet="Data Center").cle.endswith("||Data Center"),
+            "[B14] la clé d'une demande sans sujet est celle d'avant ; le sujet la distingue", d0.cle)
+
+    def refusee(d):
+        try:
+            RC.valider(d)
+            return False
+        except R.DemandeRefusee:
+            return True
+    b.check(refusee(R.Demande("derniers_comptes_annuels", "X", sujet="Data Center")),
+            "[B14] un sujet sur un genre qui ne se cherche pas sur un sujet est refusé")
+    b.check(refusee(R.Demande("liste_des_programmes_ou_produits", "X", sujet="un deux trois quatre cinq six sept huit neuf"))
+            and refusee(R.Demande("liste_des_programmes_ou_produits", "X", sujet="2026")),
+            "[B14] un sujet trop long, ou sans lettre, est refusé")
+
+    # [B14] une réponse rangée sous le contrat 1.0.0 (avant le sujet) se relit ; une version inconnue est refusée.
+    async def s_versions(version):
+        ed, rd = E.DepotMemoire(), R.DepotMemoire()
+        await fiches(ed)
+        p = {"https://ir.fictive-privee.example": html('<a href="/products/a/">Products</a>'),
+             "https://ir.fictive-privee.example/products/a/": html("Our products.")}
+        await R.collecter(R.Demande("liste_des_programmes_ou_produits", "FICTIVE-PRIVEE"), depot=rd,
+                          emetteurs_depot=ed, outils=Outils(Transport(p)), le=JOUR)
+        for r in rd._reponses:
+            r["version_contrat"] = version
+            r["demande"].pop("sujet", None)
+        try:
+            rec = await R.lire_recueil(rd, "FICTIVE-PRIVEE")
+            return len(rec.reponses)
+        except ValueError as exc:
+            return str(exc)
+    v_anc, v_inc = run(s_versions("1.0.0")), run(s_versions("0.9.0"))
+    b.check(v_anc == 1 and isinstance(v_inc, str) and "0.9.0" in v_inc,
+            "[B14] une réponse rangée en 1.0.0 (sans sujet) se relit ; une version inconnue est refusée",
+            f"{v_anc} {v_inc}")
+
     verifier_detail(b)
     return b.summary()
 

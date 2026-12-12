@@ -1,6 +1,8 @@
 {
-  "version": "1.1.0",
+  "version": "1.2.0",
   "_lisez_moi": "Référentiel de l'adaptateur « site de l'émetteur » : quels liens d'une page de la société mènent à un genre de document. Les mots sont cherchés dans le texte et l'adresse des liens, sans casse. Un genre absent d'ici n'est pas cherché sur le site.",
+  "_sujet": "Une demande ciblée (sujet, contrat 1.1.0) retient les liens qui portent tous les mots du sujet d'au moins sujet_mot_min lettres, au lieu des mots du genre.",
+  "sujet_mot_min": 3,
   "lieux_parcourus": ["relations_investisseurs", "site"],
   "genres": {
     "derniers_comptes_annuels": {"mots": ["annual report", "rapport annuel", "document d'enregistrement universel", "universal registration document", "jahresbericht", "geschäftsbericht"], "nombre": 1},

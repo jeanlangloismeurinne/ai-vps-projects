@@ -107,6 +107,9 @@ class CollecteCarte(FDK.CollecteFiltres):
         return super().sait(genre) or genre in ("liste_des_programmes_ou_produits", "presentation_aux_investisseurs")
 
     async def chercher(self, appel):
+        if appel.demande.sujet:   # une demande ciblée (lot 4) : notée à part ; rien de publié sur ce sujet
+            self.sujets.append((appel.demande.genre, appel.demande.sujet))
+            return AD.Trouvaille(raison="rien_publie", detail=f"rien sur « {appel.demande.sujet} »")
         if appel.demande.genre == "liste_des_programmes_ou_produits" and not self.avec_lot3b:
             self.appels.append((appel.demande.genre, appel.demande.depuis))
             return AD.Trouvaille(raison="rien_publie", detail="aucune liste publiée")
@@ -147,6 +150,7 @@ class sans_demandes:
 def _collecte_carte(journal, avec_lot3b):
     c = CollecteCarte(journal)
     c.avec_lot3b = avec_lot3b
+    c.sujets = []
     return c
 
 
@@ -404,10 +408,10 @@ def _corps() -> None:
     # ── [Q] ce que la carte demande à la collecte (lot 3b) ─────────────────────────────────────────────
     ref = C.referentiel()
     refus = []
-    for mauvaise in ({"genre": "inconnu", "depuis": "", "motif": "m"},
-                     {"genre": "presentation_aux_investisseurs", "depuis": "", "motif": "m"},
-                     {"genre": "liste_des_programmes_ou_produits", "depuis": "cloture", "motif": "m"},
-                     {"genre": "liste_des_programmes_ou_produits", "depuis": "", "motif": " "}):
+    for mauvaise in ({"genre": "inconnu", "depuis": "", "motif": "m", "lecture": "entier"},
+                     {"genre": "presentation_aux_investisseurs", "depuis": "", "motif": "m", "lecture": "entier"},
+                     {"genre": "liste_des_programmes_ou_produits", "depuis": "cloture", "motif": "m", "lecture": "entier"},
+                     {"genre": "liste_des_programmes_ou_produits", "depuis": "", "motif": " ", "lecture": "entier"}):
         r2 = copy.deepcopy(ref)
         r2["dossier"]["demandes"] = [mauvaise]
         try:
@@ -431,6 +435,73 @@ def _corps() -> None:
     b.check([d.genre for d in C.demandes_du_dossier(CF.comptes())] == ["liste_des_programmes_ou_produits"],
             "[Q] sans clôture connue, rien n'est demandé « depuis » : la présentation n'est pas demandée",
             f"{C.demandes_du_dossier(CF.comptes())}")
+
+    # ── [M] la recherche ciblée (lot 4, référentiel 1.9.0) : une demande par métier publié, puis les manques ────────
+    from types import SimpleNamespace as NS
+
+    def comptes_seg(*axes_membres):
+        dec = [NS(axe=a, membres=tuple(ms)) for a, ms in axes_membres]
+        return NS(ventilation=NS(cellules=[], decoupages=dec))
+    deux = comptes_seg(("secteurs", ["Laboratoires", "Hôpitaux"]), ("geographie", ["France", "Japon"]))
+    b.check(CDOS.metiers(deux) == ("Laboratoires", "Hôpitaux"),
+            "[M] les métiers : les membres des axes de métier, jamais la géographie", f"{CDOS.metiers(deux)}")
+    b.check(CDOS.metiers(comptes_seg(("secteurs", ["Seul"]), ("geographie", ["France", "Japon"]))) == ()
+            and CDOS.metiers(comptes_seg(("secteurs", ["Alpha"]), ("activites", ["alpha"]))) == (),
+            "[M] un seul métier (ou deux fois le même nom) : la société n'a qu'un métier, rien de ciblé")
+    six = comptes_seg(("secteurs", [f"Métier {x}" for x in "ABCDEF"]))
+    b.check(len(CDOS.metiers(six)) == int(ref["dossier"]["metiers_max"]) and
+            CDOS.metiers(comptes_seg(("secteurs", ["A1", "2024", "Bêta"]))) == ("A1", "Bêta"),
+            "[M] au plus metiers_max métiers ; un nom sans lettre n'est pas un sujet", f"{CDOS.metiers(six)}")
+    anc_cl = CDOS.m4.cloture
+    CDOS.m4.cloture = lambda c: "2025-12-31"
+    try:
+        dd = CDOS.demandes_du_dossier(deux)
+        d1 = CDOS.demandes_du_dossier(comptes_seg(("secteurs", ["Seul"])))
+    finally:
+        CDOS.m4.cloture = anc_cl
+    b.check([(d.genre, d.depuis, d.sujet) for d in dd] ==
+            [("presentation_aux_investisseurs", "2025-12-31", ""), ("liste_des_programmes_ou_produits", "", "Laboratoires"),
+             ("liste_des_programmes_ou_produits", "", "Hôpitaux")] and all(d.motif for d in dd),
+            "[M] plusieurs métiers : la présentation telle quelle, la liste demandée par métier", f"{dd}")
+    b.check([(d.genre, d.sujet) for d in d1] == [("presentation_aux_investisseurs", ""),
+                                                ("liste_des_programmes_ou_produits", "")],
+            "[M] un seul métier : la demande générique", f"{d1}")
+    b.check([x.sujet for x in CDOS._collecte("X", dd)] == ["", "Laboratoires", "Hôpitaux"],
+            "[M] le sujet passe à la collecte")
+
+    def rangee(version, noms):
+        return NS(carte=NS(statut_lecture=C.LUE, version_referentiel=version,
+                           non_couverts=lambda: [NS(nom=n) for n in noms]))
+    v = str(ref["version"])
+    manques = CDOS.demandes_des_manques([rangee("0.0.1", ["Ancien"]), rangee(v, ["Gamma", "gamma", "2025", "Delta"]),
+                                        rangee(v, ["Epsilon"])])
+    b.check([d.sujet for d in manques] == ["Gamma", "Delta"]
+            and all(d.genre == "liste_des_programmes_ou_produits" and d.motif for d in manques),
+            "[M] les manques : lus sur la PREMIÈRE carte lue sous la méthode en vigueur (pas une ancienne, pas la "
+            "suivante), une fois chacun, un nom sans lettre écarté", f"{manques}")
+    beaucoup = CDOS.demandes_des_manques([rangee(v, [f"Nom {x}" for x in "ABCDEFGHIJ"])])
+    b.check(len(beaucoup) == int(ref["dossier"]["manques_max"]),
+            "[M] au plus manques_max demandes de manques", f"{len(beaucoup)}")
+    b.check(CDOS.demandes_des_manques([NS(carte=NS(statut_lecture=C.SANS_PASSAGE, version_referentiel=v,
+                                                     non_couverts=lambda: [NS(nom="Zeta")]))]) == (),
+            "[M] une carte sans lecture ne fait rien demander")
+    refus_m = []
+    for patch in (lambda r: r["dossier"]["demandes"][0].update(lecture="tout"),
+                  lambda r: r["dossier"]["demandes"][0].update(par_metier=True),
+                  lambda r: r["dossier"]["demandes"].append(dict(r["dossier"]["demandes"][1],
+                                                                 genre="presentation_aux_investisseurs")),
+                  lambda r: r["dossier"].update(metiers_max=0),
+                  lambda r: r["dossier"].update(axes_des_metiers="secteurs")):
+        r2 = copy.deepcopy(ref)
+        patch(r2)
+        try:
+            CDOS._demandes_du_referentiel(r2)
+            refus_m.append(None)
+        except C.ReferentielInvalide as exc:
+            refus_m.append(str(exc))
+    b.check(all(refus_m), "[M] refusés au référentiel : une lecture inconnue, « par métier » sur un genre qui ne se "
+                          "cherche pas sur un sujet, un second genre par métier, metiers_max nul, axes hors liste",
+            f"{refus_m}")
 
     async def s_attend():
         kd = await CF.depot_fictif()
@@ -531,6 +602,8 @@ def _corps() -> None:
         declarees = await monde.cartes.declarees(DOSSIER)
         lot3b = {"collecte": [a for a in monde.outils.adaptateurs[0].appels if a[0] in (
                      "liste_des_programmes_ou_produits", "presentation_aux_investisseurs")],
+                 "sujets": list(monde.outils.adaptateurs[0].sujets),
+                 "manques": [e.nom for e in c.carte.non_couverts()] if c else None,
                  "lectures": [l for l in (await K.lire_connaissance(monde.connaissance, recueil_depot=monde.recueil,
                                                                     emetteurs_depot=monde.emetteurs,
                                                                     emetteur=DOSSIER)).lectures
@@ -573,6 +646,11 @@ def _corps() -> None:
                 and len(lot3b["collecte"]) == 2,
                 "[Q] bout en bout : la carte demande ses documents une fois chacun, la présentation depuis la clôture",
                 f"{lot3b['collecte']}")
+        man = lot3b["manques"]
+        b.check(man and sorted(x for _, x in lot3b["sujets"]) == sorted(set(man))
+                and all(g == "liste_des_programmes_ou_produits" for g, _ in lot3b["sujets"]),
+                "[M] bout en bout : chaque nom publié que la première carte ne couvre pas est demandé une fois, en "
+                "recherche ciblée, dans le pas même où la carte a été relevée", f"{lot3b['sujets']} {man}")
         lus = lot3b["lectures"]
         b.check(len(lus) == 2 and all(l.statut == K.LUE and l.pages == ((1, 1),) for l in lus),
                 "[Q] bout en bout : le PDF des programmes est collecté brut et mis en lecture (M3, page gardée)",

@@ -7,6 +7,8 @@ document sont dans `site.json`. Une page ne dit pas toujours sa date : elle rest
 """
 from __future__ import annotations
 
+import re
+
 from typing import Any, Mapping
 
 from ..contrat import Provenance
@@ -22,6 +24,11 @@ def _ref() -> Mapping[str, Any]:
 def _url(adresse: str) -> str:
     return adresse if "//" in adresse else "https://" + adresse
 
+
+
+def _plat(texte: str) -> str:
+    """Texte et adresse d'un lien, sans casse, les séparateurs d'adresse en espaces (« data-center » → « data center »)."""
+    return " ".join(re.findall(r"\w+", texte.casefold().replace("_", " ")))
 
 class SiteEmetteur:
     nom = "site_emetteur"
@@ -62,6 +69,9 @@ class SiteEmetteur:
         if not lieux:
             return Trouvaille(raison="non_applicable", detail="aucun lieu de publication sur la fiche")
         mots = [m.casefold() for m in regle["mots"]]
+        # Une demande CIBLÉE (sujet) : un lien retenu porte tous les mots du sujet (texte ou adresse), sans casse ;
+        # « Data Center » retient /data-center/, pas une autre page produit du site.
+        sujet = [m for m in re.findall(r"\w+", appel.demande.sujet.casefold()) if len(m) >= _ref()["sujet_mot_min"]]
         for lieu in lieux:
             url = _url(lieu.adresse)
             lu = await lire_avec_reprise(appel.transport, url)
@@ -70,7 +80,9 @@ class SiteEmetteur:
                 continue
             vus = liens(lu.contenu, url)
             t.rencontrees.extend(a for a, _ in vus)
-            retenus = [a for a, texte in vus if any(m in (texte + " " + a).casefold() for m in mots)]
+            retenus = [a for a, texte in vus
+                       if (all(m in _plat(texte + " " + a) for m in sujet) if sujet
+                           else any(m in (texte + " " + a).casefold() for m in mots))]
             for a in retenus:
                 if sum(1 for x in t.trouves) >= regle["nombre"]:
                     break

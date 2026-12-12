@@ -36,7 +36,10 @@ from app.modules.chef_de_dossier.contrat import (
     Resultat,
 )
 
-VERSION_CONTRAT = "1.0.0"
+VERSION_CONTRAT = "1.1.0"   # 1.1.0 (2026-12-12) : `Demande.sujet`, la recherche ciblée (M6 lot 4)
+# Les versions d'une réponse rangée que ce contrat relit : 1.1.0 n'a fait qu'AJOUTER un champ facultatif (le sujet,
+# vide par défaut) ; une réponse 1.0.0 se relit telle quelle. Une version absente d'ici est refusée.
+VERSIONS_LUES = ("1.0.0", "1.1.0")
 NOM_DU_MODULE = "recueil"
 
 # Qui signe ce que la collecte écrit chez M1 : la révision d'identité tirée d'un registre (#147).
@@ -59,15 +62,19 @@ class DemandeRefusee(ValueError):
 class Demande:
     """Ce qu'un module demande : un GENRE de document (au référentiel du module), pour un émetteur
     (identifiant maison), depuis une date pour les genres qui s'étendent dans le temps, ou à une
-    adresse pour une page précise."""
+    adresse pour une page précise. `sujet` (contrat 1.1.0) : ce que le document doit traiter, en
+    quelques mots (« Data Center », un nom de produit) — une recherche CIBLÉE, pour les seuls genres
+    qui l'admettent ; vide : le genre seul."""
     genre: str
     emetteur: str
     depuis: str = ""
     adresse: str = ""
+    sujet: str = ""
 
     @property
     def cle(self) -> str:
-        return f"{self.emetteur}|{self.genre}|{self.depuis}|{self.adresse}"
+        base = f"{self.emetteur}|{self.genre}|{self.depuis}|{self.adresse}"
+        return f"{base}|{self.sujet}" if self.sujet else base   # sans sujet : la clé d'avant 1.1.0
 
 
 @dataclass(frozen=True)
@@ -314,6 +321,12 @@ async def evaluer_les_sources_rencontrees(*, depot: Depot, emetteurs_depot: Any,
                                                        evaluateur=evaluateur, le=le, emetteur=emetteur)
 
 
+def sujet_mots_max() -> int:
+    """Le nombre de mots au plus d'un sujet de recherche (contrat 1.1.0) : un module qui forme des sujets le lit ici."""
+    from .coeur import referentiel
+    return int(referentiel()["sujet_mots_max"])
+
+
 def genres() -> dict[str, dict[str, Any]]:
     """Le vocabulaire des demandes : chaque genre de document, son libellé, son étendue (« dernier »,
     « depuis » une date, « adresse ») et la nature d'information que M1 qualifie pour lui. C'est le
@@ -442,8 +455,8 @@ def modele_reel(outils: OutilsReels, *, clef_modele: str) -> Any:
 
 
 __all__ = [
-    "pas_evaluation", "OutilsReels", "outils_reels", "evaluateur_reel", "modele_reel", "genres",
-    "VERSION_CONTRAT", "Demande", "Provenance", "Qualification", "Document", "Indisponibilite",
+    "pas_evaluation", "sujet_mots_max", "OutilsReels", "outils_reels", "evaluateur_reel", "modele_reel", "genres",
+    "VERSION_CONTRAT", "VERSIONS_LUES", "Demande", "Provenance", "Qualification", "Document", "Indisponibilite",
     "Reponse", "Recueil", "Depot", "DepotMemoire", "depot_base", "lire_recueil", "lire_contenu", "collecter",
     "traiter_les_travaux", "evaluer_les_sources_rencontrees", "vue_ecran", "pas_collecte", "Envoi",
     "VueTravaux", "vue_travaux", "ranger_envoi", "DemandeRefusee", "Contexte", "Resultat", "FAIT",

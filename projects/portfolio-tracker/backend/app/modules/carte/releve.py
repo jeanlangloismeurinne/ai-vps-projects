@@ -239,10 +239,12 @@ async def montres(depot: Any, *, emetteur: str, comptes: Any, fiche: Any, r: Map
         non_admis = await K.documents_non_admis(depot, emetteur=emetteur, fiche=fiche)
         exclues = frozenset(e for e, _, _ in non_admis)
         signaux += [f"document non montré, source non admise : {a} ({m})" for _, a, m in non_admis]
-    entiers, omis = await K.documents_en_entier(depot, emetteur=emetteur, genres=coeur.genres_entiers(r),
-                                                lecture=lecture, exclues=exclues)
+    modes = coeur.genres_entiers(r)
+    entiers, omis = await K.documents_en_entier(depot, emetteur=emetteur, genres=tuple(modes), lecture=lecture,
+                                                exclues=exclues,
+                                                lignes_longues=tuple(g for g, m in modes.items() if m == "lignes_longues"))
     signaux += [f"document demandé non montré : {a} ({m})" for _, a, m in omis]
-    signaux += [f"document montré sans ses lignes courtes (trop long) : {p['adresse']}" for p in entiers if p["coupe"]]
+    signaux += [f"document montré sans ses lignes courtes : {p['adresse']}" for p in entiers if p["coupe"]]
     expressions = list(lecture["expressions"]) + [s.nom for s in coeur.segments_publies(comptes)]
     trouves, documents = await K.passages_en_contexte(
         depot, emetteur=emetteur, expressions=expressions, lecture=lecture,

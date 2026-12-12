@@ -19,6 +19,7 @@ WEB="app/modules/recueil/adaptateurs/web.py"
 AD="app/modules/recueil/adaptateurs/__init__.py"
 REF="app/modules/recueil/referentiel.json"
 EM="app/modules/emetteurs/regles.py"
+K="app/modules/recueil/contrat.py"
 
 mutations=(
 # [B0] le cœur ouvre lui-même une connexion.
@@ -128,6 +129,17 @@ mutations=(
 "$SEC¦        if not t.trouves:¦        if False:¦[B12] aucun dépôt choisi n'a de données détaillées"
 # l'index en erreur passe pour un dépôt sans données.
 "$SEC¦            return Trouvaille(raison=\"injoignable\", detail=f\"index du dépôt {acc} : réponse {lu.statut}\")¦            return Trouvaille()¦[B12] l'index injoignable deux fois"
+# [B14] (contrat 1.1.0) la recherche ciblée.
+"$SITE¦                       if (all(m in _plat(texte + \" \" + a) for m in sujet) if sujet¦                       if (any(m in _plat(texte + \" \" + a) for m in sujet) if False¦[B14] sur le site, une demande ciblée"
+"$SITE¦                       if (all(m in _plat(texte + \" \" + a) for m in sujet) if sujet¦                       if (any(m in _plat(texte + \" \" + a) for m in sujet) if sujet¦[B14] sur le site, une demande ciblée"
+"$WEB¦                   if appel.demande.sujet else regle[\"requete\"]¦                   if False else regle[\"requete\"]¦[B14] sur le web, la requête"
+"$K¦        return f\"{base}|{self.sujet}\" if self.sujet else base¦        return f\"{base}|{self.sujet}\"¦[B14] la clé d'une demande sans sujet"
+"$K¦        return f\"{base}|{self.sujet}\" if self.sujet else base¦        return base¦[B14] la clé d'une demande sans sujet"
+"$C¦        if not genre.get(\"sujet\"):¦        if False:¦[B14] un sujet sur un genre"
+"$C¦                or not any(c.isalpha() for c in demande.sujet):¦                or False:¦[B14] un sujet trop long, ou sans lettre"
+"$C¦        if demande.sujet != demande.sujet.strip() or not mots or len(mots) > int(referentiel()[\"sujet_mots_max\"]) \\¦        if demande.sujet != demande.sujet.strip() or not mots \\¦[B14] un sujet trop long, ou sans lettre"
+"$K¦VERSIONS_LUES = (\"1.0.0\", \"1.1.0\")¦VERSIONS_LUES = (\"1.1.0\",)¦[B14] une réponse rangée en 1.0.0"
+"$C¦        if r.get(\"version_contrat\") not in VERSIONS_LUES:¦        if False:¦[B14] une réponse rangée en 1.0.0"
 )
 source "$(dirname "$0")/_negatif.sh"
 run_mutations

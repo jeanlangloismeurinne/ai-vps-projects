@@ -78,6 +78,23 @@ mutations=(
 "$D¦            if s.actes:¦            if False:¦[Q] une demande qui attend votre acte"
 "$D¦        restes += [f\"{_dit(d)} : rien n'a répondu ({pourquoi})\" for d, pourquoi in indisponibles]¦        pass¦[Q] la carte relevée, un document demandé introuvable"
 "$TE¦        R.pas_evaluation(noms[\"evaluation\"], dossier, vue_recueil, envoi, apres=(noms[\"collecte\"], noms[\"carte\"])),¦        R.pas_evaluation(noms[\"evaluation\"], dossier, vue_recueil, envoi, apres=(noms[\"collecte\"],)),¦[Q] bout en bout (G11) : son jugement est déclaré"
+# [M] (lot 4) la recherche ciblée.
+"$D¦        if s.axe in axes and f and f not in vus and _sujet_valable(s.nom):¦        if f and f not in vus and _sujet_valable(s.nom):¦[M] les métiers : les membres des axes de métier"
+"$D¦    return tuple(rendus[: int(r[\"dossier\"][\"metiers_max\"])]) if len(rendus) >= 2 else ()¦    return tuple(rendus[: int(r[\"dossier\"][\"metiers_max\"])])¦[M] un seul métier (ou deux fois"
+"$D¦    return tuple(rendus[: int(r[\"dossier\"][\"metiers_max\"])]) if len(rendus) >= 2 else ()¦    return tuple(rendus) if len(rendus) >= 2 else ()¦[M] au plus metiers_max"
+"$D¦        if s.axe in axes and f and f not in vus and _sujet_valable(s.nom):¦        if s.axe in axes and f and f not in vus:¦[M] au plus metiers_max métiers ; un nom sans lettre"
+"$D¦        sujets = metiers(comptes, ref) if x.get(\"par_metier\") else ()¦        sujets = ()¦[M] plusieurs métiers : la présentation telle quelle"
+"$D¦    return [R.Demande(genre=d.genre, emetteur=emetteur, depuis=d.depuis, sujet=d.sujet) for d in demandes]¦    return [R.Demande(genre=d.genre, emetteur=emetteur, depuis=d.depuis) for d in demandes]¦[M] le sujet passe à la collecte"
+"$D¦    premiere = next((x for x in rangees if x.carte.statut_lecture == C.LUE¦    premiere = next((x for x in reversed(list(rangees)) if x.carte.statut_lecture == C.LUE¦[M] les manques : lus sur la PREMIÈRE carte"
+"$D¦                     and x.carte.version_referentiel == str(r[\"version\"])), None)¦                     ), None)¦[M] les manques : lus sur la PREMIÈRE carte"
+"$D¦        if f in vus or not _sujet_valable(e.nom):¦        if not _sujet_valable(e.nom):¦[M] les manques : lus sur la PREMIÈRE carte"
+"$D¦    return tuple(rendus[: int(r[\"dossier\"][\"manques_max\"])])¦    return tuple(rendus)¦[M] au plus manques_max"
+"$D¦    premiere = next((x for x in rangees if x.carte.statut_lecture == C.LUE¦    premiere = next((x for x in rangees if True¦[M] une carte sans lecture"
+"$D¦        if x.get(\"lecture\") not in LECTURES:¦        if False:¦[M] refusés au référentiel"
+"$D¦        if x.get(\"par_metier\") and not g.get(\"sujet\"):¦        if False:¦[M] refusés au référentiel"
+"$D¦    if rendues and (not isinstance(d.get(\"axes_des_metiers\"), list) or int(d.get(\"metiers_max\", 0)) < 1¦    if rendues and (False¦[M] refusés au référentiel"
+"$D¦                demandes = toutes_les_demandes(comptes, rangees)   # avec les manques de cette carte¦                pass¦[M] bout en bout : chaque nom publié"
+"$D¦    return demandes + tuple(d for d in demandes_des_manques(rangees, ref) if (d.genre, d.depuis, d.sujet) not in deja)¦    return demandes¦[M] bout en bout : chaque nom publié"
 )
 source "$(dirname "$0")/_negatif.sh"
 run_mutations

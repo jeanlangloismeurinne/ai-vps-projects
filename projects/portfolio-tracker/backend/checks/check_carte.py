@@ -526,6 +526,19 @@ m_sd = Simule()
 (c_sd, _), _ = run(relever_l4(m_sd, r=r_sans))
 check(bool(m_sd.appels) and PRESENTATION[2] not in m_sd.appels[0][2],
       "[L4] sans demande de la carte, aucun document n'est lu en entier (la règle simple)")
+m_ll = Simule()
+(c_ll, _), _ = run(relever_l4(m_ll, r=ref_l4(caracteres_par_document=20000, caracteres_max=40000)))
+msg_ll = m_ll.appels[0][2] if m_ll.appels else ""
+check(PAGE[-1] in msg_ll and "Careers" not in msg_ll and PRESENTATION[0] in msg_ll,
+      "[L4] une page de produits (lecture « lignes_longues ») perd ses lignes courtes même courte ; la présentation "
+      "(« entier ») garde les siennes", msg_ll[:400])
+r_ent = ref_l4(caracteres_par_document=20000, caracteres_max=40000)
+for x in r_ent["dossier"]["demandes"]:
+    x["lecture"] = "entier"
+m_ent = Simule()
+run(relever_l4(m_ent, r=r_ent))
+check(bool(m_ent.appels) and "Careers" in m_ent.appels[0][2],
+      "[L4] la même page en lecture « entier » est montrée avec ses menus (le mode vient du référentiel)")
 
 
 async def _cles():

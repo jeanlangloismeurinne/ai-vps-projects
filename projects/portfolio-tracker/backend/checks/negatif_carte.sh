@@ -137,7 +137,7 @@ mutations=(
 "$C¦    if not 0.0 < float(r[\"relecture\"][\"rappel_min\"]) <= 1.0:¦    if False:¦[R] paramètres refusés : seuil du relecteur nul"
 "$C¦        if not isinstance(bloc, Mapping):¦        if bloc is None and False:¦[R] paramètres refusés : section du relecteur absente"
 # [L4] (lot 4) les documents demandés ne sont plus lus en entier.
-"$R¦genres=coeur.genres_entiers(r),¦genres=(),¦[L4] la présentation demandée est montrée en entier"
+"$R¦genres=tuple(modes), lecture=lecture,¦genres=(), lecture=lecture,¦[L4] la présentation demandée est montrée en entier"
 "$R¦list(entiers) + list(trouves)¦list(trouves) + list(entiers)¦[L4] les documents demandés passent avant"
 "$KP¦        if len(_mots(l)) < mots_min:¦        if False:¦[L4] une page trop longue ne garde que"
 "$R¦for p in entiers if p[\"coupe\"]]¦for p in entiers if False]¦[L4] la page coupée est signalée"
@@ -149,8 +149,8 @@ mutations=(
 "$KP¦        if total + len(texte) > plafond:¦        if False:¦[L4] au-delà du plafond"
 "$R¦non montré : {a} ({m})\" for _, a, m in omis]¦non montré : {a} ({m})\" for _, a, m in ()]¦[L4] au-delà du plafond"
 "$D¦\"ecartes\": ecartes,¦\"ecartes\": None,¦[L4] une source admise après coup"
-"$D¦    methode[\"genres_entiers\"] = list(coeur.genres_entiers(r))¦    pass¦[L4] les genres lus en entier entrent"
-"$C¦    return tuple(dict.fromkeys(str(d[\"genre\"]) for d in (r.get(\"dossier\") or {}).get(\"demandes\") or ()))¦    return (\"presentation_aux_investisseurs\", \"liste_des_programmes_ou_produits\")¦[L4] sans demande de la carte"
+"$D¦    methode[\"genres_entiers\"] = coeur.genres_entiers(r)¦    pass¦[L4] les genres lus en entier entrent"
+"$C¦            for d in (r.get(\"dossier\") or {}).get(\"demandes\") or ()}¦            for d in _charge()[\"dossier\"][\"demandes\"]}¦[L4] sans demande de la carte"
 "$C¦    if not isinstance(de, Mapping) or any(¦    if de is None and False and any(¦[R] paramètres refusés : documents entiers sans plafonds"
 "$C¦    if int(de[\"caracteres_max\"]) < int(de[\"caracteres_par_document\"]):¦    if False:¦[R] paramètres refusés : plafond d'ensemble"
 # [L4] (référentiel 1.7.0) les noms d'un même élément.
@@ -165,6 +165,12 @@ mutations=(
 "$KP¦            tour.append(((rangs[cle[0]], cle[0]), p))¦            tour.append(((cle[0], rangs[cle[0]]), p))¦[L4] au tour par expression"
 "$KP¦    if lecture.get(\"tour_par_expression\"):¦    if True:¦[L4] sans tour (M5)"
 "$J¦    \"tour_par_expression\": true,¦    \"tour_par_expression\": false,¦[L4] la carte lit au tour"
+# [L4] (lot 4) le mode de lecture d'un document demandé.
+"$KP¦        texte, coupe = _garder(lignes, par_document, mots_min, toujours=l[\"genre\"] in lignes_longues)¦        texte, coupe = _garder(lignes, par_document, mots_min)¦[L4] une page de produits (lecture « lignes_longues »)"
+"$KP¦    if len(texte) <= par_document and not toujours:¦    if len(texte) <= par_document:¦[L4] une page de produits (lecture « lignes_longues »)"
+"$C¦    return {str(d[\"genre\"]): str(d.get(\"lecture\") or \"entier\")¦    return {str(d[\"genre\"]): \"lignes_longues\"¦[L4] une page de produits (lecture « lignes_longues »)"
+"$C¦    return {str(d[\"genre\"]): str(d.get(\"lecture\") or \"entier\")¦    return {str(d[\"genre\"]): \"entier\"¦[L4] une page de produits (lecture « lignes_longues »)"
+"$R¦                                                lignes_longues=tuple(g for g, m in modes.items() if m == \"lignes_longues\"))¦                                                lignes_longues=tuple(modes))¦[L4] une page de produits (lecture « lignes_longues »)"
 )
 HOTE_SI_SANS_CONTENEUR=0
 source "$(dirname "$0")/_negatif.sh"

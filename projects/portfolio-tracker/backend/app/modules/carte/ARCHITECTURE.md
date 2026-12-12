@@ -82,6 +82,26 @@ Dossier d'ouverture, tri, arbitrages et acceptation (G1-G14) : `roadmap/V3/M6-ca
   genres lus en entier.
 - Gardé par `check_carte` [L4] et ses mutations dans `negatif_carte.sh`.
 
+## La recherche ciblée (lot 4, 2026-12-12 ; contrat 1.6.0, référentiel 1.9.0 ; M2 contrat 1.1.0)
+
+*Ce que ferait un vrai fonds* : l'analyste ne demande pas « une liste de produits » au hasard ; il cherche les produits
+de chaque métier que la société publie, puis va chercher ce qu'il n'a pas su placer.
+
+- Chaque demande du référentiel dit comment son document est montré (`lecture`) : `entier` (la présentation),
+  `lignes_longues` (une page de produits ne garde JAMAIS ses lignes courtes, quelle que soit sa taille : menus,
+  listes de pays). Mesuré sur NVDA : les pages DSX et IGX, lues en entier, fournissaient 20 lignes sur 39.
+- La demande `par_metier` (un seul genre, qui doit admettre un sujet au référentiel de M2) devient une demande
+  CIBLÉE par métier publié (`dossier.metiers` : membres des axes `axes_des_metiers` de M4, noms distincts, au plus
+  `metiers_max`) ; avec moins de deux métiers (une biotech), la demande générique reste. NVDA : quatre (deux axes
+  publiés) ; RVMD, SpaceX : la demande générique.
+- Après le relevé, chaque nom publié NON COUVERT de la PREMIÈRE carte lue sous la version de la méthode en vigueur
+  devient une demande ciblée (`demandes_des_manques`, au plus `manques_max`), lancée dans le même pas. Lire les manques
+  sur la première carte et non la dernière fait qu'un manque n'est demandé qu'UNE fois : le relevé suivant (ses
+  documents arrivés, la clé change) ne rajoute rien.
+- M2 (`Demande.sujet`, contrat 1.1.0) : sur le site, seuls les liens qui portent TOUS les mots du sujet sont lus ; sur
+  le web, la requête `requete_sujet` nomme le sujet ; la clé d'une demande sans sujet est inchangée.
+- Gardé par `check_carte_dossier` [M], `check_carte` [L4], `check_recueil` [B14] et leurs mutations.
+
 ## Ce qui n'existe PAS encore
 
 - **Lot 3c** : l'écran (carte, relecture, débats, validation ; lignes surlignées dans le document, valeur de la

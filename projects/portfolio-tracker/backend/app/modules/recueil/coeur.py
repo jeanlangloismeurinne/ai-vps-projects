@@ -39,6 +39,7 @@ from .contrat import (
     ESSAIS_PAR_DEMANDE,
     REPONDUE,
     VERSION_CONTRAT,
+    VERSIONS_LUES,
     Demande,
     DemandeRefusee,
     Depot,
@@ -113,6 +114,14 @@ def valider(demande: Demande) -> Mapping[str, Any]:
         _date(demande.depuis, "depuis")
     if genre["etendue"] == "adresse" and not demande.adresse.strip():
         raise DemandeRefusee(f"le genre « {demande.genre} » se demande à une adresse")
+    if demande.sujet:
+        if not genre.get("sujet"):
+            raise DemandeRefusee(f"le genre « {demande.genre} » ne se cherche pas sur un sujet")
+        mots = demande.sujet.split()
+        if demande.sujet != demande.sujet.strip() or not mots or len(mots) > int(referentiel()["sujet_mots_max"]) \
+                or not any(c.isalpha() for c in demande.sujet):
+            raise DemandeRefusee(f"un sujet de recherche est un nom court (au plus {referentiel()['sujet_mots_max']} "
+                                 f"mots, avec une lettre) ; reçu {demande.sujet!r}")
     return genre
 
 
@@ -319,8 +328,8 @@ async def lire_recueil(depot: Depot, emetteur: str) -> Recueil:
     dernieres: dict[str, Mapping[str, Any]] = {}
     depense = Depense()
     for r in await depot.reponses(emetteur):
-        if r.get("version_contrat") != VERSION_CONTRAT:
-            raise ValueError(f"réponse en version {r.get('version_contrat')!r}, attendu {VERSION_CONTRAT!r}")
+        if r.get("version_contrat") not in VERSIONS_LUES:
+            raise ValueError(f"réponse en version {r.get('version_contrat')!r}, lues : {', '.join(VERSIONS_LUES)}")
         dernieres[Demande(**r["demande"]).cle] = r
         depense = depense.plus(Depense(**r["depense"]))
     for s in await depot.sources_rencontrees():

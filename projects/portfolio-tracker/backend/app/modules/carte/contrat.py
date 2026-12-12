@@ -27,7 +27,7 @@ from typing import Any, Mapping, Protocol, Sequence
 from app.modules.chef_de_dossier.contrat import Depense
 from app.modules.comptes import contrat as m4
 
-VERSION_CONTRAT = "1.5.0"
+VERSION_CONTRAT = "1.6.0"
 NOM_DU_MODULE = "carte"
 
 # Le statut d'un élément (fermé ; arbitrage du 2026-12-12, question 1 → a).
@@ -372,6 +372,7 @@ class DemandeDeLaCarte:
     genre: str
     depuis: str
     motif: str
+    sujet: str = ""    # contrat 1.6.0 (lot 4) : la recherche ciblée — un métier publié, ou un nom non couvert
 
 
 @dataclass(frozen=True)

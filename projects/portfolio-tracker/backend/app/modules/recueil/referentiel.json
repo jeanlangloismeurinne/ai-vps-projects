@@ -1,5 +1,5 @@
 {
-  "version": "1.3.0",
+  "version": "1.4.0",
   "genres": {
     "derniers_comptes_annuels": {
       "libelle": "Les derniers comptes annuels audités publiés par la société.",
@@ -44,7 +44,8 @@
     "liste_des_programmes_ou_produits": {
       "libelle": "La liste que la société publie de ses programmes en développement ou de ses produits (tableau des programmes, gamme), la plus récente : ce qu'on demande pour dresser la carte des sources de profit (M6).",
       "nature": "interpretation",
-      "etendue": "dernier"
+      "etendue": "dernier",
+      "sujet": true
     },
     "page_web": {
       "libelle": "Une page précise, à l'adresse donnée par la demande.",
@@ -52,6 +53,8 @@
       "etendue": "adresse"
     }
   },
+  "_sujet": "Contrat 1.1.0 (M6 lot 4, 2026-12-12) : un genre marqué « sujet » se cherche aussi sur un sujet donné par la demande (un métier, un nom de produit) — la recherche ciblée : la carte demande les produits d'un métier publié, ou un nom qu'elle n'a pas su couvrir.",
+  "sujet_mots_max": 8,
   "familles_dans_l_ordre": ["registre", "site", "web"],
   "raisons": {
     "fiche_absente": "Aucune fiche n'est établie pour cet émetteur : la collecte ne sait ni qui il est ni où il publie.",

@@ -29,6 +29,7 @@ from . import serialisation as S
 # numéro de version (le contenu de la méthode est dans la clé ; un numéro seul ne relit rien).
 _SECTIONS_SANS_EFFET = ("dossier", "ecran", "version")
 DEPUIS_LA_CLOTURE = "cloture"
+LECTURES = ("entier", "lignes_longues")   # comment un document demandé est montré au modèle (lot 4)
 
 
 def _demandes_du_referentiel(ref: Mapping[str, Any] | None = None) -> list[Mapping[str, Any]]:
@@ -46,23 +47,94 @@ def _demandes_du_referentiel(ref: Mapping[str, Any] | None = None) -> list[Mappi
                                         f"« depuis » ne va pas ({x})")
         if not str(x.get("motif", "")).strip():
             raise C.ReferentielInvalide(f"demande de la carte : motif absent ({x})")
+        if x.get("lecture") not in LECTURES:
+            raise C.ReferentielInvalide(f"demande de la carte : « lecture » vaut l'un de {LECTURES} ({x})")
+        if x.get("par_metier") and not g.get("sujet"):
+            raise C.ReferentielInvalide(f"demande de la carte : le genre {x['genre']!r} ne se cherche pas sur un "
+                                        f"sujet, il ne se demande pas par métier ({x})")
     if len({x["genre"] for x in rendues}) != len(rendues):
         raise C.ReferentielInvalide("demande de la carte : un genre demandé deux fois")
+    d = r["dossier"]
+    if rendues and (not isinstance(d.get("axes_des_metiers"), list) or int(d.get("metiers_max", 0)) < 1
+                    or int(d.get("manques_max", -1)) < 0):
+        raise C.ReferentielInvalide("dossier : axes_des_metiers (liste), metiers_max (au moins 1), manques_max")
+    # Un seul genre demandé par métier : seul un genre « sujet » l'admet, et un genre ne se demande qu'une fois.
     return list(rendues)
 
 
+def _sujet_valable(nom: str) -> bool:
+    """Un nom qui peut servir de sujet à la collecte (contrat de M2 1.1.0 : court, avec une lettre)."""
+    mots = nom.split()
+    return bool(mots) and len(mots) <= R.sujet_mots_max() and any(c.isalpha() for c in nom)
+
+
+def metiers(comptes: Any, ref: Mapping[str, Any] | None = None) -> tuple[str, ...]:
+    """Les métiers que la société publie : les membres des axes de `dossier.axes_des_metiers` (pas la géographie),
+    noms distincts (forme comparable), au plus `metiers_max`. Moins de deux : la société n'a qu'un métier."""
+    from . import coeur
+    r = ref if ref is not None else C.referentiel()
+    axes = set(r["dossier"].get("axes_des_metiers") or ())
+    vus, rendus = set(), []
+    for s in C.segments_publies(comptes):
+        f = coeur.forme(s.nom)
+        if s.axe in axes and f and f not in vus and _sujet_valable(s.nom):
+            vus.add(f)
+            rendus.append(s.nom)
+    return tuple(rendus[: int(r["dossier"]["metiers_max"])]) if len(rendus) >= 2 else ()
+
+
 def demandes_du_dossier(comptes: Any, ref: Mapping[str, Any] | None = None) -> tuple[C.DemandeDeLaCarte, ...]:
+    """Ce que la carte demande avant son relevé : chaque demande du référentiel ; celle « par métier » devient une
+    demande CIBLÉE par métier publié (« les produits du métier X »), ou reste générique si la société n'a qu'un
+    métier."""
     cloture = m4.cloture(comptes)
     rendues = []
     for x in _demandes_du_referentiel(ref):
         if x["depuis"] == DEPUIS_LA_CLOTURE and not cloture:
             continue          # sans clôture connue, rien à demander « depuis » : la carte se relève sans
-        rendues.append(C.DemandeDeLaCarte(genre=x["genre"], depuis=cloture if x["depuis"] else "", motif=x["motif"]))
+        depuis = cloture if x["depuis"] else ""
+        sujets = metiers(comptes, ref) if x.get("par_metier") else ()
+        if sujets:
+            rendues += [C.DemandeDeLaCarte(genre=x["genre"], depuis=depuis, sujet=m,
+                                           motif=f"les produits ou programmes du métier publié « {m} »") for m in sujets]
+        else:
+            rendues.append(C.DemandeDeLaCarte(genre=x["genre"], depuis=depuis, motif=x["motif"]))
     return tuple(rendues)
 
 
+def demandes_des_manques(rangees: Sequence[C.CarteRangee], ref: Mapping[str, Any] | None = None
+                         ) -> tuple[C.DemandeDeLaCarte, ...]:
+    """Après un relevé, ce que la carte n'a pas su couvrir devient une demande ciblée — une fois : les manques se
+    lisent sur la PREMIÈRE carte lue sous la méthode en vigueur (pas sur la dernière, sinon chaque relevé en
+    rajouterait), au plus `manques_max`, pour le genre demandé par métier."""
+    r = ref if ref is not None else C.referentiel()
+    cible = next((x for x in _demandes_du_referentiel(r) if x.get("par_metier")), None)
+    premiere = next((x for x in rangees if x.carte.statut_lecture == C.LUE
+                     and x.carte.version_referentiel == str(r["version"])), None)
+    if cible is None or premiere is None:
+        return ()
+    from . import coeur
+    vus, rendus = set(), []
+    for e in premiere.carte.non_couverts():
+        f = coeur.forme(e.nom)
+        if f in vus or not _sujet_valable(e.nom):
+            continue
+        vus.add(f)
+        rendus.append(C.DemandeDeLaCarte(genre=cible["genre"], depuis="", sujet=e.nom,
+                                         motif=f"« {e.nom} » : publié par la société, non couvert par la carte"))
+    return tuple(rendus[: int(r["dossier"]["manques_max"])])
+
+
+def toutes_les_demandes(comptes: Any, rangees: Sequence[C.CarteRangee], ref: Mapping[str, Any] | None = None
+                        ) -> tuple[C.DemandeDeLaCarte, ...]:
+    """Ce que la carte demande à la collecte : avant son relevé (`demandes_du_dossier`), puis ses manques."""
+    demandes = demandes_du_dossier(comptes, ref)
+    deja = {(x.genre, x.depuis, x.sujet) for x in demandes}
+    return demandes + tuple(d for d in demandes_des_manques(rangees, ref) if (d.genre, d.depuis, d.sujet) not in deja)
+
+
 def _collecte(emetteur: str, demandes: Sequence[C.DemandeDeLaCarte]) -> list[R.Demande]:
-    return [R.Demande(genre=d.genre, emetteur=emetteur, depuis=d.depuis) for d in demandes]
+    return [R.Demande(genre=d.genre, emetteur=emetteur, depuis=d.depuis, sujet=d.sujet) for d in demandes]
 
 
 async def cle_de_releve(connaissance: Any, emetteur: str, comptes: Any,
@@ -77,7 +149,7 @@ async def cle_de_releve(connaissance: Any, emetteur: str, comptes: Any,
     ecartes = (None if fiche is None else
                sorted(e for e, _, _ in await K.documents_non_admis(connaissance, emetteur=emetteur, fiche=fiche)))
     methode = {k: v for k, v in r.items() if not k.startswith("_") and k not in _SECTIONS_SANS_EFFET}
-    methode["genres_entiers"] = list(coeur.genres_entiers(r))
+    methode["genres_entiers"] = coeur.genres_entiers(r)
     texte = json.dumps({"documents": documents, "ecartes": ecartes,
                         "segments": S.vers_dict(C.segments_publies(comptes)),
                         "methode": methode}, ensure_ascii=False, sort_keys=True)
@@ -113,7 +185,7 @@ async def etablir_au_dossier(depot: Any, *, comptes: Any, connaissance: Any, eme
 
         if comptes is None:
             return vue(attente="comptes pas encore établis par M4")
-        demandes = demandes_du_dossier(comptes)
+        demandes = toutes_les_demandes(comptes, rangees)
         # Les demandes réglées (rendues ou indisponibles) et chaque document collecté mis en lecture : sinon la carte
         # serait relevée sans eux, puis relevée et payée de nouveau à leur arrivée (sa clé change).
         suivi = R.suivre_demandes(_collecte(emetteur, demandes), vue_recueil, R.Envoi(), relancer_echouees=False)
@@ -144,6 +216,9 @@ async def etablir_au_dossier(depot: Any, *, comptes: Any, connaissance: Any, eme
                     relecture = await C.relire(carte, modele=lecteur)
                 courante = await rangement.ranger(depot, carte, relecture, cle=cle)
                 rangees.append(courante)
+                # Les manques de la carte qu'on vient de relever : demandés dans ce même pas (sinon le pas se
+                # fermerait sans les avoir lancés).
+                demandes = toutes_les_demandes(comptes, rangees)   # avec les manques de cette carte
         en_vigueur = courante or (rangees[-1] if rangees else None)
         return vue(rangee=en_vigueur, a_jour=courante is not None and not courante.en_echec(),
                    attente=attente, sans_modele=sans_modele,
@@ -171,8 +246,9 @@ def bilan(r: C.CarteRangee) -> tuple[str, list[str]]:
     return texte, restes
 
 
-def _dit(d: C.DemandeDeLaCarte) -> str:
-    return f"« {d.genre} » depuis le {d.depuis}" if d.depuis else f"« {d.genre} »"
+def _dit(d: Any) -> str:
+    sujet = f" sur « {d.sujet} »" if getattr(d, "sujet", "") else ""
+    return (f"« {d.genre} »{sujet} depuis le {d.depuis}" if d.depuis else f"« {d.genre} »{sujet}")
 
 
 def pas_carte(nom: str, vue: C.VueCarte | None, envoi: C.EnvoiCarte, *, apres: tuple[str, ...] = (),
@@ -194,7 +270,7 @@ def pas_carte(nom: str, vue: C.VueCarte | None, envoi: C.EnvoiCarte, *, apres: t
         if vue.demandes:
             if vue_recueil is None or envoi_recueil is None:
                 return Resultat(ECHEC, depense=lecture, motif="carte : demandes à la collecte sans suivi de la collecte")
-            motifs = {(d.genre, d.depuis): d.motif for d in vue.demandes}
+            motifs = {(d.genre, d.depuis, d.sujet): d.motif for d in vue.demandes}
             try:
                 s = R.suivre_demandes(_collecte(vue.emetteur, vue.demandes), vue_recueil, envoi_recueil,
                                       relancer_echouees=relancer)
@@ -205,7 +281,7 @@ def pas_carte(nom: str, vue: C.VueCarte | None, envoi: C.EnvoiCarte, *, apres: t
             if s.lancees:
                 return Resultat(EN_COURS, depense=depense, nouveau=suivi_,
                                 motif="demandé au fil du dossier : " + " ; ".join(
-                                    f"{_dit(d)} — {motifs[(d.genre, d.depuis)]}" for d in s.lancees))
+                                    f"{_dit(d)} — {motifs.get((d.genre, d.depuis, d.sujet), '')}" for d in s.lancees))
             if s.echouees:
                 d, pourquoi = s.echouees[0]
                 return Resultat(ECHEC, depense=depense, motif=f"collecte de {_dit(d)} en échec : {pourquoi}")
