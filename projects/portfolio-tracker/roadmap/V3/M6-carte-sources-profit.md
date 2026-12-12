@@ -1,6 +1,6 @@
 ---
 id: m6-carte-sources-profit
-status: OUVERT le 2026-12-12 — tri et acceptation écrits AVANT la construction ; questions §4 en attente de l'utilisateur
+status: OUVERT le 2026-12-12 — tri et acceptation écrits AVANT la construction ; questions §4 tranchées le même jour (1a, 2a, 3a avec cible d'autonomie, 4a avec budget 1 $)
 created: 2026-12-12
 project: portfolio-tracker
 role: >
@@ -103,7 +103,7 @@ Passée sur **NVDA et RVMD** (SpaceX en troisième cas, sans viser son comité),
 | G5 | Chaque ligne a sa pièce : extrait mot pour mot vérifié par M3, lignes, date ; un nom ou un marché non recopié est retiré et signalé, jamais gardé | contrôle sur l'objet ; réel |
 | G6 | Rien n'est compté deux fois : une ligne a un seul rattachement ; un segment n'a qu'un découpage (produit OU clients) | contrôle ; cas fictif du double découpage |
 | G7 | Les débats de la thèse sont proposés, chacun nomme les lignes qu'il déplace et sa pièce ; vous les complétez et validez en un lot (geste daté, motivé, qui tient) | écran ; geste joué sur NVDA et RVMD |
-| G8 | **Mesure de qualité** : vous relisez une fois la carte de NVDA et de RVMD (étalons) ; le relecteur indépendant (ne voit que la carte et ses pièces) retrouve les erreurs injectées (élément oublié, marché inventé, double compte) | étalons rangés ; relecteur sur 3 mutations au moins |
+| G8 | **Mesure de qualité** : vous relisez une fois la carte de NVDA et de RVMD (étalons) ; le relecteur indépendant (ne voit que la carte et ses pièces) retrouve les erreurs injectées (élément oublié, marché inventé, double compte) | étalons rangés ; relecteur sur 3 mutations au moins ; taux d'erreur affiché avec le seuil de levée de l'arrêt (cible : autonomie) |
 | G9 | **B6** : quand la demande de documents de M6 rencontre une source inconnue, elle part à l'évaluateur ; au moins une évaluation rangée au journal des sources (trois publications lues ou échec nommé, note, admise ou en suspens, motif) ; la collecte rend ses autres documents sans attendre | journal des sources en production |
 | G10 | **K12/K14 restants** : l'écran montre les lignes **surlignées dans le document** et ce que vaut la source aujourd'hui | écran sur un vrai dossier |
 | G11 | M6 déclare son pas au chef de dossier, compte ce qu'il dépense (modèles et web), et la pause à 1 $ s'applique | contrôle du chef ; dépense réelle relevée |
@@ -163,6 +163,22 @@ La charte dit qu'un module qui produit du sens est relu par un humain tant que s
 - **b** — Rien de plus que ce qui est collecté (rapport annuel, intermédiaires, communiqués). *Pour le fonds* :
   gratuit, mais la page des programmes est souvent la seule liste à jour, et B6 ne se jouerait pas.
 
+### Réponses de l'utilisateur (2026-12-12)
+
+- **Q1 → a** : une ligne par marché qu'il faudra estimer ; grand groupe → grands métiers, générations suivantes
+  rattachées ; biotech → molécule × indication dès la phase 2, plateforme en dessous sauf marché chiffrable ;
+  un seul découpage par segment (produit OU clients), l'autre axe devient un débat.
+- **Q2 → a** : les lignes propres sont identiques d'un passage à l'autre ; rattachés et hors modèle peuvent
+  varier, chaque variation listée.
+- **Q3 → a, avec une cible** : arrêt pour relecture de la carte et des débats, **interrupteur** ; l'utilisateur
+  vise à terme **l'autonomie sans arrêt** — l'interrupteur se coupe quand les étalons le justifient
+  (principe 3 : la relecture est la règle simple, l'autonomie son raffinement). Ligne ajoutée à G8 : le taux
+  d'erreur mesuré sur les étalons est affiché, avec le seuil qui autoriserait à couper l'arrêt.
+- **Q4 → a, budget ramené à 1 $** : présentation aux investisseurs et page des programmes/produits du site de
+  l'émetteur (web ailleurs seulement si les listes manquent) ; **première mesure ≤ 1 $** pour NVDA + RVMD
+  (deux passages chacun), crédit vérifié avant. Si 1 $ ne suffit pas, on s'arrête et on le dit (pause du
+  chef de dossier), on ne dégrade pas la lecture en silence.
+
 ## 5. Construction, lot par lot (proposé, ajusté après les réponses)
 
 1. **Squelette** : registre, contrat `carte` 1.0.0, société fictive, relever (repris de l'inventaire, entrée M3),
@@ -173,5 +189,5 @@ La charte dit qu'un module qui produit du sens est relu par un humain tant que s
 3. **Rangement en base** (migration 068), pas au chef de dossier, geste de validation, demande de documents à
    M2 (B6), écran avec surlignage et valeur de la source (K12/K14). Gratuit.
 4. **Passage réel** NVDA, RVMD (puis SpaceX) : crédit vérifié, deux passages, lecture **en texte** de chaque carte
-   contre ses pièces avant toute conclusion ; G12 contre l'ancien système ; étalons relus par vous. Payant (≤ 2 $).
+   contre ses pièces avant toute conclusion ; G12 contre l'ancien système ; étalons relus par vous. Payant (≤ 1 $, arbitrage du 2026-12-12).
 5. **Acceptation** puis suppression de l'inventaire de l'ancien code.

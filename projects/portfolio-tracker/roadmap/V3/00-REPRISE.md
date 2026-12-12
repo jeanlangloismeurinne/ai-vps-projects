@@ -2,7 +2,7 @@
 id: reprise-cartes-provenance
 status: prompt-de-reprise
 created: 2026-08-19
-updated: 2026-12-12 (M6 ouvert ; prochain : réponses aux questions du dossier M6) — historique des mises à jour : `git log` de ce fichier
+updated: 2026-12-12 (M6 ouvert, questions tranchées ; prochain : lot 1) — historique des mises à jour : `git log` de ce fichier
 project: portfolio-tracker
 role: >
   Prompt de reprise du chantier V3. Ne porte que l'ÉTAT, le PROCHAIN PAS et les pointeurs. Récit →
@@ -19,9 +19,9 @@ role: >
 ## ➜ Prochain pas
 
 **M6 « Carte des sources de profit » OUVERT le 2026-12-12** : tri de l'ancien code et acceptation G1-G14 écrits
-AVANT la construction — `roadmap/V3/M6-carte-sources-profit.md`. **Prochain pas : les quatre questions de son §4
-attendent l'utilisateur** (finesse d'une ligne ; « même carte » d'un passage à l'autre ; arrêt pour relecture de la
-carte ; documents à chercher et budget ≤ 2 $). Puis lot 1 (squelette gratuit, société fictive). Préfixe des tables :
+AVANT la construction — `roadmap/V3/M6-carte-sources-profit.md`. Questions du §4 **tranchées le même jour** (1a, 2a ;
+3a avec arrêt de relecture en interrupteur, cible : autonomie sans arrêt ; 4a, budget de la première mesure ≤ 1 $).
+**Prochain pas : lot 1 (squelette gratuit, société fictive). Préfixe des tables :
 `profits_` (`carte_` percute l'ancienne collecte). **Première mesure payante** au lot 4 : vérifier le crédit
 DeepInfra par un appel minimal avant.
 
