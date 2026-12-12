@@ -2,7 +2,7 @@
 id: reprise-cartes-provenance
 status: prompt-de-reprise
 created: 2026-08-19
-updated: 2026-12-12 (M5 ACCEPTÉ ; prochain : ouverture de M6) — historique des mises à jour : `git log` de ce fichier
+updated: 2026-12-12 (M6 ouvert ; prochain : réponses aux questions du dossier M6) — historique des mises à jour : `git log` de ce fichier
 project: portfolio-tracker
 role: >
   Prompt de reprise du chantier V3. Ne porte que l'ÉTAT, le PROCHAIN PAS et les pointeurs. Récit →
@@ -18,12 +18,15 @@ role: >
 
 ## ➜ Prochain pas
 
-**M5 « Filtres » ACCEPTÉ le 2026-12-12** (utilisateur) : F1-F12 tenus en réel sur NVDA, RVMD, SpaceX ; seuils de la
-dette et niveaux des natures lues **confirmés tels que construits** ; dossier archivé :
-`roadmap/archive/V3-M5-filtres.md` (§ « Acceptation »). **Prochain pas : ouvrir M6 « Carte des sources de profit »**
-— tri de l'ancien code puis acceptation écrite AVANT la construction (charte 6 et 7), en reprenant
-`07-avant-comite.md` § « À l'ouverture de M6 » (B6 réelle ; K12/K14 restants) et les orientations ci-dessous.
-**Première mesure payante** du plan : vérifier le crédit DeepInfra par un appel minimal avant.
+**M6 « Carte des sources de profit » OUVERT le 2026-12-12** : tri de l'ancien code et acceptation G1-G14 écrits
+AVANT la construction — `roadmap/V3/M6-carte-sources-profit.md`. **Prochain pas : les quatre questions de son §4
+attendent l'utilisateur** (finesse d'une ligne ; « même carte » d'un passage à l'autre ; arrêt pour relecture de la
+carte ; documents à chercher et budget ≤ 2 $). Puis lot 1 (squelette gratuit, société fictive). Préfixe des tables :
+`profits_` (`carte_` percute l'ancienne collecte). **Première mesure payante** au lot 4 : vérifier le crédit
+DeepInfra par un appel minimal avant.
+
+**M5 « Filtres » ACCEPTÉ le 2026-12-12** (utilisateur) : F1-F12 tenus ; dossier archivé :
+`roadmap/archive/V3-M5-filtres.md`.
 
 **M3 ACCEPTÉ le 2026-11-28** (utilisateur) : pièces réelles à l'écran **en partie soldées par M5** (extrait, lignes,
 date, période) ; **restent** les lignes surlignées dans le document et ce que vaut la source — M6 ; dossier archivé :

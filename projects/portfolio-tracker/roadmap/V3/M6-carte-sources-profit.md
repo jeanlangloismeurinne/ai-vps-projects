@@ -1,0 +1,177 @@
+---
+id: m6-carte-sources-profit
+status: OUVERT le 2026-12-12 — tri et acceptation écrits AVANT la construction ; questions §4 en attente de l'utilisateur
+created: 2026-12-12
+project: portfolio-tracker
+role: >
+  Le dossier d'ouverture du module M6 « Carte des sources de profit » : le tri de l'ancien code, puis
+  l'acceptation, écrite AVANT la construction (charte, points 6 et 7). Part dans `roadmap/archive/` le jour
+  où M6 est accepté.
+---
+
+# M6 — Carte des sources de profit
+
+*Ce que ferait un vrai fonds* : avant de construire le modèle d'une société, l'analyste dresse **la liste de
+ce qui rapporte ou rapportera de l'argent** — les métiers qui vendent déjà, les produits en développement, les
+accords signés mais non conclus — et pour chacun **le marché qu'il vise**. Il part des listes que la société
+publie elle-même (ses segments, son tableau de programmes, sa gamme), vérifie qu'il n'en oublie aucune, et ne
+compte rien deux fois. Le directeur de la recherche relit cette carte avant qu'on y mette des chiffres, et l'on
+note en face **les deux ou trois débats dont dépend la thèse** (« Rubin garde-t-il l'avance ? », « daraxonrasib
+s'étend-il en première ligne ? »). Le modèle (M7) a ensuite une ligne par source de profit, et la recherche
+(M8) sait où porter l'effort.
+
+## 0. Ce que M6 rend
+
+Pour chaque émetteur, **un seul objet** (contrat `carte`, version 1) :
+
+- **Des lignes**, chacune = **un élément × un marché** (unité fixée, cause de l'instabilité d'octobre, §2) :
+  - le **nom** de l'élément et le **marché visé**, recopiés d'une pièce (ou « marché non nommé ») ;
+  - son **statut** : vendu aujourd'hui · en développement · accord signé non conclu · plateforme (recherche
+    amont regroupant des éléments non nommés un à un) ;
+  - **stade**, dernier et prochain jalon datés, **origine** (interne, acquisition, licence, partenariat) ;
+  - son **rattachement** à un segment publié par la société (comptes de M4), un seul ;
+  - son **traitement** : ligne propre du futur modèle · rattachée à une autre ligne (génération suivante,
+    nouveau client d'un produit vendu) · hors modèle — avec son motif en une phrase ;
+  - ses **pièces** : extrait mot pour mot cité par M3, lignes, date, valeur de la source.
+- **Le contrôle d'exhaustivité** : chaque élément des **listes de l'émetteur** (segments et marchés publiés,
+  tableau de programmes ou gamme du rapport annuel, communiqués postérieurs) avec la ligne qui le couvre,
+  ou le motif qui l'écarte. Ces listes sont relevées par le code dans les documents, pas déclarées par le modèle.
+- **Les débats de la thèse proposés** (peu nombreux), chacun nommant les lignes qu'il déplace et sa pièce ;
+  vous les complétez et validez **en un lot** (geste daté, motivé).
+- **La mesure de qualité** : deux passages comparés, relecteur indépendant, écart aux étalons.
+
+M6 **ne chiffre rien** (c'est M7-M8) et ne juge pas la probabilité de succès d'un programme (hors du découpage,
+orientation de l'utilisateur) : il dit ce qu'il faudra chiffrer.
+
+## 1. Le tri (charte, point 7)
+
+Inventaire du 2026-12-12 (code et base relus en lecture seule). L'ancien système avait commencé ce travail sous
+le nom d'« architecte du classeur » et de chantier « découpage » (B4g, en pause depuis le 24/10, clos sans suite
+le 2026-11-13) : il mêlait trois tâches — **relever** les éléments, **les classer**, **construire** le
+classeur. M6 reprend les deux premières ; la troisième est M7.
+
+| Ce que l'ancien système contient | Où | Décision |
+|---|---|---|
+| L'inventaire (maillon 1 de B4g) : une fiche par élément × marché, faits recopiés, vérification littérale du nom, du marché et de l'extrait dans les pièces citées, fusion des doublons, éléments comptés mais non nommés | `modele_entreprise/inventaire.py`, `contracts/inventaire_schema.py`, `check_inventaire.py` | **Repris derrière le contrat** : l'unité et les vérifications passent dans M6 ; l'entrée change — les documents de M3 (recherche par les mots, citation par la ligne) au lieu des anciennes notes de synthèse ; supprimé à l'acceptation de M6. |
+| L'arbre en cinq questions (client → accord non conclu → déjà vendu → génération suivante → nouveau marché) et le paragraphe sectoriel | B4g étape 2, prompt de l'architecte | **Repris en idée** comme règles de classement du référentiel de M6, **corrigé** : la question 3 porte sur l'élément × marché (défaut relevé le 24/10). |
+| Les gardes de structure de l'architecte utiles à une carte : un programme par ligne propre ([S13]), noms recopiés ([S14]), décompte contre le chiffre publié ([S15]), pas de double compte ([S16]), un seul découpage par segment ([S19]) | `modele_entreprise/structure.py` | **Repris en idée**, réécrits dans M6 sur l'objet carte (le reste de `structure.py` porte sur les cellules du classeur : M7). |
+| L'architecte lui-même, sa matière, sa porte, sa signature, le référentiel du classeur, les unités, les scénarios | `modele_entreprise/*` | **Laissé pour le tri de M7**. L'interrupteur `porte_admet_reponses_refusees` disparaîtra avec l'architecte. |
+| L'explorateur du dossier (outils d'ouverture de pièces) | `knowledge/explorateur.py` | **Laissé** : M3 offre déjà `chercher` et `citer` par contrat. |
+| La ventilation publiée et le périmètre (changements de découpage) | `knowledge/ventilation.py`, `knowledge/perimetre.py` | **Lu par le contrat de M4** (segments classés), jamais importé. |
+| La question `me_7` (« que prépare l'entreprise ») et ses réponses NVDA #2292, RVMD #2304 ; les inventaires et rejeux du 24/10 | `frameworks.yaml`, `framework_answers`, `mesures/2026-10-24/` | **Contrôle gratuit, non repris** (charte 7) : chaque élément qu'ils nomment est dans la carte ou l'écart est expliqué (G12). |
+| `tools/mesure_gate_capacite4.py` (ne compile pas, relevé le 2026-11-13) | `backend/tools/` | **Supprimé** au premier lot (outil de l'ancien enchaînement, aucun lecteur). |
+
+**Ce que M6 lit (par leur contrat, rien d'autre)** : la fiche de M1 (identité, spécialité) ; les documents de
+M2/M3 (`connaissance.chercher`, `citer`, `lire_lignes`) ; les comptes classés de M4 (segments publiés) ; les
+filtres de M5 seulement pour l'écran (rien n'en dépend). Il **demande** à M2 les documents qui lui manquent
+(présentation aux investisseurs, page des programmes ou des produits du site de l'émetteur) : c'est là que
+B6 se joue. Préfixe de tables : `profits_` (mesuré le 2026-12-12 : 0 occurrence dans `app/` et `tools/` ; `carte_` écarté, il percute la « carte » de l'ancienne collecte, `collecte_executor.py`).
+
+Dettes de l'ancien plan rattachées à M6 et traitées ici : question 3 de l'arbre (unité élément × marché) ;
+recouvrement clients × produit sous le centre de données de NVDA (question 1) ; RMC-5127 / RM-055 sans marché
+visé (règle « plateforme sauf marché chiffrable », question 1).
+
+## 2. Ce que les vrais dossiers montrent déjà (mesuré le 2026-12-12, gratuit)
+
+- **Les documents sont là** : 118 documents collectés sous le nouveau contrat (NVDA 72, RVMD 30, SpaceX 16),
+  dont le dernier rapport annuel, les intermédiaires, 6 à 27 communiqués et la convocation pour chacun.
+- **Les listes de l'émetteur sont dans le rapport annuel** : RVMD nomme daraxonrasib (77 fois), zoldonrasib,
+  elironrasib, RMC-5127, RMC-0708, RMC-8839 ; NVDA ses deux segments (« Compute & Networking », « Graphics ») et
+  ses quatre marchés (centre de données, jeu, visualisation professionnelle, automobile) ; SpaceX trois segments
+  (« Space, Connectivity, and AI »).
+- **Les faits récents ne sont que dans les communiqués** : le rachat de Hugging Face (accord du 2026-09-02),
+  l'accord BeOne (2026-08-10), l'IA souveraine (Japon, Corée) n'apparaissent pas au rapport annuel → la carte
+  doit lire le plus récent, comme M5 (« la plus récente fait foi »).
+- **RM-055** (programme cité en octobre) : 0 occurrence au rapport annuel de RVMD → à chercher dans les
+  communiqués ; s'il n'y est pas, c'est un manque nommé, pas une ligne.
+- **L'inventaire d'octobre** (Flash, 3 lectures, ~0,01 $ chacune, sur les anciennes notes) : le cœur est stable
+  (Rubin, Vera CPU, Hugging Face ; les trois molécules de RVMD), la **périphérie et la finesse des marchés
+  fluctuent** (NVDA : 8 puis 16 fiches ; « IA souveraine » tantôt un élément, tantôt un marché ; RVMD : un
+  marché tantôt la maladie, tantôt l'essai). Cause : rien ne fixait **à quelle finesse** une ligne s'arrête,
+  ni **contre quelle liste** l'exhaustivité se vérifie. Les deux sont l'objet de la question 1 et de G3.
+
+## 3. L'acceptation (charte, point 6) — écrite avant la construction
+
+Passée sur **NVDA et RVMD** (SpaceX en troisième cas, sans viser son comité), et **sans kit de spécialité**.
+
+| # | Ligne d'acceptation | Comment on le constate |
+|---|---|---|
+| G1 | Un seul objet versionné, lu par une seule fonction ; tables au préfixe `profits_`, que personne d'autre ne nomme | `check_charte_modules` vert ; il rougit sur un accès interdit |
+| G2 | Une société fictive (un métier vendu, une génération suivante, deux molécules dans trois indications, une plateforme, un accord non conclu, un segment publié découpé deux fois) traverse M6 avec des modèles simulés, sans dépense | `check_carte` ; `negatif_carte.sh` |
+| G3 | **Exhaustivité** : chaque élément des listes de l'émetteur est couvert par une ligne ou écarté avec motif, **à chaque passage** | réel NVDA, RVMD : 0 élément de liste sans couverture, deux passages |
+| G4 | **Deux passages donnent la même carte** (au sens arrêté à la question 2) ; les écarts sont listés | réel, deux passages par titre |
+| G5 | Chaque ligne a sa pièce : extrait mot pour mot vérifié par M3, lignes, date ; un nom ou un marché non recopié est retiré et signalé, jamais gardé | contrôle sur l'objet ; réel |
+| G6 | Rien n'est compté deux fois : une ligne a un seul rattachement ; un segment n'a qu'un découpage (produit OU clients) | contrôle ; cas fictif du double découpage |
+| G7 | Les débats de la thèse sont proposés, chacun nomme les lignes qu'il déplace et sa pièce ; vous les complétez et validez en un lot (geste daté, motivé, qui tient) | écran ; geste joué sur NVDA et RVMD |
+| G8 | **Mesure de qualité** : vous relisez une fois la carte de NVDA et de RVMD (étalons) ; le relecteur indépendant (ne voit que la carte et ses pièces) retrouve les erreurs injectées (élément oublié, marché inventé, double compte) | étalons rangés ; relecteur sur 3 mutations au moins |
+| G9 | **B6** : quand la demande de documents de M6 rencontre une source inconnue, elle part à l'évaluateur ; au moins une évaluation rangée au journal des sources (trois publications lues ou échec nommé, note, admise ou en suspens, motif) ; la collecte rend ses autres documents sans attendre | journal des sources en production |
+| G10 | **K12/K14 restants** : l'écran montre les lignes **surlignées dans le document** et ce que vaut la source aujourd'hui | écran sur un vrai dossier |
+| G11 | M6 déclare son pas au chef de dossier, compte ce qu'il dépense (modèles et web), et la pause à 1 $ s'applique | contrôle du chef ; dépense réelle relevée |
+| G12 | **Contrôle par l'ancien système** : chaque élément nommé par `me_7` (#2292, #2304) et par les inventaires du 24/10 est dans la carte, ou l'écart est expliqué (périmètre, date, erreur de l'ancien) | outil de comparaison, 0 écart inexpliqué |
+| G13 | Vocabulaire standard dans tous les prompts (aucun mot maison) | grep d'interdits sur les consignes |
+| G14 | Le tri est soldé : ce que M6 remplace (inventaire) est supprimé le jour de l'acceptation | suite verte après suppression |
+
+## 4. Questions pour l'utilisateur
+
+**Question 1 — Jusqu'où descend une ligne de la carte ?** *(finesse)*
+
+Situation : sur NVDA, le centre de données fait l'essentiel du chiffre d'affaires. On peut le découper par
+**produit** (Blackwell, Rubin, réseau, Vera CPU) ou par **client** (grands clouds, IA souveraine, entreprises)
+— pas les deux, sinon on compte deux fois. Sur RVMD, une molécule vise plusieurs maladies : une ligne par
+molécule × indication ? Et les molécules précoces sans marché nommé (RMC-5127, RMC-0708) ?
+
+*Ce que ferait un vrai fonds* : la ligne s'arrête là où **il faudra une prévision de ventes distincte, avec ses
+propres données de marché**. Un analyste semi-conducteurs prévoit le centre de données par produit (les
+générations se remplacent) et note les clients comme un débat ; un analyste biotech fait molécule × indication
+dès que l'essai est en phase avancée, et met la recherche précoce dans une seule ligne « plateforme ».
+
+- **a (recommandé)** — Une ligne par **marché qu'il faudra estimer** : grand groupe → ses grands métiers, avec les
+  générations suivantes rattachées à leur métier ; biotech → molécule × indication à partir de la phase 2,
+  plateforme en dessous sauf marché chiffrable ; le découpage par produit OU par client se choisit par segment
+  selon ce que la société publie, et l'autre axe devient un débat. *Pour le fonds* : un modèle lisible
+  (une dizaine de lignes), stable d'un passage à l'autre.
+- **b** — Une ligne par **produit nommé** partout. *Pour le fonds* : plus de détail, mais des lignes que l'on ne
+  sait pas chiffrer séparément (Rubin et Blackwell se cannibalisent) et une carte qui fluctue.
+- **c** — Une ligne par **segment publié** seulement. *Pour le fonds* : sûr et stable, mais la thèse de RVMD
+  (une molécule, trois maladies) disparaît dans un seul chiffre.
+
+**Question 2 — Qu'appelle-t-on « la même carte » d'un passage à l'autre ?**
+
+- **a (recommandé)** — Les **lignes propres** (celles qui auront une prévision) doivent être identiques ; un
+  élément rattaché ou hors modèle peut varier, mais chaque variation est listée et lue. *Comme un fonds* : deux
+  analystes doivent trouver les mêmes métiers ; qu'un des deux mentionne un petit partenariat de plus ne change
+  pas le modèle.
+- **b** — Tout doit être identique, rattachements compris. *Risque* : on passera du temps à stabiliser des
+  éléments sans poids.
+
+**Question 3 — La carte s'arrête-t-elle pour votre relecture avant le modèle ?**
+
+La charte dit qu'un module qui produit du sens est relu par un humain tant que son taux d'erreur n'est pas mesuré.
+
+- **a (recommandé)** — Oui : le dossier s'arrête une fois, après la carte, pour que vous validiez en un lot la
+  carte **et** les débats ; l'arrêt est un interrupteur, levé quand les étalons montrent un taux d'erreur faible.
+  *Pour le fonds* : c'est la revue du directeur de la recherche, une fois par dossier.
+- **b** — Non : la carte et les débats s'affichent, le dossier continue ; vous corrigez après coup.
+
+**Question 4 — Quels documents M6 va-t-il chercher en plus, et quel budget pour la première mesure ?**
+
+- **a (recommandé)** — La **présentation aux investisseurs** la plus récente et la **page des programmes ou des
+  produits** du site de l'émetteur (la source d'origine d'abord, #133) ; le web ailleurs seulement si ces listes
+  manquent. Modèle de lecture : le modèle rapide d'octobre (~0,01 $ par lecture) pour relever, un modèle plus
+  exigeant pour classer et pour le relecteur. Première mesure : **≤ 2 $** au total pour NVDA + RVMD (deux
+  passages chacun), crédit DeepInfra vérifié avant.
+- **b** — Rien de plus que ce qui est collecté (rapport annuel, intermédiaires, communiqués). *Pour le fonds* :
+  gratuit, mais la page des programmes est souvent la seule liste à jour, et B6 ne se jouerait pas.
+
+## 5. Construction, lot par lot (proposé, ajusté après les réponses)
+
+1. **Squelette** : registre, contrat `carte` 1.0.0, société fictive, relever (repris de l'inventaire, entrée M3),
+   listes de l'émetteur relevées par le code, contrôle d'exhaustivité, `negatif_carte.sh` ; suppression de
+   `mesure_gate_capacite4.py`. Gratuit.
+2. **Classer** : règles de l'arbre au référentiel (question 1), rattachement unique, débats proposés,
+   relecteur, deux passages comparés — modèles simulés. Gratuit.
+3. **Rangement en base** (migration 068), pas au chef de dossier, geste de validation, demande de documents à
+   M2 (B6), écran avec surlignage et valeur de la source (K12/K14). Gratuit.
+4. **Passage réel** NVDA, RVMD (puis SpaceX) : crédit vérifié, deux passages, lecture **en texte** de chaque carte
+   contre ses pièces avant toute conclusion ; G12 contre l'ancien système ; étalons relus par vous. Payant (≤ 2 $).
+5. **Acceptation** puis suppression de l'inventaire de l'ancien code.
