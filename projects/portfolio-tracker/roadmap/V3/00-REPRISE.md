@@ -39,9 +39,25 @@ prévu, dépense bornée). **Lot 3c** (même jour, **déployé** au commit 5cb24
 (`CarteEmetteur.js`, route `app/api/carte_v2.py`) — chaque pièce à sa place, lignes surlignées, page d'un PDF, valeur
 de la source ; validation carte + débats par `T.valider_carte` ; conv. #151. Au passage, les contrôles en base
 comptent leur résidu sur l'univers du test (`checks/_residu.py`) : la production écrit pendant qu'ils tournent.
-**Prochain pas : le lot 4** (premier passage payant, 1 $ au plus ; brancher `lecteur_carte` dans `app/main.py`, vérifier le crédit DeepInfra).
-**Première mesure payante** au lot 4 (≤ 1 $) : brancher `lecteur_carte` dans `app/main.py`, vérifier le crédit
-DeepInfra par un appel minimal, chiffrer la première lecture avant les deux passages.
+**Lot 4 commencé le 2026-12-12 (commit dfc2b67)** — mesure à la main, HORS de la tâche de fond
+(`tools/mesurer_carte.sh a-blanc|credit|passage|reproduire|montrer`, plafonné ; `lecteur_carte` PAS branché dans
+`app/main.py`, sinon un déploiement relèverait tous les dossiers d'un coup). Avant toute dépense (à blanc) : les
+documents demandés n'atteignaient jamais le modèle → montrés EN ENTIER (M3 `documents_en_entier`), source non
+admise montrée nulle part (`documents_non_admis`) ; check_carte [L4], negatif 80/80. **Premières cartes payées**
+(rangées, dossiers arrêtés pour votre relecture — NE PAS les valider) : NVDA 0,0095 $, RVMD 0,0053 $. Lecture :
+- **NVDA inutilisable** : 25 lignes sur 35 viennent de deux pages produits prises au hasard par M2 (DSX, IGX) et
+  de leur menu (relevé comme « énumération ») ; relevé au grain produit, pas des métiers (règle 5 seulement au
+  classement) ; Data Center découpé par produit ET client → 12 lignes non classées (garde juste, effet massif) ;
+  marchés « China » tirés de phrases de restrictions d'export. Gaming, Networking, Pro Viz absents.
+- **RVMD proche du juste** : molécules × indications ; défaut = un même produit sous plusieurs noms (marque,
+  DCI, code : « zoldonrasib (RMC-9805) », RMC-6236) → doublons et un nom de liste non couvert.
+- **Relecteur efficace** : 19 remarques NVDA, 5 RVMD, presque toutes justes.
+**Prochain pas : arbitrer avec l'utilisateur** (1) recherche ciblée des documents de la carte (question posée le
+2026-12-12 : la carte demande des genres, pas des réponses — NVDA en est la preuve) ; (2) grain des métiers dès le
+relevé pour une grande société ; (3) fusion des alias d'un même produit (règle de forme) ; puis rejouer NVDA, RVMD,
+puis SpaceX (attend votre arbitrage de content.spacex.com : sa fiche n'a aucun lieu de publication). Dettes vues :
+les documents demandés ne sont pas datés par M2 ; trois fichiers NASDAQ non commités d'une autre session ont empêché
+le déploiement (la production tourne sur 5cb2449 ; sans effet : pas de modèle pour la carte).
 **Modèle (arbitrage du 2026-12-12)** : TOUTES les lectures V3 sur le meilleur DeepSeek Flash (V4.1-Flash-1017) —
 carte 1.2.0 : classement et relecteur sortis de V4-Pro, gardé par `check_carte` [G11] ; à chaque module neuf,
 même règle (revérifier au catalogue DeepInfra qu'aucun Flash plus récent n'est sorti).
