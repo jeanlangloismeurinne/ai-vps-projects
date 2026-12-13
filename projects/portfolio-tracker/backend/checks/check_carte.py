@@ -53,6 +53,7 @@ sys.path.insert(0, str(BACKEND))
 from app.modules.carte import coeur as CC  # noqa: E402
 from app.modules.carte import contrat as C  # noqa: E402
 from app.modules.carte import parcours as CP  # noqa: E402
+from app.modules.carte import relecture as CR  # noqa: E402
 from app.modules.carte import serialisation as CS  # noqa: E402
 from app.modules.connaissance import contrat as K  # noqa: E402
 
@@ -180,6 +181,13 @@ check(c8 is not None and getattr(metier(c8, "Instruments"), "decoupage", None) =
       and not getattr(metier(c8, "Instruments"), "sous_marches", True)
       and any("Veterinary Clinics" in r for r in c8.refus) and any("moins de deux" in s for s in c8.signaux),
       "[P3a] un sous-marché non écrit est refusé ; moins de deux vérifiés : le métier est prévu en bloc", str(c8 and c8.refus))
+_art = [{**DECOUPAGE[0], "sous_marches": [{**x, "nom": "the " + x["nom"]} if i == 0 else x
+                                          for i, x in enumerate(DECOUPAGE[0]["sous_marches"])]}, DECOUPAGE[1]]
+c8b, _, _ = relever(Simule(decoupage=_art))
+check(c8b is not None and [s.nom for s in getattr(metier(c8b, "Instruments"), "sous_marches", ())]
+      == ["Hospital Laboratories", "Research Institutes"] and not c8b.refus,
+      "[P3a] un article recopié en tête d'un sous-marché ne change pas son nom (ni sa ligne)",
+      str(c8b and (metier(c8b, "Instruments"), c8b.refus)))
 c9, _, _ = relever(Simule(decoupage=[{**DECOUPAGE[0], "decoupage": "par_magie"}, DECOUPAGE[1]]))
 check(c9 is not None and getattr(metier(c9, "Instruments"), "decoupage", None) == C.EN_BLOC,
       "[P3a] un découpage hors de la liste : en bloc")
@@ -198,6 +206,27 @@ check(c10 is not None and len(appels(m10, "inventaire")) == 2 and any("fictinib"
 c11, _, _ = relever(Simule(inventaire=INVENTAIRE + [el("Therapeutics", "Therapeutics", None, ANNUEL[1], "vendu")]))
 check(c11 is not None and elt(c11, "Therapeutics") is None and any("retirée" in s for s in c11.signaux),
       "[P3b] un métier relevé comme élément est retiré", str(c11 and c11.signaux))
+m11b = Simule(metiers=[{**METIERS[0], "anciens_noms": ["Omega Diagnostics", "Delta Labs"]}, METIERS[1]])
+c11b, _, _ = relever(m11b)
+check(c11b is not None and getattr(metier(c11b, "Instruments"), "anciens_noms", None) == ("Omega Diagnostics",)
+      and any("Delta Labs" in s and "retiré" in s for s in c11b.signaux),
+      "[P1] un ancien nom écrit est gardé ; un ancien nom écrit nulle part est retiré et signalé",
+      str(c11b and [metier(c11b, "Instruments"), c11b.signaux]))
+c11c, _, _ = relever(Simule(metiers=[{**METIERS[0], "societes_absorbees": ["Omega Diagnostics", "Therapeutics",
+                                                                        "Delta Labs"]}, METIERS[1]]))
+check(c11c is not None and getattr(metier(c11c, "Instruments"), "anciens_noms", None) == ("Omega Diagnostics",)
+      and elt(c11c, "Omega Diagnostics") is None
+      and any("Omega Diagnostics" in s and "rangée comme ancien nom" in s for s in c11c.signaux)
+      and any("Therapeutics" in s and "nommée dans la phrase" in s for s in c11c.signaux)
+      and any("Delta Labs" in s and "ignorée" in s for s in c11c.signaux),
+      "[P1] la société absorbée dont l'activité est le métier en devient un ancien nom (et sort de l'inventaire) ; "
+      "nommée dans la phrase du métier, c'est un produit : refusée ; écrite nulle part : ignorée",
+      str(c11c and (metier(c11c, "Instruments"), c11c.signaux)))
+check(c11b is not None and elt(c11b, "Omega Diagnostics") is None and any("anciens noms" in s and "retirée" in s
+                                                                          for s in c11b.signaux)
+      and appels(m11b, "inventaire") and "(anciens noms : Omega Diagnostics)" in appels(m11b, "inventaire")[0][2],
+      "[P3b] la société absorbée qui forme un métier (un ancien nom) relevée comme élément est retirée ; "
+      "l'inventaire voit les anciens noms", str(c11b and c11b.signaux))
 fautes = INVENTAIRE + [el("Therapeutics", "Fictimax", "asthma", ANNUEL[4], "en_developpement"),
                        el("Therapeutics", "Fictinib", "eczema", ANNUEL[5], "en_developpement"),
                        el("Therapeutics", "Fictimab", "asthma", "Fictimab cures asthma.", "en_developpement"),
@@ -552,12 +581,46 @@ check(rl2 is not None and len(rl2.remarques) == 1 and rl2.remarques[0].ligne == 
       and any("nature hors" in r for r in rl2.refus) and any("sans motif" in r for r in rl2.refus),
       "[G8] remarques vérifiées : oubli non écrit ou déjà porté (autre nom compris), ligne inconnue, nature hors liste, "
       "sans motif → refusés", str(rl2 and rl2.refus))
+lid_za = next((l for l, k in ids.items() if k[0] == F("Zeta Analyzer")), "L?")
+lid_pp = next((l for l, k in ids.items() if k[0] == F("preclinical programs")), "L?")
+rl3, _ = relire(carte, lambda m: {"remarques": [
+    {"nature": "marche_non_soutenu", "ligne": lid_za, "nom": None, "motif": "x"},
+    {"nature": "double_compte", "ligne": lid_pp, "nom": None, "motif": "x"},
+    {"nature": "marche_non_soutenu", "ligne": lid_fi, "nom": None, "motif": "x"},
+    {"nature": "double_compte", "ligne": lid_fi, "nom": None, "motif": "x"}]})
+check(rl3 is not None and [r.nature for r in rl3.remarques] == ["marche_non_soutenu", "double_compte"]
+      and any("pas une ligne propre" in r for r in rl3.refus) and any("pas une ligne de la carte" in r for r in rl3.refus),
+      "[G8] un marché non soutenu hors d'une ligne propre, un double compte hors des lignes : refusés (sans effet sur "
+      "le modèle) ; sur une ligne propre : gardés", str(rl3 and (rl3.remarques, rl3.refus)))
+_l0 = next((i for i, x in enumerate(carte.listes) if x.source == C.LISTE_DU_DOCUMENT and x.piece), None) if carte else None
+_listes = carte and tuple(dataclasses.replace(x, piece=dataclasses.replace(x.piece, origines={**x.piece.origines,
+                          "publie_le": "2025-01-01", "piece": "ancienne"})) if i == _l0 else x
+                          for i, x in enumerate(carte.listes))   # la première énumération, la plus ancienne
+_anc = carte and dataclasses.replace(carte, listes=_listes, metiers=tuple(
+    dataclasses.replace(m, anciens_noms=("Omega Diagnostics",)) if m.nom == "Instruments" else m for m in carte.metiers))
+msg_a = C.message_relecture(_anc) if _anc else ""
+_enum = msg_a.split("énumère ce qu'elle vend ou prépare :")[-1]
+_dates = re.findall(r"^\((\d{4}-\d\d-\d\d)\)", _enum, re.M)
+check("anciens noms : Omega Diagnostics" in msg_a and re.search(r"\(\d{4}-\d\d-\d\d\) « " + re.escape(ANNUEL[4]), msg_a)
+      and len(set(_dates)) >= 2 and _dates == sorted(_dates, reverse=True),
+      "[G8] le relecteur voit les anciens noms et la date de chaque phrase ; les énumérations, de la plus récente à "
+      "la plus ancienne", msg_a[-600:])
 mes, _ = run(C.mesurer_relecteur(carte, modele=Simule()))
 check(mes is not None and sorted(i.nature for i in mes.injections) == sorted(C.NATURES[:3]) and not mes.impossibles,
       "[G8] la mesure injecte un oubli, un marché inventé, un double compte", str(mes and mes.injections))
 check(mes is not None and all(i.trouvee for i in mes.injections) and mes.rappel == 1.0 and mes.suffit(),
       "[G8] un relecteur juste retrouve les trois erreurs injectées (rappel 1, suffit)",
       str(mes and [(i.nature, i.trouvee) for i in mes.injections]))
+_oubli = next((i for i in (mes.injections if mes else ()) if i.nature == C.OUBLI), None)
+check(_oubli is not None and F(_oubli.nom) in {F(e.nom) for e in carte.lignes_propres()},
+      "[G8] l'oubli injecté retire une ligne propre (un produit d'un métier en bloc n'est pas un oubli)", str(_oubli))
+sans_propre = carte and dataclasses.replace(carte, elements=tuple(dataclasses.replace(e, traitement=C.DANS_SON_METIER)
+                                                                  for e in carte.elements))
+_cp, _inj, _ = CR.injecter(sans_propre) if sans_propre else (None, (), ())
+_o = next((i for i in _inj if i.nature == C.OUBLI), None)
+check(_o is not None and "métier" in _o.detail and _cp is not None and len(_cp.metiers) == len(carte.metiers) - 1
+      and not any(F(e.metier) == F(_o.nom) for e in _cp.elements),
+      "[G8] sans ligne propre, l'oubli injecté retire un métier nommé ailleurs, avec ses éléments", str(_o))
 mes2, _ = run(C.mesurer_relecteur(carte, modele=Simule(relecteur=lambda m: {"remarques": []})))
 check(mes2 is not None and mes2.rappel == 0.0 and not mes2.suffit() and mes2.seuil == ref()["relecture"]["rappel_min"],
       "[G8] un relecteur aveugle n'en retrouve aucune : la mesure ne suffit pas", str(mes2 and mes2.rappel))

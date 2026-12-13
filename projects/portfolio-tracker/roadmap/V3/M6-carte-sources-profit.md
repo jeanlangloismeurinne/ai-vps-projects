@@ -278,7 +278,9 @@ La charte dit qu'un module qui produit du sens est relu par un humain tant que s
      nommé d'après un produit) ; `negatif_carte` mute chacune ; `run_all` entier (contrat partagé).
    - **Acceptation (réel, ≤ 0,10 $, deux passages par titre)** : RVMD ≥ 7 des 8 lignes de référence (essais de phase
      3 nommés), 0 fausse ligne, deux passages concordants ; NVDA Data Center × {Hyperscale, ACIE}, Edge en bloc,
-     Hugging Face candidat, aucune ligne de produit ; SpaceX Space en bloc, Connectivity × {service, kits}, aucune
+     Hugging Face métier « en construction » (acquisition signée non conclue — *arbitrage du 2026-12-13 : le
+     résultat retenu, le texte corrigé* ; « candidat » est réservé à un métier trouvé dans les pages produits
+     seulement), aucune ligne de produit ; SpaceX Space en bloc, Connectivity × {service, kits}, aucune
      fausse ligne. Restes connus admis : elironrasib × NSCLC 1L (nom du produit dans la phrase suivante), doublet
      RASolute 309 (débat) ; « Starlink Mobile » métier candidat laissé à votre relecture.
    - Puis : `lecteur_carte` branché, déploiement, NVDA/RVMD/SpaceX relevés au dossier → votre relecture (G7).
@@ -286,9 +288,29 @@ La charte dit qu'un module qui produit du sens est relu par un humain tant que s
      `check_carte_dossier` 72/0 (dont [W] : `lecteur_carte` branché dans la tâche de fond), `check_carte_api` 23/0,
      `check_carte_persist` 73/0 ; négatifs : voir `00-REPRISE.md`. Acceptation hors dossier (≈ 0,056 $,
      `mesures/2026-12-13-lot4b-acceptation/`) : RVMD et NVDA tenus (Hugging Face « en construction », comme au banc) ;
-     SpaceX : une fausse ligne « xAI × AI » au 2ᵉ passage — arbitrage ouvert. Deux corrections de cause en route :
+     SpaceX : une fausse ligne « xAI × AI » au 2ᵉ passage — **arbitré le 2026-12-13 : corriger la cause** (lot 4b
+     bis, ci-dessous). Deux corrections de cause en route :
      couverture par un métier en mots entiers et jamais par inclusion du nom du métier ; clé d'un élément sans la
      précision.
+   - **Lot 4b bis (arbitré le 2026-12-13, référentiel 2.1.0)** — *ce que ferait un vrai fonds* : la société
+     absorbée qui forme un métier (xAI pour SI) est l'ancien nom de ce métier, pas un produit à côté de ses propres
+     produits ; et le directeur de la recherche relit la carte selon la règle qu'elle applique. (a) Étape 1 : les
+     anciens noms comprennent la société absorbée qui forme le métier, gardés seulement s'ils sont écrits ; étape
+     3b : un ancien nom relevé comme élément est retiré (comme un métier ou un sous-marché). (b) Relecteur : il voit
+     les anciens noms et la date de chaque phrase (le document le plus récent fait foi), la règle des décisions lui
+     est donnée (il ne relève plus une décision qui l'applique ; « classement » conteste une donnée : métier, statut,
+     stade), un marché est soutenu par son sens ; le code refuse un marché non soutenu hors d'une ligne propre et un
+     double compte hors des lignes ; la mesure par erreurs injectées injecte un marché entier (champs compris) sur
+     une ligne propre — elle changeait le libellé sans changer la clé ; l'oubli injecté retire une ligne (ligne
+     propre, à défaut un métier), plus un produit d'un métier en bloc. (c) En route : la société absorbée passe dans
+     un champ à part (`societes_absorbees`) — la première forme (« anciens noms » seuls) rangeait aussi Cursor, un
+     produit vendu, et perdait sa ligne ; le code la refuse si la phrase du métier la nomme. Les anciens noms
+     comprennent les anciens marchés ou plateformes (Gaming, ProViz, Automotive pour Edge). Un article en tête d'un
+     sous-marché est retiré avant la vérification.
+   - **Mesures du lot 4b bis** (`mesures/2026-12-13-lot4b-bis/`, hors dossier, ≈ 0,10 $) : SpaceX 4/4 xAI rangée
+     comme ancien nom, Cursor gardé, structure juste ; NVDA 2 relevés identiques ; RVMD 7/8 puis 6/8 (instabilité
+     du classement, hors de ce lot) ; relecteur sur les cartes rangées : NVDA 5 remarques (au lieu de 40), RVMD 0,
+     SpaceX 1 (xAI). `check_carte` 129/0, `negatif_carte` 123/123, suite 8126 (rouge connu).
 5. **Relecture conversationnelle de la carte** — *arbitré par l'utilisateur le 2026-12-13, APRÈS la clôture du
    lot 4* (décision A/B/C rendue, NVDA, RVMD, SpaceX rejoués sur le parcours v6) ; remplace l'écran
    `CarteEmetteur.js` et tient G7/G10 sur de vraies cartes. Principe validé :

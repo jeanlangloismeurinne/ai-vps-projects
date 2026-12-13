@@ -31,8 +31,14 @@ Dossier d'ouverture, tri, arbitrages et acceptation (G1-G14) : `roadmap/V3/M6-ca
   (`comparer` : métiers, découpage et lignes identiques ; le reste listé en variations).
 - `releve.py` — ce que le parcours montre au modèle (`montres` : synthèse, pages produits en entier, documents non
   admis écartés) et la citation par M3. (`classement.py`, troisième lecture du contrat 1.x, est retiré.)
-- `relecture.py` — le relecteur indépendant (ne voit que la carte : métiers, lignes, inventaire et décisions, et ses
-  pièces) et sa mesure : trois erreurs injectées dans une copie (oubli, marché inventé, double compte).
+- `relecture.py` — le relecteur indépendant (ne voit que la carte : métiers et anciens noms, lignes, inventaire et
+  décisions, et ses pièces DATÉES ; la règle des décisions lui est donnée, il ne la relève pas) et sa mesure : trois
+  erreurs injectées dans une copie, chacune sur une LIGNE (oubli : une ligne propre, à défaut un métier ; marché
+  inventé : le marché entier, champs compris, sur une ligne propre ; double compte). Le code refuse un marché non
+  soutenu hors d'une ligne propre et un double compte hors des lignes (référentiel 2.1.0, lot 4b bis).
+- Société absorbée (lot 4b bis) : l'étape 1 la donne à part (`societes_absorbees`) ; le code la range comme ancien
+  nom du métier, sauf si la phrase qui présente le métier la nomme (alors un produit) ; un ancien nom relevé comme
+  élément est retiré de l'inventaire. Un article en tête d'un sous-marché est retiré avant la vérification.
 - **Un seul modèle** pour toutes les lectures (parcours et relecteur) : DeepSeek V4.1-Flash-1017, arbitrage du
   2026-12-12 — gardé par `check_carte` [G11].
 
@@ -121,11 +127,8 @@ de chaque métier que la société publie, puis va chercher ce qu'il n'a pas su 
 
 ## Ce qui n'existe PAS encore
 
-- **Lot 4b, suite** : l'acceptation hors dossier est faite (`tools/mesurer_carte.sh deux TICKER`, deux relevés,
-  rien rangé ; sorties dans `roadmap/V3/mesures/2026-12-13-lot4b-acceptation/`). Reste : `lecteur_carte` dans
-  `app/main.py`, le déploiement, le relevé au dossier de NVDA, RVMD, SpaceX, puis votre relecture (G7).
-  **Ne pas déployer ce code sans `lecteur_carte`** : les dossiers reprendraient pour la méthode nouvelle et
-  noteraient « carte : aucun modèle » à chaque passage.
+- **Lot 5** (relecture conversationnelle) : voir `roadmap/V3/M6-carte-sources-profit.md` §5. Outil de mesure du
+  relecteur seul : `tools/mesurer_carte.sh relire TICKER` (rien rangé).
 
 ## L'écran (lot 3c, 2026-12-12 ; contrat 1.4.0, référentiel 1.5.0)
 

@@ -2,7 +2,7 @@
 id: reprise-cartes-provenance
 status: prompt-de-reprise
 created: 2026-08-19
-updated: 2026-12-13 (M6 lot 4b construit et accepté hors dossier ; slidedeck.co en suspens) — historique des mises à jour : `git log` de ce fichier
+updated: 2026-12-13 (M6 lot 4b bis : xAI, relecteur recalé, référentiel 2.1.0 ; slidedeck.co en suspens) — historique des mises à jour : `git log` de ce fichier
 project: portfolio-tracker
 role: >
   Prompt de reprise du chantier V3. Ne porte que l'ÉTAT, le PROCHAIN PAS et les pointeurs. Récit →
@@ -35,8 +35,17 @@ au banc, pas « candidat ») ; SpaceX Space en bloc, Connectivity × {services, 
 **Déployé le 2026-12-13 (commit e2f22f6, backend + écran)**, `lecteur_carte` branché dans la tâche de fond. Relevés
 au dossier le même soir (0,021 $ avec relecteur ; textes : `mesures/2026-12-13-lot4b-acceptation/dossier_*.txt`) :
 NVDA 485 (lignes conformes), RVMD 486 (7 lignes conformes), SpaceX 487 (**« xAI × AI » encore là : 2 passages sur 3**).
-**Les trois dossiers sont arrêtés pour VOTRE relecture (G7)** — NE PAS valider SpaceX avant l'arbitrage xAI.
-**Prochain pas** : vos arbitrages (« Reste ouvert », M6 lot 4b), puis votre relecture, puis le lot 5.
+**Lot 4b bis (arbitrages du 2026-12-13 rendus : « OK avec les propositions »)**, référentiel **2.1.0** (détail :
+`M6-carte-sources-profit.md` §5 lot 4b bis ; mesures : `mesures/2026-12-13-lot4b-bis/`, ≈ 0,10 $) : (1) xAI — la
+société absorbée est un champ à part de l'étape 1, rangée par le code comme ancien nom du métier sauf si la phrase
+du métier la nomme (alors un produit) : SpaceX 4 relevés sur 4 sans ligne xAI, Cursor gardé 4/4 (une première
+forme, « anciens noms » seuls, perdait Cursor) ; (2) relecteur recalé (dates, anciens noms, règle donnée, gardes
+de code) : sur les cartes rangées NVDA 40 → 5 remarques, RVMD 0, SpaceX 1 (xAI, juste) ; la mesure par erreurs
+injectées était fausse (marché changé sans la clé ; oubli sur un non-ligne) — corrigée ; (3) Hugging Face « en
+construction » retenu, plan corrigé ; anciens marchés (Gaming, ProViz, Automotive) désormais anciens noms d'Edge :
+NVDA 2 relevés identiques. Un article en tête d'un sous-marché ne change plus sa ligne.
+**Prochain pas** : après le déploiement, la tâche de fond relève de nouveau NVDA, RVMD, SpaceX sous 2.1.0 (cartes
+non relues) → les lire (`tools/mesurer_carte.sh montrer TICKER`), puis VOTRE relecture (G7), puis le lot 5.
 
 **Ensuite, lot 5 de M6 (arbitré le 2026-12-13)** : relecture conversationnelle de la carte (glisser-déposer + chat ;
 le chat propose, un geste typé confirmé modifie la carte ; journal des corrections = mesure de l'autonomie) —
@@ -63,17 +72,13 @@ payante avant le module M6 (carte).**
 
 - **slidedeck.co : EN SUSPENS, à votre arbitrage** (tiers qui recopie sans auteur les présentations de toutes les
   sociétés ; content.spacex.com admise acte 52, spacex.com et starlink.com admises niveau C actes 53-54).
-- **M6 lot 4b, à arbitrer** : (1) SpaceX, fausse ligne « xAI × AI » au 2ᵉ passage sur 2 (la société absorbée qui
-  forme le métier SI, comptée en plus de Grok, X, Cursor) — garder et laisser le relecteur/votre relecture la
-  prendre, ou corriger la cause (une acquisition qui EST un métier se range comme ancien nom de ce métier) ;
-  (2) Hugging Face sort « en construction » (acquisition non conclue) et non « candidat » : le critère écrit au §5 ou
-  le résultat à retenir ? (3) signaux « non couvert » bruyants sur NVDA (anciens libellés de segments, produits
-  d'Edge en bloc, forme longue d'ACIE) : des signaux, pas des lignes, mais ils masquent un vrai oubli.
-  (4) **le relecteur n'est pas calibré sur la forme 2.0.0** : NVDA 40 remarques (lit encore Gaming / ProViz /
-  Automotive du 10-K périmé comme oublis ; prend chaque marché classé, « AI training [hyperscale] », pour un marché
-  non écrit) ; SpaceX : demande « dans son métier » pour Grok, X, Cursor — l'inverse de la règle (métier par
-  produits : vendu → ligne propre) ; RVMD : une remarque contradictoire. Il voit juste sur xAI. À recalibrer avant
-  qu'il ne noie votre relecture (cause : consigne et message, pas les exemples). Débats : doublons sur RVMD.
+- **M6, stabilité du classement (constaté au lot 4b bis)** : deux relevés d'un même titre ne concordent pas
+  toujours sur le LIBELLÉ du marché (SpaceX : « AI coding » / « AI », « AI infrastructure » / « cloud services » ;
+  RVMD : une région « EU » ajoutée, et 6/8 au lieu de 7/8 sur un passage — zoldonrasib × NSCLC 1L), ni sur le nom
+  d'un métier (« SI » / « Super Intelligence (“SI”) »). La structure (métiers, découpage, produits) tient. À
+  traiter avant d'exiger « deux passages identiques » (piste : comparer par produit, le marché en variation ; ou
+  fixer le nom d'un métier sur le segment publié). Signaux « non couvert » sur NVDA : à relire sous 2.1.0
+  (anciens noms d'Edge ajoutés). Débats : doublons sur RVMD.
 
 - **M1** : reste à l'écran — admettre, révoquer, corriger sur de vraies décisions, puis archiver `M1-fiche-emetteur.md`.
 - **À FAIRE : lignes surlignées dans le document et valeur de la source à l'écran** (reste de K12/K14 après M5) ;

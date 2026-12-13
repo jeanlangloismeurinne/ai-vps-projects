@@ -22,6 +22,10 @@ lance la carte sur tous les dossiers d'un coup (constat du 2026-12-12 : un dépl
                                                         comparés — transaction ANNULÉE : rien n'est rangé ni
                                                         déclaré, la dépense n'est imprimée qu'ici
     bash tools/mesurer_carte.sh montrer TICKER          gratuit : la carte en vigueur en texte
+    bash tools/mesurer_carte.sh relire TICKER [--plafond=0.02]
+                                                        le relecteur EN VIGUEUR sur la carte en vigueur, et sa
+                                                        mesure par erreurs injectées — rien n'est rangé ni
+                                                        déclaré, la dépense n'est imprimée qu'ici
 
 Le plafond porte sur les appels au modèle de CE lancement : au-delà, l'appel suivant est refusé (échec nommé).
 """
@@ -349,10 +353,31 @@ async def montrer(conn: Any, dossier: str) -> None:
         imprimer_carte(rangee)
 
 
+async def relire(conn: Any, dossier: str, plafond: float) -> None:
+    rangee = await CARTE.carte_en_vigueur(T.monde_en_base(conn).cartes, dossier)
+    if rangee is None:
+        print("Aucune carte en vigueur.")
+        return
+    lecteur = _reel(plafond, "relecteur")
+    rl = await CARTE.relire(rangee.carte, modele=lecteur)
+    print(f"Relecture de la carte rang {rangee.rang} ({rangee.carte.version_referentiel}) : {rl.statut} {rl.raison} — "
+          f"{len(rl.remarques)} remarque(s), {len(rl.refus)} refusée(s)")
+    for r in rl.remarques:
+        print(f"  - {r.nature} {r.ligne or r.nom} : {r.motif}")
+    for r in rl.refus:
+        print(f"  refus : {r}")
+    mes = await CARTE.mesurer_relecteur(rangee.carte, modele=lecteur)
+    print(f"Mesure par erreurs injectées : rappel {mes.rappel:.2f} (seuil {mes.seuil}) — impossibles "
+          f"{list(mes.impossibles)}")
+    for i in mes.injections:
+        print(f"  {'trouvée' if i.trouvee else 'MANQUÉE'} : {i.nature} — {i.detail}")
+    print(f"Dépense : {lecteur.total:.4f} $ ({lecteur.appels} appels) — NON déclarée au chef de dossier")
+
+
 async def main(argv: list[str]) -> int:
     options = {a.split("=", 1)[0]: a.split("=", 1)[1] for a in argv if a.startswith("--") and "=" in a}
     args = [a for a in argv if not a.startswith("--")]
-    if not args or args[0] not in {"a-blanc", "credit", "passage", "reproduire", "deux", "montrer"}:
+    if not args or args[0] not in {"a-blanc", "credit", "passage", "reproduire", "deux", "montrer", "relire"}:
         print(__doc__)
         return 2
     mode = args[0]
@@ -372,6 +397,8 @@ async def main(argv: list[str]) -> int:
                 await passage(conn, dossier, float(options.get("--plafond", "0.40")))
             elif mode == "deux":
                 await deux(conn, dossier, float(options.get("--plafond", "0.10")))
+            elif mode == "relire":
+                await relire(conn, dossier, float(options.get("--plafond", "0.02")))
             elif mode == "reproduire":
                 await reproduire(conn, dossier, float(options.get("--plafond", "0.20")))
             else:

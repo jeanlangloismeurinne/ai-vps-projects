@@ -10,9 +10,12 @@ la STRUCTURE décide des lignes ; il ne propose au comité que les débats.
 
 Étapes (chacune : vérification mot pour mot par le code, un tour de correction sur ses refus) :
   1   métiers d'après les documents de synthèse, le plus récent faisant foi ; segments des comptes en plancher ;
+      anciens noms gardés s'ils sont écrits ; la société absorbée dont l'activité est le métier en devient un ancien
+      nom, sauf si la phrase qui présente le métier la nomme (un produit) ;
   2   métier manquant d'après les pages produits = CANDIDAT, cartographié jusqu'au bout ;
   3a  découpage de chaque métier (produits / sous-marchés publiés / en bloc) ;
-  3b  inventaire, deux lectures, union (le code fusionne les noms d'un même produit), écarts listés ;
+  3b  inventaire, deux lectures, union (le code fusionne les noms d'un même produit), écarts listés ; un métier, un
+      de ses anciens noms ou un sous-marché relevé comme élément est retiré (sinon compté deux fois) ;
   3c  classement de chaque entrée en champs fixes (produit, quoi, précision, moment, où) ; le code groupe :
       ligne = produit × quoi × moment × où, la précision est un paramètre, une entrée moins précise se fond dans le
       seul groupe compatible ; accord vérifié par le code sur la phrase ;
@@ -38,6 +41,7 @@ from . import contrat as C
 F = coeur.forme
 RANG = {C.VENDU: 4, C.ACCORD_NON_CONCLU: 3, C.EN_DEVELOPPEMENT: 2, C.PLATEFORME: 1}
 CHAMPS = ("quoi", "precision", "moment", "ou")
+ARTICLE = re.compile(r"^(the|a|an)\s+", re.I)   # article anglais en tête d'un nom recopié
 CLE = ("quoi", "moment", "ou")      # une ligne = produit × quoi × moment × où ; la précision est un paramètre
 
 
@@ -74,6 +78,11 @@ def rattacher(nom: Any, metiers: Sequence[Mapping[str, Any]]) -> Mapping[str, An
         if f and any(len(a) > 3 and (a in f or f in a) for a in alias(m["nom"])):
             return m
     return None
+
+
+def _anciens(m: Mapping[str, Any]) -> str:
+    """Les anciens noms d'un métier, tels que les étapes les voient (la société absorbée qui le forme comprise)."""
+    return f" (anciens noms : {', '.join(m['anciens_noms'])})" if m.get("anciens_noms") else ""
 
 
 class _Lecteur:
@@ -282,7 +291,28 @@ async def _parcours(L: _Lecteur, pa: Mapping[str, Any], synthese: list[dict[str,
                 segs.append(seg.membre)
         m["segments"] = segs
         m["origine"] = C.DE_LA_SYNTHESE
-        m["anciens_noms"] = [str(a) for a in m.get("anciens_noms") or [] if str(a or "").strip()]
+        donnes, m["anciens_noms"] = m.get("anciens_noms") or [], []
+        for a in (str(x or "").strip() for x in donnes):
+            if not a:
+                continue
+            if any(dans(a, p["texte"]) for p in synthese):   # un ancien nom est écrit, comme le nom
+                m["anciens_noms"].append(a)
+            else:
+                L.signaux.append(f"métier « {m['nom']} » : ancien nom « {a} » écrit dans aucun passage — retiré")
+        # la société absorbée dont l'activité EST le métier : un ancien nom du métier, jamais une ligne à côté de ses
+        # propres produits. Si la phrase qui présente le métier la nomme, c'est un produit du métier : refusée (dans le
+        # doute, une ligne en double que le relecteur relève plutôt qu'une ligne perdue).
+        for a in (str(x or "").strip() for x in m.get("societes_absorbees") or []):
+            if not a or F(a) in {F(x) for x in m["anciens_noms"]}:
+                continue
+            if not any(dans(a, p["texte"]) for p in synthese):
+                L.signaux.append(f"métier « {m['nom']} » : société absorbée « {a} » écrite dans aucun passage — ignorée")
+            elif dans(a, m.get("phrase")):
+                L.signaux.append(f"métier « {m['nom']} » : « {a} » est nommée dans la phrase qui présente le métier — "
+                                 "un produit du métier, pas la société absorbée")
+            else:
+                m["anciens_noms"] += [a]
+                L.signaux.append(f"métier « {m['nom']} » : société absorbée « {a} » rangée comme ancien nom")
     couverts = {s for m in metiers for s in m["segments"]}
     noms = {F(m["nom"]) for m in metiers} | {F(a) for m in metiers for a in m["anciens_noms"]}
     for s in plancher:
@@ -294,7 +324,7 @@ async def _parcours(L: _Lecteur, pa: Mapping[str, Any], synthese: list[dict[str,
     # 2. Pages produits : un métier manquant ? (candidat, cartographié jusqu'au bout)
     if pages:
         liste = "\n".join(f"- {m['nom']} : {m.get('phrase') or ''}"
-                          + (f" (anciens noms : {', '.join(m['anciens_noms'])})" if m["anciens_noms"] else "")
+                          + _anciens(m)
                           for m in metiers)
         _, cands = await L.appeler(
             "2 métier manquant", str(pa["consigne_metier_manquant"]),
@@ -321,7 +351,11 @@ async def _parcours(L: _Lecteur, pa: Mapping[str, Any], synthese: list[dict[str,
     liste = "\n".join(f"- {m['nom']}" + (" (candidat)" if m["statut"] == C.CANDIDAT else "") for m in metiers)
     o3a, gardes = await L.appeler(
         "3a découpage", str(pa["consigne_decoupage"]), f"Métiers :\n{liste}\n\n{msg_synth}",
-        lambda o: [dict(sm, metier=x.get("nom")) for x in _liste(o, "metiers") if isinstance(x, Mapping)
+        # le nom d'un sous-marché est son identité : un article recopié en tête (« the sale of… ») n'en fait pas un
+        # autre — retiré avant la vérification mot pour mot (le nom sans article reste écrit)
+        lambda o: [dict(sm, metier=x.get("nom"), nom=ARTICLE.sub("", str(sm.get("nom") or "")))
+                   if isinstance(sm, Mapping) else sm    # pas un objet : refusé par la vérification
+                   for x in _liste(o, "metiers") if isinstance(x, Mapping)
                    and x.get("decoupage") == C.PAR_SOUS_MARCHES for sm in x.get("sous_marches") or []],
         lambda xs: L.verifier(xs))
     for m in metiers:
@@ -335,7 +369,9 @@ async def _parcours(L: _Lecteur, pa: Mapping[str, Any], synthese: list[dict[str,
         m["motif"] = str(x.get("motif") or "") or "(découpage non répondu : en bloc)"
 
     # 3b. Inventaire, deux lectures, union
-    liste = "\n".join(f"- {m['nom']} : {'DÉTAILLÉ' if m['decoupage'] == C.PAR_PRODUITS else 'GAMMES'}"
+    liste = "\n".join(f"- {m['nom']}"
+                      + _anciens(m)
+                      + f" : {'DÉTAILLÉ' if m['decoupage'] == C.PAR_PRODUITS else 'GAMMES'}"
                       + (f" (prévu par sous-marchés : {', '.join(str(sm['nom']) for sm in m['sous_marches'])})"
                          if m["sous_marches"] else " (prévu en bloc)" if m["decoupage"] != C.PAR_PRODUITS else "")
                       for m in metiers)
@@ -349,7 +385,9 @@ async def _parcours(L: _Lecteur, pa: Mapping[str, Any], synthese: list[dict[str,
         _, els = await L.appeler(f"3b inventaire {k}", consigne3, msg3, lambda o: _liste(o, "elements"),
                                  lambda xs: L.verifier(xs, autres=("marche",), en_plus=statut_element))
         lectures.append(els)
-    interdits = {F(m["nom"]) for m in metiers} | {F(str(sm["nom"])) for m in metiers for sm in m["sous_marches"]}
+    # ni un métier, ni un de ses anciens noms (dont la société absorbée qui le forme), ni un sous-marché publié
+    interdits = {F(m["nom"]) for m in metiers} | {F(a) for m in metiers for a in m["anciens_noms"]} | \
+        {F(str(sm["nom"])) for m in metiers for sm in m["sous_marches"]}
     groupes: list[set[str]] = []
 
     def grouper(e: Mapping[str, Any]) -> None:
@@ -378,7 +416,7 @@ async def _parcours(L: _Lecteur, pa: Mapping[str, Any], synthese: list[dict[str,
     ecarts = sorted(f"{sorted(groupes[g])[0]} × {mk or 'sans marché'} : lu par la lecture {1 if (g, mk) in par_lecture[0] else 2} seulement"
                     for g, mk in set(par_lecture[0]) ^ set(par_lecture[1]))
     if retires:
-        L.signaux.append(f"inventaire : {retires} entrée(s) retirée(s) (un métier ou un sous-marché relevé comme élément)")
+        L.signaux.append(f"inventaire : {retires} entrée(s) retirée(s) (un métier, un de ses anciens noms ou un sous-marché relevé comme élément)")
 
     # 3c. Classement de chaque entrée en champs fixes ; le code groupe par champs égaux
     entrees = {f"E{k}": dict(e) for k, e in enumerate(union.values(), 1)}
