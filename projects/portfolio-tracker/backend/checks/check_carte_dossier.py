@@ -65,6 +65,12 @@ DOSSIER = KD.EMETTEUR
 COUT = CF.COUT
 
 
+def comptes_un_axe(membres=("Instruments", "Therapeutics")):
+    """Les comptes de la société fictive ventilés sur un axe qui ne fait pas de métiers (`dossier.axes_des_metiers`) :
+    la carte demande la liste générique, et le scénario du dossier reste celui d'une seule demande."""
+    return CF.comptes(membres, axe="segments")
+
+
 def bon_debat(carte, i=1):
     d = carte.debats[i - 1]
     return {"question": d.question, "lignes": [list(x) for x in d.lignes], "propose": i}
@@ -73,7 +79,7 @@ def bon_debat(carte, i=1):
 def vue_recueil(statut=R.REPONDUE, **champs):
     """Les travaux de la collecte pour les demandes de la carte : tous au même statut (réglés par défaut)."""
     return R.VueTravaux({d.cle: {"cle": d.cle, "statut": statut, **champs}
-                         for d in CDOS._collecte(EM, C.demandes_du_dossier(CF.comptes()))})
+                         for d in CDOS._collecte(EM, C.demandes_du_dossier(comptes_un_axe()))})
 
 
 REGLEE = vue_recueil()
@@ -81,7 +87,7 @@ TOUT_LU = K.VueLecture()
 
 
 async def etablir(depot, kd, *, modele, permis=True, echecs=0, comptes="defaut", recueil=REGLEE, lecture=TOUT_LU):
-    return await C.etablir_au_dossier(depot, comptes=CF.comptes() if comptes == "defaut" else comptes,
+    return await C.etablir_au_dossier(depot, comptes=comptes_un_axe() if comptes == "defaut" else comptes,
                                       connaissance=kd, emetteur=EM, modele=modele, le=JOUR, releve_permis=permis,
                                       echecs=echecs, vue_recueil=recueil, vue_lecture=lecture)
 
@@ -219,33 +225,35 @@ def _corps() -> None:
         n2 = len(m.appels)
         r_dossier = copy.deepcopy(C.referentiel())
         r_dossier["dossier"]["motif_min"] = 25
-        cle_a = await CDOS.cle_de_releve(kd, EM, CF.comptes())
-        cle_dossier = await CDOS.cle_de_releve(kd, EM, CF.comptes(), r_dossier)
+        cle_a = await CDOS.cle_de_releve(kd, EM, comptes_un_axe())
+        cle_dossier = await CDOS.cle_de_releve(kd, EM, comptes_un_axe(), r_dossier)
         r_ecran = copy.deepcopy(C.referentiel())
         r_ecran["ecran"]["lignes_autour"] = int(r_ecran["ecran"]["lignes_autour"]) + 3
         r_ecran["version"] = r_ecran["version"] + "-essai"
-        cle_ecran = await CDOS.cle_de_releve(kd, EM, CF.comptes(), r_ecran)
+        cle_ecran = await CDOS.cle_de_releve(kd, EM, comptes_un_axe(), r_ecran)
         r_lecture = copy.deepcopy(C.referentiel())
         r_lecture["lecture"]["passages_max"] = int(r_lecture["lecture"]["passages_max"]) + 1
-        cle_lecture = await CDOS.cle_de_releve(kd, EM, CF.comptes(), r_lecture)
-        cle_comptes = await CDOS.cle_de_releve(kd, EM, CF.comptes(("Instruments",)))
+        cle_lecture = await CDOS.cle_de_releve(kd, EM, comptes_un_axe(), r_lecture)
+        cle_comptes = await CDOS.cle_de_releve(kd, EM, comptes_un_axe(("Instruments",)))
         lec, lignes = CF.lecture_m3("doc-communique-2", "annonces_importantes", "2026-12-01",
                                     ["Communiqué fictif deux.", "Our products include the Zeta Analyzer 3."])
         await kd.ranger_lecture(lec, lignes)
         v3 = await etablir(depot, kd, modele=m)
-        return n1, n2, v2, cle_a, cle_dossier, cle_ecran, cle_lecture, cle_comptes, v3, len(m.appels), await depot.cartes(EM)
+        return (n1, n2, v2, cle_a, cle_dossier, cle_ecran, cle_lecture, cle_comptes, v3, len(m.appels),
+                await depot.cartes(EM), [a[0] for a in m.appels[:n1]])
     r, _ = run(s_une_fois())
     if r:
-        n1, n2, v2, cle_a, cle_dossier, cle_ecran, cle_lecture, cle_comptes, v3, n3, cartes = r
-        b.check(n1 == 4,
-                "[R] un relevé : trois lectures et le relecteur, dans la même étape", f"{n1}")
+        n1, n2, v2, cle_a, cle_dossier, cle_ecran, cle_lecture, cle_comptes, v3, n3, cartes, quoi_r = r
+        b.check(n1 > 0 and quoi_r[-1] == "relecture" and quoi_r.count("relecture") == 1
+                and {"metiers", "inventaire", "classement", "listes"} <= set(quoi_r),
+                "[R] un relevé : les lectures du parcours et le relecteur, dans la même étape", f"{quoi_r}")
         b.check(n2 == n1 and v2.a_jour and len(cartes) == 2,
                 "[R] mêmes documents, mêmes comptes, même méthode : rien n'est relu", f"{n1} {n2}")
         b.check(cle_dossier == cle_a, "[R] la section de la validation ne change pas la clé de relevé")
         b.check(cle_ecran == cle_a, "[R] l'écran et le numéro de version ne changent pas la clé de relevé (lot 3c)")
         b.check(cle_lecture != cle_a and cle_comptes != cle_a,
                 "[R] une méthode de relevé ou des segments publiés changés : la clé change")
-        b.check(n3 == n1 + 4 and v3.a_jour and v3.rangee.rang == cartes[-1]["rang"],
+        b.check(n3 > n1 and v3.a_jour and v3.rangee.rang == cartes[-1]["rang"],
                 "[R] un document lu de plus : relevée de nouveau, la nouvelle carte en vigueur", f"{n3} {cartes}")
     else:
         b.check(False, "[R] le scénario du relevé unique a planté")
@@ -315,29 +323,32 @@ def _corps() -> None:
     # ── [D] le pas ──────────────────────────────────────────────────────────────────────────────────
     async def s_pas():
         depot, kd = C.DepotMemoire(), await CF.depot_fictif()
-        v = await etablir(depot, kd, modele=CF.Simule())
+        m_pas = CF.Simule()
+        v = await etablir(depot, kd, modele=m_pas)
         envoi = C.EnvoiCarte(EM)
         pas = pas_de(v, envoi)
         r1, r2 = pas.executer(CD.Contexte(EM)), pas.executer(CD.Contexte(EM))
         await C.ranger_envoi(depot, envoi)
         v_apres = await etablir(depot, kd, modele=CF.Simule())
-        incomplet = CF.Simule(classement={k: x for k, x in CF.CLASSEMENT.items() if k[0] != "Fictinib"})
+        # Fictinib relevé sous un métier que la carte n'a pas : il reste sans métier (règle de l'étape 4).
+        incomplet = CF.Simule(inventaire=[x if x["nom"] != "Fictinib" else {**x, "metier": "Devices"}
+                                          for x in CF.INVENTAIRE])
         d2 = C.DepotMemoire()
         vi = await etablir(d2, kd, modele=incomplet)
         ri = pas_de(vi, C.EnvoiCarte(EM)).executer(CD.Contexte(EM))
-        return v, r1, r2, v_apres, ri
+        return v, r1, r2, v_apres, ri, len(m_pas.appels)
     r, _ = run(s_pas())
     if r:
-        v, r1, r2, v_apres, ri = r
+        v, r1, r2, v_apres, ri, n_pas = r
         total = v.rangee.depense().modeles_usd if v.rangee else -1
-        b.check(abs(total - 4 * COUT) < 1e-9 and abs(r1.depense.modeles_usd - total) < 1e-9
+        b.check(abs(total - n_pas * COUT) < 1e-9 and abs(r1.depense.modeles_usd - total) < 1e-9
                 and r2.depense.total_usd == 0 and not v_apres.a_declarer,
                 "[D] la dépense de la carte et du relecteur déclarée une fois (rejeu et passage suivant compris)",
                 f"{total} {r1.depense} {r2.depense}")
         b.check(r1.issue in (CD.FAIT, CD.INDISPONIBLE) and "ligne(s)" in (r1.motif or "") and "relecteur" in r1.motif,
                 "[D] le pas dit la carte : lignes, traitements, débats, remarques du relecteur", f"{r1}")
-        b.check(ri.issue == CD.INDISPONIBLE and "non classée" in ri.motif and "Fictinib" in ri.motif,
-                "[D] une ligne non classée : « indisponible », la ligne nommée", f"{ri}")
+        b.check(ri.issue == CD.INDISPONIBLE and "sans métier" in ri.motif and "Fictinib" in ri.motif,
+                "[D] un élément sans métier : « indisponible », l'élément nommé", f"{ri}")
         complet = v.rangee and not v.rangee.carte.non_classes() and not v.rangee.carte.non_couverts()
         b.check(complet and r1.issue == CD.FAIT, "[D] tout couvert et classé : « fait »", f"{r1}")
     else:
@@ -433,9 +444,9 @@ def _corps() -> None:
     b.check(genres == {"presentation_aux_investisseurs": "cloture", "liste_des_programmes_ou_produits": ""},
             "[Q] la carte demande la présentation aux investisseurs depuis la clôture et la liste des programmes ou "
             "produits (question 4 → a)", f"{genres}")
-    b.check([d.genre for d in C.demandes_du_dossier(CF.comptes())] == ["liste_des_programmes_ou_produits"],
+    b.check([d.genre for d in C.demandes_du_dossier(comptes_un_axe())] == ["liste_des_programmes_ou_produits"],
             "[Q] sans clôture connue, rien n'est demandé « depuis » : la présentation n'est pas demandée",
-            f"{C.demandes_du_dossier(CF.comptes())}")
+            f"{C.demandes_du_dossier(comptes_un_axe())}")
 
     # ── [M] la recherche ciblée (lot 4, référentiel 1.9.0) : une demande par métier publié, puis les manques ────────
     from types import SimpleNamespace as NS
@@ -535,7 +546,7 @@ def _corps() -> None:
             f"{v and v.attente} {n} {c}")
 
     def issue(recueil, *, executer, envoi_recueil=None, v=None):
-        vue = v if v is not None else C.VueCarte(EM, demandes=C.demandes_du_dossier(CF.comptes()))
+        vue = v if v is not None else C.VueCarte(EM, demandes=C.demandes_du_dossier(comptes_un_axe()))
         er = R.Envoi() if envoi_recueil is None else envoi_recueil
         pas = pas_de(vue, C.EnvoiCarte(EM), recueil, er)
         return (pas.executer if executer else pas.suivre)(CD.Contexte(EM)), er
@@ -572,7 +583,8 @@ def _corps() -> None:
 
     # ── [B] [L] [K] le dossier, conduit par le déclencheur (monde : `monde_carte`, plus haut) ───────────
     async def s_bout():
-        m = CF.Simule()
+        # Un nom écrit dans une énumération que la carte ne porte pas (la société acquise) : un manque à chercher.
+        m = CF.Simule(listes=CF.LISTES + [(CF.COMMUNIQUE[4], ["Sigma Therapeutics"])])
         monde = await monde_carte(m)
         ordre_filtres = None     # au passage qui relève la carte, le tri des filtres était-il déjà fait ?
         for _ in range(14):
@@ -628,18 +640,19 @@ def _corps() -> None:
                 "[B] après le tri des filtres, la carte relevée ; le dossier s'arrête pour votre relecture",
                 f"{arret.arret} {arret.faits}")
         b.check(len(cartes) == 1 and c and c.carte.statut_lecture == C.LUE and c.carte.elements
-                and c.relecture is not None and quoi[:4] == ["listes", "elements", "classement", "relecture"],
+                and c.relecture is not None and quoi[-1] == "relecture" and quoi.count("relecture") == 1
+                and {"metiers", "inventaire", "classement", "listes"} <= set(quoi),
                 "[B] une carte relevée et relue par le relecteur dans la même étape", f"{cartes} {quoi}")
-        b.check(appels_apres == appels_arret == 4,
+        b.check(appels_apres == appels_arret == len(quoi) > 0,
                 "[B] des passages de plus pendant l'attente ne relèvent rien", f"{appels_arret} {appels_apres}")
-        b.check(abs(depense_carte(arret) - (4 * COUT + 0.008)) < 1e-9 and len(declarees) == 1,
+        b.check(abs(depense_carte(arret) - (appels_arret * COUT + 0.008)) < 1e-9 and len(declarees) == 1,
                 "[B] la dépense de la carte déclarée au chef de dossier une fois — ses lectures et le web de ses "
                 "demandes (G11)", f"{depense_carte(arret)}")
         b.check(perimee and "refaite" in perimee and "lecture:carte" not in e_refus.actes_accomplis,
                 "[B] une validation sur une autre carte : refusée, l'acte n'est pas enregistré", f"{perimee}")
         b.check(val.auteur == "gerant" and "lecture:carte" in e_val.actes_accomplis,
                 "[B] votre validation enregistre l'acte de relecture", f"{e_val.actes_accomplis}")
-        b.check(fin.arret and fin.arret.motif == CD.ARRET_PARCOURS_TERMINE and appels_fin == 4,
+        b.check(fin.arret and fin.arret.motif == CD.ARRET_PARCOURS_TERMINE and appels_fin == appels_arret,
                 "[B] le dossier finit ; rien n'est relu", f"{fin.arret} {appels_fin}")
         col = dict(lot3b["collecte"])
         b.check(set(col) == {"liste_des_programmes_ou_produits", "presentation_aux_investisseurs"}
@@ -719,7 +732,7 @@ def _corps() -> None:
     if r:
         n_avant, n_apres, e2, declarees = r
         rouvert = [l for l in e2.journal if l.pas == "carte" and l.evenement == "pas_rouvert"]
-        b.check(n_apres == n_avant + 4 and rouvert and len(declarees) == 2,
+        b.check(n_apres > n_avant and rouvert and len(declarees) == 2,
                 "[L] méthode changée, interrupteur allumé : la carte relevée de nouveau, le pas rouvert, la dépense "
                 "déclarée", f"{n_avant} {n_apres} {rouvert}")
         b.check(e2.arret and e2.arret.motif == CD.ARRET_ACTE_HUMAIN and e2.arret.cle == "lecture:carte"
@@ -745,7 +758,7 @@ def _corps() -> None:
                 CC.referentiel = anc
             return n_avant, len(m.appels), await etat(monde)
     r, _ = run(s_relire_coupe())
-    b.check(r is not None and r[0] == r[1] == 4 and r[2].arret and r[2].arret.motif == CD.ARRET_PARCOURS_TERMINE,
+    b.check(r is not None and r[0] == r[1] > 0 and r[2].arret and r[2].arret.motif == CD.ARRET_PARCOURS_TERMINE,
             "[L] interrupteur `relire_dossier_termine` coupé (développement) : un dossier terminé n'est pas relevé",
             f"{r and (r[0], r[1], r[2].arret)}")
 
@@ -776,19 +789,19 @@ def _corps() -> None:
             CC.referentiel, CDOS.metiers = anc_r, anc_m
         sujets = [x for _, x in monde.outils.adaptateurs[0].sujets]
         if not relue:
-            dernier = [a[2] for a in m.appels if a[0] == "elements"][-1]
-            avant = [a[2] for a in m.appels[:n_avant] if a[0] == "elements"][-1]
+            dernier = [a[2] for a in m.appels if a[0] == "inventaire"][-1]
+            avant = [a[2] for a in m.appels[:n_avant] if a[0] == "inventaire"][-1]
             return n_avant, len(m.appels), e2, sujets, (avant, dernier)
         return n_avant, len(m.appels), e2, sujets
     r, _ = run(s_non_relue(False))
     if r:
         n_avant, n_apres, e2, sujets, (avant, dernier) = r
-        entier = re.compile(r"\(liste_des_programmes_ou_produits, [^)]*document")
+        entier = re.compile(r"\[S\d+\] \(page produits ")
         b.check(bool(entier.search(avant)) and not entier.search(dernier),
                 "[N] la carte refaite ne montre plus en entier les documents d'une demande abandonnée (la liste "
                 "générique, remplacée par les demandes par métier)", f"{bool(entier.search(avant))} "
                                                                       f"{bool(entier.search(dernier))}")
-        b.check({"Alpha", "Beta"} <= set(sujets) and n_apres == n_avant + 4,
+        b.check({"Alpha", "Beta"} <= set(sujets) and n_apres > n_avant,
                 "[N] une carte non relue, méthode changée, de nouveaux documents à demander : les demandes partent et "
                 "la carte se relève (interrupteur coupé)", f"{sujets} {n_avant} {n_apres}")
         b.check(e2.arret and e2.arret.motif == CD.ARRET_ACTE_HUMAIN and e2.arret.cle == "lecture:carte"
@@ -805,13 +818,13 @@ def _corps() -> None:
     async def s_perimee():
         kd = await CF.depot_fictif()
         vide, m_v = C.DepotMemoire(), CF.Simule()
-        await C.etablir_au_dossier(vide, comptes=CF.comptes(), connaissance=kd, emetteur=EM, modele=m_v, le=JOUR,
+        await C.etablir_au_dossier(vide, comptes=comptes_un_axe(), connaissance=kd, emetteur=EM, modele=m_v, le=JOUR,
                                    releve_permis=False, echecs=0, vue_recueil=REGLEE, vue_lecture=TOUT_LU,
                                    releve_si_perimee=True)
-        d, m1 = C.DepotMemoire(), CF.Simule(echec=RuntimeError("panne simulée"), echec_sur="elements")
+        d, m1 = C.DepotMemoire(), CF.Simule(echec=RuntimeError("panne simulée"), echec_sur="inventaire")
         await etablir(d, kd, modele=m1)
         m2 = CF.Simule()
-        await C.etablir_au_dossier(d, comptes=CF.comptes(), connaissance=kd, emetteur=EM, modele=m2, le=JOUR,
+        await C.etablir_au_dossier(d, comptes=comptes_un_axe(), connaissance=kd, emetteur=EM, modele=m2, le=JOUR,
                                    releve_permis=False, echecs=0, vue_recueil=REGLEE, vue_lecture=TOUT_LU,
                                    releve_si_perimee=True)
         return len(m_v.appels), bool(m1.appels), len(m2.appels)
@@ -843,6 +856,21 @@ def _corps() -> None:
         r, _ = run(s_pause())
     b.check(r is not None and r[0] == 0 and not r[1],
             "[K] en pause de dépense : la carte n'est pas relevée", f"{r}")
+
+    # [W] (lot 4b) la tâche de fond donne à l'étude un lecteur de la carte — sans lui, chaque dossier attendrait
+    # « carte : aucun modèle » ; c'est le même modèle réel que celui des filtres, sous la même condition de clef.
+    import ast
+    arbre = ast.parse((BACKEND / "app" / "main.py").read_text())
+    tache = next((f for f in ast.walk(arbre) if isinstance(f, ast.AsyncFunctionDef) and f.name == "_passage_des_etudes"),
+                 None)
+    appels = [n for n in ast.walk(tache) if isinstance(n, ast.Call) and getattr(n.func, "attr", "") == "monde_en_base"] \
+        if tache else []
+    donne = [k.value.id for c in appels for k in c.keywords if k.arg == "lecteur_carte" and isinstance(k.value, ast.Name)]
+    affecte = {t.id: n.value for n in ast.walk(tache) if isinstance(n, ast.Assign) for t in n.targets
+               if isinstance(t, ast.Name)} if tache else {}
+    source = ast.unparse(affecte[donne[0]]) if donne and donne[0] in affecte else ""
+    b.check(len(appels) == 1 and donne and "modele_reel" in source and source == ast.unparse(affecte.get("lecteur_filtres", ast.Constant(None))),
+            "[W] la tâche de fond donne un lecteur à la carte : le modèle réel, comme aux filtres", f"{donne} {source}")
 
 
 def main() -> int:

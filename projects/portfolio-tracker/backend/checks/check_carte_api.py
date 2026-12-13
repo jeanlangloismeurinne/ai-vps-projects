@@ -91,7 +91,7 @@ async def _connaissance(kd, emetteur):
 def _carte_avec(pieces):
     return C.Carte(emetteur=CF.EMETTEUR, elements=(C.Element(nom="Zeta", marche="", statut=C.VENDU,
                                                              origine=C.ORIGINES[0], pieces=tuple(pieces)),),
-                   listes=(), non_nommes=None, refus=(), signaux=(), statut_lecture=C.LUE, raison="",
+                   listes=(), refus=(), signaux=(), statut_lecture=C.LUE, raison="",
                    passages=1, documents=1, version_referentiel="t", modele="t", le=CF.LE, comptes_document="")
 
 
@@ -107,7 +107,7 @@ def _corps() -> None:
     sec = C.referentiel()
     b.check(v.get("regles_validation") == {"motif_min": int(sec["dossier"]["motif_min"]),
                                            "debats_min": int(sec["dossier"]["debats_min"]),
-                                           "debats_max": int(sec["classement"]["debats_max"])},
+                                           "debats_max": int(sec["parcours"]["debats_max"])},
             "[A1] l'écran reçoit les bornes de la validation du référentiel (motif, nombre de débats)",
             f"{v.get('regles_validation')}")
     b.check(r.status_code == 200 and v.get("carte") is None and v.get("pieces") == {} and v.get("validations") == []
@@ -128,13 +128,14 @@ def _corps() -> None:
     v = r.json() if r.status_code == 200 else {}
     carte_obj = (v.get("carte") or {}).get("carte") or {}
     pieces = v.get("pieces") or {}
-    citees = [p for el in carte_obj.get("elements", []) for p in el.get("pieces", [])]
+    citees = [m["piece"] for m in carte_obj.get("metiers", []) if m.get("piece")]
+    citees += [s["piece"] for m in carte_obj.get("metiers", []) for s in m.get("sous_marches", []) if s.get("piece")]
+    citees += [p for el in carte_obj.get("elements", []) for p in el.get("pieces", [])]
     citees += [l["piece"] for l in carte_obj.get("listes", []) if l.get("piece")]
-    citees += [carte_obj["non_nommes"]["piece"]] if carte_obj.get("non_nommes") else []
     citees += [d["piece"] for d in carte_obj.get("debats", [])]
     ids = {p["origines"]["piece"] for p in citees}
     b.check(r.status_code == 200 and len(ids) >= 3 and ids <= set(pieces),
-            "[A2] chaque pièce citée par la carte (éléments, listes, non nommés, débats) a son entrée à l'écran",
+            "[A2] chaque pièce citée par la carte (métiers, sous-marchés, éléments, listes, débats) a son entrée à l'écran",
             f"{r.status_code} {len(ids)} {sorted(ids - set(pieces))[:3]}")
     cles = (v.get("carte") or {}).get("cles")
     b.check(cles == [list(el.cle()) for el in CDK.run(C.carte_en_vigueur(monde.cartes, DOSSIER))[0].carte.elements]
@@ -170,7 +171,10 @@ def _corps() -> None:
                      elements=(C.Element(nom="Zeta", marche="", statut=C.VENDU, origine=C.ORIGINES[0],
                                          pieces=(pc("element"),)),),
                      listes=(C.EntreeDeListe(source=C.LISTE_DU_DOCUMENT, nom="Zeta", piece=pc("liste")),),
-                     non_nommes=C.NonNommes(nombre=3, piece=pc("non-nommes")), refus=(), signaux=(),
+                     metiers=(C.Metier(nom="Instruments", statut=C.METIER_VENDU, origine=C.DE_LA_SYNTHESE,
+                                       decoupage=C.PAR_SOUS_MARCHES, piece=pc("metier"),
+                                       sous_marches=(C.SousMarche(nom="Hospital", piece=pc("sous-marche")),)),),
+                     refus=(), signaux=(),
                      statut_lecture=C.LUE, raison="", passages=1, documents=1, version_referentiel="t", modele="t",
                      le=CF.LE, comptes_document="",
                      debats=(C.Debat(question="q", lignes=(("zeta", ""),), piece=pc("debat")),))
@@ -179,8 +183,9 @@ def _corps() -> None:
                                                piece=pc("valide")),
                                  C.DebatValide(question="q2", lignes=(("zeta", ""),), origine=C.DEBAT_DU_GERANT)))
     vues = [p.origines["piece"] for p in EC.pieces_de(sortes, [valid])]
-    b.check(vues == ["p-element", "p-liste", "p-non-nommes", "p-debat", "p-valide"],
-            "[A2] chaque sorte de pièce est montrée : élément, liste, non nommés, débat proposé, débat validé", f"{vues}")
+    b.check(vues == ["p-metier", "p-sous-marche", "p-element", "p-liste", "p-debat", "p-valide"],
+            "[A2] chaque sorte de pièce est montrée : métier, sous-marché, élément, liste, débat proposé, débat validé",
+            f"{vues}")
 
     # ── [A4] valider (avant [A3] : sur la carte que l'écran vient de montrer) ──────────────────────
     emp = (v.get("carte") or {}).get("empreinte")

@@ -18,7 +18,7 @@ from typing import Any, Mapping, Sequence
 
 from app.modules.connaissance import contrat as K
 
-from . import classement, coeur
+from . import coeur
 from . import contrat as C
 
 
@@ -31,30 +31,33 @@ def _ref(ref: Mapping[str, Any] | None) -> dict[str, Any]:
 def _textes(carte: C.Carte) -> list[str]:
     """Toutes les phrases que voit le relecteur."""
     out = [p.libelle for e in carte.elements for p in e.pieces]
+    out += [m.piece.libelle for m in carte.metiers if m.piece is not None]
+    out += [s.piece.libelle for m in carte.metiers for s in m.sous_marches if s.piece is not None]
     out += [e.piece.libelle for e in carte.listes if e.piece is not None]
-    if carte.non_nommes is not None:
-        out.append(carte.non_nommes.piece.libelle)
     return list(dict.fromkeys(out))
 
 
 def message(carte: C.Carte) -> str:
-    par_id = classement.ids(carte.elements)
-    lid_de = {e.cle(): lid for lid, e in par_id.items()}
+    """La carte (contrat 2.0.0) : ses métiers, leur découpage et leurs sous-marchés, puis chaque élément de
+    l'inventaire avec sa décision et ses phrases ; les identifiants sont ceux des débats (`coeur.identifiants`)."""
+    lid_de = {k: lid for lid, k in coeur.identifiants(carte).items()}
     blocs = []
-    for lid, e in par_id.items():
-        t = e.traitement or "non classée"
-        if e.traitement == C.RATTACHEE:
-            t += f" à {lid_de.get(e.rattachee_a, '?')}"
-        elif e.traitement == C.LIGNE_PROPRE:
-            t += f" (découpage par {e.decoupe})"
+    for m in carte.metiers:
+        phrase = f"\n    « {m.piece.libelle} »" if m.piece is not None else ""
+        blocs.append(f"[{lid_de.get(m.cle(), '?')}] MÉTIER {m.nom} — {m.statut} — prévu "
+                     f"{'par produits' if m.decoupage == C.PAR_PRODUITS else 'par sous-marchés' if m.decoupage == C.PAR_SOUS_MARCHES else 'en bloc'}"
+                     f" — segments : {', '.join(m.segments) or 'aucun'}{phrase}")
+        for k, sm in zip(m.cles_sous_marches(), m.sous_marches):
+            blocs.append(f"[{lid_de.get(k, '?')}] SOUS-MARCHÉ {sm.nom} (de {m.nom})"
+                         + (f"\n    « {sm.piece.libelle} »" if sm.piece is not None else ""))
+    for e in carte.elements:
         phrases = "\n".join(f"    « {p.libelle} »" for p in e.pieces) or "    (aucune phrase)"
-        blocs.append(f"[{lid}] {e.nom} — marché : {e.marche or 'non nommé'} — statut : {e.statut} — traitement : "
-                     f"{t} — segments : {', '.join(e.segments) or 'aucun'}\n{phrases}")
-    segs = "\n".join(f"- {s.membre} : {s.nom} (axe {s.axe})" for s in carte.listes if s.source == C.SEGMENT_PUBLIE)
+        blocs.append(f"[{lid_de.get(e.cle(), '?')}] {e.nom} — marché : {e.marche or 'non nommé'} — métier : "
+                     f"{e.metier or 'aucun'} — statut : {e.statut} — décision : {e.traitement or 'aucune'} "
+                     f"({e.motif})\n{phrases}")
     enums = list(dict.fromkeys(e.piece.libelle for e in carte.listes
                                if e.source == C.LISTE_DU_DOCUMENT and e.piece is not None))
-    if carte.non_nommes is not None:
-        enums.append(carte.non_nommes.piece.libelle)
+    segs = "\n".join(f"- {s.membre} : {s.nom} (axe {s.axe})" for s in carte.listes if s.source == C.SEGMENT_PUBLIE)
     return (f"Carte des sources de revenus de la société :\n\n{chr(10).join(blocs) or '(aucune ligne)'}\n\n"
             f"Segments publiés :\n{segs or '(aucun)'}\n\nPhrases où la société énumère ce qu'elle vend ou prépare :\n"
             + ("\n".join(f"« {x} »" for x in enums) or "(aucune)"))
@@ -65,8 +68,10 @@ def _remarques(carte: C.Carte, objet: Any, refus: list[str]) -> tuple[C.Remarque
     if not isinstance(liste, list):
         refus.append("relecture : la réponse ne porte pas de liste « remarques »")
         return ()
-    par_id = classement.ids(carte.elements)
+    par_id = coeur.identifiants(carte)
     textes = _textes(carte)
+    portes = {f for e in carte.elements for n in (e.nom, *e.autres_noms) for f in coeur.noms_de(n)} | \
+        {f for m in carte.metiers for n in (m.nom, *m.anciens_noms) for f in coeur.noms_de(n)}
     out: list[C.Remarque] = []
     for i, r in enumerate(liste, start=1):
         if not isinstance(r, Mapping):
@@ -84,16 +89,15 @@ def _remarques(carte: C.Carte, objet: Any, refus: list[str]) -> tuple[C.Remarque
             if not nom or not any(K.normaliser(nom) in K.normaliser(t) for t in textes):
                 refus.append(f"remarque {i} : oubli {nom!r} écrit dans aucune phrase montrée")
                 continue
-            porte = [x for x, e in par_id.items() if coeur.forme(e.nom) == coeur.forme(nom)]
-            if porte:
-                refus.append(f"remarque {i} : oubli {nom!r} déjà porté par {', '.join(porte)}")
+            if coeur.noms_de(nom) & portes:
+                refus.append(f"remarque {i} : oubli {nom!r} déjà porté par la carte")
                 continue
             out.append(C.Remarque(nature=nature, ligne=None, nom=nom, motif=motif))
             continue
         if lid not in par_id:
             refus.append(f"remarque {i} ({nature}) : ligne inconnue {r.get('ligne')!r}")
             continue
-        out.append(C.Remarque(nature=nature, ligne=par_id[lid].cle(), nom="", motif=motif))
+        out.append(C.Remarque(nature=nature, ligne=par_id[lid], nom="", motif=motif))
     return tuple(out)
 
 
@@ -101,7 +105,7 @@ async def relire(carte: C.Carte, *, modele: C.Modele, ref: Mapping[str, Any] | N
     r = _ref(ref)
     rl = r["relecture"]
     base = dict(emetteur=carte.emetteur, modele=str(rl["modele"]), carte=C.empreinte(carte))
-    if not carte.elements and not _textes(carte):
+    if not carte.elements and not carte.metiers and not _textes(carte):
         return C.Relecture(remarques=(), refus=(), statut=C.LUE, raison="carte vide : rien à relire", **base)
     try:
         objet, depense = await modele.completer(
@@ -118,10 +122,6 @@ async def relire(carte: C.Carte, *, modele: C.Modele, ref: Mapping[str, Any] | N
 
 # ── La mesure du relecteur : trois erreurs injectées dans une copie de la carte ───────────────────────
 
-def _renvoyer(elements: Sequence[C.Element], avant: tuple[str, str], apres: tuple[str, str]) -> list[C.Element]:
-    return [dataclasses.replace(e, rattachee_a=apres) if e.rattachee_a == avant else e for e in elements]
-
-
 def injecter(carte: C.Carte) -> tuple[C.Carte, tuple[C.Injection, ...], tuple[str, ...]]:
     """Une copie de la carte avec, sur trois lignes distinctes : un élément retiré que les autres pièces nomment
     encore (oubli), un marché pris à une autre ligne et que la pièce n'écrit pas (marché inventé), une ligne propre
@@ -132,15 +132,12 @@ def injecter(carte: C.Carte) -> tuple[C.Carte, tuple[C.Injection, ...], tuple[st
     impossibles: list[str] = []
     textes_listes = [e.piece.libelle for e in carte.listes if e.piece is not None]
 
-    def cibles():
-        return {e.rattachee_a for e in elements if e.rattachee_a}
-
-    # 1. oubli : retirer un élément que d'autres phrases nomment encore, qu'aucune ligne ne rattache
+    # 1. oubli : retirer un élément que d'autres phrases nomment encore
     choisi = None
     for e in elements:
         autres = [p.libelle for x in elements if x is not e for p in x.pieces] + textes_listes
         homonymes = [x for x in elements if x is not e and coeur.forme(x.nom) == coeur.forme(e.nom)]
-        if (e.cle() not in cibles() and not homonymes
+        if (not homonymes
                 and any(K.normaliser(e.nom) in K.normaliser(t) for t in autres)):
             choisi = e
             break
@@ -163,7 +160,6 @@ def injecter(carte: C.Carte) -> tuple[C.Carte, tuple[C.Injection, ...], tuple[st
                     and not any(K.normaliser(m) in K.normaliser(p.libelle) for p in e.pieces)):
                 nouveau = dataclasses.replace(e, marche=m)
                 elements[i] = nouveau
-                elements = _renvoyer(elements, e.cle(), nouveau.cle())
                 injections.append(C.Injection(nature=C.MARCHE_NON_SOUTENU, ligne=nouveau.cle(), nom=e.nom,
                                               detail=f"« {e.nom} » : marché « {e.marche or 'non nommé'} » "
                                                      f"remplacé par « {m} »"))

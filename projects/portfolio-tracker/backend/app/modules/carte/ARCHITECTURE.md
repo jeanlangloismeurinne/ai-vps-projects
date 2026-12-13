@@ -2,29 +2,39 @@
 
 Dossier d'ouverture, tri, arbitrages et acceptation (G1-G14) : `roadmap/V3/M6-carte-sources-profit.md`.
 
-## Ce qui existe (lots 1, 2, 3a, 3b et 3c, 2026-12-12)
+## Ce qui existe (lots 1 à 4b ; contrat 2.0.0, référentiel 2.0.0, 2026-12-13)
 
-- `contrat.py` (1.3.0) — l'objet `Carte` (éléments × marchés avec leur traitement, listes de l'émetteur avec leur
-  couverture, éléments comptés non nommés, débats, refus, signaux, dépense, empreinte) ; `relever` ;
-  `segments_publies` ; `relire`, `mesurer_relecteur`, `message_relecture` ; `comparer` ; le dossier (lot 3) :
-  `CarteRangee`, `Validation`, `DebatValide`, `VueCarte`, `EnvoiCarte`, `Depot`/`DepotMemoire`/`depot_base`,
-  `etablir_au_dossier`, `pas_carte`, `ranger_envoi`, `carte_en_vigueur`, `valider`, `validation_en_vigueur`,
-  `vue_ecran`. Seul fichier importable.
-- `coeur.py` — paramètres (`referentiel.json` 1.3.0, validés à la lecture), forme comparable d'un nom, segments
-  publiés relevés dans la ventilation de M4 (un par axe × membre), contrôle d'exhaustivité (`couvrir`), comparaison
-  de deux passages (`comparer` : lignes propres identiques, clé ET segments ; le reste listé en variations).
-- `releve.py` — repris de l'inventaire d'octobre (`modele_entreprise/inventaire.py`) derrière le contrat :
-  passages par `connaissance.passages_en_contexte` (M3, détenteur unique, partagé avec M5) ; deux lectures
-  distinctes (énumérations de la société, puis éléments × marchés) ; vérifications ; citation par M3 ; fusion des
-  doublons ; puis le classement. Un échec du classement garde le relevé payé, non classé, et le nomme.
-- `classement.py` — troisième lecture (modèle du classement) : ligne propre / rattachée / hors modèle, motif,
-  découpage produit ou client, débats. Les règles (question 1 → a) sont dans la consigne ; le code garde la
-  structure (rattachement unique vers une ligne propre retenue, un seul découpage par segment, débats cités par
-  M3 et plafonnés). Une ligne au classement refusé reste NON CLASSÉE, signalée — jamais devinée.
-- `relecture.py` — le relecteur indépendant (ne voit que la carte et ses pièces) et sa mesure : trois erreurs
-  injectées dans une copie (oubli, marché inventé, double compte), rappel contre `relecture.rappel_min`.
-- **Un seul modèle** pour les quatre lectures (relevé ×2, classement, relecteur) : le meilleur DeepSeek Flash
-  (V4.1-Flash-1017), arbitrage du 2026-12-12 — gardé par `check_carte` [G11].
+- `contrat.py` (2.0.0) — l'objet `Carte` : ses **métiers** (`Metier` : statut vendu / en construction / candidat,
+  origine synthèse / plancher des comptes / pages produits, découpage par produits / par sous-marchés publiés / en
+  bloc, sous-marchés, pièce), l'**inventaire** (`Element` : produit × marché visé en champs fixes — quoi, précision,
+  moment, où —, statut, stade, métier, autres noms, décision : ligne propre / plateforme / dans son métier / fondu ;
+  sans métier = non décidé), les **lignes** qui en découlent (`lignes()` : chaque métier, ses sous-marchés, les
+  lignes propres de ses éléments), les listes de l'émetteur avec leur couverture, débats, écarts entre les deux
+  lectures, journal des étapes, refus, signaux, dépense, empreinte. La clé d'un élément est produit × marché ×
+  moment × lieu, **sans la précision** (mesuré sur RVMD : « KRAS G12D » / « RAS G12D » d'un passage à l'autre).
+  Une carte 1.x rangée se relit en tolérant ses champs disparus (`serialisation.depuis_dict(tolerant=True)`) et se
+  refait (sa clé de relevé change avec le référentiel). Seul fichier importable.
+- `parcours.py` — **le relevé** (lot 4b ; transposition du banc v6b, `roadmap/V3/mesures/2026-12-13-banc-carte-ABC/`),
+  sept lectures du même modèle, chacune vérifiée par le code et corrigée une fois : (1) les métiers, le plancher
+  des segments des comptes (axes `parcours.axes_plancher`) ajouté par le code s'il n'est repris par aucun ;
+  (2) un produit des pages produits sans métier fait un métier candidat ; (3a) le découpage de chaque métier
+  (moins de deux sous-marchés écrits → en bloc) ; (3b) l'inventaire, **deux lectures**, leur union, les écarts
+  listés ; (3c) le classement en champs fixes, groupé par le code (une entrée moins précise se fond dans le seul
+  groupe compatible ; « accord » vérifié sur la phrase) ; (3d) le stade relevé par le code dans une phrase qui
+  nomme le produit et son marché ; (4) **la structure décide** chaque élément, puis au plus `debats_max` débats
+  proposés par le modèle sur les lignes (L1…) ; enfin le contrôle contre les énumérations de la société, qui reçoit
+  les autres noms (codes de développement) de chaque élément.
+- `coeur.py` — paramètres (`referentiel.json` 2.0.0, validés à la lecture), forme comparable d'un nom, segments
+  publiés, contrôle d'exhaustivité (`couvrir` : un élément couvre un nom qui le contient ou qu'il contient ; un
+  MÉTIER ne couvre qu'un nom qui est son nom ou une partie de son nom, en mots entiers — « Sigma Therapeutics »
+  n'est pas le métier « Therapeutics » ; un sigle ne couvre que le nom égal), comparaison de deux passages
+  (`comparer` : métiers, découpage et lignes identiques ; le reste listé en variations).
+- `releve.py` — ce que le parcours montre au modèle (`montres` : synthèse, pages produits en entier, documents non
+  admis écartés) et la citation par M3. (`classement.py`, troisième lecture du contrat 1.x, est retiré.)
+- `relecture.py` — le relecteur indépendant (ne voit que la carte : métiers, lignes, inventaire et décisions, et ses
+  pièces) et sa mesure : trois erreurs injectées dans une copie (oubli, marché inventé, double compte).
+- **Un seul modèle** pour toutes les lectures (parcours et relecteur) : DeepSeek V4.1-Flash-1017, arbitrage du
+  2026-12-12 — gardé par `check_carte` [G11].
 
 ## La carte dans le dossier (lot 3a, 2026-12-12)
 
@@ -35,11 +45,11 @@ Dossier d'ouverture, tri, arbitrages et acceptation (G1-G14) : `roadmap/V3/M6-ca
   Sans modèle : elle attend (rien de rangé) — sauf sans passage (aucun appel, carte vide rangée et dite). Après un
   échec (de la carte OU du relecteur), relevée de nouveau tant que le pas n'a pas échoué deux fois.
   **Le pas** (`pas_carte`) déclare la dépense une fois (rejeu compris), rend l'échec une fois par passage, puis
-  « fait », ou « indisponible » avec ce qui reste (liste non couverte, ligne non classée, rien à relever).
+  « fait », ou « indisponible » avec ce qui reste (liste non couverte, élément sans métier, rien à relever).
 - `rangement.py` — cartes rangées (empreinte = JSON canonique de la carte et de sa relecture) ; **votre
   validation** (G7) : signée (jamais « systeme »), motivée (`dossier.motif_min`), sur la carte EN VIGUEUR désignée
   par son empreinte (une carte refaite entre-temps fait refuser), une carte lue seulement ; entre `debats_min` et
-  `classement.debats_max` débats, chacun nommant au moins une ligne de la carte (nom et marché ramenés à la forme
+  `parcours.debats_max` débats, chacun nommant au moins une ligne de la carte (nom et marché ramenés à la forme
   comparable) ; un débat proposé (`propose`: son rang) garde sa pièce, le vôtre n'en a pas. La plus récente est en
   vigueur ; `vue_ecran` dit si elle porte sur la carte en vigueur.
 - `serialisation.py` — carte, relecture, validation en JSON et retour à l'identique (même forme que celle des
@@ -111,13 +121,11 @@ de chaque métier que la société publie, puis va chercher ce qu'il n'a pas su 
 
 ## Ce qui n'existe PAS encore
 
-- **Lot 3c** : l'écran (carte, relecture, débats, validation ; lignes surlignées dans le document, valeur de la
-  source — K12/K14) et la route d'API de la validation.
-- **Lot 4, suite** : le passage réel NVDA, RVMD se fait à la main (`tools/mesurer_carte.sh passage TICKER`,
-  plafonné), HORS de la tâche de fond ; `lecteur_carte` n'entre dans `app/main.py` qu'après la relecture des
-  cartes (sinon le prochain déploiement relèverait tous les dossiers d'un coup).
-  **Ne pas déployer ce code avant** : sans `lecteur_carte`, les trois vrais dossiers (terminés) reprendraient pour le
-  pas nouveau et noteraient « carte : aucun modèle » à chaque passage.
+- **Lot 4b, suite** : l'acceptation hors dossier est faite (`tools/mesurer_carte.sh deux TICKER`, deux relevés,
+  rien rangé ; sorties dans `roadmap/V3/mesures/2026-12-13-lot4b-acceptation/`). Reste : `lecteur_carte` dans
+  `app/main.py`, le déploiement, le relevé au dossier de NVDA, RVMD, SpaceX, puis votre relecture (G7).
+  **Ne pas déployer ce code sans `lecteur_carte`** : les dossiers reprendraient pour la méthode nouvelle et
+  noteraient « carte : aucun modèle » à chaque passage.
 
 ## L'écran (lot 3c, 2026-12-12 ; contrat 1.4.0, référentiel 1.5.0)
 
@@ -126,7 +134,9 @@ de chaque métier que la société publie, puis va chercher ce qu'il n'a pas su 
   dite), lues dans la lecture SOUS LAQUELLE elle a été citée ; la page si cette lecture est la courante (sinon
   dit pourquoi) ; `valeur` (M3, au jour de la lecture). Pièce inconnue ou lecture disparue : `manque` nommé.
 - `vue_ecran(depot, e, connaissance=, connaissance_depot=)` (les deux ou aucun) : + `pieces`, `regles_validation`
-  (bornes du référentiel), `carte.cles` (clé de chaque élément, ce que désignent relecteur et débats).
+  (bornes du référentiel), `carte.cles` (clé de chaque élément, ce que désignent relecteur et débats) ; au lot 4b,
+  `carte.lignes` (clé et description de chaque ligne) et `carte.cles_metiers` ; l'écran montre métiers, lignes,
+  inventaire et décisions, et un débat désigne une ligne par la clé que sert le serveur.
 - Route `app/api/carte_v2.py` ; écran `frontend/components/v2/CarteEmetteur.js`. `ecran` et `version` hors de la
   clé de relevé (`dossier._SECTIONS_SANS_EFFET`).
 

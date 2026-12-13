@@ -282,6 +282,13 @@ La charte dit qu'un module qui produit du sens est relu par un humain tant que s
      fausse ligne. Restes connus admis : elironrasib × NSCLC 1L (nom du produit dans la phrase suivante), doublet
      RASolute 309 (débat) ; « Starlink Mobile » métier candidat laissé à votre relecture.
    - Puis : `lecteur_carte` branché, déploiement, NVDA/RVMD/SpaceX relevés au dossier → votre relecture (G7).
+   - **État au 2026-12-13** : construit (`parcours.py`, contrat et référentiel 2.0.0) ; `check_carte` 120/0,
+     `check_carte_dossier` 72/0 (dont [W] : `lecteur_carte` branché dans la tâche de fond), `check_carte_api` 23/0,
+     `check_carte_persist` 73/0 ; négatifs : voir `00-REPRISE.md`. Acceptation hors dossier (≈ 0,056 $,
+     `mesures/2026-12-13-lot4b-acceptation/`) : RVMD et NVDA tenus (Hugging Face « en construction », comme au banc) ;
+     SpaceX : une fausse ligne « xAI × AI » au 2ᵉ passage — arbitrage ouvert. Deux corrections de cause en route :
+     couverture par un métier en mots entiers et jamais par inclusion du nom du métier ; clé d'un élément sans la
+     précision.
 5. **Relecture conversationnelle de la carte** — *arbitré par l'utilisateur le 2026-12-13, APRÈS la clôture du
    lot 4* (décision A/B/C rendue, NVDA, RVMD, SpaceX rejoués sur le parcours v6) ; remplace l'écran
    `CarteEmetteur.js` et tient G7/G10 sur de vraies cartes. Principe validé :

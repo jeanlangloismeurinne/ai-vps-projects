@@ -197,11 +197,16 @@ async def _passage_des_etudes():
     # Le lecteur des filtres (M5) : le même modèle réel ; sans clef, la lecture attend et le passage le dit.
     lecteur_filtres = (R.modele_reel(outils, clef_modele=settings.DEEPINFRA_API_KEY)
                        if outils is not None and settings.DEEPINFRA_API_KEY else None)
+    # Le lecteur de la carte (M6, lot 4b) : le même modèle réel, branché après l'acceptation hors dossier du
+    # parcours (2026-12-13, NVDA / RVMD / SpaceX) ; sans clef, la carte attend et le passage le dit.
+    lecteur_carte = (R.modele_reel(outils, clef_modele=settings.DEEPINFRA_API_KEY)
+                     if outils is not None and settings.DEEPINFRA_API_KEY else None)
     le = datetime.now(ZoneInfo("Europe/Paris")).date().isoformat()
     try:
         async with get_db_session() as conn:
             passages = await T.traiter_les_dossiers(T.monde_en_base(conn, outils=outils, evaluateur=evaluateur,
-                                                                       lecteur_filtres=lecteur_filtres), le=le)
+                                                                       lecteur_filtres=lecteur_filtres,
+                                                                       lecteur_carte=lecteur_carte), le=le)
     except Exception:  # noqa: BLE001 — la tâche suivante repassera ; la panne se lit au journal du service
         logger.exception("passage des études : la tâche a échoué")
         return

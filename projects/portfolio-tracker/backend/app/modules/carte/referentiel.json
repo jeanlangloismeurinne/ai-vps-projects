@@ -1,89 +1,128 @@
 {
-  "version": "1.12.0",
-  "_note": "Paramètres de la carte des sources de profit (M6). Dossier : roadmap/V3/M6-carte-sources-profit.md. Le vocabulaire des expressions est celui des documents (anglais des dépôts) ; un kit de spécialité pourra en ajouter.",
-  "_modele": "Arbitrage de l'utilisateur du 2026-12-12 (référentiel 1.2.0) : les trois lectures — relevé, classement, relecteur — tournent sur le meilleur DeepSeek Flash du catalogue DeepInfra (V4.1-Flash-1017, vérifié au catalogue le même jour), V4-Pro n'est plus utilisé, pour ménager le budget. L'indépendance du relecteur tient à ce qu'il voit (la carte et ses pièces seulement), pas à son modèle. Gardé par check_carte [G11].",
-  "lecture": {
-    "modele": "deepseek-ai/DeepSeek-V4.1-Flash-1017",
-    "temperature": 0.0,
-    "max_jetons": 16000,
-    "_max_jetons": "Référentiel 1.11.0 (2026-12-12) : 8 000 → 16 000. Mesuré sur NVDA (présentation et six pages de produits montrées, une par métier publié) : la lecture des éléments a été coupée à 8 000 jetons de sortie. Même limite au classement, qui reçoit autant de lignes.",
-    "fiches_max": 40,
-    "_fiches_max": "Référentiel 1.12.0 (2026-12-12) : le nombre de fiches au plus du relevé des éléments, dit au modèle avec la règle de regroupement (coeur.consigne_elements). Mesuré sur NVDA (présentation et six pages de produits) : plus de 120 fiches au grain du produit (chaque offre, chaque partenaire), réponse coupée à 16 000 jetons malgré la consigne de grain par métier ; un plafond chiffré se suit mieux qu'une consigne en prose.",
-    "auteur": "systeme:carte",
-    "mots_intercales_max": 4,
-    "passages_max": 40,
-    "_tour_par_expression": "Lot 4 (référentiel 1.8.0) : mesuré sur NVDA le 2026-12-12, « our products » donnait 38 passages et remplissait le plafond avant que « market platforms » (la phrase où la société décrit ses métiers) soit lue. Chaque expression prend un passage à son tour.",
-    "tour_par_expression": true,
-    "lignes_voisines": 2,
-    "caracteres_voisins": 900,
-    "_documents_entiers": "Lot 4 (2026-12-12, référentiel 1.6.0) : les documents que la carte demande à la collecte (genres de dossier.demandes, seule liste) sont montrés EN ENTIER, du plus récent au plus ancien, avant les passages trouvés par expressions — la recherche par expressions (vocabulaire des rapports annuels) n'atteignait jamais le texte d'une présentation. Un document de plus de caracteres_par_document caractères ne garde que ses lignes d'au moins mots_min_si_long mots (menus, listes de pays : lignes courtes), et la carte le signale ; au-delà de caracteres_max pour l'ensemble, un document est nommé, non montré. Un document dont la source n'est pas admise par la fiche (en suspens, révoquée) n'est montré nulle part.",
-    "documents_entiers": {"caracteres_par_document": 20000, "mots_min_si_long": 6, "caracteres_max": 120000},
-    "expressions": [
-      "our pipeline",
-      "product candidates",
-      "our products",
-      "product portfolio",
-      "we sell",
-      "our platform",
-      "reportable segments",
-      "operating segments",
-      "end markets",
-      "agreement to acquire",
-      "definitive agreement",
-      "collaboration agreement",
-      "license agreement",
-      "approved by",
-      "phase 3",
-      "phase 2",
-      "began shipping",
-      "launched",
-      "market platforms",
-      "our businesses",
-      "lines of business",
-      "markets we serve",
-      "we serve customers"
-    ],
-    "consigne_listes": "Vous êtes analyste financier. On vous montre des passages des documents d'une société cotée. Relevez uniquement les ÉNUMÉRATIONS que la société écrit elle-même de ce qu'elle vend ou prépare : ses segments, ses marchés, sa gamme de produits, son portefeuille de produits en développement. Pour chaque énumération : l'identifiant du passage, la phrase recopiée mot pour mot, et la liste des noms tels qu'écrits dans la phrase (le nom seul, sans description). N'inventez aucun nom ; ne relevez pas un nom cité en passant hors d'une énumération. Répondez en JSON : {\"listes\": [{\"passage\": \"P1\", \"phrase\": \"...\", \"noms\": [\"...\"]}]}.",
-    "consigne_elements": "Vous êtes analyste financier. On vous montre des passages des documents d'une société cotée et les segments qu'elle publie. Relevez chaque source de revenus actuelle ou future : un métier, un produit ou une gamme vendu, un produit ou une molécule en développement, une acquisition ou un accord signé non encore conclu, une plateforme de recherche. Le grain : quand la société présente elle-même ses ventes par métiers (activités, plateformes de marché, divisions, gammes), relevez une fiche par métier et par marché qu'elle décrit ; un produit vendu de ce métier n'a sa propre fiche que s'il vise un marché que le métier ne nomme pas ; une génération de produit n'est pas un métier. Une fiche = un élément × un marché visé : le même élément dans deux marchés fait deux fiches sous le même nom. Recopiez mot pour mot : le nom (le nom seul), le marché visé s'il est écrit (sinon null), et la phrase qui en parle. Indiquez le statut (vendu, en_developpement, accord_non_conclu, plateforme), le stade tel qu'écrit, le dernier et le prochain jalon avec leur date telle qu'écrite, l'origine (interne, acquisition, licence, partenariat, non_dit) et les segments publiés qui le contiennent (leurs identifiants tels que donnés, au plus un par axe ; liste vide si aucun). Si la société compte des éléments sans les nommer, donnez leur nombre et la phrase. Ne jugez ni le succès ni la taille du marché. Répondez en JSON : {\"elements\": [{\"passage\": \"P1\", \"phrase\": \"...\", \"nom\": \"...\", \"marche\": null, \"statut\": \"...\", \"stade\": \"...\", \"dernier_jalon\": {\"libelle\": \"...\", \"date\": \"...\"}, \"prochain_jalon\": null, \"origine\": \"...\", \"segments\": []}], \"non_nommes\": {\"nombre\": 3, \"passage\": \"P2\", \"phrase\": \"...\"}}."
+ "version": "2.0.0",
+ "_note": "Paramètres de la carte des sources de profit (M6). Dossier : roadmap/V3/M6-carte-sources-profit.md. Le vocabulaire des expressions est celui des documents (anglais des dépôts) ; un kit de spécialité pourra en ajouter.",
+ "_modele": "Arbitrage de l'utilisateur du 2026-12-12 (référentiel 1.2.0) : toutes les lectures — étapes du parcours (référentiel 2.0.0), relecteur — tournent sur le meilleur DeepSeek Flash du catalogue DeepInfra (V4.1-Flash-1017, vérifié au catalogue le même jour), V4-Pro n'est plus utilisé, pour ménager le budget. L'indépendance du relecteur tient à ce qu'il voit (la carte et ses pièces seulement), pas à son modèle. Gardé par check_carte [G11].",
+ "lecture": {
+  "modele": "deepseek-ai/DeepSeek-V4.1-Flash-1017",
+  "temperature": 0.0,
+  "max_jetons": 16000,
+  "_max_jetons": "Référentiel 1.11.0 (2026-12-12) : 8 000 → 16 000. Mesuré sur NVDA (présentation et six pages de produits montrées, une par métier publié) : la lecture des éléments a été coupée à 8 000 jetons de sortie. Même limite au classement, qui reçoit autant de lignes.",
+  "auteur": "systeme:carte",
+  "mots_intercales_max": 4,
+  "passages_max": 40,
+  "_tour_par_expression": "Lot 4 (référentiel 1.8.0) : mesuré sur NVDA le 2026-12-12, « our products » donnait 38 passages et remplissait le plafond avant que « market platforms » (la phrase où la société décrit ses métiers) soit lue. Chaque expression prend un passage à son tour.",
+  "tour_par_expression": true,
+  "lignes_voisines": 2,
+  "caracteres_voisins": 900,
+  "_documents_entiers": "Lot 4 (2026-12-12, référentiel 1.6.0) : les documents que la carte demande à la collecte (genres de dossier.demandes, seule liste) sont montrés EN ENTIER, du plus récent au plus ancien, avant les passages trouvés par expressions — la recherche par expressions (vocabulaire des rapports annuels) n'atteignait jamais le texte d'une présentation. Un document de plus de caracteres_par_document caractères ne garde que ses lignes d'au moins mots_min_si_long mots (menus, listes de pays : lignes courtes), et la carte le signale ; au-delà de caracteres_max pour l'ensemble, un document est nommé, non montré. Un document dont la source n'est pas admise par la fiche (en suspens, révoquée) n'est montré nulle part.",
+  "documents_entiers": {
+   "caracteres_par_document": 20000,
+   "mots_min_si_long": 6,
+   "caracteres_max": 120000
   },
-  "couverture": {
-    "_note": "Un nom de liste est couvert par un élément dont le nom le contient, ou qu'il contient (forme comparable : casse, espaces, ponctuation). Un segment publié est couvert par un élément rattaché à lui.",
-    "nom_min_caracteres": 3,
-    "_alias_mots_max": "Lot 4 (référentiel 1.7.0) : « A (B) » écrit comme nom, ou dans un passage montré quand A est déjà un nom de la carte, fait de A et B deux noms du même élément si B a au plus alias_mots_max mots (une marque, sa dénomination commune, son code de développement). Les lignes d'un même élément sous ses noms fusionnent ; une ligne sans marché est fondue dans ses lignes à marché.",
-    "alias_mots_max": 4
+  "expressions": [
+   "our pipeline",
+   "product candidates",
+   "our products",
+   "product portfolio",
+   "we sell",
+   "our platform",
+   "reportable segments",
+   "operating segments",
+   "end markets",
+   "agreement to acquire",
+   "definitive agreement",
+   "collaboration agreement",
+   "license agreement",
+   "approved by",
+   "phase 3",
+   "phase 2",
+   "began shipping",
+   "launched",
+   "market platforms",
+   "our businesses",
+   "lines of business",
+   "markets we serve",
+   "we serve customers"
+  ],
+  "consigne_listes": "Vous êtes analyste financier. On vous montre des passages des documents d'une société cotée. Relevez uniquement les ÉNUMÉRATIONS que la société écrit elle-même de ce qu'elle vend ou prépare : ses segments, ses marchés, sa gamme de produits, son portefeuille de produits en développement. Pour chaque énumération : l'identifiant du passage, la phrase recopiée mot pour mot, et la liste des noms tels qu'écrits dans la phrase (le nom seul, sans description). N'inventez aucun nom ; ne relevez pas un nom cité en passant hors d'une énumération. Répondez en JSON : {\"listes\": [{\"passage\": \"P1\", \"phrase\": \"...\", \"noms\": [\"...\"]}]}."
+ },
+ "parcours": {
+  "_note": "Lot 4b (2026-12-13, référentiel 2.0.0) : le parcours v6 arbitré par l'utilisateur (« retenir la dernière version »), banc de référence roadmap/V3/mesures/2026-12-13-banc-carte-ABC/parcours6.py (constats : son LISEZMOI). Consignes reprises du banc ; seule la consigne des débats change : un débat désigne ses lignes par leurs identifiants (le banc les nommait en texte libre, que la validation ne pouvait pas relire). Chaque étape : vérification mot pour mot par le code, un tour de correction.",
+  "debats_max": 3,
+  "gammes_max": 8,
+  "genre_pages": "liste_des_programmes_ou_produits",
+  "_axes_plancher": "Les segments des derniers comptes qui servent de plancher aux métiers : le premier de ces axes publié par la société (jamais la géographie).",
+  "axes_plancher": [
+   "activites",
+   "secteurs"
+  ],
+  "_ouverture": "Le rapport annuel le plus récent est montré par sa section qui décrit l'activité (du titre d'ouverture au titre de fin), lignes courtes retirées, au plus ouverture_caracteres ; à défaut de section reconnue, par ses passages trouvés par expressions.",
+  "ouverture_genre": "derniers_comptes_annuels",
+  "ouverture_debut": "^\\s*(item\\s*1\\.?\\s*)?business\\.?\\s*$",
+  "ouverture_fin": "^\\s*(item\\s*1a\\b.*|item\\s*2\\b.*|risk factors\\.?|management\\.?)\\s*$",
+  "ouverture_caracteres": 25000,
+  "ouverture_mots_min": 6,
+  "_regles": "Règles vérifiées par le code (jamais par le modèle) : stade avancé (phase 2 ou au-delà, essai pivot ou d'enregistrement, dépôt, autorisation) ; ligne de traitement (codes et synonymes) ; accord = acquisition, fusion, cession ou licence contre paiement, écrit dans la phrase.",
+  "stade_avance": "phase\\s*(2|3|ii|iii)\\b(?!\\s*(dose|recommended|candidate))|phase\\s*2/3|pivotal (trial|study)|registrational (trial|study|program|cohort)|\\bNDA\\b|\\bBLA\\b|\\bMAA\\b|approv|autoris|marketing application",
+  "moments": {
+   "1l": "\\b1L\\b|first[- ]line|front[- ]line|treatment[- ]na[iï]ve|previously untreated|newly diagnosed",
+   "2l": "\\b2L\\+?|second[- ]line|previously treated|prior (systemic )?therap|after (one|at least one)|later[- ]line|late[- ]line",
+   "adjuvant": "adjuvant|resectable|neoadjuvant|perioperative"
   },
-  "classement": {
-    "_note": "Troisième lecture, distincte du relevé : le traitement de chaque ligne dans le futur modèle et les débats de la thèse. Règles : arbitrage du 2026-12-12, question 1 → a (roadmap/V3/M6-carte-sources-profit.md §4). Le code vérifie la structure (rattachement unique vers une ligne propre, un seul découpage par segment, débats cités) ; le sens est relu (relecteur, étalons).",
-    "modele": "deepseek-ai/DeepSeek-V4.1-Flash-1017",
-    "temperature": 0.0,
-    "max_jetons": 16000,
-    "debats_max": 3,
-    "consigne": "Vous êtes analyste financier et préparez le modèle de prévision d'une société cotée. On vous montre ses sources de revenus (lignes L1, L2…, chacune un élément × un marché visé, avec la phrase qui en parle), les segments qu'elle publie et des passages de ses documents. Pour CHAQUE ligne, décidez son traitement dans le modèle : ligne_propre (elle aura sa propre prévision de ventes), rattachee (elle sera prévue avec une autre ligne propre, que vous nommez — une seule), hors_modele (ni prévue ni rattachée). Règles, dans l'ordre : 1. Une ligne propre par marché qu'il faudra estimer séparément, avec ses propres données de marché. 2. Une acquisition ou un accord signé non conclu est une ligne propre s'il apportera des revenus que les autres lignes ne portent pas ; sinon il est rattaché à la ligne qu'il renforce. 3. Un produit déjà vendu dans ce marché est une ligne propre ; sa génération suivante, ou un nouveau client, dans le même marché lui est rattaché. 4. Un élément vendu dans un marché nouveau pour lui est une ligne propre s'il faudra estimer ce marché. 5. Une grande société se prévoit par grands métiers : les produits d'un même métier et d'un même marché se rattachent à la ligne de ce métier. 6. Un produit ou une molécule en développement fait une ligne propre par indication à partir de la phase 2 ; en dessous, ou sans marché nommé, il est rattaché à la plateforme de recherche (hors_modele s'il n'y en a pas), sauf si son marché est chiffrable. 7. Dans un même segment publié, les lignes propres découpent par produit OU par client, jamais les deux : donnez pour chaque ligne propre son découpage (produit ou client) ; l'autre découpage devient un débat. Pour chaque ligne, un motif en une phrase. Proposez ensuite au plus {debats_max} débats dont dépend la thèse d'investissement : la question, les lignes qu'elle déplace, et la phrase d'un passage qui la fonde, recopiée mot pour mot. Ne chiffrez rien et ne jugez pas la probabilité de succès. Répondez en JSON : {\"classement\": [{\"ligne\": \"L1\", \"traitement\": \"ligne_propre\", \"rattachee_a\": null, \"decoupe\": \"produit\", \"motif\": \"...\"}], \"debats\": [{\"question\": \"...\", \"lignes\": [\"L1\"], \"passage\": \"P1\", \"phrase\": \"...\"}]}."
-  },
-  "relecture": {
-    "_note": "Le relecteur indépendant (G8) : il ne voit que la carte et ses pièces (contrat.message_relecture). Mesuré sur trois erreurs injectées (oubli, marché inventé, double compte) ; seuil = part des erreurs injectées qu'il doit retrouver.",
-    "modele": "deepseek-ai/DeepSeek-V4.1-Flash-1017",
-    "temperature": 0.0,
-    "max_jetons": 4000,
-    "rappel_min": 1.0,
-    "consigne": "Vous êtes directeur de la recherche d'un fonds. On vous montre la carte des sources de revenus d'une société cotée préparée par un analyste : chaque ligne (élément × marché visé, statut, traitement dans le modèle, segments publiés) avec les phrases des documents qui la fondent, puis les phrases où la société énumère ce qu'elle vend ou prépare. Relisez la carte contre ces phrases seulement et relevez ses erreurs : oubli (un produit, une molécule, un métier ou un accord que les phrases présentent comme source de revenus et qu'aucune ligne ne porte — donnez le nom tel qu'écrit) ; marche_non_soutenu (le marché d'une ligne que ses phrases n'écrivent pas) ; double_compte (la même source de revenus portée par deux lignes propres — donnez l'une des deux) ; classement (un traitement contraire aux règles : génération suivante non rattachée au produit qu'elle remplace, ligne propre sans marché à estimer, rattachement à une ligne qui ne la porte pas). Pour chaque erreur : la ligne visée (L1…, null pour un oubli), le nom pour un oubli, un motif en une phrase. Ne relevez rien que les phrases ne permettent d'établir ; une carte juste n'a aucune remarque. Répondez en JSON : {\"remarques\": [{\"nature\": \"oubli\", \"ligne\": null, \"nom\": \"...\", \"motif\": \"...\"}]}."
-  },
-  "_ecran": "Lot 3c (G10) : chaque phrase citée se montre à sa place, ses lignes surlignées avec `lignes_autour` lignes de part et d'autre ; une citation plus longue que `lignes_citees_max` lignes est coupée, et l'écran le dit.",
-  "ecran": {"lignes_autour": 2, "lignes_citees_max": 12},
-  "_dossier": "Lot 3 (2026-12-12, référentiel 1.3.0) : la carte dans le dossier. La carte n'est relevée qu'une fois le tri des filtres fait (le gérant a vu les filtres avant la dépense) ; une carte relevée est relue par le relecteur indépendant dans la même étape et rangée avec sa dépense. Votre validation (question 3 → a) porte sur la carte ET les débats, en un lot : signée, motivée (au moins motif_min caractères), sur la carte que vous avez vue ; les débats retenus sont entre debats_min et le plafond du classement (debats_max), chacun nommant au moins une ligne de la carte.",
-  "_demandes": "Lot 3b (2026-12-12, référentiel 1.4.0 ; question 4 → a) : ce que la carte demande à la collecte, au fil de son pas — la présentation aux investisseurs publiée depuis la clôture des derniers comptes, et la liste des programmes ou des produits que la société publie (la source d'origine d'abord : registre, site de la société, le web seulement à défaut, #133). La carte n'est relevée qu'une fois ces demandes réglées (rendues ou indisponibles, nommées) et leurs documents mis en lecture : sinon elle serait relevée deux fois, payée deux fois. Une demande indisponible est une réserve du pas, pas un arrêt.",
-  "dossier": {
-    "motif_min": 10,
-    "debats_min": 1,
-    "_recherche_ciblee": "Lot 4 (2026-12-12, référentiel 1.9.0 ; 1.10.0 : plafond d'ensemble des documents montrés en entier porté de 60 000 à 120 000 caractères — mesuré sur NVDA : la présentation (9 700) et trois pages de produits sans leurs lignes courtes (12 000 à 16 000 chacune) remplissaient 60 000, et quatre réponses aux demandes en cours restaient dehors ; arbitrage de l'utilisateur) : la demande « par_metier » devient une demande CIBLÉE par métier publié (membres des axes_des_metiers, au plus metiers_max ; un seul métier : la demande générique) ; après la première carte lue sous la méthode en vigueur, chaque nom publié non couvert devient une demande ciblée, une fois, au plus manques_max. « lecture » : entier (une présentation se lit d'un bout à l'autre) ou lignes_longues (une page de produits : ses menus et ses listes de pays sont des lignes courtes).",
-    "axes_des_metiers": ["secteurs", "activites"],
-    "metiers_max": 4,
-    "manques_max": 5,
-    "demandes": [
-      {"genre": "presentation_aux_investisseurs", "depuis": "cloture", "lecture": "entier",
-       "motif": "la présentation la plus récente énumère les métiers, les produits et les programmes que la société met en avant"},
-      {"genre": "liste_des_programmes_ou_produits", "depuis": "", "lecture": "lignes_longues", "par_metier": true,
-       "motif": "la liste des programmes ou des produits que la société publie : souvent la seule liste à jour"}
-    ]
-  }
+  "accord": "acqui|merger|fusion|licen[cs]|expected to close|definitive agreement|to be completed|cession|divest|tender offer",
+  "consigne_metiers": "Vous êtes analyste financier. On vous montre des passages des documents d'une société cotée (rapports, communiqués, présentation), datés, et les segments publiés dans ses derniers comptes. Dressez la liste de ses MÉTIERS : les activités par lesquelles elle présente ses ventes ou sa recherche dans ses documents LES PLUS RÉCENTS. Si un document plus ancien découpe autrement, suivez le plus récent et indiquez pour chaque métier les anciens noms qu'il reprend. Ajoutez les métiers en construction : acquisition ou accord signé non conclu, activité nouvelle annoncée. Un métier porte le nom d'une activité ou d'un domaine, jamais celui d'un seul produit ou d'une seule molécule. Un produit, une gamme ou une génération n'est pas un métier quand la société le range dans une activité ; une société qui ne présente qu'une activité a un seul métier. Recopiez mot pour mot le nom et la phrase qui le présente, avec l'identifiant du passage. Répondez en JSON : {\"metiers\": [{\"nom\": \"...\", \"passage\": \"P1\", \"phrase\": \"...\", \"statut\": \"vendu|en_construction\", \"anciens_noms\": [], \"segments\": []}]} (segments : identifiants des segments publiés qu'il recouvre).",
+  "consigne_metier_manquant": "Vous êtes analyste financier. Voici la liste des métiers d'une société, chacun avec la phrase qui le définit et les anciens noms qu'il reprend, puis des pages produits de son site. Un métier couvre tout ce que sa phrase et ses anciens noms décrivent. Relevez SEULEMENT les produits qui ne relèvent d'AUCUN de ces métiers ; regroupez-les sous le métier qu'ils formeraient. Un produit qui entre dans un métier de la liste ne doit pas être relevé. Recopiez mot pour mot le nom de chaque produit et la phrase, avec l'identifiant du passage (S1, S2…). Rien ne manque : {\"candidats\": []}. Sinon : {\"candidats\": [{\"metier_propose\": \"...\", \"motif\": \"...\", \"produits\": [{\"nom\": \"...\", \"passage\": \"S1\", \"phrase\": \"...\"}]}]}.",
+  "consigne_decoupage": "Vous êtes analyste financier et vous préparez le modèle de prévision d'une société. Pour chaque métier de la liste, choisissez comment le prévoir. Posez-vous la question : ses produits ont-ils chacun leur propre demande, ou se remplacent-ils sur la même demande ? decoupage = produits : ses produits ou molécules ont chacun leur demande (indications thérapeutiques différentes, clientèles différentes, usages différents) ; on prévoit produit par produit. decoupage = sous_marches : la société elle-même publie le métier découpé en sous-marchés (par type de client ou par région) dans ses documents les plus récents ; donnez ces sous-marchés, recopiés mot pour mot avec la phrase et le passage ; ils deviendront les lignes du métier. decoupage = bloc : ses produits sont des générations, des variantes ou des configurations qui se remplacent sur la même demande, et la société ne publie pas de sous-marchés ; on prévoit le métier en bloc. Un découpage par client ou par région n'est pas un découpage par produits. Répondez en JSON : {\"metiers\": [{\"nom\": \"...\", \"decoupage\": \"produits|sous_marches|bloc\", \"sous_marches\": [{\"nom\": \"...\", \"passage\": \"P1\", \"phrase\": \"...\"}], \"motif\": \"...\"}]}.",
+  "consigne_inventaire": "Vous êtes analyste financier. On vous montre des passages des documents d'une société et la liste de ses métiers, chacun marqué DÉTAILLÉ ou GAMMES. Pour un métier DÉTAILLÉ : relevez chaque produit, molécule ou service, en développement compris, et chaque marché visé écrit (indication, type de client, région) : une entrée par produit × marché distinct. Un même produit cité sous plusieurs noms (marque, nom générique, code de recherche) est UN produit : mettez son nom générique dans nom et ses autres noms dans autres_noms. Deux formulations de la même indication (même maladie, même ligne de traitement) sont UN marché : recopiez la plus courte. Pour un métier GAMMES (prévu en bloc ou par sous-marchés), relevez quand même ses gammes ou familles de produits (au plus {gammes_max}), sans les références ni les configurations. Ajoutez sous son métier tout accord ou acquisition signé non conclu et toute plateforme de recherche. Ne relevez pas comme élément un métier de la liste ni un sous-marché publié. Recopiez mot pour mot le nom (le nom seul), le marché s'il est écrit (sinon null) et la phrase, avec l'identifiant du passage. Statut : vendu, en_developpement, accord_non_conclu (seulement l'acquisition d'une société ou d'une activité qui a ses propres ventes, une cession, ou une licence accordée à un tiers contre paiement, signée et pas encore conclue ; une collaboration ou un essai mené avec un partenaire garde le statut et le stade de la molécule), plateforme ; un achat d'actifs (licences de spectre, usines, brevets, capacités) n'est pas un accord : rangez-le sous le métier qu'il sert, statut plateforme ; stade tel qu'écrit ; origine : interne, acquisition, licence, partenariat, non_dit. Répondez en JSON : {\"elements\": [{\"metier\": \"...\", \"nom\": \"...\", \"autres_noms\": [], \"marche\": null, \"passage\": \"P1\", \"phrase\": \"...\", \"statut\": \"...\", \"stade\": null, \"origine\": \"...\"}]}.",
+  "consigne_classement": "Vous êtes analyste financier et vous mettez au propre l'inventaire des produits d'une société avant de construire son modèle de prévision. Chaque entrée (E1, E2…) a déjà été vérifiée dans les documents. CLASSEZ chaque entrée, une par une, sans les regrouper vous-même : produit = le nom sous lequel vous suivriez ce produit (de préférence le nom générique ; dans un métier marqué GAMMES, le nom de la famille ou de la gamme), le même pour toutes les entrées qui désignent ce produit sous un autre nom (marque, code de recherche, nom court ou long) ; autres_noms = ces autres noms. Puis le marché visé, en quatre champs, chacun en abréviation ou terme standard le plus court du secteur, en anglais, vide (\"\") si l'entrée ne le dit pas : quoi = la maladie, l'usage ou le service (ex. PDAC, NSCLC, CRC ; AI training ; broadband) ; precision = la sous-population ou le type de client (ex. KRAS G12C, RAS mutant ; hyperscale ; consumer) ; moment = la ligne de traitement ou le stade du client, codé 1L, 2L+, adjuvant, all lines (2L+ couvre « après un traitement antérieur », « previously treated », « second line ») ; ou = la région, seulement si l'entrée en distingue une. Deux entrées sur le même marché doivent recevoir exactement les mêmes valeurs. Répondez en JSON : {\"entrees\": [{\"id\": \"E1\", \"produit\": \"...\", \"autres_noms\": [], \"quoi\": \"\", \"precision\": \"\", \"moment\": \"\", \"ou\": \"\"}]}.",
+  "consigne_debats": "Vous êtes analyste financier. Voici la carte des lignes du modèle de prévision d'une société, décidée selon le découpage de chaque métier (chaque ligne et chaque élément de l'inventaire a son identifiant L1, L2…), puis des passages de ses documents. Ne refaites pas la carte. Proposez au plus {debats_max} DÉBATS : les questions de découpage dont la thèse d'investissement dépend (par exemple un produit chiffré dans un métier prévu en bloc, une région ou un client à suivre à part, un accord dont le revenu est incertain). Chaque débat nomme les lignes qu'il déplace par leurs identifiants et cite mot pour mot une phrase d'un passage P avec son identifiant. Répondez en JSON : {\"debats\": [{\"question\": \"...\", \"lignes\": [\"L1\"], \"passage\": \"P1\", \"phrase\": \"...\"}]}."
+ },
+ "couverture": {
+  "_note": "Un nom de liste est couvert par un élément dont le nom le contient, ou qu'il contient (forme comparable : casse, espaces, ponctuation). Un segment publié est couvert par un élément rattaché à lui.",
+  "nom_min_caracteres": 3,
+  "_alias_mots_max": "Lot 4 (référentiel 1.7.0) : « A (B) » écrit comme nom, ou dans un passage montré quand A est déjà un nom de la carte, fait de A et B deux noms du même élément si B a au plus alias_mots_max mots (une marque, sa dénomination commune, son code de développement). Les lignes d'un même élément sous ses noms fusionnent ; une ligne sans marché est fondue dans ses lignes à marché.",
+  "alias_mots_max": 4
+ },
+ "relecture": {
+  "_note": "Le relecteur indépendant (G8) : il ne voit que la carte et ses pièces (contrat.message_relecture). Mesuré sur trois erreurs injectées (oubli, marché inventé, double compte) ; seuil = part des erreurs injectées qu'il doit retrouver.",
+  "modele": "deepseek-ai/DeepSeek-V4.1-Flash-1017",
+  "temperature": 0.0,
+  "max_jetons": 4000,
+  "rappel_min": 1.0,
+  "consigne": "Vous êtes directeur de la recherche d'un fonds. On vous montre la carte des sources de revenus d'une société cotée préparée par un analyste : ses métiers (chacun prévu par produits, par sous-marchés publiés ou en bloc) puis chaque élément de son inventaire (produit × marché visé, statut, décision : ligne_propre, plateforme, dans_son_metier, fondu) avec les phrases des documents qui le fondent, puis les phrases où la société énumère ce qu'elle vend ou prépare. Relisez la carte contre ces phrases seulement et relevez ses erreurs : oubli (un produit, une molécule, un métier ou un accord que les phrases présentent comme source de revenus et que la carte ne porte pas — donnez le nom tel qu'écrit) ; marche_non_soutenu (le marché d'une ligne que ses phrases n'écrivent pas) ; double_compte (la même source de revenus portée par deux lignes propres — donnez l'une des deux) ; classement (une décision contraire à la structure : dans un métier prévu par produits, un produit vendu, en phase 2 ou au-delà, ou un accord signé sans sa ligne propre ; une ligne propre de produit dans un métier prévu en bloc ou par sous-marchés). Pour chaque erreur : la ligne visée (L1…, null pour un oubli), le nom pour un oubli, un motif en une phrase. Ne relevez rien que les phrases ne permettent d'établir ; une carte juste n'a aucune remarque. Répondez en JSON : {\"remarques\": [{\"nature\": \"oubli\", \"ligne\": null, \"nom\": \"...\", \"motif\": \"...\"}]}."
+ },
+ "_ecran": "Lot 3c (G10) : chaque phrase citée se montre à sa place, ses lignes surlignées avec `lignes_autour` lignes de part et d'autre ; une citation plus longue que `lignes_citees_max` lignes est coupée, et l'écran le dit.",
+ "ecran": {
+  "lignes_autour": 2,
+  "lignes_citees_max": 12
+ },
+ "_dossier": "Lot 3 (2026-12-12, référentiel 1.3.0) : la carte dans le dossier. La carte n'est relevée qu'une fois le tri des filtres fait (le gérant a vu les filtres avant la dépense) ; une carte relevée est relue par le relecteur indépendant dans la même étape et rangée avec sa dépense. Votre validation (question 3 → a) porte sur la carte ET les débats, en un lot : signée, motivée (au moins motif_min caractères), sur la carte que vous avez vue ; les débats retenus sont entre debats_min et le plafond du classement (debats_max), chacun nommant au moins une ligne de la carte.",
+ "_demandes": "Lot 3b (2026-12-12, référentiel 1.4.0 ; question 4 → a) : ce que la carte demande à la collecte, au fil de son pas — la présentation aux investisseurs publiée depuis la clôture des derniers comptes, et la liste des programmes ou des produits que la société publie (la source d'origine d'abord : registre, site de la société, le web seulement à défaut, #133). La carte n'est relevée qu'une fois ces demandes réglées (rendues ou indisponibles, nommées) et leurs documents mis en lecture : sinon elle serait relevée deux fois, payée deux fois. Une demande indisponible est une réserve du pas, pas un arrêt.",
+ "dossier": {
+  "motif_min": 10,
+  "debats_min": 1,
+  "_recherche_ciblee": "Lot 4 (2026-12-12, référentiel 1.9.0 ; 1.10.0 : plafond d'ensemble des documents montrés en entier porté de 60 000 à 120 000 caractères — mesuré sur NVDA : la présentation (9 700) et trois pages de produits sans leurs lignes courtes (12 000 à 16 000 chacune) remplissaient 60 000, et quatre réponses aux demandes en cours restaient dehors ; arbitrage de l'utilisateur) : la demande « par_metier » devient une demande CIBLÉE par métier publié (membres des axes_des_metiers, au plus metiers_max ; un seul métier : la demande générique) ; après la première carte lue sous la méthode en vigueur, chaque nom publié non couvert devient une demande ciblée, une fois, au plus manques_max. « lecture » : entier (une présentation se lit d'un bout à l'autre) ou lignes_longues (une page de produits : ses menus et ses listes de pays sont des lignes courtes).",
+  "axes_des_metiers": [
+   "secteurs",
+   "activites"
+  ],
+  "metiers_max": 4,
+  "manques_max": 5,
+  "demandes": [
+   {
+    "genre": "presentation_aux_investisseurs",
+    "depuis": "cloture",
+    "lecture": "entier",
+    "motif": "la présentation la plus récente énumère les métiers, les produits et les programmes que la société met en avant"
+   },
+   {
+    "genre": "liste_des_programmes_ou_produits",
+    "depuis": "",
+    "lecture": "lignes_longues",
+    "par_metier": true,
+    "motif": "la liste des programmes ou des produits que la société publie : souvent la seule liste à jour"
+   }
+  ]
+ }
 }

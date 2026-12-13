@@ -23,10 +23,13 @@ def empreinte(carte: C.Carte, relecture: C.Relecture | None) -> str:
 
 
 def _rangee(rang: int, ligne: Mapping[str, Any]) -> C.CarteRangee:
+    """Une carte rangée, relue à l'identique ; rangée sous un contrat d'une version majeure antérieure (lot 4b : les
+    cartes 1.x), relue dans la forme en cours, ses champs disparus laissés — sa clé de relevé la fait refaire."""
     rl = ligne.get("relecture")
+    ancienne = S.majeure((ligne["carte"] or {}).get("version_contrat")) != S.majeure(C.VERSION_CONTRAT)
     return C.CarteRangee(rang=rang, emetteur=ligne["emetteur"], cle=ligne["cle"], le=ligne["le"],
-                         empreinte=ligne["empreinte"], carte=S.depuis_dict(C.Carte, ligne["carte"]),
-                         relecture=None if rl is None else S.depuis_dict(C.Relecture, rl))
+                         empreinte=ligne["empreinte"], carte=S.depuis_dict(C.Carte, ligne["carte"], tolerant=ancienne),
+                         relecture=None if rl is None else S.depuis_dict(C.Relecture, rl, tolerant=ancienne))
 
 
 async def ranger(depot: Any, carte: C.Carte, relecture: C.Relecture | None, *, cle: str) -> C.CarteRangee:
@@ -57,14 +60,14 @@ async def derniere(depot: Any, emetteur: str) -> C.CarteRangee | None:
 
 def _section() -> Mapping[str, Any]:
     r = C.referentiel()
-    return {**r["dossier"], "debats_max": int(r["classement"]["debats_max"])}
+    return {**r["dossier"], "debats_max": int(r["parcours"]["debats_max"])}
 
 
 def _debats(carte: C.Carte, debats: Sequence[Mapping[str, Any]], section: Mapping[str, Any]) -> tuple[C.DebatValide, ...]:
     if not int(section["debats_min"]) <= len(debats) <= int(section["debats_max"]):
         raise C.ValidationRefusee(f"retenez entre {section['debats_min']} et {section['debats_max']} débats "
                                   f"({len(debats)} reçus)")
-    cles = {e.cle() for e in carte.elements}
+    cles = carte.cles()   # les lignes de la carte (métiers, sous-marchés, lignes propres) et son inventaire
     rendus = []
     for i, d in enumerate(debats, start=1):
         if not isinstance(d, Mapping) or set(d) - {"question", "lignes", "propose"}:
@@ -142,6 +145,9 @@ async def vue_ecran(depot: Any, emetteur: str, *, connaissance: Any = None,
                                          # la clé de chaque élément (même ordre) : ce que les remarques du
                                          # relecteur et les débats désignent — l'écran ne recalcule pas la forme
                                          "cles": [list(e.cle()) for e in c.carte.elements],
+                                         # contrat 2.0.0 : les lignes du futur modèle, dans l'ordre de la carte
+                                         "lignes": [{"cle": list(k), "description": d} for k, d in c.carte.lignes()],
+                                         "cles_metiers": [list(m.cle()) for m in c.carte.metiers],
                                          "relecture": None if c.relecture is None else S.vers_dict(c.relecture),
                                          "depense_usd": c.depense().total_usd, "en_echec": list(c.en_echec())},
         "cartes": [{"rang": h["rang"], "le": h["le"], "empreinte": h["empreinte"]} for h in await depot.cartes(emetteur)],

@@ -12,7 +12,7 @@ que des lectures courantes) ; sinon, le dire. Rien ici ne dépense ni n'écrit.
 from __future__ import annotations
 
 from dataclasses import asdict
-from typing import Any, Iterable, Mapping
+from typing import Any, Iterable
 
 from app.modules.connaissance import contrat as K
 
@@ -20,14 +20,16 @@ from . import contrat as C
 
 
 def pieces_de(carte: C.Carte | None, validations: Iterable[C.Validation] = ()) -> list[C.Piece]:
-    """Toutes les pièces que l'écran montre : éléments, listes, non nommés, débats proposés, débats validés."""
+    """Toutes les pièces que l'écran montre : métiers et sous-marchés, éléments, listes, débats proposés, débats
+    validés."""
     out: list[C.Piece] = []
     if carte is not None:
+        for m in carte.metiers:
+            out.extend([m.piece] if m.piece is not None else [])
+            out.extend(s.piece for s in m.sous_marches if s.piece is not None)
         for e in carte.elements:
             out.extend(e.pieces)
         out.extend(l.piece for l in carte.listes if l.piece is not None)
-        if carte.non_nommes is not None:
-            out.append(carte.non_nommes.piece)
         out.extend(d.piece for d in carte.debats)
     for v in validations:
         out.extend(d.piece for d in v.debats if d.piece is not None)

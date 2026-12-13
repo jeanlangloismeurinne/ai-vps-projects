@@ -1,0 +1,265 @@
+  [deux relevés #1] deepseek-ai/DeepSeek-V4.1-Flash-1017 — 71644 car. envoyés — 0.00049 $ (cumul 0.0005 $)
+  [deux relevés #2] deepseek-ai/DeepSeek-V4.1-Flash-1017 — 73589 car. envoyés — 0.00017 $ (cumul 0.0007 $)
+  [deux relevés #3] deepseek-ai/DeepSeek-V4.1-Flash-1017 — 21205 car. envoyés — 0.00044 $ (cumul 0.0011 $)
+  [deux relevés #4] deepseek-ai/DeepSeek-V4.1-Flash-1017 — 71761 car. envoyés — 0.00132 $ (cumul 0.0024 $)
+  [deux relevés #5] deepseek-ai/DeepSeek-V4.1-Flash-1017 — 74197 car. envoyés — 0.00021 $ (cumul 0.0026 $)
+  [deux relevés #6] deepseek-ai/DeepSeek-V4.1-Flash-1017 — 91995 car. envoyés — 0.00190 $ (cumul 0.0045 $)
+  [deux relevés #7] deepseek-ai/DeepSeek-V4.1-Flash-1017 — 96625 car. envoyés — 0.00041 $ (cumul 0.0049 $)
+  [deux relevés #8] deepseek-ai/DeepSeek-V4.1-Flash-1017 — 91995 car. envoyés — 0.00061 $ (cumul 0.0055 $)
+  [deux relevés #9] deepseek-ai/DeepSeek-V4.1-Flash-1017 — 3040 car. envoyés — 0.00026 $ (cumul 0.0058 $)
+  [deux relevés #10] deepseek-ai/DeepSeek-V4.1-Flash-1017 — 5608 car. envoyés — 0.00024 $ (cumul 0.0060 $)
+  [deux relevés #11] deepseek-ai/DeepSeek-V4.1-Flash-1017 — 73154 car. envoyés — 0.00133 $ (cumul 0.0074 $)
+  [deux relevés #12] deepseek-ai/DeepSeek-V4.1-Flash-1017 — 71119 car. envoyés — 0.00048 $ (cumul 0.0079 $)
+  [deux relevés #13] deepseek-ai/DeepSeek-V4.1-Flash-1017 — 71644 car. envoyés — 0.00014 $ (cumul 0.0080 $)
+  [deux relevés #14] deepseek-ai/DeepSeek-V4.1-Flash-1017 — 73589 car. envoyés — 0.00013 $ (cumul 0.0081 $)
+  [deux relevés #15] deepseek-ai/DeepSeek-V4.1-Flash-1017 — 21205 car. envoyés — 0.00002 $ (cumul 0.0081 $)
+  [deux relevés #16] deepseek-ai/DeepSeek-V4.1-Flash-1017 — 71761 car. envoyés — 0.00016 $ (cumul 0.0083 $)
+  [deux relevés #17] deepseek-ai/DeepSeek-V4.1-Flash-1017 — 74051 car. envoyés — 0.00019 $ (cumul 0.0085 $)
+  [deux relevés #18] deepseek-ai/DeepSeek-V4.1-Flash-1017 — 91995 car. envoyés — 0.00061 $ (cumul 0.0091 $)
+  [deux relevés #19] deepseek-ai/DeepSeek-V4.1-Flash-1017 — 91995 car. envoyés — 0.00042 $ (cumul 0.0095 $)
+  [deux relevés #20] deepseek-ai/DeepSeek-V4.1-Flash-1017 — 3080 car. envoyés — 0.00025 $ (cumul 0.0098 $)
+  [deux relevés #21] deepseek-ai/DeepSeek-V4.1-Flash-1017 — 72916 car. envoyés — 0.00127 $ (cumul 0.0110 $)
+  [deux relevés #22] deepseek-ai/DeepSeek-V4.1-Flash-1017 — 71119 car. envoyés — 0.00013 $ (cumul 0.0112 $)
+
+=== Carte SpaceX — rang 1, le 2026-12-13, statut lue — 24 passages, 15 documents
+    modèle deepseek-ai/DeepSeek-V4.1-Flash-1017 — référentiel 2.0.0 — contrat 2.0.0
+    dépense : carte 0.0079 $ + relecture 0.0000 $ = 0.0079 $
+    empreinte (relevé 1, non rangé)
+
+ Métiers :
+  ■ Space — vendu, synthese, prévu bloc — Le segment Space regroupe des lancements de fusées (Falcon, Starship) qui répondent à une même demande de services de lancement ; les différentes générations de lanceurs se remplacent sur cette demande et la société ne publie pas de sous-marchés pour ce segment.
+     « the Space segment designs, manufactures, and launches reusable rockets to provide high cadence, reliable, and affordable access to space at unprecedented scale » — liste_des_programmes_ou_produits https://www.sec.gov/Archives/edgar/data/1181412/000162828026066880/spcx-20260930.htm
+  ■ Connectivity — vendu, synthese, prévu sous_marches — segments spcx:ConnectivityMember — La société publie explicitement deux sous-marchés de revenus pour le segment Connectivity : les services de connectivité et la vente de kits Starlink. Ces sous-marchés sont recopiés mot pour mot depuis le passage P11.
+     « the Connectivity segment operates a worldwide high-speed, low-latency broadband network powered by thousands of Starlink satellites in Low-Earth Orbit, delivering connectivity to millions of consumer, enterprise, and government customers through our Starlink offering » — liste_des_programmes_ou_produits https://www.sec.gov/Archives/edgar/data/1181412/000162828026066880/spcx-20260930.htm
+     sous-marché the broadband and mobile connectivity services provided through Starlink : « Connectivity segment generates revenue from (i) the broadband and mobile connectivity services provided through Starlink and (ii) the sale of the Starlink Kits (inclusive of the terminal). »
+     sous-marché the sale of the Starlink Kits (inclusive of the terminal) : « Connectivity segment generates revenue from (i) the broadband and mobile connectivity services provided through Starlink and (ii) the sale of the Starlink Kits (inclusive of the terminal). »
+  ■ Super Intelligence (“SI”) — vendu, synthese, prévu produits — segments spcx:SIMember — anciens noms AI — Le segment SI regroupe des produits et services distincts (solutions d'infrastructure SI, modèle Grok, plateforme Cursor, plateforme X) qui ont chacun leur propre demande et clientèle ; la société ne publie pas de sous-marchés pour ce segment, donc on prévoit produit par produit.
+     « the Super Intelligence ("SI") segment (formerly known as the AI segment) operates a vertically integrated SI platform spanning SI infrastructure solutions for enterprise customers, as well as a frontier LLM Grok, SI-assisted software engineering platform Cursor, and real-time information, entertainm » — liste_des_programmes_ou_produits https://www.sec.gov/Archives/edgar/data/1181412/000162828026066880/spcx-20260930.htm
+  ■ Starlink Mobile — en_construction, synthese, prévu bloc — Starlink Mobile est une offre de connectivité par satellite mobile qui répond à une même demande de réduction des zones mortes ; la société ne publie pas de sous-marchés pour ce métier, donc on le prévoit en bloc.
+     « Subsequent to the third quarter, entered into an agreement to acquire FCC licenses related to 800 MHz spectrum to advance
+our Starlink Mobile strategy. The transaction is expected to close in the first half of 2027, subject to regulatory and other
+customary closing conditions » — annonces_importantes https://www.sec.gov/Archives/edgar/data/1181412/000162828026066482/0001628280-26-066482.txt
+
+ Lignes de la carte (10) :
+  1. métier « Space »
+  2. métier « Connectivity »
+  3. sous-marché « the broadband and mobile connectivity services provided through Starlink » de « Connectivity »
+  4. sous-marché « the sale of the Starlink Kits (inclusive of the terminal) » de « Connectivity »
+  5. métier « Super Intelligence (“SI”) »
+  6. « Cursor » × « AI coding »
+  7. « X » × « social media »
+  8. « SI infrastructure solutions » × « AI infrastructure [enterprise] »
+  9. « Grok » × « AI assistant »
+  10. métier « Starlink Mobile »
+
+ Inventaire (chaque élément et sa décision) :
+  • [Super Intelligence (“SI”)] Cursor × AI coding — vendu, acquisition — autres noms Anysphere, Inc.
+     décision : ligne_propre — vendu
+     « the Super Intelligence ("SI") segment (formerly known as the AI segment) operates a vertically integrated SI platform spanning SI infrastructure solutions for enterprise customers, as well as a frontier LLM Grok, SI-assisted software engineering platform Cursor, and real-time information, entertainm » — liste_des_programmes_ou_produits https://www.sec.gov/Archives/edgar/data/1181412/000162828026066880/spcx-20260930.htm
+  • [Super Intelligence (“SI”)] X × social media — vendu, interne
+     décision : ligne_propre — vendu
+     « the Super Intelligence ("SI") segment (formerly known as the AI segment) operates a vertically integrated SI platform spanning SI infrastructure solutions for enterprise customers, as well as a frontier LLM Grok, SI-assisted software engineering platform Cursor, and real-time information, entertainm » — liste_des_programmes_ou_produits https://www.sec.gov/Archives/edgar/data/1181412/000162828026066880/spcx-20260930.htm
+  • [Super Intelligence (“SI”)] SI infrastructure solutions × AI infrastructure [enterprise] — vendu, interne — autres noms cloud services
+     décision : ligne_propre — vendu
+     « the Super Intelligence ("SI") segment (formerly known as the AI segment) operates a vertically integrated SI platform spanning SI infrastructure solutions for enterprise customers, as well as a frontier LLM Grok, SI-assisted software engineering platform Cursor, and real-time information, entertainm » — liste_des_programmes_ou_produits https://www.sec.gov/Archives/edgar/data/1181412/000162828026066880/spcx-20260930.htm
+  • [Super Intelligence (“SI”)] Grok × AI assistant — vendu, interne — autres noms Grok Bot, Grok-5
+     décision : ligne_propre — vendu
+     « the Super Intelligence ("SI") segment (formerly known as the AI segment) operates a vertically integrated SI platform spanning SI infrastructure solutions for enterprise customers, as well as a frontier LLM Grok, SI-assisted software engineering platform Cursor, and real-time information, entertainm » — liste_des_programmes_ou_produits https://www.sec.gov/Archives/edgar/data/1181412/000162828026066880/spcx-20260930.htm
+     « Accelerated Grok model release deployment and introduced Grok Bot, our always-on agentic SI system » — annonces_importantes https://www.sec.gov/Archives/edgar/data/1181412/000162828026066482/0001628280-26-066482.txt
+     « is currently powering training for our next frontier models, including Grok-5. » — derniers_comptes_annuels https://www.sec.gov/Archives/edgar/data/1181412/000162828026042639/spaceexplorationtechnologi.htm
+  • [Super Intelligence (“SI”)] Terafab × AI infrastructure — plateforme, partenariat
+     décision : plateforme — plateforme, stade non dit
+     « through our Terafab initiative together with Tesla to build a manufacturing facility capable of producing 1 terawatt
+per year of compute hardware, we intend to further extend our vertical integration to chip design and manufacturing
+to alleviate potential future chip shortages at SpaceX, optimize co » — derniers_comptes_annuels https://www.sec.gov/Archives/edgar/data/1181412/000162828026042639/spaceexplorationtechnologi.htm
+  • [Super Intelligence (“SI”)] COLOSSUS × AI infrastructure — plateforme, interne — autres noms COLOSSUS II
+     décision : plateforme — plateforme, stade non dit
+     « Expanded nameplate compute to 1.7 GW as of September 30, 2026, up from 1.4 GW as of June 30, 2026 and 0.6 GW as of
+September 30, 2025, as we continued the buildout of COLOSSUS II » — annonces_importantes https://www.sec.gov/Archives/edgar/data/1181412/000162828026066482/0001628280-26-066482.txt
+     « COLOSSUS and COLOSSUS II collectively provide approximately 1.0
+gigawatt of compute power, with additional power capacity available for data center operations. » — derniers_comptes_annuels https://www.sec.gov/Archives/edgar/data/1181412/000162828026042639/spaceexplorationtechnologi.htm
+  • [Super Intelligence (“SI”)] graphics processing unit pods and related equipment × AI infrastructure — plateforme, partenariat
+     décision : plateforme — plateforme, stade non dit
+     « Under the Master Lease and the individual leases to be entered into under it (each, a "Lease"), the Lessor will acquire and lease to the Company certain graphics processing unit pods and related equipment (the "Equipment") for use at data centers selected by the Company, which the Lessor will purcha » — annonces_importantes https://www.sec.gov/Archives/edgar/data/1181412/000162828026077444/0001628280-26-077444.txt
+  • [Space] Falcon × launch services — vendu, interne — autres noms Falcon 9, Falcon Heavy
+     décision : dans_son_metier — métier prévu en bloc
+     « We
+pioneered high-cadence, reliable, and affordable access to space with our Falcon family of rockets, with a goal to
+transform the rocket launch industry into airline-like operations. » — derniers_comptes_annuels https://www.sec.gov/Archives/edgar/data/1181412/000162828026042639/spaceexplorationtechnologi.htm
+  • [Space] Starship × launch services — en_developpement, interne, stade « approv »
+     décision : dans_son_metier — métier prévu en bloc
+     « We are currently developing
+Starship, designed to be the world's most powerful launch vehicle. » — derniers_comptes_annuels https://www.sec.gov/Archives/edgar/data/1181412/000162828026042639/spaceexplorationtechnologi.htm
+  • [Connectivity] Starlink × broadband — vendu, interne
+     décision : dans_son_metier — métier prévu par sous-marchés
+     « Connectivity segment generates revenue from (i) the broadband and mobile connectivity services provided through Starlink and (ii) the sale of the Starlink Kits (inclusive of the terminal). » — liste_des_programmes_ou_produits https://www.sec.gov/Archives/edgar/data/1181412/000162828026066880/spcx-20260930.htm
+  • [Connectivity] Starlink Kits × broadband — vendu, interne
+     décision : dans_son_metier — métier prévu par sous-marchés
+     « Connectivity segment generates revenue from (i) the broadband and mobile connectivity services provided through Starlink and (ii) the sale of the Starlink Kits (inclusive of the terminal). » — liste_des_programmes_ou_produits https://www.sec.gov/Archives/edgar/data/1181412/000162828026066880/spcx-20260930.htm
+  • [Starlink Mobile] Spectrum Licenses × mobile connectivity — plateforme, acquisition — autres noms 800 MHz spectrum, AWS-3 spectrum, AWS-4 and H-Block Licenses
+     décision : dans_son_metier — métier prévu en bloc
+     « On October 8, 2026, SpaceX entered into an agreement to acquire a nationwide low-band spectrum license portfolio of up to 14
+megahertz of paired spectrum in the 800 MHz band. » — annonces_importantes https://www.sec.gov/Archives/edgar/data/1181412/000162828026066482/0001628280-26-066482.txt
+     « On September 7, 2025, the Company entered into a License Purchase Agreement (the "Spectrum License Purchase Agreement") with Spectrum Business Trust 2025-1, a Nevada Business Trust ("Trust") and EchoStar Corporation ("EchoStar") for the purchase of EchoStar's licenses related to 50 MHz of spectrum ( » — liste_des_programmes_ou_produits https://www.sec.gov/Archives/edgar/data/1181412/000162828026066880/spcx-20260930.htm
+
+ Listes de l'émetteur :
+   [couvert] segment_publie : Connectivity (secteurs / spcx:ConnectivityMember)
+   [couvert] segment_publie : SI (secteurs / spcx:SIMember)
+   [couvert] liste_du_document : Space
+   [couvert] liste_du_document : Connectivity
+   [couvert] liste_du_document : SI
+   [couvert] liste_du_document : Super Intelligence
+   [couvert] liste_du_document : Grok
+   [couvert] liste_du_document : Cursor
+   [couvert] liste_du_document : X
+   [couvert] liste_du_document : Starlink
+   [couvert] liste_du_document : Starlink Kits
+ Débat : Le revenu de Cursor (acquis en août 2026) doit-il être isolé comme ligne propre dans SI plutôt que fondu dans le bloc « SI infrastructure solutions » ? — lignes [('super intelligence si', ''), ('cursor', 'ai coding'), ('si infrastructure solutions', 'ai infrastructure')] — « $608 million of revenue from Cursor following our acquisition in mid-August 2026 »
+ Débat : Les Spectrum Licenses (EchoStar, closing incertain) doivent-ils être suivis comme actif à part de Starlink Mobile prévu en bloc, compte tenu du calendrier et du financement non finalisés ? — lignes [('starlink mobile', ''), ('spectrum licenses', 'mobile connectivity')] — « Upon closing, the Company intends to either use cash and cash equivalents on hand or seek alternative financing sources to fund the cash payment to EchoStar. »
+ Débat : Les GPU pods loués via le master lease Apollo (jusqu'à ~51,3 Md$) doivent-ils être isolés dans SI infrastructure plutôt que laissés dans le bloc plateforme, car ils conditionnent la capacité de revenu cloud ? — lignes [('si infrastructure solutions', 'ai infrastructure'), ('graphics processing unit pods and related equipment', 'ai infrastructure')] — « the Lessor will acquire and lease to the Company certain graphics processing unit pods and related equipment (the "Equipment") for use at data centers selected by the Company, which the Lessor will pu »
+ Écart entre les deux lectures : 800 mhz spectrum × sans marché : lu par la lecture 2 seulement
+ Écart entre les deux lectures : aws 3 spectrum × sans marché : lu par la lecture 2 seulement
+ Écart entre les deux lectures : colossus × sans marché : lu par la lecture 2 seulement
+ Écart entre les deux lectures : falcon × sans marché : lu par la lecture 2 seulement
+ Écart entre les deux lectures : graphics processing unit pods and related equipment × sans marché : lu par la lecture 2 seulement
+ Écart entre les deux lectures : starlink kits × sans marché : lu par la lecture 2 seulement
+ Écart entre les deux lectures : starlink × sans marché : lu par la lecture 2 seulement
+ Écart entre les deux lectures : starship × sans marché : lu par la lecture 2 seulement
+ Journal : 1 métiers : 1 refus → 0
+ Journal : 2 métier manquant : 0 refus → 0
+ Journal : 3a découpage : 2 refus → 0
+ Journal : 3b inventaire 1 : 1 refus → 0
+ Journal : 3b inventaire 2 : 0 refus → 0
+ Journal : 3c classement : 1 refus → 0
+ Journal : 4 débats : 0 refus → 0
+ Journal : listes : 0 refus → 0
+ Refus : stade de « Starship » : citation refusée par la base de connaissance — extrait introuvable dans le texte rapporté : 'Intel joined the project in April 2026\nX Ads Manager Launch Began a phased roll-out of advertising platform\nRelease of Grok 4.3 Released fastest, most intellige'
+ Signal : document non montré, source non admise : https://slidedeck.co/library/spacex-investor-update-2026/ (slidedeck.co en suspens depuis le 2026-12-12 (note 0.20 sous le seuil 0.80 ou non jugeable) : attend votre arbitrage)
+ Signal : document non montré, source non admise : https://linkedin.com/company/spacexsi (aucune admission ne couvre linkedin.com)
+ Signal : document montré sans ses lignes courtes : https://content.spacex.com/cms-assets/FINAL_Documents%20and%20Updates/SpaceX%20IPO%20Roadshow.pdf
+ Signal : inventaire : 1 entrée(s) retirée(s) (un métier ou un sous-marché relevé comme élément)
+ Signal : stade relevé par le code : « Starship » × « launch services » (P22)
+
+=== Carte SpaceX — rang 2, le 2026-12-13, statut lue — 24 passages, 15 documents
+    modèle deepseek-ai/DeepSeek-V4.1-Flash-1017 — référentiel 2.0.0 — contrat 2.0.0
+    dépense : carte 0.0033 $ + relecture 0.0000 $ = 0.0033 $
+    empreinte (relevé 2, non rangé)
+
+ Métiers :
+  ■ Space — vendu, synthese, prévu bloc — Les produits (Falcon, Starship) sont des générations de lanceurs qui se remplacent sur la même demande de lancement ; la société ne publie pas de sous-marchés pour ce segment.
+     « the Space segment designs, manufactures, and launches reusable rockets to provide high cadence, reliable, and affordable access to space at unprecedented scale » — liste_des_programmes_ou_produits https://www.sec.gov/Archives/edgar/data/1181412/000162828026066880/spcx-20260930.htm
+  ■ Connectivity — vendu, synthese, prévu sous_marches — segments spcx:ConnectivityMember — La société publie explicitement deux sous-marchés de revenus pour le segment Connectivity : les services de connectivité et la vente de kits.
+     « the Connectivity segment operates a worldwide high-speed, low-latency broadband network powered by thousands of Starlink satellites in Low-Earth Orbit, delivering connectivity to millions of consumer, enterprise, and government customers through our Starlink offering » — liste_des_programmes_ou_produits https://www.sec.gov/Archives/edgar/data/1181412/000162828026066880/spcx-20260930.htm
+     sous-marché the broadband and mobile connectivity services provided through Starlink : « Connectivity segment generates revenue from (i) the broadband and mobile connectivity services provided through Starlink and (ii) the sale of the Starlink Kits (inclusive of the terminal). »
+     sous-marché the sale of the Starlink Kits (inclusive of the terminal) : « Connectivity segment generates revenue from (i) the broadband and mobile connectivity services provided through Starlink and (ii) the sale of the Starlink Kits (inclusive of the terminal). »
+  ■ Super Intelligence (“SI”) — vendu, synthese, prévu produits — segments spcx:SIMember — anciens noms AI — Les produits (Grok, Cursor, X, solutions d'infrastructure SI) ont chacun leur propre demande (LLM, plateforme de codage, réseau social, cloud) et la société ne publie pas de sous-marchés pour ce segment.
+     « the Super Intelligence ("SI") segment (formerly known as the AI segment) operates a vertically integrated SI platform spanning SI infrastructure solutions for enterprise customers, as well as a frontier LLM Grok, SI-assisted software engineering platform Cursor, and real-time information, entertainm » — liste_des_programmes_ou_produits https://www.sec.gov/Archives/edgar/data/1181412/000162828026066880/spcx-20260930.htm
+  ■ Starlink Mobile — en_construction, synthese, prévu bloc — Starlink Mobile est une constellation dédiée de satellites offrant des services de connectivité mobile par satellite ; les produits sont des générations de satellites qui se remplacent sur la même demande, et la société ne publie pas de sous-marchés pour ce métier.
+     « Subsequent to the third quarter, entered into an agreement to acquire FCC licenses related to 800 MHz spectrum to advance
+our Starlink Mobile strategy. The transaction is expected to close in the first half of 2027, subject to regulatory and other
+customary closing conditions » — annonces_importantes https://www.sec.gov/Archives/edgar/data/1181412/000162828026066482/0001628280-26-066482.txt
+
+ Lignes de la carte (11) :
+  1. métier « Space »
+  2. métier « Connectivity »
+  3. sous-marché « the broadband and mobile connectivity services provided through Starlink » de « Connectivity »
+  4. sous-marché « the sale of the Starlink Kits (inclusive of the terminal) » de « Connectivity »
+  5. métier « Super Intelligence (“SI”) »
+  6. « Cursor » × « AI coding »
+  7. « X » × « social media »
+  8. « SI infrastructure solutions » × « AI infrastructure [enterprise] »
+  9. « Grok » × « AI assistant »
+  10. « xAI » × « AI »
+  11. métier « Starlink Mobile »
+
+ Inventaire (chaque élément et sa décision) :
+  • [Super Intelligence (“SI”)] Cursor × AI coding — vendu, acquisition — autres noms Anysphere, Inc.
+     décision : ligne_propre — vendu
+     « the Super Intelligence ("SI") segment (formerly known as the AI segment) operates a vertically integrated SI platform spanning SI infrastructure solutions for enterprise customers, as well as a frontier LLM Grok, SI-assisted software engineering platform Cursor, and real-time information, entertainm » — liste_des_programmes_ou_produits https://www.sec.gov/Archives/edgar/data/1181412/000162828026066880/spcx-20260930.htm
+  • [Super Intelligence (“SI”)] X × social media — vendu, interne
+     décision : ligne_propre — vendu
+     « the Super Intelligence ("SI") segment (formerly known as the AI segment) operates a vertically integrated SI platform spanning SI infrastructure solutions for enterprise customers, as well as a frontier LLM Grok, SI-assisted software engineering platform Cursor, and real-time information, entertainm » — liste_des_programmes_ou_produits https://www.sec.gov/Archives/edgar/data/1181412/000162828026066880/spcx-20260930.htm
+  • [Super Intelligence (“SI”)] SI infrastructure solutions × AI infrastructure [enterprise] — vendu, interne — autres noms cloud services
+     décision : ligne_propre — vendu
+     « the Super Intelligence ("SI") segment (formerly known as the AI segment) operates a vertically integrated SI platform spanning SI infrastructure solutions for enterprise customers, as well as a frontier LLM Grok, SI-assisted software engineering platform Cursor, and real-time information, entertainm » — liste_des_programmes_ou_produits https://www.sec.gov/Archives/edgar/data/1181412/000162828026066880/spcx-20260930.htm
+  • [Super Intelligence (“SI”)] Grok × AI assistant — vendu, interne — autres noms Grok Bot, Grok-5
+     décision : ligne_propre — vendu
+     « the Super Intelligence ("SI") segment (formerly known as the AI segment) operates a vertically integrated SI platform spanning SI infrastructure solutions for enterprise customers, as well as a frontier LLM Grok, SI-assisted software engineering platform Cursor, and real-time information, entertainm » — liste_des_programmes_ou_produits https://www.sec.gov/Archives/edgar/data/1181412/000162828026066880/spcx-20260930.htm
+     « Accelerated Grok model release deployment and introduced Grok Bot, our always-on agentic SI system » — annonces_importantes https://www.sec.gov/Archives/edgar/data/1181412/000162828026066482/0001628280-26-066482.txt
+     « is currently powering training for our next frontier models, including Grok-5. » — derniers_comptes_annuels https://www.sec.gov/Archives/edgar/data/1181412/000162828026042639/spaceexplorationtechnologi.htm
+  • [Super Intelligence (“SI”)] Terafab × AI infrastructure — plateforme, partenariat
+     décision : plateforme — plateforme, stade non dit
+     « through our Terafab initiative together with Tesla to build a manufacturing facility capable of producing 1 terawatt
+per year of compute hardware, we intend to further extend our vertical integration to chip design and manufacturing
+to alleviate potential future chip shortages at SpaceX, optimize co » — derniers_comptes_annuels https://www.sec.gov/Archives/edgar/data/1181412/000162828026042639/spaceexplorationtechnologi.htm
+  • [Super Intelligence (“SI”)] xAI × AI — vendu, acquisition
+     décision : ligne_propre — vendu
+     « xAI, which was founded in 2023 and acquired by SpaceX in early 2026, is now an integral pillar of our vertically
+integrated company » — derniers_comptes_annuels https://www.sec.gov/Archives/edgar/data/1181412/000162828026042639/spaceexplorationtechnologi.htm
+  • [Space] Falcon × launch services — vendu, interne
+     décision : dans_son_metier — métier prévu en bloc
+     « We
+pioneered high-cadence, reliable, and affordable access to space with our Falcon family of rockets, with a goal to
+transform the rocket launch industry into airline-like operations. » — derniers_comptes_annuels https://www.sec.gov/Archives/edgar/data/1181412/000162828026042639/spaceexplorationtechnologi.htm
+  • [Space] Starship × launch services — en_developpement, interne, stade « approv »
+     décision : dans_son_metier — métier prévu en bloc
+     « We are currently developing
+Starship, designed to be the world's most powerful launch vehicle. » — derniers_comptes_annuels https://www.sec.gov/Archives/edgar/data/1181412/000162828026042639/spaceexplorationtechnologi.htm
+  • [Connectivity] Starlink × broadband — vendu, interne — autres noms Starlink Kits
+     décision : dans_son_metier — métier prévu par sous-marchés
+     « Connectivity segment generates revenue from (i) the broadband and mobile connectivity services provided through Starlink and (ii) the sale of the Starlink Kits (inclusive of the terminal). » — liste_des_programmes_ou_produits https://www.sec.gov/Archives/edgar/data/1181412/000162828026066880/spcx-20260930.htm
+  • [Starlink Mobile] Spectrum × mobile connectivity — accord_non_conclu, acquisition — autres noms 800 MHz spectrum, AWS-3 spectrum, AWS-4 and H-Block Licenses, Spectrum Licenses
+     décision : dans_son_metier — métier prévu en bloc
+     « On October 8, 2026, SpaceX entered into an agreement to acquire a nationwide low-band spectrum license portfolio of up to 14
+megahertz of paired spectrum in the 800 MHz band. » — annonces_importantes https://www.sec.gov/Archives/edgar/data/1181412/000162828026066482/0001628280-26-066482.txt
+     « On September 7, 2025, the Company entered into a License Purchase Agreement (the "Spectrum License Purchase Agreement") with Spectrum Business Trust 2025-1, a Nevada Business Trust ("Trust") and EchoStar Corporation ("EchoStar") for the purchase of EchoStar's licenses related to 50 MHz of spectrum ( » — liste_des_programmes_ou_produits https://www.sec.gov/Archives/edgar/data/1181412/000162828026066880/spcx-20260930.htm
+  • [Super Intelligence (“SI”)] COLOSSUS × AI infrastructure — plateforme, interne — autres noms COLOSSUS II, graphics processing unit pods and related equipment
+     décision : plateforme — plateforme, stade non dit
+     « Expanded nameplate compute to 1.7 GW as of September 30, 2026, up from 1.4 GW as of June 30, 2026 and 0.6 GW as of
+September 30, 2025, as we continued the buildout of COLOSSUS II » — annonces_importantes https://www.sec.gov/Archives/edgar/data/1181412/000162828026066482/0001628280-26-066482.txt
+     « COLOSSUS and COLOSSUS II collectively provide approximately 1.0
+gigawatt of compute power, with additional power capacity available for data center operations. » — derniers_comptes_annuels https://www.sec.gov/Archives/edgar/data/1181412/000162828026042639/spaceexplorationtechnologi.htm
+     « Under the Master Lease and the individual leases to be entered into under it (each, a "Lease"), the Lessor will acquire and lease to the Company certain graphics processing unit pods and related equipment (the "Equipment") for use at data centers selected by the Company, which the Lessor will purcha » — annonces_importantes https://www.sec.gov/Archives/edgar/data/1181412/000162828026077444/0001628280-26-077444.txt
+
+ Listes de l'émetteur :
+   [couvert] segment_publie : Connectivity (secteurs / spcx:ConnectivityMember)
+   [couvert] segment_publie : SI (secteurs / spcx:SIMember)
+   [couvert] liste_du_document : Space
+   [couvert] liste_du_document : Connectivity
+   [couvert] liste_du_document : SI
+   [couvert] liste_du_document : Super Intelligence
+   [couvert] liste_du_document : Grok
+   [couvert] liste_du_document : Cursor
+   [couvert] liste_du_document : X
+   [couvert] liste_du_document : Starlink
+   [couvert] liste_du_document : Starlink Kits
+ Débat : Le revenu de Cursor (acquis en août 2026, 608 M$ au trimestre) doit-il être suivi comme ligne propre dans SI plutôt que noyé dans le bloc « SI solutions and infrastructure » ? — lignes [('super intelligence si', ''), ('cursor', 'ai coding'), ('si infrastructure solutions', 'ai infrastructure')] — « $608 million of revenue from Cursor following our acquisition in mid-August 2026 »
+ Débat : Le spectre (EchoStar AWS-4/H-Block/AWS-3 puis 800 MHz) doit-il être isolé comme actif à part de Starlink Mobile prévu en bloc, compte tenu du closing incertain et du financement de 19,6 Md$ ? — lignes [('starlink mobile', ''), ('spectrum', 'mobile connectivity')] — « The transaction is expected to close in the first half of 2027, subject to regulatory
+and other customary closing conditions. »
+ Débat : Terafab (coentreprise avec Tesla/Intel) doit-il être une ligne d'inventaire distincte de SI infrastructure, son stade et son revenu n'étant pas dits ? — lignes [('si infrastructure solutions', 'ai infrastructure'), ('terafab', 'ai infrastructure'), ('colossus', 'ai infrastructure')] — « our ability to execute our growth strategy and scale our operations efficiently, including through initiatives like Terafab »
+ Écart entre les deux lectures : colossus × sans marché : lu par la lecture 1 seulement
+ Écart entre les deux lectures : graphics processing unit pods and related equipment × sans marché : lu par la lecture 1 seulement
+ Écart entre les deux lectures : xai × sans marché : lu par la lecture 2 seulement
+ Journal : 1 métiers : 1 refus → 0
+ Journal : 2 métier manquant : 0 refus → 0
+ Journal : 3a découpage : 2 refus → 0
+ Journal : 3b inventaire 1 : 0 refus → 0
+ Journal : 3b inventaire 2 : 0 refus → 0
+ Journal : 3c classement : 0 refus → 0
+ Journal : 4 débats : 0 refus → 0
+ Journal : listes : 0 refus → 0
+ Refus : stade de « Starship » : citation refusée par la base de connaissance — extrait introuvable dans le texte rapporté : 'Intel joined the project in April 2026\nX Ads Manager Launch Began a phased roll-out of advertising platform\nRelease of Grok 4.3 Released fastest, most intellige'
+ Signal : document non montré, source non admise : https://slidedeck.co/library/spacex-investor-update-2026/ (slidedeck.co en suspens depuis le 2026-12-12 (note 0.20 sous le seuil 0.80 ou non jugeable) : attend votre arbitrage)
+ Signal : document non montré, source non admise : https://linkedin.com/company/spacexsi (aucune admission ne couvre linkedin.com)
+ Signal : document montré sans ses lignes courtes : https://content.spacex.com/cms-assets/FINAL_Documents%20and%20Updates/SpaceX%20IPO%20Roadshow.pdf
+ Signal : inventaire : 2 entrée(s) retirée(s) (un métier ou un sous-marché relevé comme élément)
+ Signal : stade relevé par le code : « Starship » × « launch services » (P22)
+
+Dépense des deux relevés : 0.0112 $ (22 appels) — NON déclarée au chef de dossier : mesure hors dossier
+Comparaison des deux relevés : identique False
+  ligne seulement au relevé 2 : ('xai', 'ai')
+  variation : « graphics processing unit pods and related equipment » × « AI infrastructure » (plateforme) : seulement dans le premier passage
+  variation : « Spectrum » × « mobile connectivity » (dans_son_metier) : seulement dans le second passage
+  variation : « Spectrum Licenses » × « mobile connectivity » (dans_son_metier) : seulement dans le premier passage
+  variation : « Starlink Kits » × « broadband » (dans_son_metier) : seulement dans le premier passage
+  variation : « xAI » × « AI » (ligne_propre) : seulement dans le second passage

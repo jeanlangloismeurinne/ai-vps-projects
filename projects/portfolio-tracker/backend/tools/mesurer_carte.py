@@ -1,4 +1,5 @@
-"""Mesure de la carte des sources de profit (M6, lot 4) — à la main, HORS de la tâche de fond.
+"""Mesure de la carte des sources de profit (M6, lots 4 et 4b — contrat 2.0.0, le parcours) — à la main, HORS de
+la tâche de fond.
 
 La tâche de fond (`app/main.py`) ne reçoit pas encore de `lecteur_carte` : la carte y attend. Cet outil fait
 la première mesure payante dossier par dossier, sous un plafond de dépense, pour qu'aucun déploiement ne
@@ -16,6 +17,10 @@ lance la carte sur tous les dossiers d'un coup (constat du 2026-12-12 : un dépl
                                                         un second relevé (sans relecteur), comparé à la carte
                                                         en vigueur — transaction ANNULÉE : rien n'est rangé,
                                                         la dépense n'est imprimée qu'ici
+    bash tools/mesurer_carte.sh deux TICKER [--plafond=0.10]
+                                                        deux relevés hors dossier (acceptation du lot 4b),
+                                                        comparés — transaction ANNULÉE : rien n'est rangé ni
+                                                        déclaré, la dépense n'est imprimée qu'ici
     bash tools/mesurer_carte.sh montrer TICKER          gratuit : la carte en vigueur en texte
 
 Le plafond porte sur les appels au modèle de CE lancement : au-delà, l'appel suivant est refusé (échec nommé).
@@ -101,12 +106,25 @@ class _Enregistreur:
         self.appels.append((modele, len(consigne) + len(message), max_jetons))
         if os.environ.get("MONTRER_MESSAGE"):
             print(f"  --- message envoyé ---\n{message}\n  --- ({len(message)} car.) ---")
-        if '"listes"' in consigne:
+        # L'étape se reconnaît à sa consigne : celle du référentiel qui partage le plus long début avec elle.
+        r = CARTE.referentiel()
+        pa = r["parcours"]
+        vides = {"consigne_metiers": {"metiers": []}, "consigne_metier_manquant": {"candidats": []},
+                 "consigne_decoupage": {"metiers": []}, "consigne_inventaire": {"elements": []},
+                 "consigne_classement": {"entrees": []}, "consigne_debats": {"debats": []}}
+        textes = {**{k: str(pa[k]) for k in vides}, "listes": str(r["lecture"]["consigne_listes"]),
+                  "relecture": str(r["relecture"]["consigne"])}
+
+        def commun(a: str, b: str) -> int:
+            n = 0
+            while n < min(len(a), len(b)) and a[n] == b[n]:
+                n += 1
+            return n
+        etape = max(textes, key=lambda k: commun(textes[k], consigne))
+        if etape in vides:
+            return vides[etape], Depense()
+        if etape == "listes":
             return {"listes": []}, Depense()
-        if '"elements"' in consigne:
-            return {"elements": [], "non_nommes": None}, Depense()
-        if '"classement"' in consigne:
-            return {"classement": [], "debats": []}, Depense()
         return {"remarques": []}, Depense()
 
 
@@ -117,42 +135,58 @@ def _reel(plafond: float, nom: str) -> _Plafonne:
 
 # ── Impression d'une carte ────────────────────────────────────────────────────────────────────
 
-def _jalon(j: Any) -> str:
-    return "—" if j is None else f"{j.libelle}" + (f" ({j.date})" if j.date else "")
+def _piece(p: Any, marge: str = "     ") -> str:
+    o = p.origines
+    return f"{marge}« {p.libelle[:300]} » — {o.get('genre', '')} {o.get('adresse', '')}".rstrip()
 
 
 def imprimer_carte(rangee: CARTE.CarteRangee) -> None:
     c = rangee.carte
     print(f"\n=== Carte {c.emetteur} — rang {rangee.rang}, le {rangee.le}, statut {c.statut_lecture}"
           + (f" ({c.raison})" if c.raison else "") + f" — {c.passages} passages, {c.documents} documents")
-    print(f"    modèle {c.modele} / classement {c.modele_classement} — référentiel {c.version_referentiel}")
+    print(f"    modèle {c.modele} — référentiel {c.version_referentiel} — contrat {c.version_contrat}")
     d = rangee.depense()
     print(f"    dépense : carte {c.depense.modeles_usd:.4f} $ + relecture "
           f"{(rangee.relecture.depense.modeles_usd if rangee.relecture else 0):.4f} $ = {d.modeles_usd:.4f} $")
     print(f"    empreinte {rangee.empreinte}")
-    for i, e in enumerate(c.elements, 1):
-        print(f"\n L{i}. {e.nom} × {e.marche or '(marché non écrit)'} — {e.statut}, {e.origine}"
-              + (f", stade « {e.stade} »" if e.stade else ""))
-        print(f"     traitement : {e.traitement or 'NON CLASSÉ'}"
-              + (f" → {e.rattachee_a}" if e.rattachee_a else "") + (f", découpe {e.decoupe}" if e.decoupe else "")
-              + (f" — {e.motif}" if e.motif else ""))
-        print(f"     segments : {', '.join(e.segments) or 'aucun'} ; jalons : {_jalon(e.dernier_jalon)} / "
-              f"{_jalon(e.prochain_jalon)}")
+    print("\n Métiers :")
+    for m in c.metiers:
+        print(f"  ■ {m.nom} — {m.statut}, {m.origine}, prévu {m.decoupage}"
+              + (f" — segments {', '.join(m.segments)}" if m.segments else "")
+              + (f" — anciens noms {', '.join(m.anciens_noms)}" if m.anciens_noms else "")
+              + (f" — {m.motif}" if m.motif else ""))
+        if m.piece is not None:
+            print(_piece(m.piece))
+        for sm in m.sous_marches:
+            print(f"     sous-marché {sm.nom}" + (f" : « {sm.piece.libelle[:200]} »" if sm.piece else ""))
+        if m.produits:
+            print(f"     produits (candidat) : {', '.join(m.produits)}")
+    lignes = c.lignes()
+    print(f"\n Lignes de la carte ({len(lignes)}) :")
+    for i, (k, descr) in enumerate(lignes, 1):
+        print(f"  {i}. {descr}")
+    print("\n Inventaire (chaque élément et sa décision) :")
+    for e in c.elements:
+        print(f"  • [{e.metier or '—'}] {e.nom} × {e.marche or '(marché non écrit)'} — {e.statut}, {e.origine}"
+              + (f", stade « {e.stade} »" if e.stade else "")
+              + (f" — autres noms {', '.join(e.autres_noms)}" if e.autres_noms else ""))
+        print(f"     décision : {e.traitement or 'AUCUNE'}" + (f" — {e.motif}" if e.motif else ""))
         for p in e.pieces:
-            o = p.origines
-            print(f"     « {p.libelle[:300]} » — {o.get('genre', '')} {o.get('adresse', '')}".rstrip())
+            print(_piece(p))
     print("\n Listes de l'émetteur :")
     for x in c.listes:
         print(f"   [{'couvert' if x.couvert_par else 'NON COUVERT'}] {x.source} : {x.nom}"
               + (f" ({x.axe} / {x.membre})" if x.axe else ""))
-    if c.non_nommes:
-        print(f" Non nommés : {c.non_nommes.nombre} — « {c.non_nommes.piece.libelle[:200]} »")
     for b in c.debats:
         print(f" Débat : {b.question} — lignes {list(b.lignes)} — « {b.piece.libelle[:200]} »")
+    for x in c.ecarts:
+        print(f" Écart entre les deux lectures : {x}")
+    for x in c.journal:
+        print(f" Journal : {x}")
     for r in c.refus:
         print(f" Refus : {r}")
-    for s in c.signaux:
-        print(f" Signal : {s}")
+    for sg in c.signaux:
+        print(f" Signal : {sg}")
     if rangee.relecture is not None:
         rl = rangee.relecture
         print(f"\n Relecture ({rl.statut}{', ' + rl.raison if rl.raison else ''}) : {len(rl.remarques)} remarque(s)")
@@ -213,8 +247,9 @@ async def a_blanc(conn: Any, dossier: str) -> None:
         total += cout
         print(f"  appel {modele} : {taille} car. ≈ {jetons:,.0f} jetons d'entrée ; "
               f"sortie au plus {max_jetons} ; ≈ {cout:.4f} $ (sortie à moitié de la limite)")
-    print(f"  Estimation des lectures vues à blanc : ≈ {total:.4f} $ ; le classement (entrée ≈ celle du relevé "
-          f"des éléments + la carte) et le relecteur s'y ajoutent : compter ≈ 2 × ce montant par passage.")
+    print(f"  Estimation des lectures vues à blanc ({len(enr.appels)} appels) : ≈ {total:.4f} $ — à vide, le parcours "
+          f"s'arrête tôt (aucun métier, aucun élément) : l'inventaire (deux lectures), le classement et le relecteur "
+          f"s'y ajoutent ; compter ≈ 3 × ce montant par relevé.")
 
 
 async def credit() -> None:
@@ -260,18 +295,51 @@ async def reproduire(conn: Any, dossier: str, plafond: float) -> None:
             raise _Annule
     except _Annule:
         pass
-    print(f"Second relevé : statut {carte.statut_lecture} {carte.raison} — {len(carte.elements)} lignes — "
+    print(f"Second relevé : statut {carte.statut_lecture} {carte.raison} — {len(carte.lignes())} lignes — "
           f"dépense {lecteur.total:.4f} $ (NON déclarée au chef de dossier : mesure hors dossier)")
     cmp = CARTE.comparer(rangee.carte, carte)
     print(f"Comparaison avec la carte rang {rangee.rang} : identique {cmp.identique}")
     for k in cmp.propres_seulement_a:
-        print(f"  ligne propre seulement dans la carte rangée : {k}")
+        print(f"  ligne seulement dans la carte rangée : {k}")
     for k in cmp.propres_seulement_b:
-        print(f"  ligne propre seulement dans le second relevé : {k}")
+        print(f"  ligne seulement dans le second relevé : {k}")
     for v in cmp.variations:
         print(f"  variation : {v}")
     imprimer_carte(CARTE.CarteRangee(rang=0, emetteur=dossier, cle="-", le=_le(), empreinte="(second relevé)",
                                      carte=carte))
+
+
+async def deux(conn: Any, dossier: str, plafond: float) -> None:
+    """L'acceptation du lot 4b : deux relevés, sans relecteur, rien rangé ni déclaré ; les deux cartes imprimées
+    et comparées (G4 : lignes identiques, le reste listé)."""
+    monde = T.monde_en_base(conn)
+    lecteur = _reel(plafond, "deux relevés")
+    cartes = []
+    try:
+        async with conn.transaction():
+            comptes = await _comptes(monde, dossier)
+            fiche = await E.lire_fiche(monde.emetteurs, dossier)
+            demandes = await _documents_demandes(monde, dossier, comptes)
+            for _ in range(2):
+                cartes.append(await CARTE.relever(monde.connaissance, emetteur=dossier, comptes=comptes,
+                                                  modele=lecteur, le=_le(), fiche=fiche, documents_demandes=demandes))
+            raise _Annule
+    except _Annule:
+        pass
+    for i, c in enumerate(cartes, 1):
+        imprimer_carte(CARTE.CarteRangee(rang=i, emetteur=dossier, cle="-", le=_le(),
+                                         empreinte=f"(relevé {i}, non rangé)", carte=c))
+    print(f"\nDépense des deux relevés : {lecteur.total:.4f} $ ({lecteur.appels} appels) — NON déclarée au chef de "
+          f"dossier : mesure hors dossier")
+    if len(cartes) == 2:
+        cmp = CARTE.comparer(cartes[0], cartes[1])
+        print(f"Comparaison des deux relevés : identique {cmp.identique}")
+        for k in cmp.propres_seulement_a:
+            print(f"  ligne seulement au relevé 1 : {k}")
+        for k in cmp.propres_seulement_b:
+            print(f"  ligne seulement au relevé 2 : {k}")
+        for v in cmp.variations:
+            print(f"  variation : {v}")
 
 
 async def montrer(conn: Any, dossier: str) -> None:
@@ -284,7 +352,7 @@ async def montrer(conn: Any, dossier: str) -> None:
 async def main(argv: list[str]) -> int:
     options = {a.split("=", 1)[0]: a.split("=", 1)[1] for a in argv if a.startswith("--") and "=" in a}
     args = [a for a in argv if not a.startswith("--")]
-    if not args or args[0] not in {"a-blanc", "credit", "passage", "reproduire", "montrer"}:
+    if not args or args[0] not in {"a-blanc", "credit", "passage", "reproduire", "deux", "montrer"}:
         print(__doc__)
         return 2
     mode = args[0]
@@ -302,6 +370,8 @@ async def main(argv: list[str]) -> int:
                 await a_blanc(conn, dossier)
             elif mode == "passage":
                 await passage(conn, dossier, float(options.get("--plafond", "0.40")))
+            elif mode == "deux":
+                await deux(conn, dossier, float(options.get("--plafond", "0.10")))
             elif mode == "reproduire":
                 await reproduire(conn, dossier, float(options.get("--plafond", "0.20")))
             else:

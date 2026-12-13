@@ -1,8 +1,9 @@
-// La carte des sources de profit d'un émetteur, sur la page de l'émetteur (M6 lot 3c : G7, G10). Chaque élément
-// (métier, produit, molécule, accord) × le marché qu'il vise, son statut, son traitement dans le futur modèle, les
-// segments publiés qui le contiennent ; chaque phrase citée se montre à sa place dans le document, ses lignes
-// surlignées, avec sa page et ce que vaut sa source aujourd'hui. Puis : la couverture des listes de la société, la
-// relecture indépendante, les débats proposés, et votre validation (carte + débats retenus, en un lot).
+// La carte des sources de profit d'un émetteur, sur la page de l'émetteur (M6 lot 3c : G7, G10 ; contrat 2.0.0 au
+// lot 4b). Ses MÉTIERS (prévus par produits, par sous-marchés publiés ou en bloc), les LIGNES qui en découlent, puis
+// l'inventaire : chaque élément (produit, molécule, accord) × le marché qu'il vise, son statut et la décision que la
+// structure en tire ; chaque phrase citée se montre à sa place dans le document, ses lignes surlignées, avec sa page
+// et ce que vaut sa source aujourd'hui. Puis : la couverture des listes de la société, la relecture indépendante, les
+// débats proposés, et votre validation (carte + débats retenus, en un lot).
 // Tout vient de GET /v2/emetteurs/{e}/carte ; rien de payant ne part d'ici.
 import { useState, useEffect, useCallback } from 'react'
 import { Card, CardHeader, CardBody, Badge, EmptyState } from './index'
@@ -19,7 +20,11 @@ const STATUTS = {
   accord_non_conclu: { libelle: 'accord non conclu', variant: 'amber' },
   plateforme: { libelle: 'plateforme', variant: 'gray' },
 }
-const TRAITEMENTS = { ligne_propre: 'ligne propre', rattachee: 'rattachée', hors_modele: 'hors modèle' }
+const TRAITEMENTS = {
+  ligne_propre: 'ligne propre', plateforme: 'plateforme', dans_son_metier: 'dans son métier', fondu: 'fondu dans ses lignes',
+}
+const STATUTS_METIER = { vendu: 'vendu', en_construction: 'en construction', candidat: 'candidat' }
+const DECOUPAGES = { produits: 'par produits', sous_marches: 'par sous-marchés publiés', bloc: 'en bloc' }
 const NATURES = {
   oubli: 'oubli', marche_non_soutenu: 'marché non soutenu par sa pièce',
   double_compte: 'compté deux fois', classement: 'classement contraire aux règles',
@@ -99,11 +104,6 @@ function Pieces({ pieces, ecran }) {
   )
 }
 
-function Jalon({ j, quand }) {
-  if (!j) return null
-  return <span>{quand} : {j.libelle}{j.date ? ` (${j.date})` : ''}</span>
-}
-
 function Element({ e, ecran, remarques }) {
   const s = STATUTS[e.statut] || { libelle: e.statut, variant: 'gray' }
   return (
@@ -114,17 +114,16 @@ function Element({ e, ecran, remarques }) {
         </span>
         <span className="flex gap-1">
           <Badge variant={s.variant}>{s.libelle}</Badge>
-          {e.traitement ? <Badge variant="gray">{TRAITEMENTS[e.traitement] || e.traitement}{e.decoupe ? ` · par ${e.decoupe}` : ''}</Badge>
-            : <Badge variant="amber">non classé</Badge>}
+          {TRAITEMENTS[e.traitement] ? <Badge variant={e.traitement === 'ligne_propre' ? 'emerald' : 'gray'}>{TRAITEMENTS[e.traitement]}</Badge>
+            : <Badge variant="amber">{e.traitement ? e.traitement.replace(/_/g, ' ') : 'sans décision'}</Badge>}
         </span>
       </div>
       <div className="text-xs text-gray-400 flex flex-wrap gap-x-4 gap-y-1">
         <span>Origine : {e.origine === 'non_dit' ? 'non dite' : e.origine}</span>
         {e.stade && <span>Stade : {e.stade}</span>}
-        <span>Segments : {e.segments && e.segments.length ? e.segments.join(' · ') : <span className="text-amber-400">non rattaché</span>}</span>
-        {e.rattachee_a && <span>Rattachée à : {e.rattachee_a[0]}{e.rattachee_a[1] ? ` × ${e.rattachee_a[1]}` : ''}</span>}
-        <Jalon j={e.dernier_jalon} quand="Dernier jalon" />
-        <Jalon j={e.prochain_jalon} quand="Prochain jalon" />
+        <span>Métier : {e.metier || <span className="text-amber-400">aucun</span>}</span>
+        {e.autres_noms && e.autres_noms.length > 0 && <span>Autres noms : {e.autres_noms.join(' · ')}</span>}
+        {e.motif && <span>Décision : {e.motif}</span>}
       </div>
       {remarques.length > 0 && (
         <ul className="text-xs text-amber-300 space-y-0.5">
@@ -132,6 +131,29 @@ function Element({ e, ecran, remarques }) {
         </ul>
       )}
       <Pieces pieces={e.pieces} ecran={ecran} />
+    </div>
+  )
+}
+
+function Metier({ m, ecran }) {
+  const pieces = [...(m.piece ? [m.piece] : []), ...(m.sous_marches || []).filter(x => x.piece).map(x => x.piece)]
+  return (
+    <div className="rounded-xl border border-gray-700 p-3 space-y-2">
+      <div className="flex flex-wrap items-center justify-between gap-2">
+        <span className="text-sm font-semibold text-gray-100">{m.nom}</span>
+        <span className="flex gap-1">
+          <Badge variant={m.statut === 'vendu' ? 'emerald' : 'amber'}>{STATUTS_METIER[m.statut] || m.statut}</Badge>
+          <Badge variant="gray">{DECOUPAGES[m.decoupage] || m.decoupage}</Badge>
+        </span>
+      </div>
+      <div className="text-xs text-gray-400 flex flex-wrap gap-x-4 gap-y-1">
+        <span>{m.origine === 'plancher' ? 'segment des comptes, ajouté par le code' : m.origine === 'pages_produits' ? 'métier candidat (pages de produits)' : 'lu dans les documents'}</span>
+        {m.segments && m.segments.length > 0 && <span>Segments : {m.segments.join(' · ')}</span>}
+        {m.anciens_noms && m.anciens_noms.length > 0 && <span>Anciens noms : {m.anciens_noms.join(' · ')}</span>}
+        {m.sous_marches && m.sous_marches.length > 0 && <span>Sous-marchés : {m.sous_marches.map(x => x.nom).join(' · ')}</span>}
+      </div>
+      {m.motif && <p className="text-xs text-gray-500">{m.motif}</p>}
+      <Pieces pieces={pieces} ecran={ecran} />
     </div>
   )
 }
@@ -179,7 +201,10 @@ function Validation({ vue, emetteur, onFait }) {
   const [motif, setMotif] = useState('')
   const [err, setErr] = useState(null)
   const [envoi, setEnvoi] = useState(false)
-  const elements = carte.elements || []
+  // les lignes qu'un débat peut désigner : celles de la carte, puis les éléments, par les clés du serveur
+  const choix = [...(c.lignes || []).map(l => ({ k: l.cle, d: l.description })),
+                 ...(carte.elements || []).map((el, i) => ({ k: (c.cles || [])[i], d: `${el.nom}${el.marche ? ` × ${el.marche}` : ''}` }))]
+    .filter((x, i, t) => x.k && t.findIndex(y => y.k && cle(y.k[0], y.k[1]) === cle(x.k[0], x.k[1])) === i)
 
   const nb = retenus.filter(r => r.garde).length + miens.length
   const envoyer = async () => {
@@ -227,8 +252,8 @@ function Validation({ vue, emetteur, onFait }) {
           </div>
           <select multiple className={`${INPUT} h-24`} value={m.lignes}
             onChange={e => setMiens(miens.map((x, j) => j === i ? { ...x, lignes: Array.from(e.target.selectedOptions).map(o => o.value) } : x))}>
-            {elements.map(el => (
-              <option key={cle(el.nom, el.marche)} value={cle(el.nom, el.marche)}>{el.nom}{el.marche ? ` × ${el.marche}` : ''}</option>
+            {choix.map(x => (
+              <option key={cle(x.k[0], x.k[1])} value={cle(x.k[0], x.k[1])}>{x.d}</option>
             ))}
           </select>
           <p className="text-[11px] text-gray-500">Les lignes qu'il déplace (plusieurs : Ctrl ou ⌘).</p>
@@ -289,14 +314,20 @@ export default function CarteEmetteur({ emetteur }) {
         )}
         {c && (
           <>
-            {carte.non_nommes && (
-              <div className="text-xs text-gray-300 space-y-1">
-                <p>La société compte aussi <span className="text-gray-100">{carte.non_nommes.nombre}</span> élément(s) sans les nommer un à un.</p>
-                <ul><Piece p={carte.non_nommes.piece} ecran={vue.pieces} /></ul>
+            {(carte.metiers || []).length > 0 && (
+              <div className="space-y-2">
+                <Titre>Métiers ({carte.metiers.length})</Titre>
+                <div className="space-y-2">{carte.metiers.map((m, i) => <Metier key={i} m={m} ecran={vue.pieces} />)}</div>
+              </div>
+            )}
+            {(c.lignes || []).length > 0 && (
+              <div className="space-y-1">
+                <Titre>Lignes de la carte ({c.lignes.length})</Titre>
+                <ol className="text-xs text-gray-200 list-decimal pl-5 space-y-0.5">{c.lignes.map((l, i) => <li key={i}>{l.description}</li>)}</ol>
               </div>
             )}
             <div className="space-y-2">
-              <Titre>Éléments × marchés ({carte.elements.length})</Titre>
+              <Titre>Inventaire : éléments × marchés, et leur décision ({carte.elements.length})</Titre>
               <div className="space-y-2">{carte.elements.map((e, i) => <Element key={i} e={e} ecran={vue.pieces} remarques={surLigne(i)} />)}</div>
             </div>
             <Listes listes={carte.listes} ecran={vue.pieces} />

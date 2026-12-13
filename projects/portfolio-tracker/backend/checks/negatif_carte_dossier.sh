@@ -18,7 +18,7 @@ AU="app/modules/chef_de_dossier/automate.py"
 mutations=(
 # [S] relecture à l'identique
 "$SE¦    if type_ is tuple:      # un tuple sans type d'éléments¦    if type_ is tuple and False:      # un tuple sans type d'éléments¦[S] la carte rangée, avec sa relecture"
-"$G¦                         relecture=None if rl is None else S.depuis_dict(C.Relecture, rl))¦                         relecture=None)¦[S] la carte rangée, avec sa relecture"
+"$G¦                         relecture=None if rl is None else S.depuis_dict(C.Relecture, rl, tolerant=ancienne))¦                         relecture=None)¦[S] la carte rangée, avec sa relecture"
 # [R] relevée une fois, et de nouveau quand ce qu'elle lit change
 "$D¦    documents = sorted(f\"{e}:{l}\" for e, l in await K.lectures_lues(connaissance, emetteur))¦    documents = []¦[R] un document lu de plus"
 "$D¦    methode = {k: v for k, v in r.items() if not k.startswith(\"_\") and k not in _SECTIONS_SANS_EFFET}¦    methode = {}¦[R] une méthode de relevé ou des segments publiés changés"
@@ -39,7 +39,7 @@ mutations=(
 # [D] le pas
 "$D¦        nouvelles = [(r, d) for r, d in vue.a_declarer if r not in envoi.declarees]¦        nouvelles = list(vue.a_declarer)¦[D] la dépense de la carte et du relecteur"
 "$CO¦        r = self.relecture.depense if self.relecture is not None else Depense()¦        r = Depense()¦[D] la dépense de la carte et du relecteur"
-"$D¦for e in c.non_classes()]¦for e in ()]¦[D] une ligne non classée"
+"$D¦for e in c.non_classes()]¦for e in ()]¦[D] un élément sans métier"
 "$D¦    if restes:¦    if restes or True:¦[D] tout couvert et classé"
 # [V] votre validation
 "$G¦    if not auteur.strip() or auteur.strip() == C.AUTEUR_SYSTEME:¦    if not auteur.strip():¦[V] système, sans motif"
@@ -70,7 +70,7 @@ mutations=(
 "$D¦        if not str(x.get(\"motif\", \"\")).strip():¦        if False:¦[Q] une demande mal formée est refusée"
 "$D¦    if len({x[\"genre\"] for x in rendues}) != len(rendues):¦    if False:¦[Q] une demande mal formée est refusée"
 "$D¦        if x[\"depuis\"] == DEPUIS_LA_CLOTURE and not cloture:¦        if False:¦[Q] sans clôture connue"
-"$CJ¦      {\"genre\": \"presentation_aux_investisseurs\", \"depuis\": \"cloture\",¦      {\"genre\": \"annonces_importantes\", \"depuis\": \"cloture\",¦[Q] la carte demande la présentation"
+"$CJ¦    \"genre\": \"presentation_aux_investisseurs\",¦    \"genre\": \"annonces_importantes\",¦[Q] la carte demande la présentation"
 "$D¦            if s.lancees:¦            if False:¦[Q] le pas lance ses demandes"
 "$D¦                            web_usd=lecture.web_usd + s.depense.web_usd)¦                            web_usd=lecture.web_usd)¦[Q] la dépense web de ses demandes"
 "$D¦            if s.echouees:¦            if False:¦[Q] une demande en échec : l'échec remonte"
@@ -106,6 +106,9 @@ mutations=(
 "$TE¦                recueil_depot=monde.recueil,¦                recueil_depot=None,¦[N] la carte refaite ne montre plus en entier"
 "$D¦                       else await documents_des_demandes(recueil_depot, emetteur, demandes))¦                       else None)¦[N] la carte refaite ne montre plus en entier"
 "$D¦    return frozenset(doc.empreinte for rep in recueil.reponses if rep.demande.cle in cles for doc in rep.documents)¦    return frozenset(doc.empreinte for rep in recueil.reponses for doc in rep.documents)¦[N] la carte refaite ne montre plus en entier"
+# [W] la tâche de fond ne donne plus de lecteur à la carte, ou un autre que le modèle réel des filtres.
+"app/main.py¦                                                                       lecteur_carte=lecteur_carte), le=le)¦                                                                       ), le=le)¦[W] la tâche de fond donne un lecteur à la carte"
+"app/main.py¦    lecteur_carte = (R.modele_reel(outils, clef_modele=settings.DEEPINFRA_API_KEY)¦    lecteur_carte = (None¦[W] la tâche de fond donne un lecteur à la carte"
 )
 source "$(dirname "$0")/_negatif.sh"
 run_mutations

@@ -40,29 +40,36 @@ def empreinte(objet: Any) -> str:
     return hashlib.sha256(en_texte(objet).encode("utf-8")).hexdigest()
 
 
-def _relire(type_: Any, valeur: Any) -> Any:
+def _relire(type_: Any, valeur: Any, tolerant: bool = False) -> Any:
     if valeur is None:
         return None
     origine = typing.get_origin(type_)
     if origine in (typing.Union, types.UnionType):
         candidats = [t for t in typing.get_args(type_) if t is not type(None)]
-        return _relire(candidats[0], valeur) if len(candidats) == 1 else valeur
+        return _relire(candidats[0], valeur, tolerant) if len(candidats) == 1 else valeur
     if dataclasses.is_dataclass(type_):
         indices = typing.get_type_hints(type_, vars(C))
         inconnus = set(valeur) - {f.name for f in dataclasses.fields(type_)}
-        if inconnus:
+        if inconnus and not tolerant:
             raise ValueError(f"{type_.__name__} : champs inconnus {sorted(inconnus)}")
-        return type_(**{f.name: _relire(indices[f.name], valeur[f.name])
+        return type_(**{f.name: _relire(indices[f.name], valeur[f.name], tolerant)
                         for f in dataclasses.fields(type_) if f.name in valeur})
     if type_ is tuple:      # un tuple sans type d'éléments (l'empreinte relue par le relecteur) : relu tel quel
         return tuple(valeur)
     if origine is tuple:
         args = typing.get_args(type_)
         if len(args) == 2 and args[1] is Ellipsis:
-            return tuple(_relire(args[0], v) for v in valeur)
-        return tuple(_relire(t, v) for t, v in zip(args, valeur, strict=True))
+            return tuple(_relire(args[0], v, tolerant) for v in valeur)
+        return tuple(_relire(t, v, tolerant) for t, v in zip(args, valeur, strict=True))
     return valeur          # nombres, textes, et les dicts du JSON (mesures, origines) tels quels
 
 
-def depuis_dict(type_: Any, valeur: Any) -> Any:
-    return _relire(type_, valeur)
+def depuis_dict(type_: Any, valeur: Any, *, tolerant: bool = False) -> Any:
+    """`tolerant` : une pièce rangée sous un contrat d'une version majeure antérieure (une carte 1.x relue en 2.0.0) —
+    ses champs disparus sont laissés, ses champs nouveaux prennent leur valeur par défaut. Jamais pour une pièce de
+    la version en cours : un champ inconnu y reste une erreur."""
+    return _relire(type_, valeur, tolerant)
+
+
+def majeure(version: Any) -> str:
+    return str(version or "").split(".")[0]

@@ -38,8 +38,9 @@ mutations=(
 "$EC¦        fin_montree = min(p.ligne_fin, p.ligne_debut + citees_max - 1)¦        fin_montree = p.ligne_fin¦[A3] une citation plus longue que le plafond est coupée"
 # [A3] la coupure n'est plus dite.
 "$EC¦\"lignes_coupees\": p.ligne_fin > fin_montree,¦\"lignes_coupees\": False,¦[A3] une citation plus longue que le plafond est coupée"
-# [A2] les pièces des non nommés et des débats validés ne sont plus montrées.
-"$EC¦            out.append(carte.non_nommes.piece)¦            pass¦[A2] chaque sorte de pièce est montrée"
+# [A2] les pièces des métiers, des sous-marchés et des débats validés ne sont plus montrées.
+"$EC¦            out.extend([m.piece] if m.piece is not None else [])¦            pass¦[A2] chaque sorte de pièce est montrée"
+"$EC¦            out.extend(s.piece for s in m.sous_marches if s.piece is not None)¦            pass¦[A2] chaque sorte de pièce est montrée"
 "$EC¦        out.extend(d.piece for d in v.debats if d.piece is not None)¦        pass¦[A2] chaque sorte de pièce est montrée"
 # [A3] une pièce inconnue de M3 est omise.
 "$EC¦            out[ident] = {\"manque\": \"pièce inconnue¦            continue\n            out[ident] = {\"manque\": \"pièce inconnue¦[A3] une pièce inconnue de la base de connaissance est nommée"

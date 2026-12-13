@@ -2,7 +2,7 @@
 id: reprise-cartes-provenance
 status: prompt-de-reprise
 created: 2026-08-19
-updated: 2026-12-12 (M6 lot 4 en cours : recherche ciblée construite et déployée ; décision A/B/C à rendre) — historique des mises à jour : `git log` de ce fichier
+updated: 2026-12-13 (M6 lot 4b construit et accepté hors dossier ; slidedeck.co en suspens) — historique des mises à jour : `git log` de ce fichier
 project: portfolio-tracker
 role: >
   Prompt de reprise du chantier V3. Ne porte que l'ÉTAT, le PROCHAIN PAS et les pointeurs. Récit →
@@ -20,41 +20,20 @@ role: >
 
 **M6 « Carte des sources de profit » OUVERT le 2026-12-12** (`roadmap/V3/M6-carte-sources-profit.md` ; détail du
 construit : `app/modules/carte/ARCHITECTURE.md` ; récit des lots 1 à 4 : archive, « 2026-12-12 — M6 lots 1 à 4 »).
-Lots 1, 2, 3a, 3b, 3c construits et en production. **Lot 4 en cours** (mesure payante à la main, HORS tâche de fond :
-`tools/mesurer_carte.sh a-blanc|credit|passage|reproduire|montrer` ; `lecteur_carte` PAS branché dans `app/main.py`).
-Construit au lot 4 : documents demandés montrés en entier, dans l'ordre des demandes, seuls ceux qui répondent aux
-demandes EN COURS ; source non admise montrée nulle part ; noms d'un même élément fusionnés ; recherche ciblée (M2
-contrat 1.1.0, `Demande.sujet` : une demande par métier publié, puis les manques de la première carte, une fois) ;
-une carte non relue suit la méthode en vigueur ; plafond de 40 fiches (référentiel carte 1.12.0).
-**En production : commit 3d096d4** (référentiel 1.9.0) ; le dépôt est plus loin (1.12.0) — sans effet tant que la
-carte n'a pas de modèle en production. **Dépense du lot 4 : ≈ 0,06 $** (modèles ≈ 0,045 $, web 0,014 $).
-**État des dossiers** : NVDA arrêté en « échec répété » (deux relevés coupés à 8 000 puis 16 000 jetons : plus de 120
-fiches au grain du produit) ; RVMD arrêté pour votre relecture d'une carte de la méthode 1.8.0 ; NE PAS valider.
-**Mesure qui décide la suite (NVDA, `reproduire`, 0,0078 $)** : avec le plafond, 41 lignes, mais toujours au grain du
-produit et dominées par la page réseau ; ni Gaming ni lignes de métier ; presque tout non classé. Les pages de
-produits, même ciblées par métier, noient la lecture d'une grande société.
-**Banc A/B/C du 2026-12-13** (≈ 0,06 $, hors dossier : `mesures/2026-12-13-banc-carte-ABC/LISEZMOI.md`) : sur NVDA, actuel 80 lignes dont 75 non classées ; B échoue (réponse coupée) ; A 31 lignes toutes classées mais produits et métiers mêlés ; C 6 lignes au grain métier (ACIE perdu ; heurte la garde du double découpage) ; RVMD : A/B sans effet, C nuit. NVDA a changé ses métiers au T3 (Data Center Hyperscale/ACIE + Edge Computing) : le 10-K est périmé sur ce point.
-**Second banc (nouvelle approche : arbre unique, métiers du code, correction, saturation ; ≈ 0,033 $)** : arbre du modèle juste sur Data Center et RVMD (passage 2), mais classement existant destructeur, trous (métier sans ligne), métier « Space » de SpaceX absent des comptes, RVMD instable d'une lecture à l'autre. Constats et suites : même LISEZMOI.
-**Troisième banc (parcours en 4 étapes arbitré par l'utilisateur ; ≈ 0,070 $)** : étape 1 (métiers) juste et stable ; étape 2 faux candidat NVDA (définitions des métiers à montrer) ; étapes 3a et 4 à recalibrer (critères vérifiables par le code). Total des bancs du 2026-12-13 ≈ 0,165 $.
-**Bancs v2/v3 du parcours (≈ 0,085 $)** : NVDA et SpaceX justes en v2 (sous-marchés publiés = lignes) ; l'étape 4 (« ligne propre ») reste invérifiable par le code et instable ; RVMD cassé en v3 (métier nommé d'après le produit). Piste : la structure décide les lignes, le modèle ne propose que des débats. Total du 2026-12-13 ≈ 0,25 $.
+Lots 1 à 4 en production (récit : archive, « 2026-12-12 — M6 lots 1 à 4 » et « 2026-12-13 — M6 lot 4 (fin),
+bancs du parcours »). **Lot 4b CONSTRUIT le 2026-12-13** : le parcours v6b intégré au module (`parcours.py`, contrat et
+référentiel **2.0.0** ; `classement.py` retiré) — métiers, découpage, inventaire en deux lectures, classement en champs
+fixes, stade par le code, la structure décide les lignes, débats ; contrôle contre les listes avec les autres noms.
+Corrigé en route : un nom écrit n'est couvert par un MÉTIER que s'il est son nom ou une partie de son nom, en mots
+entiers (« Sigma Therapeutics » n'est pas « Therapeutics ») ; la clé d'un élément ne porte plus la précision
+(RVMD : « KRAS G12D » / « RAS G12D » d'un passage à l'autre faisaient deux cartes différentes).
+**Acceptation hors dossier** (`tools/mesurer_carte.sh deux TICKER`, rien rangé ; ≈ 0,056 $ ; sorties :
+`mesures/2026-12-13-lot4b-acceptation/`) : RVMD 7/8 lignes, 0 fausse, deux passages identiques ; NVDA Data Center ×
+{Hyperscale, ACIE}, Edge en bloc, aucune ligne de produit, identiques (Hugging Face : métier « en construction », comme
+au banc, pas « candidat ») ; SpaceX Space en bloc, Connectivity × {services, kits} ; **une fausse ligne au 2ᵉ passage :
+« xAI × AI »** (la société absorbée qui EST le métier SI, comptée une seconde fois) — à arbitrer, voir « Reste ouvert ».
+**État de la mise en production : voir la ligne « Déployé » ci-dessous.**
 
-**Banc v4 RVMD (≈ 0,017 $)** : « la structure décide » corrige le métier et la fusion des molécules, mais 22 / 14 lignes pour ≈ 7 : indications recopiées mot pour mot non regroupées, collaborations prises pour des accords. Piste : étape de regroupement (libellé court + contrôle d'exhaustivité par le code).
-
-**Banc v5 RVMD (regroupement, 3 passages, ≈ 0,027 $)** : 9 / 8 / 11 lignes ; le passage 2 est la carte attendue (moins elironrasib) ; reste instable par le libellé libre des marchés. Piste : classement en champs fixes, groupé par le code. Total du 2026-12-13 ≈ 0,29 $.
-
-**Banc v6 RVMD (classement en champs fixes, ≈ 0,026 $)** : passage 3 = 7 lignes justes sur 8 attendues (référence : essais de phase 3 nommés dans les documents), 0 fausse ligne ; manque elironrasib 1L. Reste à vérifier l'absence de régression sur NVDA et SpaceX. Total du 2026-12-13 ≈ 0,32 $.
-
-**Non-régression v6/v6b (≈ 0,037 $)** : NVDA inchangé ; SpaceX juste après correction de la définition de l'accord (achat d'actifs ≠ accord) ; RVMD 7/8, 0 fausse ligne sur deux passages. Total du 2026-12-13 ≈ 0,36 $. Banc de référence : `mesures/2026-12-13-banc-carte-ABC/parcours6.py`.
-
-**DÉCIDÉ le 2026-12-13 : parcours v6 retenu** (l'option A/B/C ci-dessous est dépassée) ; content.spacex.com
-ADMISE (acte n° 52) ; spacex.com et starlink.com ADMISES niveau C (actes 53-54, validation de l'utilisateur, `app/db/seeds/emetteurs_admissions_2026-12-13_spacex.json`) ; slidedeck.co reste en suspens (tiers, recopie sans auteur les présentations de toutes les sociétés : à arbitrer par l'utilisateur).
-**Prochain pas : lot 4b** = intégration du parcours v6 dans le module (plan, preuves, acceptation :
-`M6-carte-sources-profit.md` §5 lot 4b).
-~~Ancienne décision~~ — (A) une société qui publie plusieurs métiers ne lit pas ses pages de
-produits en entier (rapport annuel + présentation ; pages par expressions seulement) ; (B) garder la recherche ciblée
-mais vers la page de présentation du métier (choix du lien déjà construit pour les prochaines collectes) ; (C)
-changer la FORME de la réponse : métier → marchés → gammes (#68). Recommandé : A, puis C si le grain reste produit.
-Puis rejouer NVDA (geste « relancer »), RVMD, SpaceX (sources SpaceX arbitrées).
 **Ensuite, lot 5 de M6 (arbitré le 2026-12-13)** : relecture conversationnelle de la carte (glisser-déposer + chat ;
 le chat propose, un geste typé confirmé modifie la carte ; journal des corrections = mesure de l'autonomie) —
 principe et garde-fous : `M6-carte-sources-profit.md` §5 lot 5 ; maquette cliquable à valider avant la spec.
@@ -77,6 +56,15 @@ contradicteur après le premier comité ; c'est l'utilisateur qui dit quoi analy
 payante avant le module M6 (carte).**
 
 ## Reste ouvert (ne s'archive pas)
+
+- **slidedeck.co : EN SUSPENS, à votre arbitrage** (tiers qui recopie sans auteur les présentations de toutes les
+  sociétés ; content.spacex.com admise acte 52, spacex.com et starlink.com admises niveau C actes 53-54).
+- **M6 lot 4b, à arbitrer** : (1) SpaceX, fausse ligne « xAI × AI » au 2ᵉ passage sur 2 (la société absorbée qui
+  forme le métier SI, comptée en plus de Grok, X, Cursor) — garder et laisser le relecteur/votre relecture la
+  prendre, ou corriger la cause (une acquisition qui EST un métier se range comme ancien nom de ce métier) ;
+  (2) Hugging Face sort « en construction » (acquisition non conclue) et non « candidat » : le critère écrit au §5 ou
+  le résultat à retenir ? (3) signaux « non couvert » bruyants sur NVDA (anciens libellés de segments, produits
+  d'Edge en bloc, forme longue d'ACIE) : des signaux, pas des lignes, mais ils masquent un vrai oubli.
 
 - **M1** : reste à l'écran — admettre, révoquer, corriger sur de vraies décisions, puis archiver `M1-fiche-emetteur.md`.
 - **À FAIRE : lignes surlignées dans le document et valeur de la source à l'écran** (reste de K12/K14 après M5) ;

@@ -251,12 +251,16 @@ def bilan(r: C.CarteRangee) -> tuple[str, list[str]]:
     if c.statut_lecture == C.SANS_PASSAGE:
         return "carte : rien à relever", [c.raison]
     par = {t: sum(1 for e in c.elements if e.traitement == t) for t in C.TRAITEMENTS}
-    texte = (f"carte : {len(c.elements)} ligne(s) ({par[C.LIGNE_PROPRE]} propre(s), {par[C.RATTACHEE]} rattachée(s), "
-             f"{par[C.HORS_MODELE]} hors modèle), {len(c.debats)} débat(s) proposé(s)")
+    candidats = [m.nom for m in c.metiers if m.statut == C.CANDIDAT]
+    texte = (f"carte : {len(c.metiers)} métier(s)" + (f" dont {len(candidats)} candidat(s) à relire ({', '.join(candidats)})"
+                                                     if candidats else "")
+             + f", {len(c.lignes())} ligne(s) ; inventaire de {len(c.elements)} élément(s) ({par[C.LIGNE_PROPRE]} en "
+             f"ligne propre, {par[C.EN_PLATEFORME]} en plateforme, {par[C.DANS_SON_METIER]} dans leur métier, "
+             f"{par[C.FONDU]} fondu(s)), {len(c.debats)} débat(s) proposé(s)")
     if r.relecture is not None:
         texte += f" ; relecteur : {len(r.relecture.remarques)} remarque(s)"
     restes = [f"élément de liste non couvert : {e.nom}" for e in c.non_couverts()]
-    restes += [f"ligne non classée : {e.nom}" + (f" × {e.marche}" if e.marche else "") for e in c.non_classes()]
+    restes += [f"élément sans métier : {e.nom}" + (f" × {e.marche}" if e.marche else "") for e in c.non_classes()]
     return texte, restes
 
 

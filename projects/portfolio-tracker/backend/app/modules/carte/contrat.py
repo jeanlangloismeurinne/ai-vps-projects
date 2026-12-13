@@ -18,6 +18,12 @@ Lot 3 (2026-12-12, contrat 1.2.0) : la carte DANS LE DOSSIER — relevée une fo
 relecteur dans la même étape, rangée avec sa dépense (tables `profits_*`, migration 068) et déclarée une fois au
 chef de dossier ; votre VALIDATION de la carte et des débats en un lot (question 3 → a ; l'arrêt pour relecture
 est l'interrupteur `carte` de l'étude).
+Lot 4b (2026-12-13, contrat 2.0.0 — LA FORME CHANGE) : le parcours v6 arbitré par l'utilisateur remplace le relevé et
+le classement d'une seule lecture. La carte porte ses MÉTIERS (d'après les documents de synthèse, le plus récent
+faisant foi ; segments des comptes en plancher ; un métier trouvé dans les pages produits reste un CANDIDAT à votre
+relecture), le découpage de chacun (par produits, par sous-marchés publiés, en bloc), l'inventaire des produits ×
+marchés classé en champs fixes et groupé par le code, et la DÉCISION de chaque élément, prise par la structure
+(`parcours.py`). Le modèle ne propose plus que les débats.
 """
 from __future__ import annotations
 
@@ -27,7 +33,7 @@ from typing import Any, Mapping, Protocol, Sequence
 from app.modules.chef_de_dossier.contrat import Depense
 from app.modules.comptes import contrat as m4
 
-VERSION_CONTRAT = "1.6.0"
+VERSION_CONTRAT = "2.0.0"
 NOM_DU_MODULE = "carte"
 
 # Le statut d'un élément (fermé ; arbitrage du 2026-12-12, question 1 → a).
@@ -44,20 +50,34 @@ SEGMENT_PUBLIE = "segment_publie"            # un membre d'un découpage publié
 LISTE_DU_DOCUMENT = "liste_du_document"      # un nom d'une énumération écrite par la société, recopié et vérifié
 
 
-# Le traitement d'une ligne dans le futur modèle (arbitrage du 2026-12-12, question 1 → a).
-LIGNE_PROPRE = "ligne_propre"                # aura sa propre prévision de ventes
-RATTACHEE = "rattachee"                      # prévue avec une autre ligne (génération suivante, nouveau client)
-HORS_MODELE = "hors_modele"                  # ni prévue, ni rattachée (motif dit)
-TRAITEMENTS = (LIGNE_PROPRE, RATTACHEE, HORS_MODELE)
+# Le métier (contrat 2.0.0) : son statut, d'où il vient, comment il se prévoit.
+METIER_VENDU = "vendu"                       # présenté par la société comme une activité qui vend
+EN_CONSTRUCTION = "en_construction"          # acquisition ou accord signé non conclu, activité nouvelle annoncée
+CANDIDAT = "candidat"                        # trouvé dans les pages produits, absent des documents de synthèse :
+                                             # cartographié jusqu'au bout, à votre relecture
+STATUTS_METIER = (METIER_VENDU, EN_CONSTRUCTION, CANDIDAT)
+DE_LA_SYNTHESE = "synthese"                  # nommé par les documents de synthèse, le plus récent faisant foi
+DU_PLANCHER = "plancher"                     # segment des derniers comptes qu'aucun métier ne reprend : ajouté par le code
+DES_PAGES_PRODUITS = "pages_produits"        # candidat
+ORIGINES_METIER = (DE_LA_SYNTHESE, DU_PLANCHER, DES_PAGES_PRODUITS)
+PAR_PRODUITS = "produits"                    # ses produits ont chacun leur demande : une ligne par produit × marché
+PAR_SOUS_MARCHES = "sous_marches"            # la société publie ses sous-marchés : ils sont ses lignes
+EN_BLOC = "bloc"                             # générations ou variantes sur la même demande : prévu en bloc
+DECOUPAGES = (PAR_PRODUITS, PAR_SOUS_MARCHES, EN_BLOC)
 
-# L'axe par lequel une ligne propre découpe son segment : un segment n'en a qu'un (G6, [S19]).
-DECOUPES = ("produit", "client")
+# La décision sur un élément de l'inventaire, prise par la STRUCTURE (code), jamais par le modèle (contrat 2.0.0).
+LIGNE_PROPRE = "ligne_propre"                # métier par produits : vendu, phase 2 ou au-delà, dépôt, accord vérifié
+EN_PLATEFORME = "plateforme"                 # métier par produits : le reste (recherche amont, stade précoce)
+DANS_SON_METIER = "dans_son_metier"          # métier prévu en bloc ou par sous-marchés : aucune ligne de produit
+FONDU = "fondu"                              # produit sans marché déjà porté par ses lignes par marché
+SANS_METIER = "sans_metier"                  # rattaché à aucun métier de la carte : signalé, jamais deviné
+TRAITEMENTS = (LIGNE_PROPRE, EN_PLATEFORME, DANS_SON_METIER, FONDU)
 
 # Ce que le relecteur peut relever (fermé).
 OUBLI = "oubli"                              # un élément que les pièces nomment et que la carte n'a pas
 MARCHE_NON_SOUTENU = "marche_non_soutenu"    # un marché que la pièce de la ligne n'écrit pas
 DOUBLE_COMPTE = "double_compte"              # la même source de revenus comptée dans deux lignes propres
-CLASSEMENT = "classement"                    # un traitement contraire aux règles
+CLASSEMENT = "classement"                    # une décision contraire à la structure du métier
 NATURES = (OUBLI, MARCHE_NON_SOUTENU, DOUBLE_COMPTE, CLASSEMENT)
 
 
@@ -82,34 +102,70 @@ class Piece:
 
 
 @dataclass(frozen=True)
-class Jalon:
-    libelle: str
-    date: str = ""                 # telle que le document l'écrit (« 2026-08-26 », « T4 2026 ») ; "" : non datée
-
-
-@dataclass(frozen=True)
 class Element:
-    """Un élément × un marché. `nom` et `marche` sont recopiés d'un passage montré (`marche` vide : le dossier
-    n'en nomme aucun). `segments` : les membres publiés qui le contiennent, AU PLUS UN PAR AXE (deux axes publiés se
-    croisent, ils ne s'emboîtent pas — G6) ; vide : non rattaché, signalé."""
+    """Un produit (ou une gamme, un accord, une plateforme) × un marché, regroupé par le code depuis l'inventaire.
+    `nom` : le nom retenu (écrit dans l'inventaire) ; `autres_noms` : marque, nom générique, code. Le marché est
+    classé en champs fixes (`quoi`, `precisions`, `moment`, `ou`) ; `marche` est son libellé lisible, composé par
+    le code (vide : aucun marché). `metier` : le métier de la carte qui le porte ; `segments` : ceux du métier.
+    `traitement` : la décision prise par la structure ; `motif` : le critère vérifié qui la fonde."""
     nom: str
     marche: str
     statut: str
     origine: str
     segments: tuple[str, ...] = ()
     stade: str = ""
-    dernier_jalon: Jalon | None = None
-    prochain_jalon: Jalon | None = None
     pieces: tuple[Piece, ...] = ()
-    # le classement (lot 2) — vide : non classé
+    metier: str = ""
+    autres_noms: tuple[str, ...] = ()
+    quoi: str = ""
+    precisions: tuple[str, ...] = ()
+    moment: str = ""
+    ou: str = ""
     traitement: str = ""
-    rattachee_a: tuple[str, str] | None = None   # la clé de la ligne propre qui la porte (une seule)
-    decoupe: str = ""                            # pour une ligne propre : produit ou client
     motif: str = ""
 
     def cle(self) -> tuple[str, str]:
+        """Produit × marché visé × ligne de traitement × lieu : l'identité de la ligne. La précision (sous-population
+        entre crochets dans `marche`) en est un paramètre, pas l'identité — deux relevés qui la recopient
+        différemment (« KRAS G12D » / « RAS G12D », mesuré sur RVMD au lot 4b) portent la même ligne. Sans ces
+        champs (élément sans marché classé, carte 1.x) : le marché tel qu'écrit."""
         from . import coeur
-        return coeur.forme(self.nom), coeur.forme(self.marche)
+        champs = " ".join(x for x in (self.quoi, self.moment, self.ou) if x)
+        return coeur.forme(self.nom), coeur.forme(champs or self.marche)
+
+
+@dataclass(frozen=True)
+class SousMarche:
+    """Un sous-marché que la société publie pour un métier (type de client, région) : une ligne du métier."""
+    nom: str
+    piece: Piece | None = None
+
+
+@dataclass(frozen=True)
+class Metier:
+    """Un métier de la société (contrat 2.0.0) : son nom recopié, sa phrase, son statut, d'où il vient, les anciens
+    noms qu'il reprend, les segments publiés qu'il recouvre, son découpage et, découpé par sous-marchés, ceux-ci.
+    Un candidat porte les produits qui l'ont fait proposer et ceux qu'un document financier cite aussi."""
+    nom: str
+    statut: str
+    origine: str
+    decoupage: str = EN_BLOC
+    anciens_noms: tuple[str, ...] = ()
+    segments: tuple[str, ...] = ()
+    sous_marches: tuple[SousMarche, ...] = ()
+    motif: str = ""
+    piece: Piece | None = None
+    produits: tuple[str, ...] = ()
+    cites_ailleurs: tuple[str, ...] = ()
+
+    def cle(self) -> tuple[str, str]:
+        """La ligne du métier (tout ce que ses éléments et ses sous-marchés ne portent pas)."""
+        from . import coeur
+        return coeur.forme(self.nom), ""
+
+    def cles_sous_marches(self) -> tuple[tuple[str, str], ...]:
+        from . import coeur
+        return tuple((coeur.forme(self.nom), coeur.forme(s.nom)) for s in self.sous_marches)
 
 
 @dataclass(frozen=True)
@@ -126,13 +182,6 @@ class EntreeDeListe:
 
 
 @dataclass(frozen=True)
-class NonNommes:
-    """Ce que la société compte sans le nommer un à un (recherche amont)."""
-    nombre: int
-    piece: Piece
-
-
-@dataclass(frozen=True)
 class Debat:
     """Un débat dont dépend la thèse : la question, les lignes qu'il déplace (leurs clés), sa pièce."""
     question: str
@@ -142,13 +191,13 @@ class Debat:
 
 @dataclass(frozen=True)
 class Carte:
-    """La carte d'un émetteur. `refus` : ce que le modèle a proposé et que le code a écarté, motif nommé
-    (#128 : une proposition fautive ne fait pas tomber la carte) ; `signaux` : ce qui est gardé mais mérite
-    l'œil (marché non recopié retiré, élément non rattaché)."""
+    """La carte d'un émetteur (contrat 2.0.0). `metiers` puis `elements` (l'inventaire regroupé, chaque élément avec
+    sa décision) ; `refus` : ce que le modèle a proposé et que le code a écarté après le tour de correction, motif
+    nommé (#128) ; `signaux` : ce qui est gardé mais mérite l'œil ; `ecarts` : les produits × marchés qu'une seule
+    des deux lectures de l'inventaire a vus ; `journal` : par étape, les refus avant et après correction."""
     emetteur: str
     elements: tuple[Element, ...]
     listes: tuple[EntreeDeListe, ...]
-    non_nommes: NonNommes | None
     refus: tuple[str, ...]
     signaux: tuple[str, ...]
     statut_lecture: str              # lue | sans_passage | en_echec
@@ -161,15 +210,33 @@ class Carte:
     le: str
     depense: Depense = Depense()
     debats: tuple[Debat, ...] = ()
-    modele_classement: str = ""
+    metiers: tuple[Metier, ...] = ()
+    ecarts: tuple[str, ...] = ()
+    journal: tuple[str, ...] = ()
     version_contrat: str = VERSION_CONTRAT
 
     def non_classes(self) -> tuple[Element, ...]:
-        """Les lignes sans traitement (classement refusé ou absent) : signalées, jamais devinées."""
+        """Les éléments sans décision (rattachés à aucun métier) : signalés, jamais devinés."""
         return tuple(e for e in self.elements if e.traitement not in TRAITEMENTS)
 
     def lignes_propres(self) -> tuple[Element, ...]:
         return tuple(e for e in self.elements if e.traitement == LIGNE_PROPRE)
+
+    def lignes(self) -> tuple[tuple[tuple[str, str], str], ...]:
+        """Les lignes du futur modèle, dans l'ordre de la carte : (clé, description). Par métier : sa ligne, ses
+        sous-marchés, ses lignes propres ; puis les éléments sans métier."""
+        from . import coeur
+        out: list[tuple[tuple[str, str], str]] = []
+        for m in self.metiers:
+            out.append((m.cle(), f"métier « {m.nom} »" + (" (candidat)" if m.statut == CANDIDAT else "")))
+            out += [(k, f"sous-marché « {s.nom} » de « {m.nom} »") for k, s in zip(m.cles_sous_marches(), m.sous_marches)]
+            out += [(e.cle(), f"« {e.nom} »" + (f" × « {e.marche} »" if e.marche else "")) for e in self.elements
+                    if e.traitement == LIGNE_PROPRE and coeur.forme(e.metier) == m.cle()[0]]
+        return tuple(dict.fromkeys(out))
+
+    def cles(self) -> frozenset[tuple[str, str]]:
+        """Ce qu'un débat ou une remarque peut désigner : les lignes et les éléments de l'inventaire."""
+        return frozenset([k for k, _ in self.lignes()] + [e.cle() for e in self.elements])
 
     def non_couverts(self) -> tuple[EntreeDeListe, ...]:
         """Les éléments des listes de l'émetteur qu'aucune ligne ne couvre (G3 : doit être vide)."""
@@ -197,16 +264,17 @@ def segments_publies(comptes: m4.Comptes | None) -> tuple[EntreeDeListe, ...]:
 async def relever(connaissance: Any, *, emetteur: str, comptes: m4.Comptes | None, modele: Modele, le: str,
                   referentiel_: Mapping[str, Any] | None = None, fiche: Any = None,
                   documents_demandes: frozenset[str] | None = None) -> Carte:
-    """Relève la carte d'un émetteur : passages par la recherche en contexte de M3 (gratuite), deux lectures
-    distinctes par le modèle (les listes que la société écrit ; les éléments × marchés), chaque phrase vérifiée
-    contre le passage montré et citée par M3 (pièce rangée — en base, écriture en ajout seul), doublons fusionnés,
-    puis le contrôle d'exhaustivité contre les listes de l'émetteur. `le` : la date du jour (aucune horloge).
+    """Relève la carte d'un émetteur par le parcours v6 (contrat 2.0.0, `parcours.py`) : métiers, métier manquant
+    d'après les pages produits (candidat), découpage de chaque métier, inventaire en deux lectures, classement en
+    champs fixes groupé par le code, stade relevé par le code, décisions prises par la structure, débats, puis le
+    contrôle contre les énumérations de la société. Chaque étape : vérification mot pour mot par le code, un tour de
+    correction ; chaque phrase gardée est citée par M3. `le` : la date du jour (aucune horloge).
     Montré au modèle (contrat 1.5.0) : les documents que la carte a demandés, EN ENTIER, puis les passages trouvés
     par expressions ; `fiche` (M1) : un document dont la source n'est pas admise n'est montré nulle part (sans
     fiche, rien n'est écarté et la carte le signale). `documents_demandes` (lot 4) : seuls ces documents (les
     réponses aux demandes en cours de la carte, `documents_des_demandes`) sont montrés en entier."""
-    from . import releve
-    return await releve.relever(connaissance, emetteur=emetteur, comptes=comptes, modele=modele, le=le,
+    from . import parcours
+    return await parcours.relever(connaissance, emetteur=emetteur, comptes=comptes, modele=modele, le=le,
                                 ref=referentiel_, fiche=fiche, documents_demandes=documents_demandes)
 
 
@@ -219,8 +287,7 @@ async def documents_des_demandes(recueil_depot: Any, emetteur: str, demandes: Se
 
 def empreinte(carte: Carte) -> tuple:
     """Ce qui dit sous quelle méthode la carte a été relevée : contrat, paramètres, comptes, modèles, date."""
-    return (carte.version_contrat, carte.version_referentiel, carte.comptes_document, carte.modele,
-            carte.modele_classement, carte.le)
+    return (carte.version_contrat, carte.version_referentiel, carte.comptes_document, carte.modele, carte.le)
 
 
 # ── Le relecteur (G8) ────────────────────────────────────────────────────────────────────────────────
@@ -553,11 +620,14 @@ async def vue_ecran(depot: Depot, emetteur: str, *, connaissance: Any = None,
 
 __all__ = [
     "VERSION_CONTRAT", "NOM_DU_MODULE", "DemandeDeLaCarte", "demandes_du_dossier", "VENDU", "EN_DEVELOPPEMENT", "ACCORD_NON_CONCLU", "PLATEFORME", "STATUTS",
-    "ORIGINES", "LIGNE_PROPRE", "RATTACHEE", "HORS_MODELE", "TRAITEMENTS", "DECOUPES", "OUBLI",
+    "ORIGINES", "LIGNE_PROPRE", "EN_PLATEFORME", "DANS_SON_METIER", "FONDU", "SANS_METIER", "TRAITEMENTS",
+    "METIER_VENDU", "EN_CONSTRUCTION", "CANDIDAT", "STATUTS_METIER", "DE_LA_SYNTHESE", "DU_PLANCHER",
+    "DES_PAGES_PRODUITS", "ORIGINES_METIER", "PAR_PRODUITS", "PAR_SOUS_MARCHES", "EN_BLOC", "DECOUPAGES", "Metier",
+    "SousMarche", "OUBLI",
     "MARCHE_NON_SOUTENU", "DOUBLE_COMPTE", "CLASSEMENT", "NATURES", "Debat", "Remarque", "Relecture", "Injection",
     "MesureRelecteur", "Comparaison", "message_relecture", "relire", "mesurer_relecteur", "comparer",
-    "SEGMENT_PUBLIE", "LISTE_DU_DOCUMENT", "ReferentielInvalide", "Modele", "Piece", "Jalon", "Element",
-    "EntreeDeListe", "NonNommes", "Carte", "LUE", "SANS_PASSAGE", "EN_ECHEC", "referentiel", "segments_publies",
+    "SEGMENT_PUBLIE", "LISTE_DU_DOCUMENT", "ReferentielInvalide", "Modele", "Piece", "Element",
+    "EntreeDeListe", "Carte", "LUE", "SANS_PASSAGE", "EN_ECHEC", "referentiel", "segments_publies",
     "relever", "empreinte", "AUTEUR_SYSTEME", "DEBAT_PROPOSE", "DEBAT_DU_GERANT", "ORIGINES_DEBAT",
     "ValidationRefusee", "CarteRangee", "DebatValide", "Validation", "VueCarte", "EnvoiCarte", "Depot",
     "DepotMemoire", "depot_base", "etablir_au_dossier", "pas_carte", "ranger_envoi", "carte_en_vigueur", "valider",

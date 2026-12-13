@@ -1,5 +1,5 @@
-"""Le cœur de la carte (M6) : les paramètres, les segments publiés, le contrôle d'exhaustivité (lot 1), la
-comparaison de deux passages (lot 2). Pur."""
+"""Le cœur de la carte (M6) : les paramètres, les segments publiés, le contrôle d'exhaustivité (lot 1, refait au lot
+4b : métiers, sous-marchés et autres noms), la comparaison de deux passages (lot 2, sur les lignes au lot 4b). Pur."""
 from __future__ import annotations
 
 import copy
@@ -14,16 +14,16 @@ from . import contrat as C
 
 _REF = Path(__file__).with_name("referentiel.json")
 _CLES_LECTURE = ("modele", "temperature", "max_jetons", "auteur", "mots_intercales_max", "passages_max",
-                 "lignes_voisines", "caracteres_voisins", "expressions", "consigne_listes", "consigne_elements",
-                 "fiches_max")
-_CLES_CLASSEMENT = ("modele", "temperature", "max_jetons", "debats_max", "consigne")
+                 "lignes_voisines", "caracteres_voisins", "expressions", "consigne_listes")
+_CLES_PARCOURS = ("debats_max", "gammes_max", "genre_pages", "axes_plancher", "ouverture_genre", "ouverture_debut",
+                  "ouverture_fin", "ouverture_caracteres", "ouverture_mots_min", "stade_avance", "moments", "accord",
+                  "consigne_metiers", "consigne_metier_manquant", "consigne_decoupage", "consigne_inventaire",
+                  "consigne_classement", "consigne_debats")
+# Ce que chaque consigne doit nommer : une valeur fermée qu'elle tairait ferait refuser chaque réponse.
+_NOMMES = {"consigne_decoupage": C.DECOUPAGES, "consigne_inventaire": C.STATUTS + ("{gammes_max}",),
+           "consigne_classement": ("quoi", "precision", "moment", "ou", "produit"),
+           "consigne_debats": ("{debats_max}", "lignes"), "consigne_metiers": ("vendu", "en_construction")}
 _CLES_RELECTURE = ("modele", "temperature", "max_jetons", "rappel_min", "consigne")
-
-
-def consigne_elements(lecture: Mapping[str, Any]) -> str:
-    """La consigne du relevé des éléments, et le plafond de fiches (détenteur unique : `lecture.fiches_max`)."""
-    return (f"{lecture['consigne_elements']} Au plus {int(lecture['fiches_max'])} fiches : au-delà, regroupez sous une "
-            f"seule fiche les produits d'une même gamme ou d'un même métier qui visent le même marché.")
 
 
 def genres_entiers(r: Mapping[str, Any]) -> dict[str, str]:
@@ -44,30 +44,42 @@ def valider(r: Mapping[str, Any]) -> None:
     manque = [k for k in _CLES_LECTURE if k not in lec]
     if manque:
         raise C.ReferentielInvalide(f"lecture : paramètre(s) absent(s) {manque}")
-    if not isinstance(lec["fiches_max"], int) or lec["fiches_max"] < 1:
-        raise C.ReferentielInvalide("lecture : fiches_max, un entier d'au moins 1")
     if not lec["expressions"] or not all(isinstance(e, str) and e.strip() for e in lec["expressions"]):
         raise C.ReferentielInvalide("lecture : aucune expression, ou une expression vide")
-    for statut in C.STATUTS:
-        if statut not in lec["consigne_elements"]:
-            raise C.ReferentielInvalide(f"la consigne ne nomme pas le statut {statut!r}")
+    pa = r.get("parcours")
+    if not isinstance(pa, Mapping):
+        raise C.ReferentielInvalide("section « parcours » absente")
+    manque = [k for k in _CLES_PARCOURS if k not in pa]
+    if manque:
+        raise C.ReferentielInvalide(f"parcours : paramètre(s) absent(s) {manque}")
+    for k, mots in _NOMMES.items():
+        absents = [m for m in mots if m not in str(pa[k])]
+        if absents:
+            raise C.ReferentielInvalide(f"parcours : la consigne {k} ne nomme pas {absents}")
+    for k in ("debats_max", "gammes_max", "ouverture_caracteres", "ouverture_mots_min"):
+        if not isinstance(pa[k], int) or pa[k] < 1:
+            raise C.ReferentielInvalide(f"parcours : {k}, un entier d'au moins 1")
+    if not isinstance(pa["moments"], Mapping) or not pa["moments"]:
+        raise C.ReferentielInvalide("parcours : moments (code de la ligne de traitement → expression)")
+    for k, motif in [(k, pa[k]) for k in ("stade_avance", "accord", "ouverture_debut", "ouverture_fin")] + \
+            [(f"moments.{k}", v) for k, v in pa["moments"].items()]:
+        try:
+            re.compile(str(motif))
+        except re.error as exc:
+            raise C.ReferentielInvalide(f"parcours : {k} n'est pas une expression valable ({exc})") from None
     if int(r.get("couverture", {}).get("nom_min_caracteres", 0)) < 1:
         raise C.ReferentielInvalide("couverture : nom_min_caracteres absent ou nul")
     if int(r.get("couverture", {}).get("alias_mots_max", 0)) < 1:
         raise C.ReferentielInvalide("couverture : alias_mots_max absent ou nul")
-    for section, cles, mots in (("classement", _CLES_CLASSEMENT, C.TRAITEMENTS + C.DECOUPES),
-                                ("relecture", _CLES_RELECTURE, C.NATURES)):
-        bloc = r.get(section)
-        if not isinstance(bloc, Mapping):
-            raise C.ReferentielInvalide(f"section « {section} » absente")
-        manque = [k for k in cles if k not in bloc]
-        if manque:
-            raise C.ReferentielInvalide(f"{section} : paramètre(s) absent(s) {manque}")
-        for mot in mots:  # une consigne qui ne nomme pas une valeur fermée la ferait refuser à chaque réponse
-            if mot not in bloc["consigne"]:
-                raise C.ReferentielInvalide(f"la consigne du {section} ne nomme pas {mot!r}")
-    if int(r["classement"]["debats_max"]) < 1:
-        raise C.ReferentielInvalide("classement : debats_max absent ou nul")
+    bloc = r.get("relecture")
+    if not isinstance(bloc, Mapping):
+        raise C.ReferentielInvalide("section « relecture » absente")
+    manque = [k for k in _CLES_RELECTURE if k not in bloc]
+    if manque:
+        raise C.ReferentielInvalide(f"relecture : paramètre(s) absent(s) {manque}")
+    for mot in C.NATURES + C.TRAITEMENTS:  # une consigne qui ne nomme pas une valeur fermée la ferait refuser
+        if mot not in bloc["consigne"]:
+            raise C.ReferentielInvalide(f"la consigne du relecteur ne nomme pas {mot!r}")
     if not 0.0 < float(r["relecture"]["rappel_min"]) <= 1.0:
         raise C.ReferentielInvalide("relecture : rappel_min hors de ]0, 1]")
     de = lec.get("documents_entiers")
@@ -85,8 +97,8 @@ def valider(r: Mapping[str, Any]) -> None:
         raise C.ReferentielInvalide("section « dossier » absente")
     if int(d.get("motif_min", 0)) < 1:
         raise C.ReferentielInvalide("dossier : motif_min d'une validation, au moins 1")
-    if not 0 <= int(d.get("debats_min", -1)) <= int(r["classement"]["debats_max"]):
-        raise C.ReferentielInvalide("dossier : debats_min entre 0 et le plafond du classement (debats_max)")
+    if not 0 <= int(d.get("debats_min", -1)) <= int(r["parcours"]["debats_max"]):
+        raise C.ReferentielInvalide("dossier : debats_min entre 0 et le plafond des débats (parcours.debats_max)")
 
 
 @lru_cache(maxsize=1)
@@ -202,32 +214,73 @@ def canon(nom: str, groupes: Mapping[str, str] | None) -> str:
 
 # ── Le contrôle d'exhaustivité (G3) ──────────────────────────────────────────────────────────────────
 
+def noms_de(texte: str) -> set[str]:
+    """Les formes d'un nom écrit : entier, sans ce qui est entre parenthèses, et chaque parenthèse
+    (« Super Intelligence ("SI") » → {super intelligence si, super intelligence, si})."""
+    t = str(texte or "")
+    out = {forme(t), forme(re.sub(r"\(.*?\)", "", t))} | {forme(x) for x in re.findall(r"\((.*?)\)", t)}
+    return {x for x in out if x}
+
+
+def sigle(texte: str) -> str:
+    """Les initiales d'un nom de plusieurs mots (« Super Intelligence » → « si ») ; vide pour un seul mot."""
+    mots = [w for w in re.findall(r"[A-Za-z][\w-]*", str(texte or "")) if w.lower() not in ("and", "et", "of", "the")]
+    return forme("".join(w[0] for w in mots)) if len(mots) >= 2 else ""
+
+
 def _couvre(nom_element: str, nom_liste: str, minimum: int) -> bool:
+    """Un nom court (sous `minimum` caractères : un sigle, un code) n'est couvert que par un nom ÉGAL ; un nom long,
+    par un nom qui le contient ou qu'il contient."""
     a, b = forme(nom_element), forme(nom_liste)
     if len(b) < minimum or len(a) < minimum:
         return a == b and bool(a)
     return b in a or a in b
 
 
-def couvrir(elements: Sequence[C.Element], listes: Sequence[C.EntreeDeListe],
+def _designe(nom_metier: str, nom_ecrit: str) -> bool:
+    """Un nom écrit désigne un métier s'il est son nom ou une partie de son nom (« Connectivity » pour « Starlink
+    Connectivity »), en mots entiers (« ACE » n'est pas dans « Space ») — jamais un nom plus long qui le contient :
+    « Sigma Therapeutics » (une société acquise) n'est pas le métier « Therapeutics »."""
+    a, b = forme(nom_metier), forme(nom_ecrit)
+    return bool(b) and f" {b} " in f" {a} "   # le nom écrit, en mots entiers, dans celui du métier ; jamais l'inverse
+
+
+def couvrir(metiers: Sequence[C.Metier], elements: Sequence[C.Element], listes: Sequence[C.EntreeDeListe],
             ref: Mapping[str, Any], groupes: Mapping[str, str] | None = None) -> tuple[C.EntreeDeListe, ...]:
-    """Chaque entrée de liste avec les clés des éléments qui la couvrent : un segment publié par un élément
-    rattaché à lui (un nom écrit qui désigne un segment publié aussi) ; un autre nom écrit par un élément dont le
-    nom le contient ou qu'il contient."""
+    """Chaque entrée de liste avec les clés qui la couvrent. Un segment publié (ou un nom écrit qui en désigne un) :
+    par le métier qui le recouvre. Un autre nom écrit : par l'élément dont un nom (retenu, autre nom, forme entre
+    parenthèses) ou le marché le couvre ; sinon par le métier dont le nom, un ancien nom, un sous-marché ou le sigle
+    est ce nom (`_designe` : égal, ou le nom écrit en est une partie ; un sigle ne couvre qu'un nom égal). `groupes` (`alias`) : un nom écrit « A (B) » dans un passage
+    montré relie B à l'élément A."""
     minimum = int(ref["couverture"]["nom_min_caracteres"])
     segments = [e for e in listes if e.source == C.SEGMENT_PUBLIE]
     out = []
     for e in listes:
         seg = e if e.source == C.SEGMENT_PUBLIE else membre_de(e.nom, segments)
         if seg is not None:
-            # un segment publié, ou un nom écrit qui en désigne un : couvert par les lignes qui s'y rattachent
-            par = tuple(el.cle() for el in elements if seg.membre in el.segments)
+            par = tuple(m.cle() for m in metiers if seg.membre in m.segments)
         else:
-            par = tuple(el.cle() for el in elements if _couvre(el.nom, e.nom, minimum)
-                        or (groupes and canon(el.nom, groupes) == canon(e.nom, groupes)))
+            cible = noms_de(e.nom)
+            par = tuple(el.cle() for el in elements
+                        if any(_couvre(n, c, minimum) for x in (el.nom, *el.autres_noms, el.marche) if x
+                               for n in noms_de(x) for c in cible)
+                        or (groupes and any(canon(x, groupes) == canon(e.nom, groupes)
+                                            for x in (el.nom, *el.autres_noms))))
+            if not par:
+                par = tuple(m.cle() for m in metiers
+                            if any(_designe(n, c) for x in (m.nom, *m.anciens_noms, *(s.nom for s in m.sous_marches))
+                                   for n in noms_de(x) for c in cible)
+                            or (sigle(m.nom) and sigle(m.nom) in cible))
         out.append(C.EntreeDeListe(source=e.source, nom=e.nom, axe=e.axe, membre=e.membre, piece=e.piece,
                                    couvert_par=tuple(dict.fromkeys(par))))
     return tuple(out)
+
+
+def identifiants(carte: C.Carte) -> dict[str, tuple[str, str]]:
+    """L1, L2… : les lignes de la carte dans son ordre, puis les autres éléments de l'inventaire — ce que voient et
+    désignent les débats et le relecteur."""
+    cles = list(dict.fromkeys([k for k, _ in carte.lignes()] + [e.cle() for e in carte.elements]))
+    return {f"L{i}": k for i, k in enumerate(cles, start=1)}
 
 
 # ── Deux passages comparés (G4, question 2 → a) ─────────────────────────────────────────────────────
@@ -237,38 +290,41 @@ def _decrire(e: C.Element) -> str:
 
 
 def comparer(a: C.Carte, b: C.Carte) -> C.Comparaison:
-    """Les lignes propres doivent être identiques (clé et segments publiés) ; une carte non entièrement classée
-    n'est identique à aucune. Le reste (lignes rattachées, hors modèle, rattachements, découpages) peut varier :
-    chaque variation est listée, pour être lue."""
-    pa = {e.cle(): e for e in a.lignes_propres()}
-    pb = {e.cle(): e for e in b.lignes_propres()}
-    seul_a = tuple(k for k in pa if k not in pb)
-    seul_b = tuple(k for k in pb if k not in pa)
+    """Les LIGNES doivent être identiques (métiers et leur découpage, sous-marchés, lignes propres) ainsi que les
+    segments de chaque métier ; une carte qui a un élément sans métier n'est identique à aucune. Le reste (les
+    autres décisions de l'inventaire) peut varier : chaque variation est listée, pour être lue."""
+    la = {k: d for k, d in a.lignes()}
+    lb = {k: d for k, d in b.lignes()}
+    seul_a = tuple(k for k in la if k not in lb)
+    seul_b = tuple(k for k in lb if k not in la)
     variations: list[str] = []
-    for k in pa.keys() & pb.keys():
-        if set(pa[k].segments) != set(pb[k].segments):
-            variations.append(f"{_decrire(pa[k])} : ligne propre rattachée à {list(pa[k].segments)} puis "
-                              f"{list(pb[k].segments)}")
-        if pa[k].decoupe != pb[k].decoupe:
-            variations.append(f"{_decrire(pa[k])} : découpage {pa[k].decoupe!r} puis {pb[k].decoupe!r}")
-    segments_differents = any(set(pa[k].segments) != set(pb[k].segments) for k in pa.keys() & pb.keys())
+    ma = {m.cle(): m for m in a.metiers}
+    mb = {m.cle(): m for m in b.metiers}
+    differents = False
+    for k in ma.keys() & mb.keys():
+        x, y = ma[k], mb[k]
+        if set(x.segments) != set(y.segments):
+            differents = True
+            variations.append(f"métier « {x.nom} » : segments {list(x.segments)} puis {list(y.segments)}")
+        if x.decoupage != y.decoupage:
+            differents = True
+            variations.append(f"métier « {x.nom} » : prévu {x.decoupage} puis {y.decoupage}")
+        if x.statut != y.statut:
+            variations.append(f"métier « {x.nom} » : {x.statut} puis {y.statut}")
     ea = {e.cle(): e for e in a.elements}
     eb = {e.cle(): e for e in b.elements}
     for k in sorted(ea.keys() | eb.keys()):
         x, y = ea.get(k), eb.get(k)
         if x is None or y is None:
             e = x or y
-            variations.append(f"{_decrire(e)} ({e.traitement or 'non classé'}) : seulement dans le "
+            variations.append(f"{_decrire(e)} ({e.traitement or 'sans décision'}) : seulement dans le "
                               f"{'premier' if y is None else 'second'} passage")
-            continue
-        if x.traitement != y.traitement:
-            variations.append(f"{_decrire(x)} : {x.traitement or 'non classé'} puis {y.traitement or 'non classé'}")
-        elif x.traitement == C.RATTACHEE and x.rattachee_a != y.rattachee_a:
-            variations.append(f"{_decrire(x)} : rattachée à {x.rattachee_a} puis {y.rattachee_a}")
+        elif x.traitement != y.traitement:
+            variations.append(f"{_decrire(x)} : {x.traitement or 'sans décision'} puis {y.traitement or 'sans décision'}")
     for c, nom in ((a, "premier"), (b, "second")):
         for e in c.non_classes():
-            variations.append(f"{_decrire(e)} : non classé au {nom} passage")
-    identique = (not seul_a and not seul_b and not segments_differents and not a.non_classes()
-                 and not b.non_classes() and bool(pa))
+            variations.append(f"{_decrire(e)} : sans métier au {nom} passage")
+    identique = (not seul_a and not seul_b and not differents and not a.non_classes() and not b.non_classes()
+                 and bool(la))
     return C.Comparaison(identique=identique, propres_seulement_a=seul_a, propres_seulement_b=seul_b,
                          variations=tuple(dict.fromkeys(variations)))
