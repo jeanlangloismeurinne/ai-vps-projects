@@ -46,7 +46,11 @@ produits, même ciblées par métier, noient la lecture d'une grande société.
 
 **Non-régression v6/v6b (≈ 0,037 $)** : NVDA inchangé ; SpaceX juste après correction de la définition de l'accord (achat d'actifs ≠ accord) ; RVMD 7/8, 0 fausse ligne sur deux passages. Total du 2026-12-13 ≈ 0,36 $. Banc de référence : `mesures/2026-12-13-banc-carte-ABC/parcours6.py`.
 
-**Prochain pas : décision de l'utilisateur** — (A) une société qui publie plusieurs métiers ne lit pas ses pages de
+**DÉCIDÉ le 2026-12-13 : parcours v6 retenu** (l'option A/B/C ci-dessous est dépassée) ; content.spacex.com
+ADMISE (acte n° 52, validation de l'utilisateur ; restent en suspens spacex.com, starlink.com, slidedeck.co).
+**Prochain pas : lot 4b** = intégration du parcours v6 dans le module (plan, preuves, acceptation :
+`M6-carte-sources-profit.md` §5 lot 4b).
+~~Ancienne décision~~ — (A) une société qui publie plusieurs métiers ne lit pas ses pages de
 produits en entier (rapport annuel + présentation ; pages par expressions seulement) ; (B) garder la recherche ciblée
 mais vers la page de présentation du métier (choix du lien déjà construit pour les prochaines collectes) ; (C)
 changer la FORME de la réponse : métier → marchés → gammes (#68). Recommandé : A, puis C si le grain reste produit.

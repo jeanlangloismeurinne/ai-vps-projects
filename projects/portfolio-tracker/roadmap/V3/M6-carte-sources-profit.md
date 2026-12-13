@@ -252,6 +252,36 @@ La charte dit qu'un module qui produit du sens est relu par un humain tant que s
      **G7 sur NVDA et RVMD** (le geste joué) attend une vraie carte : lot 4.
 4. **Passage réel** NVDA, RVMD (puis SpaceX) : crédit vérifié, deux passages, lecture **en texte** de chaque carte
    contre ses pièces avant toute conclusion ; G12 contre l'ancien système ; étalons relus par vous. Payant (≤ 1 $, arbitrage du 2026-12-12).
+4b. **Intégration du parcours v6** — *arbitré par l'utilisateur le 2026-12-13* (« retenir la dernière version » ;
+   banc de référence `mesures/2026-12-13-banc-carte-ABC/parcours6.py`, constats dans son `LISEZMOI.md`). Remplace
+   `releve.py` + `classement.py` par le parcours, derrière le contrat (majeur : **2.0.0**, la forme de la carte change) :
+   - **Étapes** (chacune : vérification mot pour mot par le code, un tour de correction) : 1 métiers d'après les
+     documents de synthèse, le plus récent faisant foi, segments des comptes en plancher, jamais nommés d'après un
+     produit ; 2 métier manquant d'après les pages produits = **candidat** à votre relecture, cartographié jusqu'au
+     bout ; 3a découpage de chaque métier (produits / sous-marchés publiés / en bloc) ; 3b inventaire, deux lectures,
+     union, écarts listés ; 3c classement de chaque entrée en **champs fixes** (produit, quoi, précision, moment, où),
+     le code groupe (ligne = produit × quoi × moment × où ; la précision est un paramètre ; une entrée moins précise
+     se fond dans le seul groupe compatible ; noms fusionnés) ; 3d stade relevé par le code (une phrase, produit +
+     stade avancé + termes du marché ; « registrational » nomme un essai) ; 4 **la structure décide les lignes**
+     (métier par produits : vendu, phase 2+, dépôt/autorisation, accord vérifié par le code → ligne, le reste en
+     plateforme ; métier en bloc ou par sous-marchés : aucune ligne de produit) ; le modèle ne propose que les débats
+     (≤ 3) ; contrôle contre les énumérations de la société.
+   - **Accord** (v6b) : acquisition d'une activité avec ses ventes, cession ou licence accordée contre paiement,
+     vérifié sur la phrase ; un achat d'actifs est rangé sous le métier qu'il sert.
+   - Repris tels quels : documents montrés (lot 4), recherche ciblée, relecteur (adapté à la forme), clé de relevé,
+     dossier, rangement, validation, un seul modèle Flash [G11]. L'écran `CarteEmetteur.js` est adapté au minimum
+     (le lot 5 le refait).
+   - **Corrigé au passage (gratuit)** : le contrôle contre les listes reçoit les autres noms (faux signaux « SI »,
+     RMC-6291 / RMC-9805).
+   - **Preuves** : `check_carte` refondu sur la société fictive (une garde par règle de code : vérification mot pour
+     mot, rangement une fois et une seule, groupement par champs, accord, stade 3d, structure → lignes, métier jamais
+     nommé d'après un produit) ; `negatif_carte` mute chacune ; `run_all` entier (contrat partagé).
+   - **Acceptation (réel, ≤ 0,10 $, deux passages par titre)** : RVMD ≥ 7 des 8 lignes de référence (essais de phase
+     3 nommés), 0 fausse ligne, deux passages concordants ; NVDA Data Center × {Hyperscale, ACIE}, Edge en bloc,
+     Hugging Face candidat, aucune ligne de produit ; SpaceX Space en bloc, Connectivity × {service, kits}, aucune
+     fausse ligne. Restes connus admis : elironrasib × NSCLC 1L (nom du produit dans la phrase suivante), doublet
+     RASolute 309 (débat) ; « Starlink Mobile » métier candidat laissé à votre relecture.
+   - Puis : `lecteur_carte` branché, déploiement, NVDA/RVMD/SpaceX relevés au dossier → votre relecture (G7).
 5. **Relecture conversationnelle de la carte** — *arbitré par l'utilisateur le 2026-12-13, APRÈS la clôture du
    lot 4* (décision A/B/C rendue, NVDA, RVMD, SpaceX rejoués sur le parcours v6) ; remplace l'écran
    `CarteEmetteur.js` et tient G7/G10 sur de vraies cartes. Principe validé :
