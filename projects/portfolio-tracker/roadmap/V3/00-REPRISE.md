@@ -44,8 +44,13 @@ de code) : sur les cartes rangées NVDA 40 → 5 remarques, RVMD 0, SpaceX 1 (xA
 injectées était fausse (marché changé sans la clé ; oubli sur un non-ligne) — corrigée ; (3) Hugging Face « en
 construction » retenu, plan corrigé ; anciens marchés (Gaming, ProViz, Automotive) désormais anciens noms d'Edge :
 NVDA 2 relevés identiques. Un article en tête d'un sous-marché ne change plus sa ligne.
-**Prochain pas** : après le déploiement, la tâche de fond relève de nouveau NVDA, RVMD, SpaceX sous 2.1.0 (cartes
-non relues) → les lire (`tools/mesurer_carte.sh montrer TICKER`), puis VOTRE relecture (G7), puis le lot 5.
+**Déployé le 2026-12-13 (commit 1b33bf3)** ; relevés au dossier sous 2.1.0 le même soir (≈ 0,022 $ ; textes :
+`mesures/2026-12-13-lot4b-bis/dossier_*.txt`) : NVDA rang 548 (lignes conformes, relecteur 0 remarque ; Mellanox
+rangée société absorbée de Data Center — sans effet sur les lignes) ; RVMD 549 (8 lignes, relecteur 0 — mais
+daraxonrasib × PDAC 2L+ porte « EU » : l'approbation FDA et l'avis CHMP fondus en une ligne libellée EU, à corriger
+à votre relecture) ; SpaceX 550 (structure juste, xAI rangée ancien nom, Cursor gardé ; relecteur : 4 « marché non
+soutenu » sur Cursor, X, SI infrastructure, Grok — trop littéral encore, à lire).
+**Prochain pas** : VOTRE relecture des trois cartes (G7), puis le lot 5.
 
 **Ensuite, lot 5 de M6 (arbitré le 2026-12-13)** : relecture conversationnelle de la carte (glisser-déposer + chat ;
 le chat propose, un geste typé confirmé modifie la carte ; journal des corrections = mesure de l'autonomie) —
