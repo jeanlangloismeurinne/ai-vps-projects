@@ -47,14 +47,14 @@ produits, même ciblées par métier, noient la lecture d'une grande société.
 **Non-régression v6/v6b (≈ 0,037 $)** : NVDA inchangé ; SpaceX juste après correction de la définition de l'accord (achat d'actifs ≠ accord) ; RVMD 7/8, 0 fausse ligne sur deux passages. Total du 2026-12-13 ≈ 0,36 $. Banc de référence : `mesures/2026-12-13-banc-carte-ABC/parcours6.py`.
 
 **DÉCIDÉ le 2026-12-13 : parcours v6 retenu** (l'option A/B/C ci-dessous est dépassée) ; content.spacex.com
-ADMISE (acte n° 52, validation de l'utilisateur ; restent en suspens spacex.com, starlink.com, slidedeck.co).
+ADMISE (acte n° 52) ; spacex.com et starlink.com ADMISES niveau C (actes 53-54, validation de l'utilisateur, `app/db/seeds/emetteurs_admissions_2026-12-13_spacex.json`) ; slidedeck.co reste en suspens (tiers, recopie sans auteur les présentations de toutes les sociétés : à arbitrer par l'utilisateur).
 **Prochain pas : lot 4b** = intégration du parcours v6 dans le module (plan, preuves, acceptation :
 `M6-carte-sources-profit.md` §5 lot 4b).
 ~~Ancienne décision~~ — (A) une société qui publie plusieurs métiers ne lit pas ses pages de
 produits en entier (rapport annuel + présentation ; pages par expressions seulement) ; (B) garder la recherche ciblée
 mais vers la page de présentation du métier (choix du lien déjà construit pour les prochaines collectes) ; (C)
 changer la FORME de la réponse : métier → marchés → gammes (#68). Recommandé : A, puis C si le grain reste produit.
-Puis rejouer NVDA (geste « relancer »), RVMD, SpaceX (attend votre arbitrage de content.spacex.com).
+Puis rejouer NVDA (geste « relancer »), RVMD, SpaceX (sources SpaceX arbitrées).
 **Ensuite, lot 5 de M6 (arbitré le 2026-12-13)** : relecture conversationnelle de la carte (glisser-déposer + chat ;
 le chat propose, un geste typé confirmé modifie la carte ; journal des corrections = mesure de l'autonomie) —
 principe et garde-fous : `M6-carte-sources-profit.md` §5 lot 5 ; maquette cliquable à valider avant la spec.

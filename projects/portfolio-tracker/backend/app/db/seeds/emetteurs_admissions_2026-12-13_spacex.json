@@ -1,0 +1,26 @@
+{
+  "_lisez_moi": "Arbitrage de l'utilisateur du 2026-12-13 (« tu peux valider les sources concernant SpaceX ») sur les sources mises en suspens le 2026-12-12 (actes 50 et 51). Admises : les deux sites de la société elle-même, comme content.spacex.com (acte 52). Niveau C (celui que l'évaluateur avait proposé) : première main sur ce que la société vend, mais ton promotionnel, sans date ni source. Les trois natures, car la carte lit les pages de produits sous la nature « interpretation ». slidedeck.co (acte 49) reste en suspens : ce n'est pas un site de SpaceX, il recopie sans auteur les présentations de toutes les sociétés, et une admission en portée générale le ferait valoir pour toutes.",
+  "fiches": [],
+  "sources": [
+    {
+      "source": "spacex.com",
+      "portee": "generale",
+      "natures": ["mesure", "evenement", "interpretation"],
+      "niveau": "C",
+      "auteur": "utilisateur",
+      "critere": "",
+      "le": "2026-12-13",
+      "motif": "Validée par l utilisateur le 2026-12-13 : site de SpaceX elle-même (produits et services qu'elle vend) ; niveau C, ton promotionnel"
+    },
+    {
+      "source": "starlink.com",
+      "portee": "generale",
+      "natures": ["mesure", "evenement", "interpretation"],
+      "niveau": "C",
+      "auteur": "utilisateur",
+      "critere": "",
+      "le": "2026-12-13",
+      "motif": "Validée par l utilisateur le 2026-12-13 : site de Starlink, marque de SpaceX (offres, terminaux, prix) ; niveau C, ton promotionnel"
+    }
+  ]
+}
