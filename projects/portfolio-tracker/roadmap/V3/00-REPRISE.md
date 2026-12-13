@@ -32,7 +32,11 @@ entiers (« Sigma Therapeutics » n'est pas « Therapeutics ») ; la clé d'un �
 {Hyperscale, ACIE}, Edge en bloc, aucune ligne de produit, identiques (Hugging Face : métier « en construction », comme
 au banc, pas « candidat ») ; SpaceX Space en bloc, Connectivity × {services, kits} ; **une fausse ligne au 2ᵉ passage :
 « xAI × AI »** (la société absorbée qui EST le métier SI, comptée une seconde fois) — à arbitrer, voir « Reste ouvert ».
-**État de la mise en production : voir la ligne « Déployé » ci-dessous.**
+**Déployé le 2026-12-13 (commit e2f22f6, backend + écran)**, `lecteur_carte` branché dans la tâche de fond. Relevés
+au dossier le même soir (0,021 $ avec relecteur ; textes : `mesures/2026-12-13-lot4b-acceptation/dossier_*.txt`) :
+NVDA 485 (lignes conformes), RVMD 486 (7 lignes conformes), SpaceX 487 (**« xAI × AI » encore là : 2 passages sur 3**).
+**Les trois dossiers sont arrêtés pour VOTRE relecture (G7)** — NE PAS valider SpaceX avant l'arbitrage xAI.
+**Prochain pas** : vos arbitrages (« Reste ouvert », M6 lot 4b), puis votre relecture, puis le lot 5.
 
 **Ensuite, lot 5 de M6 (arbitré le 2026-12-13)** : relecture conversationnelle de la carte (glisser-déposer + chat ;
 le chat propose, un geste typé confirmé modifie la carte ; journal des corrections = mesure de l'autonomie) —
@@ -65,6 +69,11 @@ payante avant le module M6 (carte).**
   (2) Hugging Face sort « en construction » (acquisition non conclue) et non « candidat » : le critère écrit au §5 ou
   le résultat à retenir ? (3) signaux « non couvert » bruyants sur NVDA (anciens libellés de segments, produits
   d'Edge en bloc, forme longue d'ACIE) : des signaux, pas des lignes, mais ils masquent un vrai oubli.
+  (4) **le relecteur n'est pas calibré sur la forme 2.0.0** : NVDA 40 remarques (lit encore Gaming / ProViz /
+  Automotive du 10-K périmé comme oublis ; prend chaque marché classé, « AI training [hyperscale] », pour un marché
+  non écrit) ; SpaceX : demande « dans son métier » pour Grok, X, Cursor — l'inverse de la règle (métier par
+  produits : vendu → ligne propre) ; RVMD : une remarque contradictoire. Il voit juste sur xAI. À recalibrer avant
+  qu'il ne noie votre relecture (cause : consigne et message, pas les exemples). Débats : doublons sur RVMD.
 
 - **M1** : reste à l'écran — admettre, révoquer, corriger sur de vraies décisions, puis archiver `M1-fiche-emetteur.md`.
 - **À FAIRE : lignes surlignées dans le document et valeur de la source à l'écran** (reste de K12/K14 après M5) ;
