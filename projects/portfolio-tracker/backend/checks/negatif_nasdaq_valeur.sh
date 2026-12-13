@@ -3,7 +3,7 @@
 #
 #   bash checks/negatif_nasdaq_valeur.sh
 #
-# SATISFIABILITÉ mesurée avant toute mutation : 71 ok / 0 FAIL (2026-12-12, zones du cycle).
+# SATISFIABILITÉ mesurée avant toute mutation : 106 ok / 0 FAIL (2026-12-13, droite des creux).
 # ⚠️ LA MUTATION QUI COMPTE est la n°1 : elle remet le défaut du premier essai (divisions d'actions
 # ajustées APRÈS l'addition des quatre trimestres), qui allumait « plancher caduc » chez Apple et Nvidia.
 set -u
@@ -71,6 +71,37 @@ mutations=(
   "$VA¦\"check\": payload.get(\"check\"), \"industry\": payload.get(\"industry\")}¦\"check\": payload.get(\"check\")}¦la branche de la série arrive jusqu'au calcul du cycle (assemble → summary)"
   "$VA¦cycle_position(d[\"e\"], d[\"cpi\"], d.get(\"industry\"))¦cycle_position(d[\"e\"], d[\"cpi\"])¦la branche de la série arrive jusqu'au calcul du cycle (assemble → summary)"
   "$VA¦\"cycle_low\": CYCLE_LOW, \"cycle_high\": CYCLE_HIGH¦\"cycle_low\": 0.8, \"cycle_high\": 1.5¦seuils exposés au schéma = constantes du calcul (0,6 / 3 / 0,9 / 2,5 / 5ᵉ centile × 0,8)"
+  "$VA¦BUST_MIN_DROP = 0.15 ¦BUST_MIN_DROP = 0.10 ¦recul de 14 % ignoré"
+  "$VA¦BUST_LAG = 6 ¦BUST_LAG = 7 ¦creux + 7 mois : ignoré"
+  "$VA¦BUST_LAG = 6 ¦BUST_LAG = 5 ¦creux + 6 mois : retenu"
+  "$VA¦ and tri + BUST_LAG <= n:¦:¦creux suivi de moins de 6 mois : pas encore compté"
+  "$VA¦\"mult\": min(lows) / e[pki]¦\"mult\": min(lows) / e[tri]¦un retournement de −50 % détecté"
+  "$VA¦    re = [e[k] / cpi[k] if¦    re = [e[k] if¦recul RÉEL compté"
+  "$VA¦k_mid, k_lo, k_hi = float(np.median(ms)), min(ms), max(ms)¦k_mid, k_lo, k_hi = float(min(ms)), min(ms), max(ms)¦trois retournements, multiple médian 15"
+  "$VA¦    if not base[\"cyclical\"]:¦    if False:¦hors branche cyclique, pas de scénario"
+  "$VA¦\"socle\": e[n] * (1 - drop)¦\"socle\": e[n]¦plancher = bénéfice actuel × multiple"
+  "$VA¦    if e[n] is None or e[n] <= 0 or not p[n]:¦    if e[n] is None or not p[n]:¦bénéfice actuel négatif : pas de scénario"
+  "$VA¦\"bust\": bust_floor(¦\"bust_off\": bust_floor(¦le résumé porte bust"
+  "$VA¦\"bust_min_drop\": BUST_MIN_DROP, \"bust_lag\": BUST_LAG,¦\"bust_min_drop\": 0.2, \"bust_lag\": BUST_LAG,¦seuils du repli exposés"
+  "$VA¦LOWS_WINDOW = 120 ¦LOWS_WINDOW = 150 ¦creux : fenêtre = les 120 derniers mois"
+  "$VA¦LOWS_MIN = 60 ¦LOWS_MIN = 50 ¦creux : 59 mois de cours : pas de droite"
+  "$VA¦LOWS_MIN = 60 ¦LOWS_MIN = 61 ¦creux : 60 mois de cours : une droite"
+  "$VA¦    while j > 0 and n - j + 1 < LOWS_WINDOW and p[j - 1] and p[j - 1] > 0:¦    while j > 0 and n - j + 1 < LOWS_WINDOW:¦creux : un trou dans les cours coupe la fenêtre"
+  "$VA¦for i in range(L - LOWS_PIVOT)¦for i in range(L)¦creux : un plus bas de l'avant-dernier mois n'est pas un creux"
+  "$VA¦LOWS_TOL = 0.08 ¦LOWS_TOL = 0.10 ¦creux : un creux à +7 % de la droite la touche, à +9 % non"
+  "$VA¦LOWS_TOL = 0.08 ¦LOWS_TOL = 0.06 ¦creux : un creux à +7 % de la droite la touche, à +9 % non"
+  "$VA¦        up = b > 0¦        up = b > -1¦creux : cours en baisse : pas de droite"
+  "$VA¦    k = int(np.lexsort((below, -touch))[0])¦    k = int(np.lexsort((below, touch))[0])¦creux : un creux à +7 % de la droite la touche, à +9 % non"
+  "$VA¦\"ratio\": p[n] / now,¦\"ratio\": now / p[n],¦creux : pente = 1,01^12 − 1"
+  "$VA¦LOWS_FAST, LOWS_SLOW = 1.10, 0.97¦LOWS_FAST, LOWS_SLOW = 1.05, 0.97¦creux : pace juste au-dessus de 1,10"
+  "$VA¦LOWS_FAST, LOWS_SLOW = 1.10, 0.97¦LOWS_FAST, LOWS_SLOW = 1.10, 0.90¦creux : pace juste au-dessous de 0,97"
+  "$VA¦pace_zone=\"plus vite\" if pace > LOWS_FAST else \"moins vite\" if¦pace_zone=\"moins vite\" if pace > LOWS_FAST else \"plus vite\" if¦creux : bénéfice plus lent (0,1 %/mois)"
+  "$VA¦range(j, n - LOWS_MIN + 1) if e and¦range(0, n - LOWS_MIN + 1) if e and¦creux : bénéfice au même rythme que les creux"
+  "$VA¦range(j, n - LOWS_MIN + 1) if e and¦range(j, n + 1) if e and¦creux : moins de 5 ans de bénéfices dans la fenêtre"
+  "$VA¦g = (a1 / a0) ** (12 / (n - j0)) - 1¦g = (a1 / a0) ** (12 / (L - 1)) - 1¦creux : bénéfices connus seulement en cours de fenêtre"
+  "$VA¦    elif a0 <= 0 or a1 <= 0:¦    elif a0 <= -1e9:¦creux : bénéfices négatifs : pas de comparaison"
+  "$VA¦\"lows\": lows_trend(¦\"lows_off\": lows_trend(¦le résumé porte lows"
+  "$VA¦\"lows_tol\": LOWS_TOL,¦\"lows_tol\": 0.1,¦seuils de la droite des creux exposés"
 )
 
 source "$(dirname "$0")/_negatif.sh"

@@ -74,6 +74,25 @@ Du nom d'une entreprise à une décision, sans calcul nouveau : l'écran met en 
   au dernier mois). Seul ratio > 2,5 a un suivi défavorable (−9 % à 3 ans). Porté par `summary["growth"]`, affiché en ③
   (`Growth` dans `ValeurPanel.js`) : une phrase grise, plus une ligne orange si alerte. Garde : `check_nasdaq_valeur.py`
   (valeurs posées à la main sur série construite, refus, fixture Nvidia) + 11 mutations de `negatif_nasdaq_valeur.sh`.
+- **Scénario de repli** (`valeur.bust_floor`, arbitré le 2026-12-12 : un repère, jamais un verdict), branches cycliques
+  seulement (`CYCLICAL_INDUSTRIES`). Retournements passés TERMINÉS du titre : BPA 12 mois réel tombé d'au moins
+  `BUST_MIN_DROP` = 15 % sous son pic, revenu au pic, creux suivi d'au moins `BUST_LAG` = 6 mois connus. Multiple de repli =
+  plus bas du cours du mois du pic au creux + 6 mois ÷ BPA du pic. Plancher de repli = BPA 12 mois actuel × médiane des
+  multiples (fourchette : plus bas / plus haut) ; `socle` = BPA actuel × (1 − chute médiane). Refus dits (branche inconnue,
+  hors branche cyclique, BPA ≤ 0, aucun retournement terminé). Porté par `summary["bust"]`, affiché en ② (`bust()` de
+  `ValeurPanel.js`) + une ligne du schéma. Pourquoi cette forme : mesure du 2026-12-12 (`00-REPRISE-NASDAQ.md`) — aucune
+  correction du cycle (socle, tendance) ne prédit mieux que l'existant ; on affiche donc un scénario historique, pas un
+  signal. Hors échantillon, titres cycliques : plancher percé dans les 3 ans 17 % des mois. Garde : `check_nasdaq_valeur.py`
+  (16 asserts sur séries construites) + 12 mutations.
+- **Droite des creux** (`valeur.lows_trend`, demande du 2026-12-13 : éclairage de l'élan, JAMAIS un plancher). Sur les
+  `LOWS_WINDOW` = 120 derniers mois de cours brut consécutifs (≥ `LOWS_MIN` = 60) : creux = plus bas des 3 mois de part et
+  d'autre (avec ce recul) ; parmi les droites en log qui relient deux creux distants d'au moins 12 mois et montent, celle qui
+  passe à ± `LOWS_TOL` = 8 % du plus de creux (à égalité : la moins souvent percée). `pace` = (1 + pente) ÷ (1 + croissance
+  nominale de la moyenne 3 ans du BPA, depuis le premier mois de la fenêtre où elle est connue, ≥ 5 ans) ; « plus vite »
+  > `LOWS_FAST` = 1,10, « moins vite » < `LOWS_SLOW` = 0,97 (quintiles extrêmes de la mesure). Porté par
+  `summary["lows"]`, affiché par `LowsPanel.js` dans l'onglet « Élan du cours » (phrase + cours mensuel et droite, mise en
+  garde). Pourquoi pas un plancher : mesure du 2026-12-13 (`00-REPRISE-NASDAQ.md`). Garde : `check_nasdaq_valeur.py`
+  (19 asserts sur séries construites) + 19 mutations.
 - **Position dans le cycle** (`valeur.cycle_position`, seuils remesurés le 2026-12-12 : `00-REPRISE-NASDAQ.md`) : x = BPA
   12 mois ÷ moyenne réelle des 10 derniers exercices ; `zone` creux (< `CYCLE_LOW` = 0,6), pic (> `CYCLE_HIGH` = 3), sinon
   normal ; `cyclical` = branche Yahoo (`industry`, stockée dans la série par `_yahoo_sync` / `_yahoo_eu_sync` à chaque

@@ -1,5 +1,6 @@
 import { useEffect, useMemo, useState } from 'react'
 import { useRouter } from 'next/router'
+import LowsPanel from './LowsPanel'
 import ProbaPanel from './ProbaPanel'
 import ValeurPanel from './ValeurPanel'
 import WatchButton from './WatchButton'
@@ -85,7 +86,7 @@ export default function TickerSheet({ row, ticker, hot, onClose, name }) {
   )
   if (tab === 'decision' || !row) return <div>{head}<ValeurPanel ticker={ticker} name={nm} /></div>
   const intro = <p className="mb-2 text-xs text-gray-400 max-w-3xl">L'élan décrit le comportement du cours, pas la valeur de l'entreprise. « Mois effacés » : le cours est revenu au niveau où il était il y a autant de mois (0 = plus haut historique).</p>
-  if (!s) return <div>{head}{intro}<p className="text-sm text-gray-500">{err ? `Série indisponible pour ${row.ticker} (${err}).` : 'Chargement…'}</p><ProbaPanel ticker={ticker} /></div>
+  if (!s) return <div>{head}{intro}<p className="text-sm text-gray-500">{err ? `Série indisponible pour ${row.ticker} (${err}).` : 'Chargement…'}</p><LowsPanel ticker={ticker} /><ProbaPanel ticker={ticker} /></div>
 
   const n = s.d.length
   const d0 = s.d[0], d1 = s.d[n - 1]
@@ -150,6 +151,7 @@ export default function TickerSheet({ row, ticker, hot, onClose, name }) {
         ))}
         <text x={W - MR} y={top2 + 12} fontSize="10" fill="#6b7280" textAnchor="end">Cours ajusté ($){useLog ? ' — échelle log' : ''}</text>
       </svg>
+      <LowsPanel ticker={ticker} />
       <ProbaPanel ticker={ticker} />
     </div>
   )

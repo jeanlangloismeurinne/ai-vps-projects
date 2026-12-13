@@ -258,13 +258,131 @@ def cycle_position(e: list, cpi: list, industry: str | None = None) -> dict:
     return {**base, "x": x, "avg": avg, "zone": zone, "why": None}
 
 
+# Scénario de repli (arbitré le 2026-12-12) : un plancher qui suit la dynamique du cycle, appris des retournements
+# passés du titre. Mesure du même jour (78 titres, toutes branches, hors échantillon) : percé dans les 3 ans 17 % des mois.
+BUST_MIN_DROP = 0.15   # recul du bénéfice 12 mois (inflation retirée) sous son pic compté comme un retournement
+BUST_LAG = 6           # mois après le creux du bénéfice où l'on cherche encore le plus bas du cours
+
+
+def bust_floor(e: list, p: list, cpi: list, months: list | None = None, industry: str | None = None) -> dict:
+    """Scénario de repli, branches cycliques seulement (repère, jamais un verdict). Retournements passés TERMINÉS du
+    titre : bénéfice 12 mois réel tombé d'au moins `BUST_MIN_DROP` sous son pic, puis revenu au pic, et creux suivi
+    d'au moins `BUST_LAG` mois connus. Pour chacun : multiple de repli = plus bas du cours du pic au creux + `BUST_LAG`
+    mois ÷ bénéfice 12 mois du pic. Plancher de repli = bénéfice 12 mois actuel × médiane des multiples (fourchette :
+    le plus bas et le plus haut) ; socle = bénéfice actuel après la chute médiane. Rien de l'avenir n'entre."""
+    base = {"industry": industry, "cyclical": (industry in CYCLICAL_INDUSTRIES) if industry else None}
+    if not industry:
+        return {**base, "ok": False, "why": "branche d'activité inconnue"}
+    if not base["cyclical"]:
+        return {**base, "ok": False, "why": "hors branche cyclique"}
+    n = len(e) - 1
+    if e[n] is None or e[n] <= 0 or not p[n]:
+        return {**base, "ok": False, "why": "bénéfice des 12 derniers mois négatif, nul ou inconnu"}
+    re = [e[k] / cpi[k] if e[k] is not None and cpi[k] else None for k in range(n + 1)]
+    eps: list[dict] = []
+    pk = pki = tr = tri = None
+    for k in range(n + 1):
+        v = re[k]
+        if v is None:
+            continue
+        if pk is None or v >= pk:
+            if pk is not None and pk > 0 and tr is not None and tr < pk * (1 - BUST_MIN_DROP) and tri + BUST_LAG <= n:
+                lows = [p[j] for j in range(pki, tri + BUST_LAG + 1) if p[j]]
+                if lows:
+                    eps.append({"peak": months[pki] if months else pki, "trough": months[tri] if months else tri,
+                                "drop": 1 - max(tr, 0) / pk, "mult": min(lows) / e[pki]})
+            pk, pki, tr, tri = v, k, None, None
+        elif tr is None or v < tr:
+            tr, tri = v, k
+    if not eps:
+        return {**base, "ok": False, "why": "aucun retournement terminé dans l'historique du titre"}
+    ms = [x["mult"] for x in eps]
+    k_mid, k_lo, k_hi = float(np.median(ms)), min(ms), max(ms)
+    drop = float(np.median([x["drop"] for x in eps]))
+    floor = e[n] * k_mid
+    return {**base, "ok": True, "why": None, "episodes": eps, "eps": e[n], "drop": drop, "socle": e[n] * (1 - drop),
+            "mult": k_mid, "mult_lo": k_lo, "mult_hi": k_hi,
+            "floor": floor, "floor_lo": e[n] * k_lo, "floor_hi": e[n] * k_hi, "ratio": p[n] / floor}
+
+
+# Droite des creux (demande du 2026-12-13, éclairage de l'élan, JAMAIS un plancher) : l'exponentielle qui passe par le plus
+# de creux mensuels du cours. Mesure du même jour (76 titres, 11 881 mois-titres 2012-2026, droite tracée sur le seul
+# passé) : percée de plus de 8 % dans les 24 mois suivants dans 53 % des cas ; loin au-dessus (> 1,47×) +12 % à 36 mois
+# contre la médiane du mois (élan) ; pente des creux > 1,10 × croissance du bénéfice : −10 %, < 0,97 × : +8 % (départs
+# 2022-2023 seulement, même information que `growth_gap`, lue par les cours).
+LOWS_WINDOW = 120   # mois de cours lus au plus
+LOWS_MIN = 60       # moins de 5 ans de cours : pas de droite
+LOWS_PIVOT = 3      # un creux = le plus bas des 3 mois de part et d'autre (il lui faut ce recul)
+LOWS_TOL = 0.08     # un creux « touche » la droite à ± 8 %
+LOWS_SPAN = 12      # deux creux qui portent la droite sont distants d'au moins 12 mois
+LOWS_FAST, LOWS_SLOW = 1.10, 0.97  # (1 + pente) ÷ (1 + croissance du bénéfice) : bornes des quintiles extrêmes mesurés
+
+
+def lows_trend(p: list, months: list | None = None, e: list | None = None) -> dict:
+    """Droite des creux au dernier mois n : parmi les droites (en log) qui relient deux creux distants d'au moins
+    `LOWS_SPAN` mois et montent, celle qui passe à ± `LOWS_TOL` du plus de creux ; à égalité, celle sous laquelle le cours
+    est passé le moins souvent. Fenêtre = les `LOWS_WINDOW` derniers mois de cours connus et consécutifs. `pace` compare
+    la pente à la croissance nominale de la moyenne 3 ans du bénéfice sur la même fenêtre (None, raison dite, sinon)."""
+    n = len(p) - 1
+    j = n
+    while j > 0 and n - j + 1 < LOWS_WINDOW and p[j - 1] and p[j - 1] > 0:
+        j -= 1
+    if not p[n] or p[n] <= 0 or n - j + 1 < LOWS_MIN:
+        return {"ok": False, "why": "moins de 5 ans de cours"}
+    y = np.log(np.array(p[j:n + 1], float))
+    L = len(y)
+    piv = np.array([i for i in range(L - LOWS_PIVOT)
+                    if y[i] == y[max(0, i - LOWS_PIVOT):i + LOWS_PIVOT + 1].min()], int)
+    if len(piv) >= 2:
+        tp, yp = piv.astype(float), y[piv]
+        I, J = np.triu_indices(len(piv), 1)
+        keep = (tp[J] - tp[I]) >= LOWS_SPAN
+        I, J = I[keep], J[keep]
+        b = (yp[J] - yp[I]) / (tp[J] - tp[I]) if len(I) else np.array([])
+        up = b > 0
+        I, J, b = I[up], J[up], b[up]
+    else:
+        b = np.array([])
+    if len(b) == 0:
+        return {"ok": False, "why": "aucune droite montante ne relie deux creux : le cours n'a pas de tendance haussière"}
+    a = yp[I] - b * tp[I]
+    lt = math.log(1 + LOWS_TOL)
+    touch = (np.abs(yp[None, :] - (a[:, None] + b[:, None] * tp[None, :])) < lt).sum(1)
+    t = np.arange(L, dtype=float)
+    below = ((y[None, :] - (a[:, None] + b[:, None] * t[None, :])) < -lt).mean(1)
+    k = int(np.lexsort((below, -touch))[0])
+    a_k, b_k = float(a[k]), float(b[k])
+    now = math.exp(a_k + b_k * (L - 1))
+    out = {"ok": True, "why": None, "since": months[j] if months else j, "years": (L - 1) / 12,
+           "slope": math.exp(12 * b_k) - 1, "start": math.exp(a_k), "line": now, "ratio": p[n] / now,
+           "touched": int(touch[k]), "lows": int(len(piv)), "below": float(below[k]),
+           "eps_growth": None, "pace": None, "pace_zone": None, "eps_why": None}
+    # Bénéfice de départ : le premier mois de la fenêtre où la moyenne 3 ans est connue, à au moins `LOWS_MIN` mois de n.
+    j0 = next((i for i in range(j, n - LOWS_MIN + 1) if e and _a3(e, i) is not None), None)
+    a0 = _a3(e, j0) if j0 is not None else None
+    a1 = _a3(e, n) if e else None
+    if a0 is None or a1 is None:
+        out["eps_why"] = "moins de 5 ans de bénéfices dans la fenêtre"
+    elif a0 <= 0 or a1 <= 0:
+        out["eps_why"] = "bénéfices négatifs ou nuls à un bout de la fenêtre"
+    else:
+        g = (a1 / a0) ** (12 / (n - j0)) - 1
+        pace = (1 + out["slope"]) / (1 + g)
+        out.update(eps_growth=g, eps_since=months[j0] if months else j0, pace=pace,
+                   pace_zone="plus vite" if pace > LOWS_FAST else "moins vite" if pace < LOWS_SLOW else "au même pas")
+    return out
+
+
 def thresholds() -> dict:
     """Les seuils que la fiche applique, lus par le schéma du raisonnement : un seul détenteur, ce fichier."""
     return {"degraded_below": DEGRADED_BELOW, "own_years": OWN_WINDOW // 12, "own_min_years": OWN_MIN // 12,
             "own_pct": OWN_PCT, "own_margin": OWN_MARGIN, "own_sens": list(OWN_SENS),
             "cycle_low": CYCLE_LOW, "cycle_high": CYCLE_HIGH, "cyclical_industries": sorted(CYCLICAL_INDUSTRIES),
             "growth_r": GROWTH_R, "growth_years": GROWTH_YEARS, "exit_bounds": list(EXIT_BOUNDS),
-            "growth_min_years": GROWTH_MIN_MONTHS // 12, "growth_alert": GROWTH_ALERT}
+            "growth_min_years": GROWTH_MIN_MONTHS // 12, "growth_alert": GROWTH_ALERT,
+            "bust_min_drop": BUST_MIN_DROP, "bust_lag": BUST_LAG,
+            "lows_window_years": LOWS_WINDOW // 12, "lows_min_years": LOWS_MIN // 12, "lows_tol": LOWS_TOL,
+            "lows_fast": LOWS_FAST, "lows_slow": LOWS_SLOW}
 
 
 def floor_series(e: list, p: list, cpi: list) -> dict:
@@ -367,6 +485,8 @@ def summary(d: dict, fwd: dict | None, market: str = "nasdaq") -> dict:
          "floor_lo": fl["lo"][n], "floor_hi": fl["hi"][n], "mult": k, "why": fl["why"][n],
          "cycle": cycle_position(d["e"], d["cpi"], d.get("industry")),
          "growth": growth_gap(d["e"], d["p"], d["cpi"], d["m"]),
+         "bust": bust_floor(d["e"], d["p"], d["cpi"], d["m"], d.get("industry")),
+         "lows": lows_trend(d["p"], d["m"], d["e"]),
          "eps_ttm": d["e"][n], "pe_ttm": d["p"][n] / d["e"][n] if d["e"][n] and d["e"][n] > 0 else None,
          "check": d.get("check"),
          "periods": {k: decompose(d, k) if k in mk["periods"] else {"ok": False, "reason": mk["no_history"]} for k in PERIODS}}

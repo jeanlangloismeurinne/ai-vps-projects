@@ -316,6 +316,24 @@ export function paid(v, sym = '$') {
   return { tone, branch, short, text: v.degraded ? `${base} Mais ce plancher n'est pas fiable : les bénéfices reculent.` : base }
 }
 
+// Scénario de repli (`valeur.bust_floor`) : branches cycliques seulement. Repère, jamais un verdict ; ne calcule rien.
+const pctAbs = (x) => `${Math.round(100 * x)} %`
+export function bust(v, sym = '$') {
+  const b = v?.bust
+  if (!b || b.cyclical !== true) return null
+  if (!b.ok) return { tone: 'na', text: `Scénario de repli non chiffré : ${b.why}.` }
+  const n = b.episodes.length
+  const one = n === 1
+  const r = b.ratio
+  const where = r < 1 ? `Le cours (${money(v.price, sym)}) est sous ce plancher de repli` : `Le cours (${money(v.price, sym)}) vaut ${times(r)} ce plancher de repli`
+  return {
+    tone: r < 1 ? 'ok' : 'na',
+    text: `Scénario de repli (branche cyclique). Lors ${one ? 'de son seul retournement passé' : `de ses ${n} retournements passés`}, le bénéfice a reculé de ${pctAbs(b.drop)}${one ? '' : ' en médiane'} et le cours est descendu jusqu'à ${num(b.mult)} fois le bénéfice du pic qui précédait${one ? '' : ` (de ${num(b.mult_lo)} à ${num(b.mult_hi)} selon le retournement)`}. Appliqué au bénéfice actuel (${money(b.eps, sym)}), cela donne un plancher de repli de ${money(b.floor, sym)}${one ? '' : ` (fourchette ${money(b.floor_lo, sym)} à ${money(b.floor_hi, sym)})`}. ${where}. Après un recul habituel, il resterait ${money(b.socle, sym)} de bénéfice par action.`,
+    detail: b.episodes.map(x => `${monthFr(x.peak)} → ${monthFr(x.trough)} : bénéfice −${pctAbs(x.drop)}, cours au plus bas ${num(x.mult)} fois le bénéfice du pic`).join(' · '),
+    one,
+  }
+}
+
 // Règle horizontale, échelle logarithmique : le plancher et sa fourchette, les seuils ×2 et ×3, le cours.
 export function Ruler({ v, sym = '$', compact = false }) {
   if (!v || v.ratio == null || !v.floor || !v.price) return null
@@ -481,6 +499,7 @@ export function Reasoning({ d, e, cy, pd }) {
           <Box tone="bad" active={pd.branch === 'bad'} title={`Plus de ${PAID_WARN} fois`}>Le prix suppose une forte croissance : question 3. Ce n'est jamais, seul, un signal de vente.</Box>
           <Box tone="bad" active={pd.branch === 'fragile' || pd.branch === 'none'} title="Plancher non fiable ou absent">Les bénéfices reculent ou manquent : la règle est grisée.</Box>
         </div>
+        <div className="text-xs text-gray-500">Repère complémentaire, <b className="text-gray-300">branches cycliques seulement</b> : <b className="text-gray-300">plancher de repli</b> = bénéfice des 12 derniers mois × le multiple le plus bas atteint par le cours pendant les retournements passés du titre (plus bas du cours ÷ bénéfice du pic qui précédait ; médiane des retournements). Retournement = bénéfice tombé d'au moins {fr(100 * T.bust_min_drop, 0)} % sous son pic puis revenu au pic. Il chiffre ce que le titre a valu quand le cycle s'est retourné, pas ce qu'il vaudra.{d.bust?.ok ? ` Ce titre : ${d.bust.episodes.length} retournement${d.bust.episodes.length > 1 ? 's' : ''}.` : d.bust?.cyclical ? ` Ce titre : ${d.bust.why}.` : ''}</div>
       </Stage>
 
       <Down label="dans tous les cas où le calcul est possible" />
@@ -514,7 +533,7 @@ export default function ValeurPanel({ ticker, name }) {
   const sym = L.symbol
   const eu = d.market === 'cac40'
   const nm = name || d.name || ticker
-  const e = earnings(d), cy = cycle(d), pd = paid(d, sym)
+  const e = earnings(d), cy = cycle(d), pd = paid(d, sym), bs = bust(d, sym)
   const stepTwoTone = e.tone === 'ok' && cy.tone === 'warn' ? 'warn' : e.tone
 
   return (
@@ -532,6 +551,8 @@ export default function ValeurPanel({ ticker, name }) {
         <Step n="②" title="Que payez-vous ?" tone={pd.tone}>
           <p>{pd.text}</p>
           {d.ratio != null && <p className="text-xs text-gray-500">Plancher = bénéfice moyen des 3 dernières années × le multiple le plus bas que le marché ait payé pour ce titre sur 10 ans (aux 5 % de mois les plus extrêmes près), moins 20 %. Fourchette avec une marge de 10 à 30 % : {money(d.floor_lo, sym)} à {money(d.floor_hi, sym)}.{!eu && " Sur 76 titres du Nasdaq de 2010 à 2026, le cours n'est passé sous son plancher que 2 % des mois."}</p>}
+          {bs && <p className={bs.tone === 'ok' ? TONE.ok : 'text-gray-300'}>{bs.text}</p>}
+          {bs?.detail && <p className="text-xs text-gray-500">{bs.detail}.{bs.one && ' Un seul retournement : pas de fourchette, le chiffre est fragile.'} Retournement = bénéfice des 12 derniers mois (inflation retirée) tombé d'au moins {Math.round(100 * (d.thresholds?.bust_min_drop ?? 0))} % sous son pic puis revenu au pic ; plus bas du cours cherché jusqu'à {d.thresholds?.bust_lag} mois après le creux. Mesuré sur les titres cycliques actuels du Nasdaq (304 mois-titres, plancher calculé avec le seul passé) : le cours a percé ce plancher dans les 3 ans 17 % des mois. Un repère, pas un signal d'achat.</p>}
         </Step>
         <Step n="③" title="Que suppose le prix ?" tone="na">
           <Supposes d={d} />
