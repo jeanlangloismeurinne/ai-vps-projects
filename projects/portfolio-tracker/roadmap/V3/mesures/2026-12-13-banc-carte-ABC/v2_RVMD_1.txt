@@ -1,0 +1,67 @@
+RVMD : plancher [('us-gaap:ProductMember', 'Product revenue, net')] ; synthèse 42 passages (89436 car.) ; pages produits 2 (298 car.)
+  [parcours RVMD #1] deepseek-ai/DeepSeek-V4.1-Flash-1017 — 92883 car. envoyés — 0.00008 $ (cumul 0.0001 $)
+  [parcours RVMD #2] deepseek-ai/DeepSeek-V4.1-Flash-1017 — 1462 car. envoyés — 0.00003 $ (cumul 0.0001 $)
+  [parcours RVMD #3] deepseek-ai/DeepSeek-V4.1-Flash-1017 — 93063 car. envoyés — 0.00151 $ (cumul 0.0016 $)
+  [parcours RVMD #4] deepseek-ai/DeepSeek-V4.1-Flash-1017 — 93387 car. envoyés — 0.00228 $ (cumul 0.0039 $)
+  [parcours RVMD #5] deepseek-ai/DeepSeek-V4.1-Flash-1017 — 107358 car. envoyés — 0.00117 $ (cumul 0.0051 $)
+  [parcours RVMD #6] deepseek-ai/DeepSeek-V4.1-Flash-1017 — 93387 car. envoyés — 0.00098 $ (cumul 0.0061 $)
+  [parcours RVMD #7] deepseek-ai/DeepSeek-V4.1-Flash-1017 — 109183 car. envoyés — 0.00130 $ (cumul 0.0074 $)
+  [parcours RVMD #8] deepseek-ai/DeepSeek-V4.1-Flash-1017 — 98228 car. envoyés — 0.00299 $ (cumul 0.0103 $)
+  [parcours RVMD #9] deepseek-ai/DeepSeek-V4.1-Flash-1017 — 92469 car. envoyés — 0.00023 $ (cumul 0.0106 $)
+
+=== CARTE RVMD (v2)
+
+ MÉTIER RAS(ON) Inhibitors [vendu, synthese] — PRODUITS : Le portefeuille RAS(ON) Inhibitors comprend plusieurs produits et candidats-médicaments distincts, chacun cibl
+   ▪ ligne « RAS(ON) Inhibitors » (tout ce que ses éléments ne portent pas)
+     · dans_son_metier : RASONQUE (daraxonrasib) × adult patients with metastatic pancreatic adenocarcinoma (PDAC) who have received at least one prior systemic therapy or who are not candidates for multiagent systemic therapy × None
+     · dans_son_metier : daraxonrasib × adult patients with metastatic pancreatic adenocarcinoma who have received at least one prior systemic therapy × None
+     · dans_son_metier : RASONQUE × patients with PDAC and metastatic RAS mutant non-small cell lung cancer × None
+     · dans_son_metier : RASONQUE × first-line (1L) pancreatic ductal adenocarcinoma (PDAC) × None
+     · dans_son_metier : RASONQUE × non-small cell lung cancer (NSCLC) × None
+     · dans_son_metier : daraxonrasib × treatment-naïve metastatic pancreatic cancer × None
+     · dans_son_metier : RASONQUE × multiple solid tumor settings × None
+     · dans_son_metier : RASONQUE × MTAP-deleted, RAS mutant PDAC or NSCLC × None
+     · dans_son_metier : daraxonrasib × PDAC × None
+     · dans_son_metier : daraxonrasib × 2L PDAC × None
+     · dans_son_metier : RASONQUE × investigational setting × None
+     · dans_son_metier : zoldonrasib × previously untreated RAS G12D colorectal cancer × None
+     · dans_son_metier : zoldonrasib × adult patients with KRAS G12D-mutated locally advanced or metastatic non-small cell lung cancer (NSCLC) who have been previously treated with anti-PD-1/PD-L1 therapy and platinum-based chemotherapy × None
+     · dans_son_metier : zoldonrasib × 1L metastatic PDAC × None
+     · dans_son_metier : zoldonrasib × 1L metastatic RAS G12D NSCLC × None
+     · dans_son_metier : zoldonrasib × 1L patients with metastatic KRAS G12D PDAC × None
+     · dans_son_metier : zoldonrasib × MTAP-deleted, RAS mutant PDAC or NSCLC × None
+     · dans_son_metier : zoldonrasib × multiple solid tumor settings × None
+     · dans_son_metier : elironrasib × adult patients with KRAS G12C-mutated locally advanced or metastatic NSCLC who have received prior chemotherapy and immunotherapy but have not been previously treated with a KRAS G12C inhibitor × None
+     · dans_son_metier : zoldonrasib × colorectal cancer (CRC) × None
+     · dans_son_metier : elironrasib × NSCLC × None
+     · dans_son_metier : elironrasib × multiple solid tumor settings × None
+     · plateforme : RMC-5127 × None
+     · plateforme : RM-055 × None
+     · plateforme : RMC-0708 × None
+     · plateforme : RMC-8839 × None
+     · plateforme : Iambic × None
+     · plateforme : Aethon × None
+     · dans_son_metier : RASONQUE × PDAC and metastatic RAS mutant non-small cell lung cancer × None
+     · dans_son_metier : zoldonrasib × KRAS G12D-mutated locally advanced or metastatic non-small cell lung cancer (NSCLC) who have been previously treated with anti-PD-1/PD-L1 therapy and platinum-based chemotherapy × None
+     · dans_son_metier : elironrasib × non-small cell lung cancer (NSCLC) × None
+     · dans_son_metier : elironrasib × KRAS G12C-mutated locally advanced or metastatic NSCLC who have received prior chemotherapy and immunotherapy but have not been previously treated with a KRAS G12C inhibitor × None
+
+ Inventaire : 32 entrées (union) ; écarts entre les deux lectures : 10
+   écart : ('elironrasib', 'adult patients with kras g12c mutated locally advanced or metastatic nsclc who have received prior chemotherapy and immunotherapy but have not been previously treated with a kras g12c inhibitor')
+   écart : ('elironrasib', 'kras g12c mutated locally advanced or metastatic nsclc who have received prior chemotherapy and immunotherapy but have not been previously treated with a kras g12c inhibitor')
+   écart : ('elironrasib', 'non small cell lung cancer nsclc')
+   écart : ('elironrasib', 'nsclc')
+   écart : ('rasonque', 'patients with pdac and metastatic ras mutant non small cell lung cancer')
+   écart : ('rasonque', 'pdac and metastatic ras mutant non small cell lung cancer')
+   écart : ('zoldonrasib', '1l patients with metastatic kras g12d pdac')
+   écart : ('zoldonrasib', 'adult patients with kras g12d mutated locally advanced or metastatic non small cell lung cancer nsclc who have been previously treated with anti pd 1 pd l1 therapy and platinum based chemotherapy')
+   écart : ('zoldonrasib', 'kras g12d mutated locally advanced or metastatic non small cell lung cancer nsclc who have been previously treated with anti pd 1 pd l1 therapy and platinum based chemotherapy')
+   écart : ('zoldonrasib', 'multiple solid tumor settings')
+ Garde (étape 4) : RASONQUE (daraxonrasib) × adult patients with metastatic pancreatic adenocarcinoma (PDAC) who have received at least one prior systemic therapy or who are not candidates for multiagent systemic therapy [chiffres_publies] : chiffres publiés : la phrase ne nomme pas l'élément → dans_son_metier
+ Débat : Faut-il donner une ligne propre à daraxonrasib dans l'indication PDAC déjà approuvée en Europe (positive opinion CHMP) plutôt que de la laisser dans le métier RASONQUE ? — ['daraxonrasib × adult patients with metastatic pancreatic adenocarcinoma who have received at least one prior systemic therapy']
+ Débat : Le programme RASONQUE en PDAC et NSCLC doit-il être une ligne propre au titre du stade avancé (phase 3 registrational) ou rester dans le métier ? — ['RASONQUE × patients with PDAC and metastatic RAS mutant non-small cell lung cancer', 'RASONQUE × PDAC and metastatic RAS mutant non-small cell lung cancer']
+ Débat : Les collaborations cliniques (BMS, Summit, Tango, Amgen) doivent-elles être considérées comme des accords signés apportant un revenu nouveau, ou rester dans le métier faute de revenu propre ? — ['RASONQUE × first-line (1L) pancreatic ductal adenocarcinoma (PDAC)', 'RASONQUE × non-small cell lung cancer (NSCLC)', 'RASONQUE × multiple solid tumor settings', 'RASONQUE × MTAP-deleted, RAS mutant PDAC or NSCLC', 'daraxonrasib × PDAC', 'daraxonrasib × 2L PDAC', 'zoldonrasib × colorectal cancer (CRC)', 'elironrasib × NSCLC']
+ Noms des énumérations de la société non couverts : ['RMC-6291', 'RMC-9805']
+ Correction par étape (refus avant → après) : 1 métiers 0→0 ; 2 métier manquant 0→0 ; 3a découpage 0→0 ; 3b inventaire 1 14→0 ; 3b inventaire 2 16→0 ; 4 décisions 0→0 ; listes 0→0
+
+Dépense : 0.0106 $ (9 appels)

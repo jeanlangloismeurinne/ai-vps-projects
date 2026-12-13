@@ -1,0 +1,57 @@
+RVMD : plancher [('us-gaap:ProductMember', 'Product revenue, net')] ; synthèse 42 passages (89436 car.) ; pages produits 2 (298 car.)
+  [parcours RVMD #1] deepseek-ai/DeepSeek-V4.1-Flash-1017 — 92994 car. envoyés — 0.00008 $ (cumul 0.0001 $)
+  [parcours RVMD #2] deepseek-ai/DeepSeek-V4.1-Flash-1017 — 1462 car. envoyés — 0.00001 $ (cumul 0.0001 $)
+  [parcours RVMD #3] deepseek-ai/DeepSeek-V4.1-Flash-1017 — 93063 car. envoyés — 0.00009 $ (cumul 0.0002 $)
+  [parcours RVMD #4] deepseek-ai/DeepSeek-V4.1-Flash-1017 — 94007 car. envoyés — 0.00148 $ (cumul 0.0017 $)
+  [parcours RVMD #5] deepseek-ai/DeepSeek-V4.1-Flash-1017 — 114954 car. envoyés — 0.00179 $ (cumul 0.0034 $)
+  [parcours RVMD #6] deepseek-ai/DeepSeek-V4.1-Flash-1017 — 94007 car. envoyés — 0.00121 $ (cumul 0.0047 $)
+  [parcours RVMD #7] deepseek-ai/DeepSeek-V4.1-Flash-1017 — 110987 car. envoyés — 0.00143 $ (cumul 0.0061 $)
+  [3b] fusion : 75 entrées lues → 45 produit × marché (9 produits) ; 0 retirées (métier ou sous-marché relevé comme élément)
+  [parcours RVMD #8] deepseek-ai/DeepSeek-V4.1-Flash-1017 — 7912 car. envoyés — 0.00076 $ (cumul 0.0068 $)
+  [3c] classement : 45 entrées → 8 produits ou gammes, 25 produit × marché (2 entrées moins précises fondues) ; anomalies relevées par le code : 0
+  [3d] stade relevé par le code : daraxonrasib × NSCLC · 1L (P40) : We also currently expect to initiate RASolve 308, a global, randomized placebo-controlled Phase 3 registrational trial evaluating zoldonrasib in combination with standard
+  [3d] stade relevé par le code : elironrasib × NSCLC · 2L+ [KRAS G12C / RAS G12C] (P40) : We also currently expect to share an update on our registrational strategy for elironrasib in NSCLC in 2026. On October 22, 2025, we reported clinical data from our Phase
+  [3d] stade relevé par le code : elironrasib × NSCLC · 1L (P40) : We currently expect to provide an update on our plans for advancing daraxonrasib combination therapy in 1L NSCLC in 2026. We also currently expect to share an update on o
+  [parcours RVMD #9] deepseek-ai/DeepSeek-V4.1-Flash-1017 — 95149 car. envoyés — 0.00171 $ (cumul 0.0086 $)
+  [parcours RVMD #10] deepseek-ai/DeepSeek-V4.1-Flash-1017 — 92469 car. envoyés — 0.00023 $ (cumul 0.0088 $)
+
+=== CARTE RVMD (v6)
+
+ MÉTIER RAS(ON) Inhibitors [vendu, synthese] — PRODUITS : Le portefeuille RAS(ON) Inhibitors comprend plusieurs produits et candidats distincts, chacun ciblant des muta
+   ▪ ligne « RAS(ON) Inhibitors » (tout ce que ses éléments ne portent pas)
+   ■ daraxonrasib × PDAC · 2L+ [RAS mutant] — vendu (5 entrées) — autres noms ['RASONQUE']
+   ■ daraxonrasib × PDAC · 1L [RAS mutant] — en développement avancé (Phase 3) (5 entrées) — autres noms ['RASONQUE']
+   ■ daraxonrasib × PDAC · adjuvant — en développement avancé (Phase 3) (1 entrées) — autres noms ['RASONQUE']
+   ■ daraxonrasib × NSCLC · 2L+ [RAS G12 / RAS mutant] — en développement avancé (Phase 3) (2 entrées) — autres noms ['RASONQUE']
+   ■ daraxonrasib × NSCLC · 1L — en développement avancé (Phase 3) (1 entrées) — autres noms ['RASONQUE']
+   ■ zoldonrasib × CRC · 1L [KRAS G12D] — en développement avancé (Phase 3) (2 entrées)
+   ■ zoldonrasib × PDAC · 1L — en développement avancé (Phase 3) (2 entrées)
+   ■ zoldonrasib × NSCLC · 1L [KRAS G12D] — en développement avancé (Phase 3) (1 entrées)
+   ■ elironrasib × NSCLC · 2L+ [KRAS G12C / RAS G12C] — en développement avancé (registrational) (4 entrées)
+   ■ elironrasib × NSCLC · 1L — en développement avancé (registrational) (1 entrées)
+   ■ daraxonrasib × None [RAS mutant] — en développement avancé (Phase 3) (3 entrées) — autres noms ['RASONQUE']
+     · plateforme (14) : RMC-5127 ; RM-055 ; RMC-0708 ; RMC-8839 ; daraxonrasib × CRC · 2L+ [KRAS G12C] ; daraxonrasib × PDAC/NSCLC [MTAP-deleted, RAS mutant] ; daraxonrasib × solid tumors ; zoldonrasib × NSCLC · 2L+ [KRAS G12D] ; zoldonrasib × PDAC/NSCLC [MTAP-deleted, RAS mutant] ; zoldonrasib × solid tumors ; elironrasib × CRC · 2L+ [KRAS G12C] ; elironrasib × solid tumors ; Tri-Complex Platform ; elironrasib
+
+ Inventaire : 45 entrées (union) ; écarts entre les deux lectures : 15
+   écart : ('daraxonrasib', '2l pdac')
+   écart : ('daraxonrasib', 'first line 1l pancreatic ductal adenocarcinoma pdac')
+   écart : ('daraxonrasib', 'mtap deleted ras mutant pdac or nsclc')
+   écart : ('daraxonrasib', 'multiple solid tumor settings')
+   écart : ('daraxonrasib', 'non small cell lung cancer nsclc')
+   écart : ('daraxonrasib', 'pdac')
+   écart : ('elironrasib', 'colorectal cancer crc')
+   écart : ('elironrasib', 'late line crc who were previously treated with a kras off g12c inhibitor')
+   écart : ('elironrasib', 'multiple solid tumor settings')
+   écart : ('elironrasib', 'non small cell lung cancer nsclc')
+   écart : ('elironrasib', 'nsclc')
+   écart : ('rmc 9805', 'colorectal cancer crc')
+   écart : ('rmc 9805', 'multiple solid tumor settings')
+   écart : ('tri complex platform', '')
+   écart : ('tri complex technology platform', '')
+ Débat : Faut-il isoler la ligne daraxonrasib × PDAC · 2L+ [RAS mutant] (vendu) du reste du métier RAS(ON) Inhibitors, compte tenu du caractère non représentatif du revenu initial (transition EAP, stock initial) ? — ["Le revenu produit net de 197,6 M$ pour le trimestre reflète environ cinq semaines de ventes et inclut des patients issus de l'EAP et du stock initial, non représentatifs de la demande sous-jacente.", 'La direction indique explicitement que les résultats du T3 ne doivent pas être considérés comme indicatifs de la trajectoire de lancement à plus long terme.', 'La ligne est la seule vendue du modèle, mais son revenu est mélangé avec des dynamiques finies de début de lancement.']
+ Débat : Faut-il suivre séparément la ligne daraxonrasib × PDAC · 1L [RAS mutant] (en Phase 3) en raison de l'accord de collaboration avec BMS, dont le revenu et le calendrier sont incertains et dépendent d'un tiers ? — ["L'accord avec BMS prévoit que BMS sponsorise et dirige deux cohortes, dont RASONQUE en combinaison avec pumitamig en 1L PDAC.", "Les collaborations actuelles portent majoritairement sur des essais de Phase 1 et peuvent ne pas s'étendre aux études d'enregistrement ou à la commercialisation.", "Un collaborateur peut décider de ne pas poursuivre le développement d'une combinaison, ce qui obligerait la société à trouver un alternative ou à assumer les coûts."]
+ Débat : Faut-il isoler la ligne zoldonrasib × CRC · 1L [KRAS G12D] (en Phase 3) car l'essai RASonate 312 est financé et conduit par BeOne Medicines, ce qui rend le revenu et le calendrier dépendants d'un tiers ? — ["L'essai RASonate 312 est un essai global de Phase 3 d'enregistrement comparant zoldonrasib en combinaison avec cetuximab et FOLFOX/FOLFIRI chez des patients atteints de cancer colorectal RAS G12D non traité auparavant.", 'BeOne Medicines finance et conduit cet essai mondial pour le compte de la société.', "La société prévoit une mise à jour des données cliniques et du design de l'essai au premier semestre 2027."]
+ Noms des énumérations de la société non couverts : ['RMC-6291', 'RMC-9805']
+ Correction par étape (refus avant → après) : 1 métiers 0→0 ; 2 métier manquant 0→0 ; 3a découpage 0→0 ; 3b inventaire 1 4→0 ; 3b inventaire 2 2→2 ; 3c classement 0→0 ; 4 débats 0→0 ; listes 0→0
+
+Dépense : 0.0088 $ (10 appels)

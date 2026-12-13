@@ -1,0 +1,27 @@
+RVMD : plancher [('us-gaap:ProductMember', 'Product revenue, net')] ; synthèse 42 passages (89436 car.) ; pages produits 2 (298 car.)
+  [parcours RVMD #1] deepseek-ai/DeepSeek-V4.1-Flash-1017 — 92883 car. envoyés — 0.00009 $ (cumul 0.0001 $)
+  [parcours RVMD #2] deepseek-ai/DeepSeek-V4.1-Flash-1017 — 93722 car. envoyés — 0.00011 $ (cumul 0.0002 $)
+  [parcours RVMD #3] deepseek-ai/DeepSeek-V4.1-Flash-1017 — 1555 car. envoyés — 0.00004 $ (cumul 0.0002 $)
+  [parcours RVMD #4] deepseek-ai/DeepSeek-V4.1-Flash-1017 — 93069 car. envoyés — 0.00149 $ (cumul 0.0017 $)
+  [parcours RVMD #5] deepseek-ai/DeepSeek-V4.1-Flash-1017 — 93843 car. envoyés — 0.00199 $ (cumul 0.0037 $)
+  [parcours RVMD #6] deepseek-ai/DeepSeek-V4.1-Flash-1017 — 101917 car. envoyés — 0.00071 $ (cumul 0.0044 $)
+  [parcours RVMD #7] deepseek-ai/DeepSeek-V4.1-Flash-1017 — 93843 car. envoyés — 0.00053 $ (cumul 0.0049 $)
+  [parcours RVMD #8] deepseek-ai/DeepSeek-V4.1-Flash-1017 — 101426 car. envoyés — 0.00067 $ (cumul 0.0056 $)
+  [3b] fusion : 26 entrées lues → 2 produit × marché (2 produits) ; 24 retirées (métier ou sous-marché relevé comme élément)
+  [parcours RVMD #9] deepseek-ai/DeepSeek-V4.1-Flash-1017 — 94107 car. envoyés — 0.00153 $ (cumul 0.0071 $)
+  [parcours RVMD #10] deepseek-ai/DeepSeek-V4.1-Flash-1017 — 92469 car. envoyés — 0.00023 $ (cumul 0.0074 $)
+
+=== CARTE RVMD (v3)
+
+ MÉTIER RASONQUE® (daraxonrasib) [vendu, synthese] — BLOC : RASONQUE est un produit unique (daraxonrasib) avec une seule indication approuvée (adénocarcinome pancréatique
+   ▪ ligne « RASONQUE® (daraxonrasib) » (tout ce que ses éléments ne portent pas)
+     · hors_modele : RAS(ON) Inhibitors × None
+     · plateforme : tri-complex technology platform × None
+
+ Inventaire : 2 entrées (union) ; écarts entre les deux lectures : 2
+   écart : ('on', '')
+   écart : ('tri complex technology platform', '')
+ Noms des énumérations de la société non couverts : ['RMC-0708', 'RMC-5127', 'RMC-6291', 'RMC-8839', 'RMC-9805', 'elironrasib', 'zoldonrasib']
+ Correction par étape (refus avant → après) : 1 métiers 1→0 ; 2 métier manquant 0→0 ; 3a découpage 0→0 ; 3b inventaire 1 6→0 ; 3b inventaire 2 5→0 ; 4 décisions 0→0 ; listes 0→0
+
+Dépense : 0.0074 $ (10 appels)

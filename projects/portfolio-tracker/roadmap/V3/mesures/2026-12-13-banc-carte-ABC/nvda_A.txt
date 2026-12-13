@@ -1,0 +1,220 @@
+  [banc A #1] deepseek-ai/DeepSeek-V4.1-Flash-1017 — 58681 car. envoyés — 0.00090 $ (cumul 0.0009 $)
+  [banc A #2] deepseek-ai/DeepSeek-V4.1-Flash-1017 — 59889 car. envoyés — 0.00217 $ (cumul 0.0031 $)
+  [banc A #3] deepseek-ai/DeepSeek-V4.1-Flash-1017 — 72402 car. envoyés — 0.00177 $ (cumul 0.0048 $)
+=== NVDA variante A : statut lue  — 31 lignes — dépense 0.0048 $ (3 appels)
+
+=== Carte NVDA — rang 0, le 2026-12-13, statut lue — 43 passages, 40 documents
+    modèle deepseek-ai/DeepSeek-V4.1-Flash-1017 / classement deepseek-ai/DeepSeek-V4.1-Flash-1017 — référentiel 1.12.0
+    dépense : carte 0.0048 $ + relecture 0.0000 $ = 0.0048 $
+    empreinte (banc A)
+
+ L1. Vera Rubin × (marché non écrit) — vendu, non_dit, stade « fastest product ramp in NVIDIA’s history »
+     traitement : ligne_propre, découpe produit — Nouvelle architecture Data Center vendue, avec son propre ramp et ses propres données de marché, à estimer séparément.
+     segments : nvda:ComputeAndNetworkingSegmentMember, nvda:DataCenterMember ; jalons : Ramped production and began shipping NVIDIA Vera Rubin NVL72 (Q3 FY27) / —
+     « Vera Rubin is off to an extraordinary start, the fastest
+product ramp in NVIDIA's history » — presentation_aux_investisseurs https://s201.q4cdn.com/141608511/files/doc_financials/2027/Q327/NVDA-F3Q27-Quarterly-Presentation.pdf
+
+ L2. Blackwell × (marché non écrit) — vendu, non_dit
+     traitement : ligne_propre, découpe produit — Architecture Data Center vendue et distincte de Rubin, avec sa propre dynamique de revenus.
+     segments : nvda:ComputeAndNetworkingSegmentMember, nvda:DataCenterMember ; jalons : — / —
+     « Sustained strength for Blackwell, with Rubin off to an extraordinary start - the fastest product ramp in NVIDIA's history » — presentation_aux_investisseurs https://s201.q4cdn.com/141608511/files/doc_financials/2027/Q327/NVDA-F3Q27-Quarterly-Presentation.pdf
+
+ L3. Blackwell Ultra × (marché non écrit) — vendu, non_dit
+     traitement : rattachee → ('blackwell', '') — Variante de Blackwell, elle renforce la ligne Blackwell plutôt que de constituer un marché distinct.
+     segments : nvda:ComputeAndNetworkingSegmentMember, nvda:DataCenterMember ; jalons : — / —
+     « Gross margin year-on-year increase driven by improved mix from Blackwell Ultra » — presentation_aux_investisseurs https://s201.q4cdn.com/141608511/files/doc_financials/2027/Q327/NVDA-F3Q27-Quarterly-Presentation.pdf
+
+ L4. Vera Rubin NVL72 × (marché non écrit) — vendu, non_dit, stade « fastest product ramp in the company’s history »
+     traitement : rattachee → ('vera rubin', '') — Configuration système de Vera Rubin, elle est portée par la ligne Vera Rubin.
+     segments : nvda:ComputeAndNetworkingSegmentMember, nvda:DataCenterMember ; jalons : MLPerf Training debut / coming online soon at SpaceXSI
+     « Vera Rubin NVL72 delivered up to 2x the performance per
+GPU of Blackwell Ultra in its MLPerf Training debut » — presentation_aux_investisseurs https://s201.q4cdn.com/141608511/files/doc_financials/2027/Q327/NVDA-F3Q27-Quarterly-Presentation.pdf
+     « Ramped production and began shipping NVIDIA Vera Rubin NVL72 - the fastest product ramp in the company's history - with racks running at partners including CoreWeave, Google Cloud, Microsoft Azure, Oracle Cloud Infrastructure and Nebius, and coming online soon at SpaceXSI. » — annonces_importantes https://www.sec.gov/Archives/edgar/data/1045810/000104581026000088/0001045810-26-000088.txt
+
+ L5. Vera CPUs × (marché non écrit) — vendu, non_dit, stade « general availability »
+     traitement : ligne_propre, découpe produit — CPU vendu en disponibilité générale sur le marché Data Center, élément distinct des GPU à estimer séparément.
+     segments : nvda:ComputeAndNetworkingSegmentMember, nvda:DataCenterMember ; jalons : general availability on Oracle Cloud Infrastructure / —
+     « Expanded the Vera Rubin cloud ecosystem, announcing general availability of Vera Rubin NVL72 systems and Vera CPUs on Oracle Cloud Infrastructure, general availability of Google Cloud's Vera Rubin-powered A5X instances and the continued buildout of SpaceXSI's infrastructure. » — annonces_importantes https://www.sec.gov/Archives/edgar/data/1045810/000104581026000088/0001045810-26-000088.txt
+
+ L6. Data Center Hopper products × (marché non écrit) — vendu, non_dit
+     traitement : ligne_propre, découpe produit — Produits Hopper vendus en Chine, marché géographique spécifique à estimer séparément.
+     segments : nvda:ComputeAndNetworkingSegmentMember, nvda:DataCenterMember, nvda:ChinaIncludingHongKongMember ; jalons : Shipments to China (Q3 FY27) / —
+     « Shipments of Data Center Hopper products to China during the quarter were $2.4 billion. » — annonces_importantes https://www.sec.gov/Archives/edgar/data/1045810/000104581026000088/0001045810-26-000088.txt
+
+ L7. Blackwell workstation × Edge Computing — vendu, non_dit
+     traitement : rattachee → ('quadro nvidia rtx gpus', 'enterprise workstation graphics') — Station de travail vendue sur le marché enterprise workstation, elle renforce la ligne Quadro/RTX.
+     segments : nvda:GraphicsSegmentMember, nvda:EdgeComputingMember ; jalons : — / —
+     « Strong Blackwell workstation sales and edge compute for Physical AI applications drove the increases, while higher memory and system prices continue to affect consumer PC demand. » — annonces_importantes https://www.sec.gov/Archives/edgar/data/1045810/000104581026000088/0001045810-26-000088.txt
+
+ L8. NVIDIA RTX Spark × Edge Computing — vendu, non_dit, stade « now shipping »
+     traitement : ligne_propre, découpe produit — Nouveau produit PC/edge en cours d'expédition, avec son propre marché à estimer.
+     segments : nvda:GraphicsSegmentMember, nvda:EdgeComputingMember ; jalons : now shipping from ASUS, Dell, HP, Lenovo, Microsoft Surface and MSI / —
+     « Reinvented Windows PCs with NVIDIA RTX SparkTM laptops, now shipping from ASUS, Dell, HP, Lenovo, Microsoft Surface and MSI. » — annonces_importantes https://www.sec.gov/Archives/edgar/data/1045810/000104581026000088/0001045810-26-000088.txt
+
+ L9. NVIDIA DLSS 5 × Edge Computing — vendu, non_dit, stade « Launched »
+     traitement : rattachee → ('geforce rtx 50 series gpus', 'edge computing') — Logiciel DLSS 5 attaché aux GPU GeForce RTX 50, il renforce la ligne de ces GPU.
+     segments : nvda:GraphicsSegmentMember, nvda:EdgeComputingMember ; jalons : Launched in NBA 2K27 and Hogwarts Legacy / coming soon to Where Winds Meet
+     « Launched NVIDIA DLSS 5 in NBA 2K27 and Hogwarts Legacy, bringing AI-powered, photorealistic lighting and materials to GeForce RTX 50 Series GPUs, GeForce NOW and RTX Spark, and coming soon to Where Winds Meet. » — annonces_importantes https://www.sec.gov/Archives/edgar/data/1045810/000104581026000088/0001045810-26-000088.txt
+
+ L10. GeForce RTX 50 Series GPUs × Edge Computing — vendu, non_dit
+     traitement : ligne_propre, découpe produit — GPU GeForce RTX 50 vendu sur le marché Edge Computing, produit distinct à estimer.
+     segments : nvda:GraphicsSegmentMember, nvda:EdgeComputingMember ; jalons : — / —
+     « Launched NVIDIA DLSS 5 in NBA 2K27 and Hogwarts Legacy, bringing AI-powered, photorealistic lighting and materials to GeForce RTX 50 Series GPUs, GeForce NOW and RTX Spark, and coming soon to Where Winds Meet. » — annonces_importantes https://www.sec.gov/Archives/edgar/data/1045810/000104581026000088/0001045810-26-000088.txt
+
+ L11. GeForce NOW × Edge Computing — vendu, non_dit
+     traitement : ligne_propre, découpe produit — Service de cloud gaming vendu sur Edge Computing, modèle de revenus distinct des GPU.
+     segments : nvda:GraphicsSegmentMember, nvda:EdgeComputingMember ; jalons : — / —
+     « Launched NVIDIA DLSS 5 in NBA 2K27 and Hogwarts Legacy, bringing AI-powered, photorealistic lighting and materials to GeForce RTX 50 Series GPUs, GeForce NOW and RTX Spark, and coming soon to Where Winds Meet. » — annonces_importantes https://www.sec.gov/Archives/edgar/data/1045810/000104581026000088/0001045810-26-000088.txt
+
+ L12. NVIDIA DGX Spark 64GB × Edge Computing — vendu, non_dit
+     traitement : ligne_propre, découpe produit — Nouveau modèle DGX Spark vendu sur Edge Computing, produit distinct à estimer.
+     segments : nvda:EdgeComputingMember ; jalons : — / —
+     « Expanded the NVIDIA local AI lineup with a new NVIDIA DGX Spark 64GB model, bringing near-frontier AI capabilities to desktops at a more accessible price point, and accelerated leading AI models from NVIDIA Nemotron, Black Forest Labs, Liquid AI and Qwen for running AI agents locally, with expanded  » — annonces_importantes https://www.sec.gov/Archives/edgar/data/1045810/000104581026000088/0001045810-26-000088.txt
+
+ L13. NVIDIA Alpamayo × Edge Computing — vendu, non_dit, stade « Introduced »
+     traitement : rattachee → ('nvidia dgx spark 64gb', 'edge computing') — Outils de développement pour la conduite autonome, ils renforcent la plateforme local AI/edge plutôt qu'un marché chiffré distinct.
+     segments : nvda:EdgeComputingMember ; jalons : Introduced new development tools / —
+     « Introduced new NVIDIA AlpamayoTM development tools and the NVIDIA HalosTM SAFE framework to help developers build and evaluate autonomous-driving systems. » — annonces_importantes https://www.sec.gov/Archives/edgar/data/1045810/000104581026000088/0001045810-26-000088.txt
+
+ L14. NVIDIA Open Agent Safety Platform × (marché non écrit) — vendu, non_dit, stade « Launched »
+     traitement : hors_modele — Plateforme logicielle sans marché nommé ni segment publié, non prévue séparément.
+     segments : aucun ; jalons : Launched / —
+     « Launched NVIDIA Open Agent Safety Platform and introduced the NVIDIA OpenShell Reference Architecture, combining open source OpenShell software, Vera Rubin for model inference, Vera CPUs for agent execution and BlueField®-4 DPUs running NVIDIA Sentry to independently monitor agent behavior and enfor » — annonces_importantes https://www.sec.gov/Archives/edgar/data/1045810/000104581026000088/0001045810-26-000088.txt
+
+ L15. NVIDIA OpenShell Reference Architecture × (marché non écrit) — vendu, non_dit, stade « introduced »
+     traitement : hors_modele — Architecture de référence sans marché nommé ni segment publié, non prévue séparément.
+     segments : aucun ; jalons : introduced / —
+     « Launched NVIDIA Open Agent Safety Platform and introduced the NVIDIA OpenShell Reference Architecture, combining open source OpenShell software, Vera Rubin for model inference, Vera CPUs for agent execution and BlueField®-4 DPUs running NVIDIA Sentry to independently monitor agent behavior and enfor » — annonces_importantes https://www.sec.gov/Archives/edgar/data/1045810/000104581026000088/0001045810-26-000088.txt
+
+ L16. NVIDIA Sentry × (marché non écrit) — vendu, non_dit
+     traitement : hors_modele — Composant de sécurité intégré à la plateforme Open Agent, sans marché nommé, non prévu séparément.
+     segments : nvda:ComputeAndNetworkingSegmentMember ; jalons : — / —
+     « Launched NVIDIA Open Agent Safety Platform and introduced the NVIDIA OpenShell Reference Architecture, combining open source OpenShell software, Vera Rubin for model inference, Vera CPUs for agent execution and BlueField®-4 DPUs running NVIDIA Sentry to independently monitor agent behavior and enfor » — annonces_importantes https://www.sec.gov/Archives/edgar/data/1045810/000104581026000088/0001045810-26-000088.txt
+
+ L17. NVIDIA DSX × (marché non écrit) — plateforme, non_dit, stade « Launched »
+     traitement : hors_modele — Plateforme de playbook pour infrastructures, sans marché nommé ni segment publié, non prévue séparément.
+     segments : aucun ; jalons : Launched / —
+     « Launched the NVIDIA DSXTM platform, providing infrastructure builders a complete playbook to design, build and operate AI factories at scale. » — annonces_importantes https://www.sec.gov/Archives/edgar/data/1045810/000104581026000073/0001045810-26-000073.txt
+
+ L18. Hugging Face × (marché non écrit) — accord_non_conclu, acquisition, stade « definitive agreement to acquire »
+     traitement : ligne_propre, découpe produit — Acquisition signée non conclue apportant une plateforme communautaire de modèles ouverts que les autres lignes ne portent pas.
+     segments : aucun ; jalons : entered into a definitive agreement to acquire (September 2, 2026) / expected to close (first half of 2027)
+     « On September 2, 2026, NVIDIA Corporation ("NVIDIA") entered into a definitive agreement to acquire Hugging Face, Inc. ("Hugging Face"). Hugging Face operates a platform and community for developing, sharing and deploying open-source models, datasets and applications. » — annonces_importantes https://www.sec.gov/Archives/edgar/data/1045810/000104581026000078/0001045810-26-000078.txt
+
+ L19. independent financing platforms × (marché non écrit) — accord_non_conclu, partenariat, stade « memorandums of understanding »
+     traitement : hors_modele — Mémorandums de financement tiers, sans revenu produit propre ni marché nommé, hors modèle.
+     segments : aucun ; jalons : entered into memorandums of understanding (August 2026) / —
+     « In August 2026, we entered into memorandums of understanding with several large capital providers to establish independent financing platforms designed to mobilize more than $500 billion of third-party capital over time to support the deployment of AI infrastructure. » — comptes_intermediaires https://www.sec.gov/Archives/edgar/data/1045810/000104581026000075/nvda-20260726.htm
+
+ L20. independent compute financing platforms × (marché non écrit) — accord_non_conclu, partenariat, stade « subject to definitive agreements »
+     traitement : hors_modele — Partenariats de financement d'infrastructure sous conditions, sans revenu produit propre, hors modèle.
+     segments : aucun ; jalons : Announced strategic partnerships / —
+     « Announced strategic partnerships to establish independent compute financing platforms with Apollo, BlackRock, Blackstone, Brookfield, Goldman Sachs and KKR to mobilize over $500 billion of third-party capital for the buildout of AI infrastructure over time, subject to definitive agreements. » — annonces_importantes https://www.sec.gov/Archives/edgar/data/1045810/000104581026000073/0001045810-26-000073.txt
+
+ L21. global supply chain partners × (marché non écrit) — accord_non_conclu, partenariat, stade « Announced plans »
+     traitement : hors_modele — Partenaires de chaîne d'approvisionnement, sans revenu produit propre ni marché nommé, hors modèle.
+     segments : aucun ; jalons : Announced plans / —
+     « Announced plans with global supply chain partners, including Amkor Technology, IBIDEN, King Yuan Electronics, Samsung Electro-Mechanics, Siliconware Precision Industries and Unimicron Technology Corporation, to scale critical manufacturing capabilities to meet demand for NVIDIA infrastructure. » — annonces_importantes https://www.sec.gov/Archives/edgar/data/1045810/000104581026000088/0001045810-26-000088.txt
+
+ L22. NVIDIA Vera CPUs × (marché non écrit) — accord_non_conclu, partenariat, stade « will deploy »
+     traitement : rattachee → ('vera cpus', '') — Déploiement annoncé de Vera CPUs chez un client, il renforce la ligne Vera CPUs.
+     segments : nvda:ComputeAndNetworkingSegmentMember ; jalons : Announced that SpaceXAI will deploy / —
+     « Announced that SpaceXAI will deploy NVIDIA Vera CPUs to accelerate its next generation of agentic AI applications. » — annonces_importantes https://www.sec.gov/Archives/edgar/data/1045810/000104581026000073/0001045810-26-000073.txt
+
+ L23. H200 × (marché non écrit) — vendu, non_dit, stade « small amounts »
+     traitement : rattachee → ('data center hopper products', '') — Produit Hopper vendu en Chine en petites quantités, il renforce la ligne Hopper Chine.
+     segments : nvda:ComputeAndNetworkingSegmentMember, nvda:DataCenterMember, nvda:ChinaIncludingHongKongMember ; jalons : made a fraction of the allowed shipments under the USG’s H200 licensing program / —
+     « The U.S. government, or USG, granted licenses that would allow us to ship small amounts of H200 products to specific China-based customers, but such sales were restricted by the PRC government, and we have been unable to sell all the products for which we have licenses. » — comptes_intermediaires https://www.sec.gov/Archives/edgar/data/1045810/000104581026000075/nvda-20260726.htm
+
+ L24. H20 × (marché non écrit) — vendu, non_dit
+     traitement : rattachee → ('data center hopper products', '') — Produit Hopper vendu en Chine, il renforce la ligne Hopper Chine.
+     segments : nvda:ComputeAndNetworkingSegmentMember, nvda:DataCenterMember, nvda:ChinaIncludingHongKongMember ; jalons : — / —
+     « Beginning in August 2025, the USG granted licenses that would have allowed us to ship certain H20 products to certain China-based customers, but such sales were restricted by the PRC government, and we were unable to sell our H20 inventory. » — comptes_intermediaires https://www.sec.gov/Archives/edgar/data/1045810/000104581026000075/nvda-20260726.htm
+
+ L25. GeForce GPUs × gaming and PCs — vendu, non_dit
+     traitement : ligne_propre, découpe produit — GPU GeForce vendus sur le marché gaming and PCs, produit distinct à estimer.
+     segments : nvda:GraphicsSegmentMember ; jalons : — / —
+     « The Graphics segment includes GeForce GPUs for gaming and PCs, and Quadro/NVIDIA RTX GPUs for enterprise workstation graphics. » — comptes_intermediaires https://www.sec.gov/Archives/edgar/data/1045810/000104581026000075/nvda-20260726.htm
+
+ L26. Quadro/NVIDIA RTX GPUs × enterprise workstation graphics — vendu, non_dit
+     traitement : ligne_propre, découpe produit — GPU Quadro/RTX vendus sur le marché enterprise workstation, produit distinct à estimer.
+     segments : nvda:GraphicsSegmentMember ; jalons : — / —
+     « The Graphics segment includes GeForce GPUs for gaming and PCs, and Quadro/NVIDIA RTX GPUs for enterprise workstation graphics. » — comptes_intermediaires https://www.sec.gov/Archives/edgar/data/1045810/000104581026000075/nvda-20260726.htm
+
+ L27. Data Center compute × Data Center — vendu, non_dit
+     traitement : ligne_propre, découpe produit — Sous-marché Data Center compute publié avec ses propres revenus, à estimer séparément.
+     segments : nvda:ComputeAndNetworkingSegmentMember, nvda:DataCenterMember ; jalons : record revenue (Q1 FY27) / —
+     « Under the previous sub-markets, Data Center compute revenue was a record $60.4 billion, up 77% from a year ago and up 18% sequentially. Data Center networking revenue was a record $14.8 billion, up 199% from a year ago and up 35% sequentially. » — annonces_importantes https://www.sec.gov/Archives/edgar/data/1045810/000104581026000051/0001045810-26-000051.txt
+
+ L28. Data Center networking × Data Center — vendu, non_dit
+     traitement : ligne_propre, découpe produit — Sous-marché Data Center networking publié avec ses propres revenus, à estimer séparément.
+     segments : nvda:ComputeAndNetworkingSegmentMember, nvda:DataCenterMember ; jalons : record revenue (Q1 FY27) / —
+     « Under the previous sub-markets, Data Center compute revenue was a record $60.4 billion, up 77% from a year ago and up 18% sequentially. Data Center networking revenue was a record $14.8 billion, up 199% from a year ago and up 35% sequentially. » — annonces_importantes https://www.sec.gov/Archives/edgar/data/1045810/000104581026000051/0001045810-26-000051.txt
+
+ L29. NVIDIA Nemotron × (marché non écrit) — plateforme, interne
+     traitement : hors_modele — Modèle ouvert de R&D sans marché nommé ni plateforme de recherche publiée, hors modèle.
+     segments : aucun ; jalons : — / —
+     « Our cloud service agreements and data center lease commitments together of $102 billion, an increase from last quarter's $74 billion, provide the physical and cloud infrastructure that powers our research and development - from the engineering, product design, and testing of our compute chips, netwo » — annonces_importantes https://www.sec.gov/Archives/edgar/data/1045810/000104581026000088/0001045810-26-000088.txt
+
+ L30. NVIDIA Cosmos × (marché non écrit) — plateforme, interne
+     traitement : hors_modele — Modèle ouvert de R&D sans marché nommé ni plateforme de recherche publiée, hors modèle.
+     segments : aucun ; jalons : — / —
+     « Our cloud service agreements and data center lease commitments together of $102 billion, an increase from last quarter's $74 billion, provide the physical and cloud infrastructure that powers our research and development - from the engineering, product design, and testing of our compute chips, netwo » — annonces_importantes https://www.sec.gov/Archives/edgar/data/1045810/000104581026000088/0001045810-26-000088.txt
+
+ L31. GR00T × (marché non écrit) — plateforme, interne
+     traitement : hors_modele — Modèle ouvert de R&D sans marché nommé ni plateforme de recherche publiée, hors modèle.
+     segments : aucun ; jalons : — / —
+     « Our cloud service agreements and data center lease commitments together of $102 billion, an increase from last quarter's $74 billion, provide the physical and cloud infrastructure that powers our research and development - from the engineering, product design, and testing of our compute chips, netwo » — annonces_importantes https://www.sec.gov/Archives/edgar/data/1045810/000104581026000088/0001045810-26-000088.txt
+
+ Listes de l'émetteur :
+   [couvert] segment_publie : Compute & Networking (secteurs / nvda:ComputeAndNetworkingSegmentMember)
+   [couvert] segment_publie : Graphics (secteurs / nvda:GraphicsSegmentMember)
+   [couvert] segment_publie : Data Center (activites / nvda:DataCenterMember)
+   [couvert] segment_publie : Edge Computing (activites / nvda:EdgeComputingMember)
+   [NON COUVERT] segment_publie : Taiwan (geographie / country:TW)
+   [NON COUVERT] segment_publie : United States (geographie / country:US)
+   [couvert] segment_publie : China (including Hong Kong) (geographie / nvda:ChinaIncludingHongKongMember)
+   [NON COUVERT] segment_publie : Other countries (geographie / nvda:OtherCountriesMember)
+   [couvert] liste_du_document : Data Center
+   [couvert] liste_du_document : Edge Computing
+   [couvert] liste_du_document : Compute & Networking
+   [couvert] liste_du_document : Graphics
+   [NON COUVERT] liste_du_document : Hyperscale
+   [NON COUVERT] liste_du_document : ACIE
+   [NON COUVERT] liste_du_document : AI Clouds
+   [NON COUVERT] liste_du_document : Industrial
+   [NON COUVERT] liste_du_document : Enterprise
+   [NON COUVERT] liste_du_document : PCs
+   [NON COUVERT] liste_du_document : game consoles
+   [NON COUVERT] liste_du_document : workstations
+   [NON COUVERT] liste_du_document : AI-RAN base stations
+   [NON COUVERT] liste_du_document : robotics
+   [NON COUVERT] liste_du_document : automotive
+   [couvert] liste_du_document : GeForce GPUs
+   [couvert] liste_du_document : Quadro/NVIDIA RTX GPUs
+ Débat : Le découpage du segment Data Center doit-il se faire par produit (compute vs networking) ou par client (Hyperscale vs ACIE) ? — lignes [('data center compute', 'data center'), ('data center networking', 'data center')] — « Within Data Center, we will report two sub-markets, Hyperscale and ACIE which incorporates AI Clouds, Industrial, and Enterprise. »
+ Débat : Les revenus Hopper/H200/H20 en Chine doivent-ils être modélisés comme une ligne Chine distincte ou fondus dans le compute Data Center global ? — lignes [('data center hopper products', ''), ('h200', ''), ('h20', '')] — « Shipments of Data Center Hopper products to China during the quarter were $2.4 billion. »
+ Débat : L'acquisition de Hugging Face doit-elle être une ligne de revenus propre ou un simple renforcement de la plateforme logicielle existante ? — lignes [('hugging face', '')] — « Hugging Face operates a platform and community for developing, sharing and deploying open-source models, datasets and applications. »
+ Refus : élément 15 : le nom 'NVIDIA Halos SAFE' n'est pas écrit dans le passage P31
+ Refus : élément 18 : le nom 'BlueField-4 DPUs' n'est pas écrit dans le passage P10
+ Refus : élément 20 : le nom 'NVIDIA Vera BlueField-4 STX' n'est pas écrit dans le passage P43
+ Refus : élément 22 (NVIDIA NVLink Fusion) : statut hors de la liste 'partenariat'
+ Refus : élément 27 : le nom 'SB Energy PORTS-Pike Technology Campus' n'est pas écrit dans le passage P43
+ Refus : élément 29 (Groq, Inc. non-exclusive license agreement) : statut hors de la liste 'licence'
+ Refus : non nommés : passage inconnu, nombre absent ou phrase hors du passage
+ Signal : BANC A : 43 passages, 55130 car. dont 10950 en documents entiers
+ Signal : « Vera Rubin NVL72 » : marché « Hyperscale » non recopié du passage P15 — retiré
+ Signal : « Vera CPUs » : marché « Hyperscale » non recopié du passage P15 — retiré
+ Signal : « Data Center Hopper products » : marché « China (including Hong Kong) » non recopié du passage P18 — retiré
+ Signal : « H200 » : marché « China (including Hong Kong) » non recopié du passage P6 — retiré
+ Signal : « H20 » : marché « China (including Hong Kong) » non recopié du passage P23 — retiré
+ Signal : « NVIDIA Open Agent Safety Platform » : rattaché à aucun segment publié
+ Signal : « NVIDIA OpenShell Reference Architecture » : rattaché à aucun segment publié
+ Signal : « NVIDIA DSX » : rattaché à aucun segment publié
+ Signal : « Hugging Face » : rattaché à aucun segment publié
+ Signal : « independent financing platforms » : rattaché à aucun segment publié
+ Signal : « independent compute financing platforms » : rattaché à aucun segment publié
+ Signal : « global supply chain partners » : rattaché à aucun segment publié
+ Signal : « NVIDIA Nemotron » : rattaché à aucun segment publié
+ Signal : « NVIDIA Cosmos » : rattaché à aucun segment publié
+ Signal : « GR00T » : rattaché à aucun segment publié

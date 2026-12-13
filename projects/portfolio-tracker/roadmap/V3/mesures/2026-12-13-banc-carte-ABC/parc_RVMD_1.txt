@@ -1,0 +1,44 @@
+RVMD : plancher [('us-gaap:ProductMember', 'Product revenue, net')] ; synthèse 42 passages (89436 car.) ; pages produits 2 (298 car.)
+  [parcours RVMD #1] deepseek-ai/DeepSeek-V4.1-Flash-1017 — 92883 car. envoyés — 0.00147 $ (cumul 0.0015 $)
+  [parcours RVMD #2] deepseek-ai/DeepSeek-V4.1-Flash-1017 — 1080 car. envoyés — 0.00003 $ (cumul 0.0015 $)
+  [parcours RVMD #3] deepseek-ai/DeepSeek-V4.1-Flash-1017 — 92516 car. envoyés — 0.00152 $ (cumul 0.0030 $)
+  [parcours RVMD #4] deepseek-ai/DeepSeek-V4.1-Flash-1017 — 93385 car. envoyés — 0.00185 $ (cumul 0.0049 $)
+  [parcours RVMD #5] deepseek-ai/DeepSeek-V4.1-Flash-1017 — 99622 car. envoyés — 0.00061 $ (cumul 0.0055 $)
+  [parcours RVMD #6] deepseek-ai/DeepSeek-V4.1-Flash-1017 — 93385 car. envoyés — 0.00045 $ (cumul 0.0059 $)
+  [parcours RVMD #7] deepseek-ai/DeepSeek-V4.1-Flash-1017 — 99622 car. envoyés — 0.00068 $ (cumul 0.0066 $)
+  [parcours RVMD #8] deepseek-ai/DeepSeek-V4.1-Flash-1017 — 95007 car. envoyés — 0.00226 $ (cumul 0.0089 $)
+  [parcours RVMD #9] deepseek-ai/DeepSeek-V4.1-Flash-1017 — 92469 car. envoyés — 0.00163 $ (cumul 0.0105 $)
+
+=== CARTE RVMD
+
+ MÉTIER RAS(ON) Inhibitors [vendu, synthese] — GAMMES : Le métier regroupe un produit commercial (RASONQUE/daraxonrasib) et une série de candidats (zoldonrasib, eliro
+   ▪ ligne « RAS(ON) Inhibitors » (tout ce que ses éléments ne portent pas)
+   ■ RASONQUE × None — chiffres_publies — La société publie le chiffre d'affaires net du produit RASONQUE (198 M$ au T3 2026), ce qui justifie
+   ■ zoldonrasib × None — stade_avance — Zoldonrasib est en essai de phase 3 d'enregistrement (RASonate 312), donc stade avancé.
+   ■ elironrasib × None — stade_avance — Elironrasib a reçu la désignation de thérapie innovante (BTD) de la FDA et est en développement clin
+   ■ RMC-5127 × None — stade_avance — RMC-5127 est en essai clinique de phase 1/2 (sélection de dose de phase 2 imminente), donc stade ava
+     · dans_son_metier : RMC-0708 × None
+     · dans_son_metier : RMC-8839 × None
+     · dans_son_metier : RM-055 × None
+     · plateforme : tri-complex technology platform × None
+     · hors_modele : Bristol-Myers Squibb Company (BMS) × None
+     · hors_modele : Summit Therapeutics, Inc. (Summit) × None
+     · hors_modele : Iambic Therapeutics, Inc. (Iambic) × None
+     · hors_modele : Tango Therapeutics, Inc. (Tango) × None
+     · hors_modele : Break Through Cancer × None
+     · hors_modele : Aethon Therapeutics, Inc. (Aethon) × None
+     · hors_modele : BeOne Medicines × None
+     · hors_modele : Amgen Inc. (Amgen) × None
+     · hors_modele : Bristol Myers Squibb (BMS) × None
+
+ Inventaire : 17 entrées (union) ; écarts entre les deux lectures : 3
+   écart : ('elironrasib', '')
+   écart : ('rmc 5127', '')
+   écart : ('zoldonrasib', '')
+ Débat : Faut-il traiter zoldonrasib et elironrasib comme des lignes propres distinctes ou les regrouper dans le métier ? — ['zoldonrasib', 'elironrasib']
+ Débat : RMC-5127 doit-il être une ligne propre ou rester dans le métier ? — ['RMC-5127']
+ Débat : Les accords de collaboration (BMS, Summit, etc.) doivent-ils être hors modèle ou considérés comme des lignes propres via accord_signe ? — ['Bristol-Myers Squibb Company (BMS)', 'Summit Therapeutics, Inc. (Summit)', 'BeOne Medicines']
+ Noms des énumérations de la société non couverts : ['RMC-6291', 'RMC-9805', 'daraxonrasib']
+ Correction par étape (refus avant → après) : 1 métiers 0→0 ; 2 métier manquant 0→0 ; 3a niveau 0→0 ; 3b inventaire 1 1→0 ; 3b inventaire 2 1→0 ; 4 décisions 0→0 ; listes 0→0
+
+Dépense : 0.0105 $ (9 appels)

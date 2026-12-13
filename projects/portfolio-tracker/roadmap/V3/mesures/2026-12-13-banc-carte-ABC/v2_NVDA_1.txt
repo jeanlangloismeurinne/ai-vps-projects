@@ -1,0 +1,37 @@
+NVDA : plancher [('nvda:DataCenterMember', 'Data Center'), ('nvda:EdgeComputingMember', 'Edge Computing')] ; synthèse 42 passages (76501 car.) ; pages produits 6 (91422 car.)
+  [parcours NVDA #1] deepseek-ai/DeepSeek-V4.1-Flash-1017 — 79972 car. envoyés — 0.00012 $ (cumul 0.0001 $)
+  [parcours NVDA #2] deepseek-ai/DeepSeek-V4.1-Flash-1017 — 93440 car. envoyés — 0.00169 $ (cumul 0.0018 $)
+  [parcours NVDA #3] deepseek-ai/DeepSeek-V4.1-Flash-1017 — 80177 car. envoyés — 0.00142 $ (cumul 0.0032 $)
+  [parcours NVDA #4] deepseek-ai/DeepSeek-V4.1-Flash-1017 — 82410 car. envoyés — 0.00020 $ (cumul 0.0034 $)
+  [parcours NVDA #5] deepseek-ai/DeepSeek-V4.1-Flash-1017 — 172153 car. envoyés — 0.00304 $ (cumul 0.0065 $)
+  [parcours NVDA #6] deepseek-ai/DeepSeek-V4.1-Flash-1017 — 172153 car. envoyés — 0.00019 $ (cumul 0.0067 $)
+  [parcours NVDA #7] deepseek-ai/DeepSeek-V4.1-Flash-1017 — 81212 car. envoyés — 0.00151 $ (cumul 0.0082 $)
+  [parcours NVDA #8] deepseek-ai/DeepSeek-V4.1-Flash-1017 — 79558 car. envoyés — 0.00024 $ (cumul 0.0084 $)
+
+=== CARTE NVDA (v2)
+
+ MÉTIER Data Center [vendu, synthese] — SOUS_MARCHES : La société publie explicitement deux sous-marchés (Hyperscale et ACIE) pour le Data Center dans ses documents  — anciens noms ['Compute & Networking', 'Data Center compute', 'Data Center networking']
+   ■ sous-marché publié : Hyperscale
+   ■ sous-marché publié : ACIE
+   ▪ ligne « reste de Data Center » (si les sous-marchés ne couvrent pas tout)
+     · dans_son_metier : Hyperscale × Hyperscale
+     · dans_son_metier : ACIE × AI Clouds, Industrial, & Enterprise
+
+ MÉTIER Edge Computing [vendu, synthese] — BLOC : La société ne publie pas de sous-marchés pour Edge Computing ; les produits (PC, consoles, stations de travail — anciens noms ['Graphics', 'Gaming', 'Professional Visualization', 'Automotive']
+   ▪ ligne « Edge Computing » (tout ce que ses éléments ne portent pas)
+   ■ Edge Computing × None — chiffres_publies — Métier prévu en bloc ; la phrase nomme Edge Computing et donne un montant chiffré (8,2 Md$).
+
+ MÉTIER Hugging Face [en_construction, synthese] — BLOC : Hugging Face est une plateforme et communauté unique pour le développement, le partage et le déploiement de mo
+   ▪ ligne « Hugging Face » (tout ce que ses éléments ne portent pas)
+     · dans_son_metier : Hugging Face × None
+
+ Inventaire : 4 entrées (union) ; écarts entre les deux lectures : 0
+ Garde (étape 4) : Hyperscale : chiffré dans un métier découpé par sous-marchés → débat
+ Garde (étape 4) : ACIE [chiffres_publies] : chiffres publiés : la phrase ne nomme pas l'élément → dans_son_metier
+ Garde (étape 4) : Hugging Face [accord_signe] : métier prévu en bloc : seul un chiffre publié ouvre une ligne → dans_son_metier
+ Débat : Hugging Face doit-il être une ligne propre malgré un métier prévu en bloc, sur la base de l'accord signé, ou rester dans son métier en attendant la clôture ? — ['Hugging Face']
+ Débat : Hyperscale est chiffré dans « Data Center », déjà découpé par sous-marchés : faut-il le suivre à part ? — ['Hyperscale']
+ Noms des énumérations de la société non couverts : ['AI Clouds, Industrial and Enterprise', 'AI Clouds, Industrial, & Enterprise', 'AI Clouds, Industrial, and Enterprise', 'GeForce GPUs', 'GeForce RTX GPUs', 'Quadro/NVIDIA RTX GPUs', 'SoCs and development services for game consoles']
+ Correction par étape (refus avant → après) : 1 métiers 0→0 ; 2 métier manquant 0→0 ; 3a découpage 1→0 ; 3b inventaire 1 0→0 ; 3b inventaire 2 0→0 ; 4 décisions 0→0 ; listes 0→0
+
+Dépense : 0.0084 $ (8 appels)

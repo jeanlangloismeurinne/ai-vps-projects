@@ -1,0 +1,56 @@
+RVMD : plancher [('us-gaap:ProductMember', 'Product revenue, net')] ; synthèse 42 passages (89436 car.) ; pages produits 2 (298 car.)
+  [parcours RVMD #1] deepseek-ai/DeepSeek-V4.1-Flash-1017 — 92994 car. envoyés — 0.00008 $ (cumul 0.0001 $)
+  [parcours RVMD #2] deepseek-ai/DeepSeek-V4.1-Flash-1017 — 1462 car. envoyés — 0.00001 $ (cumul 0.0001 $)
+  [parcours RVMD #3] deepseek-ai/DeepSeek-V4.1-Flash-1017 — 93063 car. envoyés — 0.00011 $ (cumul 0.0002 $)
+  [parcours RVMD #4] deepseek-ai/DeepSeek-V4.1-Flash-1017 — 94007 car. envoyés — 0.00085 $ (cumul 0.0011 $)
+  [parcours RVMD #5] deepseek-ai/DeepSeek-V4.1-Flash-1017 — 106298 car. envoyés — 0.00101 $ (cumul 0.0021 $)
+  [parcours RVMD #6] deepseek-ai/DeepSeek-V4.1-Flash-1017 — 94007 car. envoyés — 0.00144 $ (cumul 0.0035 $)
+  [parcours RVMD #7] deepseek-ai/DeepSeek-V4.1-Flash-1017 — 114945 car. envoyés — 0.00179 $ (cumul 0.0053 $)
+  [3b] fusion : 65 entrées lues → 42 produit × marché (9 produits) ; 0 retirées (métier ou sous-marché relevé comme élément)
+  [parcours RVMD #8] deepseek-ai/DeepSeek-V4.1-Flash-1017 — 7508 car. envoyés — 0.00057 $ (cumul 0.0059 $)
+  [3c] classement : 42 entrées → 9 produits ou gammes, 25 produit × marché (1 entrées moins précises fondues) ; anomalies relevées par le code : 1
+     anomalie : E42 pumitamig : « accord signé » sans acquisition, fusion ni licence dans la phrase → en développement
+  [parcours RVMD #9] deepseek-ai/DeepSeek-V4.1-Flash-1017 — 95062 car. envoyés — 0.00176 $ (cumul 0.0076 $)
+  [parcours RVMD #10] deepseek-ai/DeepSeek-V4.1-Flash-1017 — 92469 car. envoyés — 0.00023 $ (cumul 0.0079 $)
+
+=== CARTE RVMD (v6)
+
+ MÉTIER RAS(ON) Inhibitors [vendu, synthese] — PRODUITS : Le portefeuille RAS(ON) Inhibitors comprend plusieurs produits et candidats distincts (RASONQUE/daraxonrasib m
+   ▪ ligne « RAS(ON) Inhibitors » (tout ce que ses éléments ne portent pas)
+   ■ daraxonrasib × PDAC · 2L+ [RAS mutant] — vendu (5 entrées) — autres noms ['RASONQUE']
+   ■ daraxonrasib × PDAC · 1L [RAS mutant] — en développement avancé (Phase 3) (5 entrées) — autres noms ['RASONQUE']
+   ■ daraxonrasib × PDAC · adjuvant — en développement avancé (Phase 3) (1 entrées) — autres noms ['RASONQUE']
+   ■ daraxonrasib × NSCLC · 2L+ [RAS G12 / RAS mutant] — en développement avancé (Phase 3) (2 entrées) — autres noms ['RASONQUE']
+   ■ zoldonrasib × CRC · 1L [KRAS G12D] — en développement avancé (Phase 3) (2 entrées)
+   ■ zoldonrasib × PDAC · 1L — en développement avancé (Phase 3) (2 entrées)
+   ■ zoldonrasib × NSCLC · 1L [KRAS G12D] — en développement avancé (Phase 3) (1 entrées)
+     · plateforme (17) : daraxonrasib × NSCLC · 1L ; daraxonrasib × CRC · 2L+ [KRAS G12C] ; daraxonrasib × PDAC/NSCLC [MTAP-deleted, RAS mutant] ; daraxonrasib × solid tumors ; zoldonrasib × NSCLC · 2L+ [KRAS G12D] ; zoldonrasib × PDAC/NSCLC [MTAP-deleted, RAS mutant] ; zoldonrasib × solid tumors ; elironrasib × NSCLC · 2L+ [KRAS G12C] ; elironrasib × NSCLC · 1L ; elironrasib × solid tumors ; RMC-5127 ; RM-055 ; RMC-0708 
+     · fondu (1) : daraxonrasib
+
+ Inventaire : 42 entrées (union) ; écarts entre les deux lectures : 19
+   écart : ('bnt327', '')
+   écart : ('daraxonrasib', '1l metastatic ras mutant pdac')
+   écart : ('daraxonrasib', '1l nsclc')
+   écart : ('daraxonrasib', '2l metastatic ras mutant pdac')
+   écart : ('daraxonrasib', '2l pdac')
+   écart : ('daraxonrasib', 'late line crc who were previously treated with a kras off g12c inhibitor')
+   écart : ('daraxonrasib', 'mtap deleted ras mutant pdac or nsclc')
+   écart : ('daraxonrasib', 'multiple solid tumor settings')
+   écart : ('daraxonrasib', 'pdac')
+   écart : ('daraxonrasib', 'previously treated nsclc with tumors harboring ras g12 mutations')
+   écart : ('elironrasib', '1l nsclc')
+   écart : ('elironrasib', 'kras g12c nsclc who had received prior therapy with a kras off g12c inhibitor')
+   écart : ('elironrasib', 'multiple solid tumor settings')
+   écart : ('elironrasib', 'nsclc who had been previously treated with a kras off g12c inhibitor')
+   écart : ('elironrasib', 'previously treated ras g12c nsclc')
+   écart : ('rmc 9805', '1l pdac')
+   écart : ('rmc 9805', 'mtap deleted ras mutant pdac or nsclc')
+   écart : ('rmc 9805', 'multiple solid tumor settings')
+   écart : ('rmc 9805', 'previously treated kras g12d nsclc')
+ Débat : Le revenu produit de RASONQUE (198 M$ au T3 2026) est-il un bon indicateur de la demande sous-jacente, ou faut-il isoler la transition depuis l'EAP et le stockage initial dans le canal ? — ["La ligne daraxonrasib × PDAC 2L+ est vendue et porte le revenu produit, mais le passage P5 précise que le revenu du T3 reflète à la fois la demande des patients et le stockage initial dans le canal de distribution, et n'est pas nécessairement indicatif de la demande sous-jacente ou du revenu futur.", "P25 détaille que le revenu inclut des patients issus de l'EAP, des patients en attente et de nouveaux patients, ainsi qu'un stockage initial, et que ces dynamiques de début de lancement sont finies.", 'P19 indique que le revenu produit du T3 reflète un trimestre partiel de ventes après approbation et que le coût des ventes est anormalement bas (inventaire à coût zéro), ce qui affecte la marge.', "La thèse d'investissement dépend de la capacité à distinguer la demande récurrente des effets transitoires de lancement."]
+ Débat : Le programme zoldonrasib × CRC 1L (KRAS G12D) est-il un actif propre à Revolution Medicines ou faut-il le traiter comme un revenu incertain dépendant de BeOne, qui finance et conduit l'essai ? — ['La ligne zoldonrasib × CRC 1L [KRAS G12D] est en développement avancé (Phase 3) et pourrait représenter une option de valeur significative.', "P20 précise que l'essai RASonate 312 est financé et conduit par BeOne Medicines pour le compte de Revolution Medicines, ce qui introduit une dépendance à un tiers et un partage de valeur potentiel.", "P24 mentionne les collaborations, y compris avec BeOne, comme source d'incertitude sur le calendrier et les bénéfices attendus.", "La thèse d'investissement doit décider si ce programme est un actif à part entière ou un revenu conditionnel à la performance et à la volonté de BeOne."]
+ Débat : La ligne daraxonrasib × PDAC 1L (Phase 3) doit-elle être suivie séparément de la ligne 2L+ vendue, compte tenu du calendrier de lecture et du risque d'exécution ? — ['La carte distingue daraxonrasib × PDAC 2L+ (vendu) et daraxonrasib × PDAC 1L (Phase 3), mais la valeur de la franchise PDAC dépend fortement du succès en 1L.', "P40 indique que l'essai RASolute 303 compare daraxonrasib avec et sans chimiothérapie contre chimiothérapie en 1L métastatique, et que le calendrier de lecture était attendu au premier semestre 2026 (déjà passé).", "P23 mentionne que la FDA a accordé la désignation de thérapie révolutionnaire pour la combinaison daraxonrasib + gemcitabine/nab-paclitaxel en 1L PDAC, ce qui renforce l'importance de cette ligne.", "La thèse d'investissement doit évaluer si le 1L est un relais de croissance crédible ou un risque binaire à isoler."]
+ Noms des énumérations de la société non couverts : ['RMC-6291', 'RMC-9805']
+ Correction par étape (refus avant → après) : 1 métiers 0→0 ; 2 métier manquant 0→0 ; 3a découpage 0→0 ; 3b inventaire 1 2→0 ; 3b inventaire 2 7→0 ; 3c classement 0→0 ; 4 débats 0→0 ; listes 0→0
+
+Dépense : 0.0079 $ (10 appels)

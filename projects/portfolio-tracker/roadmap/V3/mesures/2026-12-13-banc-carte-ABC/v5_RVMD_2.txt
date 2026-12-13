@@ -1,0 +1,44 @@
+RVMD : plancher [('us-gaap:ProductMember', 'Product revenue, net')] ; synthèse 42 passages (89436 car.) ; pages produits 2 (298 car.)
+  [parcours RVMD #1] deepseek-ai/DeepSeek-V4.1-Flash-1017 — 92994 car. envoyés — 0.00008 $ (cumul 0.0001 $)
+  [parcours RVMD #2] deepseek-ai/DeepSeek-V4.1-Flash-1017 — 1462 car. envoyés — 0.00001 $ (cumul 0.0001 $)
+  [parcours RVMD #3] deepseek-ai/DeepSeek-V4.1-Flash-1017 — 93063 car. envoyés — 0.00010 $ (cumul 0.0002 $)
+  [parcours RVMD #4] deepseek-ai/DeepSeek-V4.1-Flash-1017 — 94007 car. envoyés — 0.00118 $ (cumul 0.0014 $)
+  [parcours RVMD #5] deepseek-ai/DeepSeek-V4.1-Flash-1017 — 110652 car. envoyés — 0.00152 $ (cumul 0.0029 $)
+  [parcours RVMD #6] deepseek-ai/DeepSeek-V4.1-Flash-1017 — 94007 car. envoyés — 0.00148 $ (cumul 0.0044 $)
+  [parcours RVMD #7] deepseek-ai/DeepSeek-V4.1-Flash-1017 — 114933 car. envoyés — 0.00187 $ (cumul 0.0062 $)
+  [3b] fusion : 76 entrées lues → 42 produit × marché (8 produits) ; 0 retirées (métier ou sous-marché relevé comme élément)
+  [parcours RVMD #8] deepseek-ai/DeepSeek-V4.1-Flash-1017 — 7482 car. envoyés — 0.00044 $ (cumul 0.0067 $)
+  [3c] regroupement : 42 entrées → 8 produits ou gammes, 27 produit × marché ; anomalies relevées par le code : 0
+  [parcours RVMD #9] deepseek-ai/DeepSeek-V4.1-Flash-1017 — 95292 car. envoyés — 0.00168 $ (cumul 0.0083 $)
+  [parcours RVMD #10] deepseek-ai/DeepSeek-V4.1-Flash-1017 — 92469 car. envoyés — 0.00023 $ (cumul 0.0086 $)
+
+=== CARTE RVMD (v5)
+
+ MÉTIER RAS(ON) Inhibitors [vendu, synthese] — PRODUITS : Le portefeuille RAS(ON) Inhibitors comprend plusieurs produits et candidats distincts, chacun ciblant des muta
+   ▪ ligne « RAS(ON) Inhibitors » (tout ce que ses éléments ne portent pas)
+   ■ daraxonrasib × PDAC métastatique 2L+ — vendu (5 entrées) — autres noms ['RASONQUE', 'RMC-6236']
+   ■ daraxonrasib × PDAC métastatique 1L — en développement avancé (Phase 3) (5 entrées) — autres noms ['RASONQUE', 'RMC-6236']
+   ■ daraxonrasib × PDAC résécable — en développement avancé (Phase 3) (1 entrées) — autres noms ['RASONQUE', 'RMC-6236']
+   ■ daraxonrasib × NSCLC mutant RAS — en développement avancé (Phase 3) (4 entrées) — autres noms ['RASONQUE', 'RMC-6236']
+   ■ zoldonrasib × CRC RAS G12D 1L — en développement avancé (Phase 3) (1 entrées) — autres noms ['RMC-9805']
+   ■ zoldonrasib × NSCLC KRAS G12D 1L — en développement avancé (Phase 3) (1 entrées) — autres noms ['RMC-9805']
+   ■ zoldonrasib × PDAC métastatique 1L — en développement avancé (Phase 3) (2 entrées) — autres noms ['RMC-9805']
+   ■ RMC-5127 × None — en développement avancé (Phase 2) (1 entrées)
+     · plateforme (19) : daraxonrasib × PDAC ; daraxonrasib × NSCLC 1L ; daraxonrasib × CRC après inhibiteur KRAS G12C ; daraxonrasib × PDAC ou NSCLC MTAP-deleted ; daraxonrasib × tumeurs solides multiples ; zoldonrasib × CRC ; zoldonrasib × NSCLC KRAS G12D 2L+ ; zoldonrasib × PDAC ou NSCLC MTAP-deleted ; zoldonrasib × tumeurs solides multiples ; elironrasib × NSCLC KRAS G12C 1L ; elironrasib × NSCLC KRAS G12C 2L+ ; eliro
+
+ Inventaire : 42 entrées (union) ; écarts entre les deux lectures : 8
+   écart : ('daraxonrasib', '2l pdac')
+   écart : ('daraxonrasib', 'mtap deleted ras mutant pdac or nsclc')
+   écart : ('daraxonrasib', 'multiple solid tumor settings')
+   écart : ('daraxonrasib', 'pdac')
+   écart : ('elironrasib', 'late line crc who were previously treated with a kras off g12c inhibitor')
+   écart : ('elironrasib', 'multiple solid tumor settings')
+   écart : ('rmc 9805', 'mtap deleted ras mutant pdac or nsclc')
+   écart : ('rmc 9805', 'multiple solid tumor settings')
+ Débat : Le revenu produit de RASONQUE (198 M$ au T3 2026) est-il un bon indicateur de la demande sous-jacente, ou faut-il isoler la transition depuis l'EAP et le stockage initial dans le canal ? — ['RASONQUE net product revenue de 197,6 M$ pour environ 5 semaines de commercialisation', "Plus de 5 000 patients uniques traités depuis l'approbation", "Transition EAP et cohorte d'attente présentées comme dynamiques finies", 'Stockage initial dans le canal inclus dans le revenu']
+ Débat : Le revenu de RASONQUE doit-il être suivi séparément par zone géographique (États-Unis vs Europe/Japon), compte tenu du calendrier incertain des approbations et des processus de prix/remboursement pays par pays ? — ['Avis positif du CHMP en octobre 2026, décision de la Commission européenne en attente', 'Préparations commerciales en Europe et au Japon', 'Calendrier de disponibilité commerciale variable selon les pays', 'RASONQUE non approuvé hors États-Unis à ce jour']
+ Débat : Les revenus potentiels des combinaisons avec pumitamig (BMS) doivent-ils être modélisés à part, sachant que BMS sponsorise deux cohortes (RASONQUE en 1L PDAC et NSCLC) et que la société sponsorise deux autres cohortes (zoldonrasib en CRC, elironrasib en NSCLC) ? — ["Accord de collaboration clinique et d'approvisionnement avec BMS en octobre 2026", 'BMS sponsorise et dirige deux cohortes : RASONQUE + pumitamig en 1L PDAC et NSCLC', 'La société sponsorise et dirige deux cohortes : zoldonrasib + pumitamig en CRC et elironrasib + pumitamig en NSCLC', "Revenus futurs dépendants du succès et de l'approbation des combinaisons"]
+ Noms des énumérations de la société non couverts : aucun
+ Correction par étape (refus avant → après) : 1 métiers 0→0 ; 2 métier manquant 0→0 ; 3a découpage 0→0 ; 3b inventaire 1 2→0 ; 3b inventaire 2 4→0 ; 3c regroupement 0→0 ; 4 débats 0→0 ; listes 0→0
+
+Dépense : 0.0086 $ (10 appels)

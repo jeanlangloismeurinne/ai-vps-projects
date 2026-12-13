@@ -252,4 +252,21 @@ La charte dit qu'un module qui produit du sens est relu par un humain tant que s
      **G7 sur NVDA et RVMD** (le geste joué) attend une vraie carte : lot 4.
 4. **Passage réel** NVDA, RVMD (puis SpaceX) : crédit vérifié, deux passages, lecture **en texte** de chaque carte
    contre ses pièces avant toute conclusion ; G12 contre l'ancien système ; étalons relus par vous. Payant (≤ 1 $, arbitrage du 2026-12-12).
-5. **Acceptation** puis suppression de l'inventaire de l'ancien code.
+5. **Relecture conversationnelle de la carte** — *arbitré par l'utilisateur le 2026-12-13, APRÈS la clôture du
+   lot 4* (décision A/B/C rendue, NVDA, RVMD, SpaceX rejoués sur le parcours v6) ; remplace l'écran
+   `CarteEmetteur.js` et tient G7/G10 sur de vraies cartes. Principe validé :
+   - **Le chat est l'interface, pas la source de vérité** : toute modification de la carte est un **geste typé**
+     (déplacer une ligne, fusionner, scinder, renommer, sortir du « non classé », ajouter/compléter un débat), daté,
+     motivé, rangé au PV ; le modèle **propose** des gestes, l'utilisateur confirme d'un clic, le code applique.
+   - **Glisser-déposer pour la forme** (gratuit, déterministe : ranger, fusionner par dépôt, vider le bac « non
+     classé ») ; **chat pour le fond** : « pourquoi cette ligne ? » (réponse citant les pièces de M3), « il manque X »
+     (demande ciblée à M2, la ligne revient à confirmer), formulation des débats. Modèle : Flash, comme tout V3.
+   - **Journal des corrections = mesure** : il chiffre le taux d'erreur qui lève l'interrupteur
+     `lecture_humaine.carte` ; chaque correction est qualifiée « propre au dossier » ou « cause de méthode à
+     corriger » (corriger la cause, jamais l'exemple).
+   - **Gestes rejoués sur une carte relancée** (G4) : appliqués par-dessus la nouvelle version ; un geste qui ne
+     s'applique plus est un conflit nommé, jamais avalé.
+   - **Garde-fou** : l'écran n'excuse pas le défaut du modèle ; le grain de la carte se règle au lot 4, pas par
+     correction manuelle.
+   Avant la spec du lot : maquette cliquable (arbre à gauche, bac « non classé », débats + chat à droite) à valider.
+6. **Acceptation** puis suppression de l'inventaire de l'ancien code.

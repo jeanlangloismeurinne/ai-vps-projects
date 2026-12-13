@@ -1,0 +1,24 @@
+  [banc B #1] deepseek-ai/DeepSeek-V4.1-Flash-1017 — 114756 car. envoyés — 0.00408 $ (cumul 0.0041 $)
+  réponse coupée gardée pour diagnostic : /app/tools/.coupee.txt (52172 car.)
+  [banc B #2] deepseek-ai/DeepSeek-V4.1-Flash-1017 — 115964 car. — ÉCHEC : réponse coupée à 16000 jetons — 0.00539 $ (cumul 0.0095 $)
+=== NVDA variante B : statut en_echec lecture des elements en échec : réponse coupée à 16000 jetons — 0 lignes — dépense 0.0095 $ (2 appels)
+
+=== Carte NVDA — rang 0, le 2026-12-13, statut en_echec (lecture des elements en échec : réponse coupée à 16000 jetons) — 47 passages, 40 documents
+    modèle deepseek-ai/DeepSeek-V4.1-Flash-1017 / classement  — référentiel 1.12.0
+    dépense : carte 0.0095 $ + relecture 0.0000 $ = 0.0095 $
+    empreinte (banc B)
+
+ Listes de l'émetteur :
+   [NON COUVERT] segment_publie : Compute & Networking (secteurs / nvda:ComputeAndNetworkingSegmentMember)
+   [NON COUVERT] segment_publie : Graphics (secteurs / nvda:GraphicsSegmentMember)
+   [NON COUVERT] segment_publie : Data Center (activites / nvda:DataCenterMember)
+   [NON COUVERT] segment_publie : Edge Computing (activites / nvda:EdgeComputingMember)
+   [NON COUVERT] segment_publie : Taiwan (geographie / country:TW)
+   [NON COUVERT] segment_publie : United States (geographie / country:US)
+   [NON COUVERT] segment_publie : China (including Hong Kong) (geographie / nvda:ChinaIncludingHongKongMember)
+   [NON COUVERT] segment_publie : Other countries (geographie / nvda:OtherCountriesMember)
+ Signal : document montré sans ses lignes courtes : https://www.nvidia.com/en-us/networking/
+ Signal : document montré sans ses lignes courtes : https://www.nvidia.com/en-eu/data-center/products/dsx/
+ Signal : document montré sans ses lignes courtes : https://www.nvidia.com/en-us/data-center/products/
+ Signal : document montré sans ses lignes courtes : https://www.nvidia.com/fi-fi/geforce/graphics-cards/
+ Signal : BANC B : 47 passages, 110797 car. dont 66617 en documents entiers

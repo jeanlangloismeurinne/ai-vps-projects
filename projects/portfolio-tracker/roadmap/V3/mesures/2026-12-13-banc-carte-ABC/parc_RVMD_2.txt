@@ -1,0 +1,38 @@
+RVMD : plancher [('us-gaap:ProductMember', 'Product revenue, net')] ; synthèse 42 passages (89436 car.) ; pages produits 2 (298 car.)
+  [parcours RVMD #1] deepseek-ai/DeepSeek-V4.1-Flash-1017 — 92883 car. envoyés — 0.00007 $ (cumul 0.0001 $)
+  [parcours RVMD #2] deepseek-ai/DeepSeek-V4.1-Flash-1017 — 1080 car. envoyés — 0.00001 $ (cumul 0.0001 $)
+  [parcours RVMD #3] deepseek-ai/DeepSeek-V4.1-Flash-1017 — 92516 car. envoyés — 0.00011 $ (cumul 0.0002 $)
+  [parcours RVMD #4] deepseek-ai/DeepSeek-V4.1-Flash-1017 — 93385 car. envoyés — 0.00045 $ (cumul 0.0006 $)
+  [parcours RVMD #5] deepseek-ai/DeepSeek-V4.1-Flash-1017 — 99622 car. envoyés — 0.00056 $ (cumul 0.0012 $)
+  [parcours RVMD #6] deepseek-ai/DeepSeek-V4.1-Flash-1017 — 93385 car. envoyés — 0.00044 $ (cumul 0.0016 $)
+  [parcours RVMD #7] deepseek-ai/DeepSeek-V4.1-Flash-1017 — 99595 car. envoyés — 0.00058 $ (cumul 0.0022 $)
+  [parcours RVMD #8] deepseek-ai/DeepSeek-V4.1-Flash-1017 — 94773 car. envoyés — 0.00214 $ (cumul 0.0044 $)
+  [parcours RVMD #9] deepseek-ai/DeepSeek-V4.1-Flash-1017 — 92469 car. envoyés — 0.00022 $ (cumul 0.0046 $)
+
+=== CARTE RVMD
+
+ MÉTIER RAS(ON) Inhibitors [vendu, synthese] — GAMMES : Le métier regroupe un produit commercial (RASONQUE/daraxonrasib) et une série de candidats (zoldonrasib, eliro
+   ▪ ligne « RAS(ON) Inhibitors » (tout ce que ses éléments ne portent pas)
+   ■ RASONQUE × None — chiffres_publies — La société publie le chiffre d'affaires net du produit RASONQUE (198 M$ au T3 2026), ce qui justifie
+     · dans_son_metier : RMC-0708 × None
+     · dans_son_metier : RMC-8839 × None
+     · dans_son_metier : RM-055 × None
+     · dans_son_metier : Bristol-Myers Squibb Company (BMS) × None
+     · dans_son_metier : Summit Therapeutics, Inc. (Summit) × None
+     · dans_son_metier : Iambic Therapeutics, Inc. (Iambic) × None
+     · dans_son_metier : Tango Therapeutics, Inc. (Tango) × None
+     · dans_son_metier : Break Through Cancer × None
+     · dans_son_metier : Aethon Therapeutics, Inc. (Aethon) × None
+     · dans_son_metier : BeOne Medicines × None
+     · dans_son_metier : Amgen Inc. (Amgen) × None
+     · dans_son_metier : Bristol Myers Squibb (BMS) × None
+     · plateforme : tri-complex technology platform × None
+
+ Inventaire : 14 entrées (union) ; écarts entre les deux lectures : 0
+ Débat : Faut-il traiter RMC-0708 et RMC-8839 comme des lignes propres en raison de leur sélectivité mutationnelle (Q61H, G13C) ou les laisser dans le métier ? — ['RMC-0708', 'RMC-8839']
+ Débat : Les accords de collaboration clinique (BMS, Summit, Tango, Amgen, BeOne) doivent-ils être considérés comme des lignes propres au titre d'un accord signé apportant un revenu nouveau ? — ['Bristol-Myers Squibb Company (BMS)', 'Summit Therapeutics, Inc. (Summit)', 'Tango Therapeutics, Inc. (Tango)', 'Amgen Inc. (Amgen)', 'BeOne Medicines']
+ Débat : RM-055, en premier essai chez l'homme, doit-il être une ligne propre au titre du stade avancé (phase 2 ou au-delà) ou rester dans le métier ? — ['RM-055']
+ Noms des énumérations de la société non couverts : ['RMC-5127', 'RMC-6291', 'RMC-9805', 'daraxonrasib', 'elironrasib', 'zoldonrasib']
+ Correction par étape (refus avant → après) : 1 métiers 0→0 ; 2 métier manquant 0→0 ; 3a niveau 0→0 ; 3b inventaire 1 1→0 ; 3b inventaire 2 1→0 ; 4 décisions 0→0 ; listes 0→0
+
+Dépense : 0.0046 $ (9 appels)

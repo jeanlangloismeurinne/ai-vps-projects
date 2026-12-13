@@ -1,0 +1,65 @@
+RVMD : plancher [('us-gaap:ProductMember', 'Product revenue, net')] ; synthèse 42 passages (89436 car.) ; pages produits 2 (298 car.)
+  [parcours RVMD #1] deepseek-ai/DeepSeek-V4.1-Flash-1017 — 92994 car. envoyés — 0.00008 $ (cumul 0.0001 $)
+  [parcours RVMD #2] deepseek-ai/DeepSeek-V4.1-Flash-1017 — 1462 car. envoyés — 0.00001 $ (cumul 0.0001 $)
+  [parcours RVMD #3] deepseek-ai/DeepSeek-V4.1-Flash-1017 — 93063 car. envoyés — 0.00011 $ (cumul 0.0002 $)
+  [parcours RVMD #4] deepseek-ai/DeepSeek-V4.1-Flash-1017 — 94007 car. envoyés — 0.00085 $ (cumul 0.0010 $)
+  [parcours RVMD #5] deepseek-ai/DeepSeek-V4.1-Flash-1017 — 106281 car. envoyés — 0.00110 $ (cumul 0.0021 $)
+  [parcours RVMD #6] deepseek-ai/DeepSeek-V4.1-Flash-1017 — 94007 car. envoyés — 0.00143 $ (cumul 0.0036 $)
+  [parcours RVMD #7] deepseek-ai/DeepSeek-V4.1-Flash-1017 — 114338 car. envoyés — 0.00187 $ (cumul 0.0054 $)
+  [3b] fusion : 65 entrées lues → 45 produit × marché (10 produits) ; 0 retirées (métier ou sous-marché relevé comme élément)
+  [parcours RVMD #8] deepseek-ai/DeepSeek-V4.1-Flash-1017 — 8074 car. envoyés — 0.00047 $ (cumul 0.0059 $)
+  [3c] regroupement : 45 entrées → 9 produits ou gammes, 31 produit × marché ; anomalies relevées par le code : 0
+  [3d] stade relevé par le code : zoldonrasib × NSCLC KRAS G12D après traitement (P40) : We also currently expect to initiate RASolve 308, a global, randomized placebo-controlled Phase 3 registrational trial evaluating zoldonrasib in combi
+  [parcours RVMD #9] deepseek-ai/DeepSeek-V4.1-Flash-1017 — 95809 car. envoyés — 0.00173 $ (cumul 0.0076 $)
+  [parcours RVMD #10] deepseek-ai/DeepSeek-V4.1-Flash-1017 — 92469 car. envoyés — 0.00023 $ (cumul 0.0079 $)
+
+=== CARTE RVMD (v5)
+
+ MÉTIER RAS(ON) Inhibitors [vendu, synthese] — PRODUITS : Le portefeuille RAS(ON) Inhibitors comprend plusieurs produits et candidats distincts (RASONQUE/daraxonrasib m
+   ▪ ligne « RAS(ON) Inhibitors » (tout ce que ses éléments ne portent pas)
+   ■ daraxonrasib × PDAC métastatique après traitement — vendu (3 entrées) — autres noms ['RASONQUE', 'RMC-6236']
+   ■ daraxonrasib × NSCLC mutant RAS — en développement avancé (Phase 3) (4 entrées) — autres noms ['RASONQUE', 'RMC-6236']
+   ■ daraxonrasib × PDAC première ligne — en développement avancé (Phase 3) (4 entrées) — autres noms ['RASONQUE', 'RMC-6236']
+   ■ daraxonrasib × PDAC deuxième ligne — en développement avancé (Phase 3) (2 entrées) — autres noms ['RASONQUE', 'RMC-6236']
+   ■ daraxonrasib × PDAC résécable — en développement avancé (Phase 3) (1 entrées) — autres noms ['RASONQUE', 'RMC-6236']
+   ■ daraxonrasib × PDAC — en développement avancé (Phase 3) (1 entrées) — autres noms ['RASONQUE', 'RMC-6236']
+   ■ zoldonrasib × CRC RAS G12D naïf — en développement avancé (Phase 3) (1 entrées) — autres noms ['RMC-9805']
+   ■ zoldonrasib × NSCLC KRAS G12D après traitement — en développement avancé (Phase 3) (2 entrées) — autres noms ['RMC-9805']
+   ■ zoldonrasib × PDAC première ligne — en développement avancé (Phase 3) (2 entrées) — autres noms ['RMC-9805']
+   ■ zoldonrasib × NSCLC RAS G12D première ligne — en développement avancé (Phase 3) (1 entrées) — autres noms ['RMC-9805']
+   ■ pumitamig × PDAC première ligne — accord signé non conclu (1 entrées) — autres noms ['BNT327']
+     · plateforme (20) : daraxonrasib × PDAC naïf de traitement ; daraxonrasib × NSCLC première ligne ; daraxonrasib × CRC après inhibiteur KRAS G12C ; daraxonrasib × PDAC ou NSCLC MTAP-délété ; daraxonrasib × tumeurs solides multiples ; zoldonrasib × CRC ; zoldonrasib × PDAC ou NSCLC MTAP-délété ; zoldonrasib × tumeurs solides multiples ; elironrasib × NSCLC ; elironrasib × NSCLC KRAS G12C après chimio-immunothérapie ; e
+
+ Inventaire : 45 entrées (union) ; écarts entre les deux lectures : 25
+   écart : ('bnt327', 'first line 1l pancreatic ductal adenocarcinoma pdac')
+   écart : ('daraxonrasib', '1l metastatic ras mutant pdac')
+   écart : ('daraxonrasib', '1l nsclc')
+   écart : ('daraxonrasib', '2l metastatic ras mutant pdac')
+   écart : ('daraxonrasib', 'adult patients with metastatic pancreatic adenocarcinoma who have received at least one prior systemic therapy')
+   écart : ('daraxonrasib', 'late line crc who were previously treated with a kras off g12c inhibitor')
+   écart : ('daraxonrasib', 'metastatic pancreatic adenocarcinoma who have received at least one prior systemic therapy')
+   écart : ('daraxonrasib', 'mtap deleted ras mutant pdac or nsclc')
+   écart : ('daraxonrasib', 'multiple solid tumor settings')
+   écart : ('daraxonrasib', 'pdac')
+   écart : ('daraxonrasib', 'previously treated nsclc with tumors harboring ras g12 mutations')
+   écart : ('elironrasib', '1l nsclc')
+   écart : ('elironrasib', 'kras g12c nsclc who had received prior therapy with a kras off g12c inhibitor')
+   écart : ('elironrasib', 'late line crc who were previously treated with a kras off g12c inhibitor')
+   écart : ('elironrasib', 'multiple solid tumor settings')
+   écart : ('elironrasib', 'non small cell lung cancer nsclc')
+   écart : ('elironrasib', 'nsclc')
+   écart : ('elironrasib', 'nsclc who had been previously treated with a kras off g12c inhibitor')
+   écart : ('elironrasib', 'previously treated ras g12c nsclc')
+   écart : ('rmc 9805', '1l pdac')
+   écart : ('rmc 9805', 'mtap deleted ras mutant pdac or nsclc')
+   écart : ('rmc 9805', 'multiple solid tumor settings')
+   écart : ('rmc 9805', 'previously treated kras g12d nsclc')
+   écart : ('tri complex platform', '')
+   écart : ('tri complex technology platform', '')
+ Débat : Le lancement de RASONQUE aux États-Unis est-il un indicateur fiable de la demande sous-jacente, ou le chiffre d'affaires du T3 2026 est-il gonflé par des effets transitoires (transition EAP, stock initial) ? — ["RASONQUE net product revenue de 198 M$ au T3 2026, mais seulement ~5 semaines de ventes depuis l'approbation du 26 août", "Plus de 5 000 patients uniques ont reçu RASONQUE, incluant des patients issus de l'EAP et des patients en attente", 'La direction prévient que ces dynamiques de début de lancement sont finies et que le T3 ne doit pas être extrapolé', "Le chiffre d'affaires inclut le stock initial dans le circuit de distribution"]
+ Débat : La ligne 'daraxonrasib × PDAC première ligne' doit-elle être suivie séparément des autres lignes PDAC, compte tenu du partenariat BMS sur pumitamig et de la désignation Breakthrough Therapy pour la combinaison avec gemcitabine/nab-paclitaxel ? — ['BMS sponsorise et dirige une cohorte étudiant RASONQUE + pumitamig en 1L PDAC', 'La FDA a accordé la Breakthrough Therapy Designation à la combinaison daraxonrasib + gemcitabine/nab-paclitaxel en 1L métastatique', "Des données de suivi à long terme de la Phase 1 en 1L seront présentées à l'ENA 2026", "La ligne 'daraxonrasib × PDAC première ligne' est déjà individualisée dans la carte, mais le revenu de l'accord BMS est incertain"]
+ Débat : Le chiffre d'affaires de RASONQUE en Europe doit-il être modélisé séparément des États-Unis, alors que l'approbation de la Commission européenne est encore en attente et que le calendrier de disponibilité commerciale variera par pays ? — ['Avis positif du CHMP en octobre 2026 pour daraxonrasib en PDAC métastatique après traitement', 'Décision de la Commission européenne en attente', 'Le calendrier de disponibilité commerciale variera selon les pays, en fonction des processus de prix et de remboursement', 'La société prépare ses capacités commerciales en Europe et au Japon']
+ Noms des énumérations de la société non couverts : aucun
+ Correction par étape (refus avant → après) : 1 métiers 0→0 ; 2 métier manquant 0→0 ; 3a découpage 0→0 ; 3b inventaire 1 2→0 ; 3b inventaire 2 4→0 ; 3c regroupement 0→0 ; 4 débats 0→0 ; listes 0→0
+
+Dépense : 0.0079 $ (10 appels)

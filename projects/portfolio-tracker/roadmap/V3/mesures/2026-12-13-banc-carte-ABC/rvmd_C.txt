@@ -1,0 +1,62 @@
+  [banc C #1] deepseek-ai/DeepSeek-V4.1-Flash-1017 — 71162 car. envoyés — 0.00016 $ (cumul 0.0002 $)
+  [banc C #2] deepseek-ai/DeepSeek-V4.1-Flash-1017 — 72131 car. envoyés — 0.00189 $ (cumul 0.0020 $)
+  [banc C #3] deepseek-ai/DeepSeek-V4.1-Flash-1017 — 73268 car. envoyés — 0.00124 $ (cumul 0.0033 $)
+=== RVMD variante C : statut lue  — 2 lignes — dépense 0.0033 $ (3 appels)
+  gamme (C, rattachée par la forme) : RAS(ON) Inhibitors › metastatic pancreatic adenocarcinoma (PDAC) › RASONQUE (daraxonrasib)
+  gamme (C, rattachée par la forme) : RAS(ON) Inhibitors › metastatic RAS mutant non-small cell lung cancer › RASONQUE (daraxonrasib)
+  gamme (C, rattachée par la forme) : RAS(ON) Inhibitors › metastatic pancreatic adenocarcinoma who have received at least one prior systemic therapy › daraxonrasib
+  gamme (C, rattachée par la forme) : RAS(ON) Inhibitors › first-line (1L) pancreatic ductal adenocarcinoma (PDAC) › RASONQUE in combination with pumitamig
+  gamme (C, rattachée par la forme) : RAS(ON) Inhibitors › non-small cell lung cancer (NSCLC) › RASONQUE in combination with pumitamig
+  gamme (C, rattachée par la forme) : RAS(ON) Inhibitors › colorectal cancer (CRC) › zoldonrasib in combination with pumitamig
+  gamme (C, rattachée par la forme) : RAS(ON) Inhibitors › NSCLC › elironrasib in combination with pumitamig
+  gamme (C, rattachée par la forme) : RAS(ON) Inhibitors › previously untreated RAS G12D colorectal cancer › zoldonrasib in combination with cetuximab and FOLFOX/FOLFIRI
+  gamme (C, rattachée par la forme) : RAS(ON) Inhibitors › None › RMC-5127
+  gamme (C, rattachée par la forme) : RAS(ON) Inhibitors › None › RM-055
+  gamme (C, rattachée par la forme) : RAS(ON) Inhibitors › None › RMC-8839
+  gamme (C, rattachée par la forme) : RAS(ON) Inhibitors › None › RMC-0708 (Q61H)
+
+=== Carte RVMD — rang 0, le 2026-12-13, statut lue — 44 passages, 25 documents
+    modèle deepseek-ai/DeepSeek-V4.1-Flash-1017 / classement deepseek-ai/DeepSeek-V4.1-Flash-1017 — référentiel 1.12.0
+    dépense : carte 0.0033 $ + relecture 0.0000 $ = 0.0033 $
+    empreinte (banc C)
+
+ L1. RAS(ON) Inhibitors × (marché non écrit) — en_developpement, interne, stade « first-in-human trial »
+     traitement : hors_modele — RMC-5127 est un inhibiteur en première étude chez l'homme (avant phase 2), sans marché nommé ni plateforme de recherche identifiée comme ligne propre, donc hors modèle.
+     segments : aucun ; jalons : — / —
+     « The company continues enrollment in the ongoing first-in-human trial evaluating RMC-5127, its oral RAS(ON) G12V-selective, noncovalent inhibitor, and is nearing selection of a candidate recommended Phase 2 dose. » — annonces_importantes https://www.sec.gov/Archives/edgar/data/1628171/000119312526447193/0001193125-26-447193.txt
+     « The company remains on track to initiate a first-in-human clinical trial evaluating RM-055, a representative of its novel class of mutant-targeted catalytic RAS(ON) inhibitors, in the fourth quarter of 2026. » — annonces_importantes https://www.sec.gov/Archives/edgar/data/1628171/000119312526447193/0001193125-26-447193.txt
+     « We also have other preclinical-stage RAS(ON) Inhibitor clinical development opportunities, including the RAS(ON) mutant-selective inhibitors RMC-0708 (Q61H) and RMC-8839 (G13C) and additional novel targeted approaches for patients with RAS-addicted cancers. » — comptes_intermediaires https://www.sec.gov/Archives/edgar/data/1628171/000119312526447253/rvmd-20260930.htm
+
+ L2. Tri-Complex Platform and RAS(ON) Biology × (marché non écrit) — plateforme, interne
+     traitement : hors_modele — La plateforme Tri-Complex et la biologie RAS(ON) ne génèrent pas de revenus propres et ne sont pas une plateforme de recherche à laquelle rattacher des molécules en développement dans le modèle.
+     segments : aucun ; jalons : — / —
+     « RAS(ON) Biology and Tri-Complex Platform Explore RAS(ON) biology and the platform driving targeted therapy discovery and development. » — presentation_aux_investisseurs https://ir.revmed.com/events-and-presentations
+
+ Listes de l'émetteur :
+   [NON COUVERT] segment_publie : Product revenue, net (activites / us-gaap:ProductMember)
+   [NON COUVERT] liste_du_document : RASONQUE
+   [NON COUVERT] liste_du_document : daraxonrasib
+   [NON COUVERT] liste_du_document : zoldonrasib
+   [NON COUVERT] liste_du_document : RMC-9805
+   [NON COUVERT] liste_du_document : elironrasib
+   [NON COUVERT] liste_du_document : RMC-6291
+   [NON COUVERT] liste_du_document : RMC-5127
+   [NON COUVERT] liste_du_document : RMC-0708
+   [NON COUVERT] liste_du_document : RMC-8839
+ Débat : Le lancement de RASONQUE hors États-Unis (Europe, Japon) doit-il être modélisé comme un marché distinct avec ses propres prévisions de ventes, ou rattaché au marché américain déjà en revenus ? — lignes [('ras on inhibitors', '')] — « The company continues to build its global commercialization capabilities across priority European markets and Japan in preparation for potential international regulatory approvals. »
+ Débat : La transition des patients du programme d'accès élargi (EAP) et le stock initial de distribution sont-ils des dynamiques finies de lancement qui ne doivent pas être extrapolées dans la prévision de revenus ? — lignes [('ras on inhibitors', '')] — « The EAP transition and initial cohort of waiting patients are finite early-launch dynamics, and third-quarter results should not be viewed as indicative of the launch's longer-term trajectory. »
+ Débat : L'approbation européenne imminente de daraxonrasib (opinion positive du CHMP) constitue-t-elle un moteur de revenus suffisamment distinct pour justifier une ligne propre par marché géographique ? — lignes [('ras on inhibitors', '')] — « In October, the company announced that the Committee for Medicinal Products for Human Use (CHMP) of the European Medicines Agency adopted a positive opinion recommending approval of daraxonrasib as a  »
+ Refus : élément 1 : le nom 'RAS(ON) Inhibitors' n'est pas écrit dans le passage P15
+ Refus : élément 2 : le nom 'RAS(ON) Inhibitors' n'est pas écrit dans le passage P15
+ Refus : élément 3 : le nom 'RAS(ON) Inhibitors' n'est pas écrit dans le passage P16
+ Refus : élément 4 : le nom 'RAS(ON) Inhibitors' n'est pas écrit dans le passage P13
+ Refus : élément 5 : le nom 'RAS(ON) Inhibitors' n'est pas écrit dans le passage P13
+ Refus : élément 6 : le nom 'RAS(ON) Inhibitors' n'est pas écrit dans le passage P13
+ Refus : élément 7 : le nom 'RAS(ON) Inhibitors' n'est pas écrit dans le passage P13
+ Refus : élément 8 : le nom 'RAS(ON) Inhibitors' n'est pas écrit dans le passage P28
+ Refus : élément 11 : le nom 'RAS(ON) Inhibitors' n'est pas écrit dans le passage P9
+ Signal : document montré sans ses lignes courtes : https://www.revmed.com/pipeline/
+ Signal : document montré sans ses lignes courtes : https://www.revmed.com/pipeline/
+ Signal : BANC C : 44 passages, 67886 car. dont 3999 en documents entiers
+ Signal : « RAS(ON) Inhibitors » : rattaché à aucun segment publié
+ Signal : « Tri-Complex Platform and RAS(ON) Biology » : rattaché à aucun segment publié

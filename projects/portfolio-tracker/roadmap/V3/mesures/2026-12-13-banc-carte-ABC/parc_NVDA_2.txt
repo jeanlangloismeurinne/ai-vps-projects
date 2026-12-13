@@ -1,0 +1,97 @@
+NVDA : plancher [('nvda:DataCenterMember', 'Data Center'), ('nvda:EdgeComputingMember', 'Edge Computing')] ; synthèse 42 passages (76501 car.) ; pages produits 6 (91422 car.)
+  [parcours NVDA #1] deepseek-ai/DeepSeek-V4.1-Flash-1017 — 79972 car. envoyés — 0.00011 $ (cumul 0.0001 $)
+  [parcours NVDA #2] deepseek-ai/DeepSeek-V4.1-Flash-1017 — 92665 car. envoyés — 0.00055 $ (cumul 0.0007 $)
+  [parcours NVDA #3] deepseek-ai/DeepSeek-V4.1-Flash-1017 — 79678 car. envoyés — 0.00139 $ (cumul 0.0020 $)
+  [parcours NVDA #4] deepseek-ai/DeepSeek-V4.1-Flash-1017 — 172127 car. envoyés — 0.00494 $ (cumul 0.0070 $)
+  [parcours NVDA #5] deepseek-ai/DeepSeek-V4.1-Flash-1017 — 203848 car. envoyés — 0.00276 $ (cumul 0.0098 $)
+  [parcours NVDA #6] deepseek-ai/DeepSeek-V4.1-Flash-1017 — 172127 car. envoyés — 0.00187 $ (cumul 0.0116 $)
+  [parcours NVDA #7] deepseek-ai/DeepSeek-V4.1-Flash-1017 — 201037 car. envoyés — 0.00244 $ (cumul 0.0141 $)
+  [parcours NVDA #8] deepseek-ai/DeepSeek-V4.1-Flash-1017 — 88994 car. envoyés — 0.00275 $ (cumul 0.0168 $)
+  [parcours NVDA #9] deepseek-ai/DeepSeek-V4.1-Flash-1017 — 106613 car. envoyés — 0.00157 $ (cumul 0.0184 $)
+  [parcours NVDA #10] deepseek-ai/DeepSeek-V4.1-Flash-1017 — 79558 car. envoyés — 0.00024 $ (cumul 0.0186 $)
+
+=== CARTE NVDA
+
+ MÉTIER Data Center [vendu, synthese] — DÉTAILLÉ : NVIDIA publie des sous-marchés distincts (Hyperscale et ACIE) avec des chiffres séparés, et les produits (Blac — anciens noms ['Compute & Networking']
+   ▪ ligne « Data Center » (tout ce que ses éléments ne portent pas)
+   ■ Vera Rubin NVL72 × None — chiffres_publies — La société publie un chiffre de revenu spécifique à Vera Rubin (~20 Md$ séquentiel), ce qui justifie
+   ■ Vera CPUs × None — chiffres_publies — Les ventes de Vera CPUs sont citées comme moteur de croissance distinct dans la publication des résu
+   ■ Blackwell Ultra × None — chiffres_publies — La croissance de Blackwell Ultra est explicitement mentionnée comme facteur de revenu, permettant un
+   ■ Data Center Hopper products × China — chiffres_publies — Un chiffre de revenu spécifique aux expéditions de Hopper vers la Chine est publié, justifiant une l
+   ■ H200 × China-based customers — marche_distinct_documente — Le marché des clients chinois pour H200 est décrit comme distinct, avec des licences et restrictions
+   ■ H20 × China (including Hong Kong and Macau) and D:5 countries — marche_distinct_documente — Le marché du H20 est défini par des licences d'exportation spécifiques à la Chine et aux pays D:5, c
+   ■ Vera BlueField™-4 STX × None — stade_avance — Le produit est introduit avec des innovations, ce qui indique un stade avancé (lancé ou prêt à être 
+   ■ DSX™ × None — stade_avance — La plateforme DSX est lancée, ce qui constitue un stade avancé (produit lancé), justifiant une ligne
+   ■ Rubin platform × None — stade_avance — La plateforme Rubin est dévoilée et les expéditions de production sont attendues, indiquant un stade
+   ■ NVLink Fusion × None — stade_avance — NVLink Fusion est introduit, ce qui indique un produit lancé, justifiant une ligne propre.
+   ■ NVIDIA AI Enterprise × None — stade_avance — NVIDIA AI Enterprise est offert sous forme de licences payantes, indiquant un produit lancé et génér
+   ■ NVIDIA vGPU software × None — stade_avance — NVIDIA vGPU software est offert sous forme de licences payantes, indiquant un produit lancé et génér
+   ■ Groq, Inc. × None — accord_signe — Un accord de licence non exclusif avec Groq, Inc. est signé, apportant un revenu nouveau, justifiant
+   ■ Groq × None — accord_signe — Un accord de licence non exclusif avec Groq est signé, apportant un revenu nouveau, justifiant une l
+     · plateforme : DGX Cloud × None
+
+ MÉTIER Edge Computing [vendu, synthese] — DÉTAILLÉ : NVIDIA publie des revenus séparés pour Edge Computing, et ce segment regroupe des produits visant des marchés  — anciens noms ['Graphics']
+   ▪ ligne « Edge Computing » (tout ce que ses éléments ne portent pas)
+   ■ Blackwell workstation × None — chiffres_publies — Les ventes de stations de travail Blackwell sont citées comme moteur de croissance, justifiant une l
+   ■ edge compute for Physical AI applications × None — chiffres_publies — Le calcul en périphérie pour applications d'IA physique est cité comme moteur de croissance, justifi
+   ■ NVIDIA RTX Spark™ laptops × ASUS, Dell, HP, Lenovo, Microsoft Surface and MSI — marche_distinct_documente — Les ordinateurs portables RTX Spark sont expédiés par des fabricants spécifiques, constituant un mar
+   ■ NVIDIA DLSS 5 × NBA 2K27 and Hogwarts Legacy — marche_distinct_documente — DLSS 5 est lancé dans des jeux spécifiques, constituant un marché distinct documenté.
+   ■ NVIDIA DGX Spark 64GB × None — stade_avance — Le modèle DGX Spark 64GB est lancé, indiquant un stade avancé, justifiant une ligne propre.
+   ■ NVIDIA Alpamayo™ development tools × None — stade_avance — Les outils de développement Alpamayo sont introduits, indiquant un stade avancé, justifiant une lign
+   ■ NVIDIA Halos™ SAFE framework × None — stade_avance — Le framework Halos SAFE est introduit, indiquant un stade avancé, justifiant une ligne propre.
+     · dans_son_metier : NVIDIA IGX™ × industrial, robotics, and medical environments
+     · dans_son_metier : NVIDIA IGX Thor × healthcare, manufacturing, robotics, and transportation
+     · dans_son_metier : NVIDIA IGX Thor™ Developer Kit × None
+     · dans_son_metier : IGX Thor Developer Kit Mini × None
+
+ MÉTIER Hugging Face [en_construction, synthese] — GAMMES : Hugging Face est une acquisition en cours, pas encore intégrée ; aucun chiffre par produit n'est publié et il 
+   ▪ ligne « Hugging Face » (tout ce que ses éléments ne portent pas)
+   ■ Hugging Face × None — accord_signe — Un accord définitif d'acquisition de Hugging Face est signé, apportant un revenu nouveau, justifiant
+
+ MÉTIER Gaming / Cartes graphiques GeForce [candidat, candidat (pages produits)] — GAMMES : (non répondu : GAMMES)
+   ▪ ligne « Gaming / Cartes graphiques GeForce » (tout ce que ses éléments ne portent pas)
+   ■ GeForce RTX GPUs × None — chiffres_publies — Les GeForce RTX GPUs sont explicitement listés comme produits pour le marché du jeu, avec des revenu
+   ■ GeForce NOW × None — chiffres_publies — GeForce NOW est un service de cloud gaming listé comme produit, avec des revenus publiés dans le seg
+   ■ SoCs and development services for game consoles × None — chiffres_publies — Les SoCs et services de développement pour consoles de jeux sont listés comme produits, avec des rev
+   ■ NVIDIA Blackwell GeForce RTX 50 Series × None — chiffres_publies — La série GeForce RTX 50 est annoncée et lancée, avec des revenus publiés dans le segment Graphics, j
+     · dans_son_metier : RTX graphics cards × None
+     · dans_son_metier : RTX laptops × None
+     · dans_son_metier : G-SYNC monitors × None
+     · dans_son_metier : RTX-powered cloud gaming × None
+     · dans_son_metier : NVIDIA App and Game Ready Drivers × None
+
+ CANDIDAT « Gaming / Cartes graphiques GeForce » (à valider) — Les pages listées couvrent Data Center, Edge Computing et Hugging Face ; les produits GeForce (cartes graphiques, laptop ; produits ['High performance GeForce RTX PCs, purpose-built for creators', 'AI-enhanced voice and video for next-level streams, videos, and calls', 'Optimize gaming, streaming, and AI-powered creativity', 'AI PCs for gaming, creating, productivity and development', 'Create RTX remasters of classic games with open-source AI', 'AI assistant to optimize and control your GeForce RTX PC', 'Explore graphics cards, gaming solutions, AI technology, and more', 'RTX graphics cards bring game-changing AI capabilities'] ; cités dans un document financier : aucun
+
+ Inventaire : 109 entrées (union) ; écarts entre les deux lectures : 71
+   écart : ('alpamayo', '')
+   écart : ('alpamayo', 'autonomous driving systems')
+   écart : ('blackwell ultra', '')
+   écart : ('bluefield', 'agentic ai')
+   écart : ('bluefield dpus', 'ai optimized data centers')
+   écart : ('connectx', 'agentic ai')
+   écart : ('connectx ethernet', 'ai and cloud workloads')
+   écart : ('connectx infiniband', 'scalable ai and hpc workloads')
+   écart : ('cosmostm', '')
+   écart : ('data center hopper', 'china')
+   écart : ('data center hopper products', 'china')
+   écart : ('dgx spark 64gb', 'desktops')
+   écart : ('dgx vera rubin nvl72', '')
+   écart : ('dgxtm vera rubin nvl72', '')
+   écart : ('dlss 5', 'geforce rtx 50 series gpus geforce now and rtx spark')
+   écart : ('doca', 'ai agents')
+   écart : ('dsx', '')
+   écart : ('dsx air', 'ai data center infrastructure')
+   écart : ('dsx flex', '')
+   écart : ('dsx maxlps', '')
+   écart : ('dsx os', '')
+   écart : ('dsxtm', '')
+   écart : ('g sync monitors', '')
+   écart : ('geforce rtx 50 series', '')
+   écart : ('groq', '')
+ Débat : Faut-il traiter Vera Rubin NVL72 comme une ligne propre ou l'inclure dans le métier Data Center ? — ['Vera Rubin NVL72 × None', 'Vera Rubin NVL72 × Oracle Cloud Infrastructure']
+ Débat : Faut-il traiter H200 comme une ligne propre avec un marché distinct (Chine) ou l'inclure dans le métier Data Center ? — ['H200 × China-based customers']
+ Débat : Faut-il traiter Hugging Face comme une ligne propre ou hors modèle en raison de l'accord non conclu ? — ['Hugging Face × None']
+ Noms des énumérations de la société non couverts : ['ACIE', 'AI Clouds, Industrial and Enterprise', 'AI Clouds, Industrial, and Enterprise', 'Automotive', 'Automotive platforms and autonomous and electric vehicle solutions including software', 'GeForce GPUs', 'Professional Visualization', 'Quadro/NVIDIA RTX GPUs']
+ Correction par étape (refus avant → après) : 1 métiers 0→0 ; 2 métier manquant 0→0 ; 3a niveau 0→0 ; 3b inventaire 1 10→1 ; 3b inventaire 2 7→0 ; 4 décisions 4→0 ; listes 0→0
+
+Dépense : 0.0186 $ (10 appels)

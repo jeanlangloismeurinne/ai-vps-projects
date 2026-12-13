@@ -1,0 +1,51 @@
+NVDA : plancher [('nvda:DataCenterMember', 'Data Center'), ('nvda:EdgeComputingMember', 'Edge Computing')] ; synthèse 42 passages (76501 car.) ; pages produits 6 (91422 car.)
+  [parcours NVDA #1] deepseek-ai/DeepSeek-V4.1-Flash-1017 — 80083 car. envoyés — 0.00137 $ (cumul 0.0014 $)
+  [parcours NVDA #2] deepseek-ai/DeepSeek-V4.1-Flash-1017 — 93440 car. envoyés — 0.00006 $ (cumul 0.0014 $)
+  [parcours NVDA #3] deepseek-ai/DeepSeek-V4.1-Flash-1017 — 80177 car. envoyés — 0.00020 $ (cumul 0.0016 $)
+  [parcours NVDA #4] deepseek-ai/DeepSeek-V4.1-Flash-1017 — 83088 car. envoyés — 0.00023 $ (cumul 0.0019 $)
+  [parcours NVDA #5] deepseek-ai/DeepSeek-V4.1-Flash-1017 — 172773 car. envoyés — 0.00400 $ (cumul 0.0059 $)
+  [parcours NVDA #6] deepseek-ai/DeepSeek-V4.1-Flash-1017 — 172773 car. envoyés — 0.00156 $ (cumul 0.0074 $)
+  [parcours NVDA #7] deepseek-ai/DeepSeek-V4.1-Flash-1017 — 196203 car. envoyés — 0.00208 $ (cumul 0.0095 $)
+  [3b] fusion : 92 entrées lues → 51 produit × marché (51 produits) ; 2 retirées (métier ou sous-marché relevé comme élément)
+  [parcours NVDA #8] deepseek-ai/DeepSeek-V4.1-Flash-1017 — 6476 car. envoyés — 0.00080 $ (cumul 0.0103 $)
+  [3c] classement : 51 entrées → 51 produits ou gammes, 51 produit × marché (0 entrées moins précises fondues) ; anomalies relevées par le code : 0
+  [parcours NVDA #9] deepseek-ai/DeepSeek-V4.1-Flash-1017 — 85072 car. envoyés — 0.00164 $ (cumul 0.0119 $)
+  [parcours NVDA #10] deepseek-ai/DeepSeek-V4.1-Flash-1017 — 79558 car. envoyés — 0.00024 $ (cumul 0.0122 $)
+
+=== CARTE NVDA (v6)
+
+ MÉTIER Data Center [vendu, synthese] — SOUS_MARCHES : La société publie explicitement deux sous-marchés pour le Data Center dans ses documents les plus récents (com — anciens noms ['Compute & Networking', 'Data Center compute', 'Data Center networking']
+   ■ sous-marché publié : Hyperscale
+   ■ sous-marché publié : ACIE
+   ▪ ligne « reste de Data Center » (si les sous-marchés ne couvrent pas tout)
+     · dans_son_metier (41) : Vera Rubin NVL72 × AI training [hyperscale] ; Vera CPU × AI training [hyperscale] ; Blackwell Ultra × AI training [hyperscale] ; Blackwell × AI training [hyperscale] ; Hopper × AI training · China [hyperscale] ; NVLink Fusion × AI training [hyperscale] ; AI Enterprise × AI training [hyperscale] ; NVIDIA vGPU × AI training [hyperscale] ; DSX × AI training [hyperscale] ; Nemotron × AI training [hype
+
+ MÉTIER Edge Computing [vendu, synthese] — BLOC : La société ne publie pas de sous-marchés pour Edge Computing. Les produits (PC, consoles, stations de travail, — anciens noms ['Graphics', 'Gaming', 'Professional Visualization', 'Automotive']
+   ▪ ligne « Edge Computing » (tout ce que ses éléments ne portent pas)
+     · dans_son_metier (10) : RTX Spark × AI inference [consumer] ; DLSS 5 × gaming [consumer] ; DGX Spark × AI inference [consumer] ; Halos × autonomous driving [automotive] ; IGX Thor × industrial AI [industrial] ; GeForce RTX 50 Series × gaming [consumer] ; GeForce NOW × cloud gaming [consumer] ; DRIVE Hyperion × autonomous driving [automotive] ; Jetson Thor × edge AI [embedded] ; IGX Orin × industrial AI [industrial]
+
+ MÉTIER Hugging Face [en_construction, synthese] — BLOC : Hugging Face est une acquisition en cours (P17) et ne constitue pas encore un métier reporté séparément. La so
+   ▪ ligne « Hugging Face » (tout ce que ses éléments ne portent pas)
+
+ Inventaire : 51 entrées (union) ; écarts entre les deux lectures : 14
+   écart : ('bluefield', '')
+   écart : ('drive agx', '')
+   écart : ('dsx exchange', '')
+   écart : ('dsx flex', '')
+   écart : ('dsx maxlps', '')
+   écart : ('dsx sim', '')
+   écart : ('exemplar cloud', '')
+   écart : ('igx orin', '')
+   écart : ('jetson thor', '')
+   écart : ('minerva', '')
+   écart : ('nvidia nvlink fusion', '')
+   écart : ('nvidia omniverse dsx blueprint', '')
+   écart : ('nvidia open agent safety platform', '')
+   écart : ('nvidia vgpu', '')
+ Débat : Faut-il isoler la Chine (y compris Hong Kong) comme sous-marché à part dans Data Center, plutôt que de la laisser fondue dans Hyperscale/ACIE, compte tenu des restrictions à l'export et des revenus Hopper en Chine ? — ['Hopper × AI training · China est cartographié dans Data Center/Hyperscale, mais les revenus Data Center Hopper vers la Chine sont chiffrés séparément (2,4 Md$ au T3 FY27).', 'Les ventes H200 en Chine sont marginales (<1% du revenu Data Center) et soumises à un tarif de 25% non répercutable.', 'La géographie par siège client montre la Chine à 11,05 Md$ au T3 FY27, en baisse par rapport aux périodes précédentes.', 'La prévision en bloc de la Chine dans Hyperscale masque le risque réglementaire et la volatilité des licences.']
+ Débat : Faut-il suivre séparément le revenu incertain de l'accord Hugging Face (acquisition non encore finalisée) plutôt que de le prévoir en bloc dans le métier Hugging Face ? — ["L'acquisition de Hugging Face est annoncée pour 11,9 Md$ plus 1,0 Md$ de rétention, avec clôture attendue au premier semestre 2027 sous conditions réglementaires.", 'Le métier Hugging Face est prévu en bloc, sans détail sur le calendrier de consolidation ni sur le revenu incrémental.', "Le revenu de Hugging Face n'est pas encore dans les comptes ; son intégration et sa contribution future sont incertaines.", "La thèse d'investissement dépend de la capacité à monétiser la plateforme open source et de l'impact sur les modèles ouverts."]
+ Débat : Faut-il isoler les garanties et leases liés au campus SB Energy/OpenAI comme un risque hors métier, plutôt que de les laisser dans le bloc Data Center, alors que l'exposition peut atteindre 105 Md$ et que le revenu associé (150-200 Md$ par génération) est conditionnel ? — ['Les garanties de 105 Md$ pour 4,25 GW au campus PORTS-Pike, avec premier effet en FY2029, sont un engagement hors bilan majeur.', "Chaque génération d'infrastructure pourrait représenter 150-200 Md$ de revenu NVIDIA, mais dépend de la construction et des paiements de lease d'OpenAI.", "Les leases de data centers (102 Md$ d'engagements cloud et lease) ne sont pas encore commencés et peuvent être assignés.", 'La carte prévoit Data Center par sous-marchés sans isoler ce revenu conditionnel et ces garanties, ce qui affecte le profil de risque.']
+ Noms des énumérations de la société non couverts : ['AI solutions and software', 'GeForce GPUs', 'GeForce RTX GPUs', 'Quadro/NVIDIA RTX GPUs', 'SoCs and development services for game consoles']
+ Correction par étape (refus avant → après) : 1 métiers 0→0 ; 2 métier manquant 0→0 ; 3a découpage 1→0 ; 3b inventaire 1 0→0 ; 3b inventaire 2 6→2 ; 3c classement 0→0 ; 4 débats 0→0 ; listes 0→0
+
+Dépense : 0.0122 $ (10 appels)

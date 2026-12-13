@@ -1,0 +1,52 @@
+SpaceX : plancher [('spcx:ConnectivityMember', 'Connectivity'), ('spcx:SIMember', 'SI')] ; synthèse 21 passages (48934 car.) ; pages produits 2 (19285 car.)
+  [parcours SpaceX #1] deepseek-ai/DeepSeek-V4.1-Flash-1017 — 51369 car. envoyés — 0.00013 $ (cumul 0.0001 $)
+  [parcours SpaceX #2] deepseek-ai/DeepSeek-V4.1-Flash-1017 — 21414 car. envoyés — 0.00002 $ (cumul 0.0001 $)
+  [parcours SpaceX #3] deepseek-ai/DeepSeek-V4.1-Flash-1017 — 51597 car. envoyés — 0.00016 $ (cumul 0.0003 $)
+  [parcours SpaceX #4] deepseek-ai/DeepSeek-V4.1-Flash-1017 — 71172 car. envoyés — 0.00037 $ (cumul 0.0007 $)
+  [parcours SpaceX #5] deepseek-ai/DeepSeek-V4.1-Flash-1017 — 71172 car. envoyés — 0.00048 $ (cumul 0.0012 $)
+  [parcours SpaceX #6] deepseek-ai/DeepSeek-V4.1-Flash-1017 — 53454 car. envoyés — 0.00142 $ (cumul 0.0026 $)
+  [parcours SpaceX #7] deepseek-ai/DeepSeek-V4.1-Flash-1017 — 50955 car. envoyés — 0.00012 $ (cumul 0.0027 $)
+
+=== CARTE SpaceX (v2)
+
+ MÉTIER Space [vendu, synthese] — BLOC : La société ne publie pas de sous-marchés pour le segment Space. Les produits (Falcon, Starship) sont des génér
+   ▪ ligne « Space » (tout ce que ses éléments ne portent pas)
+
+ MÉTIER Connectivity [vendu, synthese] — SOUS_MARCHES : La société publie explicitement deux sous-marchés de revenus pour le segment Connectivity dans les derniers co
+   ■ sous-marché publié : broadband and mobile connectivity services provided through Starlink
+   ■ sous-marché publié : sale of the Starlink Kits (inclusive of the terminal)
+   ▪ ligne « reste de Connectivity » (si les sous-marchés ne couvrent pas tout)
+
+ MÉTIER Super Intelligence ("SI") [vendu, synthese] — PRODUITS : Le segment SI regroupe des produits et services distincts (Grok, Cursor, X, infrastructure SI) ayant chacun le — anciens noms ['AI']
+   ▪ ligne « Super Intelligence ("SI") » (tout ce que ses éléments ne portent pas)
+     · dans_son_metier : SI infrastructure solutions × enterprise customers × None
+     · dans_son_metier : Grok × consumer and enterprise customers × None
+     · dans_son_metier : Cursor × consumer and enterprise customers × None
+     · dans_son_metier : X × consumer and enterprise customers × None
+     · dans_son_metier : Grok × None × None
+     · dans_son_metier : SI-enabled products × None × None
+     · dans_son_metier : cloud services × None × None
+     · dans_son_metier : Cursor × None × None
+     · dans_son_metier : X × None × None
+     · dans_son_metier : Grok Bot × None × None
+     · dans_son_metier : Grok-5 × None × None
+     · plateforme : Terafab × None × None
+
+ MÉTIER Starlink Mobile [en_construction, synthese] — BLOC : Starlink Mobile est un métier émergent dont les produits (constellation satellite-to-mobile) ne sont pas décou
+   ▪ ligne « Starlink Mobile » (tout ce que ses éléments ne portent pas)
+
+ Inventaire : 12 entrées (union) ; écarts entre les deux lectures : 1
+   écart : ('grok 5', '')
+ Garde (étape 4) : SI infrastructure solutions × enterprise customers [chiffres_publies] : chiffres publiés : la phrase ne nomme pas l'élément → dans_son_metier
+ Garde (étape 4) : Grok × consumer and enterprise customers [chiffres_publies] : chiffres publiés : la phrase ne nomme pas l'élément → dans_son_metier
+ Garde (étape 4) : Cursor × consumer and enterprise customers [chiffres_publies] : chiffres publiés : la phrase ne nomme pas l'élément → dans_son_metier
+ Garde (étape 4) : X × consumer and enterprise customers [chiffres_publies] : chiffres publiés : la phrase ne nomme pas l'élément → dans_son_metier
+ Garde (étape 4) : cloud services × None [chiffres_publies] : chiffres publiés : la phrase ne nomme pas l'élément → dans_son_metier
+ Garde (étape 4) : Cursor × None [chiffres_publies] : chiffres publiés : la phrase ne nomme pas l'élément → dans_son_metier
+ Débat : Grok doit-il avoir une ligne propre sur chiffres_publies ou rester dans le métier SI ? — ['Grok × consumer and enterprise customers', 'Grok × None']
+ Débat : X doit-il avoir une ligne propre sur chiffres_publies ou rester dans le métier SI ? — ['X × consumer and enterprise customers', 'X × None']
+ Débat : cloud services doit-il avoir une ligne propre sur chiffres_publies ou rester dans le métier SI ? — ['cloud services × None']
+ Noms des énumérations de la société non couverts : aucun
+ Correction par étape (refus avant → après) : 1 métiers 0→0 ; 2 métier manquant 0→0 ; 3a découpage 0→0 ; 3b inventaire 1 0→0 ; 3b inventaire 2 0→0 ; 4 décisions 0→0 ; listes 0→0
+
+Dépense : 0.0027 $ (7 appels)

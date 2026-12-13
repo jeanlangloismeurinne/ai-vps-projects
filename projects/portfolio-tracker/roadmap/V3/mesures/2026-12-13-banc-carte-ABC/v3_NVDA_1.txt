@@ -1,0 +1,96 @@
+NVDA : plancher [('nvda:DataCenterMember', 'Data Center'), ('nvda:EdgeComputingMember', 'Edge Computing')] ; synthèse 42 passages (76501 car.) ; pages produits 6 (91422 car.)
+  [parcours NVDA #1] deepseek-ai/DeepSeek-V4.1-Flash-1017 — 79972 car. envoyés — 0.00011 $ (cumul 0.0001 $)
+  [parcours NVDA #2] deepseek-ai/DeepSeek-V4.1-Flash-1017 — 93347 car. envoyés — 0.00006 $ (cumul 0.0002 $)
+  [parcours NVDA #3] deepseek-ai/DeepSeek-V4.1-Flash-1017 — 80177 car. envoyés — 0.00017 $ (cumul 0.0003 $)
+  [parcours NVDA #4] deepseek-ai/DeepSeek-V4.1-Flash-1017 — 82602 car. envoyés — 0.00019 $ (cumul 0.0005 $)
+  [parcours NVDA #5] deepseek-ai/DeepSeek-V4.1-Flash-1017 — 172589 car. envoyés — 0.00435 $ (cumul 0.0049 $)
+  [parcours NVDA #6] deepseek-ai/DeepSeek-V4.1-Flash-1017 — 194129 car. envoyés — 0.00197 $ (cumul 0.0069 $)
+  [parcours NVDA #7] deepseek-ai/DeepSeek-V4.1-Flash-1017 — 172589 car. envoyés — 0.00108 $ (cumul 0.0079 $)
+  [3b] fusion : 90 entrées lues → 45 produit × marché (45 produits) ; 2 retirées (métier ou sous-marché relevé comme élément)
+  [parcours NVDA #8] deepseek-ai/DeepSeek-V4.1-Flash-1017 — 85414 car. envoyés — 0.00272 $ (cumul 0.0107 $)
+  [parcours NVDA #9] deepseek-ai/DeepSeek-V4.1-Flash-1017 — 79558 car. envoyés — 0.00026 $ (cumul 0.0109 $)
+
+=== CARTE NVDA (v3)
+
+ MÉTIER Data Center [vendu, synthese] — SOUS_MARCHES : La société publie explicitement deux sous-marchés pour le Data Center dans ses documents récents (P33, P35, P4 — anciens noms ['Compute & Networking']
+   ■ sous-marché publié : Hyperscale
+   ■ sous-marché publié : ACIE
+   ▪ ligne « reste de Data Center » (si les sous-marchés ne couvrent pas tout)
+     · dans_son_metier : Vera Rubin NVL72 × None
+     · dans_son_metier : Vera CPU × None
+     · dans_son_metier : Blackwell Ultra × None
+     · dans_son_metier : GB200 NVL72 × None
+     · dans_son_metier : Hopper × China
+     · dans_son_metier : DGX Vera Rubin NVL72 × None
+     · dans_son_metier : HGX × None
+     · dans_son_metier : Groq 3 LPX × None
+     · dans_son_metier : RTX PRO 6000 Blackwell Server Edition × None
+     · dans_son_metier : RTX PRO 4500 Blackwell Server Edition × None
+     · dans_son_metier : MGX × None
+     · dans_son_metier : STX × None
+     · dans_son_metier : Spectrum-X × None
+     · dans_son_metier : Quantum InfiniBand × None
+     · dans_son_metier : BlueField × None
+     · dans_son_metier : ConnectX × None
+     · dans_son_metier : NVLink Fusion × None
+     · dans_son_metier : DOCA × None
+     · dans_son_metier : Sentry × None
+     · dans_son_metier : OpenShell × None
+     · dans_son_metier : Minerva × None
+     · dans_son_metier : DSX × None
+     · dans_son_metier : DGX Cloud × None
+     · dans_son_metier : Nemotron × None
+     · dans_son_metier : Cosmos × None
+     · dans_son_metier : Isaac GR00T × None
+     · dans_son_metier : Omniverse DSX Blueprint × None
+     · dans_son_metier : Groq × None
+
+ MÉTIER Edge Computing [vendu, synthese] — BLOC : La société ne publie pas de sous-marchés pour Edge Computing ; elle le présente comme un marché unique regroup — anciens noms ['Graphics']
+   ▪ ligne « Edge Computing » (tout ce que ses éléments ne portent pas)
+     · dans_son_metier : AI Enterprise × None
+     · dans_son_metier : Alpamayo × None
+     · dans_son_metier : Halos OS × None
+     · dans_son_metier : RTX Spark × None
+     · dans_son_metier : DLSS 5 × None
+     · dans_son_metier : DGX Spark × None
+     · dans_son_metier : IGX Thor × None
+     · dans_son_metier : GeForce RTX 50 Series × None
+     · dans_son_metier : GeForce NOW × None
+     · dans_son_metier : DRIVE Hyperion × None
+     · dans_son_metier : DGX Spark 64GB × None
+     · dans_son_metier : NVIDIA Halos™ SAFE × None
+     · dans_son_metier : IGX Orin × None
+     · dans_son_metier : Isaac × None
+     · dans_son_metier : Metropolis × None
+     · dans_son_metier : Holoscan × None
+     · dans_son_metier : NIM × None
+
+ MÉTIER Hugging Face [en_construction, synthese] — BLOC : Hugging Face est une acquisition en cours (P17) ; la société ne publie pas de sous-marchés ni de produits dist
+   ▪ ligne « Hugging Face » (tout ce que ses éléments ne portent pas)
+
+ Inventaire : 45 entrées (union) ; écarts entre les deux lectures : 14
+   écart : ('blackwell geforce rtx 50 series', '')
+   écart : ('connectx', '')
+   écart : ('dgx spark', '')
+   écart : ('dgx spark 64gb', '')
+   écart : ('drive', '')
+   écart : ('geforce now', '')
+   écart : ('groq', '')
+   écart : ('holoscan', '')
+   écart : ('igx orin', '')
+   écart : ('isaac', '')
+   écart : ('metropolis', '')
+   écart : ('nim', '')
+   écart : ('nvidia halostm safe', '')
+   écart : ('nvidia omniversetm dsx blueprint', '')
+ Garde (étape 4) : Vera Rubin NVL72 [chiffres_publies] : chiffres publiés : la phrase ne nomme pas l'élément → dans_son_metier
+ Garde (étape 4) : Hopper : chiffré dans un métier découpé par sous-marchés → débat
+ Garde (étape 4) : Groq [accord_signe] : métier prévu par sous-marchés : seul un chiffre publié ouvre une ligne → dans_son_metier
+ Débat : Vera Rubin NVL72 doit-il avoir une ligne propre sur chiffres_publies alors que Data Center est prévu par sous-marchés ? — ['Vera Rubin NVL72']
+ Débat : Hopper × China doit-il avoir une ligne propre sur chiffres_publies alors que Data Center est prévu par sous-marchés ? — ['Hopper × China']
+ Débat : Groq doit-il être une ligne propre sur accord_signe alors que Data Center est prévu par sous-marchés ? — ['Groq']
+ Débat : Hopper est chiffré dans « Data Center », déjà découpé par sous-marchés : faut-il le suivre à part ? — ['Hopper']
+ Noms des énumérations de la société non couverts : ['AI solutions and software', 'Automotive', 'Automotive platforms and autonomous and electric vehicle solutions', 'Gaming', 'GeForce GPUs', 'GeForce RTX GPUs', 'Professional Visualization', 'Quadro/NVIDIA RTX GPUs', 'SoCs and development services for game consoles']
+ Correction par étape (refus avant → après) : 1 métiers 0→0 ; 2 métier manquant 0→0 ; 3a découpage 1→0 ; 3b inventaire 1 2→1 ; 3b inventaire 2 0→0 ; 4 décisions 0→0 ; listes 0→0
+
+Dépense : 0.0109 $ (9 appels)

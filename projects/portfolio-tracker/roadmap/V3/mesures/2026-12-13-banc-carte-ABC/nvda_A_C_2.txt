@@ -1,0 +1,86 @@
+  [banc A_C #1] deepseek-ai/DeepSeek-V4.1-Flash-1017 — 58681 car. envoyés — 0.00017 $ (cumul 0.0002 $)
+  [banc A_C #2] deepseek-ai/DeepSeek-V4.1-Flash-1017 — 59650 car. envoyés — 0.00050 $ (cumul 0.0007 $)
+  [banc A_C #3] deepseek-ai/DeepSeek-V4.1-Flash-1017 — 62202 car. envoyés — 0.00024 $ (cumul 0.0009 $)
+=== NVDA variante A_C : statut lue  — 6 lignes — dépense 0.0009 $ (3 appels)
+  gamme (C, rattachée par la forme) : Data Center › Hyperscale › Vera Rubin NVL72
+  gamme (C, rattachée par la forme) : Data Center › Hyperscale › Blackwell Ultra
+  gamme (C, rattachée par la forme) : Data Center › ACIE (AI Clouds, Industrial, and Enterprise) › Vera Rubin NVL72
+  gamme (C, rattachée par la forme) : Data Center › ACIE (AI Clouds, Industrial, and Enterprise) › Blackwell Ultra
+  gamme (C, rattachée par la forme) : Edge Computing › None › NVIDIA RTX Spark™ laptops
+  gamme (C, rattachée par la forme) : Edge Computing › None › NVIDIA DGX Spark 64GB
+  gamme (C, rattachée par la forme) : Edge Computing › None › NVIDIA Alpamayo™ development tools and the NVIDIA Halos™ SAFE framework
+  gamme (C, rattachée par la forme) : Graphics › None › GeForce GPUs
+  gamme (C, rattachée par la forme) : Graphics › None › Quadro/NVIDIA RTX GPUs
+
+=== Carte NVDA — rang 0, le 2026-12-13, statut lue — 43 passages, 40 documents
+    modèle deepseek-ai/DeepSeek-V4.1-Flash-1017 / classement deepseek-ai/DeepSeek-V4.1-Flash-1017 — référentiel 1.12.0
+    dépense : carte 0.0009 $ + relecture 0.0000 $ = 0.0009 $
+    empreinte (banc A_C)
+
+ L1. Data Center × Hyperscale — vendu, non_dit
+     traitement : NON CLASSÉ
+     segments : nvda:DataCenterMember, nvda:ComputeAndNetworkingSegmentMember ; jalons : — / —
+     « Within Data Center, we will report two sub-markets, Hyperscale and ACIE which incorporates AI Clouds, Industrial, and Enterprise. Hyperscale will include revenue from the public clouds and the world's largest consumer internet companies, while ACIE addresses our growth opportunity in diverse AI purp » — annonces_importantes https://www.sec.gov/Archives/edgar/data/1045810/000104581026000051/0001045810-26-000051.txt
+
+ L2. Edge Computing × (marché non écrit) — vendu, non_dit
+     traitement : NON CLASSÉ
+     segments : nvda:EdgeComputingMember, nvda:ComputeAndNetworkingSegmentMember ; jalons : — / —
+     « Edge Computing highlights devices for agentic and physical AI including PCs, game consoles, workstations, AI-RAN base stations, robotics and automotive. » — annonces_importantes https://www.sec.gov/Archives/edgar/data/1045810/000104581026000051/0001045810-26-000051.txt
+
+ L3. Compute & Networking × (marché non écrit) — vendu, non_dit
+     traitement : hors_modele — Segment opérationnel publié (axe secteurs) qui recoupe les lignes Data Center et Edge Computing ; le prévoir séparément créerait un double comptage avec les lignes propres par marché.
+     segments : nvda:ComputeAndNetworkingSegmentMember ; jalons : — / —
+     « Our two operating segments are "Compute & Networking" and "Graphics." » — comptes_intermediaires https://www.sec.gov/Archives/edgar/data/1045810/000104581026000075/nvda-20260726.htm
+
+ L4. Graphics × (marché non écrit) — vendu, non_dit
+     traitement : hors_modele — Segment opérationnel Graphics (axe secteurs) sans marché nommé, recoupant les lignes Edge Computing et Data Center ; pas de prévision propre.
+     segments : nvda:GraphicsSegmentMember ; jalons : — / —
+     « The Graphics segment includes GeForce GPUs for gaming and PCs, and Quadro/NVIDIA RTX GPUs for enterprise workstation graphics. » — comptes_intermediaires https://www.sec.gov/Archives/edgar/data/1045810/000104581026000075/nvda-20260726.htm
+
+ L5. Hugging Face × (marché non écrit) — accord_non_conclu, acquisition
+     traitement : ligne_propre, découpe produit — Acquisition signée non conclue (Hugging Face) apportant une plateforme et communauté open-source qui ne sont portées par aucune autre ligne ; revenus à prévoir séparément.
+     segments : aucun ; jalons : — / —
+     « On September 2, 2026, NVIDIA Corporation ("NVIDIA") entered into a definitive agreement to acquire Hugging Face, Inc. ("Hugging Face"). Hugging Face operates a platform and community for developing, sharing and deploying open-source models, datasets and applications. » — annonces_importantes https://www.sec.gov/Archives/edgar/data/1045810/000104581026000078/0001045810-26-000078.txt
+
+ L6. NVIDIA DSX™ platform × (marché non écrit) — plateforme, interne
+     traitement : hors_modele — Plateforme/playbook destinée aux constructeurs d'infrastructures, sans marché nommé ni revenu identifiable propre ; non prévue ni rattachable à une ligne existante.
+     segments : aucun ; jalons : — / —
+     « Launched the NVIDIA DSXTM platform, providing infrastructure builders a complete playbook to design, build and operate AI factories at scale. » — annonces_importantes https://www.sec.gov/Archives/edgar/data/1045810/000104581026000073/0001045810-26-000073.txt
+
+ Listes de l'émetteur :
+   [couvert] segment_publie : Compute & Networking (secteurs / nvda:ComputeAndNetworkingSegmentMember)
+   [couvert] segment_publie : Graphics (secteurs / nvda:GraphicsSegmentMember)
+   [couvert] segment_publie : Data Center (activites / nvda:DataCenterMember)
+   [couvert] segment_publie : Edge Computing (activites / nvda:EdgeComputingMember)
+   [NON COUVERT] segment_publie : Taiwan (geographie / country:TW)
+   [NON COUVERT] segment_publie : United States (geographie / country:US)
+   [NON COUVERT] segment_publie : China (including Hong Kong) (geographie / nvda:ChinaIncludingHongKongMember)
+   [NON COUVERT] segment_publie : Other countries (geographie / nvda:OtherCountriesMember)
+   [couvert] liste_du_document : Data Center
+   [couvert] liste_du_document : Edge Computing
+   [couvert] liste_du_document : Compute & Networking
+   [couvert] liste_du_document : Graphics
+   [NON COUVERT] liste_du_document : Hyperscale
+   [NON COUVERT] liste_du_document : ACIE
+   [NON COUVERT] liste_du_document : AI Clouds
+   [NON COUVERT] liste_du_document : Industrial
+   [NON COUVERT] liste_du_document : Enterprise
+   [NON COUVERT] liste_du_document : PCs
+   [NON COUVERT] liste_du_document : game consoles
+   [NON COUVERT] liste_du_document : workstations
+   [NON COUVERT] liste_du_document : AI-RAN base stations
+   [NON COUVERT] liste_du_document : robotics
+   [NON COUVERT] liste_du_document : automotive
+   [NON COUVERT] liste_du_document : GeForce GPUs
+   [NON COUVERT] liste_du_document : Quadro/NVIDIA RTX GPUs
+ Débat : Le découpage du Data Center doit-il se faire par sous-marché (Hyperscale vs ACIE) ou par produit (compute vs networking) ? — lignes [('data center', 'hyperscale')] — « Within Data Center, we will report two sub-markets, Hyperscale and ACIE which incorporates AI Clouds, Industrial, and Enterprise. »
+ Débat : L'acquisition de Hugging Face doit-elle être modélisée comme une ligne de revenus propre (plateforme open-source) ou rattachée à la demande de compute Data Center qu'elle stimule ? — lignes [('hugging face', ''), ('data center', 'hyperscale')] — « On September 2, 2026, NVIDIA Corporation ("NVIDIA") entered into a definitive agreement to acquire Hugging Face, Inc. ("Hugging Face"). »
+ Débat : Le segment Edge Computing doit-il être découpé par produit (PC/gaming, workstation, robotique/automobile) ou par client, et comment traiter le recouvrement avec les segments opérationnels Compute & Networking et Graphics ? — lignes [('edge computing', ''), ('compute & networking', ''), ('graphics', '')] — « Edge Computing highlights devices for agentic and physical AI including PCs, game consoles, workstations, AI-RAN base stations, robotics and automotive. »
+ Refus : segment 'nvda:ComputeAndNetworkingSegmentMember' découpé deux fois (client et produit) — classement refusé pour L1, L2 : elles seraient comptées deux fois
+ Signal : BANC A_C : 43 passages, 55130 car. dont 10950 en documents entiers
+ Signal : « Data Center » : marché « ACIE (AI Clouds, Industrial, and Enterprise) » non recopié du passage P16 — retiré
+ Signal : « Data Center » sans marché : fondu dans « Data Center » × « Hyperscale » (le même élément, relevé aussi avec son marché)
+ Signal : « Hugging Face » : rattaché à aucun segment publié
+ Signal : « NVIDIA DSX™ platform » : rattaché à aucun segment publié
+ Signal : « Data Center » × « Hyperscale » : non classée
+ Signal : « Edge Computing » : non classée

@@ -1,0 +1,52 @@
+RVMD : plancher [('us-gaap:ProductMember', 'Product revenue, net')] ; synthèse 42 passages (89436 car.) ; pages produits 2 (298 car.)
+  [parcours RVMD #1] deepseek-ai/DeepSeek-V4.1-Flash-1017 — 92994 car. envoyés — 0.00008 $ (cumul 0.0001 $)
+  [parcours RVMD #2] deepseek-ai/DeepSeek-V4.1-Flash-1017 — 1462 car. envoyés — 0.00001 $ (cumul 0.0001 $)
+  [parcours RVMD #3] deepseek-ai/DeepSeek-V4.1-Flash-1017 — 93063 car. envoyés — 0.00010 $ (cumul 0.0002 $)
+  [parcours RVMD #4] deepseek-ai/DeepSeek-V4.1-Flash-1017 — 94247 car. envoyés — 0.00292 $ (cumul 0.0031 $)
+  [parcours RVMD #5] deepseek-ai/DeepSeek-V4.1-Flash-1017 — 115443 car. envoyés — 0.00199 $ (cumul 0.0051 $)
+  [parcours RVMD #6] deepseek-ai/DeepSeek-V4.1-Flash-1017 — 94247 car. envoyés — 0.00100 $ (cumul 0.0061 $)
+  [parcours RVMD #7] deepseek-ai/DeepSeek-V4.1-Flash-1017 — 108355 car. envoyés — 0.00131 $ (cumul 0.0074 $)
+  [3b] fusion : 72 entrées lues → 44 produit × marché (8 produits) ; 0 retirées (métier ou sous-marché relevé comme élément)
+  [parcours RVMD #8] deepseek-ai/DeepSeek-V4.1-Flash-1017 — 7922 car. envoyés — 0.00077 $ (cumul 0.0082 $)
+  [3c] classement : 44 entrées → 8 produits ou gammes, 25 produit × marché (1 entrées moins précises fondues) ; anomalies relevées par le code : 0
+  [parcours RVMD #9] deepseek-ai/DeepSeek-V4.1-Flash-1017 — 95130 car. envoyés — 0.00169 $ (cumul 0.0099 $)
+  [parcours RVMD #10] deepseek-ai/DeepSeek-V4.1-Flash-1017 — 92469 car. envoyés — 0.00023 $ (cumul 0.0101 $)
+
+=== CARTE RVMD (v6b)
+
+ MÉTIER RAS(ON) Inhibitors [vendu, synthese] — PRODUITS : Le portefeuille RAS(ON) Inhibitors comprend plusieurs produits et candidats distincts, chacun ciblant des muta
+   ▪ ligne « RAS(ON) Inhibitors » (tout ce que ses éléments ne portent pas)
+   ■ daraxonrasib × PDAC · 2L+ [RAS mutant] — vendu (6 entrées) — autres noms ['RASONQUE']
+   ■ daraxonrasib × PDAC · 1L [RAS mutant] — en développement avancé (Phase 3) (5 entrées) — autres noms ['RASONQUE']
+   ■ daraxonrasib × PDAC · adjuvant [resectable] — en développement avancé (Phase 3) (1 entrées) — autres noms ['RASONQUE']
+   ■ daraxonrasib × NSCLC · 2L+ [RAS G12 / RAS mutant] — en développement avancé (Phase 3) (2 entrées) — autres noms ['RASONQUE']
+   ■ zoldonrasib × CRC · 1L [KRAS G12D] — en développement avancé (Phase 3) (2 entrées)
+   ■ zoldonrasib × PDAC · 1L — en développement avancé (Phase 3) (2 entrées)
+   ■ zoldonrasib × NSCLC · 1L [KRAS G12D] — en développement avancé (Phase 3) (1 entrées)
+     · plateforme (17) : RMC-5127 ; RM-055 ; RMC-0708 ; RMC-8839 ; tri-complex technology platform ; daraxonrasib × NSCLC · 1L ; daraxonrasib × CRC · 2L+ [KRAS G12C] ; daraxonrasib × PDAC/NSCLC [MTAP-deleted, RAS mutant] ; daraxonrasib × solid tumors ; zoldonrasib × NSCLC · 2L+ [KRAS G12D] ; zoldonrasib × PDAC/NSCLC [MTAP-deleted, RAS mutant] ; zoldonrasib × solid tumors ; elironrasib × NSCLC · 2L+ [KRAS G12C / RAS G12C] 
+     · fondu (1) : daraxonrasib
+
+ Inventaire : 44 entrées (union) ; écarts entre les deux lectures : 16
+   écart : ('daraxonrasib', '1l metastatic ras mutant pdac')
+   écart : ('daraxonrasib', '1l pdac')
+   écart : ('daraxonrasib', '2l metastatic ras mutant pdac')
+   écart : ('daraxonrasib', '2l pdac')
+   écart : ('daraxonrasib', 'adult patients with metastatic pancreatic adenocarcinoma who have received at least one prior systemic therapy')
+   écart : ('daraxonrasib', 'adults with metastatic pancreatic adenocarcinoma who have received at least one prior systemic therapy')
+   écart : ('daraxonrasib', 'mtap deleted ras mutant pdac or nsclc')
+   écart : ('daraxonrasib', 'multiple solid tumor settings')
+   écart : ('daraxonrasib', 'pdac')
+   écart : ('elironrasib', 'late line crc who were previously treated with a kras off g12c inhibitor')
+   écart : ('elironrasib', 'multiple solid tumor settings')
+   écart : ('elironrasib', 'non small cell lung cancer nsclc')
+   écart : ('elironrasib', 'nsclc')
+   écart : ('rmc 9805', '1l pdac')
+   écart : ('rmc 9805', 'mtap deleted ras mutant pdac or nsclc')
+   écart : ('rmc 9805', 'multiple solid tumor settings')
+ Débat : Le revenu de RASONQUE doit-il être suivi séparément par indication (PDAC 2L+ vs autres) et par géographie (US vs Europe/Japan), plutôt que comme un seul produit ? — ["RASONQUE n'est approuvé qu'aux États-Unis pour le PDAC métastatique après au moins une ligne ; l'Europe et le Japon ne sont pas encore approuvés.", "Le chiffre d'affaires du T3 2026 (197,6 M$) reflète environ cinq semaines de ventes et inclut des dynamiques de lancement non récurrentes (transition EAP, stock initial).", 'La recommandation positive du CHMP ouvre une possible approbation européenne, mais le calendrier et les prix/remboursements varieront par pays.']
+ Débat : Les revenus potentiels des combinaisons (notamment avec pumitamig de BMS) doivent-ils être modélisés dans les lignes propres de daraxonrasib/zoldonrasib/elironrasib, ou comme des options séparées dont le revenu est incertain ? — ["L'accord avec BMS prévoit quatre cohortes, dont deux sponsorisées par BMS (RASONQUE+pumitamig en 1L PDAC et NSCLC) et deux par la société (zoldonrasib+pumitamig en CRC, elironrasib+pumitamig en NSCLC).", "La plupart des collaborations cliniques actuelles portent sur des essais de Phase 1 et peuvent ne pas s'étendre aux études d'enregistrement ou à la commercialisation.", 'Un collaborateur peut décider de ne pas poursuivre une combinaison, ce qui obligerait la société à trouver un autre partenaire ou à assumer les coûts.']
+ Débat : Le programme zoldonrasib en CRC 1L (KRAS G12D) doit-il être modélisé comme une ligne propre à part entière, alors que l'essai RASonate 312 est financé et conduit par BeOne Medicines ? — ["L'essai RASonate 312 est un essai de Phase 3 d'enregistrement randomisé comparant zoldonrasib + cetuximab + FOLFOX/FOLFIRI au standard de soins dans le CRC RAS G12D non traité.", "BeOne Medicines finance et conduit cet essai mondial pour le compte de la société dans le cadre de l'accord de collaboration existant.", "Les premiers résultats et le design de l'essai sont attendus au premier semestre 2027."]
+ Noms des énumérations de la société non couverts : ['RMC-6291', 'RMC-9805']
+ Correction par étape (refus avant → après) : 1 métiers 0→0 ; 2 métier manquant 0→0 ; 3a découpage 0→0 ; 3b inventaire 1 4→0 ; 3b inventaire 2 3→0 ; 3c classement 0→0 ; 4 débats 0→0 ; listes 0→0
+
+Dépense : 0.0101 $ (10 appels)

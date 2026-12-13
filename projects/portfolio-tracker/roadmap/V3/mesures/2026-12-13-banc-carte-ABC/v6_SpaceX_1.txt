@@ -1,0 +1,47 @@
+SpaceX : plancher [('spcx:ConnectivityMember', 'Connectivity'), ('spcx:SIMember', 'SI')] ; synthèse 21 passages (48934 car.) ; pages produits 2 (19285 car.)
+  [parcours SpaceX #1] deepseek-ai/DeepSeek-V4.1-Flash-1017 — 51480 car. envoyés — 0.00092 $ (cumul 0.0009 $)
+  [parcours SpaceX #2] deepseek-ai/DeepSeek-V4.1-Flash-1017 — 53425 car. envoyés — 0.00016 $ (cumul 0.0011 $)
+  [parcours SpaceX #3] deepseek-ai/DeepSeek-V4.1-Flash-1017 — 21391 car. envoyés — 0.00044 $ (cumul 0.0015 $)
+  [parcours SpaceX #4] deepseek-ai/DeepSeek-V4.1-Flash-1017 — 51574 car. envoyés — 0.00097 $ (cumul 0.0025 $)
+  [parcours SpaceX #5] deepseek-ai/DeepSeek-V4.1-Flash-1017 — 71769 car. envoyés — 0.00147 $ (cumul 0.0040 $)
+  [parcours SpaceX #6] deepseek-ai/DeepSeek-V4.1-Flash-1017 — 71769 car. envoyés — 0.00026 $ (cumul 0.0042 $)
+  [parcours SpaceX #7] deepseek-ai/DeepSeek-V4.1-Flash-1017 — 75042 car. envoyés — 0.00034 $ (cumul 0.0045 $)
+  [3b] fusion : 21 entrées lues → 12 produit × marché (12 produits) ; 0 retirées (métier ou sous-marché relevé comme élément)
+  [parcours SpaceX #8] deepseek-ai/DeepSeek-V4.1-Flash-1017 — 2491 car. envoyés — 0.00019 $ (cumul 0.0047 $)
+  [3c] classement : 12 entrées → 7 produits ou gammes, 7 produit × marché (0 entrées moins précises fondues) ; anomalies relevées par le code : 0
+  [parcours SpaceX #9] deepseek-ai/DeepSeek-V4.1-Flash-1017 — 51709 car. envoyés — 0.00099 $ (cumul 0.0057 $)
+  [parcours SpaceX #10] deepseek-ai/DeepSeek-V4.1-Flash-1017 — 50955 car. envoyés — 0.00012 $ (cumul 0.0058 $)
+
+=== CARTE SpaceX (v6)
+
+ MÉTIER Space [vendu, synthese] — BLOC : Le segment Space regroupe la conception, la fabrication et le lancement de fusées réutilisables (Falcon, Stars
+   ▪ ligne « Space » (tout ce que ses éléments ne portent pas)
+
+ MÉTIER Connectivity [vendu, synthese] — SOUS_MARCHES : La société publie explicitement deux sous-marchés de revenus pour le segment Connectivity : les services de co
+   ■ sous-marché publié : broadband and mobile connectivity services provided through Starlink
+   ■ sous-marché publié : sale of the Starlink Kits (inclusive of the terminal)
+   ▪ ligne « reste de Connectivity » (si les sous-marchés ne couvrent pas tout)
+
+ MÉTIER SI [vendu, synthese] — PRODUITS : Le segment SI comprend des produits et services distincts (Grok, Cursor, X, infrastructure SI) qui ont chacun  — anciens noms ['AI']
+   ▪ ligne « SI » (tout ce que ses éléments ne portent pas)
+   ■ X × social media — vendu (1 entrées)
+   ■ SI infrastructure solutions × cloud services [enterprise] — vendu (1 entrées)
+   ■ Grok × AI assistant — vendu (3 entrées) — autres noms ['Grok Bot', 'Grok-5']
+   ■ Cursor × AI coding assistant — vendu (2 entrées) — autres noms ['Cursor Merger']
+   ■ Spectrum Licenses × spectrum — accord signé non conclu (3 entrées) — autres noms ['800 MHz spectrum', 'nationwide low-band spectrum license portfolio']
+     · plateforme (2) : Terafab ; COLOSSUS II
+
+ MÉTIER Starlink Mobile [en_construction, synthese] — BLOC : Starlink Mobile est un service de connectivité par satellite mobile dédié, sans sous-marchés publiés par la so
+   ▪ ligne « Starlink Mobile » (tout ce que ses éléments ne portent pas)
+
+ Inventaire : 12 entrées (union) ; écarts entre les deux lectures : 3
+   écart : ('800 mhz spectrum', '')
+   écart : ('cursor merger', '')
+   écart : ('nationwide low band spectrum license portfolio', '')
+ Débat : Le revenu de Cursor (acquis en août 2026) doit-il être suivi comme une ligne propre dans SI plutôt que fondu dans le bloc SI, compte tenu de son poids déjà significatif et de son intégration récente ? — ['Carte : [SI] Cursor × AI coding assistant : ligne_propre (vendu)', 'P12 : 608 M$ de revenu Cursor sur le trimestre, inclus dans SI', 'P7 : acquisition finalisée le 14 août 2026, valeur implicite 60 Md$', "P4 : Cursor présenté comme extension de la stratégie d'intégration verticale"]
+ Débat : Le revenu de la licence de spectre EchoStar (AWS-4/H-Block + AWS-3) doit-il être isolé dans Starlink Mobile plutôt que prévu en bloc, sachant que la transaction est signée mais non conclue et que le calendrier de reconnaissance reste incertain ? — ['Carte : [SI] Spectrum Licenses × spectrum : ligne_propre (accord signé non conclu)', 'P5 : transfert en deux étapes, Spectrum Acquisition Closing non encore réalisé', "P15 : contrepartie totale ~19,6 Md$ (11,1 Md$ en actions + jusqu'à 8,5 Md$ de dette)", "P10 : intention d'utiliser cash ou financement alternatif à la clôture"]
+ Débat : Le segment Space doit-il rester prévu en bloc alors que Starship (premier vol orbital réussi, première mission revenue-generating) devient un moteur de revenu distinct des lancements Falcon, avec un profil de marge et de cadence très différent ? — ['Carte : Space : GAMMES (prévu en bloc)', 'P16 : Starship Flight 14, premier vol orbital, 26 satellites Starlink V3 livrés', 'P17 : première mission Starship génératrice de revenu', 'P21 : Starship présenté comme le key enabler de la stratégie de croissance long terme']
+ Noms des énumérations de la société non couverts : ['Super Intelligence']
+ Correction par étape (refus avant → après) : 1 métiers 1→0 ; 2 métier manquant 0→0 ; 3a découpage 0→0 ; 3b inventaire 1 0→0 ; 3b inventaire 2 1→0 ; 3c classement 0→0 ; 4 débats 0→0 ; listes 0→0
+
+Dépense : 0.0058 $ (10 appels)

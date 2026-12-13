@@ -1,0 +1,264 @@
+Métiers fournis par le code : [('nvda:DataCenterMember', 'Data Center'), ('nvda:EdgeComputingMember', 'Edge Computing')]
+  [banc nouvelle #1] deepseek-ai/DeepSeek-V4.1-Flash-1017 — 80029 car. envoyés — 0.00120 $ (cumul 0.0012 $)
+  [banc nouvelle #2] deepseek-ai/DeepSeek-V4.1-Flash-1017 — 81904 car. envoyés — 0.00241 $ (cumul 0.0036 $)
+  [banc nouvelle #3] deepseek-ai/DeepSeek-V4.1-Flash-1017 — 97225 car. envoyés — 0.00130 $ (cumul 0.0049 $)
+  [banc nouvelle #4] deepseek-ai/DeepSeek-V4.1-Flash-1017 — 89800 car. envoyés — 0.00193 $ (cumul 0.0068 $)
+=== NVDA nouvelle : statut lue  — 23 lignes — relevé + classement 0.0068 $ (4 appels)
+Correction : 3 nœud(s) refusé(s) avant, 0 après (1 tour)
+
+--- arbre rendu par le modèle (■ = ligne propre selon le modèle)
+ [nvda:DataCenterMember] ligne_propre=False — Toutes les ventes Data Center sont couvertes par les sous-marchés Hyperscale et ACIE, donc pas de ligne propre au niveau du métier.
+    ■ Hyperscale × public clouds and the world’s largest consumer internet companies (vendu) — Sous-marché publié avec ses propres revenus et drivers, nécessitant une prévision de ventes distincte.
+    ■ ACIE × diverse AI purpose-built data centers and AI factories across industries and countries (vendu) — Sous-marché publié avec ses propres revenus et drivers, nécessitant une prévision de ventes distincte.
+    · Vera Rubin × None (vendu) — Génération de produit vendue dans le marché Data Center, prévue à l'intérieur de son parent sans ligne propre.
+    · Blackwell × None (vendu) — Génération de produit vendue dans le marché Data Center, prévue à l'intérieur de son parent sans ligne propre.
+    · Blackwell Ultra × None (vendu) — Variante de produit vendue dans le marché Data Center, prévue à l'intérieur de son parent sans ligne propre.
+    · standalone Vera CPUs × None (vendu) — Produit vendu dans le marché Data Center, prévu à l'intérieur de son parent sans ligne propre.
+    ■ Data Center Hopper products × China (vendu) — Produit visant un marché géographique spécifique (Chine) non nommé par le métier Data Center, nécessitant une prévision 
+    ■ H200 × China (vendu) — Produit visant un marché géographique spécifique (Chine) non nommé par le métier Data Center, nécessitant une prévision 
+    ■ H20 × China (vendu) — Produit visant un marché géographique spécifique (Chine) non nommé par le métier Data Center, nécessitant une prévision 
+    · NVIDIA AI Enterprise × None (vendu) — Logiciel vendu dans le marché Data Center, prévu à l'intérieur de son parent sans ligne propre.
+    · NVIDIA vGPU software × None (vendu) — Logiciel vendu dans le marché Data Center, prévu à l'intérieur de son parent sans ligne propre.
+    · NVIDIA NVLink Fusion × None (vendu) — Interconnexion vendue dans le marché Data Center, prévue à l'intérieur de son parent sans ligne propre.
+    · NVIDIA DSX × None (vendu) — Plateforme vendue dans le marché Data Center, prévue à l'intérieur de son parent sans ligne propre.
+    · NVIDIA Vera BlueField™-4 STX × None (vendu) — Produit vendu dans le marché Data Center, prévu à l'intérieur de son parent sans ligne propre.
+    · NVIDIA Open Agent Safety Platform × None (vendu) — Plateforme vendue dans le marché Data Center, prévue à l'intérieur de son parent sans ligne propre.
+    · NVIDIA OpenShell Reference Architecture × None (vendu) — Architecture de référence vendue dans le marché Data Center, prévue à l'intérieur de son parent sans ligne propre.
+ [nvda:EdgeComputingMember] ligne_propre=False — Toutes les ventes Edge Computing sont couvertes par les éléments listés, donc pas de ligne propre au niveau du métier.
+    ■ NVIDIA RTX Spark × Windows PCs (vendu) — Produit visant le marché des PC Windows, non nommé explicitement par le métier Edge Computing, nécessitant une prévision
+    · GeForce RTX 50 Series GPUs × None (vendu) — Génération de GPU vendue dans le marché Edge Computing, prévue à l'intérieur de son parent sans ligne propre.
+    · GeForce NOW × None (vendu) — Service de cloud gaming vendu dans le marché Edge Computing, prévu à l'intérieur de son parent sans ligne propre.
+    · NVIDIA DGX Spark 64GB × None (vendu) — Modèle de produit vendu dans le marché Edge Computing, prévu à l'intérieur de son parent sans ligne propre.
+    ■ NVIDIA Alpamayo™ × autonomous-driving systems (en_developpement) — Outil de développement visant le marché des systèmes de conduite autonome, non nommé explicitement par le métier Edge Co
+    ■ NVIDIA Halos™ SAFE framework × autonomous-driving systems (en_developpement) — Framework visant le marché des systèmes de conduite autonome, non nommé explicitement par le métier Edge Computing, néce
+ [hors_metiers] ligne_propre=True — Acquisition signée non conclue, hors des métiers Data Center et Edge Computing, nécessitant une ligne propre.
+    ■ Hugging Face × None (accord_non_conclu) — Acquisition non conclue, plateforme communautaire, hors métiers, nécessitant une ligne propre.
+
+=== Carte NVDA — rang 0, le 2026-12-13, statut lue — 42 passages, 40 documents
+    modèle deepseek-ai/DeepSeek-V4.1-Flash-1017 / classement deepseek-ai/DeepSeek-V4.1-Flash-1017 — référentiel 1.12.0
+    dépense : carte 0.0068 $ + relecture 0.0000 $ = 0.0068 $
+    empreinte (banc nouvelle)
+
+ L1. Hyperscale × public clouds and the world’s largest consumer internet companies — vendu, interne
+     traitement : NON CLASSÉ
+     segments : nvda:DataCenterMember ; jalons : — / —
+     « Hyperscale will include revenue from the public clouds and the world's largest consumer internet companies, while ACIE addresses our growth opportunity in diverse AI purpose-built data centers and AI factories across industries and countries. » — annonces_importantes https://www.sec.gov/Archives/edgar/data/1045810/000104581026000051/0001045810-26-000051.txt
+
+ L2. ACIE × diverse AI purpose-built data centers and AI factories across industries and countries — vendu, interne
+     traitement : NON CLASSÉ
+     segments : nvda:DataCenterMember ; jalons : — / —
+     « Hyperscale will include revenue from the public clouds and the world's largest consumer internet companies, while ACIE addresses our growth opportunity in diverse AI purpose-built data centers and AI factories across industries and countries. » — annonces_importantes https://www.sec.gov/Archives/edgar/data/1045810/000104581026000051/0001045810-26-000051.txt
+
+ L3. Vera Rubin × (marché non écrit) — vendu, interne, stade « production shipments »
+     traitement : NON CLASSÉ
+     segments : nvda:DataCenterMember ; jalons : — / —
+     « Ramped production and began shipping NVIDIA Vera Rubin NVL72 - the fastest product ramp in the company's history - with racks running at partners including CoreWeave, Google Cloud, Microsoft Azure, Oracle Cloud Infrastructure and Nebius, and coming online soon at SpaceXSI. » — annonces_importantes https://www.sec.gov/Archives/edgar/data/1045810/000104581026000088/0001045810-26-000088.txt
+
+ L4. Blackwell × (marché non écrit) — vendu, interne
+     traitement : NON CLASSÉ
+     segments : nvda:DataCenterMember ; jalons : — / —
+     « Sustained strength for Blackwell, with Rubin off to an extraordinary start - the fastest product ramp in NVIDIA's history » — presentation_aux_investisseurs https://s201.q4cdn.com/141608511/files/doc_financials/2027/Q327/NVDA-F3Q27-Quarterly-Presentation.pdf
+
+ L5. Blackwell Ultra × (marché non écrit) — vendu, interne
+     traitement : NON CLASSÉ
+     segments : nvda:DataCenterMember ; jalons : — / —
+     « Our Hyperscale and AI Clouds, Industrial, & Enterprise platforms both grew substantially, driven by the introduction of our Rubin infrastructure, our fastest architecture ramp ever, standalone Vera CPUs and the continued growth of Blackwell Ultra. » — annonces_importantes https://www.sec.gov/Archives/edgar/data/1045810/000104581026000088/0001045810-26-000088.txt
+
+ L6. standalone Vera CPUs × (marché non écrit) — vendu, interne
+     traitement : NON CLASSÉ
+     segments : nvda:DataCenterMember ; jalons : — / —
+     « Our Hyperscale and AI Clouds, Industrial, & Enterprise platforms both grew substantially, driven by the introduction of our Rubin infrastructure, our fastest architecture ramp ever, standalone Vera CPUs and the continued growth of Blackwell Ultra. » — annonces_importantes https://www.sec.gov/Archives/edgar/data/1045810/000104581026000088/0001045810-26-000088.txt
+
+ L7. Data Center Hopper products × China — vendu, interne
+     traitement : NON CLASSÉ
+     segments : nvda:DataCenterMember ; jalons : — / —
+     « Shipments of Data Center Hopper products to China during the quarter were $2.4 billion. » — annonces_importantes https://www.sec.gov/Archives/edgar/data/1045810/000104581026000088/0001045810-26-000088.txt
+
+ L8. H200 × China — vendu, interne
+     traitement : NON CLASSÉ
+     segments : nvda:DataCenterMember ; jalons : — / —
+     « The U.S. government, or USG, granted licenses that would allow us to ship small amounts of H200 products to specific China-based customers, but such sales were restricted by the PRC government, and we have been unable to sell all the products for which we have licenses. » — comptes_intermediaires https://www.sec.gov/Archives/edgar/data/1045810/000104581026000075/nvda-20260726.htm
+
+ L9. H20 × China — vendu, interne
+     traitement : NON CLASSÉ
+     segments : nvda:DataCenterMember ; jalons : — / —
+     « Beginning in August 2025, the USG granted licenses that would have allowed us to ship certain H20 products to certain China-based customers, but such sales were restricted by the PRC government, and we were unable to sell our H20 inventory. » — comptes_intermediaires https://www.sec.gov/Archives/edgar/data/1045810/000104581026000075/nvda-20260726.htm
+
+ L10. NVIDIA AI Enterprise × (marché non écrit) — vendu, interne
+     traitement : NON CLASSÉ
+     segments : nvda:DataCenterMember ; jalons : — / —
+     « In addition to software delivered to customers as an integral part of our data center computing and networking platform, we offer paid licenses to NVIDIA AI Enterprise, a comprehensive suite of enterprise-grade AI software and NVIDIA vGPU software for graphics-rich virtual desktops and workstations. » — derniers_comptes_annuels https://www.sec.gov/Archives/edgar/data/1045810/000104581026000021/nvda-20260125.htm
+
+ L11. NVIDIA vGPU software × (marché non écrit) — vendu, interne
+     traitement : NON CLASSÉ
+     segments : nvda:DataCenterMember ; jalons : — / —
+     « In addition to software delivered to customers as an integral part of our data center computing and networking platform, we offer paid licenses to NVIDIA AI Enterprise, a comprehensive suite of enterprise-grade AI software and NVIDIA vGPU software for graphics-rich virtual desktops and workstations. » — derniers_comptes_annuels https://www.sec.gov/Archives/edgar/data/1045810/000104581026000021/nvda-20260125.htm
+
+ L12. NVIDIA NVLink Fusion × (marché non écrit) — vendu, interne
+     traitement : NON CLASSÉ
+     segments : nvda:DataCenterMember ; jalons : — / —
+     « In fiscal year 2026, we introduced NVIDIA NVLink Fusion to enable hyperscalers and custom ASIC designers to integrate custom CPUs and XPUs with our platform. » — derniers_comptes_annuels https://www.sec.gov/Archives/edgar/data/1045810/000104581026000021/nvda-20260125.htm
+
+ L13. NVIDIA DSX × (marché non écrit) — vendu, interne
+     traitement : NON CLASSÉ
+     segments : nvda:DataCenterMember ; jalons : — / —
+     « Launched the NVIDIA DSXTM platform, providing infrastructure builders a complete playbook to design, build and operate AI factories at scale. » — annonces_importantes https://www.sec.gov/Archives/edgar/data/1045810/000104581026000073/0001045810-26-000073.txt
+
+ L14. NVIDIA Vera BlueField™-4 STX × (marché non écrit) — vendu, interne
+     traitement : NON CLASSÉ
+     segments : nvda:DataCenterMember ; jalons : — / —
+     « Introduced new security innovations for NVIDIA Vera BlueFieldTM-4 STX, delivering agentic AI storage processing with in-silicon security for AI factories. » — annonces_importantes https://www.sec.gov/Archives/edgar/data/1045810/000104581026000073/0001045810-26-000073.txt
+
+ L15. NVIDIA Open Agent Safety Platform × (marché non écrit) — vendu, interne
+     traitement : NON CLASSÉ
+     segments : nvda:DataCenterMember ; jalons : — / —
+     « Launched NVIDIA Open Agent Safety Platform and introduced the NVIDIA OpenShell Reference Architecture, combining open source OpenShell software, Vera Rubin for model inference, Vera CPUs for agent execution and BlueField®-4 DPUs running NVIDIA Sentry to independently monitor agent behavior and enfor » — annonces_importantes https://www.sec.gov/Archives/edgar/data/1045810/000104581026000088/0001045810-26-000088.txt
+
+ L16. NVIDIA OpenShell Reference Architecture × (marché non écrit) — vendu, interne
+     traitement : NON CLASSÉ
+     segments : nvda:DataCenterMember ; jalons : — / —
+     « Launched NVIDIA Open Agent Safety Platform and introduced the NVIDIA OpenShell Reference Architecture, combining open source OpenShell software, Vera Rubin for model inference, Vera CPUs for agent execution and BlueField®-4 DPUs running NVIDIA Sentry to independently monitor agent behavior and enfor » — annonces_importantes https://www.sec.gov/Archives/edgar/data/1045810/000104581026000088/0001045810-26-000088.txt
+
+ L17. NVIDIA RTX Spark × Windows PCs — vendu, interne
+     traitement : ligne_propre, découpe produit — Produit Edge Computing vendu sur le marché Windows PCs, marché nouveau à estimer séparément avec ses propres données.
+     segments : nvda:EdgeComputingMember ; jalons : — / —
+     « Reinvented Windows PCs with NVIDIA RTX SparkTM laptops, now shipping from ASUS, Dell, HP, Lenovo, Microsoft Surface and MSI. » — annonces_importantes https://www.sec.gov/Archives/edgar/data/1045810/000104581026000088/0001045810-26-000088.txt
+
+ L18. GeForce RTX 50 Series GPUs × (marché non écrit) — vendu, interne
+     traitement : rattachee → ('nvidia rtx spark', 'windows pcs') — GPU GeForce vendu sans marché propre nommé, rattaché à la ligne produit Edge Computing qu'il renforce.
+     segments : nvda:EdgeComputingMember ; jalons : — / —
+     « Launched NVIDIA DLSS 5 in NBA 2K27 and Hogwarts Legacy, bringing AI-powered, photorealistic lighting and materials to GeForce RTX 50 Series GPUs, GeForce NOW and RTX Spark, and coming soon to Where Winds Meet. » — annonces_importantes https://www.sec.gov/Archives/edgar/data/1045810/000104581026000088/0001045810-26-000088.txt
+
+ L19. GeForce NOW × (marché non écrit) — vendu, interne
+     traitement : rattachee → ('nvidia rtx spark', 'windows pcs') — Service cloud gaming vendu sans marché propre nommé, rattaché à la ligne produit Edge Computing qu'il renforce.
+     segments : nvda:EdgeComputingMember ; jalons : — / —
+     « Launched NVIDIA DLSS 5 in NBA 2K27 and Hogwarts Legacy, bringing AI-powered, photorealistic lighting and materials to GeForce RTX 50 Series GPUs, GeForce NOW and RTX Spark, and coming soon to Where Winds Meet. » — annonces_importantes https://www.sec.gov/Archives/edgar/data/1045810/000104581026000088/0001045810-26-000088.txt
+
+ L20. NVIDIA DGX Spark 64GB × (marché non écrit) — vendu, interne
+     traitement : rattachee → ('nvidia rtx spark', 'windows pcs') — Station de travail locale vendue sans marché propre nommé, rattachée à la ligne produit Edge Computing qu'elle renforce.
+     segments : nvda:EdgeComputingMember ; jalons : — / —
+     « Expanded the NVIDIA local AI lineup with a new NVIDIA DGX Spark 64GB model, bringing near-frontier AI capabilities to desktops at a more accessible price point, and accelerated leading AI models from NVIDIA Nemotron, Black Forest Labs, Liquid AI and Qwen for running AI agents locally, with expanded  » — annonces_importantes https://www.sec.gov/Archives/edgar/data/1045810/000104581026000088/0001045810-26-000088.txt
+
+ L21. NVIDIA Alpamayo™ × autonomous-driving systems — en_developpement, interne
+     traitement : ligne_propre, découpe produit — Outil de développement pour systèmes autonomes en développement, avec un marché nommé (autonomous-driving systems) chiffrable, donc ligne propre par indication.
+     segments : nvda:EdgeComputingMember ; jalons : — / —
+     « Introduced new NVIDIA AlpamayoTM development tools and the NVIDIA HalosTM SAFE framework to help developers build and evaluate autonomous-driving systems. » — annonces_importantes https://www.sec.gov/Archives/edgar/data/1045810/000104581026000088/0001045810-26-000088.txt
+
+ L22. NVIDIA Halos™ SAFE framework × autonomous-driving systems — en_developpement, interne
+     traitement : rattachee → ('nvidia alpamayotm', 'autonomous driving systems') — Cadre de sécurité pour systèmes autonomes en développement, sans marché chiffrable propre, rattaché à la plateforme de recherche/indication qu'il renforce.
+     segments : nvda:EdgeComputingMember ; jalons : — / —
+     « Introduced new NVIDIA AlpamayoTM development tools and the NVIDIA HalosTM SAFE framework to help developers build and evaluate autonomous-driving systems. » — annonces_importantes https://www.sec.gov/Archives/edgar/data/1045810/000104581026000088/0001045810-26-000088.txt
+
+ L23. Hugging Face × (marché non écrit) — accord_non_conclu, acquisition
+     traitement : ligne_propre, découpe produit — Acquisition signée non conclue apportant une plateforme et communauté open-source que les autres lignes ne portent pas, donc ligne propre.
+     segments : aucun ; jalons : — / —
+     « Hugging Face operates a platform and community for developing, sharing and deploying open-source models, datasets and applications. » — annonces_importantes https://www.sec.gov/Archives/edgar/data/1045810/000104581026000078/0001045810-26-000078.txt
+
+ Listes de l'émetteur :
+   [NON COUVERT] segment_publie : Compute & Networking (secteurs / nvda:ComputeAndNetworkingSegmentMember)
+   [NON COUVERT] segment_publie : Graphics (secteurs / nvda:GraphicsSegmentMember)
+   [couvert] segment_publie : Data Center (activites / nvda:DataCenterMember)
+   [couvert] segment_publie : Edge Computing (activites / nvda:EdgeComputingMember)
+   [NON COUVERT] segment_publie : Taiwan (geographie / country:TW)
+   [NON COUVERT] segment_publie : United States (geographie / country:US)
+   [NON COUVERT] segment_publie : China (including Hong Kong) (geographie / nvda:ChinaIncludingHongKongMember)
+   [NON COUVERT] segment_publie : Other countries (geographie / nvda:OtherCountriesMember)
+   [couvert] liste_du_document : Data Center
+   [couvert] liste_du_document : Edge Computing
+   [NON COUVERT] liste_du_document : Compute & Networking
+   [NON COUVERT] liste_du_document : Graphics
+   [couvert] liste_du_document : Hyperscale
+   [couvert] liste_du_document : ACIE
+   [NON COUVERT] liste_du_document : AI Clouds
+   [NON COUVERT] liste_du_document : Industrial
+   [couvert] liste_du_document : Enterprise
+   [NON COUVERT] liste_du_document : PCs
+   [NON COUVERT] liste_du_document : game consoles
+   [NON COUVERT] liste_du_document : workstations
+   [NON COUVERT] liste_du_document : AI-RAN base stations
+   [NON COUVERT] liste_du_document : robotics
+   [NON COUVERT] liste_du_document : automotive
+   [NON COUVERT] liste_du_document : GeForce GPUs
+   [NON COUVERT] liste_du_document : Quadro/NVIDIA RTX GPUs
+   [NON COUVERT] liste_du_document : Gaming
+   [NON COUVERT] liste_du_document : Professional Visualization
+   [NON COUVERT] liste_du_document : Data Center accelerated computing and networking platforms
+   [NON COUVERT] liste_du_document : AI solutions and software
+   [NON COUVERT] liste_du_document : Automotive platforms and autonomous and electric vehicle solutions
+   [NON COUVERT] liste_du_document : GeForce RTX GPUs
+   [couvert] liste_du_document : GeForce NOW cloud gaming service
+   [NON COUVERT] liste_du_document : SoCs
+   [NON COUVERT] liste_du_document : development services for game consoles
+ Débat : Le découpage du segment Data Center doit-il se faire par client (Hyperscale vs ACIE) ou par produit (Rubin, Blackwell, Hopper, etc.) ? — lignes [('hyperscale', 'public clouds and the world s largest consumer internet companies'), ('acie', 'diverse ai purpose built data centers and ai factories across industries and countries'), ('vera rubin', ''), ('blackwell', ''), ('blackwell ultra', ''), ('standalone vera cpus', '')] — « Within Data Center, we will report two sub-markets, Hyperscale and ACIE which incorporates AI Clouds, Industrial, and Enterprise. »
+ Débat : Les revenus Data Center en Chine doivent-ils être modélisés comme une ligne produit Chine unique ou comme des lignes par produit (Hopper, H200, H20) ? — lignes [('data center hopper products', 'china'), ('h200', 'china'), ('h20', 'china')] — « Shipments of Data Center Hopper products to China during the quarter were $2.4 billion. »
+ Débat : L'acquisition de Hugging Face doit-elle être une ligne propre de plateforme open-source ou un simple renforcement de la ligne Data Center ? — lignes [('hugging face', ''), ('hyperscale', 'public clouds and the world s largest consumer internet companies')] — « On September 2, 2026, NVIDIA Corporation ("NVIDIA") entered into a definitive agreement to acquire Hugging Face, Inc. ("Hugging Face"). »
+ Refus : segment 'nvda:DataCenterMember' découpé deux fois (client et produit) — classement refusé pour L1, L2, L7 : elles seraient comptées deux fois
+ Refus : L3 (Vera Rubin) : rattachée à L1, qui n'est pas une ligne propre retenue
+ Refus : L4 (Blackwell) : rattachée à L1, qui n'est pas une ligne propre retenue
+ Refus : L5 (Blackwell Ultra) : rattachée à L1, qui n'est pas une ligne propre retenue
+ Refus : L6 (standalone Vera CPUs) : rattachée à L1, qui n'est pas une ligne propre retenue
+ Refus : L8 (H200) : rattachée à L7, qui n'est pas une ligne propre retenue
+ Refus : L9 (H20) : rattachée à L7, qui n'est pas une ligne propre retenue
+ Refus : L10 (NVIDIA AI Enterprise) : rattachée à L1, qui n'est pas une ligne propre retenue
+ Refus : L11 (NVIDIA vGPU software) : rattachée à L1, qui n'est pas une ligne propre retenue
+ Refus : L12 (NVIDIA NVLink Fusion) : rattachée à L1, qui n'est pas une ligne propre retenue
+ Refus : L13 (NVIDIA DSX) : rattachée à L1, qui n'est pas une ligne propre retenue
+ Refus : L14 (NVIDIA Vera BlueField™-4 STX) : rattachée à L1, qui n'est pas une ligne propre retenue
+ Refus : L15 (NVIDIA Open Agent Safety Platform) : rattachée à L1, qui n'est pas une ligne propre retenue
+ Refus : L16 (NVIDIA OpenShell Reference Architecture) : rattachée à L1, qui n'est pas une ligne propre retenue
+ Signal : BANC : rapport annuel, section Activité lignes 94-227 (48099 car.), ouverture montrée (24466 car., coupée), en dernier
+ Signal : BANC : 42 passages, 76501 car.
+ Signal : « Hugging Face » : rattaché à aucun segment publié
+ Signal : « Hyperscale » × « public clouds and the world’s largest consumer internet companies » : non classée
+ Signal : « ACIE » × « diverse AI purpose-built data centers and AI factories across industries and countries » : non classée
+ Signal : « Vera Rubin » : non classée
+ Signal : « Blackwell » : non classée
+ Signal : « Blackwell Ultra » : non classée
+ Signal : « standalone Vera CPUs » : non classée
+ Signal : « Data Center Hopper products » × « China » : non classée
+ Signal : « H200 » × « China » : non classée
+ Signal : « H20 » × « China » : non classée
+ Signal : « NVIDIA AI Enterprise » : non classée
+ Signal : « NVIDIA vGPU software » : non classée
+ Signal : « NVIDIA NVLink Fusion » : non classée
+ Signal : « NVIDIA DSX » : non classée
+ Signal : « NVIDIA Vera BlueField™-4 STX » : non classée
+ Signal : « NVIDIA Open Agent Safety Platform » : non classée
+ Signal : « NVIDIA OpenShell Reference Architecture » : non classée
+  [banc nouvelle #5] deepseek-ai/DeepSeek-V4.1-Flash-1017 — 109235 car. envoyés — 0.00310 $ (cumul 0.0099 $)
+
+=== Saturation (6 pages produits, 91422 car.) : 28 ajout(s), dont 11 ligne(s) propre(s) nouvelle(s)
+
+--- ajouts du tour de saturation
+ [nvda:DataCenterMember] ligne_propre=False — Complément : les plates-formes réseau sont des éléments du métier Data Center, déjà couvert par Hyperscale/ACIE, donc pas de ligne propre au
+    ■ NVIDIA Spectrum-X Ethernet × hyperscale AI cloud networking (vendu) — Plate-forme réseau visant explicitement le marché du cloud IA hyperscale, distincte des sous-marchés Hyperscale/ACIE exi
+    ■ NVIDIA Quantum InfiniBand × AI and HPC (vendu) — Plate-forme réseau visant le marché AI and HPC non nommé par les sous-marchés Data Center existants, nécessitant sa prop
+    ■ NVIDIA Spectrum-XGS Ethernet × multi-site AI deployments (vendu) — Technologie scale-across visant les déploiements IA multi-sites, marché non nommé par les sous-marchés existants, nécess
+    ■ NVIDIA BlueField × agentic AI factories (vendu) — DPU visant les AI factories agentiques, marché non nommé par les sous-marchés existants, nécessitant sa propre prévision
+    · NVIDIA DOCA × None (vendu) — Logiciel de plate-forme vendu avec BlueField/ConnectX dans le marché Data Center, prévu à l'intérieur de son parent sans
+    · NVIDIA Sentry × None (vendu) — Composant de sécurité vendu dans le marché Data Center, prévu à l'intérieur de son parent sans ligne propre.
+    · NVIDIA Minerva × None (vendu) — Plateforme AIOps vendue dans le marché Data Center, prévue à l'intérieur de son parent sans ligne propre.
+    · NVIDIA DSX Air × None (vendu) — Environnement de simulation vendu dans le marché Data Center, prévu à l'intérieur de son parent sans ligne propre.
+    ■ NVIDIA DGX Cloud × CSPs and NVIDIA Cloud Partners (NCPs) (vendu) — Service cloud visant les CSP et NCP, marché non nommé par les sous-marchés Data Center existants, nécessitant sa propre 
+    · NVIDIA DSX OS × None (vendu) — Logiciel d'exploitation vendu dans le marché Data Center, prévu à l'intérieur de son parent sans ligne propre.
+    · NVIDIA Nemotron × None (vendu) — Famille de modèles ouverts vendue dans le marché Data Center, prévue à l'intérieur de son parent sans ligne propre.
+    ■ NVIDIA Cosmos × physical AI systems such as autonomous vehicles and robots (vendu) — Plateforme de modèles visant les systèmes de physical AI (véhicules autonomes et robots), marché non nommé par les sous-
+    ■ NVIDIA Isaac GR00T × humanoid robots (vendu) — Modèle visant le marché des robots humanoïdes, non nommé par les sous-marchés Data Center existants, nécessitant sa prop
+    ■ NVIDIA DSX × NVIDIA Cloud Partners (NCPs), sovereign clouds, and Land/Power/Shell (LPS) providers; manufacturers of power and cooling equipment; Independent Software Vendors (ISVs) for design, simulation, and facilities operations; Original Equipment Manufacturers (OEMs) and system integrators; architectural, engineering, and construction firms; and infrastructure ISVs providing IaaS and PaaS solutions (vendu) — Plateforme visant un écosystème multi-disciplines (NCPs, sovereign clouds, LPS, OEM, ISV) non nommé par les sous-marchés
+    ■ NVIDIA Groq 3 LPX × agentic systems (vendu) — Accélérateur d'inférence visant le marché des systèmes agentiques, non nommé par les sous-marchés Data Center existants,
+    · NVIDIA DGX Vera Rubin NVL72 × None (vendu) — Système rack de la génération Vera Rubin vendu dans le marché Data Center, prévu à l'intérieur de son parent sans ligne 
+    · NVIDIA DGX Rubin NVL8 × None (vendu) — Système de la génération Rubin vendu dans le marché Data Center, prévu à l'intérieur de son parent sans ligne propre.
+    · NVIDIA Vera × None (vendu) — CPU hôte vendu dans le marché Data Center, prévu à l'intérieur de son parent sans ligne propre.
+    · NVIDIA GB300 NVL72 × None (vendu) — Système rack de la génération Blackwell Ultra vendu dans le marché Data Center, prévu à l'intérieur de son parent sans l
+    · NVIDIA GB200 NVL72 × None (vendu) — Système rack de la génération Blackwell vendu dans le marché Data Center, prévu à l'intérieur de son parent sans ligne p
+    · NVIDIA RTX PRO 4500 Blackwell Server Edition × None (vendu) — GPU serveur vendu dans le marché Data Center, prévu à l'intérieur de son parent sans ligne propre.
+    · NVIDIA RTX PRO 6000 Blackwell Server Edition × None (vendu) — GPU serveur vendu dans le marché Data Center, prévu à l'intérieur de son parent sans ligne propre.
+    · NVIDIA MGX × None (vendu) — Architecture de référence vendue dans le marché Data Center, prévue à l'intérieur de son parent sans ligne propre.
+    · NVIDIA STX modular foundation × None (vendu) — Fondation modulaire vendue dans le marché Data Center, prévue à l'intérieur de son parent sans ligne propre.
+    · NVIDIA HGX × None (vendu) — Plate-forme vendue dans le marché Data Center, prévue à l'intérieur de son parent sans ligne propre.
+    · NVIDIA DGX × None (vendu) — Plate-forme vendue dans le marché Data Center, prévue à l'intérieur de son parent sans ligne propre.
+ [nvda:EdgeComputingMember] ligne_propre=False — Complément : IGX est un élément Edge Computing, le métier reste couvert par ses éléments.
+    ■ NVIDIA IGX Thor × industrial, robotics, and medical environments (vendu) — Plate-forme edge visant les marchés industriel, robotique et médical non nommés par le métier Edge Computing, nécessitan
+    ■ NVIDIA Halos OS × industrial robots (vendu) — Système d'exploitation de sécurité visant les robots industriels, marché non nommé par le métier Edge Computing, nécessi
+
+Dépense totale du banc : 0.0099 $ (5 appels)

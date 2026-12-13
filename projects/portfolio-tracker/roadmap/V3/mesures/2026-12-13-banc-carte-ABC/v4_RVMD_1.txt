@@ -1,0 +1,72 @@
+RVMD : plancher [('us-gaap:ProductMember', 'Product revenue, net')] ; synthèse 42 passages (89436 car.) ; pages produits 2 (298 car.)
+  [parcours RVMD #1] deepseek-ai/DeepSeek-V4.1-Flash-1017 — 92994 car. envoyés — 0.00149 $ (cumul 0.0015 $)
+  [parcours RVMD #2] deepseek-ai/DeepSeek-V4.1-Flash-1017 — 1462 car. envoyés — 0.00001 $ (cumul 0.0015 $)
+  [parcours RVMD #3] deepseek-ai/DeepSeek-V4.1-Flash-1017 — 93063 car. envoyés — 0.00010 $ (cumul 0.0016 $)
+  [parcours RVMD #4] deepseek-ai/DeepSeek-V4.1-Flash-1017 — 93823 car. envoyés — 0.00208 $ (cumul 0.0037 $)
+  [parcours RVMD #5] deepseek-ai/DeepSeek-V4.1-Flash-1017 — 103450 car. envoyés — 0.00089 $ (cumul 0.0046 $)
+  [parcours RVMD #6] deepseek-ai/DeepSeek-V4.1-Flash-1017 — 93823 car. envoyés — 0.00138 $ (cumul 0.0059 $)
+  [parcours RVMD #7] deepseek-ai/DeepSeek-V4.1-Flash-1017 — 113224 car. envoyés — 0.00181 $ (cumul 0.0078 $)
+  [3b] fusion : 58 entrées lues → 41 produit × marché (8 produits) ; 0 retirées (métier ou sous-marché relevé comme élément)
+  [parcours RVMD #8] deepseek-ai/DeepSeek-V4.1-Flash-1017 — 97850 car. envoyés — 0.00179 $ (cumul 0.0095 $)
+  [parcours RVMD #9] deepseek-ai/DeepSeek-V4.1-Flash-1017 — 92469 car. envoyés — 0.00022 $ (cumul 0.0098 $)
+
+=== CARTE RVMD (v4)
+
+ MÉTIER RAS(ON) Inhibitors [vendu, synthese] — PRODUITS : Le portefeuille RAS(ON) Inhibitors comprend plusieurs produits et candidats distincts, chacun ciblant des muta
+   ▪ ligne « RAS(ON) Inhibitors » (tout ce que ses éléments ne portent pas)
+   ■ daraxonrasib × adult patients with metastatic pancreatic adenocarcinoma who have received at least one prior systemic therapy or who are not candidates for multiagent systemic therapy — vendu
+   ■ daraxonrasib × metastatic pancreatic adenocarcinoma who have received at least one prior systemic therapy — en développement avancé (approv)
+   ■ daraxonrasib × metastatic RAS mutant non-small cell lung cancer — en développement avancé (Phase 3)
+   ■ RASONQUE × first-line (1L) pancreatic ductal adenocarcinoma (PDAC) — accord signé non conclu
+   ■ RASONQUE × non-small cell lung cancer (NSCLC) — accord signé non conclu
+   ■ daraxonrasib × second line (2L) PDAC — en développement avancé (Phase 3)
+   ■ daraxonrasib × first line (1L) metastatic PDAC — en développement avancé (Phase 3)
+   ■ daraxonrasib × resectable PDAC — en développement avancé (Phase 3)
+   ■ daraxonrasib × 1L PDAC — en développement avancé (Phase 3)
+   ■ daraxonrasib × locally advanced or metastatic RAS mutant NSCLC who have been treated with immunotherapy and platinum-containing chemotherapy — en développement avancé (Phase 3)
+   ■ daraxonrasib × PDAC — accord signé non conclu
+   ■ daraxonrasib × 2L PDAC — accord signé non conclu
+   ■ daraxonrasib × multiple solid tumor settings — accord signé non conclu
+   ■ daraxonrasib × MTAP-depleted, RAS mutant PDAC or lung cancer — accord signé non conclu
+   ■ zoldonrasib × 1L metastatic PDAC — en développement avancé (Phase 3)
+   ■ zoldonrasib × previously untreated RAS G12D colorectal cancer — en développement avancé (Phase 3)
+   ■ zoldonrasib × 1L metastatic RAS G12D NSCLC — en développement avancé (Phase 3)
+   ■ elironrasib × colorectal cancer (CRC) — accord signé non conclu
+   ■ elironrasib × NSCLC — accord signé non conclu
+   ■ RMC-5127 × None — en développement avancé (Phase 2)
+   ■ zoldonrasib × colorectal cancer (CRC) — accord signé non conclu
+   ■ zoldonrasib × MTAP-deleted, RAS mutant PDAC or NSCLC — accord signé non conclu
+     · plateforme (19) : daraxonrasib × treatment-naïve metastatic pancreatic cancer ; daraxonrasib × 1L NSCLC ; daraxonrasib × previously treated NSCLC with tumors harboring RAS G12 mutations ; daraxonrasib × late line CRC who were previously treated with a KRAS(OFF) G12C inhibitor ; daraxonrasib × 2L metastatic RAS mutant PDAC ; daraxonrasib × 1L metastatic RAS mutant PDAC ; zoldonrasib × KRAS G12D-mutated locally advan
+
+ Inventaire : 41 entrées (union) ; écarts entre les deux lectures : 24
+   écart : ('daraxonrasib', '1l metastatic ras mutant pdac')
+   écart : ('daraxonrasib', '1l nsclc')
+   écart : ('daraxonrasib', '1l pdac')
+   écart : ('daraxonrasib', '2l metastatic ras mutant pdac')
+   écart : ('daraxonrasib', '2l pdac')
+   écart : ('daraxonrasib', 'first line 1l metastatic pdac')
+   écart : ('daraxonrasib', 'late line crc who were previously treated with a kras off g12c inhibitor')
+   écart : ('daraxonrasib', 'locally advanced or metastatic ras mutant nsclc who have been treated with immunotherapy and platinum containing chemotherapy')
+   écart : ('daraxonrasib', 'mtap depleted ras mutant pdac or lung cancer')
+   écart : ('daraxonrasib', 'multiple solid tumor settings')
+   écart : ('daraxonrasib', 'pdac')
+   écart : ('daraxonrasib', 'previously treated nsclc with tumors harboring ras g12 mutations')
+   écart : ('daraxonrasib', 'resectable pdac')
+   écart : ('daraxonrasib', 'second line 2l pdac')
+   écart : ('elironrasib', '1l nsclc')
+   écart : ('elironrasib', 'colorectal cancer crc')
+   écart : ('elironrasib', 'kras g12c nsclc who had received prior therapy with a kras off g12c inhibitor')
+   écart : ('elironrasib', 'nsclc who had been previously treated with a kras off g12c inhibitor')
+   écart : ('elironrasib', 'previously treated ras g12c nsclc')
+   écart : ('rmc 9805', '1l patients with metastatic kras g12d pdac')
+   écart : ('rmc 9805', '1l pdac')
+   écart : ('rmc 9805', 'colorectal cancer crc')
+   écart : ('rmc 9805', 'mtap deleted ras mutant pdac or nsclc')
+   écart : ('rmc 9805', 'previously treated kras g12d nsclc')
+ Débat : Le revenu de RASONQUE doit-il être suivi séparément de l'indication approuvée (2L+ PDAC) et de l'usage en 1L PDAC, alors que la carte prévoit RASONQUE en 1L PDAC comme un accord signé non conclu et que le chiffre d'affaires publié est agrégé ? — ['RASONQUE est approuvé uniquement pour les patients atteints de PDAC métastatique ayant reçu au moins une ligne de traitement systémique antérieure ou non éligibles à une polythérapie.', "Le revenu net de produits de 197,6 M$ pour le T3 2026 reflète environ cinq semaines de ventes et inclut la transition depuis le programme d'accès élargi et le stockage initial, non représentatifs de la demande sous-jacente.", 'La carte inclut des lignes RASONQUE en 1L PDAC (accord signé non conclu) et en association avec pumitamig en 1L PDAC (BMS), qui pourraient générer des revenus futurs non distingués dans les états financiers actuels.']
+ Débat : La ligne daraxonrasib × PDAC (accord signé non conclu) doit-elle être isolée des autres accords de collaboration, sachant que les revenus de ces accords sont incertains et que la société ne peut pas déterminer si elle générera des revenus de commercialisation ? — ["La carte liste plusieurs lignes 'accord signé non conclu' pour daraxonrasib (PDAC, 2L PDAC, multiple solid tumor settings, MTAP-depleted PDAC or lung cancer) et pour d'autres inhibiteurs.", "La société déclare qu'elle n'est pas en mesure de déterminer la durée et les coûts d'achèvement de ses projets de R&D ou essais cliniques, ni si et dans quelle mesure elle générera des revenus de la commercialisation et de la vente de ses candidats produits (autres que RASONQUE).", "Les accords de collaboration peuvent ne pas s'étendre aux études d'enregistrement ou à la commercialisation, et les collaborateurs peuvent choisir de ne pas poursuivre le développement."]
+ Débat : Le revenu de RASONQUE doit-il être décomposé entre les États-Unis et l'Europe, alors que la carte ne distingue pas les régions et que l'approbation européenne est en attente ? — ['RASONQUE est approuvé aux États-Unis depuis août 2026 et a généré 197,6 M$ de revenus nets au T3 2026.', "Le CHMP de l'EMA a rendu un avis positif en octobre 2026 pour daraxonrasib dans le PDAC métastatique précédemment traité, mais la décision de la Commission européenne est en attente et la disponibilité commerciale variera par pays.", 'La société se prépare à des processus de prix, remboursement et accès spécifiques à chaque pays en Europe et au Japon, ce qui pourrait créer des flux de revenus distincts non reflétés dans la carte actuelle.']
+ Noms des énumérations de la société non couverts : ['RMC-6291', 'RMC-9805']
+ Correction par étape (refus avant → après) : 1 métiers 0→0 ; 2 métier manquant 0→0 ; 3a découpage 0→0 ; 3b inventaire 1 2→0 ; 3b inventaire 2 2→0 ; 4 débats 0→0 ; listes 0→0
+
+Dépense : 0.0098 $ (9 appels)

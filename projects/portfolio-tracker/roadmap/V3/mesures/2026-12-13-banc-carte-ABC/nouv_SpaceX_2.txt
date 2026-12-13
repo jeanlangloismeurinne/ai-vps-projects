@@ -1,0 +1,107 @@
+Métiers fournis par le code : [('spcx:ConnectivityMember', 'Connectivity'), ('spcx:SIMember', 'SI')]
+  [banc nouvelle #1] deepseek-ai/DeepSeek-V4.1-Flash-1017 — 51008 car. envoyés — 0.00012 $ (cumul 0.0001 $)
+  [banc nouvelle #2] deepseek-ai/DeepSeek-V4.1-Flash-1017 — 52863 car. envoyés — 0.00046 $ (cumul 0.0006 $)
+  [banc nouvelle #3] deepseek-ai/DeepSeek-V4.1-Flash-1017 — 55141 car. envoyés — 0.00114 $ (cumul 0.0017 $)
+=== SpaceX nouvelle : statut lue  — 9 lignes — relevé + classement 0.0017 $ (3 appels)
+Correction : 0 nœud(s) refusé(s) avant, 0 après (0 tour)
+
+--- arbre rendu par le modèle (■ = ligne propre selon le modèle)
+ [spcx:ConnectivityMember] ligne_propre=False — Toutes les ventes du métier sont prévues par ses éléments (services Starlink, Starlink Kits, Starlink Mobile), donc pas de ligne propre au n
+    · Starlink × consumer, enterprise, and government customers (vendu) — Le marché est celui nommé par le métier Connectivity, donc pas de ligne propre distincte pour ce couple.
+    · Starlink Kits × consumers as well as enterprise and government customers (vendu) — Le marché est celui nommé par le métier Connectivity, donc pas de ligne propre distincte pour ce couple.
+    ■ Starlink Mobile × None (en_developpement) — Starlink Mobile vise un marché mobile que le métier Connectivity ne nomme pas explicitement, nécessitant une prévision d
+    ■ 800 MHz Spectrum × None (accord_non_conclu) — Acquisition signée non conclue, nécessitant une ligne propre pour suivre la conclusion et les revenus futurs associés.
+    ■ Spectrum Licenses × None (accord_non_conclu) — Acquisition signée non conclue (transfert final non réalisé), nécessitant une ligne propre pour suivre la conclusion et 
+ [spcx:SIMember] ligne_propre=False — Toutes les ventes du métier sont prévues par ses éléments (infrastructure, Grok, Cursor, X), donc pas de ligne propre au niveau du métier.
+    · SI infrastructure solutions × enterprise customers (vendu) — Le marché est celui nommé par le métier SI, donc pas de ligne propre distincte pour ce couple.
+    · Grok × consumer and enterprise customers (vendu) — Le marché est celui nommé par le métier SI, donc pas de ligne propre distincte pour ce couple.
+    · Cursor × consumer and enterprise customers (vendu) — Le marché est celui nommé par le métier SI, donc pas de ligne propre distincte pour ce couple.
+    · X × consumer and enterprise customers (vendu) — Le marché est celui nommé par le métier SI, donc pas de ligne propre distincte pour ce couple.
+
+=== Carte SpaceX — rang 0, le 2026-12-13, statut lue — 21 passages, 15 documents
+    modèle deepseek-ai/DeepSeek-V4.1-Flash-1017 / classement deepseek-ai/DeepSeek-V4.1-Flash-1017 — référentiel 1.12.0
+    dépense : carte 0.0017 $ + relecture 0.0000 $ = 0.0017 $
+    empreinte (banc nouvelle)
+
+ L1. Starlink × (marché non écrit) — vendu, interne
+     traitement : ligne_propre, découpe produit — Service de connectivité Starlink déjà vendu, marché non nommé mais à estimer séparément par produit (service vs kit) au sein du segment Connectivity.
+     segments : spcx:ConnectivityMember ; jalons : — / —
+     « The Company provides connectivity services and Starlink Kits to consumers as well as enterprise and government customers. » — liste_des_programmes_ou_produits https://www.sec.gov/Archives/edgar/data/1181412/000162828026066880/spcx-20260930.htm
+
+ L2. Starlink Kits × consumers as well as enterprise and government customers — vendu, interne
+     traitement : ligne_propre, découpe produit — Vente de Starlink Kits (terminal) déjà vendue, distincte du service de connectivité, avec sa propre dynamique de volumes et de prix.
+     segments : spcx:ConnectivityMember ; jalons : — / —
+     « The Company provides connectivity services and Starlink Kits to consumers as well as enterprise and government customers. » — liste_des_programmes_ou_produits https://www.sec.gov/Archives/edgar/data/1181412/000162828026066880/spcx-20260930.htm
+
+ L3. Starlink Mobile × (marché non écrit) — en_developpement, interne
+     traitement : ligne_propre, découpe produit — Starlink Mobile est un service en développement avec un marché mobile propre (satellite-to-mobile) nécessitant une estimation séparée des revenus et des autorisations réglementaires.
+     segments : spcx:ConnectivityMember ; jalons : — / —
+     « our plans for Starlink Mobile, including our ability to obtain and maintain required regulatory approvals, licenses, and spectrum authorizations » — liste_des_programmes_ou_produits https://www.sec.gov/Archives/edgar/data/1181412/000162828026066880/spcx-20260930.htm
+
+ L4. 800 MHz Spectrum × (marché non écrit) — accord_non_conclu, acquisition
+     traitement : rattachee → ('starlink mobile', '') — Acquisition de spectre 800 MHz non conclue, destinée à renforcer la stratégie Starlink Mobile (L3) sans générer de revenus propres distincts.
+     segments : spcx:ConnectivityMember ; jalons : — / —
+     « On October 8, 2026, SpaceX entered into an agreement to acquire a nationwide low-band spectrum license portfolio of up to 14
+megahertz of paired spectrum in the 800 MHz band. » — annonces_importantes https://www.sec.gov/Archives/edgar/data/1181412/000162828026066482/0001628280-26-066482.txt
+
+ L5. Spectrum Licenses × (marché non écrit) — accord_non_conclu, acquisition
+     traitement : rattachee → ('starlink mobile', '') — Acquisition de licences de spectre EchoStar non conclue, visant à soutenir le déploiement de Starlink Mobile (L3) et non une source de revenus autonome.
+     segments : spcx:ConnectivityMember ; jalons : — / —
+     « the purchase of EchoStar's licenses related to 50 MHz of spectrum (the "AWS-4 and H-Block Licenses" and the transactions contemplated thereby, "Spectrum Transaction") » — liste_des_programmes_ou_produits https://www.sec.gov/Archives/edgar/data/1181412/000162828026066880/spcx-20260930.htm
+
+ L6. SI infrastructure solutions × enterprise customers — vendu, interne
+     traitement : ligne_propre, découpe produit — Solutions d'infrastructure SI pour clients entreprises, déjà vendues, constituent un métier distinct au sein du segment SI avec son propre marché à estimer.
+     segments : spcx:SIMember ; jalons : — / —
+     « SI infrastructure solutions for enterprise customers » — liste_des_programmes_ou_produits https://www.sec.gov/Archives/edgar/data/1181412/000162828026066880/spcx-20260930.htm
+
+ L7. Grok × consumer and enterprise customers — vendu, interne
+     traitement : ligne_propre, découpe produit — Grok est un LLM frontal vendu aux clients grand public et entreprises, produit distinct au sein du segment SI avec sa propre base d'utilisateurs et de revenus d'abonnement.
+     segments : spcx:SIMember ; jalons : — / —
+     « frontier LLM Grok, SI-assisted software engineering platform Cursor, and real-time information, entertainment, and free speech platform X for consumer and enterprise customers » — liste_des_programmes_ou_produits https://www.sec.gov/Archives/edgar/data/1181412/000162828026066880/spcx-20260930.htm
+
+ L8. Cursor × consumer and enterprise customers — vendu, acquisition
+     traitement : ligne_propre, découpe produit — Cursor est une plateforme d'ingénierie logicielle assistée par SI, acquise et déjà vendue, constituant un produit distinct au sein du segment SI.
+     segments : spcx:SIMember ; jalons : — / —
+     « frontier LLM Grok, SI-assisted software engineering platform Cursor, and real-time information, entertainment, and free speech platform X for consumer and enterprise customers » — liste_des_programmes_ou_produits https://www.sec.gov/Archives/edgar/data/1181412/000162828026066880/spcx-20260930.htm
+
+ L9. X × consumer and enterprise customers — vendu, interne
+     traitement : ligne_propre, découpe produit — X est une plateforme d'information, de divertissement et de liberté d'expression vendue aux clients grand public et entreprises, produit distinct au sein du segment SI.
+     segments : spcx:SIMember ; jalons : — / —
+     « frontier LLM Grok, SI-assisted software engineering platform Cursor, and real-time information, entertainment, and free speech platform X for consumer and enterprise customers » — liste_des_programmes_ou_produits https://www.sec.gov/Archives/edgar/data/1181412/000162828026066880/spcx-20260930.htm
+
+ Listes de l'émetteur :
+   [couvert] segment_publie : Connectivity (secteurs / spcx:ConnectivityMember)
+   [couvert] segment_publie : SI (secteurs / spcx:SIMember)
+   [NON COUVERT] liste_du_document : Space
+   [couvert] liste_du_document : Connectivity
+   [couvert] liste_du_document : SI
+   [NON COUVERT] liste_du_document : Super Intelligence
+   [couvert] liste_du_document : SI infrastructure solutions
+   [couvert] liste_du_document : Grok
+   [couvert] liste_du_document : Cursor
+   [couvert] liste_du_document : X
+   [couvert] liste_du_document : Starlink
+   [couvert] liste_du_document : Starlink Kits
+ Débat : Starlink Mobile doit-il être modélisé comme une ligne de revenus propre ou comme une extension du service de connectivité Starlink existant ? — lignes [('starlink', ''), ('starlink mobile', '')] — « our plans for Starlink Mobile, including our ability to obtain and maintain required regulatory approvals, licenses, and spectrum authorizations »
+ Débat : Les acquisitions de spectre (800 MHz et EchoStar) doivent-elles être considérées comme des lignes de revenus autonomes ou comme des coûts/actifs rattachés à Starlink Mobile ? — lignes [('starlink mobile', ''), ('800 mhz spectrum', ''), ('spectrum licenses', '')] — « Subsequent to the third quarter, entered into an agreement to acquire FCC licenses related to 800 MHz spectrum to advance
+our Starlink Mobile strategy. »
+ Débat : Au sein du segment SI, faut-il découper les prévisions par produit (Grok, Cursor, X, infrastructure) ou par client (consommateur vs entreprise) ? — lignes [('si infrastructure solutions', 'enterprise customers'), ('grok', 'consumer and enterprise customers'), ('cursor', 'consumer and enterprise customers'), ('x', 'consumer and enterprise customers')] — « the Super Intelligence ("SI") segment (formerly known as the AI segment) operates a vertically integrated SI platform spanning SI infrastructure solutions for enterprise customers, as well as a fronti »
+ Refus : liste 4 : le nom 'Connectivity' n'est pas écrit dans la phrase citée
+ Refus : liste 4 : le nom 'AI' n'est pas écrit dans la phrase citée
+ Signal : document non montré, source non admise : https://starlink.com/us/technology (starlink.com en suspens depuis le 2026-12-12 (note 0.00 sous le seuil 0.80 ou non jugeable) : attend votre arbitrage)
+ Signal : document non montré, source non admise : https://www.spacex.com/products (spacex.com en suspens depuis le 2026-12-12 (note 0.40 sous le seuil 0.80 ou non jugeable) : attend votre arbitrage)
+ Signal : document non montré, source non admise : https://content.spacex.com/cms-assets/FINAL_Documents%20and%20Updates/SpaceX%20IPO%20Roadshow.pdf (content.spacex.com en suspens depuis le 2026-12-12 (note 0.67 sous le seuil 0.80 ou non jugeable) : attend votre arbitrage)
+ Signal : document non montré, source non admise : https://starlink.com/business (starlink.com en suspens depuis le 2026-12-12 (note 0.00 sous le seuil 0.80 ou non jugeable) : attend votre arbitrage)
+ Signal : document non montré, source non admise : https://slidedeck.co/library/spacex-investor-update-2026/ (slidedeck.co en suspens depuis le 2026-12-12 (note 0.20 sous le seuil 0.80 ou non jugeable) : attend votre arbitrage)
+ Signal : document non montré, source non admise : https://linkedin.com/company/spacexsi (aucune admission ne couvre linkedin.com)
+ Signal : document non montré, source non admise : https://content.spacex.com/cms-assets/FINAL_Documents%20and%20Updates/SpaceX_IPO_Roadshow_Final.pdf (content.spacex.com en suspens depuis le 2026-12-12 (note 0.67 sous le seuil 0.80 ou non jugeable) : attend votre arbitrage)
+ Signal : BANC : rapport annuel, section Activité lignes 5801-9074 (316938 car.), ouverture montrée (24889 car., coupée), en dernier
+ Signal : BANC : 21 passages, 48934 car.
+ Signal : « Starlink » : marché « consumer, enterprise, and government customers » non recopié du passage P15 — retiré
+  [banc nouvelle #4] deepseek-ai/DeepSeek-V4.1-Flash-1017 — 28186 car. envoyés — 0.00054 $ (cumul 0.0023 $)
+
+=== Saturation (2 pages produits, 19285 car.) : 0 ajout(s), dont 0 ligne(s) propre(s) nouvelle(s)
+
+--- ajouts du tour de saturation
+
+Dépense totale du banc : 0.0023 $ (4 appels)

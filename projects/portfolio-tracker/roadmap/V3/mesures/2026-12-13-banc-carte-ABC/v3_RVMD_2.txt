@@ -1,0 +1,28 @@
+RVMD : plancher [('us-gaap:ProductMember', 'Product revenue, net')] ; synthèse 42 passages (89436 car.) ; pages produits 2 (298 car.)
+  [parcours RVMD #1] deepseek-ai/DeepSeek-V4.1-Flash-1017 — 92883 car. envoyés — 0.00009 $ (cumul 0.0001 $)
+  [parcours RVMD #2] deepseek-ai/DeepSeek-V4.1-Flash-1017 — 93747 car. envoyés — 0.00010 $ (cumul 0.0002 $)
+  [parcours RVMD #3] deepseek-ai/DeepSeek-V4.1-Flash-1017 — 1596 car. envoyés — 0.00002 $ (cumul 0.0002 $)
+  [parcours RVMD #4] deepseek-ai/DeepSeek-V4.1-Flash-1017 — 93069 car. envoyés — 0.00010 $ (cumul 0.0003 $)
+  [parcours RVMD #5] deepseek-ai/DeepSeek-V4.1-Flash-1017 — 93843 car. envoyés — 0.00056 $ (cumul 0.0009 $)
+  [parcours RVMD #6] deepseek-ai/DeepSeek-V4.1-Flash-1017 — 101917 car. envoyés — 0.00054 $ (cumul 0.0014 $)
+  [parcours RVMD #7] deepseek-ai/DeepSeek-V4.1-Flash-1017 — 93843 car. envoyés — 0.00056 $ (cumul 0.0020 $)
+  [parcours RVMD #8] deepseek-ai/DeepSeek-V4.1-Flash-1017 — 101917 car. envoyés — 0.00053 $ (cumul 0.0025 $)
+  [3b] fusion : 25 entrées lues → 1 produit × marché (1 produits) ; 24 retirées (métier ou sous-marché relevé comme élément)
+  [parcours RVMD #9] deepseek-ai/DeepSeek-V4.1-Flash-1017 — 94001 car. envoyés — 0.00160 $ (cumul 0.0041 $)
+  [parcours RVMD #10] deepseek-ai/DeepSeek-V4.1-Flash-1017 — 92469 car. envoyés — 0.00023 $ (cumul 0.0043 $)
+
+=== CARTE RVMD (v3)
+
+ MÉTIER RASONQUE® (daraxonrasib) [vendu, synthese] — BLOC : RASONQUE est un produit unique (daraxonrasib) avec une seule indication approuvée (adénocarcinome pancréatique — anciens noms ['daraxonrasib (RMC-6236)']
+   ▪ ligne « RASONQUE® (daraxonrasib) » (tout ce que ses éléments ne portent pas)
+     · plateforme : RAS(ON) Inhibitors × None
+
+ Inventaire : 1 entrées (union) ; écarts entre les deux lectures : 1
+   écart : ('on', '')
+ Débat : Faut-il ouvrir une ligne propre à RASONQUE sur le marché européen (indication PDAC métastatique) au titre de marche_distinct_documente, alors que le métier est prévu en bloc et que le critère chiffres_publies n'est pas rempli pour l'Europe ? — ['RASONQUE® (daraxonrasib)']
+ Débat : Faut-il ouvrir une ligne propre à RASONQUE sur le marché NSCLC (RASolve 301, Phase 3) au titre de marche_distinct_documente, ou considérer qu'il s'agit du même produit dans une indication non encore approuvée sans revenu propre ? — ['RASONQUE® (daraxonrasib)']
+ Débat : Faut-il ouvrir une ligne propre à RASONQUE en 1L PDAC (combinaison daraxonrasib + gemcitabine/nab-paclitaxel, BTD) au titre de marche_distinct_documente, distinct de l'indication approuvée en 2L PDAC ? — ['RASONQUE® (daraxonrasib)']
+ Noms des énumérations de la société non couverts : ['RMC-0708', 'RMC-5127', 'RMC-6291', 'RMC-8839', 'RMC-9805', 'elironrasib', 'zoldonrasib']
+ Correction par étape (refus avant → après) : 1 métiers 1→0 ; 2 métier manquant 0→0 ; 3a découpage 0→0 ; 3b inventaire 1 6→0 ; 3b inventaire 2 6→0 ; 4 décisions 0→0 ; listes 0→0
+
+Dépense : 0.0043 $ (10 appels)

@@ -1,0 +1,67 @@
+SpaceX : plancher [('spcx:ConnectivityMember', 'Connectivity'), ('spcx:SIMember', 'SI')] ; synthèse 21 passages (48934 car.) ; pages produits 2 (19285 car.)
+  [parcours SpaceX #1] deepseek-ai/DeepSeek-V4.1-Flash-1017 — 51369 car. envoyés — 0.00013 $ (cumul 0.0001 $)
+  [parcours SpaceX #2] deepseek-ai/DeepSeek-V4.1-Flash-1017 — 21415 car. envoyés — 0.00002 $ (cumul 0.0001 $)
+  [parcours SpaceX #3] deepseek-ai/DeepSeek-V4.1-Flash-1017 — 51597 car. envoyés — 0.00015 $ (cumul 0.0003 $)
+  [parcours SpaceX #4] deepseek-ai/DeepSeek-V4.1-Flash-1017 — 71608 car. envoyés — 0.00043 $ (cumul 0.0007 $)
+  [parcours SpaceX #5] deepseek-ai/DeepSeek-V4.1-Flash-1017 — 77691 car. envoyés — 0.00052 $ (cumul 0.0013 $)
+  [parcours SpaceX #6] deepseek-ai/DeepSeek-V4.1-Flash-1017 — 71608 car. envoyés — 0.00039 $ (cumul 0.0016 $)
+  [3b] fusion : 33 entrées lues → 20 produit × marché (18 produits) ; 2 retirées (métier ou sous-marché relevé comme élément)
+  [parcours SpaceX #7] deepseek-ai/DeepSeek-V4.1-Flash-1017 — 54387 car. envoyés — 0.00172 $ (cumul 0.0034 $)
+  [parcours SpaceX #8] deepseek-ai/DeepSeek-V4.1-Flash-1017 — 50955 car. envoyés — 0.00012 $ (cumul 0.0035 $)
+
+=== CARTE SpaceX (v3)
+
+ MÉTIER Space [vendu, synthese] — BLOC : Les produits (Falcon, Starship) sont des générations de lanceurs qui se remplacent sur la même demande de lanc
+   ▪ ligne « Space » (tout ce que ses éléments ne portent pas)
+     · dans_son_metier : Falcon × None
+     · dans_son_metier : Starship × None
+
+ MÉTIER Connectivity [vendu, synthese] — SOUS_MARCHES : La société publie explicitement deux sous-marchés de revenus pour le segment Connectivity dans ses derniers co
+   ■ sous-marché publié : broadband and mobile connectivity services provided through Starlink
+   ■ sous-marché publié : sale of the Starlink Kits (inclusive of the terminal)
+   ▪ ligne « reste de Connectivity » (si les sous-marchés ne couvrent pas tout)
+     · dans_son_metier : Starlink × None
+     · dans_son_metier : Starlink Kits × None
+
+ MÉTIER Super Intelligence ("SI") [vendu, synthese] — PRODUITS : Les produits (Grok, Cursor, X, infrastructure SI) ont chacun leur propre demande (LLM, plateforme de codage, r — anciens noms ['AI']
+   ▪ ligne « Super Intelligence ("SI") » (tout ce que ses éléments ne portent pas)
+   ■ Grok × None — chiffres_publies — Grok est nommé et un montant chiffré ($608 million) est associé à Cursor, mais la phrase ne donne pa
+   ■ Cursor × None — chiffres_publies — La phrase nomme Cursor et donne un montant chiffré ($608 million) pour lui. Critère chiffres_publies
+   ■ SI infrastructure solutions × enterprise customers — marche_distinct_documente — La phrase nomme SI infrastructure solutions et spécifie le marché 'enterprise customers', distinct d
+   ■ Grok × consumer and enterprise customers — marche_distinct_documente — La phrase nomme Grok et spécifie le marché 'consumer and enterprise customers', distinct du marché '
+   ■ X × consumer and enterprise customers — marche_distinct_documente — La phrase nomme X et spécifie le marché 'consumer and enterprise customers', distinct du marché 'ent
+     · dans_son_metier : X × None
+     · dans_son_metier : Grok Bot × None
+     · dans_son_metier : Grok-5 × None
+     · plateforme : Terafab × None
+     · plateforme : COLOSSUS II × None
+     · plateforme : COLOSSUS × None
+     · hors_modele : Cursor Merger × None
+     · hors_modele : Cursor Compute Agreement × None
+
+ MÉTIER Starlink Mobile [en_construction, synthese] — BLOC : Starlink Mobile est un service unique de connectivité satellite-to-mobile, sans sous-marchés publiés ; on prév
+   ▪ ligne « Starlink Mobile » (tout ce que ses éléments ne portent pas)
+     · dans_son_metier : 800 MHz Spectrum × None
+     · dans_son_metier : Spectrum Licenses × None
+     · dans_son_metier : nationwide low-band spectrum license portfolio × None
+
+ Inventaire : 20 entrées (union) ; écarts entre les deux lectures : 9
+   écart : ('800 mhz spectrum', '')
+   écart : ('colossus', '')
+   écart : ('colossus ii', '')
+   écart : ('cursor compute agreement', '')
+   écart : ('cursor merger', '')
+   écart : ('grok', 'consumer and enterprise customers')
+   écart : ('nationwide low band spectrum license portfolio', '')
+   écart : ('x', '')
+   écart : ('x', 'consumer and enterprise customers')
+ Garde (étape 4) : 800 MHz Spectrum [accord_signe] : métier prévu en bloc : seul un chiffre publié ouvre une ligne → dans_son_metier
+ Garde (étape 4) : Spectrum Licenses [accord_signe] : métier prévu en bloc : seul un chiffre publié ouvre une ligne → dans_son_metier
+ Garde (étape 4) : nationwide low-band spectrum license portfolio [accord_signe] : métier prévu en bloc : seul un chiffre publié ouvre une ligne → dans_son_metier
+ Débat : Grok doit-il avoir une ligne propre sur le critère chiffres_publies ? — ['Grok']
+ Débat : Starship doit-il avoir une ligne propre sur le critère stade_avance ? — ['Starship']
+ Débat : Grok Bot et Grok-5 doivent-ils avoir une ligne propre sur le critère stade_avance ? — ['Grok Bot', 'Grok-5']
+ Noms des énumérations de la société non couverts : aucun
+ Correction par étape (refus avant → après) : 1 métiers 0→0 ; 2 métier manquant 0→0 ; 3a découpage 0→0 ; 3b inventaire 1 1→0 ; 3b inventaire 2 0→0 ; 4 décisions 0→0 ; listes 0→0
+
+Dépense : 0.0035 $ (8 appels)

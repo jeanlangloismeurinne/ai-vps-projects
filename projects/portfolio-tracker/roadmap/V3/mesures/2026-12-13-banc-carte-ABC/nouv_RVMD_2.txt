@@ -1,0 +1,163 @@
+Métiers fournis par le code : [('us-gaap:ProductMember', 'Product revenue, net')]
+  [banc nouvelle #1] deepseek-ai/DeepSeek-V4.1-Flash-1017 — 92542 car. envoyés — 0.00022 $ (cumul 0.0002 $)
+  [banc nouvelle #2] deepseek-ai/DeepSeek-V4.1-Flash-1017 — 94382 car. envoyés — 0.00091 $ (cumul 0.0011 $)
+  [banc nouvelle #3] deepseek-ai/DeepSeek-V4.1-Flash-1017 — 101424 car. envoyés — 0.00202 $ (cumul 0.0032 $)
+=== RVMD nouvelle : statut lue  — 20 lignes — relevé + classement 0.0032 $ (3 appels)
+Correction : 0 nœud(s) refusé(s) avant, 0 après (0 tour)
+
+--- arbre rendu par le modèle (■ = ligne propre selon le modèle)
+ [us-gaap:ProductMember] ligne_propre=False — Toutes les ventes de produits sont prévues par l'élément RASONQUE, qui porte sa propre ligne ; le métier n'a donc pas de ligne propre.
+    ■ RASONQUE × adult patients with metastatic pancreatic adenocarcinoma (PDAC) who have received at least one prior systemic therapy or who are not candidates for multiagent systemic therapy (vendu) — Indication approuvée aux États-Unis avec des ventes distinctes et des données de marché propres (PDAC métastatique).
+    ■ RASONQUE × adult patients with metastatic pancreatic adenocarcinoma who have received at least one prior systemic therapy (vendu) — Marché européen distinct avec avis positif du CHMP et décision de la Commission européenne en attente, nécessitant une p
+    ■ RASONQUE × patients with PDAC and metastatic RAS mutant non-small cell lung cancer (vendu) — Indication en développement (NSCLC) avec un programme de phase 3, nécessitant une prévision de ventes distincte.
+    ■ RASONQUE × first-line (1L) pancreatic ductal adenocarcinoma (PDAC) (vendu) — Combinaison en développement avec pumitamig dans une indication (1L PDAC) distincte, nécessitant une prévision de ventes
+    ■ RASONQUE × non-small cell lung cancer (NSCLC) (vendu) — Combinaison en développement avec pumitamig dans le NSCLC, indication distincte nécessitant une prévision de ventes sépa
+    ■ zoldonrasib × KRAS G12D-mutated locally advanced or metastatic non-small cell lung cancer (NSCLC) who have been previously treated with anti-PD-1/PD-L1 therapy and platinum-based chemotherapy (en_developpement) — Indication avec BTD et programme de phase 3 (RASolve 308), nécessitant une prévision de ventes distincte.
+    ■ zoldonrasib × previously untreated RAS G12D colorectal cancer (en_developpement) — Indication en phase 3 (RASonate 312) dans le cancer colorectal, nécessitant une prévision de ventes distincte.
+    ■ zoldonrasib × 1L metastatic PDAC (en_developpement) — Indication en phase 3 (RASolute 305) dans le PDAC de première ligne, nécessitant une prévision de ventes distincte.
+    ■ zoldonrasib × 1L metastatic RAS G12D NSCLC (en_developpement) — Indication en phase 3 (RASolve 308) dans le NSCLC de première ligne, nécessitant une prévision de ventes distincte.
+    ■ zoldonrasib × colorectal cancer (CRC) (en_developpement) — Combinaison en développement avec pumitamig dans le cancer colorectal, indication distincte nécessitant une prévision de
+    ■ elironrasib × KRAS G12C-mutated locally advanced or metastatic NSCLC who have received prior chemotherapy and immunotherapy but have not been previously treated with a KRAS G12C inhibitor (en_developpement) — Indication avec BTD et programme de développement, nécessitant une prévision de ventes distincte.
+    ■ elironrasib × NSCLC (en_developpement) — Combinaison en développement avec pumitamig dans le NSCLC, indication distincte nécessitant une prévision de ventes sépa
+    · RMC-5127 × None (en_developpement) — Aucun marché spécifique n'est nommé dans le passage ; pas de ligne propre nécessaire à ce stade.
+    · RMC-0708 × None (en_developpement) — Stade préclinique sans marché spécifique nommé ; pas de ligne propre nécessaire.
+    · RMC-8839 × None (en_developpement) — Stade préclinique sans marché spécifique nommé ; pas de ligne propre nécessaire.
+    · RM-055 × None (en_developpement) — Aucun marché spécifique n'est nommé ; pas de ligne propre nécessaire à ce stade.
+ [hors_metiers] ligne_propre=True — Accord de collaboration clinique signé non conclu, ne correspondant à aucun métier publié, nécessitant une ligne propre.
+    ■ pumitamig (BNT327) × first-line (1L) pancreatic ductal adenocarcinoma (PDAC) (accord_non_conclu) — Combinaison en développement dans le PDAC de première ligne, indication distincte nécessitant une prévision de ventes sé
+    ■ pumitamig (BNT327) × non-small cell lung cancer (NSCLC) (accord_non_conclu) — Combinaison en développement dans le NSCLC, indication distincte nécessitant une prévision de ventes séparée.
+    ■ pumitamig (BNT327) × colorectal cancer (CRC) (accord_non_conclu) — Combinaison en développement dans le cancer colorectal, indication distincte nécessitant une prévision de ventes séparée
+    ■ pumitamig (BNT327) × NSCLC (accord_non_conclu) — Combinaison en développement dans le NSCLC, indication distincte nécessitant une prévision de ventes séparée.
+
+=== Carte RVMD — rang 0, le 2026-12-13, statut lue — 42 passages, 25 documents
+    modèle deepseek-ai/DeepSeek-V4.1-Flash-1017 / classement deepseek-ai/DeepSeek-V4.1-Flash-1017 — référentiel 1.12.0
+    dépense : carte 0.0032 $ + relecture 0.0000 $ = 0.0032 $
+    empreinte (banc nouvelle)
+
+ L1. RASONQUE × adult patients with metastatic pancreatic adenocarcinoma (PDAC) who have received at least one prior systemic therapy or who are not candidates for multiagent systemic therapy — vendu, interne, stade « approuvé par la FDA en août 2026 »
+     traitement : ligne_propre, découpe produit — RASONQUE est vendu et approuvé par la FDA dans le PDAC métastatique en 2L+, marché commercial qu'il faut estimer séparément.
+     segments : us-gaap:ProductMember ; jalons : — / —
+     « RASONQUE is indicated for the treatment of adult patients with metastatic pancreatic adenocarcinoma who have received at least one prior systemic therapy or who are not candidates for multiagent systemic therapy. » — annonces_importantes https://www.sec.gov/Archives/edgar/data/1628171/000119312526447193/0001193125-26-447193.txt
+
+ L2. RASONQUE × adult patients with metastatic pancreatic adenocarcinoma who have received at least one prior systemic therapy — vendu, interne, stade « approuvé par la FDA en août 2026 »
+     traitement : rattachee → ('rasonque', 'adult patients with metastatic pancreatic adenocarcinoma pdac who have received at least one prior systemic therapy or who are not candidates for multiagent systemic therapy') — Même produit RASONQUE, même indication PDAC 2L+, mais marché européen en attente d'approbation, qui renforce la ligne commerciale PDAC de RASONQUE.
+     segments : us-gaap:ProductMember ; jalons : — / —
+     « the Committee for Medicinal Products for Human Use (CHMP) of the European Medicines Agency adopted a positive opinion recommending approval of daraxonrasib as a monotherapy indicated for the treatment of adult patients with metastatic pancreatic adenocarcinoma who have received at least one prior sy » — annonces_importantes https://www.sec.gov/Archives/edgar/data/1628171/000119312526447193/0001193125-26-447193.txt
+
+ L3. RASONQUE × patients with PDAC and metastatic RAS mutant non-small cell lung cancer — vendu, interne, stade « approuvé par la FDA en août 2026 »
+     traitement : ligne_propre, découpe produit — RASONQUE est vendu et approuvé par la FDA dans le PDAC et le NSCLC mutant RAS, marché nouveau pour lui qu'il faut estimer séparément.
+     segments : us-gaap:ProductMember ; jalons : — / —
+     « RASONQUE is being investigated through a global Phase 3 registrational program in patients with PDAC and metastatic RAS mutant non-small cell lung cancer. » — annonces_importantes https://www.sec.gov/Archives/edgar/data/1628171/000119312526447193/0001193125-26-447193.txt
+
+ L4. RASONQUE × first-line (1L) pancreatic ductal adenocarcinoma (PDAC) — vendu, interne, stade « approuvé par la FDA en août 2026 »
+     traitement : ligne_propre, découpe produit — RASONQUE en 1L PDAC est un marché nouveau pour lui, à estimer séparément.
+     segments : us-gaap:ProductMember ; jalons : — / —
+     « RASONQUE in combination with pumitamig in patients with first-line (1L) pancreatic ductal adenocarcinoma (PDAC) » — comptes_intermediaires https://www.sec.gov/Archives/edgar/data/1628171/000119312526447253/rvmd-20260930.htm
+
+ L5. RASONQUE × non-small cell lung cancer (NSCLC) — vendu, interne, stade « approuvé par la FDA en août 2026 »
+     traitement : ligne_propre, découpe produit — RASONQUE en NSCLC est un marché nouveau pour lui, à estimer séparément.
+     segments : us-gaap:ProductMember ; jalons : — / —
+     « RASONQUE in combination with pumitamig in patients with non-small cell lung cancer (NSCLC) » — comptes_intermediaires https://www.sec.gov/Archives/edgar/data/1628171/000119312526447253/rvmd-20260930.htm
+
+ L6. zoldonrasib × KRAS G12D-mutated locally advanced or metastatic non-small cell lung cancer (NSCLC) who have been previously treated with anti-PD-1/PD-L1 therapy and platinum-based chemotherapy — en_developpement, interne, stade « phase 3 »
+     traitement : ligne_propre, découpe produit — zoldonrasib en phase 3 avec indication nommée (NSCLC G12D) fait une ligne propre par indication.
+     segments : us-gaap:ProductMember ; jalons : — / —
+     « In December 2025, zoldonrasib received Breakthrough Therapy Designation from the FDA for the treatment of adult patients with KRAS G12D-mutated locally advanced or metastatic non-small cell lung cancer (NSCLC) who have been previously treated with anti-PD-1/PD-L1 therapy and platinum-based chemother » — derniers_comptes_annuels https://www.sec.gov/Archives/edgar/data/1628171/000119312526071563/rvmd-20251231.htm
+
+ L7. zoldonrasib × previously untreated RAS G12D colorectal cancer — en_developpement, interne, stade « phase 3 »
+     traitement : ligne_propre, découpe produit — zoldonrasib en phase 3 avec indication nommée (CRC G12D) fait une ligne propre par indication.
+     segments : us-gaap:ProductMember ; jalons : — / —
+     « we are initiating zoldonrasib in RASonate 312, a global, randomized Phase 3 registrational trialcomparing zoldonrasib in combination with cetuximab and FOLFOX/FOLFIRI in patients with previously untreated RAS G12D colorectal cancer against standard of care. » — comptes_intermediaires https://www.sec.gov/Archives/edgar/data/1628171/000119312526447253/rvmd-20260930.htm
+
+ L8. zoldonrasib × 1L metastatic PDAC — en_developpement, interne, stade « phase 3 »
+     traitement : ligne_propre, découpe produit — zoldonrasib en phase 3 avec indication nommée (1L PDAC) fait une ligne propre par indication.
+     segments : us-gaap:ProductMember ; jalons : — / —
+     « RASolute 305: comparing zoldonrasib in combination with the investigator's choice of either gemcitabine nab-paclitaxel or modified FOLFIRINOX against the investigator's choice of the chemotherapies in patients with 1L metastatic PDAC in a placebo-controlled study. » — derniers_comptes_annuels https://www.sec.gov/Archives/edgar/data/1628171/000119312526071563/rvmd-20251231.htm
+
+ L9. zoldonrasib × 1L metastatic RAS G12D NSCLC — en_developpement, interne, stade « phase 3 »
+     traitement : ligne_propre, découpe produit — zoldonrasib en phase 3 avec indication nommée (1L NSCLC G12D) fait une ligne propre par indication.
+     segments : us-gaap:ProductMember ; jalons : — / —
+     « We also currently expect to initiate RASolve 308, a global, randomized placebo-controlled Phase 3 registrational trial evaluating zoldonrasib in combination with standard of care in patients with 1L metastatic RAS G12D NSCLC in the first half of 2026. » — derniers_comptes_annuels https://www.sec.gov/Archives/edgar/data/1628171/000119312526071563/rvmd-20251231.htm
+
+ L10. zoldonrasib × colorectal cancer (CRC) — en_developpement, interne, stade « phase 3 »
+     traitement : ligne_propre, découpe produit — zoldonrasib en phase 3 avec indication nommée (CRC) fait une ligne propre par indication.
+     segments : us-gaap:ProductMember ; jalons : — / —
+     « zoldonrasib in combination with pumitamig in patients with colorectal cancer (CRC) » — comptes_intermediaires https://www.sec.gov/Archives/edgar/data/1628171/000119312526447253/rvmd-20260930.htm
+
+ L11. elironrasib × KRAS G12C-mutated locally advanced or metastatic NSCLC who have received prior chemotherapy and immunotherapy but have not been previously treated with a KRAS G12C inhibitor — en_developpement, interne, stade « phase 1/2 »
+     traitement : rattachee → ('elironrasib', 'nsclc') — elironrasib en phase 1/2, en dessous de la phase 2, se rattache à la plateforme de recherche elironrasib en NSCLC.
+     segments : us-gaap:ProductMember ; jalons : — / —
+     « In July 2025, elironrasib received Breakthrough Therapy Designation from the FDA for the treatment of adult patients with KRAS G12C-mutated locally advanced or metastatic NSCLC who have received prior chemotherapy and immunotherapy but have not been previously treated with a KRAS G12C inhibitor. » — derniers_comptes_annuels https://www.sec.gov/Archives/edgar/data/1628171/000119312526071563/rvmd-20251231.htm
+
+ L12. elironrasib × NSCLC — en_developpement, interne, stade « phase 1/2 »
+     traitement : ligne_propre, découpe produit — elironrasib en phase 1/2 avec marché NSCLC nommé et chiffrable fait une ligne propre par indication.
+     segments : us-gaap:ProductMember ; jalons : — / —
+     « elironrasib in combination with pumitamig in patients with NSCLC » — comptes_intermediaires https://www.sec.gov/Archives/edgar/data/1628171/000119312526447253/rvmd-20260930.htm
+
+ L13. RMC-5127 × (marché non écrit) — en_developpement, interne, stade « phase 1 »
+     traitement : hors_modele — RMC-5127 en phase 1 sans marché nommé, en dessous de la phase 2, est hors modèle faute de plateforme de recherche identifiable.
+     segments : us-gaap:ProductMember ; jalons : — / —
+     « The company continues enrollment in the ongoing first-in-human trial evaluating RMC-5127, its oral RAS(ON) G12V-selective, noncovalent inhibitor, and is nearing selection of a candidate recommended Phase 2 dose. » — annonces_importantes https://www.sec.gov/Archives/edgar/data/1628171/000119312526447193/0001193125-26-447193.txt
+
+ L14. RMC-0708 × (marché non écrit) — en_developpement, interne, stade « préclinique »
+     traitement : hors_modele — RMC-0708 préclinique sans marché nommé est hors modèle.
+     segments : us-gaap:ProductMember ; jalons : — / —
+     « We also have other preclinical-stage RAS(ON) Inhibitor clinical development opportunities, including the RAS(ON) mutant-selective inhibitors RMC-0708 (Q61H) and RMC-8839 (G13C) and additional novel targeted approaches for patients with RAS-addicted cancers. » — comptes_intermediaires https://www.sec.gov/Archives/edgar/data/1628171/000119312526447253/rvmd-20260930.htm
+
+ L15. RMC-8839 × (marché non écrit) — en_developpement, interne, stade « préclinique »
+     traitement : hors_modele — RMC-8839 préclinique sans marché nommé est hors modèle.
+     segments : us-gaap:ProductMember ; jalons : — / —
+     « We also have other preclinical-stage RAS(ON) Inhibitor clinical development opportunities, including the RAS(ON) mutant-selective inhibitors RMC-0708 (Q61H) and RMC-8839 (G13C) and additional novel targeted approaches for patients with RAS-addicted cancers. » — comptes_intermediaires https://www.sec.gov/Archives/edgar/data/1628171/000119312526447253/rvmd-20260930.htm
+
+ L16. RM-055 × (marché non écrit) — en_developpement, interne, stade « préclinique »
+     traitement : hors_modele — RM-055 préclinique sans marché nommé est hors modèle.
+     segments : us-gaap:ProductMember ; jalons : — / —
+     « The company remains on track to initiate a first-in-human clinical trial evaluating RM-055, a representative of its novel class of mutant-targeted catalytic RAS(ON) inhibitors, in the fourth quarter of 2026. » — annonces_importantes https://www.sec.gov/Archives/edgar/data/1628171/000119312526447193/0001193125-26-447193.txt
+
+ L17. pumitamig (BNT327) × first-line (1L) pancreatic ductal adenocarcinoma (PDAC) — accord_non_conclu, partenariat, stade « essai clinique »
+     traitement : rattachee → ('rasonque', 'first line 1l pancreatic ductal adenocarcinoma pdac') — pumitamig en accord non conclu en 1L PDAC renforce la ligne RASONQUE 1L PDAC sans apporter de revenus propres.
+     segments : aucun ; jalons : — / —
+     « RASONQUE in combination with pumitamig in patients with first-line (1L) pancreatic ductal adenocarcinoma (PDAC) » — comptes_intermediaires https://www.sec.gov/Archives/edgar/data/1628171/000119312526447253/rvmd-20260930.htm
+
+ L18. pumitamig (BNT327) × non-small cell lung cancer (NSCLC) — accord_non_conclu, partenariat, stade « essai clinique »
+     traitement : rattachee → ('rasonque', 'non small cell lung cancer nsclc') — pumitamig en accord non conclu en NSCLC renforce la ligne RASONQUE NSCLC sans apporter de revenus propres.
+     segments : aucun ; jalons : — / —
+     « RASONQUE in combination with pumitamig in patients with non-small cell lung cancer (NSCLC) » — comptes_intermediaires https://www.sec.gov/Archives/edgar/data/1628171/000119312526447253/rvmd-20260930.htm
+
+ L19. pumitamig (BNT327) × colorectal cancer (CRC) — accord_non_conclu, partenariat, stade « essai clinique »
+     traitement : rattachee → ('zoldonrasib', 'colorectal cancer crc') — pumitamig en accord non conclu en CRC renforce la ligne zoldonrasib CRC sans apporter de revenus propres.
+     segments : aucun ; jalons : — / —
+     « zoldonrasib in combination with pumitamig in patients with colorectal cancer (CRC) » — comptes_intermediaires https://www.sec.gov/Archives/edgar/data/1628171/000119312526447253/rvmd-20260930.htm
+
+ L20. pumitamig (BNT327) × NSCLC — accord_non_conclu, partenariat, stade « essai clinique »
+     traitement : rattachee → ('elironrasib', 'nsclc') — pumitamig en accord non conclu en NSCLC renforce la ligne elironrasib NSCLC sans apporter de revenus propres.
+     segments : aucun ; jalons : — / —
+     « elironrasib in combination with pumitamig in patients with NSCLC » — comptes_intermediaires https://www.sec.gov/Archives/edgar/data/1628171/000119312526447253/rvmd-20260930.htm
+
+ Listes de l'émetteur :
+   [couvert] segment_publie : Product revenue, net (activites / us-gaap:ProductMember)
+   [couvert] liste_du_document : RASONQUE
+   [couvert] liste_du_document : daraxonrasib
+   [couvert] liste_du_document : zoldonrasib
+   [couvert] liste_du_document : RMC-9805
+   [couvert] liste_du_document : elironrasib
+   [couvert] liste_du_document : RMC-6291
+   [couvert] liste_du_document : RMC-5127
+   [couvert] liste_du_document : RMC-0708
+   [couvert] liste_du_document : RMC-8839
+ Débat : Le découpage du segment produit doit-il se faire par produit (RASONQUE, zoldonrasib, elironrasib) ou par client/marché (PDAC, NSCLC, CRC) ? — lignes [('rasonque', 'adult patients with metastatic pancreatic adenocarcinoma pdac who have received at least one prior systemic therapy or who are not candidates for multiagent systemic therapy'), ('rasonque', 'patients with pdac and metastatic ras mutant non small cell lung cancer'), ('rasonque', 'first line 1l pancreatic ductal adenocarcinoma pdac'), ('rasonque', 'non small cell lung cancer nsclc'), ('zoldonrasib', 'kras g12d mutated locally advanced or metastatic non small cell lung cancer nsclc who have been previously treated with anti pd 1 pd l1 therapy and platinum based chemotherapy'), ('zoldonrasib', 'previously untreated ras g12d colorectal cancer'), ('zoldonrasib', '1l metastatic pdac'), ('zoldonrasib', '1l metastatic ras g12d nsclc'), ('zoldonrasib', 'colorectal cancer crc'), ('elironrasib', 'nsclc')] — « The Company has one operating and reportable segment. »
+ Débat : Les combinaisons avec pumitamig (accord non conclu) doivent-elles être des lignes propres ou renforcer les lignes existantes ? — lignes [('pumitamig bnt327', 'first line 1l pancreatic ductal adenocarcinoma pdac'), ('pumitamig bnt327', 'non small cell lung cancer nsclc'), ('pumitamig bnt327', 'colorectal cancer crc'), ('pumitamig bnt327', 'nsclc')] — « In October 2026, the Company entered into a multi-part clinical trial collaboration and supply agreements with Bristol-Myers Squibb Company (BMS) pursuant to which pumitamig (BNT327), a PD-L1/VEGF bis »
+ Débat : Le marché européen de RASONQUE en PDAC 2L+ doit-il être une ligne propre ou rattaché à la ligne PDAC américaine ? — lignes [('rasonque', 'adult patients with metastatic pancreatic adenocarcinoma pdac who have received at least one prior systemic therapy or who are not candidates for multiagent systemic therapy'), ('rasonque', 'adult patients with metastatic pancreatic adenocarcinoma who have received at least one prior systemic therapy')] — « In October, the company announced that the Committee for Medicinal Products for Human Use (CHMP) of the European Medicines Agency adopted a positive opinion recommending approval of daraxonrasib as a  »
+ Signal : BANC : rapport annuel, section Activité lignes 136-440 (105754 car.), ouverture montrée (24150 car., coupée), en dernier
+ Signal : BANC : 42 passages, 89436 car.
+ Signal : « pumitamig (BNT327) » : rattaché à aucun segment publié
+ Signal : « pumitamig (BNT327) » : rattaché à aucun segment publié
+ Signal : « pumitamig (BNT327) » : rattaché à aucun segment publié
+ Signal : « pumitamig (BNT327) » : rattaché à aucun segment publié
+  [banc nouvelle #4] deepseek-ai/DeepSeek-V4.1-Flash-1017 — 15548 car. envoyés — 0.00028 $ (cumul 0.0034 $)
+
+=== Saturation (2 pages produits, 298 car.) : 0 ajout(s), dont 0 ligne(s) propre(s) nouvelle(s)
+
+--- ajouts du tour de saturation
+
+Dépense totale du banc : 0.0034 $ (4 appels)

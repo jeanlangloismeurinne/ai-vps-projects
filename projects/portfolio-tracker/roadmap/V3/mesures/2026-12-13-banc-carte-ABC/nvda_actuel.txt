@@ -1,0 +1,614 @@
+  [banc actuel #1] deepseek-ai/DeepSeek-V4.1-Flash-1017 — 150715 car. envoyés — 0.00298 $ (cumul 0.0030 $)
+  [banc actuel #2] deepseek-ai/DeepSeek-V4.1-Flash-1017 — 151923 car. envoyés — 0.00537 $ (cumul 0.0084 $)
+  [banc actuel #3] deepseek-ai/DeepSeek-V4.1-Flash-1017 — 178130 car. envoyés — 0.00458 $ (cumul 0.0129 $)
+=== NVDA variante actuel : statut lue  — 80 lignes — dépense 0.0129 $ (3 appels)
+
+=== Carte NVDA — rang 0, le 2026-12-13, statut lue — 49 passages, 40 documents
+    modèle deepseek-ai/DeepSeek-V4.1-Flash-1017 / classement deepseek-ai/DeepSeek-V4.1-Flash-1017 — référentiel 1.12.0
+    dépense : carte 0.0129 $ + relecture 0.0000 $ = 0.0129 $
+    empreinte (banc actuel)
+
+ L1. Blackwell × (marché non écrit) — vendu, non_dit, stade « Sustained strength »
+     traitement : NON CLASSÉ
+     segments : nvda:ComputeAndNetworkingSegmentMember, nvda:DataCenterMember ; jalons : — / —
+     « Sustained strength for Blackwell, with Rubin off to an extraordinary start - the fastest product ramp in NVIDIA's history » — presentation_aux_investisseurs https://s201.q4cdn.com/141608511/files/doc_financials/2027/Q327/NVDA-F3Q27-Quarterly-Presentation.pdf
+
+ L2. Blackwell Ultra × (marché non écrit) — vendu, non_dit
+     traitement : NON CLASSÉ
+     segments : nvda:ComputeAndNetworkingSegmentMember, nvda:DataCenterMember ; jalons : — / —
+     « Gross margin year-on-year increase driven by improved mix from Blackwell Ultra » — presentation_aux_investisseurs https://s201.q4cdn.com/141608511/files/doc_financials/2027/Q327/NVDA-F3Q27-Quarterly-Presentation.pdf
+
+ L3. Vera Rubin NVL72 × (marché non écrit) — vendu, non_dit, stade « MLPerf Training debut »
+     traitement : NON CLASSÉ
+     segments : nvda:ComputeAndNetworkingSegmentMember, nvda:DataCenterMember ; jalons : — / —
+     « Vera Rubin NVL72 delivered up to 2x the performance per
+GPU of Blackwell Ultra in its MLPerf Training debut » — presentation_aux_investisseurs https://s201.q4cdn.com/141608511/files/doc_financials/2027/Q327/NVDA-F3Q27-Quarterly-Presentation.pdf
+
+ L4. Vera Rubin × Hyperscale — vendu, non_dit
+     traitement : NON CLASSÉ
+     segments : nvda:ComputeAndNetworkingSegmentMember, nvda:DataCenterMember ; jalons : added nearly $20B in revenue q/q (Q3 FY27) / —
+     « Vera Rubin added nearly $20B in revenue q/q, with strong
+and diverse contribution across both Hyperscale and ACIE » — presentation_aux_investisseurs https://s201.q4cdn.com/141608511/files/doc_financials/2027/Q327/NVDA-F3Q27-Quarterly-Presentation.pdf
+     « Vera Rubin is off to an extraordinary start, the fastest
+product ramp in NVIDIA's history » — presentation_aux_investisseurs https://s201.q4cdn.com/141608511/files/doc_financials/2027/Q327/NVDA-F3Q27-Quarterly-Presentation.pdf
+
+ L5. Vera Rubin × ACIE — vendu, non_dit
+     traitement : NON CLASSÉ
+     segments : nvda:ComputeAndNetworkingSegmentMember, nvda:DataCenterMember ; jalons : added nearly $20B in revenue q/q (Q3 FY27) / —
+     « Vera Rubin added nearly $20B in revenue q/q, with strong
+and diverse contribution across both Hyperscale and ACIE » — presentation_aux_investisseurs https://s201.q4cdn.com/141608511/files/doc_financials/2027/Q327/NVDA-F3Q27-Quarterly-Presentation.pdf
+
+ L6. Advanced computing platform × AI data centers — vendu, non_dit
+     traitement : NON CLASSÉ
+     segments : nvda:ComputeAndNetworkingSegmentMember, nvda:DataCenterMember ; jalons : — / —
+     « Advanced computing platform powering AI data centers » — liste_des_programmes_ou_produits https://www.nvidia.com/en-us/networking/
+
+ L7. Ethernet platform × hyperscale AI cloud networking — vendu, non_dit
+     traitement : NON CLASSÉ
+     segments : nvda:ComputeAndNetworkingSegmentMember, nvda:DataCenterMember ; jalons : — / —
+     « Ethernet platform for hyperscale AI cloud networking » — liste_des_programmes_ou_produits https://www.nvidia.com/en-us/networking/
+
+ L8. InfiniBand switching × giant AI clusters — vendu, non_dit
+     traitement : NON CLASSÉ
+     segments : nvda:ComputeAndNetworkingSegmentMember, nvda:DataCenterMember ; jalons : — / —
+     « High-bandwidth InfiniBand switching for giant AI clusters » — liste_des_programmes_ou_produits https://www.nvidia.com/en-us/networking/
+
+ L9. InfiniBand networking × (marché non écrit) — vendu, non_dit
+     traitement : NON CLASSÉ
+     segments : nvda:ComputeAndNetworkingSegmentMember, nvda:DataCenterMember ; jalons : — / —
+     « InfiniBand networking for cloud‐native supercomputing at scale » — liste_des_programmes_ou_produits https://www.nvidia.com/en-us/networking/
+
+ L10. Spectrum Ethernet × accelerated AI networking — vendu, non_dit
+     traitement : NON CLASSÉ
+     segments : nvda:ComputeAndNetworkingSegmentMember, nvda:DataCenterMember ; jalons : — / —
+     « High performance Spectrum Ethernet for accelerated AI networking » — liste_des_programmes_ou_produits https://www.nvidia.com/en-us/networking/
+
+ L11. Infrastructure accelerators × (marché non écrit) — vendu, non_dit
+     traitement : NON CLASSÉ
+     segments : nvda:ComputeAndNetworkingSegmentMember, nvda:DataCenterMember ; jalons : — / —
+     « Infrastructure accelerators for AI‐optimized data centers » — liste_des_programmes_ou_produits https://www.nvidia.com/en-us/networking/
+
+ L12. Quantum InfiniBand × (marché non écrit) — vendu, non_dit
+     traitement : NON CLASSÉ
+     segments : nvda:ComputeAndNetworkingSegmentMember, nvda:DataCenterMember ; jalons : — / —
+     « Quantum InfiniBand platform for high‐performance AI and HPC » — liste_des_programmes_ou_produits https://www.nvidia.com/en-us/networking/
+
+ L13. 800G and 400G Ethernet and InfiniBand cables and transceivers × (marché non écrit) — vendu, non_dit
+     traitement : NON CLASSÉ
+     segments : nvda:ComputeAndNetworkingSegmentMember, nvda:DataCenterMember ; jalons : — / —
+     « 800G and 400G Ethernet and InfiniBand cables and transceivers » — liste_des_programmes_ou_produits https://www.nvidia.com/en-us/networking/
+
+ L14. Spectrum Ethernet switches × AI & HPC workloads — vendu, non_dit
+     traitement : NON CLASSÉ
+     segments : nvda:ComputeAndNetworkingSegmentMember, nvda:DataCenterMember ; jalons : — / —
+     « Spectrum Ethernet switches for AI & HPC workloads » — liste_des_programmes_ou_produits https://www.nvidia.com/en-us/networking/
+
+ L15. Ethernet SuperNICs × advanced AI networking — vendu, non_dit
+     traitement : NON CLASSÉ
+     segments : nvda:ComputeAndNetworkingSegmentMember, nvda:DataCenterMember ; jalons : — / —
+     « High performance Ethernet SuperNICs for advanced AI networking » — liste_des_programmes_ou_produits https://www.nvidia.com/en-us/networking/
+
+ L16. InfiniBand switches × (marché non écrit) — vendu, non_dit
+     traitement : NON CLASSÉ
+     segments : nvda:ComputeAndNetworkingSegmentMember, nvda:DataCenterMember ; jalons : — / —
+     « InfiniBand switches provide high performance and dense ports » — liste_des_programmes_ou_produits https://www.nvidia.com/en-us/networking/
+
+ L17. ConnectX InfiniBand × scalable AI and HPC workloads — vendu, non_dit
+     traitement : NON CLASSÉ
+     segments : nvda:ComputeAndNetworkingSegmentMember, nvda:DataCenterMember ; jalons : — / —
+     « ConnectX InfiniBand accelerates scalable AI and HPC workloads » — liste_des_programmes_ou_produits https://www.nvidia.com/en-us/networking/
+
+ L18. Co-packaged silicon photonics × massive AI networking — vendu, non_dit
+     traitement : NON CLASSÉ
+     segments : nvda:ComputeAndNetworkingSegmentMember, nvda:DataCenterMember ; jalons : — / —
+     « Co-packaged silicon photonics for massive AI networking » — liste_des_programmes_ou_produits https://www.nvidia.com/en-us/networking/
+
+ L19. ConnectX Ethernet × AI and cloud workloads — vendu, non_dit
+     traitement : NON CLASSÉ
+     segments : nvda:ComputeAndNetworkingSegmentMember, nvda:DataCenterMember ; jalons : — / —
+     « High performance ConnectX Ethernet for AI and cloud workloads » — liste_des_programmes_ou_produits https://www.nvidia.com/en-us/networking/
+
+ L20. Software suites × Ethernet and InfiniBand networking — vendu, non_dit
+     traitement : NON CLASSÉ
+     segments : nvda:ComputeAndNetworkingSegmentMember, nvda:DataCenterMember ; jalons : — / —
+     « Software suites to optimize Ethernet and InfiniBand networking » — liste_des_programmes_ou_produits https://www.nvidia.com/en-us/networking/
+
+ L21. BlueField × agentic AI — vendu, non_dit
+     traitement : NON CLASSÉ
+     segments : nvda:ComputeAndNetworkingSegmentMember, nvda:DataCenterMember ; jalons : — / —
+     « Scale agentic AI securely on BlueField and ConnectX » — liste_des_programmes_ou_produits https://www.nvidia.com/en-us/networking/
+
+ L22. AI-native AIOps platform × AI factory — vendu, non_dit
+     traitement : NON CLASSÉ
+     segments : nvda:ComputeAndNetworkingSegmentMember, nvda:DataCenterMember ; jalons : — / —
+     « AI-native AIOps platform for maximizing AI factory yield » — liste_des_programmes_ou_produits https://www.nvidia.com/en-us/networking/
+
+ L23. Linux-based data center network OS × (marché non écrit) — vendu, non_dit
+     traitement : NON CLASSÉ
+     segments : nvda:ComputeAndNetworkingSegmentMember, nvda:DataCenterMember ; jalons : — / —
+     « Linux-based data center network OS » — liste_des_programmes_ou_produits https://www.nvidia.com/en-us/networking/
+
+ L24. NVIDIA DSX Air × AI data center infrastructure — vendu, non_dit
+     traitement : NON CLASSÉ
+     segments : nvda:ComputeAndNetworkingSegmentMember, nvda:DataCenterMember ; jalons : — / —
+     « NVIDIA DSX Air builds full-stack simulations for AI data center infrastructure » — liste_des_programmes_ou_produits https://www.nvidia.com/en-us/networking/
+
+ L25. DOCA × AI agents — vendu, non_dit
+     traitement : NON CLASSÉ
+     segments : nvda:ComputeAndNetworkingSegmentMember, nvda:DataCenterMember ; jalons : — / —
+     « A trusted foundation for AI agents built on DOCA » — liste_des_programmes_ou_produits https://www.nvidia.com/en-us/networking/
+
+ L26. InfiniBand data center fabric management platform × (marché non écrit) — vendu, non_dit
+     traitement : NON CLASSÉ
+     segments : nvda:ComputeAndNetworkingSegmentMember, nvda:DataCenterMember ; jalons : — / —
+     « InfiniBand data center fabric management platform » — liste_des_programmes_ou_produits https://www.nvidia.com/en-us/networking/
+
+ L27. Open-source Linux network OS × (marché non écrit) — vendu, non_dit
+     traitement : NON CLASSÉ
+     segments : nvda:ComputeAndNetworkingSegmentMember, nvda:DataCenterMember ; jalons : — / —
+     « Open-source Linux network OS for switches » — liste_des_programmes_ou_produits https://www.nvidia.com/en-us/networking/
+
+ L28. Real-time AI data center network observability × AI data center network — vendu, non_dit
+     traitement : NON CLASSÉ
+     segments : nvda:ComputeAndNetworkingSegmentMember, nvda:DataCenterMember ; jalons : — / —
+     « Real-time AI data center network observability » — liste_des_programmes_ou_produits https://www.nvidia.com/en-us/networking/
+
+ L29. NVIDIA Sentry × agentic AI — vendu, non_dit
+     traitement : NON CLASSÉ
+     segments : nvda:ComputeAndNetworkingSegmentMember, nvda:DataCenterMember ; jalons : — / —
+     « NVIDIA Sentry runs on NVIDIA BlueField to deliver out-of-band, in-silicon security-continuously monitoring agent behavior and quarantining threats in milliseconds-even if the host is compromised. » — liste_des_programmes_ou_produits https://www.nvidia.com/en-us/networking/
+
+ L30. NVIDIA Spectrum-X Ethernet × AI — vendu, non_dit
+     traitement : NON CLASSÉ
+     segments : nvda:ComputeAndNetworkingSegmentMember, nvda:DataCenterMember ; jalons : — / —
+     « The NVIDIA Spectrum-X Ethernet platform is purpose-built for AI, delivering 1.6x higher network performance than off-the-shelf (OTS) Ethernet. » — liste_des_programmes_ou_produits https://www.nvidia.com/en-us/networking/
+
+ L31. Spectrum-XGS Ethernet × AI fabrics — vendu, non_dit
+     traitement : NON CLASSÉ
+     segments : nvda:ComputeAndNetworkingSegmentMember, nvda:DataCenterMember ; jalons : — / —
+     « Spectrum-XGS Ethernet scale-across technology enables high-performance AI fabrics that span racks, buildings, and entire campuses. » — liste_des_programmes_ou_produits https://www.nvidia.com/en-us/networking/
+
+ L32. NVIDIA BlueField × agentic AI factories — vendu, non_dit
+     traitement : NON CLASSÉ
+     segments : nvda:ComputeAndNetworkingSegmentMember, nvda:DataCenterMember ; jalons : — / —
+     « NVIDIA BlueField combines high-performance AI networking with powerful computing to power agentic AI factories. » — liste_des_programmes_ou_produits https://www.nvidia.com/en-us/networking/
+
+ L33. NVIDIA DOCA × agentic AI — vendu, non_dit
+     traitement : NON CLASSÉ
+     segments : nvda:ComputeAndNetworkingSegmentMember, nvda:DataCenterMember ; jalons : — / —
+     « NVIDIA DOCA is the unified software platform that unlocks the full potential of NVIDIA BlueField and NVIDIA ConnectXTM for agentic AI. » — liste_des_programmes_ou_produits https://www.nvidia.com/en-us/networking/
+
+ L34. DGX Cloud × (marché non écrit) — vendu, non_dit
+     traitement : NON CLASSÉ
+     segments : nvda:ComputeAndNetworkingSegmentMember, nvda:DataCenterMember ; jalons : — / —
+     « DGXTM Cloud is NVIDIA's internal cloud environment for building and operating AI at scale to support NVIDIA's most demanding internal AI use cases. » — liste_des_programmes_ou_produits https://www.nvidia.com/en-eu/data-center/dgx-cloud/
+
+ L35. NVIDIA Nemotron × (marché non écrit) — vendu, interne
+     traitement : NON CLASSÉ
+     segments : nvda:ComputeAndNetworkingSegmentMember, nvda:DataCenterMember ; jalons : — / —
+     « NVIDIA NemotronTM is a family of open models trained and optimized on NVIDIA DGX Cloud, demonstrating the scale and reliability of NVIDIA's AI factory, and supporting multi-node training across tens of thousands of GPUs in production. » — liste_des_programmes_ou_produits https://www.nvidia.com/en-eu/data-center/dgx-cloud/
+
+ L36. NVIDIA Alpamayo × autonomous vehicles — vendu, non_dit
+     traitement : NON CLASSÉ
+     segments : nvda:ComputeAndNetworkingSegmentMember, nvda:EdgeComputingMember ; jalons : — / —
+     « NVIDIA Alpamayo is an open portfolio of AI models, simulation frameworks, and physical AI datasets designed to accelerate the development of safe, transparent, and reasoning-based autonomous vehicles. » — liste_des_programmes_ou_produits https://www.nvidia.com/en-eu/data-center/dgx-cloud/
+
+ L37. NVIDIA Isaac GR00T × humanoid robots — vendu, non_dit
+     traitement : NON CLASSÉ
+     segments : nvda:ComputeAndNetworkingSegmentMember, nvda:EdgeComputingMember ; jalons : — / —
+     « NVIDIA IsaacTM GR00T is an open vision-language-action model for humanoid robots, delivering humanlike reasoning powered by Cosmos Reason to understand and act in the physical world. » — liste_des_programmes_ou_produits https://www.nvidia.com/en-eu/data-center/dgx-cloud/
+
+ L38. NVIDIA Cosmos × physical AI systems such as autonomous vehicles and robots — vendu, non_dit
+     traitement : NON CLASSÉ
+     segments : nvda:ComputeAndNetworkingSegmentMember, nvda:EdgeComputingMember ; jalons : — / —
+     « NVIDIA CosmosTM is a platform of state-of-the-art generative world foundation models, advanced tokenizers, guardrails, and an accelerated data processing and curation pipeline built to accelerate the development of physical AI systems such as autonomous vehicles and robots. » — liste_des_programmes_ou_produits https://www.nvidia.com/en-eu/data-center/dgx-cloud/
+
+ L39. NVIDIA DSX OS × AI factories — vendu, non_dit
+     traitement : NON CLASSÉ
+     segments : nvda:ComputeAndNetworkingSegmentMember, nvda:DataCenterMember ; jalons : — / —
+     « NVIDIA DSX OS is the operating layer for AI factories, helping partners bring infrastructure online, maintain runtime consistency, automate fleet health, and operate AI infrastructure reliably at scale. » — liste_des_programmes_ou_produits https://www.nvidia.com/en-eu/data-center/dgx-cloud/
+
+ L40. NVIDIA DGX Cloud with AWS × AWS — vendu, partenariat
+     traitement : NON CLASSÉ
+     segments : nvda:ComputeAndNetworkingSegmentMember, nvda:DataCenterMember ; jalons : — / —
+     « NVIDIA DGX Cloud with AWS is a high-performance, fully managed AI training platform that provides co-engineered NVIDIA accelerated computing clusters optimized for AWS with flexible term lengths and access to NVIDIA experts. » — liste_des_programmes_ou_produits https://www.nvidia.com/en-eu/data-center/dgx-cloud/
+
+ L41. NVIDIA DGX Cloud with Google Cloud × Google Cloud — vendu, partenariat
+     traitement : NON CLASSÉ
+     segments : nvda:ComputeAndNetworkingSegmentMember, nvda:DataCenterMember ; jalons : — / —
+     « NVIDIA DGX Cloud with Google Cloud is a high-performance, fully managed AI training platform that provides co-engineered NVIDIA accelerated computing clusters optimized for Google Cloud with flexible term lengths and access to NVIDIA experts. » — liste_des_programmes_ou_produits https://www.nvidia.com/en-eu/data-center/dgx-cloud/
+
+ L42. NVIDIA DGX Cloud with Microsoft Azure × Microsoft Azure — vendu, partenariat
+     traitement : NON CLASSÉ
+     segments : nvda:ComputeAndNetworkingSegmentMember, nvda:DataCenterMember ; jalons : — / —
+     « NVIDIA DGX Cloud with Microsoft Azure is a high-performance, fully managed AI training platform that provides co-engineered NVIDIA accelerated computing clusters optimized for Azure with flexible term lengths and access to NVIDIA experts. » — liste_des_programmes_ou_produits https://www.nvidia.com/en-eu/data-center/dgx-cloud/
+
+ L43. NVIDIA DGX Cloud with OCI × OCI — vendu, partenariat
+     traitement : NON CLASSÉ
+     segments : nvda:ComputeAndNetworkingSegmentMember, nvda:DataCenterMember ; jalons : — / —
+     « NVIDIA DGX Cloud with OCI is a high-performance, fully managed AI training platform that provides co-engineered NVIDIA accelerated computing clusters optimized for OCI with flexible term lengths and access to NVIDIA experts. » — liste_des_programmes_ou_produits https://www.nvidia.com/en-eu/data-center/dgx-cloud/
+
+ L44. NVIDIA IGX × industrial, robotics, and medical environments — vendu, non_dit
+     traitement : NON CLASSÉ
+     segments : nvda:ComputeAndNetworkingSegmentMember, nvda:EdgeComputingMember ; jalons : — / —
+     « NVIDIA IGXTM is an industrial-grade, edge AI platform that combines enterprise-level hardware, software, and support. It's purpose-built for industrial, robotics, and medical environments, delivering powerful AI compute, high-bandwidth sensor processing, enterprise security, and robot safety. » — liste_des_programmes_ou_produits https://www.nvidia.com/en-eu/edge-computing/products/igx/
+
+ L45. NVIDIA IGX Thor × next-gen robots, medical devices, and intelligent industrial systems — vendu, non_dit, stade « Now Generally Available »
+     traitement : NON CLASSÉ
+     segments : nvda:ComputeAndNetworkingSegmentMember, nvda:EdgeComputingMember ; jalons : Now Generally Available / —
+     « Discover NVIDIA IGX ThorTM, an industrial-grade platform delivering breakthrough edge AI performance, safety, and reliability for next-gen robots, medical devices, and intelligent industrial systems. » — liste_des_programmes_ou_produits https://www.nvidia.com/en-eu/edge-computing/products/igx/
+
+ L46. NVIDIA Halos OS × industrial robots — vendu, non_dit
+     traitement : NON CLASSÉ
+     segments : nvda:ComputeAndNetworkingSegmentMember, nvda:EdgeComputingMember ; jalons : — / —
+     « Bring real-time safety to industrial robots with NVIDIA Halos OS, purpose-built for IGX. » — liste_des_programmes_ou_produits https://www.nvidia.com/en-eu/edge-computing/products/igx/
+
+ L47. NVIDIA DSX × AI factories — vendu, non_dit, stade « Launched »
+     traitement : NON CLASSÉ
+     segments : nvda:ComputeAndNetworkingSegmentMember, nvda:DataCenterMember ; jalons : Launched / —
+     « The NVIDIA DSXTM AI factory platform unifies design, simulation, operations, and ecosystem technologies to help partners optimize resource use and operate AI factories efficiently. » — liste_des_programmes_ou_produits https://www.nvidia.com/en-eu/data-center/products/dsx/
+     « Launched the NVIDIA DSXTM platform, providing infrastructure builders a complete playbook to design, build and operate AI factories at scale. » — annonces_importantes https://www.sec.gov/Archives/edgar/data/1045810/000104581026000073/0001045810-26-000073.txt
+
+ L48. NVIDIA DSX POD × (marché non écrit) — accord_non_conclu, partenariat, stade « will be the first to manufacture »
+     traitement : NON CLASSÉ
+     segments : nvda:ComputeAndNetworkingSegmentMember, nvda:DataCenterMember ; jalons : — / —
+     « Foxconn will be the first to manufacture containers using the NVIDIA DSX POD reference design at its facility in Houston, Texas. » — liste_des_programmes_ou_produits https://www.nvidia.com/en-eu/data-center/products/dsx/
+
+ L49. NVIDIA Omniverse DSX Blueprint × large-scale AI factories — vendu, non_dit, stade « generally available »
+     traitement : NON CLASSÉ
+     segments : nvda:ComputeAndNetworkingSegmentMember, nvda:DataCenterMember ; jalons : generally available on build.nvidia.com / —
+     « The NVIDIA OmniverseTM DSX Blueprint is an open, comprehensive framework within DSX Sim for designing and operating large-scale AI factories. It is generally available on build.nvidia.com and fully compatible with the NVIDIA Vera Rubin DSX AI Factory reference design. » — liste_des_programmes_ou_produits https://www.nvidia.com/en-eu/data-center/products/dsx/
+
+ L50. NVIDIA Vera Rubin NVL72 × (marché non écrit) — vendu, non_dit, stade « began shipping »
+     traitement : NON CLASSÉ
+     segments : nvda:ComputeAndNetworkingSegmentMember, nvda:DataCenterMember ; jalons : began shipping (Q3 FY27) / coming online soon
+     « NVIDIA Vera Rubin NVL72 unifies 72 NVIDIA Rubin GPUs, 36 NVIDIA Vera CPUs, NVIDIA® ConnectX®-9 SuperNICs, and NVIDIA BlueField®-4 DPUs. » — liste_des_programmes_ou_produits https://www.nvidia.com/en-us/data-center/products/
+     « Ramped production and began shipping NVIDIA Vera Rubin NVL72 - the fastest product ramp in the company's history - with racks running at partners including CoreWeave, Google Cloud, Microsoft Azure, Oracle Cloud Infrastructure and Nebius, and coming online soon at SpaceXSI. » — annonces_importantes https://www.sec.gov/Archives/edgar/data/1045810/000104581026000088/0001045810-26-000088.txt
+
+ L51. NVIDIA Groq 3 LPX × agentic systems — vendu, licence
+     traitement : NON CLASSÉ
+     segments : nvda:ComputeAndNetworkingSegmentMember, nvda:DataCenterMember ; jalons : — / —
+     « NVIDIA Groq 3 LPXTM is the inference accelerator for NVIDIA Vera Rubin, designed to meet the low-latency and large-context demands of agentic systems. » — liste_des_programmes_ou_produits https://www.nvidia.com/en-us/data-center/products/
+
+ L52. NVIDIA DGX Vera Rubin NVL72 × enterprises — vendu, non_dit
+     traitement : NON CLASSÉ
+     segments : nvda:ComputeAndNetworkingSegmentMember, nvda:DataCenterMember ; jalons : — / —
+     « NVIDIA DGXTM Vera Rubin NVL72 provides enterprises with a turnkey, ready-to-deploy AI infrastructure solution built upon the NVIDIA Rubin platform, purpose-built to be deployed at scale to accelerate the most complex AI models. » — liste_des_programmes_ou_produits https://www.nvidia.com/en-us/data-center/products/
+
+ L53. NVIDIA HGX × every data center — vendu, non_dit
+     traitement : NON CLASSÉ
+     segments : nvda:ComputeAndNetworkingSegmentMember, nvda:DataCenterMember ; jalons : — / —
+     « The NVIDIA HGXTM platform brings together the full power of NVIDIA GPUs, NVIDIA NVLink, NVIDIA networking, and fully optimized AI and high-performance computing (HPC) software stacks to drive the highest application performance and the fastest time to insights for every data center. » — liste_des_programmes_ou_produits https://www.nvidia.com/en-us/data-center/products/
+
+ L54. NVIDIA DGX Rubin NVL8 × every AI workload — vendu, non_dit
+     traitement : NON CLASSÉ
+     segments : nvda:ComputeAndNetworkingSegmentMember, nvda:DataCenterMember ; jalons : — / —
+     « NVIDIA DGX Rubin NVL8 is a liquid-cooled AI system powered by eight NVIDIA Rubin GPUs and sixth-generation NVLink, purpose-built to accelerate training, inference, and post-training for every AI workload. » — liste_des_programmes_ou_produits https://www.nvidia.com/en-us/data-center/products/
+
+ L55. NVIDIA Vera × reinforcement learning and agentic AI — vendu, non_dit
+     traitement : NON CLASSÉ
+     segments : nvda:ComputeAndNetworkingSegmentMember, nvda:DataCenterMember ; jalons : — / —
+     « NVIDIA Vera is built for reinforcement learning and agentic AI, powering the code, tools, and data workflows that operate beyond the model. » — liste_des_programmes_ou_produits https://www.nvidia.com/en-us/data-center/products/
+
+ L56. NVIDIA GB300 NVL72 × (marché non écrit) — vendu, non_dit
+     traitement : NON CLASSÉ
+     segments : nvda:ComputeAndNetworkingSegmentMember, nvda:DataCenterMember ; jalons : — / —
+     « The NVIDIA GB300 NVL72 connects 36 NVIDIA GraceTM CPUs and 72 NVIDIA Blackwell Ultra GPUs in a rack-scale design, supercharging inference, training, and data processing. » — liste_des_programmes_ou_produits https://www.nvidia.com/en-us/data-center/products/
+
+ L57. NVIDIA GB200 NVL72 × (marché non écrit) — vendu, non_dit
+     traitement : NON CLASSÉ
+     segments : nvda:ComputeAndNetworkingSegmentMember, nvda:DataCenterMember ; jalons : — / —
+     « The NVIDIA GB200 NVL72 connects 36 NVIDIA Grace CPUs and 72 NVIDIA Blackwell GPUs in a rack-scale design, supercharging generative AI, data processing, and high-performance computing. » — liste_des_programmes_ou_produits https://www.nvidia.com/en-us/data-center/products/
+
+ L58. NVIDIA RTX PRO 4500 Blackwell Server Edition × enterprise workloads — vendu, non_dit
+     traitement : NON CLASSÉ
+     segments : nvda:GraphicsSegmentMember, nvda:DataCenterMember ; jalons : — / —
+     « The NVIDIA RTX PROTM 4500 Blackwell Server Edition GPU, based on the revolutionary NVIDIA Blackwell architecture, is an energy-efficient, multi-workload accelerator designed to deliver breakthrough performance across a broad range of enterprise workloads, from AI inference, data science, and process » — liste_des_programmes_ou_produits https://www.nvidia.com/en-us/data-center/products/
+
+ L59. NVIDIA RTX PRO 6000 Blackwell Server Edition × enterprise data center workloads — vendu, non_dit
+     traitement : NON CLASSÉ
+     segments : nvda:GraphicsSegmentMember, nvda:DataCenterMember ; jalons : — / —
+     « The NVIDIA RTX PRO 6000 Blackwell Server Edition GPU delivers a powerful combination of AI and visual computing capabilities to accelerate enterprise data center workloads. » — liste_des_programmes_ou_produits https://www.nvidia.com/en-us/data-center/products/
+
+ L60. NVIDIA Vera Rubin × agentic AI and AI reasoning — vendu, non_dit
+     traitement : NON CLASSÉ
+     segments : nvda:ComputeAndNetworkingSegmentMember, nvda:DataCenterMember ; jalons : — / —
+     « NVIDIA Vera Rubin is built for the next generation of AI, supercharging agentic AI and AI reasoning. » — liste_des_programmes_ou_produits https://www.nvidia.com/en-us/data-center/products/
+
+ L61. NVIDIA Blackwell × generative AI and accelerated computing — vendu, non_dit
+     traitement : NON CLASSÉ
+     segments : nvda:ComputeAndNetworkingSegmentMember, nvda:DataCenterMember ; jalons : — / —
+     « NVIDIA Blackwell is defining the next chapter in generative AI and accelerated computing with unparalleled performance, efficiency, and scale. » — liste_des_programmes_ou_produits https://www.nvidia.com/en-us/data-center/products/
+
+ L62. NVIDIA MGX × (marché non écrit) — vendu, non_dit
+     traitement : NON CLASSÉ
+     segments : nvda:ComputeAndNetworkingSegmentMember, nvda:DataCenterMember ; jalons : — / —
+     « NVIDIA MGXTM is a modular reference architecture for accelerated computing that supports hundreds of GPU, DPU, CPU, storage, and networking combinations for AI, high-performance computing, and NVIDIA OmniverseTM workloads. » — liste_des_programmes_ou_produits https://www.nvidia.com/en-us/data-center/products/
+
+ L63. NVIDIA STX × full AI lifecycle — vendu, non_dit
+     traitement : NON CLASSÉ
+     segments : nvda:ComputeAndNetworkingSegmentMember, nvda:DataCenterMember ; jalons : — / —
+     « By leveraging the NVIDIA Vera Rubin architecture, BlueField-4, and Spectrum-X networking, the NVIDIA STX modular foundation serves as the basis for building a universal data engine that accelerates the full AI lifecycle, from training and analytics to real-time agentic inference. » — liste_des_programmes_ou_produits https://www.nvidia.com/en-us/data-center/products/
+
+ L64. NVIDIA DGX × enterprise AI — vendu, non_dit
+     traitement : NON CLASSÉ
+     segments : nvda:ComputeAndNetworkingSegmentMember, nvda:DataCenterMember ; jalons : — / —
+     « Built from the ground up for enterprise AI, the NVIDIA DGX platform incorporates the best of NVIDIA software, infrastructure, and expertise in a modern, unified AI development solution that spans from the cloud to on-premises data centers. » — liste_des_programmes_ou_produits https://www.nvidia.com/en-us/data-center/products/
+
+ L65. Hugging Face × (marché non écrit) — accord_non_conclu, acquisition, stade « agreement to acquire »
+     traitement : ligne_propre, découpe produit — L'acquisition de Hugging Face apportera une plateforme de modèles ouverts non portée par les autres lignes, donc ligne propre par produit.
+     segments : aucun ; jalons : — / expected to close (first half of 2027)
+     « Announced an agreement to acquire Hugging Face to scale its platform and make intelligence more open, capable and accessible. » — annonces_importantes https://www.sec.gov/Archives/edgar/data/1045810/000104581026000088/0001045810-26-000088.txt
+
+ L66. NVIDIA Open Agent Safety Platform × (marché non écrit) — vendu, non_dit, stade « Launched »
+     traitement : NON CLASSÉ
+     segments : nvda:ComputeAndNetworkingSegmentMember, nvda:DataCenterMember ; jalons : Launched / —
+     « Launched NVIDIA Open Agent Safety Platform and introduced the NVIDIA OpenShell Reference Architecture, combining open source OpenShell software, Vera Rubin for model inference, Vera CPUs for agent execution and BlueField®-4 DPUs running NVIDIA Sentry to independently monitor agent behavior and enfor » — annonces_importantes https://www.sec.gov/Archives/edgar/data/1045810/000104581026000088/0001045810-26-000088.txt
+
+ L67. independent financing platforms × AI infrastructure — accord_non_conclu, partenariat, stade « memorandums of understanding »
+     traitement : hors_modele — Les plateformes de financement indépendantes sont des accords non conclu qui ne génèrent pas directement de revenus produits, donc hors modèle.
+     segments : aucun ; jalons : entered into memorandums of understanding (August 2026) / —
+     « In August 2026, we entered into memorandums of understanding with several large capital providers to establish independent financing platforms designed to mobilize more than $500 billion of third-party capital over time to support the deployment of AI infrastructure. » — comptes_intermediaires https://www.sec.gov/Archives/edgar/data/1045810/000104581026000075/nvda-20260726.htm
+
+ L68. Vera Rubin NVL72 systems and Vera CPUs × Oracle Cloud Infrastructure — vendu, partenariat, stade « general availability »
+     traitement : NON CLASSÉ
+     segments : nvda:ComputeAndNetworkingSegmentMember, nvda:DataCenterMember ; jalons : general availability / —
+     « Expanded the Vera Rubin cloud ecosystem, announcing general availability of Vera Rubin NVL72 systems and Vera CPUs on Oracle Cloud Infrastructure, general availability of Google Cloud's Vera Rubin-powered A5X instances and the continued buildout of SpaceXSI's infrastructure. » — annonces_importantes https://www.sec.gov/Archives/edgar/data/1045810/000104581026000088/0001045810-26-000088.txt
+
+ L69. Vera Rubin-powered A5X instances × Google Cloud — vendu, partenariat, stade « general availability »
+     traitement : NON CLASSÉ
+     segments : nvda:ComputeAndNetworkingSegmentMember, nvda:DataCenterMember ; jalons : general availability / —
+     « Expanded the Vera Rubin cloud ecosystem, announcing general availability of Vera Rubin NVL72 systems and Vera CPUs on Oracle Cloud Infrastructure, general availability of Google Cloud's Vera Rubin-powered A5X instances and the continued buildout of SpaceXSI's infrastructure. » — annonces_importantes https://www.sec.gov/Archives/edgar/data/1045810/000104581026000088/0001045810-26-000088.txt
+
+ L70. Data Center × (marché non écrit) — vendu, non_dit
+     traitement : NON CLASSÉ
+     segments : nvda:DataCenterMember ; jalons : — / —
+     « We will have two market platforms - Data Center and Edge Computing. » — annonces_importantes https://www.sec.gov/Archives/edgar/data/1045810/000104581026000051/0001045810-26-000051.txt
+
+ L71. Hyperscale × (marché non écrit) — vendu, non_dit
+     traitement : NON CLASSÉ
+     segments : nvda:DataCenterMember ; jalons : — / —
+     « Within Data Center, we will report two sub-markets, Hyperscale and ACIE which incorporates AI Clouds, Industrial, and Enterprise. » — annonces_importantes https://www.sec.gov/Archives/edgar/data/1045810/000104581026000051/0001045810-26-000051.txt
+
+ L72. ACIE × (marché non écrit) — vendu, non_dit
+     traitement : NON CLASSÉ
+     segments : nvda:DataCenterMember ; jalons : — / —
+     « Within Data Center, we will report two sub-markets, Hyperscale and ACIE which incorporates AI Clouds, Industrial, and Enterprise. » — annonces_importantes https://www.sec.gov/Archives/edgar/data/1045810/000104581026000051/0001045810-26-000051.txt
+
+ L73. Edge Computing × (marché non écrit) — vendu, non_dit
+     traitement : NON CLASSÉ
+     segments : nvda:EdgeComputingMember ; jalons : — / —
+     « Edge Computing highlights devices for agentic and physical AI including PCs, game consoles, workstations, AI-RAN base stations, robotics and automotive. » — annonces_importantes https://www.sec.gov/Archives/edgar/data/1045810/000104581026000051/0001045810-26-000051.txt
+
+ L74. Data Center Hopper products × China — vendu, non_dit
+     traitement : NON CLASSÉ
+     segments : nvda:ComputeAndNetworkingSegmentMember, nvda:DataCenterMember, nvda:ChinaIncludingHongKongMember ; jalons : Shipments of $2.4 billion (Q3 FY27) / —
+     « Shipments of Data Center Hopper products to China during the quarter were $2.4 billion. » — annonces_importantes https://www.sec.gov/Archives/edgar/data/1045810/000104581026000088/0001045810-26-000088.txt
+
+ L75. GeForce GPUs × gaming and PCs — vendu, non_dit
+     traitement : ligne_propre, découpe produit — GeForce est une gamme GPU vendue sur le marché gaming/PC, donc ligne propre par produit.
+     segments : nvda:GraphicsSegmentMember ; jalons : — / —
+     « The Graphics segment includes GeForce GPUs for gaming and PCs, and Quadro/NVIDIA RTX GPUs for enterprise workstation graphics. » — comptes_intermediaires https://www.sec.gov/Archives/edgar/data/1045810/000104581026000075/nvda-20260726.htm
+
+ L76. Quadro/NVIDIA RTX GPUs × enterprise workstation graphics — vendu, non_dit
+     traitement : ligne_propre, découpe produit — Quadro/RTX est une gamme GPU vendue sur le marché des stations de travail, donc ligne propre par produit.
+     segments : nvda:GraphicsSegmentMember ; jalons : — / —
+     « The Graphics segment includes GeForce GPUs for gaming and PCs, and Quadro/NVIDIA RTX GPUs for enterprise workstation graphics. » — comptes_intermediaires https://www.sec.gov/Archives/edgar/data/1045810/000104581026000075/nvda-20260726.htm
+
+ L77. NVIDIA DLSS 5 × GeForce RTX 50 Series GPUs, GeForce NOW and RTX Spark — vendu, non_dit, stade « Launched »
+     traitement : rattachee → ('geforce gpus', 'gaming and pcs') — DLSS 5 est une technologie logicielle pour GeForce RTX, donc rattachée à la ligne GeForce L75.
+     segments : nvda:GraphicsSegmentMember, nvda:EdgeComputingMember ; jalons : Launched / coming soon
+     « Launched NVIDIA DLSS 5 in NBA 2K27 and Hogwarts Legacy, bringing AI-powered, photorealistic lighting and materials to GeForce RTX 50 Series GPUs, GeForce NOW and RTX Spark, and coming soon to Where Winds Meet. » — annonces_importantes https://www.sec.gov/Archives/edgar/data/1045810/000104581026000088/0001045810-26-000088.txt
+
+ L78. NVIDIA DGX Spark 64GB × desktops — vendu, non_dit
+     traitement : NON CLASSÉ
+     segments : nvda:ComputeAndNetworkingSegmentMember, nvda:EdgeComputingMember ; jalons : — / —
+     « Expanded the NVIDIA local AI lineup with a new NVIDIA DGX Spark 64GB model, bringing near-frontier AI capabilities to desktops at a more accessible price point » — annonces_importantes https://www.sec.gov/Archives/edgar/data/1045810/000104581026000088/0001045810-26-000088.txt
+
+ L79. Rubin platform × (marché non écrit) — en_developpement, non_dit, stade « expect to start shipping »
+     traitement : NON CLASSÉ
+     segments : nvda:ComputeAndNetworkingSegmentMember, nvda:DataCenterMember ; jalons : — / start shipping (second half of fiscal year 2027)
+     « We expect our Rubin platform to start shipping in the second half of fiscal year 2027. » — comptes_intermediaires https://www.sec.gov/Archives/edgar/data/1045810/000104581026000052/nvda-20260426.htm
+
+ L80. NVIDIA Vera CPUs × SpaceXAI — accord_non_conclu, partenariat, stade « will deploy »
+     traitement : NON CLASSÉ
+     segments : nvda:ComputeAndNetworkingSegmentMember, nvda:DataCenterMember ; jalons : — / —
+     « Announced that SpaceXAI will deploy NVIDIA Vera CPUs to accelerate its next generation of agentic AI applications. » — annonces_importantes https://www.sec.gov/Archives/edgar/data/1045810/000104581026000073/0001045810-26-000073.txt
+
+ Listes de l'émetteur :
+   [couvert] segment_publie : Compute & Networking (secteurs / nvda:ComputeAndNetworkingSegmentMember)
+   [couvert] segment_publie : Graphics (secteurs / nvda:GraphicsSegmentMember)
+   [couvert] segment_publie : Data Center (activites / nvda:DataCenterMember)
+   [couvert] segment_publie : Edge Computing (activites / nvda:EdgeComputingMember)
+   [NON COUVERT] segment_publie : Taiwan (geographie / country:TW)
+   [NON COUVERT] segment_publie : United States (geographie / country:US)
+   [couvert] segment_publie : China (including Hong Kong) (geographie / nvda:ChinaIncludingHongKongMember)
+   [NON COUVERT] segment_publie : Other countries (geographie / nvda:OtherCountriesMember)
+   [couvert] liste_du_document : Hyperscale
+   [couvert] liste_du_document : ACIE
+   [NON COUVERT] liste_du_document : Dividends
+   [NON COUVERT] liste_du_document : Share Repurchases
+   [couvert] liste_du_document : Data Center
+   [couvert] liste_du_document : Edge Computing
+   [couvert] liste_du_document : Compute & Networking
+   [couvert] liste_du_document : Graphics
+   [NON COUVERT] liste_du_document : AI Clouds
+   [NON COUVERT] liste_du_document : Industrial
+   [NON COUVERT] liste_du_document : Enterprise
+   [NON COUVERT] liste_du_document : PCs
+   [NON COUVERT] liste_du_document : game consoles
+   [NON COUVERT] liste_du_document : workstations
+   [NON COUVERT] liste_du_document : AI-RAN base stations
+   [NON COUVERT] liste_du_document : robotics
+   [NON COUVERT] liste_du_document : automotive
+   [NON COUVERT] liste_du_document : AI Clouds, Industrial, & Enterprise
+   [NON COUVERT] liste_du_document : United States
+   [NON COUVERT] liste_du_document : Taiwan
+   [couvert] liste_du_document : China (including Hong Kong)
+   [NON COUVERT] liste_du_document : Other
+   [couvert] liste_du_document : GeForce GPUs
+   [couvert] liste_du_document : Quadro/NVIDIA RTX GPUs
+ Débat : Le découpage du segment Data Center doit-il se faire par sous-marché client (Hyperscale vs ACIE) ou par produit (Blackwell vs Vera Rubin) ? — lignes [('vera rubin', 'hyperscale'), ('vera rubin', 'acie'), ('data center', ''), ('hyperscale', ''), ('acie', '')] — « Vera Rubin added nearly $20B in revenue q/q, with strong
+and diverse contribution across both Hyperscale and ACIE »
+ Débat : L'acquisition de Hugging Face doit-elle être modélisée comme une ligne propre de plateforme de modèles ouverts ou comme un simple renforcement de la plateforme DGX/Nemotron ? — lignes [('hugging face', ''), ('nvidia dgx', 'enterprise ai'), ('nvidia nemotron', '')] — « On September 2, 2026, NVIDIA Corporation ("NVIDIA") entered into a definitive agreement to acquire Hugging Face, Inc. ("Hugging Face"). Hugging Face operates a platform and community for developing, s »
+ Débat : Les plateformes de financement indépendantes de 500 Md$ doivent-elles être exclues du modèle ou considérées comme un levier de revenus futurs pour les lignes Data Center ? — lignes [('independent financing platforms', 'ai infrastructure'), ('data center', '')] — « In August 2026, we entered into memorandums of understanding with several large capital providers to establish independent financing platforms designed to mobilize more than $500 billion of third-part »
+ Refus : élément 66 : le nom 'NVIDIA RTX PRO Servers' n'est pas écrit dans le passage P8
+ Refus : élément 69 (NVIDIA NVLink Fusion) : statut hors de la liste 'partenariat'
+ Refus : élément 71 : le nom 'SB Energy PORTS-Pike Technology Campus' n'est pas écrit dans le passage P20
+ Refus : élément 82 : le nom 'NVIDIA RTX Spark laptops' n'est pas écrit dans le passage P37
+ Refus : élément 85 : le nom 'NVIDIA Halos SAFE framework' n'est pas écrit dans le passage P37
+ Refus : élément 87 : le nom 'NVIDIA Vera BlueField-4 STX' n'est pas écrit dans le passage P49
+ Refus : élément 90 : le nom 'SB Energy partnership' n'est pas écrit dans le passage P49
+ Refus : non nommés : passage inconnu, nombre absent ou phrase hors du passage
+ Refus : segment 'nvda:ComputeAndNetworkingSegmentMember' découpé deux fois (client et produit) — classement refusé pour L1, L4, L5, L12, L30, L32, L36, L37, L44, L47, L64, L74 : elles seraient comptées deux fois
+ Refus : segment 'nvda:DataCenterMember' découpé deux fois (client et produit) — classement refusé pour L1, L4, L5, L12, L30, L32, L47, L59, L64, L70, L71, L72, L74 : elles seraient comptées deux fois
+ Refus : segment 'nvda:EdgeComputingMember' découpé deux fois (client et produit) — classement refusé pour L36, L37, L44, L73 : elles seraient comptées deux fois
+ Refus : L2 (Blackwell Ultra) : rattachée à L1, qui n'est pas une ligne propre retenue
+ Refus : L3 (Vera Rubin NVL72) : rattachée à L4, qui n'est pas une ligne propre retenue
+ Refus : L6 (Advanced computing platform) : rattachée à L4, qui n'est pas une ligne propre retenue
+ Refus : L7 (Ethernet platform) : rattachée à L30, qui n'est pas une ligne propre retenue
+ Refus : L8 (InfiniBand switching) : rattachée à L12, qui n'est pas une ligne propre retenue
+ Refus : L9 (InfiniBand networking) : rattachée à L12, qui n'est pas une ligne propre retenue
+ Refus : L10 (Spectrum Ethernet) : rattachée à L30, qui n'est pas une ligne propre retenue
+ Refus : L11 (Infrastructure accelerators) : rattachée à L4, qui n'est pas une ligne propre retenue
+ Refus : L13 (800G and 400G Ethernet and InfiniBand cables and transceivers) : rattachée à L12, qui n'est pas une ligne propre retenue
+ Refus : L14 (Spectrum Ethernet switches) : rattachée à L30, qui n'est pas une ligne propre retenue
+ Refus : L15 (Ethernet SuperNICs) : rattachée à L30, qui n'est pas une ligne propre retenue
+ Refus : L16 (InfiniBand switches) : rattachée à L12, qui n'est pas une ligne propre retenue
+ Refus : L17 (ConnectX InfiniBand) : rattachée à L12, qui n'est pas une ligne propre retenue
+ Refus : L18 (Co-packaged silicon photonics) : rattachée à L30, qui n'est pas une ligne propre retenue
+ Refus : L19 (ConnectX Ethernet) : rattachée à L30, qui n'est pas une ligne propre retenue
+ Refus : L20 (Software suites) : rattachée à L30, qui n'est pas une ligne propre retenue
+ Refus : L21 (BlueField) : rattachée à L32, qui n'est pas une ligne propre retenue
+ Refus : L22 (AI-native AIOps platform) : rattachée à L47, qui n'est pas une ligne propre retenue
+ Refus : L23 (Linux-based data center network OS) : rattachée à L47, qui n'est pas une ligne propre retenue
+ Refus : L24 (NVIDIA DSX Air) : rattachée à L47, qui n'est pas une ligne propre retenue
+ Refus : L25 (DOCA) : rattachée à L33, qui n'est pas une ligne propre retenue
+ Refus : L26 (InfiniBand data center fabric management platform) : rattachée à L12, qui n'est pas une ligne propre retenue
+ Refus : L27 (Open-source Linux network OS) : rattachée à L47, qui n'est pas une ligne propre retenue
+ Refus : L28 (Real-time AI data center network observability) : rattachée à L47, qui n'est pas une ligne propre retenue
+ Refus : L29 (NVIDIA Sentry) : rattachée à L32, qui n'est pas une ligne propre retenue
+ Refus : L31 (Spectrum-XGS Ethernet) : rattachée à L30, qui n'est pas une ligne propre retenue
+ Refus : L33 (NVIDIA DOCA) : rattachée à L32, qui n'est pas une ligne propre retenue
+ Refus : L34 (DGX Cloud) : rattachée à L64, qui n'est pas une ligne propre retenue
+ Refus : L35 (NVIDIA Nemotron) : rattachée à L64, qui n'est pas une ligne propre retenue
+ Refus : L38 (NVIDIA Cosmos) : rattachée à L36, qui n'est pas une ligne propre retenue
+ Refus : L39 (NVIDIA DSX OS) : rattachée à L47, qui n'est pas une ligne propre retenue
+ Refus : L40 (NVIDIA DGX Cloud with AWS) : rattachée à L64, qui n'est pas une ligne propre retenue
+ Refus : L41 (NVIDIA DGX Cloud with Google Cloud) : rattachée à L64, qui n'est pas une ligne propre retenue
+ Refus : L42 (NVIDIA DGX Cloud with Microsoft Azure) : rattachée à L64, qui n'est pas une ligne propre retenue
+ Refus : L43 (NVIDIA DGX Cloud with OCI) : rattachée à L64, qui n'est pas une ligne propre retenue
+ Refus : L45 (NVIDIA IGX Thor) : rattachée à L44, qui n'est pas une ligne propre retenue
+ Refus : L46 (NVIDIA Halos OS) : rattachée à L44, qui n'est pas une ligne propre retenue
+ Refus : L48 (NVIDIA DSX POD) : rattachée à L47, qui n'est pas une ligne propre retenue
+ Refus : L49 (NVIDIA Omniverse DSX Blueprint) : rattachée à L47, qui n'est pas une ligne propre retenue
+ Refus : L50 (NVIDIA Vera Rubin NVL72) : rattachée à L4, qui n'est pas une ligne propre retenue
+ Refus : L51 (NVIDIA Groq 3 LPX) : rattachée à L4, qui n'est pas une ligne propre retenue
+ Refus : L52 (NVIDIA DGX Vera Rubin NVL72) : rattachée à L64, qui n'est pas une ligne propre retenue
+ Refus : L53 (NVIDIA HGX) : rattachée à L4, qui n'est pas une ligne propre retenue
+ Refus : L54 (NVIDIA DGX Rubin NVL8) : rattachée à L64, qui n'est pas une ligne propre retenue
+ Refus : L55 (NVIDIA Vera) : rattachée à L4, qui n'est pas une ligne propre retenue
+ Refus : L56 (NVIDIA GB300 NVL72) : rattachée à L1, qui n'est pas une ligne propre retenue
+ Refus : L57 (NVIDIA GB200 NVL72) : rattachée à L1, qui n'est pas une ligne propre retenue
+ Refus : L58 (NVIDIA RTX PRO 4500 Blackwell Server Edition) : rattachée à L59, qui n'est pas une ligne propre retenue
+ Refus : L60 (NVIDIA Vera Rubin) : rattachée à L4, qui n'est pas une ligne propre retenue
+ Refus : L61 (NVIDIA Blackwell) : rattachée à L1, qui n'est pas une ligne propre retenue
+ Refus : L62 (NVIDIA MGX) : rattachée à L4, qui n'est pas une ligne propre retenue
+ Refus : L63 (NVIDIA STX) : rattachée à L4, qui n'est pas une ligne propre retenue
+ Refus : L66 (NVIDIA Open Agent Safety Platform) : rattachée à L32, qui n'est pas une ligne propre retenue
+ Refus : L68 (Vera Rubin NVL72 systems and Vera CPUs) : rattachée à L4, qui n'est pas une ligne propre retenue
+ Refus : L69 (Vera Rubin-powered A5X instances) : rattachée à L4, qui n'est pas une ligne propre retenue
+ Refus : L78 (NVIDIA DGX Spark 64GB) : rattachée à L64, qui n'est pas une ligne propre retenue
+ Refus : L79 (Rubin platform) : rattachée à L4, qui n'est pas une ligne propre retenue
+ Refus : L80 (NVIDIA Vera CPUs) : rattachée à L4, qui n'est pas une ligne propre retenue
+ Signal : document montré sans ses lignes courtes : https://www.nvidia.com/en-us/networking/
+ Signal : document montré sans ses lignes courtes : https://www.nvidia.com/en-eu/data-center/dgx-cloud/
+ Signal : document montré sans ses lignes courtes : https://www.nvidia.com/en-eu/edge-computing/products/igx/
+ Signal : document montré sans ses lignes courtes : https://www.nvidia.com/en-eu/data-center/products/dsx/
+ Signal : document montré sans ses lignes courtes : https://www.nvidia.com/en-us/data-center/products/
+ Signal : document montré sans ses lignes courtes : https://www.nvidia.com/fi-fi/geforce/graphics-cards/
+ Signal : BANC actuel : 49 passages, 146552 car. dont 102372 en documents entiers
+ Signal : 90 fiches rendues pour 40 au plus : le grain demandé n'a pas été suivi (toutes gardées)
+ Signal : « InfiniBand networking » : marché « cloud-native supercomputing » non recopié du passage P4 — retiré
+ Signal : « Infrastructure accelerators » : marché « AI-optimized data centers » non recopié du passage P4 — retiré
+ Signal : « Quantum InfiniBand » : marché « high-performance AI and HPC » non recopié du passage P4 — retiré
+ Signal : « NVIDIA MGX » : marché « AI, high-performance computing, and NVIDIA Omniverse workloads » non recopié du passage P8 — retiré
+ Signal : « NVIDIA Open Agent Safety Platform » : marché « agentic AI » non recopié du passage P16 — retiré
+ Signal : « Vera Rubin » sans marché : fondu dans « Vera Rubin » × « Hyperscale » (le même élément, relevé aussi avec son marché)
+ Signal : « Hugging Face » : rattaché à aucun segment publié
+ Signal : « independent financing platforms » : rattaché à aucun segment publié
+ Signal : « Blackwell » : non classée
+ Signal : « Blackwell Ultra » : non classée
+ Signal : « Vera Rubin NVL72 » : non classée
+ Signal : « Vera Rubin » × « Hyperscale » : non classée
+ Signal : « Vera Rubin » × « ACIE » : non classée
+ Signal : « Advanced computing platform » × « AI data centers » : non classée
+ Signal : « Ethernet platform » × « hyperscale AI cloud networking » : non classée
+ Signal : « InfiniBand switching » × « giant AI clusters » : non classée
+ Signal : « InfiniBand networking » : non classée
+ Signal : « Spectrum Ethernet » × « accelerated AI networking » : non classée
+ Signal : « Infrastructure accelerators » : non classée
+ Signal : « Quantum InfiniBand » : non classée
+ Signal : « 800G and 400G Ethernet and InfiniBand cables and transceivers » : non classée
+ Signal : « Spectrum Ethernet switches » × « AI & HPC workloads » : non classée
+ Signal : « Ethernet SuperNICs » × « advanced AI networking » : non classée
+ Signal : « InfiniBand switches » : non classée
+ Signal : « ConnectX InfiniBand » × « scalable AI and HPC workloads » : non classée
+ Signal : « Co-packaged silicon photonics » × « massive AI networking » : non classée
+ Signal : « ConnectX Ethernet » × « AI and cloud workloads » : non classée
+ Signal : « Software suites » × « Ethernet and InfiniBand networking » : non classée
+ Signal : « BlueField » × « agentic AI » : non classée
+ Signal : « AI-native AIOps platform » × « AI factory » : non classée
+ Signal : « Linux-based data center network OS » : non classée
+ Signal : « NVIDIA DSX Air » × « AI data center infrastructure » : non classée
+ Signal : « DOCA » × « AI agents » : non classée
+ Signal : « InfiniBand data center fabric management platform » : non classée
+ Signal : « Open-source Linux network OS » : non classée
+ Signal : « Real-time AI data center network observability » × « AI data center network » : non classée
+ Signal : « NVIDIA Sentry » × « agentic AI » : non classée
+ Signal : « NVIDIA Spectrum-X Ethernet » × « AI » : non classée
+ Signal : « Spectrum-XGS Ethernet » × « AI fabrics » : non classée
+ Signal : « NVIDIA BlueField » × « agentic AI factories » : non classée
+ Signal : « NVIDIA DOCA » × « agentic AI » : non classée
+ Signal : « DGX Cloud » : non classée
+ Signal : « NVIDIA Nemotron » : non classée
+ Signal : « NVIDIA Alpamayo » × « autonomous vehicles » : non classée
+ Signal : « NVIDIA Isaac GR00T » × « humanoid robots » : non classée
+ Signal : « NVIDIA Cosmos » × « physical AI systems such as autonomous vehicles and robots » : non classée
+ Signal : « NVIDIA DSX OS » × « AI factories » : non classée
+ Signal : « NVIDIA DGX Cloud with AWS » × « AWS » : non classée
+ Signal : « NVIDIA DGX Cloud with Google Cloud » × « Google Cloud » : non classée
+ Signal : « NVIDIA DGX Cloud with Microsoft Azure » × « Microsoft Azure » : non classée
+ Signal : « NVIDIA DGX Cloud with OCI » × « OCI » : non classée
+ Signal : « NVIDIA IGX » × « industrial, robotics, and medical environments » : non classée
+ Signal : « NVIDIA IGX Thor » × « next-gen robots, medical devices, and intelligent industrial systems » : non classée
+ Signal : « NVIDIA Halos OS » × « industrial robots » : non classée
+ Signal : « NVIDIA DSX » × « AI factories » : non classée
+ Signal : « NVIDIA DSX POD » : non classée
+ Signal : « NVIDIA Omniverse DSX Blueprint » × « large-scale AI factories » : non classée
+ Signal : « NVIDIA Vera Rubin NVL72 » : non classée
+ Signal : « NVIDIA Groq 3 LPX » × « agentic systems » : non classée
+ Signal : « NVIDIA DGX Vera Rubin NVL72 » × « enterprises » : non classée
+ Signal : « NVIDIA HGX » × « every data center » : non classée
+ Signal : « NVIDIA DGX Rubin NVL8 » × « every AI workload » : non classée
+ Signal : « NVIDIA Vera » × « reinforcement learning and agentic AI » : non classée
+ Signal : « NVIDIA GB300 NVL72 » : non classée
+ Signal : « NVIDIA GB200 NVL72 » : non classée
+ Signal : « NVIDIA RTX PRO 4500 Blackwell Server Edition » × « enterprise workloads » : non classée
+ Signal : « NVIDIA RTX PRO 6000 Blackwell Server Edition » × « enterprise data center workloads » : non classée
+ Signal : « NVIDIA Vera Rubin » × « agentic AI and AI reasoning » : non classée
+ Signal : « NVIDIA Blackwell » × « generative AI and accelerated computing » : non classée
+ Signal : « NVIDIA MGX » : non classée
+ Signal : « NVIDIA STX » × « full AI lifecycle » : non classée
+ Signal : « NVIDIA DGX » × « enterprise AI » : non classée
+ Signal : « NVIDIA Open Agent Safety Platform » : non classée
+ Signal : « Vera Rubin NVL72 systems and Vera CPUs » × « Oracle Cloud Infrastructure » : non classée
+ Signal : « Vera Rubin-powered A5X instances » × « Google Cloud » : non classée
+ Signal : « Data Center » : non classée
+ Signal : « Hyperscale » : non classée
+ Signal : « ACIE » : non classée
+ Signal : « Edge Computing » : non classée
+ Signal : « Data Center Hopper products » × « China » : non classée
+ Signal : « NVIDIA DGX Spark 64GB » × « desktops » : non classée
+ Signal : « Rubin platform » : non classée
+ Signal : « NVIDIA Vera CPUs » × « SpaceXAI » : non classée

@@ -1,0 +1,57 @@
+SpaceX : plancher [('spcx:ConnectivityMember', 'Connectivity'), ('spcx:SIMember', 'SI')] ; synthèse 21 passages (48934 car.) ; pages produits 2 (19285 car.)
+  [parcours SpaceX #1] deepseek-ai/DeepSeek-V4.1-Flash-1017 — 51369 car. envoyés — 0.00013 $ (cumul 0.0001 $)
+  [parcours SpaceX #2] deepseek-ai/DeepSeek-V4.1-Flash-1017 — 21414 car. envoyés — 0.00046 $ (cumul 0.0006 $)
+  [parcours SpaceX #3] deepseek-ai/DeepSeek-V4.1-Flash-1017 — 51597 car. envoyés — 0.00094 $ (cumul 0.0015 $)
+  [parcours SpaceX #4] deepseek-ai/DeepSeek-V4.1-Flash-1017 — 71172 car. envoyés — 0.00172 $ (cumul 0.0033 $)
+  [parcours SpaceX #5] deepseek-ai/DeepSeek-V4.1-Flash-1017 — 71172 car. envoyés — 0.00054 $ (cumul 0.0038 $)
+  [parcours SpaceX #6] deepseek-ai/DeepSeek-V4.1-Flash-1017 — 53654 car. envoyés — 0.00157 $ (cumul 0.0054 $)
+  [parcours SpaceX #7] deepseek-ai/DeepSeek-V4.1-Flash-1017 — 50955 car. envoyés — 0.00013 $ (cumul 0.0055 $)
+
+=== CARTE SpaceX (v2)
+
+ MÉTIER Space [vendu, synthese] — BLOC : Les produits (Falcon, Starship) sont des générations de lanceurs qui se remplacent sur la même demande de lanc
+   ▪ ligne « Space » (tout ce que ses éléments ne portent pas)
+
+ MÉTIER Connectivity [vendu, synthese] — SOUS_MARCHES : La société publie explicitement deux sous-marchés de revenus pour le segment Connectivity : les services de co
+   ■ sous-marché publié : broadband and mobile connectivity services provided through Starlink
+   ■ sous-marché publié : sale of the Starlink Kits (inclusive of the terminal)
+   ▪ ligne « reste de Connectivity » (si les sous-marchés ne couvrent pas tout)
+
+ MÉTIER Super Intelligence ("SI") [vendu, synthese] — PRODUITS : Le segment SI regroupe des produits et services distincts (solutions d'infrastructure SI, LLM Grok, plateforme — anciens noms ['AI']
+   ▪ ligne « Super Intelligence ("SI") » (tout ce que ses éléments ne portent pas)
+     · dans_son_metier : SI infrastructure solutions × enterprise customers × None
+     · dans_son_metier : Grok × consumer and enterprise customers × None
+     · dans_son_metier : Cursor × consumer and enterprise customers × None
+     · dans_son_metier : X × consumer and enterprise customers × None
+     · dans_son_metier : Grok × None × None
+     · dans_son_metier : SI-enabled products × None × None
+     · dans_son_metier : cloud services × customers × None
+     · dans_son_metier : Cursor × None × None
+     · dans_son_metier : X × None × None
+     · dans_son_metier : cloud services × third-party customers × None
+     · dans_son_metier : Grok Bot × None × None
+     · dans_son_metier : Grok-5 × None × None
+     · plateforme : Terafab × None × None
+     · dans_son_metier : Cursor Compute Agreement × None × None
+
+ MÉTIER Starlink Mobile [en_construction, synthese] — BLOC : Starlink Mobile est un service unique de connectivité satellite-to-mobile ; la société ne publie pas de sous-m
+   ▪ ligne « Starlink Mobile » (tout ce que ses éléments ne portent pas)
+
+ Inventaire : 14 entrées (union) ; écarts entre les deux lectures : 1
+   écart : ('cursor compute agreement', '')
+ Garde (étape 4) : SI infrastructure solutions × enterprise customers [chiffres_publies] : chiffres publiés : la phrase ne nomme pas l'élément → dans_son_metier
+ Garde (étape 4) : Grok × consumer and enterprise customers [chiffres_publies] : chiffres publiés : la phrase ne nomme pas l'élément → dans_son_metier
+ Garde (étape 4) : Cursor × consumer and enterprise customers [chiffres_publies] : chiffres publiés : la phrase ne nomme pas l'élément → dans_son_metier
+ Garde (étape 4) : X × consumer and enterprise customers [chiffres_publies] : chiffres publiés : la phrase ne nomme pas l'élément → dans_son_metier
+ Garde (étape 4) : cloud services × customers [chiffres_publies] : chiffres publiés : la phrase ne nomme pas l'élément → dans_son_metier
+ Garde (étape 4) : Cursor × None [chiffres_publies] : chiffres publiés : la phrase ne nomme pas l'élément → dans_son_metier
+ Garde (étape 4) : X × None [chiffres_publies] : chiffres publiés : la phrase ne nomme pas l'élément → dans_son_metier
+ Garde (étape 4) : cloud services × third-party customers [chiffres_publies] : chiffres publiés : la phrase ne nomme pas l'élément → dans_son_metier
+ Garde (étape 4) : Grok-5 × None [stade_avance] : stade avancé : réservé à un élément en développement (statut None) → dans_son_metier
+ Débat : Faut-il traiter X comme une ligne propre avec chiffres_publies alors que la phrase de P12 ne nomme pas explicitement X mais attribue l'augmentation des revenus publicitaires à X dans le contexte ? — ['X × consumer and enterprise customers', 'X × None']
+ Débat : Faut-il traiter cloud services comme une ligne propre avec chiffres_publies alors que la phrase de P12 ne donne pas de montant spécifique pour les cloud services mais pour l'ensemble SI solutions and infrastructure ? — ['cloud services × customers', 'cloud services × third-party customers']
+ Débat : Faut-il traiter Grok-5 comme une ligne propre avec stade_avance alors que la phrase de P21 mentionne seulement l'entraînement en cours sans préciser de phase 2, phase 3, essai pivot ou dépôt d'autorisation ? — ['Grok-5 × None']
+ Noms des énumérations de la société non couverts : aucun
+ Correction par étape (refus avant → après) : 1 métiers 0→0 ; 2 métier manquant 0→0 ; 3a découpage 0→0 ; 3b inventaire 1 0→0 ; 3b inventaire 2 0→0 ; 4 décisions 0→0 ; listes 0→0
+
+Dépense : 0.0055 $ (7 appels)

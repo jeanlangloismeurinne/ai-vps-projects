@@ -1,0 +1,61 @@
+RVMD : plancher [('us-gaap:ProductMember', 'Product revenue, net')] ; synthèse 42 passages (89436 car.) ; pages produits 2 (298 car.)
+  [parcours RVMD #1] deepseek-ai/DeepSeek-V4.1-Flash-1017 — 92994 car. envoyés — 0.00008 $ (cumul 0.0001 $)
+  [parcours RVMD #2] deepseek-ai/DeepSeek-V4.1-Flash-1017 — 1462 car. envoyés — 0.00001 $ (cumul 0.0001 $)
+  [parcours RVMD #3] deepseek-ai/DeepSeek-V4.1-Flash-1017 — 93063 car. envoyés — 0.00009 $ (cumul 0.0002 $)
+  [parcours RVMD #4] deepseek-ai/DeepSeek-V4.1-Flash-1017 — 93823 car. envoyés — 0.00126 $ (cumul 0.0014 $)
+  [parcours RVMD #5] deepseek-ai/DeepSeek-V4.1-Flash-1017 — 111576 car. envoyés — 0.00163 $ (cumul 0.0031 $)
+  [parcours RVMD #6] deepseek-ai/DeepSeek-V4.1-Flash-1017 — 93823 car. envoyés — 0.00073 $ (cumul 0.0038 $)
+  [parcours RVMD #7] deepseek-ai/DeepSeek-V4.1-Flash-1017 — 104371 car. envoyés — 0.00094 $ (cumul 0.0047 $)
+  [3b] fusion : 57 entrées lues → 39 produit × marché (10 produits) ; 0 retirées (métier ou sous-marché relevé comme élément)
+  [parcours RVMD #8] deepseek-ai/DeepSeek-V4.1-Flash-1017 — 97643 car. envoyés — 0.00172 $ (cumul 0.0065 $)
+  [parcours RVMD #9] deepseek-ai/DeepSeek-V4.1-Flash-1017 — 92469 car. envoyés — 0.00022 $ (cumul 0.0067 $)
+
+=== CARTE RVMD (v4)
+
+ MÉTIER RAS(ON) Inhibitors [vendu, synthese] — PRODUITS : Le portefeuille RAS(ON) Inhibitors comprend plusieurs produits et candidats-médicaments distincts, chacun cibl
+   ▪ ligne « RAS(ON) Inhibitors » (tout ce que ses éléments ne portent pas)
+   ■ daraxonrasib × adult patients with metastatic pancreatic adenocarcinoma who have received at least one prior systemic therapy or who are not candidates for multiagent systemic therapy — vendu
+   ■ daraxonrasib × metastatic pancreatic adenocarcinoma who have received at least one prior systemic therapy — en développement avancé (approv)
+   ■ daraxonrasib × metastatic RAS mutant non-small cell lung cancer — en développement avancé (Phase 3)
+   ■ zoldonrasib × previously untreated RAS G12D colorectal cancer — en développement avancé (Phase 3)
+   ■ zoldonrasib × colorectal cancer (CRC) — accord signé non conclu
+   ■ zoldonrasib × 1L metastatic PDAC — en développement avancé (Phase 3)
+   ■ zoldonrasib × 1L metastatic RAS G12D NSCLC — en développement avancé (Phase 3)
+   ■ RMC-5127 × None — en développement avancé (Phase 2)
+   ■ daraxonrasib × second line (2L) PDAC — en développement avancé (Phase 3)
+   ■ daraxonrasib × first line (1L) metastatic PDAC — en développement avancé (Phase 3)
+   ■ daraxonrasib × resectable PDAC — en développement avancé (Phase 3)
+   ■ daraxonrasib × 1L PDAC — en développement avancé (Phase 3)
+   ■ daraxonrasib × locally advanced or metastatic RAS mutant NSCLC who have been treated with immunotherapy and platinum-containing chemotherapy — en développement avancé (Phase 3)
+   ■ pumitamig × first-line (1L) pancreatic ductal adenocarcinoma (PDAC) — accord signé non conclu
+     · plateforme (25) : daraxonrasib × PDAC ; daraxonrasib × treatment-naïve metastatic pancreatic cancer ; RASONQUE × first-line (1L) pancreatic ductal adenocarcinoma (PDAC) ; RASONQUE × non-small cell lung cancer (NSCLC) ; zoldonrasib × KRAS G12D-mutated locally advanced or metastatic non-small cell lung cancer (NSCLC) who have been previously treated with anti-PD-1/PD-L1 therapy and platinum-based chemotherapy ; zoldo
+
+ Inventaire : 39 entrées (union) ; écarts entre les deux lectures : 21
+   écart : ('bnt327', 'first line 1l pancreatic ductal adenocarcinoma pdac')
+   écart : ('daraxonrasib', '1l nsclc')
+   écart : ('daraxonrasib', '1l pdac')
+   écart : ('daraxonrasib', '2l pdac')
+   écart : ('daraxonrasib', 'first line 1l metastatic pdac')
+   écart : ('daraxonrasib', 'late line crc who were previously treated with a kras off g12c inhibitor')
+   écart : ('daraxonrasib', 'locally advanced or metastatic ras mutant nsclc who have been treated with immunotherapy and platinum containing chemotherapy')
+   écart : ('daraxonrasib', 'mtap depleted ras mutant pdac or lung cancer')
+   écart : ('daraxonrasib', 'multiple solid tumor settings')
+   écart : ('daraxonrasib', 'previously treated nsclc with tumors harboring ras g12 mutations')
+   écart : ('daraxonrasib', 'resectable pdac')
+   écart : ('daraxonrasib', 'second line 2l pdac')
+   écart : ('elironrasib', '1l nsclc')
+   écart : ('elironrasib', 'kras g12c nsclc who had received prior therapy with a kras off g12c inhibitor')
+   écart : ('elironrasib', 'nsclc who had been previously treated with a kras off g12c inhibitor')
+   écart : ('elironrasib', 'previously treated ras g12c nsclc')
+   écart : ('rmc 9805', '1l pdac')
+   écart : ('rmc 9805', 'colorectal cancer crc')
+   écart : ('rmc 9805', 'previously treated kras g12d nsclc')
+   écart : ('tri complex platform', '')
+   écart : ('tri complex technology platform', '')
+ Débat : Le revenu de RASONQUE doit-il être suivi séparément des autres produits RAS(ON) en développement, ou peut-il être agrégé dans le métier RAS(ON) Inhibitors ? — ['RASONQUE est le seul produit approuvé et commercialisé, générant 197,6 M$ au T3 2026.', 'Les autres produits (zoldonrasib, elironrasib, etc.) sont en développement et ne génèrent pas encore de revenus.', "La carte distingue les lignes 'vendu' et 'en développement', mais le métier est prévu en bloc.", "La thèse d'investissement dépend de la trajectoire des ventes de RASONQUE et de l'impact des dynamiques de lancement (transition EAP, stockage)."]
+ Débat : L'accord avec BeOne Medicines pour zoldonrasib dans le cancer colorectal doit-il être modélisé comme un revenu certain ou comme un accord dont le revenu est incertain ? — ["L'accord est signé mais non conclu, et BeOne finance et conduit l'essai RASonate 312.", 'Les termes financiers (royalties, milestones) ne sont pas détaillés dans les passages.', "La carte indique 'accord signé non conclu' pour zoldonrasib × CRC.", "La thèse d'investissement dépend de la probabilité et du calendrier des revenus potentiels de cet accord."]
+ Débat : La région Europe (et le Japon) doit-elle être suivie séparément des États-Unis pour RASONQUE, compte tenu de l'avis positif du CHMP mais de l'absence d'approbation de la Commission européenne ? — ["L'avis positif du CHMP est une étape majeure, mais la décision de la Commission européenne est en attente.", 'Les prix et remboursements varieront par pays, et la disponibilité commerciale dépendra des cadres réglementaires nationaux.', "La carte ne distingue pas les régions, mais la thèse d'investissement dépend du calendrier et de l'ampleur des revenus européens.", "Le Japon est également en préparation commerciale, sous réserve d'approbation."]
+ Noms des énumérations de la société non couverts : ['RMC-6291', 'RMC-9805']
+ Correction par étape (refus avant → après) : 1 métiers 0→0 ; 2 métier manquant 0→0 ; 3a découpage 0→0 ; 3b inventaire 1 2→0 ; 3b inventaire 2 2→0 ; 4 débats 0→0 ; listes 0→0
+
+Dépense : 0.0067 $ (9 appels)

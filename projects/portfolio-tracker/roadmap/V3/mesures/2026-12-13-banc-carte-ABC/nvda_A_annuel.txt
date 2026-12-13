@@ -1,0 +1,375 @@
+  [banc A_annuel #1] deepseek-ai/DeepSeek-V4.1-Flash-1017 — 103778 car. envoyés — 0.00216 $ (cumul 0.0022 $)
+  [banc A_annuel #2] deepseek-ai/DeepSeek-V4.1-Flash-1017 — 104986 car. envoyés — 0.00336 $ (cumul 0.0055 $)
+  [banc A_annuel #3] deepseek-ai/DeepSeek-V4.1-Flash-1017 — 120464 car. envoyés — 0.00262 $ (cumul 0.0081 $)
+=== NVDA variante A_annuel : statut lue  — 43 lignes — dépense 0.0081 $ (3 appels)
+
+=== Carte NVDA — rang 0, le 2026-12-13, statut lue — 42 passages, 40 documents
+    modèle deepseek-ai/DeepSeek-V4.1-Flash-1017 / classement deepseek-ai/DeepSeek-V4.1-Flash-1017 — référentiel 1.12.0
+    dépense : carte 0.0081 $ + relecture 0.0000 $ = 0.0081 $
+    empreinte (banc A_annuel)
+
+ L1. Compute & Networking × (marché non écrit) — vendu, non_dit
+     traitement : NON CLASSÉ
+     segments : nvda:ComputeAndNetworkingSegmentMember ; jalons : — / —
+     « The Compute & Networking segment includes our Data Center accelerated computing and networking platforms and AI solutions and software, and Automotive platforms and autonomous and electric vehicle solutions including software. » — derniers_comptes_annuels https://www.sec.gov/Archives/edgar/data/1045810/000104581026000021/nvda-20260125.htm
+
+ L2. Graphics × (marché non écrit) — vendu, non_dit
+     traitement : ligne_propre, découpe produit — Segment publié Graphics, agrégat GeForce et RTX professionnels, à prévoir comme métier agrégé.
+     segments : nvda:GraphicsSegmentMember ; jalons : — / —
+     « The Graphics segment includes GeForce GPUs for gaming and PCs, and Quadro/NVIDIA RTX GPUs for enterprise workstation graphics. » — derniers_comptes_annuels https://www.sec.gov/Archives/edgar/data/1045810/000104581026000021/nvda-20260125.htm
+
+ L3. Data Center × Data Center — vendu, non_dit
+     traitement : NON CLASSÉ
+     segments : nvda:ComputeAndNetworkingSegmentMember, nvda:DataCenterMember ; jalons : — / —
+     « The NVIDIA Data Center platform is focused on accelerating compute-intensive workloads, such as AI, data processing, graphics, robotics, and scientific computing, delivering superior total cost of ownership relative to conventional CPU-only approaches. » — derniers_comptes_annuels https://www.sec.gov/Archives/edgar/data/1045810/000104581026000021/nvda-20260125.htm
+
+ L4. Gaming × Gaming — vendu, non_dit
+     traitement : ligne_propre, découpe produit — Marché Gaming nommé avec données propres, à estimer séparément.
+     segments : nvda:GraphicsSegmentMember ; jalons : — / —
+     « Our products for the gaming market include GeForce RTX GPUs for gaming desktop and laptop PCs, GeForce NOW cloud gaming service, as well as SoCs and development services for game consoles. » — derniers_comptes_annuels https://www.sec.gov/Archives/edgar/data/1045810/000104581026000021/nvda-20260125.htm
+
+ L5. Professional Visualization × Professional Visualization — vendu, non_dit
+     traitement : ligne_propre, découpe produit — Marché Professional Visualization nommé, à estimer séparément.
+     segments : nvda:GraphicsSegmentMember ; jalons : — / —
+     « We serve the Professional Visualization market by working closely with independent software vendors, or ISVs, to optimize their offerings for NVIDIA GPUs. » — derniers_comptes_annuels https://www.sec.gov/Archives/edgar/data/1045810/000104581026000021/nvda-20260125.htm
+
+ L6. Automotive × Automotive — vendu, non_dit
+     traitement : NON CLASSÉ
+     segments : nvda:ComputeAndNetworkingSegmentMember ; jalons : — / —
+     « Automotive is comprised of platform solutions for automated driving from the cloud to the car. » — derniers_comptes_annuels https://www.sec.gov/Archives/edgar/data/1045810/000104581026000021/nvda-20260125.htm
+
+ L7. NVIDIA CUDA development platform × (marché non écrit) — plateforme, interne
+     traitement : hors_modele — Plateforme logicielle fondationnelle sans marché ni revenu propre identifiable.
+     segments : aucun ; jalons : — / —
+     « Our technology stack includes the foundational NVIDIA CUDA development platform that runs on all NVIDIA GPUs, as well as hundreds of domain-specific software libraries, frameworks, algorithms, software development kits, or SDKs, and application programming interfaces, or APIs. » — derniers_comptes_annuels https://www.sec.gov/Archives/edgar/data/1045810/000104581026000021/nvda-20260125.htm
+
+ L8. NVIDIA Blackwell Ultra × (marché non écrit) — vendu, interne, stade « launched and scaled »
+     traitement : NON CLASSÉ
+     segments : nvda:ComputeAndNetworkingSegmentMember, nvda:DataCenterMember ; jalons : launched and scaled (fiscal year 2026) / —
+     « In fiscal year 2026, we launched and scaled the NVIDIA Blackwell Ultra platform, optimized for agentic, reasoning, and physical AI. » — derniers_comptes_annuels https://www.sec.gov/Archives/edgar/data/1045810/000104581026000021/nvda-20260125.htm
+
+ L9. NVIDIA Rubin × (marché non écrit) — en_developpement, interne, stade « unveiled »
+     traitement : NON CLASSÉ
+     segments : nvda:ComputeAndNetworkingSegmentMember, nvda:DataCenterMember ; jalons : unveiled (fiscal year 2026) / commence production shipments (second half of fiscal year 2027)
+     « In fiscal year 2026, we unveiled the NVIDIA Rubin platform, which is expected to commence production shipments in the second half of fiscal year 2027. » — derniers_comptes_annuels https://www.sec.gov/Archives/edgar/data/1045810/000104581026000021/nvda-20260125.htm
+
+ L10. NVIDIA Blackwell architecture × (marché non écrit) — vendu, interne, stade « launched »
+     traitement : NON CLASSÉ
+     segments : nvda:ComputeAndNetworkingSegmentMember, nvda:DataCenterMember ; jalons : launched (fiscal year 2025) / —
+     « In fiscal year 2025, we launched the NVIDIA Blackwell architecture, a full set of data center scale infrastructure that includes GPUs, CPUs, DPUs, interconnects, switch chips and systems, and networking adapters. » — derniers_comptes_annuels https://www.sec.gov/Archives/edgar/data/1045810/000104581026000021/nvda-20260125.htm
+     « In 2024, we launched the NVIDIA Blackwell architecture - connecting 36 Grace CPUs and 72 Blackwell GPUs in a data center scale, liquid-cooled design - for real-time trillion-parameter inference and training. » — derniers_comptes_annuels https://www.sec.gov/Archives/edgar/data/1045810/000104581026000021/nvda-20260125.htm
+
+ L11. NVIDIA Blackwell GeForce RTX 50 Series × Gaming — vendu, interne, stade « announced »
+     traitement : rattachee → ('gaming', 'gaming') — Génération suivante de GPU gaming, rattachée à la ligne Gaming.
+     segments : nvda:GraphicsSegmentMember ; jalons : announced (fiscal year 2025) / —
+     « In fiscal year 2025, we announced the NVIDIA Blackwell GeForce RTX 50 Series family of desktop and laptop GPUs. » — derniers_comptes_annuels https://www.sec.gov/Archives/edgar/data/1045810/000104581026000021/nvda-20260125.htm
+
+ L12. Blackwell architecture for gaming and GeForce NOW × Gaming — vendu, interne, stade « launched and scaled »
+     traitement : rattachee → ('gaming', 'gaming') — Architecture gaming et GeForce NOW, rattachée à la ligne Gaming.
+     segments : nvda:GraphicsSegmentMember ; jalons : launched and scaled (fiscal year 2026) / —
+     « In fiscal year 2026, we launched and scaled Blackwell architecture for gaming and GeForce NOW. » — derniers_comptes_annuels https://www.sec.gov/Archives/edgar/data/1045810/000104581026000021/nvda-20260125.htm
+
+ L13. NVIDIA AI Enterprise × (marché non écrit) — vendu, interne
+     traitement : NON CLASSÉ
+     segments : nvda:ComputeAndNetworkingSegmentMember, nvda:DataCenterMember ; jalons : — / —
+     « In addition to software delivered to customers as an integral part of our data center computing and networking platform, we offer paid licenses to NVIDIA AI Enterprise, a comprehensive suite of enterprise-grade AI software and NVIDIA vGPU software for graphics-rich virtual desktops and workstations. » — derniers_comptes_annuels https://www.sec.gov/Archives/edgar/data/1045810/000104581026000021/nvda-20260125.htm
+
+ L14. NVIDIA vGPU software × (marché non écrit) — vendu, interne
+     traitement : NON CLASSÉ
+     segments : nvda:ComputeAndNetworkingSegmentMember, nvda:DataCenterMember ; jalons : — / —
+     « In addition to software delivered to customers as an integral part of our data center computing and networking platform, we offer paid licenses to NVIDIA AI Enterprise, a comprehensive suite of enterprise-grade AI software and NVIDIA vGPU software for graphics-rich virtual desktops and workstations. » — derniers_comptes_annuels https://www.sec.gov/Archives/edgar/data/1045810/000104581026000021/nvda-20260125.htm
+
+ L15. NVIDIA NVLink Fusion × (marché non écrit) — vendu, interne, stade « introduced »
+     traitement : NON CLASSÉ
+     segments : nvda:ComputeAndNetworkingSegmentMember, nvda:DataCenterMember ; jalons : introduced (fiscal year 2026) / —
+     « In fiscal year 2026, we introduced NVIDIA NVLink Fusion to enable hyperscalers and custom ASIC designers to integrate custom CPUs and XPUs with our platform. » — derniers_comptes_annuels https://www.sec.gov/Archives/edgar/data/1045810/000104581026000021/nvda-20260125.htm
+
+ L16. networking offerings × (marché non écrit) — vendu, non_dit
+     traitement : NON CLASSÉ
+     segments : nvda:ComputeAndNetworkingSegmentMember, nvda:DataCenterMember ; jalons : — / —
+     « Our networking offerings include NVLink interconnects and switches, end-to-end platforms for InfiniBand and Ethernet, consisting of network adapters, cables, DPUs, switch chips and systems, as well as software. » — derniers_comptes_annuels https://www.sec.gov/Archives/edgar/data/1045810/000104581026000021/nvda-20260125.htm
+
+ L17. Mellanox × (marché non écrit) — vendu, acquisition
+     traitement : NON CLASSÉ
+     segments : nvda:ComputeAndNetworkingSegmentMember, nvda:DataCenterMember ; jalons : acquisition (2020) / —
+     « Our acquisition of Mellanox in 2020 expanded our offerings to include networking, enabled our platforms to be data center scale, and led to the introduction of a new processor class - the data processing unit, or DPU. » — derniers_comptes_annuels https://www.sec.gov/Archives/edgar/data/1045810/000104581026000021/nvda-20260125.htm
+
+ L18. Grace × (marché non écrit) — vendu, interne, stade « introduced »
+     traitement : NON CLASSÉ
+     segments : nvda:ComputeAndNetworkingSegmentMember, nvda:DataCenterMember ; jalons : introduced (2023) / —
+     « In 2023, we introduced our first data center CPU, Grace, built for giant-scale AI and high-performance computing, or HPC. » — derniers_comptes_annuels https://www.sec.gov/Archives/edgar/data/1045810/000104581026000021/nvda-20260125.htm
+
+ L19. NVIDIA Nemotron × agentic AI — vendu, interne
+     traitement : hors_modele — Modèle ouvert de développement de marché sans revenu propre ni plateforme de recherche modélisée.
+     segments : aucun ; jalons : — / —
+     « More recently, in support of market development, we have accelerated the release cadence of our open AI model platforms including NVIDIA Nemotron for agentic AI and Cosmos for physical AI. » — derniers_comptes_annuels https://www.sec.gov/Archives/edgar/data/1045810/000104581026000021/nvda-20260125.htm
+
+ L20. Cosmos × physical AI — vendu, interne
+     traitement : hors_modele — Modèle ouvert de développement de marché sans revenu propre ni plateforme de recherche modélisée.
+     segments : aucun ; jalons : — / —
+     « More recently, in support of market development, we have accelerated the release cadence of our open AI model platforms including NVIDIA Nemotron for agentic AI and Cosmos for physical AI. » — derniers_comptes_annuels https://www.sec.gov/Archives/edgar/data/1045810/000104581026000021/nvda-20260125.htm
+
+ L21. NVIDIA DRIVE stack × autonomous driving — vendu, interne
+     traitement : NON CLASSÉ
+     segments : nvda:ComputeAndNetworkingSegmentMember ; jalons : — / —
+     « Over the past 5 years, we have built full software stacks that run on top of our GPUs and CUDA to bring AI to the world's largest industries, including NVIDIA DRIVE stack for autonomous driving, Clara for healthcare, Omniverse for physical AI applications, and NVIDIA AI Enterprise software - essenti » — derniers_comptes_annuels https://www.sec.gov/Archives/edgar/data/1045810/000104581026000021/nvda-20260125.htm
+
+ L22. Clara × healthcare — vendu, interne
+     traitement : hors_modele — Pile logicielle santé sans marché chiffré ni plateforme de recherche modélisée.
+     segments : aucun ; jalons : — / —
+     « Over the past 5 years, we have built full software stacks that run on top of our GPUs and CUDA to bring AI to the world's largest industries, including NVIDIA DRIVE stack for autonomous driving, Clara for healthcare, Omniverse for physical AI applications, and NVIDIA AI Enterprise software - essenti » — derniers_comptes_annuels https://www.sec.gov/Archives/edgar/data/1045810/000104581026000021/nvda-20260125.htm
+
+ L23. Omniverse × physical AI — vendu, interne
+     traitement : hors_modele — Pile logicielle physical AI sans marché chiffré ni plateforme de recherche modélisée.
+     segments : aucun ; jalons : — / —
+     « Over the past 5 years, we have built full software stacks that run on top of our GPUs and CUDA to bring AI to the world's largest industries, including NVIDIA DRIVE stack for autonomous driving, Clara for healthcare, Omniverse for physical AI applications, and NVIDIA AI Enterprise software - essenti » — derniers_comptes_annuels https://www.sec.gov/Archives/edgar/data/1045810/000104581026000021/nvda-20260125.htm
+
+ L24. Tensor Core GPU × (marché non écrit) — vendu, interne, stade « introduced »
+     traitement : NON CLASSÉ
+     segments : aucun ; jalons : introduced (2017) / —
+     « We introduced our first Tensor Core GPU in 2017, built from the ground-up for the new era of AI, and our first autonomous driving system-on-chips, or SoC, in 2018. » — derniers_comptes_annuels https://www.sec.gov/Archives/edgar/data/1045810/000104581026000021/nvda-20260125.htm
+
+ L25. autonomous driving system-on-chips × autonomous driving — vendu, interne, stade « introduced »
+     traitement : NON CLASSÉ
+     segments : nvda:ComputeAndNetworkingSegmentMember ; jalons : introduced (2018) / —
+     « We introduced our first Tensor Core GPU in 2017, built from the ground-up for the new era of AI, and our first autonomous driving system-on-chips, or SoC, in 2018. » — derniers_comptes_annuels https://www.sec.gov/Archives/edgar/data/1045810/000104581026000021/nvda-20260125.htm
+
+ L26. license and development agreements × (marché non écrit) — vendu, non_dit
+     traitement : hors_modele — Accords de licence et développement sans marché nommé ni revenu récurrent modélisable.
+     segments : aucun ; jalons : — / —
+     « We believe our IP is a valuable asset that can be accessed by our customers and partners through license and development agreements when they desire to build such capabilities directly into their own products or have us do so through a custom development. » — derniers_comptes_annuels https://www.sec.gov/Archives/edgar/data/1045810/000104581026000021/nvda-20260125.htm
+
+ L27. H20 × China — vendu, interne
+     traitement : NON CLASSÉ
+     segments : nvda:ComputeAndNetworkingSegmentMember, nvda:DataCenterMember, nvda:ChinaIncludingHongKongMember ; jalons : licenses granted (August 2025) / —
+     « In August 2025, the USG granted licenses that would allow us to ship certain H20 products to certain China-based customers. » — derniers_comptes_annuels https://www.sec.gov/Archives/edgar/data/1045810/000104581026000021/nvda-20260125.htm
+
+ L28. H200 × China — vendu, interne
+     traitement : NON CLASSÉ
+     segments : nvda:ComputeAndNetworkingSegmentMember, nvda:DataCenterMember, nvda:ChinaIncludingHongKongMember ; jalons : license granted (February 2026) / —
+     « In February 2026, the USG granted a license that would allow us to ship small amounts of H200 products to specific China-based customers. » — derniers_comptes_annuels https://www.sec.gov/Archives/edgar/data/1045810/000104581026000021/nvda-20260125.htm
+
+ L29. Data Center infrastructure systems × (marché non écrit) — vendu, non_dit
+     traitement : NON CLASSÉ
+     segments : nvda:ComputeAndNetworkingSegmentMember, nvda:DataCenterMember ; jalons : — / —
+     « Our Data Center infrastructure systems include supercomputing platforms and servers, bringing together our higher performance, energy efficient GPUs, CPUs, interconnects, and fully optimized AI and HPC software stacks. » — derniers_comptes_annuels https://www.sec.gov/Archives/edgar/data/1045810/000104581026000021/nvda-20260125.htm
+
+ L30. RTX PRO GPUs × Professional Visualization — vendu, interne
+     traitement : rattachee → ('professional visualization', 'professional visualization') — GPU professionnels, rattachés à la ligne Professional Visualization.
+     segments : nvda:GraphicsSegmentMember ; jalons : — / —
+     « Our GPU computing platform enhances productivity and introduces new capabilities for critical workflows in many fields, such as design, engineering, and digital content creation across a wide range of industry verticals. » — derniers_comptes_annuels https://www.sec.gov/Archives/edgar/data/1045810/000104581026000021/nvda-20260125.htm
+
+ L31. DRIVE Hyperion × AV — vendu, interne
+     traitement : NON CLASSÉ
+     segments : nvda:ComputeAndNetworkingSegmentMember ; jalons : — / —
+     « we are delivering a full stack end-to-end solution for the AV market under the DRIVE Hyperion platform. » — derniers_comptes_annuels https://www.sec.gov/Archives/edgar/data/1045810/000104581026000021/nvda-20260125.htm
+
+ L32. Vera Rubin × (marché non écrit) — vendu, interne, stade « fastest product ramp »
+     traitement : NON CLASSÉ
+     segments : nvda:ComputeAndNetworkingSegmentMember, nvda:DataCenterMember ; jalons : ramp (Q3 FY27) / —
+     « Vera Rubin is off to an extraordinary start, the fastest
+product ramp in NVIDIA's history » — presentation_aux_investisseurs https://s201.q4cdn.com/141608511/files/doc_financials/2027/Q327/NVDA-F3Q27-Quarterly-Presentation.pdf
+
+ L33. Vera Rubin NVL72 × (marché non écrit) — vendu, interne, stade « MLPerf Training debut »
+     traitement : NON CLASSÉ
+     segments : nvda:ComputeAndNetworkingSegmentMember, nvda:DataCenterMember ; jalons : MLPerf Training debut (Q3 FY27) / —
+     « Vera Rubin NVL72 delivered up to 2x the performance per
+GPU of Blackwell Ultra in its MLPerf Training debut » — presentation_aux_investisseurs https://s201.q4cdn.com/141608511/files/doc_financials/2027/Q327/NVDA-F3Q27-Quarterly-Presentation.pdf
+
+ L34. Hugging Face × (marché non écrit) — accord_non_conclu, acquisition, stade « agreement to acquire »
+     traitement : ligne_propre, découpe produit — Acquisition signée non conclue apportant une plateforme de modèles ouverts non portée par les autres lignes.
+     segments : aucun ; jalons : definitive agreement (September 2, 2026) / expected to close (first half of 2027)
+     « Announced an agreement to acquire Hugging Face to scale its platform and make intelligence more open, capable and accessible. » — annonces_importantes https://www.sec.gov/Archives/edgar/data/1045810/000104581026000088/0001045810-26-000088.txt
+
+ L35. NVIDIA Open Agent Safety Platform × (marché non écrit) — vendu, interne, stade « launched »
+     traitement : hors_modele — Plateforme de sécurité agentique sans marché nommé ni revenu propre identifiable.
+     segments : aucun ; jalons : launched (Q3 FY27) / —
+     « Launched NVIDIA Open Agent Safety Platform and introduced the NVIDIA OpenShell Reference Architecture, combining open source OpenShell software, Vera Rubin for model inference, Vera CPUs for agent execution and BlueField®-4 DPUs running NVIDIA Sentry to independently monitor agent behavior and enfor » — annonces_importantes https://www.sec.gov/Archives/edgar/data/1045810/000104581026000088/0001045810-26-000088.txt
+
+ L36. NVIDIA OpenShell Reference Architecture × (marché non écrit) — vendu, interne, stade « introduced »
+     traitement : hors_modele — Architecture de référence sans marché nommé ni revenu propre identifiable.
+     segments : aucun ; jalons : introduced (Q3 FY27) / —
+     « Launched NVIDIA Open Agent Safety Platform and introduced the NVIDIA OpenShell Reference Architecture, combining open source OpenShell software, Vera Rubin for model inference, Vera CPUs for agent execution and BlueField®-4 DPUs running NVIDIA Sentry to independently monitor agent behavior and enfor » — annonces_importantes https://www.sec.gov/Archives/edgar/data/1045810/000104581026000088/0001045810-26-000088.txt
+
+ L37. NVIDIA RTX Spark × PCs — vendu, interne, stade « now shipping »
+     traitement : ligne_propre, découpe produit — Produit vendu sur le marché PC, nouveau marché à estimer séparément.
+     segments : nvda:EdgeComputingMember ; jalons : now shipping (Q3 FY27) / —
+     « Reinvented Windows PCs with NVIDIA RTX SparkTM laptops, now shipping from ASUS, Dell, HP, Lenovo, Microsoft Surface and MSI. » — annonces_importantes https://www.sec.gov/Archives/edgar/data/1045810/000104581026000088/0001045810-26-000088.txt
+
+ L38. NVIDIA DLSS 5 × (marché non écrit) — vendu, interne, stade « launched »
+     traitement : rattachee → ('gaming', 'gaming') — Technologie DLSS intégrée aux GPU gaming, rattachée à la ligne Gaming.
+     segments : nvda:GraphicsSegmentMember ; jalons : launched (Q3 FY27) / coming soon
+     « Launched NVIDIA DLSS 5 in NBA 2K27 and Hogwarts Legacy, bringing AI-powered, photorealistic lighting and materials to GeForce RTX 50 Series GPUs, GeForce NOW and RTX Spark, and coming soon to Where Winds Meet. » — annonces_importantes https://www.sec.gov/Archives/edgar/data/1045810/000104581026000088/0001045810-26-000088.txt
+
+ L39. NVIDIA DGX Spark 64GB × desktops — vendu, interne
+     traitement : ligne_propre, découpe produit — Produit vendu sur le marché desktops, nouveau marché à estimer séparément.
+     segments : nvda:EdgeComputingMember ; jalons : — / —
+     « Expanded the NVIDIA local AI lineup with a new NVIDIA DGX Spark 64GB model, bringing near-frontier AI capabilities to desktops at a more accessible price point, and accelerated leading AI models from NVIDIA Nemotron, Black Forest Labs, Liquid AI and Qwen for running AI agents locally, with expanded  » — annonces_importantes https://www.sec.gov/Archives/edgar/data/1045810/000104581026000088/0001045810-26-000088.txt
+
+ L40. NVIDIA Alpamayo × (marché non écrit) — vendu, interne, stade « introduced »
+     traitement : NON CLASSÉ
+     segments : nvda:EdgeComputingMember ; jalons : introduced (Q3 FY27) / —
+     « Introduced new NVIDIA AlpamayoTM development tools and the NVIDIA HalosTM SAFE framework to help developers build and evaluate autonomous-driving systems. » — annonces_importantes https://www.sec.gov/Archives/edgar/data/1045810/000104581026000088/0001045810-26-000088.txt
+
+ L41. NVIDIA DSX × AI factories — vendu, interne, stade « launched »
+     traitement : NON CLASSÉ
+     segments : nvda:DataCenterMember ; jalons : launched (Q2 FY27) / —
+     « Launched the NVIDIA DSXTM platform, providing infrastructure builders a complete playbook to design, build and operate AI factories at scale. » — annonces_importantes https://www.sec.gov/Archives/edgar/data/1045810/000104581026000073/0001045810-26-000073.txt
+
+ L42. independent compute financing platforms × AI infrastructure — accord_non_conclu, partenariat, stade « strategic partnerships announced »
+     traitement : hors_modele — Partenariats financiers non conclus ne générant pas de revenu propre pour NVIDIA.
+     segments : aucun ; jalons : announced (Q2 FY27) / subject to definitive agreements
+     « Announced strategic partnerships to establish independent compute financing platforms with Apollo, BlackRock, Blackstone, Brookfield, Goldman Sachs and KKR to mobilize over $500 billion of third-party capital for the buildout of AI infrastructure over time, subject to definitive agreements. » — annonces_importantes https://www.sec.gov/Archives/edgar/data/1045810/000104581026000073/0001045810-26-000073.txt
+
+ L43. NVIDIA Vera CPUs × agentic AI — accord_non_conclu, interne, stade « announced deployment »
+     traitement : NON CLASSÉ
+     segments : nvda:ComputeAndNetworkingSegmentMember, nvda:DataCenterMember ; jalons : announced (Q2 FY27) / —
+     « Announced that SpaceXAI will deploy NVIDIA Vera CPUs to accelerate its next generation of agentic AI applications. » — annonces_importantes https://www.sec.gov/Archives/edgar/data/1045810/000104581026000073/0001045810-26-000073.txt
+
+ Listes de l'émetteur :
+   [couvert] segment_publie : Compute & Networking (secteurs / nvda:ComputeAndNetworkingSegmentMember)
+   [couvert] segment_publie : Graphics (secteurs / nvda:GraphicsSegmentMember)
+   [couvert] segment_publie : Data Center (activites / nvda:DataCenterMember)
+   [couvert] segment_publie : Edge Computing (activites / nvda:EdgeComputingMember)
+   [NON COUVERT] segment_publie : Taiwan (geographie / country:TW)
+   [NON COUVERT] segment_publie : United States (geographie / country:US)
+   [couvert] segment_publie : China (including Hong Kong) (geographie / nvda:ChinaIncludingHongKongMember)
+   [NON COUVERT] segment_publie : Other countries (geographie / nvda:OtherCountriesMember)
+   [couvert] liste_du_document : Data Center
+   [couvert] liste_du_document : Gaming
+   [couvert] liste_du_document : Professional Visualization
+   [couvert] liste_du_document : Automotive
+   [couvert] liste_du_document : Data Center accelerated computing and networking platforms
+   [NON COUVERT] liste_du_document : AI solutions and software
+   [couvert] liste_du_document : Automotive platforms and autonomous and electric vehicle solutions including software
+   [couvert] liste_du_document : GeForce GPUs for gaming and PCs
+   [couvert] liste_du_document : Quadro/NVIDIA RTX GPUs for enterprise workstation graphics
+   [couvert] liste_du_document : GeForce RTX GPUs for gaming desktop and laptop PCs
+   [couvert] liste_du_document : GeForce NOW cloud gaming service
+   [NON COUVERT] liste_du_document : SoCs and development services for game consoles
+   [NON COUVERT] liste_du_document : NVIDIA NIM
+   [couvert] liste_du_document : NVIDIA NeMo
+   [NON COUVERT] liste_du_document : AI Blueprints
+   [NON COUVERT] liste_du_document : supercomputing platforms and servers
+   [couvert] liste_du_document : GPUs
+   [couvert] liste_du_document : CPUs
+   [NON COUVERT] liste_du_document : interconnects
+   [NON COUVERT] liste_du_document : fully optimized AI and HPC software stacks
+   [NON COUVERT] liste_du_document : NVLink interconnects and switches
+   [NON COUVERT] liste_du_document : end-to-end platforms for InfiniBand and Ethernet
+   [NON COUVERT] liste_du_document : network adapters
+   [NON COUVERT] liste_du_document : cables
+   [NON COUVERT] liste_du_document : DPUs
+   [NON COUVERT] liste_du_document : switch chips and systems
+   [couvert] liste_du_document : software
+   [NON COUVERT] liste_du_document : networking adapters
+   [couvert] liste_du_document : data center infrastructure
+   [NON COUVERT] liste_du_document : open models
+   [couvert] liste_du_document : systems
+   [NON COUVERT] liste_du_document : embedded compute modules
+   [NON COUVERT] liste_du_document : software stacks
+   [NON COUVERT] liste_du_document : CSPs
+   [NON COUVERT] liste_du_document : OEMs
+   [NON COUVERT] liste_du_document : ODMs
+   [NON COUVERT] liste_du_document : ISVs
+   [NON COUVERT] liste_du_document : global system integrators
+   [NON COUVERT] liste_du_document : add-in board manufacturers
+   [NON COUVERT] liste_du_document : distributors
+   [couvert] liste_du_document : automotive manufacturers
+   [couvert] liste_du_document : tier-1 automotive suppliers
+   [NON COUVERT] liste_du_document : other ecosystem participants
+   [couvert] liste_du_document : data centers
+   [couvert] liste_du_document : Edge Computing
+   [couvert] liste_du_document : Compute & Networking
+   [couvert] liste_du_document : Graphics
+   [NON COUVERT] liste_du_document : Hyperscale
+   [NON COUVERT] liste_du_document : ACIE
+   [NON COUVERT] liste_du_document : AI Clouds
+   [NON COUVERT] liste_du_document : Industrial
+   [couvert] liste_du_document : Enterprise
+   [NON COUVERT] liste_du_document : PCs
+   [NON COUVERT] liste_du_document : game consoles
+   [NON COUVERT] liste_du_document : workstations
+   [NON COUVERT] liste_du_document : AI-RAN base stations
+   [NON COUVERT] liste_du_document : robotics
+   [NON COUVERT] liste_du_document : original design manufacturers
+   [NON COUVERT] liste_du_document : original equipment manufacturers
+   [NON COUVERT] liste_du_document : cloud service providers
+   [NON COUVERT] liste_du_document : frontier labs
+   [NON COUVERT] liste_du_document : system integrators
+   [NON COUVERT] liste_du_document : neoclouds
+   [NON COUVERT] liste_du_document : enterprises
+   [NON COUVERT] liste_du_document : public sector entities
+ Débat : Le découpage du marché Data Center doit-il se faire par client (Hyperscale vs ACIE) ou par produit (calcul vs réseau) ? — lignes [('data center', 'data center')] — « Under the previous sub-markets, Data Center compute revenue was a record $60.4 billion, up 77% from a year ago and up 18% sequentially. Data Center networking revenue was a record $14.8 billion, up 19 »
+ Débat : Le marché chinois des Data Center doit-il être une ligne propre séparée ou rester dans la ligne Data Center globale ? — lignes [('h20', 'china'), ('h200', 'china'), ('data center', 'data center')] — « Shipments of Data Center Hopper products to China during the quarter were $2.4 billion. »
+ Débat : L'acquisition de Hugging Face doit-elle être une ligne propre de plateforme de modèles ouverts ou un simple renforcement de la ligne Data Center ? — lignes [('hugging face', ''), ('data center', 'data center')] — « Hugging Face operates a platform and community for developing, sharing and deploying open-source models, datasets and applications. »
+ Refus : liste 13 : la phrase n'est pas dans le passage P1 montré
+ Refus : élément 17 : le nom 'physical AI platform' n'est pas écrit dans le passage P1
+ Refus : élément 39 : le nom 'MediaTek partnership' n'est pas écrit dans le passage P10
+ Refus : élément 44 : le nom 'NVIDIA Halos SAFE framework' n'est pas écrit dans le passage P30
+ Refus : élément 46 : le nom 'NVIDIA Vera BlueField-4 STX' n'est pas écrit dans le passage P42
+ Refus : élément 49 : le nom 'SB Energy partnership' n'est pas écrit dans le passage P42
+ Refus : élément 50 (Groq, Inc. non-exclusive license agreement) : statut hors de la liste 'licence'
+ Refus : non nommés : passage inconnu, nombre absent ou phrase hors du passage
+ Refus : segment 'nvda:ComputeAndNetworkingSegmentMember' découpé deux fois (client et produit) — classement refusé pour L1, L3, L6, L27, L28 : elles seraient comptées deux fois
+ Refus : L8 (NVIDIA Blackwell Ultra) : rattachée à L3, qui n'est pas une ligne propre retenue
+ Refus : L9 (NVIDIA Rubin) : rattachée à L3, qui n'est pas une ligne propre retenue
+ Refus : L10 (NVIDIA Blackwell architecture) : rattachée à L3, qui n'est pas une ligne propre retenue
+ Refus : L13 (NVIDIA AI Enterprise) : rattachée à L3, qui n'est pas une ligne propre retenue
+ Refus : L14 (NVIDIA vGPU software) : rattachée à L3, qui n'est pas une ligne propre retenue
+ Refus : L15 (NVIDIA NVLink Fusion) : rattachée à L3, qui n'est pas une ligne propre retenue
+ Refus : L16 (networking offerings) : rattachée à L3, qui n'est pas une ligne propre retenue
+ Refus : L17 (Mellanox) : rattachée à L3, qui n'est pas une ligne propre retenue
+ Refus : L18 (Grace) : rattachée à L3, qui n'est pas une ligne propre retenue
+ Refus : L21 (NVIDIA DRIVE stack) : rattachée à L6, qui n'est pas une ligne propre retenue
+ Refus : L24 (Tensor Core GPU) : rattachée à L3, qui n'est pas une ligne propre retenue
+ Refus : L25 (autonomous driving system-on-chips) : rattachée à L6, qui n'est pas une ligne propre retenue
+ Refus : L29 (Data Center infrastructure systems) : rattachée à L3, qui n'est pas une ligne propre retenue
+ Refus : L31 (DRIVE Hyperion) : rattachée à L6, qui n'est pas une ligne propre retenue
+ Refus : L32 (Vera Rubin) : rattachée à L3, qui n'est pas une ligne propre retenue
+ Refus : L33 (Vera Rubin NVL72) : rattachée à L3, qui n'est pas une ligne propre retenue
+ Refus : L40 (NVIDIA Alpamayo) : rattachée à L6, qui n'est pas une ligne propre retenue
+ Refus : L41 (NVIDIA DSX) : rattachée à L3, qui n'est pas une ligne propre retenue
+ Refus : L43 (NVIDIA Vera CPUs) : rattachée à L3, qui n'est pas une ligne propre retenue
+ Signal : BANC : rapport annuel, section Business lignes 94-227 (48232 car.) montrée en entier
+ Signal : BANC A_annuel : 42 passages, 100267 car. dont 59182 en documents entiers
+ Signal : 50 fiches rendues pour 40 au plus : le grain demandé n'a pas été suivi (toutes gardées)
+ Signal : « NVIDIA Open Agent Safety Platform » : marché « agentic AI » non recopié du passage P10 — retiré
+ Signal : « NVIDIA OpenShell Reference Architecture » : marché « agentic AI » non recopié du passage P10 — retiré
+ Signal : « NVIDIA DLSS 5 » : marché « Gaming » non recopié du passage P30 — retiré
+ Signal : « NVIDIA Alpamayo » : marché « autonomous driving » non recopié du passage P30 — retiré
+ Signal : « NVIDIA CUDA development platform » : rattaché à aucun segment publié
+ Signal : « NVIDIA Nemotron » : rattaché à aucun segment publié
+ Signal : « Cosmos » : rattaché à aucun segment publié
+ Signal : « Clara » : rattaché à aucun segment publié
+ Signal : « Omniverse » : rattaché à aucun segment publié
+ Signal : « Tensor Core GPU » : rattaché à aucun segment publié
+ Signal : « license and development agreements » : rattaché à aucun segment publié
+ Signal : « Hugging Face » : rattaché à aucun segment publié
+ Signal : « NVIDIA Open Agent Safety Platform » : rattaché à aucun segment publié
+ Signal : « NVIDIA OpenShell Reference Architecture » : rattaché à aucun segment publié
+ Signal : « independent compute financing platforms » : rattaché à aucun segment publié
+ Signal : « Compute & Networking » : non classée
+ Signal : « Data Center » × « Data Center » : non classée
+ Signal : « Automotive » × « Automotive » : non classée
+ Signal : « NVIDIA Blackwell Ultra » : non classée
+ Signal : « NVIDIA Rubin » : non classée
+ Signal : « NVIDIA Blackwell architecture » : non classée
+ Signal : « NVIDIA AI Enterprise » : non classée
+ Signal : « NVIDIA vGPU software » : non classée
+ Signal : « NVIDIA NVLink Fusion » : non classée
+ Signal : « networking offerings » : non classée
+ Signal : « Mellanox » : non classée
+ Signal : « Grace » : non classée
+ Signal : « NVIDIA DRIVE stack » × « autonomous driving » : non classée
+ Signal : « Tensor Core GPU » : non classée
+ Signal : « autonomous driving system-on-chips » × « autonomous driving » : non classée
+ Signal : « H20 » × « China » : non classée
+ Signal : « H200 » × « China » : non classée
+ Signal : « Data Center infrastructure systems » : non classée
+ Signal : « DRIVE Hyperion » × « AV » : non classée
+ Signal : « Vera Rubin » : non classée
+ Signal : « Vera Rubin NVL72 » : non classée
+ Signal : « NVIDIA Alpamayo » : non classée
+ Signal : « NVIDIA DSX » × « AI factories » : non classée
+ Signal : « NVIDIA Vera CPUs » × « agentic AI » : non classée

@@ -1,0 +1,53 @@
+SpaceX : plancher [('spcx:ConnectivityMember', 'Connectivity'), ('spcx:SIMember', 'SI')] ; synthèse 21 passages (48934 car.) ; pages produits 2 (19285 car.)
+  [parcours SpaceX #1] deepseek-ai/DeepSeek-V4.1-Flash-1017 — 51480 car. envoyés — 0.00013 $ (cumul 0.0001 $)
+  [parcours SpaceX #2] deepseek-ai/DeepSeek-V4.1-Flash-1017 — 53425 car. envoyés — 0.00012 $ (cumul 0.0002 $)
+  [parcours SpaceX #3] deepseek-ai/DeepSeek-V4.1-Flash-1017 — 21391 car. envoyés — 0.00002 $ (cumul 0.0003 $)
+  [parcours SpaceX #4] deepseek-ai/DeepSeek-V4.1-Flash-1017 — 51574 car. envoyés — 0.00019 $ (cumul 0.0005 $)
+  [parcours SpaceX #5] deepseek-ai/DeepSeek-V4.1-Flash-1017 — 72009 car. envoyés — 0.00151 $ (cumul 0.0020 $)
+  [parcours SpaceX #6] deepseek-ai/DeepSeek-V4.1-Flash-1017 — 72009 car. envoyés — 0.00042 $ (cumul 0.0024 $)
+  [parcours SpaceX #7] deepseek-ai/DeepSeek-V4.1-Flash-1017 — 76901 car. envoyés — 0.00049 $ (cumul 0.0029 $)
+  [3b] fusion : 27 entrées lues → 16 produit × marché (16 produits) ; 2 retirées (métier ou sous-marché relevé comme élément)
+  [parcours SpaceX #8] deepseek-ai/DeepSeek-V4.1-Flash-1017 — 2798 car. envoyés — 0.00020 $ (cumul 0.0031 $)
+  [3c] classement : 16 entrées → 11 produits ou gammes, 11 produit × marché (0 entrées moins précises fondues) ; anomalies relevées par le code : 0
+  [parcours SpaceX #9] deepseek-ai/DeepSeek-V4.1-Flash-1017 — 52060 car. envoyés — 0.00102 $ (cumul 0.0041 $)
+  [parcours SpaceX #10] deepseek-ai/DeepSeek-V4.1-Flash-1017 — 50955 car. envoyés — 0.00012 $ (cumul 0.0042 $)
+
+=== CARTE SpaceX (v6b)
+
+ MÉTIER Space [vendu, synthese] — BLOC : Le segment Space conçoit, fabrique et lance des fusées réutilisables (Falcon, Starship) pour l'accès à l'espac
+   ▪ ligne « Space » (tout ce que ses éléments ne portent pas)
+     · dans_son_metier (2) : Falcon × launch services ; Starship × launch services
+
+ MÉTIER Connectivity [vendu, synthese] — SOUS_MARCHES : La société publie explicitement deux sous-marchés de revenus pour le segment Connectivity : les services de co
+   ■ sous-marché publié : broadband and mobile connectivity services provided through Starlink
+   ■ sous-marché publié : sale of the Starlink Kits (inclusive of the terminal)
+   ▪ ligne « reste de Connectivity » (si les sous-marchés ne couvrent pas tout)
+     · dans_son_metier (1) : Starlink × broadband
+
+ MÉTIER SI [vendu, synthese] — PRODUITS : Le segment SI (Super Intelligence) regroupe des produits ou molécules ayant chacun leur propre demande : solut — anciens noms ['AI']
+   ▪ ligne « SI » (tout ce que ses éléments ne portent pas)
+   ■ Cursor × AI coding — vendu (1 entrées)
+   ■ X × social media — vendu (1 entrées)
+   ■ SI infrastructure solutions × cloud services [enterprise] — vendu (1 entrées)
+   ■ Grok × AI assistant — vendu (3 entrées) — autres noms ['Grok Bot', 'Grok-5']
+     · plateforme (3) : Terafab ; COLOSSUS II × AI training ; Master Equipment Lease Agreement
+
+ MÉTIER Starlink Mobile [en_construction, synthese] — BLOC : Starlink Mobile est un service de connectivité par satellite mobile dédié, utilisant une constellation de sate
+   ▪ ligne « Starlink Mobile » (tout ce que ses éléments ne portent pas)
+     · dans_son_metier (1) : Spectrum Licenses × mobile connectivity
+
+ Inventaire : 16 entrées (union) ; écarts entre les deux lectures : 7
+   écart : ('800 mhz spectrum', '')
+   écart : ('falcon', '')
+   écart : ('master equipment lease agreement', '')
+   écart : ('nationwide low band spectrum license portfolio', '')
+   écart : ('starlink', '')
+   écart : ('starlink kits', '')
+   écart : ('starship', '')
+ Débat : Le Master Equipment Lease Agreement (jusqu'à ~51,3 Md$) doit-il être isolé comme une ligne de financement/plateforme distincte plutôt que noyé dans le bloc SI, alors que son revenu et son stade ne sont pas explicités ? — ["Le Master Lease porte sur des GPU pods et équipements pour data centers, avec un prix d'achat agrégé allant jusqu'à ~51,3 Md$.", "La carte le classe en 'plateforme (stade non dit)' dans SI, sans chiffrage de revenu.", "La thèse d'investissement dépend de la reconnaissance d'un revenu de location/usage et du calendrier de mise en service."]
+ Débat : Le Spectrum Transaction (licences AWS-4/H-Block et AWS-3) doit-il être suivi comme une ligne à part dans Starlink Mobile, compte tenu du calendrier incertain de closing et du montant de ~19,6 Md$ ? — ['Le transfert se fait en deux étapes, avec un Spectrum Acquisition Closing non encore réalisé au 30 septembre 2026.', "La contrepartie totale est d'environ 19,6 Md$, dont ~11,1 Md$ en actions et jusqu'à 8,5 Md$ de reprise de dette EchoStar.", "La carte prévoit Starlink Mobile en bloc, mais le revenu mobile dépend de l'obtention et du transfert effectif des licences."]
+ Débat : L'acquisition de licences 800 MHz (jusqu'à 14 MHz paired) doit-elle être isolée dans Starlink Mobile comme option de croissance à revenu incertain, plutôt que fondue dans le bloc mobile ? — ["L'accord a été signé le 8 octobre 2026, postérieurement au troisième trimestre.", 'Le closing est attendu au premier semestre 2027, sous conditions réglementaires et usuelles.', 'La carte prévoit Starlink Mobile en bloc, sans distinguer ce portefeuille de spectre non encore acquis.']
+ Noms des énumérations de la société non couverts : ['Super Intelligence']
+ Correction par étape (refus avant → après) : 1 métiers 1→0 ; 2 métier manquant 0→0 ; 3a découpage 0→0 ; 3b inventaire 1 0→0 ; 3b inventaire 2 1→0 ; 3c classement 0→0 ; 4 débats 0→0 ; listes 0→0
+
+Dépense : 0.0042 $ (10 appels)

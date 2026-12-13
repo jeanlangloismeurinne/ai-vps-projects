@@ -1,0 +1,119 @@
+NVDA : plancher [('nvda:DataCenterMember', 'Data Center'), ('nvda:EdgeComputingMember', 'Edge Computing')] ; synthèse 42 passages (76501 car.) ; pages produits 6 (91422 car.)
+  [parcours NVDA #1] deepseek-ai/DeepSeek-V4.1-Flash-1017 — 79972 car. envoyés — 0.00012 $ (cumul 0.0001 $)
+  [parcours NVDA #2] deepseek-ai/DeepSeek-V4.1-Flash-1017 — 93440 car. envoyés — 0.00006 $ (cumul 0.0002 $)
+  [parcours NVDA #3] deepseek-ai/DeepSeek-V4.1-Flash-1017 — 80177 car. envoyés — 0.00016 $ (cumul 0.0003 $)
+  [parcours NVDA #4] deepseek-ai/DeepSeek-V4.1-Flash-1017 — 82321 car. envoyés — 0.00145 $ (cumul 0.0018 $)
+  [parcours NVDA #5] deepseek-ai/DeepSeek-V4.1-Flash-1017 — 172589 car. envoyés — 0.00153 $ (cumul 0.0033 $)
+  [parcours NVDA #6] deepseek-ai/DeepSeek-V4.1-Flash-1017 — 194481 car. envoyés — 0.00199 $ (cumul 0.0053 $)
+  [parcours NVDA #7] deepseek-ai/DeepSeek-V4.1-Flash-1017 — 172589 car. envoyés — 0.00149 $ (cumul 0.0068 $)
+  [parcours NVDA #8] deepseek-ai/DeepSeek-V4.1-Flash-1017 — 194344 car. envoyés — 0.00193 $ (cumul 0.0087 $)
+  [3b] fusion : 105 entrées lues → 60 produit × marché (58 produits) ; 2 retirées (métier ou sous-marché relevé comme élément)
+  [parcours NVDA #9] deepseek-ai/DeepSeek-V4.1-Flash-1017 — 86885 car. envoyés — 0.00321 $ (cumul 0.0119 $)
+  [parcours NVDA #10] deepseek-ai/DeepSeek-V4.1-Flash-1017 — 79558 car. envoyés — 0.00024 $ (cumul 0.0122 $)
+
+=== CARTE NVDA (v3)
+
+ MÉTIER Data Center [vendu, synthese] — SOUS_MARCHES : La société publie explicitement deux sous-marchés (Hyperscale et ACIE) pour le Data Center dans ses documents  — anciens noms ['Compute & Networking', 'Data Center compute', 'Data Center networking']
+   ■ sous-marché publié : Hyperscale
+   ■ sous-marché publié : ACIE
+   ▪ ligne « reste de Data Center » (si les sous-marchés ne couvrent pas tout)
+     · dans_son_metier : Vera Rubin NVL72 × None
+     · dans_son_metier : Vera CPU × None
+     · dans_son_metier : Blackwell Ultra × None
+     · dans_son_metier : Hopper × China
+     · dans_son_metier : H200 × China-based customers
+     · dans_son_metier : H20 × China-based customers
+     · dans_son_metier : NVLink Fusion × None
+     · dans_son_metier : AI Enterprise × None
+     · dans_son_metier : NVIDIA vGPU × None
+     · dans_son_metier : Spectrum-X Ethernet × hyperscale AI cloud networking
+     · dans_son_metier : Quantum InfiniBand × None
+     · dans_son_metier : BlueField DPU × None
+     · dans_son_metier : ConnectX × None
+     · dans_son_metier : DOCA × None
+     · dans_son_metier : Sentry × None
+     · dans_son_metier : OpenShell × None
+     · dans_son_metier : Minerva × None
+     · dans_son_metier : DSX Air × None
+     · dans_son_metier : DGX Cloud × None
+     · dans_son_metier : DSX OS × None
+     · dans_son_metier : Nemotron × None
+     · dans_son_metier : Isaac GR00T × None
+     · dans_son_metier : Cosmos × None
+     · dans_son_metier : DSX × None
+     · dans_son_metier : Omniverse DSX Blueprint × None
+     · dans_son_metier : Groq 3 LPX × None
+     · dans_son_metier : DGX Vera Rubin NVL72 × None
+     · dans_son_metier : HGX × None
+     · dans_son_metier : DGX Rubin NVL8 × None
+     · dans_son_metier : GB200 NVL72 × None
+     · dans_son_metier : RTX PRO 4500 Blackwell Server Edition × None
+     · dans_son_metier : RTX PRO 6000 Blackwell Server Edition × None
+     · dans_son_metier : MGX × None
+     · dans_son_metier : STX × None
+     · dans_son_metier : NVIDIA DGX × None
+     · dans_son_metier : Groq × None
+     · plateforme : NVIDIA Open Agent Safety Platform × None
+     · dans_son_metier : H200 × China
+     · dans_son_metier : H20 × China
+     · dans_son_metier : Spectrum-XGS Ethernet × None
+     · dans_son_metier : DSX POD × None
+     · dans_son_metier : DSX MaxLPS × None
+     · dans_son_metier : DSX Flex × None
+     · dans_son_metier : DSX Sim × None
+     · dans_son_metier : DSX Exchange × None
+     · dans_son_metier : vGPU × None
+
+ MÉTIER Edge Computing [vendu, synthese] — BLOC : La société ne publie pas de sous-marchés pour Edge Computing ; les produits (PC, consoles, stations de travail — anciens noms ['Graphics', 'Gaming', 'Professional Visualization', 'Automotive']
+   ▪ ligne « Edge Computing » (tout ce que ses éléments ne portent pas)
+     · dans_son_metier : Alpamayo × None
+     · dans_son_metier : RTX Spark × None
+     · dans_son_metier : DLSS 5 × None
+     · dans_son_metier : DGX Spark × None
+     · dans_son_metier : Halos × None
+     · dans_son_metier : IGX Thor × None
+     · dans_son_metier : IGX Orin × None
+     · dans_son_metier : NVIDIA Isaac × None
+     · dans_son_metier : Metropolis × None
+     · dans_son_metier : Holoscan × None
+     · dans_son_metier : NVIDIA NIM × None
+     · dans_son_metier : GeForce RTX 50 Series × None
+     · dans_son_metier : GeForce NOW × None
+     · dans_son_metier : DRIVE Hyperion × None
+
+ MÉTIER Hugging Face [en_construction, synthese] — BLOC : Hugging Face est une acquisition en cours (P17) ; la société ne publie pas de sous-marchés pour cette activité
+   ▪ ligne « Hugging Face » (tout ce que ses éléments ne portent pas)
+
+ Inventaire : 60 entrées (union) ; écarts entre les deux lectures : 21
+   écart : ('blackwell geforce rtx 50 series', '')
+   écart : ('dgx platform', '')
+   écart : ('drive', '')
+   écart : ('dsx exchange', '')
+   écart : ('dsx flex', '')
+   écart : ('dsx maxlps', '')
+   écart : ('dsx pod', '')
+   écart : ('dsx sim', '')
+   écart : ('geforce now', '')
+   écart : ('h20', 'china')
+   écart : ('h20', 'china based customers')
+   écart : ('h200', 'china')
+   écart : ('h200', 'china based customers')
+   écart : ('holoscan', '')
+   écart : ('isaac', '')
+   écart : ('metropolis', '')
+   écart : ('nim', '')
+   écart : ('nvidia open agent safety platform', '')
+   écart : ('nvidia spectrum xgs ethernet', '')
+   écart : ('nvidia vgpu', '')
+   écart : ('nvidia vgpu software', '')
+ Garde (étape 4) : Vera Rubin NVL72 [chiffres_publies] : chiffres publiés : la phrase ne nomme pas l'élément → dans_son_metier
+ Garde (étape 4) : Hopper : chiffré dans un métier découpé par sous-marchés → débat
+ Garde (étape 4) : Groq [accord_signe] : métier prévu par sous-marchés : seul un chiffre publié ouvre une ligne → dans_son_metier
+ Débat : Vera Rubin NVL72 doit-il avoir une ligne propre dans Data Center (prévu par sous-marchés) alors que le chiffre publié (~20 Md$) est un incrément séquentiel et non un revenu absolu ? — ['Vera Rubin NVL72']
+ Débat : Les produits Hopper expédiés en Chine doivent-ils être une ligne propre (marché Chine distinct) ou rester dans le sous-marché Data Center, sachant que le chiffre de 2,4 Md$ est un montant de livraisons et non un revenu reconnu ? — ['Hopper']
+ Débat : L'accord de licence non exclusif avec Groq, Inc. justifie-t-il une ligne propre (accord_signe) alors que le passage ne mentionne qu'un coût de redevance et pas de revenu nouveau explicite ? — ['Groq']
+ Débat : Hopper est chiffré dans « Data Center », déjà découpé par sous-marchés : faut-il le suivre à part ? — ['Hopper']
+ Noms des énumérations de la société non couverts : ['AI solutions and software', 'GeForce GPUs', 'GeForce RTX GPUs', 'Quadro/NVIDIA RTX GPUs', 'SoCs and development services for game consoles']
+ Correction par étape (refus avant → après) : 1 métiers 0→0 ; 2 métier manquant 0→0 ; 3a découpage 1→0 ; 3b inventaire 1 1→1 ; 3b inventaire 2 3→1 ; 4 décisions 0→0 ; listes 0→0
+
+Dépense : 0.0122 $ (10 appels)

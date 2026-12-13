@@ -1,0 +1,41 @@
+NVDA : plancher [('nvda:DataCenterMember', 'Data Center'), ('nvda:EdgeComputingMember', 'Edge Computing')] ; synthèse 42 passages (76501 car.) ; pages produits 6 (91422 car.)
+  [parcours NVDA #1] deepseek-ai/DeepSeek-V4.1-Flash-1017 — 79972 car. envoyés — 0.00011 $ (cumul 0.0001 $)
+  [parcours NVDA #2] deepseek-ai/DeepSeek-V4.1-Flash-1017 — 93347 car. envoyés — 0.00169 $ (cumul 0.0018 $)
+  [parcours NVDA #3] deepseek-ai/DeepSeek-V4.1-Flash-1017 — 80177 car. envoyés — 0.00015 $ (cumul 0.0019 $)
+  [parcours NVDA #4] deepseek-ai/DeepSeek-V4.1-Flash-1017 — 82193 car. envoyés — 0.00017 $ (cumul 0.0021 $)
+  [parcours NVDA #5] deepseek-ai/DeepSeek-V4.1-Flash-1017 — 172153 car. envoyés — 0.00024 $ (cumul 0.0024 $)
+  [parcours NVDA #6] deepseek-ai/DeepSeek-V4.1-Flash-1017 — 174582 car. envoyés — 0.00029 $ (cumul 0.0027 $)
+  [parcours NVDA #7] deepseek-ai/DeepSeek-V4.1-Flash-1017 — 172153 car. envoyés — 0.00020 $ (cumul 0.0029 $)
+  [parcours NVDA #8] deepseek-ai/DeepSeek-V4.1-Flash-1017 — 81275 car. envoyés — 0.00152 $ (cumul 0.0044 $)
+  [parcours NVDA #9] deepseek-ai/DeepSeek-V4.1-Flash-1017 — 79558 car. envoyés — 0.00024 $ (cumul 0.0046 $)
+
+=== CARTE NVDA (v2)
+
+ MÉTIER Data Center [vendu, synthese] — SOUS_MARCHES : La société publie explicitement deux sous-marchés (Hyperscale et ACIE) pour le Data Center dans ses documents  — anciens noms ['Compute & Networking']
+   ■ sous-marché publié : Hyperscale
+   ■ sous-marché publié : ACIE
+   ▪ ligne « reste de Data Center » (si les sous-marchés ne couvrent pas tout)
+     · dans_son_metier : Hyperscale × Hyperscale
+     · dans_son_metier : ACIE × ACIE
+     · dans_son_metier : Hugging Face × None
+     · dans_son_metier : Groq, Inc. non-exclusive license agreement × None
+
+ MÉTIER Edge Computing [vendu, synthese] — BLOC : Aucune publication de sous-marchés pour Edge Computing ; les produits (PC, consoles, stations de travail, etc. — anciens noms ['Graphics']
+   ▪ ligne « Edge Computing » (tout ce que ses éléments ne portent pas)
+     · dans_son_metier : Edge Computing × None
+
+ MÉTIER Hugging Face [en_construction, synthese] — BLOC : Hugging Face est une plateforme et communauté unique, sans sous-marchés publiés ni produits distincts à modéli
+   ▪ ligne « Hugging Face » (tout ce que ses éléments ne portent pas)
+
+ Inventaire : 5 entrées (union) ; écarts entre les deux lectures : 1
+   écart : ('groq inc non exclusive license agreement', '')
+ Garde (étape 4) : Hyperscale : chiffré dans un métier découpé par sous-marchés → débat
+ Garde (étape 4) : ACIE [chiffres_publies] : chiffres publiés : la phrase ne nomme pas l'élément → dans_son_metier
+ Garde (étape 4) : Hugging Face [accord_signe] : métier prévu par sous-marchés : seul un chiffre publié ouvre une ligne → dans_son_metier
+ Débat : Hugging Face doit-il avoir sa propre ligne de prévision ou être prévu dans le métier Data Center ? — ['Hugging Face']
+ Débat : L'accord de licence non exclusif avec Groq, Inc. justifie-t-il une ligne propre ou doit-il rester dans le métier Data Center ? — ['Groq, Inc. non-exclusive license agreement']
+ Débat : Hyperscale est chiffré dans « Data Center », déjà découpé par sous-marchés : faut-il le suivre à part ? — ['Hyperscale']
+ Noms des énumérations de la société non couverts : ['AI Clouds, Industrial and Enterprise', 'AI Clouds, Industrial, & Enterprise', 'AI Clouds, Industrial, and Enterprise', 'Automotive', 'Automotive platforms and autonomous and electric vehicle solutions including software', 'Gaming', 'GeForce GPUs', 'GeForce NOW cloud gaming service', 'GeForce RTX GPUs', 'Professional Visualization', 'Quadro/NVIDIA RTX GPUs', 'SoCs and development services for game consoles']
+ Correction par étape (refus avant → après) : 1 métiers 0→0 ; 2 métier manquant 0→0 ; 3a découpage 1→0 ; 3b inventaire 1 1→1 ; 3b inventaire 2 0→0 ; 4 décisions 0→0 ; listes 0→0
+
+Dépense : 0.0046 $ (9 appels)

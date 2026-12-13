@@ -1,0 +1,46 @@
+SpaceX : plancher [('spcx:ConnectivityMember', 'Connectivity'), ('spcx:SIMember', 'SI')] ; synthèse 21 passages (48934 car.) ; pages produits 2 (19285 car.)
+  [parcours SpaceX #1] deepseek-ai/DeepSeek-V4.1-Flash-1017 — 51480 car. envoyés — 0.00013 $ (cumul 0.0001 $)
+  [parcours SpaceX #2] deepseek-ai/DeepSeek-V4.1-Flash-1017 — 53425 car. envoyés — 0.00012 $ (cumul 0.0002 $)
+  [parcours SpaceX #3] deepseek-ai/DeepSeek-V4.1-Flash-1017 — 21391 car. envoyés — 0.00002 $ (cumul 0.0003 $)
+  [parcours SpaceX #4] deepseek-ai/DeepSeek-V4.1-Flash-1017 — 51574 car. envoyés — 0.00015 $ (cumul 0.0004 $)
+  [parcours SpaceX #5] deepseek-ai/DeepSeek-V4.1-Flash-1017 — 53834 car. envoyés — 0.00019 $ (cumul 0.0006 $)
+  [parcours SpaceX #6] deepseek-ai/DeepSeek-V4.1-Flash-1017 — 71777 car. envoyés — 0.00145 $ (cumul 0.0021 $)
+  [parcours SpaceX #7] deepseek-ai/DeepSeek-V4.1-Flash-1017 — 74961 car. envoyés — 0.00032 $ (cumul 0.0024 $)
+  [parcours SpaceX #8] deepseek-ai/DeepSeek-V4.1-Flash-1017 — 71777 car. envoyés — 0.00024 $ (cumul 0.0026 $)
+  [parcours SpaceX #9] deepseek-ai/DeepSeek-V4.1-Flash-1017 — 74972 car. envoyés — 0.00029 $ (cumul 0.0029 $)
+  [3b] fusion : 20 entrées lues → 10 produit × marché (9 produits) ; 0 retirées (métier ou sous-marché relevé comme élément)
+  [parcours SpaceX #10] deepseek-ai/DeepSeek-V4.1-Flash-1017 — 2458 car. envoyés — 0.00017 $ (cumul 0.0031 $)
+  [3c] classement : 10 entrées → 6 produits ou gammes, 6 produit × marché (0 entrées moins précises fondues) ; anomalies relevées par le code : 0
+  [parcours SpaceX #11] deepseek-ai/DeepSeek-V4.1-Flash-1017 — 51727 car. envoyés — 0.00103 $ (cumul 0.0041 $)
+  [parcours SpaceX #12] deepseek-ai/DeepSeek-V4.1-Flash-1017 — 50955 car. envoyés — 0.00013 $ (cumul 0.0042 $)
+
+=== CARTE SpaceX (v6)
+
+ MÉTIER Space [vendu, synthese] — BLOC : Les produits (Falcon 9, Falcon Heavy, Starship) sont des générations de lanceurs qui se remplacent sur la même
+   ▪ ligne « Space » (tout ce que ses éléments ne portent pas)
+
+ MÉTIER Connectivity [vendu, synthese] — SOUS_MARCHES : La société publie explicitement deux sous-marchés de revenus pour le segment Connectivity : les services de co
+   ■ sous-marché publié : the broadband and mobile connectivity services provided through Starlink
+   ■ sous-marché publié : the sale of the Starlink Kits (inclusive of the terminal)
+   ▪ ligne « reste de Connectivity » (si les sous-marchés ne couvrent pas tout)
+
+ MÉTIER SI [vendu, synthese] — PRODUITS : Le segment SI comprend des produits distincts (Grok, Cursor, X, solutions d'infrastructure SI) qui ont chacun  — anciens noms ['AI']
+   ▪ ligne « SI » (tout ce que ses éléments ne portent pas)
+   ■ SI infrastructure solutions × AI infrastructure [enterprise] — vendu (1 entrées)
+   ■ X × social media [consumer and enterprise] — vendu (1 entrées)
+   ■ Grok × AI assistant [consumer and enterprise] — vendu (3 entrées) — autres noms ['Grok Bot', 'Grok-5']
+   ■ Cursor × AI coding [consumer and enterprise] — vendu (2 entrées)
+   ■ Spectrum Licenses × spectrum — accord signé non conclu (2 entrées) — autres noms ['nationwide low-band spectrum license portfolio']
+     · plateforme (1) : Terafab × AI compute
+
+ MÉTIER Starlink Mobile [en_construction, synthese] — BLOC : Starlink Mobile est un service unique de connectivité satellite-to-mobile, sans sous-marchés publiés par la so
+   ▪ ligne « Starlink Mobile » (tout ce que ses éléments ne portent pas)
+
+ Inventaire : 10 entrées (union) ; écarts entre les deux lectures : 0
+ Débat : Le revenu de Cursor (608 M$ au T3 2026) doit-il être isolé dans le modèle SI plutôt que fondu dans la ligne 'SI infrastructure solutions × AI infrastructure' ou 'Grok × AI assistant' ? — ["Cursor est une acquisition récente (closing 14 août 2026) avec une valeur d'entreprise implicite de 60 Md$.", "Le revenu de Cursor est explicitement chiffré à 608 M$ pour le trimestre et pour les neuf mois, mais la carte le range dans 'SI infrastructure solutions × AI infrastructure' (vendu) ou 'Grok × AI assistant' (vendu) sans ligne dédiée.", "La thèse d'investissement sur la croissance du SI dépend de la contribution organique vs acquise et de la trajectoire de Cursor."]
+ Débat : Le revenu de la licence de spectre EchoStar (19,6 Md$, closing non encore réalisé) doit-il être modélisé comme une ligne 'Spectrum Licenses × spectrum' séparée avec un calendrier de closing incertain, plutôt que comme un actif déjà intégré au SI ? — ['La transaction est structurée en deux étapes : transfert à un trust puis acquisition par la société, avec un closing non encore intervenu.', "Le paiement en equity de 11,1 Md$ sera émis au closing de l'acquisition, et le cash dépend de la dette EchoStar payée.", "La carte note 'accord signé non conclu' mais le revenu futur et le calendrier sont incertains, affectant la thèse sur le SI et Starlink Mobile."]
+ Débat : Le segment Connectivity est prévu en bloc, mais le revenu des 'Starlink Kits' (vente de terminaux) doit-il être suivi séparément des services de connectivité large bande et mobile, car sa marge et sa croissance diffèrent ? — ['La carte indique que Connectivity est prévu par sous-marchés : services large bande et mobile via Starlink, et vente de Kits (terminal inclus).', 'Les coûts du segment Connectivity ont augmenté de 974 M$ en glissement annuel, tirés notamment par les livraisons de Kits Starlink.', "La thèse d'investissement sur la marge de Connectivity dépend de la part relative des services (récurrents) et des Kits (matériel)."]
+ Noms des énumérations de la société non couverts : ['Super Intelligence']
+ Correction par étape (refus avant → après) : 1 métiers 1→0 ; 2 métier manquant 0→0 ; 3a découpage 2→0 ; 3b inventaire 1 1→0 ; 3b inventaire 2 1→0 ; 3c classement 0→0 ; 4 débats 0→0 ; listes 0→0
+
+Dépense : 0.0042 $ (12 appels)

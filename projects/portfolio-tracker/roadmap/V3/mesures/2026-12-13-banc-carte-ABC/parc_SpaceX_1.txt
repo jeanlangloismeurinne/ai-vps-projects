@@ -1,0 +1,50 @@
+SpaceX : plancher [('spcx:ConnectivityMember', 'Connectivity'), ('spcx:SIMember', 'SI')] ; synthèse 21 passages (48934 car.) ; pages produits 2 (19285 car.)
+  [parcours SpaceX #1] deepseek-ai/DeepSeek-V4.1-Flash-1017 — 51369 car. envoyés — 0.00092 $ (cumul 0.0009 $)
+  [parcours SpaceX #2] deepseek-ai/DeepSeek-V4.1-Flash-1017 — 20169 car. envoyés — 0.00044 $ (cumul 0.0014 $)
+  [parcours SpaceX #3] deepseek-ai/DeepSeek-V4.1-Flash-1017 — 51050 car. envoyés — 0.00094 $ (cumul 0.0023 $)
+  [parcours SpaceX #4] deepseek-ai/DeepSeek-V4.1-Flash-1017 — 70991 car. envoyés — 0.00165 $ (cumul 0.0039 $)
+  [parcours SpaceX #5] deepseek-ai/DeepSeek-V4.1-Flash-1017 — 78371 car. envoyés — 0.00061 $ (cumul 0.0046 $)
+  [parcours SpaceX #6] deepseek-ai/DeepSeek-V4.1-Flash-1017 — 70991 car. envoyés — 0.00032 $ (cumul 0.0049 $)
+  [parcours SpaceX #7] deepseek-ai/DeepSeek-V4.1-Flash-1017 — 75804 car. envoyés — 0.00041 $ (cumul 0.0053 $)
+  [parcours SpaceX #8] deepseek-ai/DeepSeek-V4.1-Flash-1017 — 53261 car. envoyés — 0.00133 $ (cumul 0.0066 $)
+  [parcours SpaceX #9] deepseek-ai/DeepSeek-V4.1-Flash-1017 — 50955 car. envoyés — 0.00093 $ (cumul 0.0075 $)
+
+=== CARTE SpaceX
+
+ MÉTIER Space [vendu, synthese] — GAMMES : Le segment Space regroupe des lanceurs (Falcon, Starship) qui sont des générations successives visant le même 
+   ▪ ligne « Space » (tout ce que ses éléments ne portent pas)
+
+ MÉTIER Connectivity [vendu, synthese] — DÉTAILLÉ : La société décrit séparément plusieurs offres aux marchés distincts : le haut débit Starlink (services + kits)
+   ▪ ligne « Connectivity » (tout ce que ses éléments ne portent pas)
+   ■ Starlink × None — chiffres_publies — La société identifie explicitement Starlink comme source de revenus du segment Connectivity, avec de
+   ■ Starlink Kits × None — chiffres_publies — Les ventes de kits Starlink sont explicitement citées comme source de revenus distincte au sein du s
+   ■ 800 MHz Spectrum × None — accord_signe — Un accord d'acquisition de spectre a été signé, apportant un nouveau revenu potentiel pour Starlink 
+   ■ Spectrum Licenses × None — accord_signe — L'accord d'acquisition de licences de spectre a été signé et approuvé, avec un transfert déjà réalis
+
+ MÉTIER Super Intelligence ("SI") [vendu, synthese] — DÉTAILLÉ : Le segment SI regroupe des produits visant des marchés distincts et documentés séparément : infrastructure SI/ — anciens noms ['AI']
+   ▪ ligne « Super Intelligence ("SI") » (tout ce que ses éléments ne portent pas)
+
+ MÉTIER Starlink Mobile [en_construction, synthese] — GAMMES : Starlink Mobile est une offre de connectivité satellite-to-mobile au sein du segment Connectivity ; elle est d
+   ▪ ligne « Starlink Mobile » (tout ce que ses éléments ne portent pas)
+   ? sans métier connu [SI] ligne_propre : Grok × None
+   ? sans métier connu [SI] ligne_propre : Cursor × None
+   ? sans métier connu [SI] ligne_propre : X × None
+   ? sans métier connu [SI] ligne_propre : SI infrastructure solutions × None
+   ? sans métier connu [SI] dans_son_metier : Grok Bot × None
+   ? sans métier connu [SI] dans_son_metier : Grok-5 × None
+   ? sans métier connu [SI] plateforme : Terafab × None
+
+ Inventaire : 15 entrées (union) ; écarts entre les deux lectures : 6
+   écart : ('grok', '')
+   écart : ('grok', 'consumer and enterprise customers')
+   écart : ('spectrum licenses', '')
+   écart : ('starlink', '')
+   écart : ('starlink', '164 countries territories and other markets')
+   écart : ('starlink', 'consumers as well as enterprise and government customers')
+ Débat : Faut-il traiter Starlink Mobile comme une ligne propre distincte de Starlink au sein de Connectivity ? — ['Starlink', 'Starlink Mobile']
+ Débat : Faut-il traiter les licences de spectre (800 MHz et Spectrum Licenses) comme des lignes propres ou les rattacher à Starlink Mobile ? — ['800 MHz Spectrum', 'Spectrum Licenses', 'Starlink Mobile']
+ Débat : Faut-il traiter Grok Bot et Grok-5 comme des lignes propres au sein de SI, ou les laisser dans la ligne Grok ? — ['Grok', 'Grok Bot', 'Grok-5']
+ Noms des énumérations de la société non couverts : aucun
+ Correction par étape (refus avant → après) : 1 métiers 0→0 ; 2 métier manquant 0→0 ; 3a niveau 0→0 ; 3b inventaire 1 2→1 ; 3b inventaire 2 1→0 ; 4 décisions 0→0 ; listes 0→0
+
+Dépense : 0.0075 $ (9 appels)

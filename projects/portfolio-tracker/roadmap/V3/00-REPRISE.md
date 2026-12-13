@@ -33,11 +33,27 @@ fiches au grain du produit) ; RVMD arrêté pour votre relecture d'une carte de 
 **Mesure qui décide la suite (NVDA, `reproduire`, 0,0078 $)** : avec le plafond, 41 lignes, mais toujours au grain du
 produit et dominées par la page réseau ; ni Gaming ni lignes de métier ; presque tout non classé. Les pages de
 produits, même ciblées par métier, noient la lecture d'une grande société.
+**Banc A/B/C du 2026-12-13** (≈ 0,06 $, hors dossier : `mesures/2026-12-13-banc-carte-ABC/LISEZMOI.md`) : sur NVDA, actuel 80 lignes dont 75 non classées ; B échoue (réponse coupée) ; A 31 lignes toutes classées mais produits et métiers mêlés ; C 6 lignes au grain métier (ACIE perdu ; heurte la garde du double découpage) ; RVMD : A/B sans effet, C nuit. NVDA a changé ses métiers au T3 (Data Center Hyperscale/ACIE + Edge Computing) : le 10-K est périmé sur ce point.
+**Second banc (nouvelle approche : arbre unique, métiers du code, correction, saturation ; ≈ 0,033 $)** : arbre du modèle juste sur Data Center et RVMD (passage 2), mais classement existant destructeur, trous (métier sans ligne), métier « Space » de SpaceX absent des comptes, RVMD instable d'une lecture à l'autre. Constats et suites : même LISEZMOI.
+**Troisième banc (parcours en 4 étapes arbitré par l'utilisateur ; ≈ 0,070 $)** : étape 1 (métiers) juste et stable ; étape 2 faux candidat NVDA (définitions des métiers à montrer) ; étapes 3a et 4 à recalibrer (critères vérifiables par le code). Total des bancs du 2026-12-13 ≈ 0,165 $.
+**Bancs v2/v3 du parcours (≈ 0,085 $)** : NVDA et SpaceX justes en v2 (sous-marchés publiés = lignes) ; l'étape 4 (« ligne propre ») reste invérifiable par le code et instable ; RVMD cassé en v3 (métier nommé d'après le produit). Piste : la structure décide les lignes, le modèle ne propose que des débats. Total du 2026-12-13 ≈ 0,25 $.
+
+**Banc v4 RVMD (≈ 0,017 $)** : « la structure décide » corrige le métier et la fusion des molécules, mais 22 / 14 lignes pour ≈ 7 : indications recopiées mot pour mot non regroupées, collaborations prises pour des accords. Piste : étape de regroupement (libellé court + contrôle d'exhaustivité par le code).
+
+**Banc v5 RVMD (regroupement, 3 passages, ≈ 0,027 $)** : 9 / 8 / 11 lignes ; le passage 2 est la carte attendue (moins elironrasib) ; reste instable par le libellé libre des marchés. Piste : classement en champs fixes, groupé par le code. Total du 2026-12-13 ≈ 0,29 $.
+
+**Banc v6 RVMD (classement en champs fixes, ≈ 0,026 $)** : passage 3 = 7 lignes justes sur 8 attendues (référence : essais de phase 3 nommés dans les documents), 0 fausse ligne ; manque elironrasib 1L. Reste à vérifier l'absence de régression sur NVDA et SpaceX. Total du 2026-12-13 ≈ 0,32 $.
+
+**Non-régression v6/v6b (≈ 0,037 $)** : NVDA inchangé ; SpaceX juste après correction de la définition de l'accord (achat d'actifs ≠ accord) ; RVMD 7/8, 0 fausse ligne sur deux passages. Total du 2026-12-13 ≈ 0,36 $. Banc de référence : `mesures/2026-12-13-banc-carte-ABC/parcours6.py`.
+
 **Prochain pas : décision de l'utilisateur** — (A) une société qui publie plusieurs métiers ne lit pas ses pages de
 produits en entier (rapport annuel + présentation ; pages par expressions seulement) ; (B) garder la recherche ciblée
 mais vers la page de présentation du métier (choix du lien déjà construit pour les prochaines collectes) ; (C)
 changer la FORME de la réponse : métier → marchés → gammes (#68). Recommandé : A, puis C si le grain reste produit.
 Puis rejouer NVDA (geste « relancer »), RVMD, SpaceX (attend votre arbitrage de content.spacex.com).
+**Ensuite, lot 5 de M6 (arbitré le 2026-12-13)** : relecture conversationnelle de la carte (glisser-déposer + chat ;
+le chat propose, un geste typé confirmé modifie la carte ; journal des corrections = mesure de l'autonomie) —
+principe et garde-fous : `M6-carte-sources-profit.md` §5 lot 5 ; maquette cliquable à valider avant la spec.
 **Modèle (arbitrage du 2026-12-12)** : TOUTES les lectures V3 sur le meilleur DeepSeek Flash (V4.1-Flash-1017) —
 carte 1.2.0 : classement et relecteur sortis de V4-Pro, gardé par `check_carte` [G11] ; à chaque module neuf,
 même règle (revérifier au catalogue DeepInfra qu'aucun Flash plus récent n'est sorti).

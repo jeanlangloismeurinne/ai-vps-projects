@@ -1,0 +1,131 @@
+NVDA : plancher [('nvda:DataCenterMember', 'Data Center'), ('nvda:EdgeComputingMember', 'Edge Computing')] ; synthèse 42 passages (76501 car.) ; pages produits 6 (91422 car.)
+  [parcours NVDA #1] deepseek-ai/DeepSeek-V4.1-Flash-1017 — 79972 car. envoyés — 0.00139 $ (cumul 0.0014 $)
+  [parcours NVDA #2] deepseek-ai/DeepSeek-V4.1-Flash-1017 — 92665 car. envoyés — 0.00198 $ (cumul 0.0034 $)
+  [parcours NVDA #3] deepseek-ai/DeepSeek-V4.1-Flash-1017 — 98846 car. envoyés — 0.00052 $ (cumul 0.0039 $)
+  [parcours NVDA #4] deepseek-ai/DeepSeek-V4.1-Flash-1017 — 79678 car. envoyés — 0.00139 $ (cumul 0.0053 $)
+  [parcours NVDA #5] deepseek-ai/DeepSeek-V4.1-Flash-1017 — 172127 car. envoyés — 0.00484 $ (cumul 0.0101 $)
+  [parcours NVDA #6] deepseek-ai/DeepSeek-V4.1-Flash-1017 — 202247 car. envoyés — 0.00260 $ (cumul 0.0127 $)
+  [parcours NVDA #7] deepseek-ai/DeepSeek-V4.1-Flash-1017 — 172127 car. envoyés — 0.00207 $ (cumul 0.0148 $)
+  [parcours NVDA #8] deepseek-ai/DeepSeek-V4.1-Flash-1017 — 203908 car. envoyés — 0.00273 $ (cumul 0.0175 $)
+  [parcours NVDA #9] deepseek-ai/DeepSeek-V4.1-Flash-1017 — 88468 car. envoyés — 0.00389 $ (cumul 0.0214 $)
+  [parcours NVDA #10] deepseek-ai/DeepSeek-V4.1-Flash-1017 — 122930 car. envoyés — 0.00297 $ (cumul 0.0244 $)
+  [parcours NVDA #11] deepseek-ai/DeepSeek-V4.1-Flash-1017 — 79558 car. envoyés — 0.00151 $ (cumul 0.0259 $)
+
+=== CARTE NVDA
+
+ MÉTIER Data Center [vendu, synthese] — DÉTAILLÉ : NVIDIA publie des sous-marchés distincts (Hyperscale et ACIE) avec des chiffres séparés, et les produits (Blac — anciens noms ['Compute & Networking', 'Data Center compute', 'Data Center networking']
+   ▪ ligne « Data Center » (tout ce que ses éléments ne portent pas)
+   ■ Vera Rubin NVL72 × None — chiffres_publies — La société publie un chiffre de revenu spécifique à Vera Rubin (~20 Md$ séquentiel), ce qui justifie
+   ■ Vera CPUs × None — marche_distinct_documente — Les CPU Vera sont cités comme moteur de croissance distinct au sein du Data Center, avec un déploiem
+   ■ Blackwell Ultra × None — marche_distinct_documente — Blackwell Ultra est identifié comme contributeur distinct à la croissance du Data Center, avec des r
+   ■ Data Center Hopper products × China — chiffres_publies — La société publie le montant des expéditions de produits Hopper vers la Chine (2,4 Md$), ce qui just
+   ■ H200 × China — marche_distinct_documente — H200 est traité comme un marché distinct (Chine) avec des licences spécifiques et des restrictions p
+   ■ H20 × China — marche_distinct_documente — H20 est soumis à un régime de licence spécifique pour la Chine, documenté comme un marché distinct, 
+   ■ Rubin × None — stade_avance — Rubin est en phase de production imminente (stade avancé), avec un lancement prévu au second semestr
+   ■ NVIDIA AI Enterprise × None — marche_distinct_documente — NVIDIA AI Enterprise est un logiciel sous licence payante, distinct du matériel, avec un modèle de r
+   ■ NVIDIA vGPU software × None — marche_distinct_documente — NVIDIA vGPU software est un logiciel sous licence payante, distinct, avec un revenu propre, justifia
+   ■ NVLink Fusion × None — marche_distinct_documente — NVLink Fusion cible un marché distinct (hyperscalers et concepteurs d'ASIC personnalisés) avec une o
+   ■ Groq × None — accord_signe — Un accord de licence non exclusif avec Groq est signé, apportant un revenu nouveau (redevances), jus
+     · plateforme : DGX Cloud × None
+     · plateforme : CUDA × None
+     · dans_son_metier : Spectrum-X Ethernet × None
+     · dans_son_metier : Spectrum-XGS Ethernet × None
+     · dans_son_metier : Quantum InfiniBand × None
+     · dans_son_metier : BlueField × None
+     · dans_son_metier : DOCA × None
+     · dans_son_metier : Sentry × None
+     · dans_son_metier : DSX × None
+     · dans_son_metier : DSX OS × None
+     · dans_son_metier : DSX Air × None
+     · dans_son_metier : DSX POD × None
+     · dans_son_metier : Omniverse DSX Blueprint × None
+     · dans_son_metier : Nemotron × None
+     · dans_son_metier : Cosmos × None
+     · dans_son_metier : Isaac GR00T × None
+     · dans_son_metier : Minerva × None
+     · dans_son_metier : Vera BlueField-4 STX × None
+     · dans_son_metier : Vera Rubin open architecture × None
+     · dans_son_metier : Rubin infrastructure × None
+     · dans_son_metier : Blackwell × None
+     · dans_son_metier : HGX × None
+     · dans_son_metier : DGX × None
+     · dans_son_metier : DGX Vera Rubin NVL72 × None
+     · dans_son_metier : DGX Rubin NVL8 × None
+     · dans_son_metier : Vera × None
+     · dans_son_metier : GB300 NVL72 × None
+     · dans_son_metier : GB200 NVL72 × None
+     · dans_son_metier : RTX PRO 4500 Blackwell Server Edition × None
+     · dans_son_metier : RTX PRO 6000 Blackwell Server Edition × None
+     · dans_son_metier : RTX PRO Servers × None
+     · dans_son_metier : MGX × None
+     · dans_son_metier : STX × None
+     · dans_son_metier : Groq 3 LPX × None
+
+ MÉTIER Edge Computing [vendu, synthese] — DÉTAILLÉ : NVIDIA publie des revenus séparés pour Edge Computing et décrit des produits distincts (PC, consoles, stations — anciens noms ['Graphics', 'Gaming', 'Professional Visualization', 'Automotive']
+   ▪ ligne « Edge Computing » (tout ce que ses éléments ne portent pas)
+   ■ Blackwell workstation × None — marche_distinct_documente — Les ventes de stations de travail Blackwell sont citées comme moteur distinct de la croissance Edge 
+   ■ edge compute for Physical AI applications × None — marche_distinct_documente — L'edge compute pour applications de Physical AI est identifié comme moteur distinct, justifiant une 
+   ■ RTX Spark × None — marche_distinct_documente — RTX Spark est une gamme de laptops lancée avec des partenaires OEM, décrite comme un marché distinct
+   ■ DLSS 5 × None — marche_distinct_documente — DLSS 5 est un logiciel lancé sur des jeux spécifiques, avec un déploiement propre, justifiant une li
+   ■ DGX Spark 64GB × None — marche_distinct_documente — DGX Spark 64GB est un nouveau modèle de la gamme local AI, avec un positionnement prix distinct, jus
+   ■ Alpamayo × None — marche_distinct_documente — Alpamayo est un outil de développement pour systèmes autonomes, marché distinct (conduite autonome),
+   ■ Halos × None — marche_distinct_documente — Halos est un framework de sécurité pour systèmes autonomes, marché distinct, justifiant une ligne pr
+   ■ IGX Thor × None — marche_distinct_documente — IGX Thor cible les environnements industriels, robotiques et médicaux, marché distinct documenté, ju
+     · dans_son_metier : IGX Thor Developer Kit × None
+     · dans_son_metier : IGX Thor Developer Kit Mini × None
+     · dans_son_metier : IGX Orin × None
+     · dans_son_metier : Halos OS × None
+     · dans_son_metier : AI Enterprise × None
+     · dans_son_metier : NIM × None
+     · dans_son_metier : Isaac × None
+     · dans_son_metier : Metropolis × None
+     · dans_son_metier : Holoscan × None
+
+ MÉTIER Hugging Face [en_construction, synthese] — GAMMES : Hugging Face est une acquisition en cours, pas un métier avec des produits générant des revenus publiés séparé
+   ▪ ligne « Hugging Face » (tout ce que ses éléments ne portent pas)
+   ■ Hugging Face × None — accord_signe — Un accord définitif d'acquisition de Hugging Face est signé, apportant un revenu nouveau, justifiant
+
+ MÉTIER Cartes graphiques GeForce / Gaming [candidat, candidat (pages produits)] — GAMMES : (non répondu : GAMMES)
+   ▪ ligne « Cartes graphiques GeForce / Gaming » (tout ce que ses éléments ne portent pas)
+   ■ GeForce RTX GPUs × None — chiffres_publies — Le segment Graphics publie des revenus trimestriels (9,8 Md$), et GeForce RTX GPUs en est le princip
+   ■ GeForce NOW × None — marche_distinct_documente — GeForce NOW est un service de cloud gaming distinct des GPU, avec un modèle de revenu propre, justif
+   ■ SoCs and development services for game consoles × None — marche_distinct_documente — Les SoCs et services de développement pour consoles de jeux sont un marché distinct (consoles), just
+     · dans_son_metier : GeForce RTX 50 Series × None
+     · dans_son_metier : Quadro/NVIDIA RTX GPUs × None
+     · dans_son_metier : Blackwell GeForce RTX 50 Series × None
+
+ CANDIDAT « Cartes graphiques GeForce / Gaming » (à valider) — Les pages produits listées couvrent le Data Center, l'Edge Computing et Hugging Face ; les produits GeForce (cartes grap ; produits ['RTX-näytönohjaimet tuovat mukanaan mullistavia tekoälyominaisuuksia', 'Max-Q-tekniikalla optimoidut, kaikista ohuimmat ja pitkäkestoisimmat RTX-kannettavat', 'Sujuva ja repeilemätön pelaaminen NVIDIA G-SYNC -näytöillä', 'Neuraaliverkkohahmonnuksen teknologia parantaa FPS-nopeutta ja kuvanlaatua', 'Erinomaiset vasteajat nopeita reaktioita ja parempaa tähtäystä varten', 'RTX-pohjainen pilvipelaaminen. Valitse kolmesta jäsenyydestä', 'NVIDIA App -sovellus ja Game Ready -ohjaimet', 'RTX-näytönohjaimet ja pöytäkoneet tuovat mullistavia tekoälyominaisuuksia'] ; cités dans un document financier : aucun
+
+ Inventaire : 104 entrées (union) ; écarts entre les deux lectures : 61
+   écart : ('ai enterprise', '')
+   écart : ('alpamayo', '')
+   écart : ('blackwell geforce rtx 50 series', '')
+   écart : ('blackwell ultra', '')
+   écart : ('blackwell ultra', 'ai clouds industrial & enterprise')
+   écart : ('blackwell ultra', 'hyperscale')
+   écart : ('blackwell ultra', 'hyperscale and ai clouds industrial & enterprise')
+   écart : ('blackwell workstation', '')
+   écart : ('blackwell workstation', 'physical ai applications')
+   écart : ('cosmos', '')
+   écart : ('cuda', '')
+   écart : ('dlss 5', '')
+   écart : ('dlss 5', 'nba 2k27 and hogwarts legacy')
+   écart : ('dlss 5', 'where winds meet')
+   écart : ('dsx os', '')
+   écart : ('dsx pod', '')
+   écart : ('edge compute for physical ai applications', '')
+   écart : ('geforce rtx 50 series', '')
+   écart : ('groq', '')
+   écart : ('h20', 'china')
+   écart : ('h20', 'china including hong kong and macau and d 5 countries')
+   écart : ('h200', 'china')
+   écart : ('h200', 'china based customers')
+   écart : ('halos', '')
+   écart : ('halos os', '')
+ Débat : Faut-il traiter Vera Rubin NVL72 comme une ligne propre ou l'inclure dans le métier Data Center ? — ['Vera Rubin NVL72 × None', 'Vera Rubin NVL72 × Oracle Cloud Infrastructure', 'Vera Rubin NVL72 × CoreWeave', 'Vera Rubin NVL72 × Google Cloud', 'Vera Rubin NVL72 × Microsoft Azure', 'Vera Rubin NVL72 × Nebius', 'Vera Rubin NVL72 × SpaceXSI']
+ Débat : Faut-il traiter les CPU Vera comme une ligne propre ou les inclure dans le métier Data Center ? — ['Vera CPUs × Oracle Cloud Infrastructure', 'Vera CPUs × Hyperscale', 'Vera CPUs × AI Clouds, Industrial, & Enterprise', 'Vera CPUs × SpaceXAI']
+ Débat : Faut-il traiter Blackwell Ultra comme une ligne propre ou l'inclure dans le métier Data Center ? — ['Blackwell Ultra × Hyperscale', 'Blackwell Ultra × AI Clouds, Industrial, & Enterprise', 'Blackwell Ultra × None']
+ Noms des énumérations de la société non couverts : ['ACIE', 'AI Clouds, Industrial and Enterprise', 'AI Clouds, Industrial, and Enterprise', 'AI solutions and software', 'GeForce GPUs']
+ Correction par étape (refus avant → après) : 1 métiers 0→0 ; 2 métier manquant 8→0 ; 3a niveau 0→0 ; 3b inventaire 1 4→0 ; 3b inventaire 2 5→1 ; 4 décisions 1→0 ; listes 0→0
+
+Dépense : 0.0259 $ (11 appels)
