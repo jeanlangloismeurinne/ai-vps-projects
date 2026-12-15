@@ -2,7 +2,7 @@
 id: reprise-cartes-provenance
 status: prompt-de-reprise
 created: 2026-08-19
-updated: 2026-12-13 (M6 lot 4b bis : xAI, relecteur recalé, référentiel 2.1.0 ; slidedeck.co en suspens) — historique des mises à jour : `git log` de ce fichier
+updated: 2026-12-15 (relecture G7 : axes de suivi, écran repliable, maquette du tableau) — historique des mises à jour : `git log` de ce fichier
 project: portfolio-tracker
 role: >
   Prompt de reprise du chantier V3. Ne porte que l'ÉTAT, le PROCHAIN PAS et les pointeurs. Récit →
@@ -50,7 +50,13 @@ rangée société absorbée de Data Center — sans effet sur les lignes) ; RVMD
 daraxonrasib × PDAC 2L+ porte « EU » : l'approbation FDA et l'avis CHMP fondus en une ligne libellée EU, à corriger
 à votre relecture) ; SpaceX 550 (structure juste, xAI rangée ancien nom, Cursor gardé ; relecteur : 4 « marché non
 soutenu » sur Cursor, X, SI infrastructure, Grok — trop littéral encore, à lire).
-**Prochain pas** : VOTRE relecture des trois cartes (G7), puis le lot 5.
+**Relecture G7 rendue le 2026-12-15** (compte rendu : `M6-carte-sources-profit.md` § « Relecture G7 ») : principe
+neuf des **axes de suivi** (Chine, neoclouds : suivis et chiffrés pour informer les hypothèses des lignes, jamais
+dans le découpage ; souples, non exhaustifs) ; Hugging Face et débats RVMD jugés bons ; écran déployé (commit 0e6bd17 :
+sections repliables, débats lisibles, maquette du tableau de lignes au glisser-déposer, sans enregistrement).
+**Prochain pas** : arbitrages ouverts — forme des axes de suivi au contrat, « où » qui ne crée plus de ligne,
+point d'arrivée d'un débat (geste typé appliqué par le code ?), validation de la maquette — puis lot 4c (contrat)
+et lot 5.
 
 **Ensuite, lot 5 de M6 (arbitré le 2026-12-13)** : relecture conversationnelle de la carte (glisser-déposer + chat ;
 le chat propose, un geste typé confirmé modifie la carte ; journal des corrections = mesure de l'autonomie) —
