@@ -6,6 +6,7 @@ import EtudeEmetteur from '../../../components/v2/EtudeEmetteur'
 import ComptesEmetteur from '../../../components/v2/ComptesEmetteur'
 import FiltresEmetteur from '../../../components/v2/FiltresEmetteur'
 import CarteEmetteur from '../../../components/v2/CarteEmetteur'
+import Repli from '../../../components/v2/Repli'
 
 const API = process.env.NEXT_PUBLIC_API_URL || 'http://localhost:8050'
 
@@ -334,17 +335,18 @@ export default function FicheEmetteur() {
 
       {vue && (
         <>
-          <FicheCard f={vue.fiche} />
-          <EtudeEmetteur emetteur={emetteur} />
-          <ComptesEmetteur emetteur={emetteur} />
-          <FiltresEmetteur emetteur={emetteur} />
-          <CarteEmetteur emetteur={emetteur} />
+          {/* chaque section se replie d'un clic, repliée par défaut (demande du 2026-12-15) */}
+          <Repli titre="Fiche" resume={vue.fiche.raison_sociale}><FicheCard f={vue.fiche} /></Repli>
+          <Repli titre="Étude (dossier)"><EtudeEmetteur emetteur={emetteur} /></Repli>
+          <Repli titre="Comptes"><ComptesEmetteur emetteur={emetteur} /></Repli>
+          <Repli titre="Filtres"><FiltresEmetteur emetteur={emetteur} /></Repli>
+          <Repli titre="Carte des sources de profit"><CarteEmetteur emetteur={emetteur} /></Repli>
           {/* key : le formulaire repart des valeurs de la révision en vigueur après chaque correction */}
-          <Corriger key={vue.fiche.revision} f={vue.fiche} emetteur={emetteur} onFait={setVue} />
-          <SourcesAdmises sources={vue.fiche.sources} />
-          <SourcesRevoquees revocations={vue.fiche.revocations} />
-          <Revisions revisions={vue.revisions} />
-          <TesterAdresse emetteur={emetteur} natures={vue.referentiel.natures} />
+          <Repli titre="Corriger la fiche"><Corriger key={vue.fiche.revision} f={vue.fiche} emetteur={emetteur} onFait={setVue} /></Repli>
+          <Repli titre="Sources admises" resume={`${vue.fiche.sources.length}`}><SourcesAdmises sources={vue.fiche.sources} /></Repli>
+          {vue.fiche.revocations.length > 0 && <Repli titre="Sources révoquées" resume={`${vue.fiche.revocations.length}`}><SourcesRevoquees revocations={vue.fiche.revocations} /></Repli>}
+          <Repli titre="Révisions précédentes" resume={`${Math.max(vue.revisions.length - 1, 0)}`}><Revisions revisions={vue.revisions} /></Repli>
+          <Repli titre="Tester une adresse"><TesterAdresse emetteur={emetteur} natures={vue.referentiel.natures} /></Repli>
         </>
       )}
     </div>

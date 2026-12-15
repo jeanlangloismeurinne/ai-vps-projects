@@ -7,6 +7,8 @@
 // Tout vient de GET /v2/emetteurs/{e}/carte ; rien de payant ne part d'ici.
 import { useState, useEffect, useCallback } from 'react'
 import { Card, CardHeader, CardBody, Badge, EmptyState } from './index'
+import Repli from './Repli'
+import TableauLignes from './TableauLignes'
 
 const API = process.env.NEXT_PUBLIC_API_URL || 'http://localhost:8050'
 
@@ -38,6 +40,18 @@ function detailDe(data, code) {
   if (typeof d === 'string') return d
   if (Array.isArray(d)) return d.map(x => x.msg).join(' ; ')
   return `Refusé (code ${code}).`
+}
+
+// Où se trouve aujourd'hui une ligne qu'un débat désigne : ligne du futur modèle, ou élément de l'inventaire avec son
+// métier et sa décision. Affichage seulement.
+function ouEst(l, c, carte) {
+  const nom = l[0] + (l[1] ? ` × ${l[1]}` : '')
+  const k = (c.lignes || []).find(x => x.cle && cle(x.cle[0], x.cle[1]) === cle(l[0], l[1]))
+  if (k) return `${nom} — ligne du futur modèle : ${k.description}`
+  const i = (c.cles || []).findIndex(x => x && cle(x[0], x[1]) === cle(l[0], l[1]))
+  const e = i >= 0 ? (carte.elements || [])[i] : null
+  if (e) return `${nom} — élément de l'inventaire, métier « ${e.metier || 'aucun'} », ${TRAITEMENTS[e.traitement] || 'sans décision'}`
+  return `${nom} — introuvable dans la carte`
 }
 
 function Titre({ children }) {
@@ -236,10 +250,15 @@ function Validation({ vue, emetteur, onFait }) {
           <label className="flex items-start gap-2 text-xs text-gray-200">
             <input type="checkbox" checked={retenus[i].garde}
               onChange={e => setRetenus(retenus.map((r, j) => j === i ? { ...r, garde: e.target.checked } : r))} />
-            <input className={INPUT} value={retenus[i].question}
+            <textarea className={`${INPUT} resize-y leading-relaxed`} rows={Math.max(2, Math.ceil(retenus[i].question.length / 90))}
+              value={retenus[i].question}
               onChange={e => setRetenus(retenus.map((r, j) => j === i ? { ...r, question: e.target.value } : r))} />
           </label>
-          <p className="text-[11px] text-gray-500 pl-5">Déplace : {d.lignes.map(l => l[0] + (l[1] ? ` × ${l[1]}` : '')).join(' · ')}</p>
+          <div className="pl-5 text-[11px] space-y-0.5">
+            <p className="text-gray-500">Lignes concernées, et où elles sont aujourd'hui :</p>
+            <ul className="list-disc pl-4 text-gray-400">{d.lignes.map((l, k) => <li key={k}>{ouEst(l, c, carte)}</li>)}</ul>
+            <p className="text-amber-400/80">Point d'arrivée proposé : la carte ne le dit pas encore (le débat ne porte que sa question) — voir le compte rendu de relecture du 2026-12-15.</p>
+          </div>
           <ul className="pl-5"><Piece p={d.piece} ecran={vue.pieces} /></ul>
         </div>
       ))}
@@ -314,23 +333,25 @@ export default function CarteEmetteur({ emetteur }) {
         )}
         {c && (
           <>
-            {(carte.metiers || []).length > 0 && (
-              <div className="space-y-2">
-                <Titre>Métiers ({carte.metiers.length})</Titre>
-                <div className="space-y-2">{carte.metiers.map((m, i) => <Metier key={i} m={m} ecran={vue.pieces} />)}</div>
-              </div>
-            )}
             {(c.lignes || []).length > 0 && (
-              <div className="space-y-1">
-                <Titre>Lignes de la carte ({c.lignes.length})</Titre>
-                <ol className="text-xs text-gray-200 list-decimal pl-5 space-y-0.5">{c.lignes.map((l, i) => <li key={i}>{l.description}</li>)}</ol>
-              </div>
+              <Repli niveau={2} titre={`Lignes de la carte (${c.lignes.length})`} resume="tableau à réorganiser (maquette)">
+                <TableauLignes key={c.empreinte} carte={carte} />
+              </Repli>
             )}
-            <div className="space-y-2">
-              <Titre>Inventaire : éléments × marchés, et leur décision ({carte.elements.length})</Titre>
+            {(carte.metiers || []).length > 0 && (
+              <Repli niveau={2} titre={`Métiers (${carte.metiers.length})`} resume={carte.metiers.map(m => m.nom).join(' · ')}>
+                <div className="space-y-2">{carte.metiers.map((m, i) => <Metier key={i} m={m} ecran={vue.pieces} />)}</div>
+              </Repli>
+            )}
+            <Repli niveau={2} titre={`Inventaire : éléments × marchés, et leur décision (${carte.elements.length})`}>
               <div className="space-y-2">{carte.elements.map((e, i) => <Element key={i} e={e} ecran={vue.pieces} remarques={surLigne(i)} />)}</div>
-            </div>
-            <Listes listes={carte.listes} ecran={vue.pieces} />
+            </Repli>
+            {(carte.listes || []).length > 0 && (
+              <Repli niveau={2} titre="Listes de la société et leur couverture"
+                resume={`${carte.listes.filter(l => !l.couvert_par || !l.couvert_par.length).length} non couvert(s)`}>
+                <Listes listes={carte.listes} ecran={vue.pieces} />
+              </Repli>
+            )}
             {(carte.signaux.length > 0 || carte.refus.length > 0) && (
               <details className="text-xs">
                 <summary className="cursor-pointer text-gray-500 hover:text-gray-300">{carte.signaux.length} signal(aux) · {carte.refus.length} proposition(s) écartée(s)</summary>
@@ -356,7 +377,11 @@ export default function CarteEmetteur({ emetteur }) {
                 <ul className="list-disc pl-5 text-gray-400">{ve.debats.map((d, i) => <li key={i}>{d.question} <span className="text-gray-600">({d.origine === 'propose' ? 'proposé' : 'le vôtre'})</span></li>)}</ul>
               </div>
             )}
-            {(!ve || !ve.sur_la_carte_en_vigueur) && <Validation key={c.empreinte} vue={vue} emetteur={emetteur} onFait={setVue} />}
+            {(!ve || !ve.sur_la_carte_en_vigueur) && (
+              <Repli niveau={2} titre={`Débats de la thèse et validation (${(carte.debats || []).length} proposé(s))`}>
+                <Validation key={c.empreinte} vue={vue} emetteur={emetteur} onFait={setVue} />
+              </Repli>
+            )}
             <p className="text-[11px] text-gray-500">
               Dépense de cette carte : {fr(c.depense_usd, 4)} $ · empreinte <span className="font-mono">{c.empreinte.slice(0, 12)}</span>
               {vue.cartes.length > 1 ? ` · ${vue.cartes.length} cartes relevées` : ''}

@@ -328,4 +328,24 @@ La charte dit qu'un module qui produit du sens est relu par un humain tant que s
    - **Garde-fou** : l'écran n'excuse pas le défaut du modèle ; le grain de la carte se règle au lot 4, pas par
      correction manuelle.
    Avant la spec du lot : maquette cliquable (arbre à gauche, bac « non classé », débats + chat à droite) à valider.
+### Relecture G7 de l'utilisateur (2026-12-15) — NVDA 548, RVMD 549, SpaceX 550
+
+- **Axes de suivi (principe neuf, vaut pour toutes les sociétés)** : on modélise selon l'axe que la société choisit
+  pour son reporting (métiers / segments) ; un autre axe (géographie — la Chine pour NVDA ; type de client — les
+  neoclouds) **n'entre pas dans le découpage ni dans la valorisation**, mais on le suit et on le chiffre au mieux :
+  il informe les hypothèses de croissance des lignes principales. Les axes de suivi sont **souples** (pas seulement
+  géographiques) et **non exhaustifs** (on ne suit pas tous les types de clients). Remplace, dans la réponse à Q1,
+  « l'autre axe devient un débat ». Conséquence à instruire : le champ « où » du classement (3c) ne doit plus créer
+  de ligne sur un métier qui ne publie pas par géographie (RVMD « PDAC 2L+ EU » ; NVDA « Hopper × China ») — il
+  nourrit un axe de suivi.
+- **Hugging Face** : débat jugé bon ; sera vite fondue dans une autre ligne (taille trop faible pour un reporting à
+  part).
+- **RVMD** : débats jugés bons ; manques difficiles à juger hors expertise biotech.
+- **Écran** : chaque section de la page Émetteurs repliable d'un clic, repliée par défaut (fait le 2026-12-15) ;
+  débats lisibles sur plusieurs lignes (fait) et **point d'arrivée du mouvement proposé** (pas seulement les lignes
+  touchées) — le contrat du débat ne le porte pas encore : à construire.
+- **SpaceX** : découpage peu clair à la lecture → **tableau de lignes** réorganisable au glisser-déposer (déplacer,
+  modifier, changer de niveau, supprimer). Maquette sans enregistrement livrée le 2026-12-15 dans la carte
+  (`TableauLignes.js`, journal des gestes typés affiché) : c'est la maquette cliquable du lot 5, à valider.
+
 6. **Acceptation** puis suppression de l'inventaire de l'ancien code.
