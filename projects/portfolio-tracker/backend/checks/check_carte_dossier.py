@@ -360,6 +360,8 @@ def _corps() -> None:
         v = await etablir(depot, kd, modele=CF.Simule())
         c = v.rangee
         ligne_ok = [list(c.carte.elements[0].cle())]
+        ligne_mod = [list(c.carte.lignes()[0][0])]
+        inv_ok = [list(next(e.cle() for e in c.carte.elements if e.traitement != C.LIGNE_PROPRE))]
         bon = dict(carte=c.empreinte, auteur="gerant", motif="carte relue contre le rapport", le=JOUR)
         refus = {}
         cas = {
@@ -371,6 +373,15 @@ def _corps() -> None:
             "ligne inconnue": {**bon, "debats": [{"question": "q", "lignes": [["Inconnu", ""]]}]},
             "débat proposé inconnu": {**bon, "debats": [{"question": "q", "lignes": ligne_ok, "propose": 9}]},
             "question vide": {**bon, "debats": [{"question": " ", "lignes": ligne_ok}]},
+            # contrat 2.1.0 : les axes de suivi retenus
+            "axe hors des lignes": {**bon, "debats": [bon_debat(c.carte)],
+                                    "axes": [{"nom": "x", "parametre": "p", "lignes": [["Inconnu", ""]]}]},
+            "axe sur un élément de l'inventaire": {**bon, "debats": [bon_debat(c.carte)],
+                                                   "axes": [{"nom": "x", "parametre": "p", "lignes": inv_ok}]},
+            "axe sans paramètre": {**bon, "debats": [bon_debat(c.carte)],
+                                   "axes": [{"nom": "x", "parametre": " ", "lignes": ligne_mod}]},
+            "axe proposé inconnu": {**bon, "debats": [bon_debat(c.carte)],
+                                    "axes": [{"nom": "x", "parametre": "p", "lignes": ligne_mod, "propose": 9}]},
         }
         for quoi, k in cas.items():
             try:
@@ -381,7 +392,11 @@ def _corps() -> None:
         avant = len(await depot.validations(EM))
         mien = {"question": "Omega Diagnostics se conclura-t-il au premier semestre ?",
                 "lignes": [["Omega Diagnostics", ""]]}
-        val = await C.valider(depot, EM, **bon, debats=[bon_debat(c.carte), mien])
+        a0 = c.carte.axes[0]
+        axes = [{"nom": a0.nom, "parametre": a0.parametre, "angle": a0.angle, "effet": a0.effet,
+                 "lignes": [list(k) for k in a0.lignes], "propose": 1}] + \
+               [{"nom": f"axe {i}", "parametre": "p", "lignes": ligne_mod} for i in range(5)]
+        val = await C.valider(depot, EM, **bon, debats=[bon_debat(c.carte), mien], axes=axes)
         en_vigueur = await C.validation_en_vigueur(depot, EM)
         ecran1 = await C.vue_ecran(depot, EM)
         # une carte non lue ne se valide pas
@@ -405,7 +420,16 @@ def _corps() -> None:
         refus, avant, val, en_vigueur, ecran1, non_lue, ecran2 = r
         b.check(refus and all(refus.values()) and avant == 0,
                 "[V] système, sans motif, carte refaite, débats hors bornes, ligne inconnue, débat proposé inconnu, "
-                "question vide : refusés et nommés, rien de rangé", f"{refus}")
+                "question vide ; axe hors des lignes, sur l'inventaire, sans paramètre, proposé inconnu : refusés et "
+                "nommés, rien de rangé", f"{refus}")
+        b.check(len(val.axes) == 6 and val.axes[0].origine == C.DEBAT_PROPOSE and val.axes[0].piece is not None
+                and val.axes[1].origine == C.DEBAT_DU_GERANT and val.axes[1].piece is None,
+                "[V] les axes retenus : sans plafond, un proposé garde sa pièce, le vôtre n'en a pas", f"{val.axes}")
+        arr = ecran1["carte"]["arrivees"]
+        b.check(ecran1["carte"]["arbre"] and arr and len(arr) == len(ecran1["carte"]["carte"]["debats"])
+                and all(a["lignes"] for a in arr),
+                "[V] l'écran reçoit le tableau des lignes et, par débat, son point d'arrivée appliqué", 
+                f"{ecran1['carte'].get('arrivees')}")
         b.check(non_lue and "pas lue" in non_lue, "[V] une carte non lue ne se valide pas", f"{non_lue}")
         b.check(val.debats[0].origine == C.DEBAT_PROPOSE and val.debats[0].piece is not None
                 and val.debats[1].origine == C.DEBAT_DU_GERANT and val.debats[1].piece is None,

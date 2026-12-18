@@ -21,7 +21,7 @@ from . import contrat as C
 
 def pieces_de(carte: C.Carte | None, validations: Iterable[C.Validation] = ()) -> list[C.Piece]:
     """Toutes les pièces que l'écran montre : métiers et sous-marchés, éléments, listes, débats proposés, débats
-    validés."""
+    validés, axes de suivi proposés et retenus."""
     out: list[C.Piece] = []
     if carte is not None:
         for m in carte.metiers:
@@ -31,8 +31,10 @@ def pieces_de(carte: C.Carte | None, validations: Iterable[C.Validation] = ()) -
             out.extend(e.pieces)
         out.extend(l.piece for l in carte.listes if l.piece is not None)
         out.extend(d.piece for d in carte.debats)
+        out.extend(a.piece for a in carte.axes)
     for v in validations:
         out.extend(d.piece for d in v.debats if d.piece is not None)
+        out.extend(a.piece for a in v.axes if a.piece is not None)
     return out
 
 

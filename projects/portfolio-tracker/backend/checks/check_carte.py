@@ -20,6 +20,9 @@ répondrait, ou se trompe exprès). Acceptation : `roadmap/V3/M6-carte-sources-p
         sans marché déjà porté par ses lignes est fondu
   [G7]  débats : lignes désignées par identifiant, phrase recopiée et citée par M3, au plus `debats_max` ; leur échec
         laisse la carte lue
+  [A]   point d'arrivée d'un débat (contrat 2.1.0) : gestes typés appliqués par le code à une copie des lignes ;
+        un geste qui ne s'applique pas est refusé et nommé ; [X] axes de suivi : sans plafond, lignes du modèle
+        seulement, phrase citée, leur échec laisse la carte lue ; [Z] la zone n'est jamais l'identité d'une ligne
   [G3]  contrôle contre les énumérations : segments couverts par les métiers, noms par les éléments, leurs autres noms
         et les métiers ; un sigle ne couvre qu'un nom égal ; un produit oublié est nommé « non couvert »
   [G5]  chaque élément, métier et sous-marché a sa pièce citée par M3 ; une citation refusée est nommée
@@ -36,6 +39,7 @@ La société fictive et ses documents sont fictifs (`_carte_fictive.py`).
 """
 from __future__ import annotations
 
+import collections
 import copy
 import dataclasses
 import json
@@ -88,9 +92,9 @@ def traitement(c, nom, marche=""):
 # ── La société fictive traverse ──────────────────────────────────────────────────────────────────────
 
 carte, sim, exc = relever()
-check(carte is not None and carte.statut_lecture == C.LUE and not carte.refus and carte.version_contrat == "2.0.0",
-      "[P] fictif : la carte 2.0.0 est relevée, sans refus", repr(exc) if exc else str(carte and carte.refus))
-check([a[0] for a in sim.appels] == ["metiers", "decoupage", "inventaire", "inventaire", "classement", "debats", "listes"],
+check(carte is not None and carte.statut_lecture == C.LUE and not carte.refus and carte.version_contrat == "2.1.0",
+      "[P] fictif : la carte 2.1.0 est relevée, sans refus", repr(exc) if exc else str(carte and carte.refus))
+check([a[0] for a in sim.appels] == ["metiers", "decoupage", "inventaire", "inventaire", "classement", "debats", "axes", "listes"],
       "[P] les étapes dans l'ordre ; sans page produits, pas d'étape du métier manquant", str([a[0] for a in sim.appels]))
 
 # ── [P1] métiers ─────────────────────────────────────────────────────────────────────────────────────
@@ -407,6 +411,113 @@ check(c28 is not None and c28.statut_lecture == C.LUE and not c28.debats and any
                                                                                  for s in c28.signaux),
       "[G7] l'échec des débats laisse la carte lue (vous écrivez les vôtres), nommé", str(c28 and c28.signaux))
 
+# ── [A] point d'arrivée d'un débat (contrat 2.1.0) ──────────────────────────────────────────────────
+
+ap = c_ap = None
+if d0 is not None:
+    try:
+        ap = carte.arrivee(d0.arrivee)
+    except C.GesteImpossible as e:
+        ap = repr(e)
+check(d0 is not None and [(g.genre, g.ligne, g.vers) for g in d0.arrivee]
+      == [(C.CREER, (F("Zeta Analyzer"), F("diagnostics")), (F("Instruments"), ""))]
+      and isinstance(ap, tuple) and [(r.nom, r.niveau) for r in ap][:4]
+      == [("Instruments", 0), ("Hospital Laboratories", 1), ("Research Institutes", 1),
+          ("Zeta Analyzer × diagnostics [hospital]", 1)] and len(ap) == len(carte.arbre()) + 1,
+      "[A] le débat porte son point d'arrivée en gestes (identifiants → clés), appliqué par le code", str(ap))
+arb = carte.arbre() if carte is not None else ()
+ABSENT = ("ligne absente de la carte relevée", "")
+k = collections.defaultdict(lambda: ABSENT, {r.nom: r.cle for r in arb})   # une carte mutée ne fait pas planter
+
+
+def apres(*gestes):
+    if carte is None:
+        return "pas de carte"
+    try:
+        return [(r.nom, r.niveau) for r in carte.arrivee(tuple(gestes))]
+    except C.GesteImpossible as e:
+        return "refusé : " + str(e)
+
+
+g_fondre = apres(C.Geste(C.FONDRE, k["Research Institutes"], vers=k["Hospital Laboratories"]))
+check(isinstance(g_fondre, list) and ("Hospital Laboratories (avec Research Institutes)", 1) in g_fondre
+      and not any(n == "Research Institutes" for n, _ in g_fondre),
+      "[A] fondre : la ligne disparaît dans sa cible, nommée dans l'après", str(g_fondre))
+g_sc = apres(C.Geste(C.SCINDER, k["Instruments"], noms=("Analyzers", "Services")))
+check(isinstance(g_sc, list) and g_sc[:4] == [("Analyzers", 0), ("Hospital Laboratories", 1),
+                                              ("Research Institutes", 1), ("Services", 0)],
+      "[A] scinder : la ligne est remplacée à son niveau ; ses sous-lignes suivent la première", str(g_sc))
+g_dep = apres(C.Geste(C.DEPLACER, k["Research Institutes"], vers=k["Hospital Laboratories"]))
+check(isinstance(g_dep, list) and g_dep[:3] == [("Instruments", 0), ("Hospital Laboratories", 1),
+                                                ("Research Institutes", 2)],
+      "[A] déplacer : la ligne passe sous sa nouvelle ligne parente, un niveau sous elle", str(g_dep))
+g_ren = apres(C.Geste(C.RENOMMER, k["Therapeutics"], noms=("Pharma",)))
+check(isinstance(g_ren, list) and ("Pharma", 0) in g_ren, "[A] renommer", str(g_ren))
+for libelle, gestes in (
+        ("une ligne déjà fondue", (C.Geste(C.FONDRE, k["Research Institutes"], vers=k["Hospital Laboratories"]),
+                                   C.Geste(C.RENOMMER, k["Research Institutes"], noms=("x",)))),
+        ("une ligne fondue dans sa sous-ligne", (C.Geste(C.FONDRE, k["Instruments"], vers=k["Hospital Laboratories"]),)),
+        ("scinder en une seule ligne", (C.Geste(C.SCINDER, k["Instruments"], noms=("Seul",)),)),
+        ("créer une ligne qui en est déjà une", (C.Geste(C.CREER, next((v for n_, v in k.items() if n_.startswith("Fictimab")), ABSENT),
+                                                          vers=k["Instruments"]),)),
+        ("un genre inconnu", (C.Geste("supprimer", k["Instruments"]),))):
+    r_ = apres(*gestes)
+    check(isinstance(r_, str) and r_.startswith("refusé"), f"[A] geste impossible refusé et nommé : {libelle}", str(r_))
+c_ap, _, _ = relever(Simule(debats=[{**DEBATS[0], "arrivee": [{"geste": "fondre", "ligne": "métier « Instruments »",
+                                                                "vers": "sous-marché « Hospital Laboratories »"}]}]))
+check(c_ap is not None and not c_ap.debats and any("point d'arrivée" in r for r in c_ap.refus),
+      "[A] un débat dont le point d'arrivée ne s'applique pas est refusé au tour de correction, motif nommé",
+      str(c_ap and c_ap.refus))
+c_sa, _, _ = relever(Simule(debats=[{k_: v for k_, v in DEBATS[0].items() if k_ != "arrivee"}]))
+check(c_sa is not None and not c_sa.debats and any("point d'arrivée absent" in r for r in c_sa.refus),
+      "[A] un débat sans point d'arrivée est refusé", str(c_sa and c_sa.refus))
+
+# ── [X] axes de suivi (contrat 2.1.0) ────────────────────────────────────────────────────────────────
+
+a0 = carte.axes[0] if carte is not None and carte.axes else None
+check(a0 is not None and a0.lignes == ((F("Instruments"), F("Hospital Laboratories")),) and a0.nom
+      == "hospital laboratories" and a0.parametre and a0.effet and a0.angle and a0.piece.libelle == COMMUNIQUE[2]
+      and a0.piece.origines.get("piece"),
+      "[X] un axe de suivi : ce qu'il suit, le paramètre, les lignes informées, l'effet, la phrase citée par M3",
+      str(carte and carte.axes))
+check(carte is not None and len(carte.lignes()) == len(carte.arbre()) and all(
+      a.lignes[0] in {k_ for k_, _ in carte.lignes()} for a in carte.axes),
+      "[X] un axe ne crée aucune ligne", str(carte and carte.lignes()))
+beaucoup = AXES * (ref()["parcours"]["debats_max"] + 3)
+c_bx, _, _ = relever(Simule(axes=beaucoup))
+check(c_bx is not None and len(c_bx.axes) == len(beaucoup) and not c_bx.refus,
+      "[X] sans plafond : tous les axes cités sont gardés (vous les arbitrez)", f"{c_bx and len(c_bx.axes)}")
+c_xi, _, _ = relever(Simule(axes=[{**AXES[0], "lignes": ["(inventaire, plateforme)"]}]))
+check(c_xi is not None and not c_xi.axes and any("hors des lignes du modèle" in r for r in c_xi.refus),
+      "[X] un axe qui désigne un élément de l'inventaire (pas une ligne) est refusé", str(c_xi and c_xi.refus))
+c_xp, _, _ = relever(Simule(axes=[{**AXES[0], "parametre": ""}]))
+check(c_xp is not None and not c_xp.axes and any("axe sans parametre" in r for r in c_xp.refus),
+      "[X] un axe sans paramètre mesuré est refusé", str(c_xp and c_xp.refus))
+c_xf, _, _ = relever(Simule(axes=[{**AXES[0], "phrase": "Hospitals love us."}]))
+check(c_xf is not None and not c_xf.axes and any("5 axes" in r and "mot pour mot" in r for r in c_xf.refus),
+      "[X] un axe dont la phrase n'est pas recopiée est refusé", str(c_xf and c_xf.refus))
+c_xe, _, _ = relever(Simule(echec=EchecAvecDepense("délai"), echec_sur="axes"))
+check(c_xe is not None and c_xe.statut_lecture == C.LUE and not c_xe.axes
+      and any("5 axes" in s_ and "en échec" in s_ for s_ in c_xe.signaux),
+      "[X] l'échec des axes laisse la carte lue, nommé", str(c_xe and c_xe.signaux))
+msg_x = appels(sim, "axes")[0][2] if appels(sim, "axes") else ""
+check(re.search(r"^\[L\d+\] ligne : sous-marché « Hospital Laboratories »", msg_x, re.M),
+      "[X] les axes voient la carte décidée avec ses identifiants", msg_x[:200])
+
+# ── [Z] la zone n'est jamais l'identité d'une ligne (contrat 2.1.0) ─────────────────────────────────
+
+zch = {**CHAMPS, ("Fictimab", "chronic urticaria"): {"produit": "Fictimab", "quoi": "asthma", "precision": "moderate",
+                                                     "ou": "EU"},
+       ("Fictimab", "moderate asthma"): {**CHAMPS[("Fictimab", "moderate asthma")], "ou": "US"}}
+c_z, _, _ = relever(Simule(champs=zch))
+fz = [e for e in (c_z.elements if c_z else ()) if F(e.nom) == F("Fictimab")]
+check(len(fz) == 1 and fz[0].ou == "EU / US" and "EU" not in fz[0].marche and fz[0].cle() == (F("Fictimab"), F("asthma"))
+      and fz[0].traitement == C.LIGNE_PROPRE,
+      "[Z] la même molécule × marché dans deux zones : UNE ligne, les zones en paramètre",
+      str([(e.nom, e.marche, e.ou, e.cle()) for e in fz]))
+msg_zd = appels(_z := relever(Simule(champs=zch))[1], "debats")[0][2] if True else ""
+check("zones : EU" in msg_zd, "[Z] la zone est montrée aux débats et aux axes (paramètre de la ligne)", msg_zd[:300])
+
 # ── [G3] contrôle contre les énumérations ────────────────────────────────────────────────────────────
 
 check(carte is not None and not carte.non_couverts(),
@@ -480,9 +591,9 @@ check(c30 is not None and elt(c30, "sigmacept", "gout") is not None and not geta
 
 # ── [G11] dépense, échec, empreinte ─────────────────────────────────────────────────────────────────
 
-check(carte is not None and abs(carte.depense.modeles_usd - 7 * COUT) < 1e-9,
+check(carte is not None and abs(carte.depense.modeles_usd - 8 * COUT) < 1e-9,
       "[G11] la dépense de chaque appel est portée par la carte", str(carte and carte.depense))
-check(abs(c4.depense.modeles_usd - 8 * COUT) < 1e-9 if c4 else False,
+check(abs(c4.depense.modeles_usd - 9 * COUT) < 1e-9 if c4 else False,
       "[G11] le tour de correction est compté", str(c4 and c4.depense))
 for etape_, nom_etape in (("metiers", "1 métiers"), ("inventaire", "3b inventaire 1"), ("classement", "3c classement"),
                           ("listes", "listes")):
@@ -495,7 +606,7 @@ c31, _, _ = relever(m31, avec_documents=False)
 check(c31 is not None and c31.statut_lecture == C.SANS_PASSAGE and not m31.appels and "aucun document" in c31.raison,
       "[G11] sans document : aucun appel au modèle, la raison est dite", str(c31))
 e = C.empreinte(carte) if carte else ()
-check(carte is not None and carte.modele in e and LE in e and "doc-xbrl" in e and "2.0.0" in e,
+check(carte is not None and carte.modele in e and LE in e and "doc-xbrl" in e and "2.1.0" in e,
       "[G11] le contrat, le modèle, la date et les comptes lus entrent dans l'empreinte", str(e))
 check(sim.appels and all(a[1] == ref()["lecture"]["modele"] for a in sim.appels),
       "[G11] chaque étape est lue par le modèle de la lecture", str({a[1] for a in sim.appels}))
@@ -509,8 +620,8 @@ INTERDITS = ("classeur", "archétype", "archetype", "horloge", "chemise", "frame
 pa = ref()["parcours"]
 consignes = " ".join([ref()["lecture"]["consigne_listes"], ref()["relecture"]["consigne"]]
                      + [v for k, v in pa.items() if k.startswith("consigne_")]).casefold()
-check(not [m for m in INTERDITS if m in consignes] and sum(1 for k in pa if k.startswith("consigne_")) == 6,
-      "[G13] aucun mot maison dans les six consignes du parcours, les énumérations et le relecteur",
+check(not [m for m in INTERDITS if m in consignes] and sum(1 for k in pa if k.startswith("consigne_")) == 7,
+      "[G13] aucun mot maison dans les sept consignes du parcours, les énumérations et le relecteur",
       str([m for m in INTERDITS if m in consignes]))
 
 # ── [R] paramètres ───────────────────────────────────────────────────────────────────────────────────

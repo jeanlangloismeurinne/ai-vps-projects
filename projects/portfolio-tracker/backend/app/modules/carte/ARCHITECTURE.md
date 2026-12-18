@@ -4,6 +4,18 @@ Dossier d'ouverture, tri, arbitrages et acceptation (G1-G14) : `roadmap/V3/M6-ca
 
 ## Ce qui existe (lots 1 à 4b ; contrat 2.0.0, référentiel 2.0.0, 2026-12-13)
 
+**Lot 4c (2026-12-18, contrat 2.1.0, référentiel 2.2.0 — relecture G7 de l'utilisateur)** :
+- la **zone** n'est plus dans l'identité d'une ligne (`Element.cle` = produit × quoi × moment ; `ou` est un
+  paramètre, les zones relevées jointes par « / ») ; la géographie s'exprime dans les métiers et sous-marchés
+  publiés, ou dans un axe de suivi ;
+- **point d'arrivée d'un débat** : `Debat.arrivee`, des `Geste` typés (`fondre`, `scinder`, `creer`, `deplacer`,
+  `renommer`) ; `Carte.arbre()` (le tableau des lignes, niveaux) et `Carte.arrivee(gestes)` (pure : les gestes
+  appliqués à une copie ; `GesteImpossible` motif nommé). Un geste qui ne s'applique pas fait refuser le débat au
+  tour de correction. L'écran reçoit `arbre` et, par débat, `arrivees` ;
+- **axes de suivi** : étape 5 du parcours (`consigne_axes`), `AxeDeSuivi` (angle, nom, paramètre, lignes du modèle
+  seulement, effet, pièce citée), **sans plafond** ; leur échec laisse la carte lue. À la validation, `axes` retenus
+  (`AxeValide`, proposé avec sa pièce ou le vôtre), sans plafond — l'utilisateur limite leur nombre.
+
 - `contrat.py` (2.0.0) — l'objet `Carte` : ses **métiers** (`Metier` : statut vendu / en construction / candidat,
   origine synthèse / plancher des comptes / pages produits, découpage par produits / par sous-marchés publiés / en
   bloc, sous-marchés, pièce), l'**inventaire** (`Element` : produit × marché visé en champs fixes — quoi, précision,

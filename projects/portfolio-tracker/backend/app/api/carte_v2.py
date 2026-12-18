@@ -37,6 +37,7 @@ class CorpsValidation(BaseModel):
     carte: str
     motif: str
     debats: list[dict[str, Any]]
+    axes: list[dict[str, Any]] = []
 
 
 async def _vue(monde: Any, emetteur: str) -> dict:
@@ -57,7 +58,8 @@ async def valider(emetteur: str, corps: CorpsValidation) -> dict:
         monde = T.monde_en_base(conn)
         try:
             await T.valider_carte(monde, emetteur, carte=corps.carte, auteur=T.UTILISATEUR, motif=corps.motif,
-                                  le=date.today().isoformat(), debats=corps.debats)
+                                  le=date.today().isoformat(), debats=corps.debats,
+                                  axes=corps.axes)
         except T.GesteRefuse as e:
             raise HTTPException(status_code=409, detail=str(e))
         except CD.EcritureConcurrente:

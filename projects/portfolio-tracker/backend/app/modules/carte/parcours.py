@@ -17,12 +17,13 @@ la STRUCTURE décide des lignes ; il ne propose au comité que les débats.
   3b  inventaire, deux lectures, union (le code fusionne les noms d'un même produit), écarts listés ; un métier, un
       de ses anciens noms ou un sous-marché relevé comme élément est retiré (sinon compté deux fois) ;
   3c  classement de chaque entrée en champs fixes (produit, quoi, précision, moment, où) ; le code groupe :
-      ligne = produit × quoi × moment × où, la précision est un paramètre, une entrée moins précise se fond dans le
-      seul groupe compatible ; accord vérifié par le code sur la phrase ;
+      ligne = produit × quoi × moment, la précision et la zone sont des paramètres (contrat 2.1.0), une entrée
+      moins précise se fond dans le seul groupe compatible ; accord vérifié par le code sur la phrase ;
   3d  stade relevé par le code (une phrase : produit + stade avancé + termes du marché) ;
   4   la structure décide les lignes (métier par produits : vendu, phase 2+, dépôt, accord vérifié → ligne, le reste
-      en plateforme ; en bloc ou par sous-marchés : aucune ligne de produit) ; le modèle propose les débats (≤ 3) ;
-      contrôle contre les énumérations de la société.
+      en plateforme ; en bloc ou par sous-marchés : aucune ligne de produit) ; le modèle propose les débats (≤ 3),
+      chacun avec son point d'arrivée en gestes que le code applique ;
+  5   le modèle propose les axes de suivi (sans plafond : vous les arbitrez) ; contrôle contre les énumérations.
 Chaque phrase gardée est citée par M3 ; une citation refusée est nommée. Un échec du modèle fait une carte en échec,
 l'étape nommée, sa dépense comptée.
 """
@@ -42,7 +43,8 @@ F = coeur.forme
 RANG = {C.VENDU: 4, C.ACCORD_NON_CONCLU: 3, C.EN_DEVELOPPEMENT: 2, C.PLATEFORME: 1}
 CHAMPS = ("quoi", "precision", "moment", "ou")
 ARTICLE = re.compile(r"^(the|a|an)\s+", re.I)   # article anglais en tête d'un nom recopié
-CLE = ("quoi", "moment", "ou")      # une ligne = produit × quoi × moment × où ; la précision est un paramètre
+CLE = ("quoi", "moment")            # une ligne = produit × quoi × moment ; la précision et la zone sont des
+                                    # paramètres (contrat 2.1.0 : la géographie se suit dans un axe)
 
 
 class _Echec(Exception):
@@ -473,7 +475,8 @@ async def _parcours(L: _Lecteur, pa: Mapping[str, Any], synthese: list[dict[str,
         g = next(g for g in prods if g["nom"] == nom)
         precs = sorted({str(classes.get(x, {}).get("precision") or "") for x in ids} - {""})
         c0 = classes.get(ids[0], {})
-        lib = " · ".join(str(v) for v in (c0.get("quoi"), c0.get("moment"), c0.get("ou")) if v) if any(champs) else ""
+        zones = sorted({str(classes.get(x, {}).get("ou") or "").strip() for x in ids} - {""})
+        lib = " · ".join(str(v) for v in (c0.get("quoi"), c0.get("moment")) if v) if any(champs) else ""
         tous = {str(entrees[x].get("nom")) for x in g["ids"]} | \
             {str(a) for x in g["ids"] for a in [*(entrees[x].get("autres_noms") or []),
                                                  *(classes.get(x, {}).get("autres_noms") or [])]}
@@ -482,7 +485,7 @@ async def _parcours(L: _Lecteur, pa: Mapping[str, Any], synthese: list[dict[str,
                           "marche": f"{lib} [{' / '.join(precs)}]" if (precs and lib) else lib, "statut": st,
                           "quoi": str(c0.get("quoi") or "") if any(champs) else "",
                           "moment": str(c0.get("moment") or "") if any(champs) else "",
-                          "ou": str(c0.get("ou") or "") if any(champs) else "", "precisions": precs,
+                          "ou": " / ".join(zones), "precisions": precs,
                           "stade": avance.group(0) if (avance and st == C.EN_DEVELOPPEMENT) else str(ms[0].get("stade") or ""),
                           "origine": next((str(m.get("origine")) for m in ms if m.get("origine") in C.ORIGINES), "non_dit"),
                           "entrees": ms, "preuve": None})
@@ -633,12 +636,33 @@ async def relever(depot: Any, *, emetteur: str, comptes: Any, modele: C.Modele, 
         el = next((x for x in elements if x.cle() == k), None)
         if el is not None and el.traitement != C.LIGNE_PROPRE:
             lignes_txt.append(f"[{lid}] (inventaire, {el.traitement}) [{el.metier}] {el.nom}"
-                              + (f" × {el.marche}" if el.marche else "") + f" — {el.motif}")
+                              + (f" × {el.marche}" if el.marche else "") + (f" — zones : {el.ou}" if el.ou else "")
+                              + f" — {el.motif}")
         else:
             m = next((x for x in metiers if x.cle() == k), None)
             lignes_txt.append(f"[{lid}] ligne : {descr.get(k, k)}"
+                              + (f" — zones : {el.ou}" if el is not None and el.ou else "")
                               + (f" — prévu {m.decoupage}" if m is not None else f" — {el.motif}" if el else ""))
     debats_max = int(pa["debats_max"])
+
+    def gestes(x: Mapping[str, Any]) -> tuple[C.Geste, ...]:
+        """Le point d'arrivée écrit par le modèle, en gestes typés (identifiants → clés). `GesteImpossible` sinon."""
+        brut = x.get("arrivee")
+        if not isinstance(brut, list) or not brut:
+            raise C.GesteImpossible("point d'arrivée absent : au moins un geste")
+        out = []
+        for n, g in enumerate(brut, 1):
+            if not isinstance(g, Mapping) or str(g.get("ligne")) not in ids:
+                raise C.GesteImpossible(f"geste {n} : ligne inconnue {g.get('ligne') if isinstance(g, Mapping) else g!r}")
+            vers = g.get("vers")
+            if vers not in (None, "") and str(vers) not in ids:
+                raise C.GesteImpossible(f"geste {n} : ligne d'arrivée inconnue {vers!r}")
+            noms = g.get("noms") or []
+            out.append(C.Geste(genre=str(g.get("geste") or ""), ligne=ids[str(g["ligne"])],
+                               vers=ids[str(vers)] if vers not in (None, "") else None,
+                               noms=tuple(str(v) for v in (noms if isinstance(noms, list) else [noms]))))
+        provisoire.arrivee(tuple(out))     # s'applique-t-il ? sinon le motif nommé part au tour de correction
+        return tuple(out)
 
     def verif_debat(x: Mapping[str, Any]) -> str:
         lids = [str(v) for v in x.get("lignes") or []]
@@ -646,6 +670,10 @@ async def relever(depot: Any, *, emetteur: str, comptes: Any, modele: C.Modele, 
             return "débat sans question"
         if not lids or [v for v in lids if v not in ids]:
             return f"lignes absentes ou inconnues {[v for v in lids if v not in ids] or lids}"
+        try:
+            gestes(x)
+        except C.GesteImpossible as exc:
+            return f"point d'arrivée : {exc}"
         return ""
     _, debats_bruts = await _sans_echec(L, "4 débats", L.appeler(
         "4 débats", str(pa["consigne_debats"]).replace("{debats_max}", str(debats_max)),
@@ -660,7 +688,36 @@ async def relever(depot: Any, *, emetteur: str, comptes: Any, modele: C.Modele, 
         if pc is None:
             continue
         debats.append(C.Debat(question=str(d["question"]).strip(),
-                              lignes=tuple(dict.fromkeys(ids[str(v)] for v in d["lignes"])), piece=pc))
+                              lignes=tuple(dict.fromkeys(ids[str(v)] for v in d["lignes"])), piece=pc,
+                              arrivee=gestes(d)))
+
+    # 5. Les axes de suivi (contrat 2.1.0, relecture G7) : ce qu'on suit à travers les lignes sans en faire une ligne
+    # (une zone, un type de client, un partenaire). Sans plafond : vous les arbitrez à la validation. Comme les
+    # débats, ils ne portent pas la carte : leur échec est nommé, la carte reste lue.
+    lignes_modele = {lid for lid, k in ids.items() if k in descr}
+
+    def verif_axe(x: Mapping[str, Any]) -> str:
+        lids = [str(v) for v in x.get("lignes") or []]
+        for champ in ("angle", "nom", "parametre", "effet"):
+            if not str(x.get(champ) or "").strip():
+                return f"axe sans {champ}"
+        if not lids or [v for v in lids if v not in lignes_modele]:
+            return (f"lignes absentes ou hors des lignes du modèle {[v for v in lids if v not in lignes_modele] or lids}"
+                    " (un axe informe des LIGNES, pas des éléments de l'inventaire)")
+        return ""
+    _, axes_bruts = await _sans_echec(L, "5 axes de suivi", L.appeler(
+        "5 axes de suivi", str(pa["consigne_axes"]),
+        f"Métiers :\n{res['liste']}\n\nCarte :\n" + "\n".join(lignes_txt) + f"\n\n{res['msg_synth']}",
+        lambda o: _liste(o, "axes"), lambda xs: L.verifier(xs, nom="phrase", en_plus=verif_axe)))
+    axes: list[C.AxeDeSuivi] = []
+    for i, a in enumerate(axes_bruts, 1):
+        pc = await citer(a.get("passage"), a.get("phrase"), f"axe {i}")
+        if pc is None:
+            continue
+        axes.append(C.AxeDeSuivi(angle=str(a["angle"]).strip(), nom=str(a["nom"]).strip(),
+                                 parametre=str(a["parametre"]).strip(),
+                                 lignes=tuple(dict.fromkeys(ids[str(v)] for v in a["lignes"])),
+                                 effet=str(a["effet"]).strip(), piece=pc))
 
     # Contrôle contre les énumérations de la société : sans lui, l'exhaustivité ne serait pas vérifiée — son échec
     # fait une carte en échec (un contrôle qui n'a pas tourné n'est pas un vert).
@@ -671,7 +728,8 @@ async def relever(depot: Any, *, emetteur: str, comptes: Any, modele: C.Modele, 
         return C.Carte(elements=tuple(elements), listes=coeur.couvrir(metiers, elements, plancher, r),
                        refus=tuple(L.refus), signaux=tuple(L.signaux), statut_lecture=C.EN_ECHEC,
                        raison=f"étape « {exc.etape} » en échec : {exc.exc}", depense=L.depense, debats=tuple(debats),
-                       metiers=tuple(metiers), ecarts=tuple(res["ecarts"]), journal=tuple(L.journal), **base)
+                       metiers=tuple(metiers), ecarts=tuple(res["ecarts"]), journal=tuple(L.journal),
+                       axes=tuple(axes), **base)
     listes_doc = await releve._listes(depot, emetteur=emetteur, objet={"listes": listes_bruts}, par_id=par_id,
                                       lecture=lecture, le=le, refus=L.refus)
     groupes = coeur.alias([n for e in elements for n in (e.nom, *e.autres_noms)] + [x.nom for x in listes_doc],
@@ -683,7 +741,7 @@ async def relever(depot: Any, *, emetteur: str, comptes: Any, modele: C.Modele, 
     return C.Carte(elements=tuple(elements), listes=listes, refus=tuple(dict.fromkeys(L.refus)),
                    signaux=tuple(dict.fromkeys(L.signaux)), statut_lecture=C.LUE, raison="", depense=L.depense,
                    debats=tuple(debats), metiers=tuple(metiers), ecarts=tuple(res["ecarts"]), journal=tuple(L.journal),
-                   **base)
+                   axes=tuple(axes), **base)
 
 
 async def _sans_echec(L: _Lecteur, etape: str, appel: Any) -> tuple[Any, list[Any]]:

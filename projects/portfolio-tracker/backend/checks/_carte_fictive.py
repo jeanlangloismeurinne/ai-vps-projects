@@ -171,7 +171,13 @@ CHAMPS = {
 }
 DEBATS = [{"question": "Le Zeta Analyzer 2 déplace-t-il les ventes entre les deux marchés publiés ?",
            "lignes": ["sous-marché « Hospital Laboratories »", "sous-marché « Research Institutes »"],
-           "phrase": COMMUNIQUE[2]}]
+           "phrase": COMMUNIQUE[2],
+           # contrat 2.1.0 : le point d'arrivée, en gestes (lignes désignées comme ci-dessus, traduites en L…)
+           "arrivee": [{"geste": "creer", "ligne": "Zeta Analyzer", "vers": "métier « Instruments »"}]}]
+# Contrat 2.1.0 : un axe de suivi (un type de client suivi à travers les lignes, sans en faire une).
+AXES = [{"angle": "type de client", "nom": "hospital laboratories", "parametre": "part des ventes d'instruments",
+         "lignes": ["sous-marché « Hospital Laboratories »"], "effet": "module la croissance du sous-marché",
+         "phrase": COMMUNIQUE[2]}]
 LISTES = [(ANNUEL[1], ["Instruments", "Therapeutics"]), (ANNUEL[2], ["Zeta Analyzer", "Zeta Analyzer Pro"]),
           (ANNUEL[3], ["fictimab", "fictinib"])]
 
@@ -205,7 +211,8 @@ def relecteur_juste(message):
 
 ETAPES = (("ÉNUMÉRATIONS", "listes"), ("directeur de la recherche", "relecture"), ("Dressez la liste de ses MÉTIERS", "metiers"),
           ("ne relèvent d'AUCUN", "metier_manquant"), ("choisissez comment le prévoir", "decoupage"),
-          ("DÉTAILLÉ ou GAMMES", "inventaire"), ("CLASSEZ", "classement"), ("DÉBATS", "debats"))
+          ("DÉTAILLÉ ou GAMMES", "inventaire"), ("CLASSEZ", "classement"), ("DÉBATS", "debats"),
+          ("AXES DE SUIVI", "axes"))
 
 
 def etape(consigne):
@@ -215,11 +222,11 @@ def etape(consigne):
 class Simule:
     """Répond à chaque étape (reconnue à sa consigne) par la réponse juste de la société fictive. Les tables se
     remplacent : `metiers`, `decoupage`, `inventaire` (une liste, ou deux pour deux lectures différentes), `champs`,
-    `candidats`, `debats`, `listes`, `relecteur`. `brut` : {étape: réponse} imposée ; `corrige` : {étape: réponse,
+    `candidats`, `debats`, `axes`, `listes`, `relecteur`. `brut` : {étape: réponse} imposée ; `corrige` : {étape: réponse,
     ou fonction du message} rendue au tour de correction ; `echec` (lève, sur `echec_sur` ou toute étape)."""
 
     def __init__(self, metiers=None, decoupage=None, inventaire=None, champs=None, candidats=None, debats=None,
-                 listes=None, relecteur=relecteur_juste, brut=None, corrige=None, echec=None, echec_sur=None):
+                 listes=None, axes=None, relecteur=relecteur_juste, brut=None, corrige=None, echec=None, echec_sur=None):
         self.metiers = METIERS if metiers is None else metiers
         self.decoupage = DECOUPAGE if decoupage is None else decoupage
         inv = INVENTAIRE if inventaire is None else inventaire
@@ -227,6 +234,7 @@ class Simule:
         self.champs = CHAMPS if champs is None else champs
         self.candidats = candidats or []
         self.debats = DEBATS if debats is None else debats
+        self.axes = AXES if axes is None else axes
         self.listes = LISTES if listes is None else listes
         self.relecteur = relecteur
         self.brut, self.corrige, self.echec, self.echec_sur = brut or {}, corrige or {}, echec, echec_sur
@@ -274,8 +282,14 @@ class Simule:
             return {"entrees": out}
         if q == "debats":
             return {"debats": [{"question": d["question"], "lignes": [ligne_id(message, x) for x in d["lignes"]],
-                                "passage": d.get("passage") or ou(message, d["phrase"]), "phrase": d["phrase"]}
+                                "passage": d.get("passage") or ou(message, d["phrase"]), "phrase": d["phrase"],
+                                **({"arrivee": [{**g, "ligne": ligne_id(message, g["ligne"]),
+                                                 **({"vers": ligne_id(message, g["vers"])} if g.get("vers") else {})}
+                                                for g in d["arrivee"]]} if "arrivee" in d else {})}
                                for d in self.debats]}
+        if q == "axes":
+            return {"axes": [{**a, "lignes": [ligne_id(message, x) for x in a["lignes"]],
+                              "passage": a.get("passage") or ou(message, a["phrase"])} for a in self.axes]}
         return {}
 
 

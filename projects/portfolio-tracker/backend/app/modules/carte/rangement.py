@@ -96,8 +96,42 @@ def _debats(carte: C.Carte, debats: Sequence[Mapping[str, Any]], section: Mappin
     return tuple(rendus)
 
 
+def _axes(carte: C.Carte, axes: Sequence[Mapping[str, Any]]) -> tuple[C.AxeValide, ...]:
+    """Les axes de suivi que vous retenez (contrat 2.1.0) : sans plafond, c'est vous qui limitez leur nombre. Chacun
+    nomme ce qu'il suit, le paramètre, et au moins une LIGNE de la carte (pas un élément de l'inventaire)."""
+    lignes_carte = {k for k, _ in carte.lignes()}
+    rendus = []
+    for i, a in enumerate(axes, start=1):
+        if not isinstance(a, Mapping) or set(a) - {"nom", "parametre", "lignes", "angle", "effet", "propose"}:
+            raise C.ValidationRefusee(f"axe {i} mal formé : nom, paramètre, lignes, angle, effet et, s'il est "
+                                      "proposé, son rang")
+        nom, parametre = str(a.get("nom") or "").strip(), str(a.get("parametre") or "").strip()
+        if not nom or not parametre:
+            raise C.ValidationRefusee(f"axe {i} : il nomme ce qu'il suit et le paramètre mesuré")
+        try:
+            lignes = tuple((coeur.forme(str(n)), coeur.forme(str(m or ""))) for n, m in a.get("lignes") or ())
+        except (TypeError, ValueError):
+            raise C.ValidationRefusee(f"axe {i} : une ligne se désigne par [nom, marché]") from None
+        if not lignes:
+            raise C.ValidationRefusee(f"axe {i} : il informe au moins une ligne de la carte")
+        hors = [l for l in lignes if l not in lignes_carte]
+        if hors:
+            raise C.ValidationRefusee(f"axe {i} : hors des lignes de la carte {hors} (un axe informe des lignes, "
+                                      "il n'en crée pas)")
+        propose = a.get("propose")
+        commun = dict(nom=nom, parametre=parametre, lignes=lignes, angle=str(a.get("angle") or "").strip(),
+                      effet=str(a.get("effet") or "").strip())
+        if propose is None:
+            rendus.append(C.AxeValide(origine=C.DEBAT_DU_GERANT, **commun))
+            continue
+        if isinstance(propose, bool) or not isinstance(propose, int) or not 1 <= propose <= len(carte.axes):
+            raise C.ValidationRefusee(f"axe {i} : proposé n° {propose!r}, la carte en propose {len(carte.axes)}")
+        rendus.append(C.AxeValide(origine=C.DEBAT_PROPOSE, piece=carte.axes[propose - 1].piece, **commun))
+    return tuple(rendus)
+
+
 async def valider(depot: Any, emetteur: str, *, carte: str, auteur: str, motif: str, le: str,
-                  debats: Sequence[Mapping[str, Any]]) -> C.Validation:
+                  debats: Sequence[Mapping[str, Any]], axes: Sequence[Mapping[str, Any]] = ()) -> C.Validation:
     section = _section()
     if not auteur.strip() or auteur.strip() == C.AUTEUR_SYSTEME:
         raise C.ValidationRefusee("une validation porte le nom de celui qui la fait (jamais celui du système)")
@@ -113,9 +147,18 @@ async def valider(depot: Any, emetteur: str, *, carte: str, auteur: str, motif: 
         raise C.ValidationRefusee(f"la carte en vigueur n'est pas lue ({en_vigueur.carte.statut_lecture} : "
                                   f"{en_vigueur.carte.raison})")
     v = C.Validation(emetteur=emetteur, auteur=auteur.strip(), motif=motif.strip(), le=le, carte=carte,
-                     debats=_debats(en_vigueur.carte, debats, section))
+                     debats=_debats(en_vigueur.carte, debats, section), axes=_axes(en_vigueur.carte, axes))
     await depot.ajouter_validation(S.vers_dict(v))
     return v
+
+
+def _arrivee(carte: C.Carte, d: C.Debat) -> dict[str, Any]:
+    if not d.arrivee:
+        return {"lignes": None, "motif": "le débat ne décrit pas de point d'arrivée (carte antérieure au contrat 2.1.0)"}
+    try:
+        return {"lignes": [S.vers_dict(x) for x in carte.arrivee(d.arrivee)], "motif": ""}
+    except C.GesteImpossible as exc:
+        return {"lignes": None, "motif": str(exc)}
 
 
 async def validation_en_vigueur(depot: Any, emetteur: str) -> C.Validation | None:
@@ -147,6 +190,10 @@ async def vue_ecran(depot: Any, emetteur: str, *, connaissance: Any = None,
                                          "cles": [list(e.cle()) for e in c.carte.elements],
                                          # contrat 2.0.0 : les lignes du futur modèle, dans l'ordre de la carte
                                          "lignes": [{"cle": list(k), "description": d} for k, d in c.carte.lignes()],
+                                         # contrat 2.1.0 : le tableau des lignes et, par débat, son point
+                                         # d'arrivée appliqué par le code (ou le motif s'il ne s'applique plus)
+                                         "arbre": [S.vers_dict(x) for x in c.carte.arbre()],
+                                         "arrivees": [_arrivee(c.carte, d) for d in c.carte.debats],
                                          "cles_metiers": [list(m.cle()) for m in c.carte.metiers],
                                          "relecture": None if c.relecture is None else S.vers_dict(c.relecture),
                                          "depense_usd": c.depense().total_usd, "en_echec": list(c.en_echec())},

@@ -348,4 +348,25 @@ La charte dit qu'un module qui produit du sens est relu par un humain tant que s
   modifier, changer de niveau, supprimer). Maquette sans enregistrement livrée le 2026-12-15 dans la carte
   (`TableauLignes.js`, journal des gestes typés affiché) : c'est la maquette cliquable du lot 5, à valider.
 
+### Arbitrages du 2026-12-18 (suite de la relecture G7) — lot 4c, contrat de la carte 2.1.0
+
+- **Axes de suivi** : une rubrique de la carte, à côté des débats. Un axe = l'angle (libre : géographie, type de
+  client, partenaire…), son nom, le paramètre suivi, les lignes dont il informe les hypothèses, l'effet sur leur
+  prévision (une phrase), le dernier point publié cité mot pour mot. **Aucun plafond** : le modèle propose ceux dont
+  la thèse dépend, **l'utilisateur les arbitre** à la validation (retient, écarte, ajoute les siens) et limite
+  lui-même leur nombre. Un axe ne crée jamais de ligne et ne s'additionne pas au total. M6 nomme les axes et relève
+  le dernier chiffre publié ; le suivi dans le temps et le chiffrage relèvent de M7-M8.
+- **La zone géographique ne fait plus une ligne** : le champ « où » du classement devient un paramètre de
+  l'élément (comme la précision), hors de l'identité de la ligne. Une société qui publie par géographie l'exprime
+  dans ses métiers ou sous-marchés, jamais dans une ligne de produit. RVMD « daraxonrasib × PDAC 2L+ EU » redevient
+  « daraxonrasib × PDAC 2L+ » ; NVDA « Hopper × China » perd sa zone ; la Chine vit dans un axe.
+- **Débat ≠ axe** : un débat se tranche (« Hugging Face mérite-t-elle une ligne ? »), un axe se suit (« combien pèse
+  la Chine ce trimestre ? »). Le partage de valeur avec un partenaire (BeOne, BMS) est un **débat**, qui peut donner
+  ensuite un axe de suivi.
+- **Point d'arrivée d'un débat (option a)** : le débat porte les gestes qu'il propose, dans le vocabulaire du tableau
+  (fondre une ligne dans une autre, la scinder, créer une ligne depuis l'inventaire, la déplacer sous un autre
+  parent, la renommer) ; le code les applique à une copie des lignes et montre l'avant et l'après.
+- **NVDA** : les neoclouds informent **ACIE** (« AI Clouds, Industrial, and Enterprise »), pas Hyperscale.
+- Découpages NVDA et RVMD proposés le 2026-12-15 : acceptés.
+
 6. **Acceptation** puis suppression de l'inventaire de l'ancien code.

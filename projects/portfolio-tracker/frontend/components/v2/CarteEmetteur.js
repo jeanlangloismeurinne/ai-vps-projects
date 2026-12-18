@@ -3,7 +3,8 @@
 // l'inventaire : chaque élément (produit, molécule, accord) × le marché qu'il vise, son statut et la décision que la
 // structure en tire ; chaque phrase citée se montre à sa place dans le document, ses lignes surlignées, avec sa page
 // et ce que vaut sa source aujourd'hui. Puis : la couverture des listes de la société, la relecture indépendante, les
-// débats proposés, et votre validation (carte + débats retenus, en un lot).
+// débats proposés avec leur point d'arrivée (avant / après), les axes de suivi (contrat 2.1.0), et votre validation
+// (carte + débats + axes retenus, en un lot).
 // Tout vient de GET /v2/emetteurs/{e}/carte ; rien de payant ne part d'ici.
 import { useState, useEffect, useCallback } from 'react'
 import { Card, CardHeader, CardBody, Badge, EmptyState } from './index'
@@ -52,6 +53,55 @@ function ouEst(l, c, carte) {
   const e = i >= 0 ? (carte.elements || [])[i] : null
   if (e) return `${nom} — élément de l'inventaire, métier « ${e.metier || 'aucun'} », ${TRAITEMENTS[e.traitement] || 'sans décision'}`
   return `${nom} — introuvable dans la carte`
+}
+
+// Le nom lisible d'une clé : la ligne du tableau, sinon l'élément de l'inventaire.
+function nomDe(k, c, carte) {
+  const r = (c.arbre || []).find(x => cle(x.cle[0], x.cle[1]) === cle(k[0], k[1]))
+  if (r) return r.nom
+  const i = (c.cles || []).findIndex(x => x && cle(x[0], x[1]) === cle(k[0], k[1]))
+  const e = i >= 0 ? (carte.elements || [])[i] : null
+  return e ? `${e.nom}${e.marche ? ` × ${e.marche}` : ''}` : `${k[0]}${k[1] ? ` × ${k[1]}` : ''}`
+}
+
+const GESTES = {
+  fondre: (g, n) => `fondre « ${n(g.ligne)} » dans « ${n(g.vers)} »`,
+  scinder: (g, n) => `scinder « ${n(g.ligne)} » en ${g.noms.map(x => `« ${x} »`).join(', ')}`,
+  creer: (g, n) => `faire de « ${n(g.ligne)} » une ligne sous « ${n(g.vers)} »`,
+  deplacer: (g, n) => g.vers ? `déplacer « ${n(g.ligne)} » sous « ${n(g.vers)} »` : `remonter « ${n(g.ligne)} » au premier niveau`,
+  renommer: (g, n) => `renommer « ${n(g.ligne)} » en « ${g.noms[0]} »`,
+}
+
+// Le point d'arrivée d'un débat (contrat 2.1.0) : les gestes en mots, puis le tableau avant / après, calculé par le
+// serveur (le code applique les gestes à une copie des lignes). En vert ce qui apparaît, barré ce qui disparaît.
+function Arrivee({ d, arrivee, c, carte }) {
+  const n = k => nomDe(k, c, carte)
+  if (!d.arrivee || !d.arrivee.length || !arrivee) return <p className="text-amber-400/80">Point d'arrivée : non décrit (carte relevée avant le contrat 2.1.0).</p>
+  const avant = c.arbre || []
+  const noms = t => new Set(t.map(r => `${r.niveau}␟${r.nom}`))
+  const nAvant = noms(avant), nApres = noms(arrivee.lignes || [])
+  const Col = ({ titre, rangs, autre, classe }) => (
+    <div className="flex-1 min-w-0">
+      <p className="text-gray-500 mb-0.5">{titre}</p>
+      <ul>{rangs.map((r, i) => {
+        const change = !autre.has(`${r.niveau}␟${r.nom}`)
+        return <li key={i} style={{ paddingLeft: `${r.niveau * 14}px` }}
+          className={change ? classe : r.niveau === 0 ? 'text-gray-200' : 'text-gray-400'}>{r.nom}</li>
+      })}</ul>
+    </div>
+  )
+  return (
+    <div className="space-y-1">
+      <p className="text-gray-500">Point d'arrivée proposé :</p>
+      <ol className="list-decimal pl-4 text-gray-300">{d.arrivee.map((g, i) => <li key={i}>{(GESTES[g.genre] || (() => g.genre))(g, n)}</li>)}</ol>
+      {arrivee.lignes
+        ? <div className="flex gap-4 rounded border border-gray-800 p-2">
+            <Col titre="Aujourd'hui" rangs={avant} autre={nApres} classe="text-red-400 line-through" />
+            <Col titre="Après" rangs={arrivee.lignes} autre={nAvant} classe="text-emerald-400 font-semibold" />
+          </div>
+        : <p className="text-amber-400">Ne s'applique plus aux lignes : {arrivee.motif}</p>}
+    </div>
+  )
 }
 
 function Titre({ children }) {
@@ -212,6 +262,10 @@ function Validation({ vue, emetteur, onFait }) {
   const proposes = carte.debats || []
   const [retenus, setRetenus] = useState(() => proposes.map(d => ({ question: d.question, garde: true })))
   const [miens, setMiens] = useState([])
+  // Les axes de suivi (contrat 2.1.0) : sans plafond, c'est vous qui les retenez — aucun n'est coché d'office.
+  const axesProposes = carte.axes || []
+  const [axesGardes, setAxesGardes] = useState(() => axesProposes.map(() => false))
+  const [axesMiens, setAxesMiens] = useState([])
   const [motif, setMotif] = useState('')
   const [err, setErr] = useState(null)
   const [envoi, setEnvoi] = useState(false)
@@ -227,14 +281,18 @@ function Validation({ vue, emetteur, onFait }) {
       ...proposes.map((d, i) => retenus[i].garde ? { question: retenus[i].question, lignes: d.lignes, propose: i + 1 } : null).filter(Boolean),
       ...miens.map(m => ({ question: m.question, lignes: m.lignes.map(k => k.split('␟')) })),
     ]
+    const axes = [
+      ...axesProposes.map((a, i) => axesGardes[i] ? { nom: a.nom, parametre: a.parametre, angle: a.angle, effet: a.effet, lignes: a.lignes, propose: i + 1 } : null).filter(Boolean),
+      ...axesMiens.map(a => ({ nom: a.nom, parametre: a.parametre, angle: a.angle, effet: a.effet, lignes: a.lignes.map(k => k.split('␟')) })),
+    ]
     try {
       const r = await fetch(`${API}/v2/emetteurs/${encodeURIComponent(emetteur)}/carte/validation`, {
         method: 'POST', headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ carte: c.empreinte, motif, debats }),
+        body: JSON.stringify({ carte: c.empreinte, motif, debats, axes }),
       })
       const data = await r.json().catch(() => null)
       if (!r.ok) { setErr(detailDe(data, r.status)); return }
-      setMotif(''); setMiens([]); onFait(data)
+      setMotif(''); setMiens([]); setAxesMiens([]); onFait(data)
     } catch (e) { setErr(String(e)) } finally { setEnvoi(false) }
   }
 
@@ -257,7 +315,7 @@ function Validation({ vue, emetteur, onFait }) {
           <div className="pl-5 text-[11px] space-y-0.5">
             <p className="text-gray-500">Lignes concernées, et où elles sont aujourd'hui :</p>
             <ul className="list-disc pl-4 text-gray-400">{d.lignes.map((l, k) => <li key={k}>{ouEst(l, c, carte)}</li>)}</ul>
-            <p className="text-amber-400/80">Point d'arrivée proposé : la carte ne le dit pas encore (le débat ne porte que sa question) — voir le compte rendu de relecture du 2026-12-15.</p>
+            <Arrivee d={d} arrivee={(c.arrivees || [])[i]} c={c} carte={carte} />
           </div>
           <ul className="pl-5"><Piece p={d.piece} ecran={vue.pieces} /></ul>
         </div>
@@ -281,11 +339,53 @@ function Validation({ vue, emetteur, onFait }) {
       <button className="text-xs text-sky-400 hover:underline" onClick={() => setMiens([...miens, { question: '', lignes: [] }])}>
         + ajouter votre débat
       </button>
+      <Titre>Les axes de suivi</Titre>
+      <p className="text-xs text-gray-500">
+        Ce qu'on suit à travers les lignes sans en faire une ligne (une zone, un type de client, un partenaire…) : un paramètre
+        qui informe les hypothèses de croissance des lignes nommées. Aucun plafond : retenez ceux dont la thèse dépend.
+      </p>
+      {axesProposes.length === 0 && <p className="text-xs text-gray-500">La carte n'en propose aucun.</p>}
+      {axesProposes.map((a, i) => (
+        <div key={`x${i}`} className="rounded-lg border border-gray-800 p-2 space-y-1 text-xs">
+          <label className="flex items-start gap-2 text-gray-200">
+            <input type="checkbox" checked={axesGardes[i]} onChange={e => setAxesGardes(axesGardes.map((g, j) => j === i ? e.target.checked : g))} />
+            <span><span className="text-gray-500">{a.angle} · </span><span className="font-semibold">{a.nom}</span> — {a.parametre}</span>
+          </label>
+          <div className="pl-5 text-[11px] space-y-0.5 text-gray-400">
+            <p>Informe : {a.lignes.map(k => `« ${nomDe(k, c, carte)} »`).join(', ')}</p>
+            <p>Effet sur la prévision : {a.effet}</p>
+            <p className="text-gray-500">Dernier point publié :</p>
+          </div>
+          <ul className="pl-5"><Piece p={a.piece} ecran={vue.pieces} /></ul>
+        </div>
+      ))}
+      {axesMiens.map((a, i) => {
+        const maj = ch => setAxesMiens(axesMiens.map((x, j) => j === i ? { ...x, ...ch } : x))
+        return (
+          <div key={`xm${i}`} className="rounded-lg border border-sky-900 p-2 space-y-1">
+            <div className="flex gap-2">
+              <input className={INPUT} placeholder="Angle (géographie, type de client…)" value={a.angle} onChange={e => maj({ angle: e.target.value })} />
+              <input className={INPUT} placeholder="Ce que vous suivez (Chine, neoclouds…)" value={a.nom} onChange={e => maj({ nom: e.target.value })} />
+              <button className="text-xs text-red-400" onClick={() => setAxesMiens(axesMiens.filter((_, j) => j !== i))}>retirer</button>
+            </div>
+            <input className={INPUT} placeholder="Le paramètre mesuré (montant, part, statut, date…)" value={a.parametre} onChange={e => maj({ parametre: e.target.value })} />
+            <input className={INPUT} placeholder="Son effet sur la prévision des lignes" value={a.effet} onChange={e => maj({ effet: e.target.value })} />
+            <select multiple className={`${INPUT} h-24`} value={a.lignes}
+              onChange={e => maj({ lignes: Array.from(e.target.selectedOptions).map(o => o.value) })}>
+              {(c.lignes || []).map(l => <option key={cle(l.cle[0], l.cle[1])} value={cle(l.cle[0], l.cle[1])}>{l.description}</option>)}
+            </select>
+            <p className="text-[11px] text-gray-500">Les lignes dont il informe les hypothèses (plusieurs : Ctrl ou ⌘).</p>
+          </div>
+        )
+      })}
+      <button className="text-xs text-sky-400 hover:underline" onClick={() => setAxesMiens([...axesMiens, { angle: '', nom: '', parametre: '', effet: '', lignes: [] }])}>
+        + ajouter votre axe de suivi
+      </button>
       <textarea className={INPUT} rows={2} value={motif} onChange={e => setMotif(e.target.value)}
         placeholder={`Pourquoi vous validez cette carte (au moins ${regles.motif_min} caractères)`} />
       <div className="flex items-center gap-3">
         <button className={`${BTN} bg-emerald-700 hover:bg-emerald-600`} disabled={envoi || c.carte.statut_lecture !== 'lue'} onClick={envoyer}>
-          Valider la carte et {nb} débat(s)
+          Valider la carte, {nb} débat(s) et {axesGardes.filter(Boolean).length + axesMiens.length} axe(s)
         </button>
         {c.carte.statut_lecture !== 'lue' && <span className="text-xs text-amber-400">une carte non lue ne se valide pas</span>}
       </div>
@@ -375,10 +475,14 @@ export default function CarteEmetteur({ emetteur }) {
                 <p>par {ve.auteur} le {ve.le} — « {ve.motif} »
                   {!ve.sur_la_carte_en_vigueur && <span className="text-amber-400"> · la carte a été refaite depuis : à revalider</span>}</p>
                 <ul className="list-disc pl-5 text-gray-400">{ve.debats.map((d, i) => <li key={i}>{d.question} <span className="text-gray-600">({d.origine === 'propose' ? 'proposé' : 'le vôtre'})</span></li>)}</ul>
+                {(ve.axes || []).length > 0 && <>
+                  <p className="text-gray-500">Axes de suivi retenus :</p>
+                  <ul className="list-disc pl-5 text-gray-400">{ve.axes.map((a, i) => <li key={i}>{a.nom} — {a.parametre} <span className="text-gray-600">({a.origine === 'propose' ? 'proposé' : 'le vôtre'})</span></li>)}</ul>
+                </>}
               </div>
             )}
             {(!ve || !ve.sur_la_carte_en_vigueur) && (
-              <Repli niveau={2} titre={`Débats de la thèse et validation (${(carte.debats || []).length} proposé(s))`}>
+              <Repli niveau={2} titre={`Débats, axes de suivi et validation (${(carte.debats || []).length} débat(s), ${(carte.axes || []).length} axe(s) proposé(s))`}>
                 <Validation key={c.empreinte} vue={vue} emetteur={emetteur} onFait={setVue} />
               </Repli>
             )}

@@ -158,6 +158,27 @@ mutations=(
 "$S¦        if inconnus and not tolerant:¦        if inconnus:¦[V] le rangement relit une carte 1.x"
 "$S¦        if inconnus and not tolerant:¦        if False:¦[V] une carte 1.x"
 "$G¦    ancienne = S.majeure((ligne[\"carte\"] or {}).get(\"version_contrat\")) != S.majeure(C.VERSION_CONTRAT)¦    ancienne = False¦[V] le rangement relit une carte 1.x"
+# [A] point d'arrivée d'un débat (contrat 2.1.0)
+"$P¦        provisoire.arrivee(tuple(out))     # s'applique-t-il ? sinon le motif nommé part au tour de correction¦        pass¦[A] un débat dont le point d'arrivée ne s'applique pas"
+"$P¦            raise C.GesteImpossible(\"point d'arrivée absent : au moins un geste\")¦            brut = []¦[A] un débat sans point d'arrivée"
+"$P¦                              arrivee=gestes(d)))¦                              ))¦[A] le débat porte son point d'arrivée"
+"$K¦                rangs[p] = Rangee(cible.cle, f\"{cible.nom} (avec {r.nom})\", cible.niveau)¦                pass¦[A] fondre"
+"$K¦                rangs[i:j] = neuves[:1] + rangs[i + 1:j] + neuves[1:]   # les sous-lignes suivent la première¦                rangs[i:j] = neuves + rangs[i + 1:j]¦[A] scinder"
+"$K¦                if any(r.cle == g.ligne for r in rangs):¦                if False:¦[A] geste impossible refusé et nommé : créer une ligne qui en est déjà une"
+"$K¦                if len(noms) < 2:¦                if False:¦[A] geste impossible refusé et nommé : scinder en une seule ligne"
+"$K¦            if g.genre not in GESTES:¦            if False:¦[A] geste impossible refusé et nommé : un genre inconnu"
+"$K¦                rangs[i] = Rangee(rangs[i].cle, g.noms[0].strip(), rangs[i].niveau)¦                pass¦[A] renommer"
+"$K¦                d = cible.niveau + 1 - bloc[0].niveau¦                d = 0¦[A] déplacer"
+# [X] axes de suivi (contrat 2.1.0)
+"$P¦        if not lids or [v for v in lids if v not in lignes_modele]:¦        if not lids:¦[X] un axe qui désigne un élément"
+"$P¦        for champ in (\"angle\", \"nom\", \"parametre\", \"effet\"):¦        for champ in (\"angle\", \"nom\", \"effet\"):¦[X] un axe sans paramètre"
+"$P¦        lambda o: _liste(o, \"axes\"), lambda xs: L.verifier(xs, nom=\"phrase\", en_plus=verif_axe)))¦        lambda o: _liste(o, \"axes\"), lambda xs: []))¦[X] un axe dont la phrase"
+"$P¦        axes.append(C.AxeDeSuivi(angle=str(a[\"angle\"]).strip(), nom=str(a[\"nom\"]).strip(),¦        (C.AxeDeSuivi(angle=str(a[\"angle\"]).strip(), nom=str(a[\"nom\"]).strip(),¦[X] un axe de suivi : ce qu'il suit"
+# [Z] la zone n'est jamais l'identité d'une ligne
+"$P¦CLE = (\"quoi\", \"moment\")¦CLE = (\"quoi\", \"moment\", \"ou\")¦[Z] la même molécule"
+"$K¦        champs = \" \".join(x for x in (self.quoi, self.moment) if x)¦        champs = \" \".join(x for x in (self.quoi, self.moment, self.ou) if x)¦[Z] la même molécule"
+"$P¦                          \"ou\": \" / \".join(zones), \"precisions\": precs,¦                          \"ou\": \"\", \"precisions\": precs,¦[Z] la même molécule"
+"$P¦                              + (f\" — zones : {el.ou}\" if el is not None and el.ou else \"\")¦                              + \"\"¦[Z] la zone est montrée"
 )
 HOTE_SI_SANS_CONTENEUR=0
 source "$(dirname "$0")/_negatif.sh"

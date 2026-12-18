@@ -33,7 +33,7 @@ from typing import Any, Mapping, Protocol, Sequence
 from app.modules.chef_de_dossier.contrat import Depense
 from app.modules.comptes import contrat as m4
 
-VERSION_CONTRAT = "2.0.0"
+VERSION_CONTRAT = "2.1.0"
 NOM_DU_MODULE = "carte"
 
 # Le statut d'un élément (fermé ; arbitrage du 2026-12-12, question 1 → a).
@@ -80,6 +80,16 @@ DOUBLE_COMPTE = "double_compte"              # la même source de revenus compt�
 CLASSEMENT = "classement"                    # une décision contraire à la structure du métier
 NATURES = (OUBLI, MARCHE_NON_SOUTENU, DOUBLE_COMPTE, CLASSEMENT)
 
+# Les gestes d'un point d'arrivée (contrat 2.1.0) : le vocabulaire du tableau des lignes. Un débat dit ce qu'il
+# changerait ; le code l'applique à une copie des lignes et montre l'avant et l'après (`Carte.arrivee`).
+FONDRE = "fondre"          # la ligne disparaît dans `vers` (ses sous-lignes passent sous `vers`)
+SCINDER = "scinder"        # la ligne est remplacée, à son niveau, par les lignes `noms` (ses sous-lignes
+                           # suivent la première)
+CREER = "creer"            # un élément de l'inventaire devient une ligne sous `vers`
+DEPLACER = "deplacer"      # la ligne (et ses sous-lignes) passe sous `vers` (vide : au premier niveau)
+RENOMMER = "renommer"      # la ligne prend le nom `noms[0]`
+GESTES = (FONDRE, SCINDER, CREER, DEPLACER, RENOMMER)
+
 
 class ReferentielInvalide(Exception):
     """Les paramètres de la carte sont incohérents (statut inconnu, lecture incomplète) : lève à la lecture."""
@@ -107,7 +117,9 @@ class Element:
     `nom` : le nom retenu (écrit dans l'inventaire) ; `autres_noms` : marque, nom générique, code. Le marché est
     classé en champs fixes (`quoi`, `precisions`, `moment`, `ou`) ; `marche` est son libellé lisible, composé par
     le code (vide : aucun marché). `metier` : le métier de la carte qui le porte ; `segments` : ceux du métier.
-    `traitement` : la décision prise par la structure ; `motif` : le critère vérifié qui la fonde."""
+    `traitement` : la décision prise par la structure ; `motif` : le critère vérifié qui la fonde. `ou` (contrat
+    2.1.0) : la ou les zones que l'inventaire distingue (« / ») — un PARAMÈTRE, jamais l'identité de la ligne : la
+    géographie s'exprime dans les métiers et sous-marchés publiés, ou dans un axe de suivi."""
     nom: str
     marche: str
     statut: str
@@ -125,12 +137,13 @@ class Element:
     motif: str = ""
 
     def cle(self) -> tuple[str, str]:
-        """Produit × marché visé × ligne de traitement × lieu : l'identité de la ligne. La précision (sous-population
+        """Produit × marché visé × ligne de traitement : l'identité de la ligne. La précision (sous-population
         entre crochets dans `marche`) en est un paramètre, pas l'identité — deux relevés qui la recopient
-        différemment (« KRAS G12D » / « RAS G12D », mesuré sur RVMD au lot 4b) portent la même ligne. Sans ces
-        champs (élément sans marché classé, carte 1.x) : le marché tel qu'écrit."""
+        différemment (« KRAS G12D » / « RAS G12D », mesuré sur RVMD au lot 4b) portent la même ligne. La zone aussi
+        (contrat 2.1.0, relecture G7) : « PDAC 2L+ EU » et « PDAC 2L+ » sont une ligne ; la géographie se suit
+        dans un axe. Sans ces champs (élément sans marché classé, carte 1.x) : le marché tel qu'écrit."""
         from . import coeur
-        champs = " ".join(x for x in (self.quoi, self.moment, self.ou) if x)
+        champs = " ".join(x for x in (self.quoi, self.moment) if x)
         return coeur.forme(self.nom), coeur.forme(champs or self.marche)
 
 
@@ -182,10 +195,49 @@ class EntreeDeListe:
 
 
 @dataclass(frozen=True)
+class Geste:
+    """Un geste sur les lignes (contrat 2.1.0) : son genre (`GESTES`), la ligne qu'il touche (sa clé), la ligne
+    d'arrivée (`vers`, une clé ; vide : sans objet ou premier niveau) et les noms qu'il donne (scinder, renommer)."""
+    genre: str
+    ligne: tuple[str, str]
+    vers: tuple[str, str] | None = None
+    noms: tuple[str, ...] = ()
+
+
+@dataclass(frozen=True)
+class Rangee:
+    """Une rangée du tableau des lignes : sa clé, son nom lisible, son niveau (0 : métier)."""
+    cle: tuple[str, str]
+    nom: str
+    niveau: int
+
+
+class GesteImpossible(ValueError):
+    """Un geste qui ne s'applique pas aux lignes telles qu'elles sont à ce moment (ligne absente, déjà fondue…)."""
+
+
+@dataclass(frozen=True)
 class Debat:
-    """Un débat dont dépend la thèse : la question, les lignes qu'il déplace (leurs clés), sa pièce."""
+    """Un débat dont dépend la thèse : la question, les lignes qu'il déplace (leurs clés), sa pièce, et (contrat
+    2.1.0) son point d'arrivée : les gestes qu'il propose, que le code applique pour montrer l'après."""
     question: str
     lignes: tuple[tuple[str, str], ...]
+    piece: Piece
+    arrivee: tuple[Geste, ...] = ()
+
+
+@dataclass(frozen=True)
+class AxeDeSuivi:
+    """Un axe de suivi (contrat 2.1.0, relecture G7) : un angle transverse au découpage (géographie, type de client,
+    partenaire… — libre), qu'on suit sans en faire une ligne ni l'additionner au total. `nom` : ce qu'on suit
+    (« Chine ») ; `parametre` : ce qu'on mesure ; `lignes` : les lignes dont il informe les hypothèses ; `effet` :
+    comment il entre dans leur prévision ; `piece` : le dernier point publié, cité mot pour mot. Sans plafond : vous
+    les arbitrez à la validation."""
+    angle: str
+    nom: str
+    parametre: str
+    lignes: tuple[tuple[str, str], ...]
+    effet: str
     piece: Piece
 
 
@@ -213,6 +265,7 @@ class Carte:
     metiers: tuple[Metier, ...] = ()
     ecarts: tuple[str, ...] = ()
     journal: tuple[str, ...] = ()
+    axes: tuple[AxeDeSuivi, ...] = ()
     version_contrat: str = VERSION_CONTRAT
 
     def non_classes(self) -> tuple[Element, ...]:
@@ -233,6 +286,90 @@ class Carte:
             out += [(e.cle(), f"« {e.nom} »" + (f" × « {e.marche} »" if e.marche else "")) for e in self.elements
                     if e.traitement == LIGNE_PROPRE and coeur.forme(e.metier) == m.cle()[0]]
         return tuple(dict.fromkeys(out))
+
+    def arbre(self) -> tuple[Rangee, ...]:
+        """Les lignes en tableau : le métier au niveau 0, ses sous-marchés et ses lignes propres au niveau 1 (même
+        ordre que `lignes`)."""
+        from . import coeur
+        out: list[Rangee] = []
+        for m in self.metiers:
+            out.append(Rangee(m.cle(), m.nom, 0))
+            out += [Rangee(k, s.nom, 1) for k, s in zip(m.cles_sous_marches(), m.sous_marches)]
+            out += [Rangee(e.cle(), e.nom + (f" × {e.marche}" if e.marche else ""), 1) for e in self.elements
+                    if e.traitement == LIGNE_PROPRE and coeur.forme(e.metier) == m.cle()[0]]
+        vus: set[tuple[str, str]] = set()
+        return tuple(r for r in out if not (r.cle in vus or vus.add(r.cle)))
+
+    def arrivee(self, gestes: tuple[Geste, ...]) -> tuple[Rangee, ...]:
+        """Le tableau des lignes après les gestes, appliqués dans l'ordre à une copie. Pure. `GesteImpossible`
+        (motif nommé) si un geste ne s'applique pas."""
+        rangs = list(self.arbre())
+        noms_inv = {e.cle(): e.nom + (f" × {e.marche}" if e.marche else "") for e in self.elements}
+
+        def ou(cle: tuple[str, str] | None, quoi: str) -> int:
+            i = next((i for i, r in enumerate(rangs) if r.cle == cle), None)
+            if i is None:
+                raise GesteImpossible(f"{quoi} : ligne absente du tableau à ce moment ({cle})")
+            return i
+
+        def fin(i: int) -> int:    # l'indice qui suit la ligne i et ses sous-lignes
+            j = i + 1
+            while j < len(rangs) and rangs[j].niveau > rangs[i].niveau:
+                j += 1
+            return j
+
+        for n, g in enumerate(gestes, 1):
+            quoi = f"geste {n} ({g.genre})"
+            if g.genre not in GESTES:
+                raise GesteImpossible(f"{quoi} : genre inconnu (permis : {', '.join(GESTES)})")
+            if g.genre == CREER:
+                if any(r.cle == g.ligne for r in rangs):
+                    raise GesteImpossible(f"{quoi} : c'est déjà une ligne")
+                if g.ligne not in noms_inv:
+                    raise GesteImpossible(f"{quoi} : élément absent de l'inventaire ({g.ligne})")
+                p = ou(g.vers, quoi)
+                rangs.insert(fin(p), Rangee(g.ligne, noms_inv[g.ligne], rangs[p].niveau + 1))
+                continue
+            i = ou(g.ligne, quoi)
+            j = fin(i)
+            if g.genre == RENOMMER:
+                if len(g.noms) != 1 or not g.noms[0].strip():
+                    raise GesteImpossible(f"{quoi} : un nom, et un seul")
+                rangs[i] = Rangee(rangs[i].cle, g.noms[0].strip(), rangs[i].niveau)
+            elif g.genre == SCINDER:
+                noms = [x.strip() for x in g.noms if x.strip()]
+                if len(noms) < 2:
+                    raise GesteImpossible(f"{quoi} : au moins deux lignes d'arrivée")
+                r = rangs[i]
+                neuves = [Rangee((r.cle[0], f"{r.cle[1]}#{k}"), x, r.niveau) for k, x in enumerate(noms, 1)]
+                rangs[i:j] = neuves[:1] + rangs[i + 1:j] + neuves[1:]   # les sous-lignes suivent la première
+            elif g.genre == FONDRE:
+                p = ou(g.vers, quoi)
+                if i <= p < j:
+                    raise GesteImpossible(f"{quoi} : une ligne ne se fond pas dans une de ses sous-lignes")
+                r, sous = rangs[i], rangs[i + 1:j]
+                cible = rangs[p]
+                del rangs[i:j]
+                p = ou(cible.cle, quoi)
+                rangs[p] = Rangee(cible.cle, f"{cible.nom} (avec {r.nom})", cible.niveau)
+                d = cible.niveau + 1 - (r.niveau + 1)
+                rangs[fin(p):fin(p)] = [Rangee(x.cle, x.nom, x.niveau + d) for x in sous]
+            else:   # DEPLACER
+                bloc = rangs[i:j]
+                if g.vers is None or g.vers == ("", ""):
+                    del rangs[i:j]
+                    d = -bloc[0].niveau
+                    rangs += [Rangee(x.cle, x.nom, x.niveau + d) for x in bloc]
+                    continue
+                p = ou(g.vers, quoi)
+                if i <= p < j:
+                    raise GesteImpossible(f"{quoi} : une ligne ne se déplace pas sous une de ses sous-lignes")
+                cible = rangs[p]
+                del rangs[i:j]
+                p = ou(cible.cle, quoi)
+                d = cible.niveau + 1 - bloc[0].niveau
+                rangs[fin(p):fin(p)] = [Rangee(x.cle, x.nom, x.niveau + d) for x in bloc]
+        return tuple(rangs)
 
     def cles(self) -> frozenset[tuple[str, str]]:
         """Ce qu'un débat ou une remarque peut désigner : les lignes et les éléments de l'inventaire."""
@@ -430,6 +567,19 @@ class DebatValide:
 
 
 @dataclass(frozen=True)
+class AxeValide:
+    """Un axe de suivi que vous retenez (contrat 2.1.0) : proposé (avec sa pièce) ou le vôtre. Sans plafond :
+    c'est vous qui limitez leur nombre."""
+    nom: str
+    parametre: str
+    lignes: tuple[tuple[str, str], ...]
+    origine: str
+    angle: str = ""
+    effet: str = ""
+    piece: Piece | None = None
+
+
+@dataclass(frozen=True)
 class Validation:
     """Votre validation de la carte et des débats, en un lot (G7) : signée, motivée, datée, sur la carte que vous
     avez vue (son empreinte). Jamais prise par le système. La plus récente est en vigueur."""
@@ -439,6 +589,7 @@ class Validation:
     le: str
     carte: str
     debats: tuple[DebatValide, ...]
+    axes: tuple[AxeValide, ...] = ()
 
 
 @dataclass(frozen=True)
@@ -595,12 +746,15 @@ async def carte_en_vigueur(depot: Depot, emetteur: str) -> CarteRangee | None:
 
 
 async def valider(depot: Depot, emetteur: str, *, carte: str, auteur: str, motif: str, le: str,
-                  debats: Sequence[Mapping[str, Any]]) -> Validation:
+                  debats: Sequence[Mapping[str, Any]], axes: Sequence[Mapping[str, Any]] = ()) -> Validation:
     """Votre validation de la carte `carte` (son empreinte, celle que vous avez vue) et des débats retenus.
     `debats` : chacun `{"question", "lignes": [[nom, marche], …]}` et, pour un débat proposé, `"propose": i`
-    (son rang dans les débats de la carte : sa pièce suit). Refusée si la carte n'est plus celle en vigueur."""
+    (son rang dans les débats de la carte : sa pièce suit). `axes` (contrat 2.1.0) : les axes de suivi retenus,
+    chacun `{"nom", "parametre", "lignes", "angle", "effet"}` et, proposé, `"propose": i` — sans plafond.
+    Refusée si la carte n'est plus celle en vigueur."""
     from . import rangement
-    return await rangement.valider(depot, emetteur, carte=carte, auteur=auteur, motif=motif, le=le, debats=debats)
+    return await rangement.valider(depot, emetteur, carte=carte, auteur=auteur, motif=motif, le=le, debats=debats,
+                                   axes=axes)
 
 
 async def validation_en_vigueur(depot: Depot, emetteur: str) -> Validation | None:
