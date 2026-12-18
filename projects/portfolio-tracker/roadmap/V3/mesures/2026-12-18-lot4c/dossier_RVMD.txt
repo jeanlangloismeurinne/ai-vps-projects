@@ -1,0 +1,112 @@
+Passage de l'étude sur RVMD le 2026-12-18, plafond de la carte 0.10 $
+Passage : issue deja_en_cours — arrêt  — 
+Appels de la carte : 0, dépense 0.0000 $
+
+=== Carte RVMD — rang 549, le 2026-12-13, statut lue — 44 passages, 25 documents
+    modèle deepseek-ai/DeepSeek-V4.1-Flash-1017 — référentiel 2.1.0 — contrat 2.0.0
+    dépense : carte 0.0056 $ + relecture 0.0002 $ = 0.0058 $
+    empreinte 158bfee525851851e92c50f93627e97c305403d59b5397aea605eb8e3028cbae
+
+ Métiers :
+  ■ RAS(ON) Inhibitors — vendu, synthese, prévu produits — segments us-gaap:ProductMember — Le portefeuille RAS(ON) Inhibitors comprend plusieurs produits et candidats distincts, chacun ciblant des mutations RAS spécifiques (multi-sélectif, G12D, G12C, G12V, Q61H, G13C) avec des indications thérapeutiques et des clientèles différentes (PDAC, NSCLC, CRC). Ces produits ne se substituent pas sur la même demande : ils sont conçus pour des sous-populations de patients définies par leur profil mutationnel. La société ne publie pas de sous-marchés pour ce métier ; elle présente chaque produit individuellement. Par conséquent, une prévision produit par produit est appropriée.
+     « Our research and development pipeline comprises inhibitors that bind directly to RAS variants (RAS(ON) Inhibitors) that are designed to be used as monotherapy, in combination with other RAS(ON) Inhibitors and/or other therapeutic agents. » — comptes_intermediaires https://www.sec.gov/Archives/edgar/data/1628171/000119312526447253/rvmd-20260930.htm
+
+ Lignes de la carte (8) :
+  1. métier « RAS(ON) Inhibitors »
+  2. « zoldonrasib » × « CRC · 1L [KRAS G12D] »
+  3. « zoldonrasib » × « PDAC · 1L »
+  4. « zoldonrasib » × « NSCLC · 1L [KRAS G12D] »
+  5. « daraxonrasib » × « PDAC · 2L+ · EU »
+  6. « daraxonrasib » × « PDAC · 1L »
+  7. « daraxonrasib » × « PDAC · adjuvant »
+  8. « daraxonrasib » × « NSCLC · 2L+ [RAS mutant] »
+
+ Inventaire (chaque élément et sa décision) :
+  • [RAS(ON) Inhibitors] zoldonrasib × CRC · 1L [KRAS G12D] — en_developpement, partenariat, stade « Phase 3 » — autres noms RMC-9805
+     décision : ligne_propre — en développement avancé (Phase 3)
+     « we are initiating zoldonrasib in RASonate 312, a global, randomized Phase 3 registrational trialcomparing zoldonrasib in combination with cetuximab and FOLFOX/FOLFIRI in patients with previously untreated RAS G12D colorectal cancer against standard of care » — comptes_intermediaires https://www.sec.gov/Archives/edgar/data/1628171/000119312526447253/rvmd-20260930.htm
+     « (i) zoldonrasib in combination with pumitamig in patients with colorectal cancer (CRC) » — comptes_intermediaires https://www.sec.gov/Archives/edgar/data/1628171/000119312526447253/rvmd-20260930.htm
+  • [RAS(ON) Inhibitors] zoldonrasib × NSCLC · 2L+ [KRAS G12D] — en_developpement, interne — autres noms RMC-9805
+     décision : plateforme — en_developpement, stade non dit
+     « In December 2025, zoldonrasib received Breakthrough Therapy Designation from the FDA for the treatment of adult patients with KRAS G12D-mutated locally advanced or metastatic non-small cell lung cancer (NSCLC) who have been previously treated with anti-PD-1/PD-L1 therapy and platinum-based chemother » — derniers_comptes_annuels https://www.sec.gov/Archives/edgar/data/1628171/000119312526071563/rvmd-20251231.htm
+  • [RAS(ON) Inhibitors] zoldonrasib × PDAC · 1L — en_developpement, interne, stade « Phase 3 » — autres noms RMC-9805
+     décision : ligne_propre — en développement avancé (Phase 3)
+     « RASolute 305: comparing zoldonrasib in combination with the investigator's choice of either gemcitabine nab-paclitaxel or modified FOLFIRINOX against the investigator's choice of the chemotherapies in patients with 1L metastatic PDAC in a placebo-controlled study » — derniers_comptes_annuels https://www.sec.gov/Archives/edgar/data/1628171/000119312526071563/rvmd-20251231.htm
+  • [RAS(ON) Inhibitors] zoldonrasib × NSCLC · 1L [KRAS G12D] — en_developpement, interne, stade « Phase 3 » — autres noms RMC-9805
+     décision : ligne_propre — en développement avancé (Phase 3)
+     « We also currently expect to initiate RASolve 308, a global, randomized placebo-controlled Phase 3 registrational trial evaluating zoldonrasib in combination with standard of care in patients with 1L metastatic RAS G12D NSCLC in the first half of 2026 » — derniers_comptes_annuels https://www.sec.gov/Archives/edgar/data/1628171/000119312526071563/rvmd-20251231.htm
+  • [RAS(ON) Inhibitors] elironrasib × NSCLC · 2L+ [KRAS G12C] — en_developpement, interne — autres noms RMC-6291
+     décision : plateforme — en_developpement, stade non dit
+     « In July 2025, elironrasib received Breakthrough Therapy Designation from the FDA for the treatment of adult patients with KRAS G12C-mutated locally advanced or metastatic NSCLC who have received prior chemotherapy and immunotherapy but have not been previously treated with a KRAS G12C inhibitor. » — derniers_comptes_annuels https://www.sec.gov/Archives/edgar/data/1628171/000119312526071563/rvmd-20251231.htm
+     « (ii) elironrasib in combination with pumitamig in patients with NSCLC » — comptes_intermediaires https://www.sec.gov/Archives/edgar/data/1628171/000119312526447253/rvmd-20260930.htm
+  • [RAS(ON) Inhibitors] RMC-5127 × (marché non écrit) — en_developpement, interne, stade « first-in-human »
+     décision : plateforme — en_developpement, stade first-in-human
+     « The company continues enrollment in the ongoing first-in-human trial evaluating RMC-5127, its oral RAS(ON) G12V-selective, noncovalent inhibitor, and is nearing selection of a candidate recommended Phase 2 dose. » — annonces_importantes https://www.sec.gov/Archives/edgar/data/1628171/000119312526447193/0001193125-26-447193.txt
+  • [RAS(ON) Inhibitors] RM-055 × (marché non écrit) — en_developpement, interne, stade « premier essai chez l'homme à initier »
+     décision : plateforme — en_developpement, stade premier essai chez l'homme à initier
+     « The company remains on track to initiate a first-in-human clinical trial evaluating RM-055, a representative of its novel class of mutant-targeted catalytic RAS(ON) inhibitors, in the fourth quarter of 2026. » — annonces_importantes https://www.sec.gov/Archives/edgar/data/1628171/000119312526447193/0001193125-26-447193.txt
+  • [RAS(ON) Inhibitors] RMC-0708 × (marché non écrit) — en_developpement, interne, stade « préclinique »
+     décision : plateforme — en_developpement, stade préclinique
+     « We also have other preclinical-stage RAS(ON) Inhibitor clinical development opportunities, including the RAS(ON) mutant-selective inhibitors RMC-0708 (Q61H) and RMC-8839 (G13C) and additional novel targeted approaches for patients with RAS-addicted cancers. » — comptes_intermediaires https://www.sec.gov/Archives/edgar/data/1628171/000119312526447253/rvmd-20260930.htm
+  • [RAS(ON) Inhibitors] RMC-8839 × (marché non écrit) — en_developpement, interne, stade « préclinique »
+     décision : plateforme — en_developpement, stade préclinique
+     « RMC-8839 is designed as an oral RAS(ON) G13C-selective tri-complex inhibitor. » — comptes_intermediaires https://www.sec.gov/Archives/edgar/data/1628171/000119312526447253/rvmd-20260930.htm
+  • [RAS(ON) Inhibitors] tri-complex technology platform × (marché non écrit) — plateforme, interne — autres noms RAS(ON) tri-complex inhibitor platform
+     décision : plateforme — plateforme, stade non dit
+     « Our RAS(ON) Inhibitors are based on our proprietary tri-complex technology platform, which enables a highly differentiated approach to inhibiting the active, GTP-bound form of RAS, which we refer to as RAS(ON). » — derniers_comptes_annuels https://www.sec.gov/Archives/edgar/data/1628171/000119312526071563/rvmd-20251231.htm
+  • [RAS(ON) Inhibitors] daraxonrasib × PDAC · 2L+ · EU — vendu, interne, stade « CHMP positive opinion, European Commission decision pending » — autres noms RASONQUE, RMC-6236
+     décision : ligne_propre — vendu
+     « the Committee for Medicinal Products for Human Use (CHMP) of the European Medicines Agency adopted a positive opinion recommending approval of daraxonrasib as a monotherapy indicated for the treatment of adult patients with metastatic pancreatic adenocarcinoma who have received at least one prior sy » — annonces_importantes https://www.sec.gov/Archives/edgar/data/1628171/000119312526447193/0001193125-26-447193.txt
+     « RASONQUE (daraxonrasib) is an oral, RAS(ON) multi-selective, noncovalent, tri-complex inhibitor, approved by the U.S. FDA for the treatment of adult patients with metastatic pancreatic adenocarcinoma (PDAC) who have received at least one prior systemic therapy or who are not candidates for multiagen » — annonces_importantes https://www.sec.gov/Archives/edgar/data/1628171/000119312526447193/0001193125-26-447193.txt
+     « the Committee for Medicinal Products for Human Use (CHMP) of the European Medicines Agency adopted a positive opinion recommending approval of daraxonrasib as a monotherapy indicated for the treatment of adult patients with metastatic pancreatic adenocarcinoma who have received at least one prior sy » — annonces_importantes https://www.sec.gov/Archives/edgar/data/1628171/000119312526447193/0001193125-26-447193.txt
+     « RASolute 302: comparing daraxonrasib against chemotherapy in patients with second line (2L) PDAC » — derniers_comptes_annuels https://www.sec.gov/Archives/edgar/data/1628171/000119312526071563/rvmd-20251231.htm
+  • [RAS(ON) Inhibitors] daraxonrasib × PDAC · 1L — en_developpement, interne, stade « Phase 3 » — autres noms RASONQUE, RMC-6236
+     décision : ligne_propre — en développement avancé (Phase 3)
+     « the FDA granted Breakthrough Therapy Designation (BTD) for the investigational combination of daraxonrasib with gemcitabine and nab-paclitaxel for the treatment of treatment-naïve metastatic pancreatic cancer » — annonces_importantes https://www.sec.gov/Archives/edgar/data/1628171/000119312526447193/0001193125-26-447193.txt
+     « BMS will sponsor and lead two study cohorts: (1) RASONQUE in combination with pumitamig in patients with first-line (1L) pancreatic ductal adenocarcinoma (PDAC) » — comptes_intermediaires https://www.sec.gov/Archives/edgar/data/1628171/000119312526447253/rvmd-20260930.htm
+     « RASolute 303: comparing daraxonrasib with and without chemotherapy against chemotherapy in patients with first line (1L) metastatic PDAC » — derniers_comptes_annuels https://www.sec.gov/Archives/edgar/data/1628171/000119312526071563/rvmd-20251231.htm
+  • [RAS(ON) Inhibitors] daraxonrasib × PDAC · adjuvant — en_developpement, interne, stade « Phase 3 » — autres noms RASONQUE, RMC-6236
+     décision : ligne_propre — en développement avancé (Phase 3)
+     « RASolute 304: evaluating daraxonrasib as an adjuvant therapy in patients with resectable PDAC » — derniers_comptes_annuels https://www.sec.gov/Archives/edgar/data/1628171/000119312526071563/rvmd-20251231.htm
+  • [RAS(ON) Inhibitors] daraxonrasib × NSCLC · 2L+ [RAS mutant] — en_developpement, interne, stade « Phase 3 » — autres noms RASONQUE, RMC-6236
+     décision : ligne_propre — en développement avancé (Phase 3)
+     « we are evaluating daraxonrasib in RASolve 301, a global, randomized Phase 3 registrational trial comparing daraxonrasib versus docetaxel in patients with locally advanced or metastatic RAS mutant NSCLC who have been treated with immunotherapy and platinum-containing chemotherapy » — derniers_comptes_annuels https://www.sec.gov/Archives/edgar/data/1628171/000119312526071563/rvmd-20251231.htm
+     « RASONQUE is being investigated through a global Phase 3 registrational program in patients with PDAC and metastatic RAS mutant non-small cell lung cancer. » — annonces_importantes https://www.sec.gov/Archives/edgar/data/1628171/000119312526447193/0001193125-26-447193.txt
+     « (2) RASONQUE in combination with pumitamig in patients with non-small cell lung cancer (NSCLC) » — comptes_intermediaires https://www.sec.gov/Archives/edgar/data/1628171/000119312526447253/rvmd-20260930.htm
+
+ Listes de l'émetteur :
+   [couvert] segment_publie : Product revenue, net (activites / us-gaap:ProductMember)
+   [couvert] liste_du_document : RASONQUE
+   [couvert] liste_du_document : daraxonrasib
+   [couvert] liste_du_document : zoldonrasib
+   [couvert] liste_du_document : RMC-9805
+   [couvert] liste_du_document : elironrasib
+   [couvert] liste_du_document : RMC-6291
+   [couvert] liste_du_document : RMC-5127
+   [couvert] liste_du_document : RMC-0708
+   [couvert] liste_du_document : RMC-8839
+ Débat : Le revenu de RASONQUE (daraxonrasib) en PDAC 2L+ est-il un produit unique ou faut-il distinguer le lancement américain (L5) de l'approbation européenne imminente (CHMP positif) et du Japon, dont le calendrier et le prix sont incertains ? — lignes [('daraxonrasib', 'pdac 2l eu')] — « Following potential European Commission approval, the timing of commercial availability will vary by country governed by the legal and regulatory frameworks within each country. »
+   gestes : 
+   après : RAS(ON) Inhibitors |   zoldonrasib × CRC · 1L [KRAS G12D] |   zoldonrasib × PDAC · 1L |   zoldonrasib × NSCLC · 1L [KRAS G12D] |   daraxonrasib × PDAC · 2L+ · EU |   daraxonrasib × PDAC · 1L |   daraxonrasib × PDAC · adjuvant |   daraxonrasib × NSCLC · 2L+ [RAS mutant]
+ Débat : Le programme zoldonrasib en CRC 1L (L2) est-il un actif propre à Revolution Medicines ou un revenu dépendant entièrement de BeOne, qui finance et conduit l'essai, avec un partage de valeur non précisé ? — lignes [('zoldonrasib', 'crc 1l')] — « Under the companies' existing collaboration agreement, BeOne Medicines is funding and conducting this global trial on our behalf. »
+   gestes : 
+   après : RAS(ON) Inhibitors |   zoldonrasib × CRC · 1L [KRAS G12D] |   zoldonrasib × PDAC · 1L |   zoldonrasib × NSCLC · 1L [KRAS G12D] |   daraxonrasib × PDAC · 2L+ · EU |   daraxonrasib × PDAC · 1L |   daraxonrasib × PDAC · adjuvant |   daraxonrasib × NSCLC · 2L+ [RAS mutant]
+ Débat : Les combinaisons de daraxonrasib avec pumitamig (BMS) en PDAC 1L et NSCLC, ainsi que zoldonrasib et elironrasib avec pumitamig, doivent-elles être modélisées comme des lignes de revenu distinctes ou rester dans l'inventaire en développement (L9, L10) sans visibilité sur le sponsor et le calendrier ? — lignes [('zoldonrasib', 'nsclc 2l'), ('elironrasib', 'nsclc 2l')] — « BMS will sponsor and lead two study cohorts: (1) RASONQUE in combination with pumitamig in patients with first-line (1L) pancreatic ductal adenocarcinoma (PDAC); and (2) RASONQUE in combination with p »
+   gestes : 
+   après : RAS(ON) Inhibitors |   zoldonrasib × CRC · 1L [KRAS G12D] |   zoldonrasib × PDAC · 1L |   zoldonrasib × NSCLC · 1L [KRAS G12D] |   daraxonrasib × PDAC · 2L+ · EU |   daraxonrasib × PDAC · 1L |   daraxonrasib × PDAC · adjuvant |   daraxonrasib × NSCLC · 2L+ [RAS mutant]
+ Écart entre les deux lectures : daraxonrasib × adult patients with metastatic pancreatic adenocarcinoma who have received at least one prior systemic therapy : lu par la lecture 2 seulement
+ Écart entre les deux lectures : daraxonrasib × first line 1l metastatic pdac : lu par la lecture 1 seulement
+ Écart entre les deux lectures : daraxonrasib × locally advanced or metastatic ras mutant nsclc who have been treated with immunotherapy and platinum containing chemotherapy : lu par la lecture 1 seulement
+ Écart entre les deux lectures : daraxonrasib × metastatic pancreatic adenocarcinoma who have received at least one prior systemic therapy : lu par la lecture 1 seulement
+ Écart entre les deux lectures : daraxonrasib × resectable pdac : lu par la lecture 1 seulement
+ Écart entre les deux lectures : daraxonrasib × second line 2l pdac : lu par la lecture 1 seulement
+ Journal : 1 métiers : 0 refus → 0
+ Journal : 2 métier manquant : 0 refus → 0
+ Journal : 3a découpage : 0 refus → 0
+ Journal : 3b inventaire 1 : 2 refus → 0
+ Journal : 3b inventaire 2 : 3 refus → 0
+ Journal : 3c classement : 0 refus → 0
+ Journal : 4 débats : 0 refus → 0
+ Journal : listes : 0 refus → 0
+
+ Relecture (lue) : 0 remarque(s)

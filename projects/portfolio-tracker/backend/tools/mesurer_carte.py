@@ -183,6 +183,15 @@ def imprimer_carte(rangee: CARTE.CarteRangee) -> None:
               + (f" ({x.axe} / {x.membre})" if x.axe else ""))
     for b in c.debats:
         print(f" Débat : {b.question} — lignes {list(b.lignes)} — « {b.piece.libelle[:200]} »")
+        print("   gestes : " + " ; ".join(f"{g.genre} {g.ligne}" + (f" → {g.vers}" if g.vers else "")
+                                         + (f" {list(g.noms)}" if g.noms else "") for g in b.arrivee))
+        try:
+            print("   après : " + " | ".join("  " * r.niveau + r.nom for r in c.arrivee(b.arrivee)))
+        except CARTE.GesteImpossible as exc:
+            print(f"   après : ne s'applique pas — {exc}")
+    for a in c.axes:
+        print(f" Axe de suivi : [{a.angle}] {a.nom} — paramètre : {a.parametre} — lignes {list(a.lignes)}\n"
+              f"   effet : {a.effet}\n   dernier point : « {a.piece.libelle[:200]} »")
     for x in c.ecarts:
         print(f" Écart entre les deux lectures : {x}")
     for x in c.journal:
