@@ -2,7 +2,7 @@
 id: reprise-cartes-provenance
 status: prompt-de-reprise
 created: 2026-08-19
-updated: 2026-12-15 (relecture G7 : axes de suivi, écran repliable, maquette du tableau) — historique des mises à jour : `git log` de ce fichier
+updated: 2026-12-18 (relecture G7 : axes de suivi, écran repliable, maquette du tableau) — historique des mises à jour : `git log` de ce fichier
 project: portfolio-tracker
 role: >
   Prompt de reprise du chantier V3. Ne porte que l'ÉTAT, le PROCHAIN PAS et les pointeurs. Récit →
@@ -54,9 +54,14 @@ soutenu » sur Cursor, X, SI infrastructure, Grok — trop littéral encore, à 
 neuf des **axes de suivi** (Chine, neoclouds : suivis et chiffrés pour informer les hypothèses des lignes, jamais
 dans le découpage ; souples, non exhaustifs) ; Hugging Face et débats RVMD jugés bons ; écran déployé (commit 0e6bd17 :
 sections repliables, débats lisibles, maquette du tableau de lignes au glisser-déposer, sans enregistrement).
-**Prochain pas** : arbitrages ouverts — forme des axes de suivi au contrat, « où » qui ne crée plus de ligne,
-point d'arrivée d'un débat (geste typé appliqué par le code ?), validation de la maquette — puis lot 4c (contrat)
-et lot 5.
+**Lot 4c livré le 2026-12-18** (arbitrages du jour : axes de suivi SANS plafond, arbitrés par l'utilisateur ; neoclouds
+→ ACIE ; partage de valeur = débat qui peut donner un axe) : contrat 2.1.0, référentiel 2.2.1 — la zone n'est plus
+l'identité d'une ligne ; débats avec point d'arrivée en gestes appliqués par le code (avant / après à l'écran ; geste
+sans effet refusé) ; étape « axes de suivi » ; validation des axes. Relevés NVDA 585, RVMD 583, SpaceX 584
+(`mesures/2026-12-18-lot4c/`). Détail et constats : `M6-carte-sources-profit.md` « Arbitrages du 2026-12-18 ».
+**Prochain pas** : votre lecture des trois cartes à l'écran ; arbitrages ouverts — (1) trop d'axes, dont des moteurs
+d'une seule ligne : resserrer la consigne ou laisser à votre arbitrage ; (2) ajouter le geste « suivre en axe »
+comme point d'arrivée d'un débat ; (3) validation de la maquette du tableau — puis lot 5.
 
 **Ensuite, lot 5 de M6 (arbitré le 2026-12-13)** : relecture conversationnelle de la carte (glisser-déposer + chat ;
 le chat propose, un geste typé confirmé modifie la carte ; journal des corrections = mesure de l'autonomie) —

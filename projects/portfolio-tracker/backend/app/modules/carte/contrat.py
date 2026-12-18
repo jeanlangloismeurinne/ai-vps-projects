@@ -369,6 +369,18 @@ class Carte:
                 p = ou(cible.cle, quoi)
                 d = cible.niveau + 1 - bloc[0].niveau
                 rangs[fin(p):fin(p)] = [Rangee(x.cle, x.nom, x.niveau + d) for x in bloc]
+
+        def parents(t: Sequence[Rangee]) -> list[tuple[str, int, str]]:   # chaque ligne, son niveau, sa parente
+            pile: list[Rangee] = []
+            out = []
+            for r in t:
+                pile = [x for x in pile if x.niveau < r.niveau]
+                out.append((r.nom, r.niveau, pile[-1].nom if pile else ""))
+                pile.append(r)
+            return sorted(out)
+        if parents(rangs) == parents(self.arbre()):
+            raise GesteImpossible("les gestes ne changent rien aux lignes (même nom, même niveau, même parente) : "
+                                  "décrivez le changement que le débat propose")
         return tuple(rangs)
 
     def cles(self) -> frozenset[tuple[str, str]]:

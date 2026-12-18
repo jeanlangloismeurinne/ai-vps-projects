@@ -460,7 +460,9 @@ for libelle, gestes in (
         ("scinder en une seule ligne", (C.Geste(C.SCINDER, k["Instruments"], noms=("Seul",)),)),
         ("créer une ligne qui en est déjà une", (C.Geste(C.CREER, next((v for n_, v in k.items() if n_.startswith("Fictimab")), ABSENT),
                                                           vers=k["Instruments"]),)),
-        ("un genre inconnu", (C.Geste("supprimer", k["Instruments"]),))):
+        ("un genre inconnu", (C.Geste("supprimer", k["Research Institutes"]),)),
+        ("un geste sans effet (déplacée sous sa parente)", (C.Geste(C.DEPLACER, k["Research Institutes"],
+                                                                     vers=k["Instruments"]),))):
     r_ = apres(*gestes)
     check(isinstance(r_, str) and r_.startswith("refusé"), f"[A] geste impossible refusé et nommé : {libelle}", str(r_))
 c_ap, _, _ = relever(Simule(debats=[{**DEBATS[0], "arrivee": [{"geste": "fondre", "ligne": "métier « Instruments »",

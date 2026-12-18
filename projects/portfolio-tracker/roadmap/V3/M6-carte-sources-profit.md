@@ -369,4 +369,17 @@ La charte dit qu'un module qui produit du sens est relu par un humain tant que s
 - **NVDA** : les neoclouds informent **ACIE** (« AI Clouds, Industrial, and Enterprise »), pas Hyperscale.
 - Découpages NVDA et RVMD proposés le 2026-12-15 : acceptés.
 
+- **Livré le 2026-12-18** (commits 79b2030, 00b7f22 et suivant) : contrat 2.1.0, référentiel 2.2.1. `check_carte`
+  152/0, `negatif_carte` 142/142, `negatif_carte_dossier` 85/85, suite 8150 (seul rouge : `check_signature_modele_persist`,
+  données RVMD de la valorisation, déjà rouge le 2026-12-13). Le code refuse aussi un point d'arrivée qui ne change
+  rien aux lignes (même nom, même niveau, même parente). Relevés (`mesures/2026-12-18-lot4c/`, ≈ 0,05 $ en tout) :
+  NVDA 585, RVMD 583 (par la tâche de fond), SpaceX 584. **Constats** : la zone ne fait plus de ligne (RVMD
+  « daraxonrasib × PDAC 2L+ » unique ; Europe et Japon en axes ; NVDA « Hopper » porte « China » en paramètre) ;
+  les points d'arrivée s'appliquent (Hugging Face fondue dans Data Center ; ACIE scindée ; Cursor fondu dans SI).
+  Sans plafond, le modèle propose beaucoup d'axes (NVDA 8, SpaceX 12, RVMD 7) dont une partie sont des **moteurs
+  d'une seule ligne** (annonceurs de X, abonnés Grok, OEM des PC RTX) ou l'**issue d'un accord** malgré la consigne
+  (clôture du spectre 800 MHz) ; les neoclouds informent encore Hyperscale ET ACIE (à corriger à la validation).
+  Le vocabulaire des gestes ne sait pas dire « ce débat se suit en axe » (BeOne : le modèle a proposé un geste sans
+  effet, désormais refusé).
+
 6. **Acceptation** puis suppression de l'inventaire de l'ancien code.
