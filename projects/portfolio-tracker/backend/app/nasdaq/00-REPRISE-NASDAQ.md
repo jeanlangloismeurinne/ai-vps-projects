@@ -35,8 +35,8 @@ But : un chemin de pensée du nom d'une entreprise à « acheter / attendre / re
   signal de vente » si ((1+supposée)/(1+livrée))^10 > 2,5. Refusée si le mois courant est dégradé (bénéfices en
   recul), à la différence de la mesure (Cisco, TXN, Qualcomm refusés aujourd'hui). Question ③ de la fiche.
   Check 61 ok, 48 mutations.
-- **Phase 3 — LIVRÉE le 2026-12-19** (backend déployé, commit ccd9697 ; frontend commité, PAS déployé, voir « Reste à
-  faire ») : alerte « bénéfices en recul ». Arbitrages du 2026-12-19 après mesure (`p3/p3.py`, 78 titres 2012-2026) :
+- **Phase 3 — LIVRÉE le 2026-12-19** (backend et frontend déployés, commit ccd9697 ; le badge est parti avec le build
+  du frontend du lot 5a de M6, vérifié en conteneur le 2026-12-19) : alerte « bénéfices en recul ». Arbitrages du 2026-12-19 après mesure (`p3/p3.py`, 78 titres 2012-2026) :
   définition RAPIDE (bénéfice 12 mois réel < 0,9 × son plus haut des 12 mois : −19 % de recul médian à l'alerte contre
   −35 % pour l'état de ①, 7 % d'épisodes ≤ 2 mois contre 24 %, voit META 2022) ; Slack pour la liste suivie, badge
   partout (carte, fiche). Mesuré : ni l'une ni l'autre ne prédit le cours → « relire la thèse », pas une vente (l'utilisateur
@@ -85,10 +85,6 @@ But : un chemin de pensée du nom d'une entreprise à « acheter / attendre / re
 
 ## Reste à faire
 
-- **Frontend de la phase 3 à déployer** (badge de la carte, encadré en ①, ligne du schéma) : non déployé le 2026-12-19
-  parce qu'un build du frontend depuis `main` aurait aussi mis en ligne l'écran du lot 5a de M6 (autre session, en
-  attente de son propre déploiement). `compose-deploy.sh portfolio-frontend --rebuild-only` quand ce lot est déployé
-  ou avec l'accord de l'utilisateur.
 - Le parcours de décision (phases 0-3) est terminé ; aucune phase suivante n'est inscrite.
 
 - Bénéfice publié ou ajusté : arbitré le 2026-11-23, PUBLIÉ ; le retraitement (plus-values sur participations
