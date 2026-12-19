@@ -1,0 +1,224 @@
+{
+  "version": "1.0.0",
+  "_role": "Référentiel du classeur (M7) : ce que le fonds décide, jamais écrit dans le code. Dossier : roadmap/V3/M7-modele-entreprise.md (arbitrages du 2026-12-19).",
+  "horizon": {
+    "_role": "Dix ans en deux étages : détaillé ligne par ligne, puis convergence vers un état normatif ; au-delà, la valeur terminale (M10).",
+    "annees_detaillees": 5,
+    "annees_de_convergence": 5
+  },
+  "colonnes_publiees": {
+    "_role": "Le dernier exercice déclaré, puis chaque trimestre publié depuis (différence de deux cumuls publiés) ; un cumul qui ne se décompose pas reste une colonne telle que publiée.",
+    "jours_d_un_trimestre": [
+      80,
+      100
+    ]
+  },
+  "variable_de_base": "chiffre_affaires_de_la_ligne",
+  "variables": {
+    "chiffre_affaires_de_la_ligne": {
+      "libelle": "chiffre d'affaires de la ligne",
+      "unite": "$",
+      "periode": "exercice",
+      "definition": "Ce que la ligne vend sur la période : publié quand la société le publie à cette maille, sinon part à estimer sous le total publié qui la contient."
+    },
+    "taille_du_marche": {
+      "libelle": "taille du marché",
+      "unite": "$",
+      "periode": "exercice",
+      "definition": "Dépense annuelle des clients que l'offre de la ligne peut servir telle qu'elle existe, à la période dite ; un marché d'extension (offre non encore vendue) est une autre ligne, jamais un plafond de celle-ci."
+    },
+    "croissance_du_marche": {
+      "libelle": "croissance du marché",
+      "unite": "%/an",
+      "periode": "exercice",
+      "definition": "Taux de croissance annuel du marché tel que défini par la taille du marché."
+    },
+    "part_de_marche": {
+      "libelle": "part prise",
+      "unite": "%",
+      "periode": "exercice",
+      "definition": "Chiffre d'affaires de la ligne rapporté à la taille du marché, à la même période ; calculée, jamais déclarée, jamais mesurée sur des revenus futurs."
+    },
+    "annee_de_lancement": {
+      "libelle": "année de lancement",
+      "unite": "année",
+      "periode": "sans_periode",
+      "definition": "Exercice auquel la ligne est (ou serait) lancée commercialement, publié par la société ou estimé et sourcé."
+    },
+    "probabilite_de_succes": {
+      "libelle": "probabilité de succès",
+      "unite": "(0-1)",
+      "periode": "sans_periode",
+      "definition": "Probabilité que le produit atteigne son prochain jalon décisif (autorisation, lancement), ancrée sur une classe de référence sourcée."
+    },
+    "ventes_au_pic": {
+      "libelle": "ventes au pic",
+      "unite": "$",
+      "periode": "sans_periode",
+      "definition": "Chiffre d'affaires annuel maximal attendu de la ligne une fois son potentiel atteint, avant le déclin lié à la concurrence ou à la fin d'exclusivité."
+    },
+    "annee_du_pic": {
+      "libelle": "année du pic",
+      "unite": "année",
+      "periode": "sans_periode",
+      "definition": "Exercice où la ligne atteint ses ventes au pic."
+    },
+    "fin_d_exclusivite": {
+      "libelle": "fin d'exclusivité",
+      "unite": "année",
+      "periode": "sans_periode",
+      "definition": "Exercice où la ligne perd sa protection contre la concurrence directe (brevet, exclusivité réglementaire) ; la projection de la ligne va jusque-là."
+    },
+    "probabilite_de_conclusion": {
+      "libelle": "probabilité de conclusion",
+      "unite": "(0-1)",
+      "periode": "sans_periode",
+      "definition": "Probabilité que l'accord signé (acquisition, licence) soit conclu, d'après ses conditions publiées."
+    },
+    "depense_de_developpement": {
+      "libelle": "dépense de développement",
+      "unite": "$",
+      "periode": "exercice",
+      "definition": "Ce que le compte de résultat de l'exercice supporte pour la ligne (programmes précoces, plateforme)."
+    },
+    "croissance_de_long_terme": {
+      "libelle": "croissance à l'horizon",
+      "unite": "%/an",
+      "periode": "sans_periode",
+      "definition": "Taux de croissance de la ligne à la dernière année de convergence, vers lequel sa croissance converge à partir de la fin de l'étage détaillé."
+    },
+    "part_du_chiffre_affaires": {
+      "libelle": "part du chiffre d'affaires",
+      "unite": "%",
+      "periode": "exercice",
+      "definition": "Une ligne de coûts rapportée au chiffre d'affaires de la société sur la même période."
+    },
+    "part_normative": {
+      "libelle": "part à l'horizon",
+      "unite": "%",
+      "periode": "sans_periode",
+      "definition": "Part du chiffre d'affaires vers laquelle une ligne de coûts converge à la dernière année de convergence."
+    },
+    "montant_annuel": {
+      "libelle": "montant annuel",
+      "unite": "$",
+      "periode": "exercice",
+      "definition": "Le montant d'une ligne de coûts sur l'exercice, quand une part du chiffre d'affaires n'a pas de sens (société qui vend peu ou rien)."
+    }
+  },
+  "methodes": {
+    "_role": "Une méthode = ses moteurs (variables à remplir) et la formule qui les combine. M8 en propose une autre pour une ligne quand une donnée reste introuvable (arbitrage du 2026-12-19).",
+    "marche_et_part": {
+      "libelle": "marché × part prise",
+      "moteurs": [
+        "taille_du_marche",
+        "croissance_du_marche",
+        "part_de_marche"
+      ],
+      "formule": "chiffre d'affaires = taille du marché × part prise",
+      "convergence": [
+        "croissance_de_long_terme"
+      ]
+    },
+    "lancement_et_pic": {
+      "libelle": "lancement, montée vers le pic, fin d'exclusivité",
+      "moteurs": [
+        "annee_de_lancement",
+        "probabilite_de_succes",
+        "ventes_au_pic",
+        "annee_du_pic",
+        "fin_d_exclusivite"
+      ],
+      "formule": "chiffre d'affaires = probabilité de succès × montée de zéro (lancement) aux ventes au pic (année du pic), jusqu'à la fin d'exclusivité",
+      "convergence": []
+    },
+    "accord_a_conclure": {
+      "libelle": "accord à conclure",
+      "moteurs": [
+        "probabilite_de_conclusion",
+        "taille_du_marche",
+        "croissance_du_marche",
+        "part_de_marche"
+      ],
+      "formule": "chiffre d'affaires = probabilité de conclusion × taille du marché × part prise, à partir de la conclusion",
+      "convergence": [
+        "croissance_de_long_terme"
+      ]
+    },
+    "depense_de_plateforme": {
+      "libelle": "dépense de la plateforme",
+      "moteurs": [
+        "depense_de_developpement"
+      ],
+      "formule": "aucun chiffre d'affaires ; une dépense par exercice (la valeur d'option relève de la valorisation)",
+      "convergence": []
+    },
+    "somme_des_sous_lignes": {
+      "libelle": "somme de ses sous-lignes",
+      "moteurs": [],
+      "formule": "chiffre d'affaires = somme des sous-lignes",
+      "convergence": []
+    }
+  },
+  "methode_de_depart": {
+    "_role": "La méthode de départ d'une ligne selon son statut dans la carte ; un kit de spécialité la remplace statut par statut. Sans kit : le gabarit générique.",
+    "generique": {
+      "vendu": "marche_et_part",
+      "en_construction": "accord_a_conclure",
+      "candidat": "marche_et_part",
+      "en_developpement": "lancement_et_pic",
+      "accord_non_conclu": "accord_a_conclure",
+      "plateforme": "depense_de_plateforme"
+    },
+    "kits": {}
+  },
+  "statuts_qui_vendent": [
+    "vendu"
+  ],
+  "couts": {
+    "_role": "Les coûts vivent au niveau de la société (arbitrage du 2026-12-19), lignes des comptes de M4. Méthode de départ : part du chiffre d'affaires, sauf au-delà de `part_au_plus` au dernier exercice (une société qui vend peu ou rien) : montant annuel.",
+    "denominateur": "chiffre_affaires",
+    "exercices_d_historique": 3,
+    "lignes": [
+      {
+        "id": "cout_des_ventes",
+        "libelle": "coût des ventes"
+      },
+      {
+        "id": "recherche_developpement",
+        "libelle": "recherche et développement"
+      },
+      {
+        "id": "frais_commerciaux_administratifs",
+        "libelle": "frais commerciaux et administratifs"
+      },
+      {
+        "id": "investissements_corporels",
+        "libelle": "investissements corporels"
+      }
+    ],
+    "part_au_plus": 1.0
+  },
+  "methodes_des_couts": {
+    "part_du_chiffre_affaires": {
+      "libelle": "part du chiffre d'affaires",
+      "moteurs": [
+        "part_du_chiffre_affaires"
+      ],
+      "formule": "part × chiffre d'affaires",
+      "convergence": [
+        "part_normative"
+      ]
+    },
+    "montant_annuel": {
+      "libelle": "montant annuel",
+      "moteurs": [
+        "montant_annuel"
+      ],
+      "formule": "montant par exercice",
+      "convergence": [
+        "croissance_de_long_terme"
+      ]
+    }
+  }
+}

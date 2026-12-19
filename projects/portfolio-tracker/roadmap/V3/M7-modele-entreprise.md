@@ -1,6 +1,6 @@
 ---
 id: m7-modele-entreprise
-status: OUVERT le 2026-12-19 — tri, mesure gratuite et acceptation écrits AVANT la construction ; questions §4 tranchées le même jour (1, 3, 4 validées ; 2 corrigée : méthode ligne à ligne, changée par M8 faute de données, trois valeurs)
+status: OUVERT le 2026-12-19 — lot 1 construit le même jour ; tri, mesure gratuite et acceptation écrits AVANT la construction ; questions §4 tranchées le même jour (1, 3, 4 validées ; 2 corrigée : méthode ligne à ligne, changée par M8 faute de données, trois valeurs)
 created: 2026-12-19
 project: portfolio-tracker
 role: >
@@ -188,6 +188,24 @@ statut ; une méthode est un objet de la ligne, qu'un geste typé change avec mo
    retouche du référentiel de M6).
 
 ## 5. Construction, lot par lot (proposé, ajusté après les réponses)
+
+**Lot 1 CONSTRUIT le 2026-12-19** (contrat 1.0.0, référentiel 1.0.0 ; détail : `app/modules/classeur/ARCHITECTURE.md`) —
+pur, sans dépense, pas encore branché au dossier. `check_classeur` 56/0 (société fictive + NVDA, RVMD, SpaceX copiés de
+la base), `negatif_classeur.sh` 31/31 ; suite 8393 (seul rouge connu). Carte (M6) : une fonction pure de plus,
+`membre_du_nom` (règle de noms, sigle compris), sans changement de l'objet. Lu en texte sur les vrais dossiers
+(`tools/montrer_classeur.py`) :
+- **NVDA** : exercice 2026 en « reste à répartir » (215,9 Md$, ancien découpage) avec le pont Compute & Networking
+  193,5 / Graphics 22,5 ; trimestres 1 et 2 de l'exercice 2027 bouclés (81,6 et 96,2 Md$ ; le 2ᵉ par différence de
+  cumuls) ; Hyperscale et ACIE publiés (ACIE relié par son sigle) ; six sous-marchés d'Edge à estimer sous Edge ;
+  Hugging Face à zéro ; coûts en part (coût des ventes 28,9 %, R&D 8,6 %).
+- **RVMD** : exercice 2025 à zéro, neuf mois 2026 bouclés (197,6 M$) portés seuls par daraxonrasib × PDAC 2L+ ; cinq
+  lignes en développement et une ligne de plateformes à zéro ; coûts en **montant annuel** (R&D 987 M$ en 2025 : une
+  part du chiffre d'affaires n'a pas de sens), la R&D deuxième de la commande de M8.
+- **SpaceX** : « pas de base », le manque de M4 nommé (comptes publiés en texte à ressaisir).
+Constats ouverts : une ligne qui ne vend pas encore n'a pas de poids dans la commande tant que ses ventes au pic sont
+vides (RVMD : ses lignes en Phase 3 passent après les coûts) — à revoir avec M8 ; l'angle « coût » des axes de suivi
+reste à donner à M6.
+
 
 1. **Contrat et cœur** (pur) : `Classeur`, lignes depuis la carte retenue, période de base, cases de base et
    raccords (H3-H6), gabarits de moteurs au référentiel (H7), cas fictif (H2), `check_classeur` + négatif.

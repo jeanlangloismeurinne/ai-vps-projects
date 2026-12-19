@@ -1,0 +1,559 @@
+"""Cœur du classeur (M7) : pur, sans base, sans réseau, sans modèle. Seul `contrat.py` est lu du dehors.
+
+Ce que le fonds décide (horizon, méthodes de départ par statut, kits, lignes de coûts) est au référentiel
+(`referentiel.json`) ; le code ne nomme ni ligne des comptes, ni secteur, ni société.
+"""
+from __future__ import annotations
+
+import copy
+import hashlib
+import json
+import re
+from datetime import date, timedelta
+from functools import lru_cache
+from pathlib import Path
+from typing import Any, Mapping, Sequence
+
+from app.modules.carte import contrat as m6
+from app.modules.comptes import contrat as m4
+
+from . import contrat as C
+
+_REF = Path(__file__).with_name("referentiel.json")
+_CUMUL = re.compile(r"^cumul du (\d{4}-\d{2}-\d{2}) au (\d{4}-\d{2}-\d{2})$")
+_EXERCICE = re.compile(r"^FY(\d{4}-\d{2}-\d{2})$")
+_TOTAL = ("", "")
+
+
+# ── Référentiel ─────────────────────────────────────────────────────────────────────────────────────
+
+def valider(r: Mapping[str, Any]) -> None:
+    def refus(m: str) -> None:
+        raise C.ReferentielInvalide(m)
+    for k in ("version", "horizon", "colonnes_publiees", "variable_de_base", "variables", "methodes",
+              "methode_de_depart", "statuts_qui_vendent", "couts"):
+        if k not in r:
+            refus(f"clé absente : {k}")
+    h = r["horizon"]
+    if int(h["annees_detaillees"]) < 1 or int(h["annees_de_convergence"]) < 0:
+        refus("horizon : au moins une année détaillée, aucune convergence négative")
+    bas, haut = r["colonnes_publiees"]["jours_d_un_trimestre"]
+    if not 0 < int(bas) < int(haut):
+        refus("jours d'un trimestre : bornes inversées")
+    variables = r["variables"]
+    if r["variable_de_base"] not in variables:
+        refus("variable de base absente du catalogue")
+    for mid, m in r["methodes"].items():
+        if mid.startswith("_"):
+            continue
+        for v in list(m["moteurs"]) + list(m.get("convergence", [])):
+            if v not in variables:
+                refus(f"méthode {mid} : variable inconnue {v}")
+    statuts = set(m6.STATUTS) | set(m6.STATUTS_METIER)
+    gen = r["methode_de_depart"]["generique"]
+    for s in statuts:
+        if s not in gen:
+            refus(f"méthode de départ générique absente pour le statut {s}")
+    for kit, table in [("generique", gen)] + list(r["methode_de_depart"]["kits"].items()):
+        for s, mid in table.items():
+            if s not in statuts:
+                refus(f"{kit} : statut inconnu {s}")
+            if mid not in r["methodes"] or mid.startswith("_"):
+                refus(f"{kit} : méthode inconnue {mid} (statut {s})")
+    if "somme_des_sous_lignes" not in r["methodes"]:
+        refus("méthode « somme des sous-lignes » absente")
+    for v in ("part_du_chiffre_affaires", "part_normative"):
+        if v not in variables:
+            refus(f"variable des coûts absente : {v}")
+    for s in r["statuts_qui_vendent"]:
+        if s not in statuts:
+            refus(f"statut qui vend inconnu : {s}")
+
+
+@lru_cache(maxsize=1)
+def _charge() -> dict[str, Any]:
+    r = json.loads(_REF.read_text(encoding="utf-8"))
+    valider(r)
+    return r
+
+
+def referentiel() -> dict[str, Any]:
+    return copy.deepcopy(_charge())
+
+
+# ── Petites fonctions ───────────────────────────────────────────────────────────────────────────────
+
+def _jour(t: str) -> date:
+    return date.fromisoformat(t)
+
+
+def _hache(objet: Any) -> str:
+    return hashlib.sha256(repr(objet).encode("utf-8")).hexdigest()[:16]
+
+
+def _cle_metier(nom: str) -> tuple[str, str]:
+    return m6.Metier(nom=nom, statut=m6.METIER_VENDU, origine="").cle()
+
+
+def methode(ref: Mapping[str, Any], mid: str, origine: str = "gabarit", motif: str = "") -> C.Methode:
+    m = ref["methodes"][mid]
+    return C.Methode(id=mid, libelle=str(m["libelle"]), moteurs=tuple(m["moteurs"]), formule=str(m["formule"]),
+                     convergence=tuple(m.get("convergence", ())), origine=origine, motif=motif)
+
+
+def methode_de_depart(ref: Mapping[str, Any], statut: str, specialite: str) -> C.Methode:
+    kit = ref["methode_de_depart"]["kits"].get(specialite or "", {})
+    if statut in kit:
+        return methode(ref, kit[statut], origine=f"kit:{specialite}")
+    return methode(ref, ref["methode_de_depart"]["generique"][statut])
+
+
+# ── Les colonnes publiées ───────────────────────────────────────────────────────────────────────────
+
+def _totaux(comptes: m4.Comptes) -> dict[str, tuple[float, tuple[Mapping[str, Any], ...]]]:
+    """Le chiffre d'affaires publié par période des comptes : exercices (cases) et cumuls (raccords de la
+    ventilation, niveau total)."""
+    out: dict[str, tuple[float, tuple[Mapping[str, Any], ...]]] = {}
+    for c in comptes.cases:
+        if c.ligne == "chiffre_affaires" and c.valeur is not None and _EXERCICE.match(c.periode):
+            out[c.periode] = (float(c.valeur), tuple(dict(o) for o in c.origines))
+    v = comptes.ventilation
+    for r in (v.raccords if v else ()):
+        if r.ligne == "chiffre_affaires" and r.niveau == "total" and r.total is not None and _CUMUL.match(r.periode):
+            out.setdefault(r.periode, (float(r.total), ({"periode": r.periode, "axe": r.axe,
+                                                          "raccord": "total des comptes"},)))
+    return out
+
+
+def colonnes_publiees(comptes: m4.Comptes | None, ref: Mapping[str, Any]) -> tuple[list[C.Colonne], list[str]]:
+    """Le dernier exercice déclaré, puis chaque trimestre publié depuis : un cumul de trois mois depuis l'ouverture
+    de l'exercice est un trimestre ; deux cumuls successifs donnent le trimestre qui les sépare (différence) ; un
+    cumul qui ne se décompose pas reste une colonne telle que publiée."""
+    signaux: list[str] = []
+    if comptes is None:
+        return [], ["aucun compte reconstitué"]
+    totaux = _totaux(comptes)
+    exercices = sorted(p for p in totaux if _EXERCICE.match(p))
+    if not exercices:
+        return [], ["aucun exercice publié avec un chiffre d'affaires dans les comptes"]
+    dernier = exercices[-1]
+    fin_ex = _jour(_EXERCICE.match(dernier).group(1))
+    debut_ex = (_jour(_EXERCICE.match(exercices[-2]).group(1)) + timedelta(days=1)) if len(exercices) > 1 \
+        else fin_ex - timedelta(days=364)
+    cols = [C.Colonne(id=dernier, genre=C.EXERCICE, debut=debut_ex.isoformat(), fin=fin_ex.isoformat(),
+                      libelle=f"exercice clos le {fin_ex.isoformat()}", periode_m4=dernier)]
+    bas, haut = (int(x) for x in ref["colonnes_publiees"]["jours_d_un_trimestre"])
+    cumuls = sorted(((m.group(1), m.group(2), p) for p in totaux if (m := _CUMUL.match(p))
+                     and _jour(m.group(1)) > fin_ex), key=lambda x: (x[0], x[1]))
+    precedent: dict[str, tuple[str, str]] = {}
+    for deb, fin, p in cumuls:
+        avant = precedent.get(deb)
+        if avant is None:
+            jours = (_jour(fin) - _jour(deb)).days + 1
+            genre = C.TRIMESTRE if bas <= jours <= haut else C.PERIODE
+            cols.append(C.Colonne(id=f"{deb}→{fin}", genre=genre, debut=deb, fin=fin,
+                                  libelle=("trimestre" if genre == C.TRIMESTRE else "période publiée")
+                                  + f" du {deb} au {fin}", periode_m4=p))
+        else:
+            d = (_jour(avant[0]) + timedelta(days=1)).isoformat()
+            jours = (_jour(fin) - _jour(d)).days + 1
+            genre = C.TRIMESTRE if bas <= jours <= haut else C.PERIODE
+            cols.append(C.Colonne(id=f"{d}→{fin}", genre=genre, debut=d, fin=fin,
+                                  libelle=("trimestre" if genre == C.TRIMESTRE else "période")
+                                  + f" du {d} au {fin} (différence de deux cumuls publiés)",
+                                  periode_m4=f"{p} − {avant[1]}"))
+        precedent[deb] = (fin, p)
+    return cols, signaux
+
+
+def colonnes_projetees(base: C.Colonne, ref: Mapping[str, Any]) -> list[C.Colonne]:
+    h = ref["horizon"]
+    n_det, n_conv = int(h["annees_detaillees"]), int(h["annees_de_convergence"])
+    fin = _jour(base.fin)
+    out = []
+    for k in range(1, n_det + n_conv + 1):
+        f = fin.replace(year=fin.year + k) if not (fin.month == 2 and fin.day == 29) else date(fin.year + k, 2, 28)
+        out.append(C.Colonne(id=f"A{k}", genre=C.PROJECTION, debut="", fin=f.isoformat(),
+                             libelle=f"année {k} (exercice clos vers le {f.isoformat()})",
+                             etage=C.DETAILLE if k <= n_det else C.CONVERGENCE))
+    return out
+
+
+# ── Les lignes ──────────────────────────────────────────────────────────────────────────────────────
+
+def _lignes(carte: m6.Carte, gestes: Sequence[m6.Geste], ref: Mapping[str, Any], specialite: str
+            ) -> tuple[list[C.Ligne], list[tuple[str, str]], list[str]]:
+    signaux: list[str] = []
+    rangs, sorts = carte.rejouer(tuple(gestes))
+    for s in sorts:
+        if s.sort == m6.CONFLIT:
+            signaux.append(f"correction {s.rang} de la carte en conflit, non appliquée : {s.motif}")
+    metiers = {m.cle(): m for m in carte.metiers}
+    sous = {k: (m, sm) for m in carte.metiers for k, sm in zip(m.cles_sous_marches(), m.sous_marches)}
+    elements = {e.cle(): e for e in carte.elements}
+
+    def statut_de(cle: tuple[str, str], parent: C.Ligne | None) -> str:
+        base = (cle[0], cle[1].split("#")[0]) if "#" in cle[1] else cle
+        if base in metiers:
+            return metiers[base].statut
+        if base in sous:
+            return sous[base][0].statut
+        if base in elements:
+            return elements[base].statut
+        if parent is not None:
+            signaux.append(f"ligne « {cle} » : inconnue de la carte (créée par une correction), statut de sa "
+                           f"ligne parente « {parent.nom} »")
+            return parent.statut
+        signaux.append(f"ligne « {cle} » : inconnue de la carte, au premier niveau — statut « vendu » par défaut")
+        return m6.VENDU
+
+    lignes: list[C.Ligne] = []
+    pile: list[C.Ligne] = []
+    for r in rangs:
+        while pile and pile[-1].niveau >= r.niveau:
+            pile.pop()
+        parent = pile[-1] if pile else None
+        statut = statut_de(r.cle, parent)
+        membre = ""
+        if r.cle in metiers and len(metiers[r.cle].segments) == 1:
+            membre = metiers[r.cle].segments[0]
+        elif r.cle in metiers and len(metiers[r.cle].segments) > 1:
+            membre = "+".join(metiers[r.cle].segments)
+        rappels: tuple[str, ...] = ()
+        if r.cle in metiers:
+            rappels = tuple(e.nom for e in carte.elements if e.traitement == m6.DANS_SON_METIER
+                            and _cle_metier(e.metier) == r.cle)
+        ligne = C.Ligne(cle=r.cle, nom=r.nom, niveau=r.niveau, parent=parent.cle if parent else None,
+                        genre=C.REVENU, statut=statut, methodes=(methode_de_depart(ref, statut, specialite),),
+                        membre=membre, rappels=rappels)
+        lignes.append(ligne)
+        pile.append(ligne)
+    # Les plateformes : une ligne par métier qui en a (sans chiffre d'affaires, elles portent une dépense).
+    out: list[C.Ligne] = []
+    for i, x in enumerate(lignes):
+        out.append(x)
+        fin_bloc = i + 1 == len(lignes) or lignes[i + 1].niveau == 0
+        if not fin_bloc:
+            continue
+        tete = next(y for y in reversed(lignes[:i + 1]) if y.niveau == 0)
+        plateformes = tuple(e.nom + (f" × {e.marche}" if e.marche else "") for e in carte.elements
+                            if e.traitement == m6.EN_PLATEFORME and _cle_metier(e.metier) == tete.cle)
+        if plateformes:
+            out.append(C.Ligne(cle=(tete.cle[0], "#plateformes"), nom=f"programmes précoces et plateforme de "
+                               f"« {tete.nom} »", niveau=1, parent=tete.cle, genre=C.REVENU, statut=m6.PLATEFORME,
+                               methodes=(methode_de_depart(ref, m6.PLATEFORME, specialite),), rappels=plateformes))
+    # Une ligne qui a des sous-lignes est leur somme.
+    parents = {x.parent for x in out if x.parent is not None}
+    out = [C.Ligne(**{**x.__dict__, "methodes": (methode(ref, "somme_des_sous_lignes"),)}) if x.cle in parents
+           else x for x in out]
+    ecartes = [(e.nom + (f" × {e.marche}" if e.marche else ""), e.motif or e.traitement or "sans métier")
+               for e in carte.elements if e.traitement not in m6.TRAITEMENTS or e.traitement == m6.FONDU]
+    return out, ecartes, signaux
+
+
+# ── Les cases de base ───────────────────────────────────────────────────────────────────────────────
+
+class _Publie:
+    """Les montants publiés du chiffre d'affaires par (membre, période), et les enfants publiés d'un membre."""
+
+    def __init__(self, comptes: m4.Comptes | None):
+        self.val: dict[tuple[str, str], tuple[float, Mapping[str, Any]]] = {}
+        self.enfants: dict[str, list[tuple[str, str]]] = {}
+        self.axes: dict[str, str] = {}
+        v = comptes.ventilation if comptes is not None else None
+        for c in (v.cellules if v else ()):
+            if c.ligne != "chiffre_affaires" or c.origine not in ("publie", "passage"):
+                continue
+            self.val.setdefault((c.membre, c.periode), (float(c.valeur), {
+                "document": c.document, "depot": c.depot, "concept": c.concept, "periode": c.periode,
+                "membre": c.membre, "libelle": c.libelle, "origine": c.origine}))
+            self.axes.setdefault(c.membre, c.axe)
+            if c.parent and (c.membre, c.libelle) not in self.enfants.setdefault(c.parent, []):
+                self.enfants[c.parent].append((c.membre, c.libelle))
+
+    def montant(self, membre: str, col: C.Colonne) -> tuple[float, tuple[Mapping[str, Any], ...], str] | None:
+        """Le montant d'un membre (ou d'une somme de membres « a+b ») dans une colonne publiée."""
+        total, pieces = 0.0, []
+        origine = C.PUBLIE
+        for mb in membre.split("+"):
+            if " − " in col.periode_m4:
+                a, b = col.periode_m4.split(" − ")
+                x, y = self.val.get((mb, a)), self.val.get((mb, b))
+                if x is None or y is None:
+                    return None
+                total += x[0] - y[0]
+                pieces += [x[1], y[1]]
+                origine = C.DIFFERENCE_DE_CUMULS
+            else:
+                x = self.val.get((mb, col.periode_m4))
+                if x is None:
+                    return None
+                total += x[0]
+                pieces.append(x[1])
+        return total, tuple(pieces), origine
+
+    def pont(self, col: C.Colonne, axe_retenu: str) -> list[C.Pont]:
+        """Les autres découpages publiés dans la colonne (premier niveau), quand le retenu ne l'est pas."""
+        par_axe: dict[str, list[tuple[str, str, float]]] = {}
+        for (mb, per), (val, piece) in self.val.items():
+            if per != col.periode_m4 or self.axes.get(mb) == axe_retenu:
+                continue
+            if any(mb in [e for e, _ in xs] for p, xs in self.enfants.items() if p in self.axes):
+                continue
+            par_axe.setdefault(self.axes.get(mb, ""), []).append((mb, str(piece.get("libelle", mb)), val))
+        return [C.Pont(colonne=col.id, axe=a, montants=tuple(sorted(xs))) for a, xs in sorted(par_axe.items())]
+
+
+def relier(lignes: Sequence[C.Ligne], carte: m6.Carte, comptes: m4.Comptes | None) -> list[C.Ligne]:
+    """Inscrit sur chaque sous-marché le membre publié qui le porte : un enfant publié du membre de son métier, que
+    le nom du sous-marché désigne (règle de noms de la carte : même forme ou sigle) ; sinon rien."""
+    P = _Publie(comptes)
+    sous = {k: sm for m in carte.metiers for k, sm in zip(m.cles_sous_marches(), m.sous_marches)}
+    par_cle = {x.cle: x for x in lignes}
+    out = []
+    for x in lignes:
+        parent = par_cle.get(x.parent) if x.parent else None
+        if not x.membre and parent is not None and parent.membre and "+" not in parent.membre and x.cle in sous:
+            mb = m6.membre_du_nom(sous[x.cle].nom, P.enfants.get(parent.membre, []))
+            if mb:
+                x = C.Ligne(**{**x.__dict__, "membre": mb})
+        par_cle[x.cle] = x
+        out.append(x)
+    return out
+
+
+def _cases_de_base(lignes: Sequence[C.Ligne], carte: m6.Carte, cols: Sequence[C.Colonne], comptes: m4.Comptes,
+                   ref: Mapping[str, Any]) -> tuple[list[C.Case], list[C.Raccord], list[C.Contrainte],
+                                                    list[C.Pont], list[str]]:
+    var = str(ref["variable_de_base"])
+    vendent = set(ref["statuts_qui_vendent"])
+    P = _Publie(comptes)
+    totaux = _totaux(comptes)
+    enfants_de: dict[tuple[str, str] | None, list[C.Ligne]] = {}
+    for x in lignes:
+        enfants_de.setdefault(x.parent, []).append(x)
+    cases: list[C.Case] = []
+    raccords: list[C.Raccord] = []
+    contraintes: list[C.Contrainte] = []
+    ponts: list[C.Pont] = []
+    signaux: list[str] = []
+    axe_retenu = next((P.axes.get(x.membre.split("+")[0], "") for x in lignes if x.membre and x.niveau == 0), "")
+    membres = {x.cle: x.membre for x in lignes}
+
+    def poser(col: C.Colonne, parent: C.Ligne | None, valeur_parent: float | None) -> None:
+        enfants = enfants_de.get(parent.cle if parent else None, [])
+        connus: dict[tuple[str, str], float] = {}
+        inconnus: list[C.Ligne] = []
+        for x in enfants:
+            lu = P.montant(membres[x.cle], col) if membres[x.cle] else None
+            if lu is not None:
+                v, pieces, origine = lu
+                cases.append(C.Case(x.cle, var, col.id, origine, v, v, v, pieces,
+                                    "cumul publié − cumul publié précédent" if origine == C.DIFFERENCE_DE_CUMULS
+                                    else ""))
+                connus[x.cle] = v
+            elif x.statut not in vendent:
+                cases.append(C.Case(x.cle, var, col.id, C.PAS_ENCORE_VENDU, 0.0, 0.0, 0.0,
+                                    formule=f"zéro : statut « {x.statut} »"))
+                connus[x.cle] = 0.0
+            else:
+                inconnus.append(x)
+        somme = sum(connus.values())
+        reste = None if valeur_parent is None else valeur_parent - somme
+        if len(inconnus) == 1 and reste is not None:
+            x = inconnus[0]
+            cases.append(C.Case(x.cle, var, col.id, C.PAR_DIFFERENCE, reste, reste, reste,
+                                formule=("total publié" if parent is None else f"« {parent.nom} »")
+                                + " − lignes publiées ou à zéro : seule ligne qui vend"))
+            connus[x.cle] = reste
+            inconnus = []
+            reste = 0.0
+        for x in inconnus:
+            cases.append(C.Case(x.cle, var, col.id, C.PART_A_ESTIMER,
+                                formule="part non publiée : à estimer, sous la contrainte de la somme"))
+        if inconnus:
+            contraintes.append(C.Contrainte(colonne=col.id, parent=parent.cle if parent else None,
+                                            parts=tuple(x.cle for x in inconnus), montant=reste))
+        if parent is None:
+            total = valeur_parent
+            if total is None:
+                raccords.append(C.Raccord(col.id, None, somme, 0.0, C.PAS_DE_TOTAL))
+            elif inconnus:
+                raccords.append(C.Raccord(col.id, total, somme, total - somme, C.RESTE_A_REPARTIR,
+                                          f"{len(inconnus)} part(s) à estimer portent le reste"))
+            else:
+                ecart = total - sum(connus.values())
+                raccords.append(C.Raccord(col.id, total, sum(connus.values()), ecart,
+                                          C.BOUCLE if abs(ecart) < 0.5 else C.ECART,
+                                          "" if abs(ecart) < 0.5 else f"écart de {ecart:,.0f} entre la somme des "
+                                          "lignes publiées et le total publié"))
+        for x in enfants:
+            if x.cle in {y.parent for y in lignes}:
+                poser(col, x, connus.get(x.cle))
+
+    for col in cols:
+        if col.genre == C.EXERCICE or " − " not in col.periode_m4:
+            t = totaux.get(col.periode_m4)
+            total = t[0] if t else None
+        else:
+            a, b = col.periode_m4.split(" − ")
+            total = totaux[a][0] - totaux[b][0] if a in totaux and b in totaux else None
+        poser(col, None, total)
+        if axe_retenu and any(P.montant(membres[x.cle], col) is None for x in lignes
+                              if x.niveau == 0 and membres[x.cle]):
+            ponts += P.pont(col, axe_retenu)
+    return cases, raccords, contraintes, ponts, signaux
+
+
+# ── Les hypothèses à remplir ────────────────────────────────────────────────────────────────────────
+
+def _hypotheses(lignes: Sequence[C.Ligne], proj: Sequence[C.Colonne], ref: Mapping[str, Any]) -> list[C.Case]:
+    detail = [c.id for c in proj if c.etage == C.DETAILLE]
+    out: list[C.Case] = []
+    for x in lignes:
+        m = x.methode
+        for v in list(m.moteurs) + list(m.convergence):
+            per = ref["variables"][v]["periode"]
+            for col in (detail if per == "exercice" and v not in m.convergence else [""]):
+                out.append(C.Case(x.cle, v, col, C.VIDE))
+    return out
+
+
+def _couts(comptes: m4.Comptes, base: C.Colonne, proj: Sequence[C.Colonne], ref: Mapping[str, Any]
+           ) -> tuple[list[C.Ligne], list[C.Case], list[str]]:
+    """Les coûts au niveau de la société. Méthode de départ : la part du chiffre d'affaires ; mais quand la ligne
+    dépasse au dernier exercice le seuil du référentiel (une société qui vend peu ou rien), une part n'a pas de sens
+    et la méthode de départ est le montant annuel. L'historique suit la méthode retenue."""
+    k = ref["couts"]
+    den_id = str(k["denominateur"])
+    exercices = sorted({c.periode for c in comptes.cases if _EXERCICE.match(c.periode)})
+    exercices = [e for e in exercices if e <= base.periode_m4][-int(k["exercices_d_historique"]):]
+    detail = [c.id for c in proj if c.etage == C.DETAILLE]
+    lignes, cases, signaux = [], [], []
+
+    def lu(ligne: str, e: str) -> m4.Case | None:
+        c = comptes.case(ligne, e)
+        return c if c is not None and c.valeur is not None else None
+
+    for spec in k["lignes"]:
+        cle = ("#couts", spec["id"])
+        num, den = lu(spec["id"], base.periode_m4), lu(den_id, base.periode_m4)
+        en_part = num is not None and den is not None and den.valeur > 0 and \
+            abs(num.valeur) / den.valeur <= float(k["part_au_plus"])
+        mid = "part_du_chiffre_affaires" if en_part else "montant_annuel"
+        m = ref["methodes_des_couts"][mid]
+        motif = "" if en_part else (f"dernier exercice : au-delà de {float(k['part_au_plus']):.0%} du chiffre "
+                                    "d'affaires, ou chiffre d'affaires nul ou non relevé")
+        lignes.append(C.Ligne(cle=cle, nom=str(spec["libelle"]), niveau=0, parent=None, genre=C.COUT, statut="",
+                              methodes=(C.Methode(id=mid, libelle=str(m["libelle"]), moteurs=tuple(m["moteurs"]),
+                                                  formule=f"{spec['libelle']} : {m['formule']}",
+                                                  convergence=tuple(m["convergence"]), motif=motif),)))
+        var = m["moteurs"][0]
+        for e in exercices:
+            n, d = lu(spec["id"], e), lu(den_id, e)
+            if n is None or (en_part and (d is None or not d.valeur)):
+                cases.append(C.Case(cle, var, e, C.VIDE, formule="non calculable : ligne ou chiffre d'affaires non "
+                                                                  "relevé dans les comptes"))
+                signaux.append(f"coût « {spec['libelle']} » {e} : non relevé dans les comptes")
+                continue
+            r = abs(float(n.valeur)) / float(d.valeur) if en_part else abs(float(n.valeur))
+            pieces = tuple(dict(o) for o in n.origines) + (tuple(dict(o) for o in d.origines) if en_part else ())
+            cases.append(C.Case(cle, var, e, C.CALCULE, r, r, r, pieces,
+                                formule=f"{spec['id']} / {den_id} (comptes)" if en_part
+                                else f"{spec['id']} (comptes, valeur absolue)"))
+        cases += [C.Case(cle, var, c, C.VIDE) for c in detail]
+        cases += [C.Case(cle, v, "", C.VIDE) for v in m["convergence"]]
+    return lignes, cases, signaux
+
+
+def _commande(lignes: Sequence[C.Ligne], cases: Sequence[C.Case], cols: Sequence[C.Colonne], carte: m6.Carte,
+              ref: Mapping[str, Any], raccords: Sequence[C.Raccord]) -> list[C.Commande]:
+    """Les hypothèses à remplir par M8, triées par poids. Une ligne de revenu pèse sa part du chiffre d'affaires de la
+    dernière colonne publiée (une part à estimer : celle de son parent, « au plus ») ; une ligne qui ne vend pas
+    encore n'a pas de poids tant que ses ventes au pic sont vides. Une ligne de coûts pèse son montant du dernier
+    exercice rapporté au plus grand du chiffre d'affaires et du total des coûts."""
+    var_base = str(ref["variable_de_base"])
+    derniere = cols[-1].id if cols else ""
+    par_cle = {x.cle: x for x in lignes}
+    base = {c.ligne: c for c in cases if c.colonne == derniere and c.variable == var_base}
+    total = next((r.total for r in raccords if r.colonne == derniere and r.total), 0.0)
+    ca_ex = next((r.total for r in raccords if cols and r.colonne == cols[0].id and r.total is not None), 0.0)
+    montants: dict[tuple[str, str], float] = {}
+    for c in cases:
+        if cols and c.colonne == cols[0].id and c.origine == C.CALCULE and par_cle[c.ligne].genre == C.COUT:
+            montants[c.ligne] = c.central * ca_ex if c.variable == "part_du_chiffre_affaires" else c.central
+    echelle = max(ca_ex, sum(montants.values()))
+
+    def poids(cle: tuple[str, str]) -> tuple[float | None, bool]:
+        x = par_cle.get(cle)
+        if x is None:
+            return None, False
+        if x.genre == C.COUT:
+            return (montants[cle] / echelle, False) if cle in montants and echelle else (None, False)
+        c = base.get(cle)
+        if c is not None and c.origine == C.PAS_ENCORE_VENDU:
+            return None, False
+        if c is not None and c.central is not None and total:
+            return c.central / total, False
+        if c is not None and c.origine == C.PART_A_ESTIMER and x.parent is not None:
+            p, _ = poids(x.parent)
+            return p, True
+        return None, False
+
+    debats: dict[tuple[str, str], list[str]] = {}
+    for d in carte.debats:
+        for k in d.lignes:
+            debats.setdefault(k, []).append(d.question)
+    groupes: dict[tuple[tuple[str, str], str], list[str]] = {}
+    for c in cases:
+        if c.origine in (C.VIDE, C.PART_A_ESTIMER):
+            groupes.setdefault((c.ligne, c.variable), []).append(c.colonne)
+    out = []
+    for (cle, var), colonnes in groupes.items():
+        p, au_plus = poids(cle)
+        out.append(C.Commande(ligne=cle, variable=var, colonnes=tuple(colonnes), poids=p, au_plus=au_plus,
+                              debats=tuple(debats.get(cle, ()))))
+    out.sort(key=lambda c: (-(c.poids if c.poids is not None else -1.0), -len(c.debats), c.ligne, c.variable))
+    return out
+
+
+# ── Le classeur ─────────────────────────────────────────────────────────────────────────────────────
+
+def etablir(carte: m6.Carte, gestes: Sequence[m6.Geste], comptes: m4.Comptes | None, *, specialite: str = "",
+            ref: Mapping[str, Any] | None = None) -> C.Classeur:
+    if ref is None:
+        ref = referentiel()
+    else:
+        valider(ref)
+    lignes, ecartes, signaux = _lignes(carte, gestes, ref, specialite)
+    lignes = relier(lignes, carte, comptes)
+    cols, s2 = colonnes_publiees(comptes, ref)
+    signaux += s2
+    cases: list[C.Case] = []
+    raccords, contraintes, ponts = [], [], []
+    etat, raison = C.ETABLI, ""
+    proj: list[C.Colonne] = []
+    if not cols:
+        etat = C.PAS_DE_BASE
+        manques = [m.libelle for m in (comptes.manques if comptes else ())]
+        raison = "aucune colonne publiée : " + "; ".join(s2 + manques)
+    else:
+        proj = colonnes_projetees(cols[0], ref)
+        c2, raccords, contraintes, ponts, s3 = _cases_de_base(lignes, carte, cols, comptes, ref)
+        cases += c2
+        signaux += s3
+    cases += _hypotheses(lignes, proj, ref)
+    if cols:
+        lc, cc, s4 = _couts(comptes, cols[0], proj, ref)
+        lignes += lc
+        cases += cc
+        signaux += s4
+    suivis = [C.Suivi(nom=a.nom, angle=a.angle, parametre=a.parametre, lignes=tuple(a.lignes),
+                      piece={"libelle": a.piece.libelle, **dict(a.piece.origines)}) for a in carte.axes]
+    return C.Classeur(
+        emetteur=carte.emetteur, etat=etat, colonnes=tuple(cols + proj), lignes=tuple(lignes), cases=tuple(cases),
+        raccords=tuple(raccords), contraintes=tuple(contraintes), ponts=tuple(ponts), suivis=tuple(suivis),
+        commande=tuple(_commande(lignes, cases, cols, carte, ref, raccords)), ecartes=tuple(ecartes), signaux=tuple(signaux),
+        raison=raison, carte=_hache((m6.empreinte(carte), tuple(gestes))),
+        comptes=_hache(m4.empreinte(comptes)) if comptes is not None else "", specialite=specialite,
+        version_referentiel=str(ref["version"]))

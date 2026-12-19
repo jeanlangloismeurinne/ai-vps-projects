@@ -161,6 +161,25 @@ def segments_publies(comptes: Any) -> tuple[C.EntreeDeListe, ...]:
     return tuple(out)
 
 
+def sigle(texte: str) -> str:
+    """Les initiales des mots d'un libellé (« AI Clouds, Industrial, & Enterprise » → « acie ») : forme comparable."""
+    return "".join(m[0] for m in re.findall(r"[^\W_]+", forme(texte)))
+
+
+def membre_du_nom(nom: str, candidats: Sequence[tuple[str, str]]) -> str | None:
+    """Le membre publié qu'un nom de la carte désigne parmi `candidats` (membre, libellé) : même forme que
+    l'identifiant ou le libellé, ou — pour un nom d'un seul mot d'au moins deux lettres — le sigle du libellé
+    (« ACIE »). Un nom qui en désigne plusieurs n'en désigne aucun : jamais tranché."""
+    f = forme(nom)
+    if not f:
+        return None
+    egaux = [m for m, lib in candidats if f in (forme(m), forme(lib))]
+    if not egaux and " " not in f and len(f) >= 2:
+        egaux = [m for m, lib in candidats if len(lib.split()) >= 2 and sigle(lib) == f]
+    egaux = list(dict.fromkeys(egaux))
+    return egaux[0] if len(egaux) == 1 else None
+
+
 def membre_de(texte: str, segments: Sequence[C.EntreeDeListe]) -> C.EntreeDeListe | None:
     """Le segment désigné par son identifiant ou son libellé (forme comparable) ; None s'il n'est pas publié."""
     f = forme(texte)

@@ -500,6 +500,14 @@ def referentiel() -> dict[str, Any]:
     return coeur.referentiel()
 
 
+def membre_du_nom(nom: str, candidats: Sequence[tuple[str, str]]) -> str | None:
+    """Le membre publié (comptes de M4) qu'un nom de la carte désigne parmi `candidats` (membre, libellé) : même
+    forme, ou sigle du libellé pour un nom d'un seul mot ; None s'il n'en désigne aucun ou plusieurs. Pure. Lu par le
+    classeur (M7) pour relier un sous-marché au montant publié qui le porte ; les règles de noms restent ici."""
+    from . import coeur
+    return coeur.membre_du_nom(nom, candidats)
+
+
 def segments_publies(comptes: m4.Comptes | None) -> tuple[EntreeDeListe, ...]:
     """Les membres des découpages publiés par la société (comptes de M4), un par (axe, membre), non couverts.
     Pure. Sans comptes ou sans ventilation : vide (le manque est celui de M4)."""

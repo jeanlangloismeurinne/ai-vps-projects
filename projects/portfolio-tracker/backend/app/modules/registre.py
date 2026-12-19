@@ -115,6 +115,18 @@ MODULES: tuple[Module, ...] = (
         # dossier : la dépense et le pas (lot 3) ; M2 : ses demandes de documents au fil du dossier (lot 3b).
         lit=("connaissance", "comptes", "chef_de_dossier", "recueil"),
     ),
+    Module(
+        nom="classeur",
+        rend="Le classeur d'un émetteur : une ligne par source de profit de la carte retenue, la méthode de chaque "
+             "ligne, les colonnes publiées (dernier exercice puis chaque trimestre) raccordées au chiffre d'affaires "
+             "publié, les parts à estimer sous contrainte, les coûts de la société, et la liste des hypothèses à "
+             "remplir avec leur poids.",
+        # `classeur_` écarté (2026-12-19) : il percute une fonction de l'ancienne migration 061.
+        prefixe_tables="chiffrage_",
+        # M6 : la carte retenue (et sa règle de noms pour relier un sous-marché à son montant publié) ; M4 : les
+        # comptes (cases, ventilation, raccords, manques).
+        lit=("carte", "comptes"),
+    ),
 )
 
 
