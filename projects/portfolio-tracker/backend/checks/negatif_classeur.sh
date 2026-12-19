@@ -14,7 +14,7 @@ mutations=(
 # [T0] le cœur ouvre lui-même une connexion.
 "$C¦import json¦import json\nimport urllib.request¦[T0] ni réseau, ni base, ni modèle : coeur.py"
 # [T0] le cœur lit l'intérieur de la carte.
-"$C¦from . import contrat as C¦from . import contrat as C\nfrom app.modules.carte import coeur as _m6¦[T0] il ne lit la carte et les comptes que par leur contrat : coeur.py"
+"$C¦from . import contrat as C¦from . import contrat as C\nfrom app.modules.carte import coeur as _m6¦[T0] il ne lit la carte, les comptes et le chef de dossier que par leur contrat : coeur.py"
 # [H2] un trimestre n'est plus décomposé : le second cumul reste une période cumulée.
 "$C¦        avant = precedent.get(deb)¦        avant = None¦[H2] fictif : dernier exercice, puis chaque trimestre publié depuis"
 # [H2] l'horizon n'est plus lu au référentiel.
@@ -52,7 +52,7 @@ mutations=(
 # [H5] un conflit est avalé.
 "$C¦            signaux.append(f\"correction {s.rang} de la carte en conflit, non appliquée : {s.motif}\")¦            pass¦[H5] fictif : une correction en conflit est signalée"
 # [H5] les corrections sortent de l'empreinte.
-"$C¦        raison=raison, carte=_hache((m6.empreinte(carte), tuple(gestes))),¦        raison=raison, carte=_hache(m6.empreinte(carte)),¦[H5] une correction change l'empreinte du classeur"
+"$C¦    return _hache((m6.empreinte(carte), tuple(gestes)))¦    return _hache(m6.empreinte(carte))¦[H5] une correction change l'empreinte du classeur"
 # [H6] une case publiée perd sa pièce.
 "$C¦                cases.append(C.Case(x.cle, var, col.id, origine, v, v, v, pieces,¦                cases.append(C.Case(x.cle, var, col.id, origine, v, v, v, (),¦[H6] fictif : chaque case a son origine, trois valeurs ou aucune"
 # [H7] la méthode de départ est écrite dans le code.

@@ -2,7 +2,7 @@
 SpaceX, copiées de la base le 2026-12-19), sans base, sans réseau, sans dépense. Acceptation :
 `roadmap/V3/M7-modele-entreprise.md` §3. Rougi par `negatif_classeur.sh`.
 
-  [T0]  ni réseau, ni base, ni modèle dans le module ; il ne lit la carte et les comptes que par leur contrat
+  [T0]  ni réseau, ni base, ni modèle dans le module ; il ne lit la carte, les comptes et le chef de dossier que par leur contrat
   [H2]  la société fictive traverse : dernier exercice puis chaque trimestre publié depuis, projection en deux étages
   [H3]  base = chiffre d'affaires publié : raccord par colonne ; un ancien découpage → reste à répartir sous
         contrainte et pont montré ; sans compte de résultat → « pas de base » nommé (SpaceX)
@@ -66,8 +66,9 @@ for f in sorted(MODULE.glob("*.py")):
     check(not [i for i in importes if i.split(".")[0] in INTERDITS_T0],
           f"[T0] ni réseau, ni base, ni modèle : {f.name}", str(importes))
     autres = [i for i in importes if i.startswith("app.") and not i.startswith("app.modules.classeur")]
-    check(all(i in ("app.modules.carte.contrat", "app.modules.comptes.contrat") for i in autres),
-          f"[T0] il ne lit la carte et les comptes que par leur contrat : {f.name}", str(autres))
+    check(all(i in ("app.modules.carte.contrat", "app.modules.comptes.contrat", "app.modules.chef_de_dossier.contrat")
+              for i in autres),
+          f"[T0] il ne lit la carte, les comptes et le chef de dossier que par leur contrat : {f.name}", str(autres))
 
 # ── La société fictive ─────────────────────────────────────────────────────────────────────────────
 X = "x"

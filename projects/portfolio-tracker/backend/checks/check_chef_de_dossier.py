@@ -80,7 +80,7 @@ def parcours_fictif(sim: Simulateur) -> list[C.Pas]:
         sim.pas("carte", "carte", ("filtres",), modeles=0.40, web=0.20),
         C.Pas(nom="validation_carte", module="carte", nature=C.HUMAIN, apres=("carte",),
               acte="valider la carte des sources de profit et les débats de la thèse"),
-        sim.pas("classeur", "modele_entreprise", ("validation_carte",)),
+        sim.pas("classeur", "classeur", ("validation_carte",)),   # M7 : après votre validation, sans dépense
         sim.pas("recherche", "recherche_ciblee", ("classeur",), modeles=0.50, web=0.40),
         sim.pas("jugements", "jugements", ("recherche",), modeles=0.45),
         sim.pas("valorisation", "valorisation", ("jugements",)),
@@ -92,7 +92,7 @@ def parcours_fictif(sim: Simulateur) -> list[C.Pas]:
 
 SANS_LECTURE = {m: False for m in (
     "fiche_emetteur", "collecte", "base_de_connaissance", "comptes", "filtres", "carte",
-    "modele_entreprise", "recherche_ciblee", "jugements", "valorisation", "memo_comite")}
+    "classeur", "recherche_ciblee", "jugements", "valorisation", "memo_comite")}
 
 
 def derouler(etat: C.EtatDossier, parcours, **kw) -> tuple[C.EtatDossier, list[C.Arret]]:
@@ -594,9 +594,43 @@ def _d13(b: Bilan) -> None:
             "[D13] rouvrir sans dire pourquoi est refusé")
 
 
+def _d14(b: Bilan) -> None:
+    """[D14] M7 (H11), dans la forme du parcours réel : le pas du classeur vient après celui de la carte, dont votre
+    validation est la lecture humaine ; il ne s'ouvre qu'après elle, ne coûte rien, et se rouvre de lui-même (carte
+    revalidée, comptes changés) ou avec la carte refaite (votre validation est alors redemandée avant lui)."""
+    sim = Simulateur()
+    parcours = [sim.pas("comptes", "comptes"), sim.pas("carte", "carte", ("comptes",), modeles=0.40, web=0.20),
+                sim.pas("classeur", "classeur", ("carte",))]
+    kw = dict(palier_usd=100.0, lecture_humaine={"comptes": False, "carte": True, "classeur": False})
+    etat = A.avancer(C.EtatDossier(DOSSIER), parcours, **kw)
+    b.check(etat.arret.motif == C.ARRET_ACTE_HUMAIN and etat.arret.cle == "lecture:carte"
+            and "classeur" not in etat.faits and "classeur" not in sim.appels,
+            "[D14] le pas du classeur ne s'ouvre qu'après la validation de la carte")
+    etat = A.avancer(A.enregistrer_acte(etat, "lecture:carte"), parcours, **kw)
+    b.check("classeur" in etat.faits and sim.appels.get("classeur") == 1
+            and etat.arret.motif == C.ARRET_PARCOURS_TERMINE,
+            "[D14] la carte validée, le pas du classeur s'exécute une fois")
+    b.check(dict(etat.depense_par_pas).get("classeur", 0.0) == 0.0 and abs(etat.depense.total_usd - 0.60) < 1e-9
+            and "classeur" not in [r for r, _ in etat.reserves],
+            "[D14] la dépense du classeur reste nulle (aucun modèle)")
+    r1 = C.rouvrir(etat, "classeur", parcours, motif="classeur refait : la carte retenue a changé")
+    b.check("classeur" not in r1.faits and "carte" in r1.faits,
+            "[D14] rouvert de lui-même, le pas du classeur repasse ; la carte reste faite")
+    r1 = A.avancer(r1, parcours, **kw)
+    b.check(sim.appels["classeur"] == 2 and sim.appels["carte"] == 1 and r1.arret.motif == C.ARRET_PARCOURS_TERMINE
+            and abs(r1.depense.total_usd - 0.60) < 1e-9,
+            "[D14] le classeur est refait sans refaire la carte ni redemander votre validation, sans dépense")
+    r2 = C.rouvrir(r1, "carte", parcours, motif="carte relevée de nouveau")
+    b.check("classeur" not in r2.faits and "lecture:carte" not in r2.actes_accomplis,
+            "[D14] la carte refaite rouvre le pas du classeur et redemande votre validation")
+    r2 = A.avancer(r2, parcours, **kw)
+    b.check(r2.arret.cle == "lecture:carte" and sim.appels["classeur"] == 2 and "classeur" not in r2.faits,
+            "[D14] la carte refaite : le classeur attend votre nouvelle validation")
+
+
 def main() -> int:
     b = Bilan()
-    for nom, section in (("[D1]", _d1), ("[D2]", _d2), ("[D3]", _d3), ("[D4]", _d4), ("[D5]", _d5), ("[D6]", _d6), ("[D7]/[D8]", _d7_d8), ("[D9]", _d9), ("[D10]", _d10), ("[D11]", _d11), ("[D12]", _d12), ("[D13]", _d13)):
+    for nom, section in (("[D1]", _d1), ("[D2]", _d2), ("[D3]", _d3), ("[D4]", _d4), ("[D5]", _d5), ("[D6]", _d6), ("[D7]/[D8]", _d7_d8), ("[D9]", _d9), ("[D10]", _d10), ("[D11]", _d11), ("[D12]", _d12), ("[D13]", _d13), ("[D14]", _d14)):
         # Une section qui plante (un geste refusé parce que la règle gardée est cassée) ne doit
         # jamais tuer le script avant son bilan : c'est un échec NOMMÉ, et les suivantes tournent.
         try:

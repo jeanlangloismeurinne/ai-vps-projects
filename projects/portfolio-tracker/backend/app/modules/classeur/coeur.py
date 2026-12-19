@@ -554,6 +554,74 @@ def etablir(carte: m6.Carte, gestes: Sequence[m6.Geste], comptes: m4.Comptes | N
         emetteur=carte.emetteur, etat=etat, colonnes=tuple(cols + proj), lignes=tuple(lignes), cases=tuple(cases),
         raccords=tuple(raccords), contraintes=tuple(contraintes), ponts=tuple(ponts), suivis=tuple(suivis),
         commande=tuple(_commande(lignes, cases, cols, carte, ref, raccords)), ecartes=tuple(ecartes), signaux=tuple(signaux),
-        raison=raison, carte=_hache((m6.empreinte(carte), tuple(gestes))),
-        comptes=_hache(m4.empreinte(comptes)) if comptes is not None else "", specialite=specialite,
-        version_referentiel=str(ref["version"]))
+        raison=raison, carte=empreinte_de_la_carte(carte, gestes), comptes=empreinte_des_comptes(comptes),
+        specialite=specialite, version_referentiel=str(ref["version"]))
+
+
+# ── Ce qui fait qu'un classeur est le même (lot 2 : la clé de son rangement) ───────────────────────
+
+def empreinte_de_la_carte(carte: m6.Carte, gestes: Sequence[m6.Geste]) -> str:
+    """La carte RETENUE : la carte relevée et vos corrections (ordre compris), par l'empreinte du contrat de M6."""
+    return _hache((m6.empreinte(carte), tuple(gestes)))
+
+
+def empreinte_des_comptes(comptes: m4.Comptes | None) -> str:
+    """Les comptes lus, par l'empreinte du contrat de M4 (vide : aucun compte)."""
+    return _hache(m4.empreinte(comptes)) if comptes is not None else ""
+
+
+def cle(carte_: str, comptes_: str, specialite: str, version_referentiel: str, version_contrat: str) -> str:
+    """La clé de rangement d'un classeur (64 hexadécimaux) : l'empreinte de la carte retenue, celle des comptes, la
+    spécialité (son kit de méthodes) et les versions du contrat et du référentiel. Une seule d'entre elles change :
+    c'est un autre classeur ; aucune : c'est le même, il ne se refait pas."""
+    texte = json.dumps([version_contrat, version_referentiel, carte_, comptes_, specialite], ensure_ascii=False)
+    return hashlib.sha256(texte.encode("utf-8")).hexdigest()
+
+
+def cle_a_venir(carte: m6.Carte, gestes: Sequence[m6.Geste], comptes: m4.Comptes | None, *, specialite: str = "",
+                ref: Mapping[str, Any] | None = None) -> str:
+    """La clé que le classeur de ces entrées aura, SANS l'établir (savoir s'il est à refaire ne coûte pas un
+    établissement)."""
+    version = str((ref if ref is not None else referentiel())["version"])
+    return cle(empreinte_de_la_carte(carte, gestes), empreinte_des_comptes(comptes), specialite, version,
+               C.VERSION_CONTRAT)
+
+
+def cle_du(classeur: C.Classeur) -> str:
+    return cle(classeur.carte, classeur.comptes, classeur.specialite, classeur.version_referentiel,
+               classeur.version_contrat)
+
+
+def defauts(classeur: C.Classeur) -> list[str]:
+    """Ce que le contrat refuse (H6, états) — le rangement refuse un classeur qui en a, et les CHECK de la migration
+    071 refusent la même chose : une origine inconnue ; une case avec valeur sans ses trois valeurs égales, un publié
+    sans pièce, un calcul sans formule ni pièce ; une case vide avec une valeur ; un raccord, une colonne, un genre
+    de ligne inconnus ; une ligne sans méthode ; un état inconnu ; « pas de base » avec un raccord ou sans raison ;
+    « établi » sans colonne publiée."""
+    out = []
+    for c in classeur.cases:
+        if c.origine not in C.ORIGINES:
+            out.append(f"origine inconnue {c.ligne} {c.variable}")
+        elif c.origine in C.ORIGINES_AVEC_VALEUR:
+            if c.central is None or not (c.bas == c.central == c.haut):
+                out.append(f"valeur manquante ou trois valeurs inégales {c.ligne} {c.variable}")
+            if c.origine == C.PUBLIE and not c.pieces:
+                out.append(f"publié sans pièce {c.ligne} {c.variable}")
+            if c.origine != C.PUBLIE and not (c.formule or c.pieces):
+                out.append(f"calcul sans formule {c.ligne} {c.variable}")
+        elif any(x is not None for x in (c.bas, c.central, c.haut)):
+            out.append(f"case vide avec une valeur {c.ligne} {c.variable}")
+    out += [f"raccord de statut inconnu {r.colonne}" for r in classeur.raccords
+            if r.statut not in (C.BOUCLE, C.ECART, C.RESTE_A_REPARTIR, C.PAS_DE_TOTAL)]
+    out += [f"colonne de genre inconnu {x.id}" for x in classeur.colonnes if x.genre not in C.GENRES_DE_COLONNE]
+    out += [f"ligne de genre inconnu {x.nom}" for x in classeur.lignes if x.genre not in (C.REVENU, C.COUT)]
+    out += [f"ligne sans méthode {x.nom}" for x in classeur.lignes if not x.methodes]
+    if classeur.etat == C.PAS_DE_BASE:
+        if classeur.raccords or not classeur.raison.strip():
+            out.append("pas de base : sans raccord, avec sa raison")
+    elif classeur.etat == C.ETABLI:
+        if not classeur.colonnes_publiees():
+            out.append("établi sans colonne publiée")
+    else:
+        out.append(f"état inconnu {classeur.etat}")
+    return out

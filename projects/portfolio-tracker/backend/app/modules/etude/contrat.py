@@ -180,6 +180,7 @@ class Monde:
     lecteur_filtres: Any = None  # le modèle qui lit les textes pour les filtres (M5) ; absent : la lecture attend
     cartes: Any = None      # le rangement de la carte (M6) ; absent : rangée en mémoire le temps du passage
     lecteur_carte: Any = None  # le modèle qui relève, classe et relit la carte (M6) ; absent : la carte attend
+    classeurs: Any = None   # le rangement du classeur (M7) ; absent : rangé en mémoire le temps du passage
 
 
 # ── LA lecture ──────────────────────────────────────────────────────────────────────────────
@@ -226,6 +227,7 @@ def monde_en_base(connexion: Any, *, outils: Any = None, evaluateur: Any = None,
     from app.modules.comptes import contrat as COMPTES
     from app.modules.connaissance import contrat as K
     from app.modules.carte import contrat as CARTE
+    from app.modules.classeur import contrat as CLASSEUR
     from app.modules.filtres import contrat as FILTRES
     from app.modules.emetteurs import contrat as E
     from app.modules.recueil import contrat as R
@@ -233,7 +235,8 @@ def monde_en_base(connexion: Any, *, outils: Any = None, evaluateur: Any = None,
                  recueil=R.depot_base(connexion), connaissance=K.depot_base(connexion), outils=outils,
                  evaluateur=evaluateur, transaction=connexion.transaction,
                  comptes=COMPTES.depot_base(connexion), filtres=FILTRES.depot_base(connexion),
-                 lecteur_filtres=lecteur_filtres, cartes=CARTE.depot_base(connexion), lecteur_carte=lecteur_carte)
+                 lecteur_filtres=lecteur_filtres, cartes=CARTE.depot_base(connexion), lecteur_carte=lecteur_carte,
+                 classeurs=CLASSEUR.depot_base(connexion))
 
 
 async def valider_carte(monde: Monde, dossier: str, *, carte: str, auteur: str, motif: str, le: str,

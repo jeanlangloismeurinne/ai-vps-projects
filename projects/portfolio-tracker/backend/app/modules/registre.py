@@ -101,8 +101,8 @@ MODULES: tuple[Module, ...] = (
         prefixe_tables="etude_",
         # Le parcours qu'il conduit : la fiche, la collecte, la lecture, l'état du dossier ; et les
         # besoins initiaux des modules consommateurs ; les filtres (M5) et le geste « arrêter » du gérant ; la carte
-        # (M6) : son pas, et votre validation de la carte et des débats.
-        lit=("chef_de_dossier", "emetteurs", "recueil", "connaissance", "comptes", "filtres", "carte"),
+        # (M6) : son pas, et votre validation de la carte et des débats ; le classeur (M7) : son pas.
+        lit=("chef_de_dossier", "emetteurs", "recueil", "connaissance", "comptes", "filtres", "carte", "classeur"),
     ),
     Module(
         nom="carte",
@@ -125,7 +125,8 @@ MODULES: tuple[Module, ...] = (
         prefixe_tables="chiffrage_",
         # M6 : la carte retenue (et sa règle de noms pour relier un sous-marché à son montant publié) ; M4 : les
         # comptes (cases, ventilation, raccords, manques).
-        lit=("carte", "comptes"),
+        # Chef de dossier (lot 2) : son pas, après la validation de la carte.
+        lit=("carte", "comptes", "chef_de_dossier"),
     ),
 )
 

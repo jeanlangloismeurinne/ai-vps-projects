@@ -1,7 +1,9 @@
 # Le classeur — `app/modules/classeur/` (M7)
 
-Contrat **1.0.0**, référentiel **1.0.0**. Dossier d'ouverture, tri, acceptation H1-H13 et arbitrages du 2026-12-19 :
-`roadmap/V3/M7-modele-entreprise.md`. **État : lot 1 construit hors ligne le 2026-12-19** (contrat et cœur, purs).
+Contrat **1.1.0**, référentiel **1.0.0**. Dossier d'ouverture, tri, acceptation H1-H13 et arbitrages du 2026-12-19 :
+`roadmap/V3/M7-modele-entreprise.md`. **État : lot 1 construit hors ligne le 2026-12-19** (contrat et cœur, purs) ; **lot 2 construit le même jour**
+(rangement par empreintes, dépôts, pas du chef de dossier — migration 071 écrite, éprouvée sur base jetable, **non
+appliquée à la production**).
 
 *Ce que ferait un vrai fonds* : la carte relue, l'analyste ouvre le classeur — une ligne par source de profit, sous
 chacune la méthode qui la chiffrera ; la première colonne calée sur les comptes publiés, puis chaque trimestre publié
@@ -37,14 +39,38 @@ jugé ; quand une donnée manque, M8 change de méthode pour la ligne (jamais d'
   chiffre d'affaires et du total des coûts), débats de la carte attachés.
 - **Suivis** : les axes de suivi de la carte, hors somme, avec les lignes qu'ils informent.
 
+## Ce qui existe (lot 2 : le classeur dans le dossier — H9, H11)
+
+- **Clé de rangement** (`contrat.cle`, `coeur.cle`) : l'empreinte de la **carte retenue** (relevée + corrections de votre
+  validation, lues par le contrat de M6 : `carte_en_vigueur`, `validation_en_vigueur`) + celle des **comptes** (contrat de
+  M4) + la spécialité + les versions du contrat et du référentiel du classeur. Calculée SANS établir le classeur ; même
+  clé : rien n'est refait ni rangé ; une composante change : un nouveau classeur est rangé À CÔTÉ, l'ancien reste lisible
+  (`classeurs_ranges`). Le classeur « en vigueur » est celui dont la clé est celle des entrées d'aujourd'hui
+  (`classeur_en_vigueur`), pas le dernier rangé : des entrées remises comme avant retrouvent leur classeur.
+- **Rangement** (`rangement.py`, `depot_base.py`, `DepotMemoire`) : une table, `chiffrage_classeurs` (migration 071,
+  ajout seul, une clé par émetteur) ; le classeur est rangé tel qu'établi (`serialisation.py`) avec la carte vue chez M6
+  (rang, empreinte) et le nombre de corrections rejouées, relu à l'identique. `coeur.defauts` : ce que le contrat refuse
+  (H6, états) — refusé avant la base (`ClasseurRefuse`) ET par les CHECK de la migration (un champ absent est refusé :
+  COALESCE). `depot_base.py` est le seul fichier à nommer la table.
+- **Au dossier** (`dossier.py`) : `etablir_au_dossier` — gratuit ; attend (dit pourquoi) sans comptes, sans carte lue
+  (`sans_carte` : rien à chiffrer), sans votre validation de LA carte en vigueur ; `validation_requise` faux (lecture
+  humaine de la carte coupée) : la carte relevée suffit, sans correction. `pas_classeur` : pas du chef de dossier APRÈS
+  le pas de la carte (dont votre validation est la lecture humaine), dépense nulle ; fait (bilan), indisponible (comptes
+  sans base : le manque de M4 nommé ; carte jamais lue), en cours, échec nommé. Le déclencheur (`etude`, étape 3
+  quinquies) l'établit à chaque passage (même en pause : gratuit) et rouvre le pas déjà fait quand une clé neuve est
+  rangée (carte revalidée, comptes changés) ; la carte refaite le rouvre par dépendance et redemande votre validation.
+
 ## Ce qui n'existe PAS encore
 
-Tables `chiffrage_*`, rangement, pas du chef de dossier (lot 2) ; gestes typés avec aperçu (changer de méthode, fixer
-une case avec motif) et écran (lot 3) ; axes de suivi des coûts (l'étape « axes » de M6 doit recevoir l'angle
-« coût ») ; ventes au pic comme poids d'une ligne qui ne vend pas encore (M8).
+Gestes typés avec aperçu (changer de méthode, fixer une case avec motif) et leur table de gestes — le rejeu de vos gestes
+sur le classeur (H9, seconde moitié) en dépend : lot 3 ; écran (lot 3) ; axes de suivi des coûts (l'étape « axes » de M6
+doit recevoir l'angle « coût ») ; ventes au pic comme poids d'une ligne qui ne vend pas encore (M8). La migration 071
+n'est pas appliquée à la production ; `monde_en_base` y branche déjà `chiffrage_classeurs` : l'appliquer AVANT de
+déployer le code.
 
 ## Gardé par
 
 `checks/check_classeur.py` (société fictive + NVDA, RVMD, SpaceX copiés de la base le 2026-12-19,
-`checks/fixtures/classeur/`) ; `checks/negatif_classeur.sh`. Affichage en texte, gratuit :
+`checks/fixtures/classeur/`) ; `checks/negatif_classeur.sh` ; lot 2 : `checks/check_classeur_persist.py` (base jetable, transaction annulée) et
+`checks/negatif_classeur_persist.sh` (mutations du code ET de la migration), `check_chef_de_dossier` [D14]. Affichage en texte, gratuit :
 `tools/montrer_classeur.py carte.json comptes.json`.

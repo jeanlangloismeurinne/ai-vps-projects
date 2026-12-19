@@ -76,6 +76,16 @@ mutations=(
 "$AUT¦    arret = None if etat.arret is not None and etat.arret.motif == ARRET_PARCOURS_TERMINE else etat.arret¦    arret = etat.arret¦[D13] la reprise d'un pas rouvert"
 # [D13] le journal ne dit pas pourquoi.
 "$AUT¦    detail = motif + (f\" ; repassent aussi : {', '.join(dependants)}\" if dependants else \"\")¦    detail = \"\"¦[D13] le journal dit quel pas est rouvert"
+# [D14] M7 : le classeur s'ouvre sans votre validation de la carte (la lecture humaine n'est plus exigée d'un préalable).
+"$AUT¦                                    or _cle_lecture(n) in etat.actes_accomplis) for n in noms)¦                                    or True) for n in noms)¦[D14] le pas du classeur ne s'ouvre qu'après la validation de la carte"
+# [D14] M7 : le classeur coûte (un modèle serait appelé) — la dépense du pas n'est plus nulle.
+"$AUT¦    etat = _ajouter_depense(etat, pas.nom, rendu.depense)¦    etat = _ajouter_depense(etat, pas.nom, rendu.depense.plus(Depense(0.01)) if pas.module == \"classeur\" else rendu.depense)¦[D14] la dépense du classeur reste nulle (aucun modèle)"
+# [D14] M7 : le pas rouvert reste fait (le classeur refait par la carte revalidée ne repasserait pas).
+"$AUT¦    faits = tuple(n for n in etat.faits if n not in rouverts)¦    faits = tuple(n for n in etat.faits if n not in rouverts[1:])¦[D14] rouvert de lui-même, le pas du classeur repasse"
+# [D14] M7 : la carte refaite ne rouvre pas le classeur.
+"$AUT¦            if p.nom not in rouverts and any(a in rouverts for a in p.apres):¦            if False:¦[D14] la carte refaite rouvre le pas du classeur et redemande votre validation"
+# [D14] M7 : la carte refaite ne redemande pas votre validation avant le classeur.
+"$AUT¦    actes = tuple(a for a in etat.actes_accomplis if a not in {_cle_lecture(n) for n in rouverts})¦    actes = etat.actes_accomplis¦[D14] la carte refaite rouvre le pas du classeur et redemande votre validation"
 )
 
 source "$(dirname "$0")/_negatif.sh"

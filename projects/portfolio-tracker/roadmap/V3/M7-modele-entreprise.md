@@ -94,7 +94,7 @@ jamais comblé au jugé).
 
 | # | Ligne d'acceptation | Comment on le constate |
 |---|---|---|
-| H1 | Un seul objet versionné, lu par une seule fonction ; tables au préfixe `classeur_` ; M7 ne lit de M6 et M4 que leurs contrats de sortie | `check_charte_modules` vert ; il rougit sur un accès interdit |
+| H1 | Un seul objet versionné, lu par une seule fonction ; tables au préfixe `chiffrage_` ; M7 ne lit de M6 et M4 que leurs contrats de sortie | `check_charte_modules` vert ; il rougit sur un accès interdit |
 | H2 | Une société fictive (un segment publié avec sous-marchés publiés, un autre avec sous-marchés non publiés, une seule ligne vendue sous un total, un produit en développement, une plateforme, un axe de suivi, un changement de découpage) traverse M7 sans dépense | `check_classeur` ; `negatif_classeur.sh` |
 | H3 | **Base = chiffre d'affaires publié** : la somme des lignes de la période de base égale le total publié de M4, ou l'écart est nommé avec son montant | réel NVDA, RVMD ; SpaceX : « pas de base » nommé |
 | H4 | **Sœurs = parent** : sous un parent publié, la somme des sœurs est contrainte au parent ; une part non publiée est une case vide, jamais répartie au prorata par le code | contrôle ; NVDA Edge |
@@ -219,6 +219,6 @@ reste à donner à M6.
 
 1. **Contrat et cœur** (pur) : `Classeur`, lignes depuis la carte retenue, période de base, cases de base et
    raccords (H3-H6), gabarits de moteurs au référentiel (H7), cas fictif (H2), `check_classeur` + négatif.
-2. **Dans le dossier** : tables `classeur_*`, rangement par empreintes, pas du chef de dossier (H9, H11).
+2. **Dans le dossier** : tables `chiffrage_*` (préfixe décidé le 2026-12-19 : `classeur_` percute une fonction de la 061), rangement par empreintes, pas du chef de dossier (H9, H11). **CONSTRUIT le 2026-12-19, non déployé** : migration 071 (une table, `chiffrage_classeurs`, ajout seul) éprouvée sur base jetable, non appliquée à la production ; `check_classeur_persist`, `negatif_classeur_persist.sh`, `check_chef_de_dossier` [D14] ; détail : `app/modules/classeur/ARCHITECTURE.md`. Reste de H9 (vos gestes rejoués sur le classeur) : lot 3, avec la table de gestes.
 3. **Écran et gestes** : route de lecture, gestes typés avec aperçu (H10), écran (H8, H12).
 4. **Passage réel** NVDA, RVMD (SpaceX en troisième cas), lu en texte ; tri soldé (H13).

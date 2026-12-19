@@ -34,6 +34,7 @@ from typing import Any, Mapping, Sequence
 
 from app.modules.carte import contrat as CARTE
 from app.modules.chef_de_dossier import contrat as CD
+from app.modules.classeur import contrat as CLASSEUR
 from app.modules.comptes import contrat as COMPTES
 from app.modules.connaissance import contrat as K
 from app.modules.emetteurs import contrat as E
@@ -104,7 +105,8 @@ def parcours(dossier: str, *, fiche: Any, demandes: Sequence[R.Demande], vue_rec
              vue_filtres: FILTRES.VueFiltres | None = None,
              envoi_filtres: FILTRES.EnvoiFiltres | None = None,
              vue_carte: CARTE.VueCarte | None = None,
-             envoi_carte: CARTE.EnvoiCarte | None = None) -> list[CD.Pas]:
+             envoi_carte: CARTE.EnvoiCarte | None = None,
+             vue_classeur: CLASSEUR.VueClasseur | None = None) -> list[CD.Pas]:
     """Le parcours d'un dossier aujourd'hui : la fiche, la collecte des besoins, le suivi de
     l'évaluation des sources qu'elle rencontre, la mise en lecture, les comptes (M4, qui demandent au
     fil du dossier ce qui leur manque). Chaque module accepté y ajoutera son pas."""
@@ -122,6 +124,8 @@ def parcours(dossier: str, *, fiche: Any, demandes: Sequence[R.Demande], vue_rec
                         envoi_carte if envoi_carte is not None else CARTE.EnvoiCarte(dossier, []),
                         apres=(noms["comptes"], noms["lecture"], noms["filtres"]),
                         vue_recueil=vue_recueil, envoi_recueil=envoi),
+        # Le classeur (M7, lot 2) : après la carte, dont votre validation est la lecture humaine ; dépense nulle.
+        CLASSEUR.pas_classeur(noms["classeur"], vue_classeur, apres=(noms["carte"],)),
         # Le suivi de l'évaluation des sources inconnues après le DERNIER pas qui demande à la collecte (la carte,
         # M6 lot 3b : le web y rencontre des sources que la collecte initiale n'avait pas vues) ; sinon fait trop
         # tôt, il ne déclarerait jamais ce que l'évaluateur coûte ensuite. Personne n'en dépend : il ne retient rien.
@@ -280,6 +284,25 @@ async def _passer(monde: Monde, dossier: str, *, le: str) -> Passage:
     except Exception as exc:  # noqa: BLE001
         pannes.append(f"carte : {type(exc).__name__}: {exc}")
 
+    # 3 quinquies. Établir le classeur (M7) : gratuit, même en pause ; seulement une fois la carte lue, relevée et
+    # validée par vous (sinon il attend, dit pourquoi) ; refait quand sa clé change (carte retenue, comptes,
+    # spécialité, versions), rangé à côté de l'ancien.
+    vue_classeur = None
+    depot_classeur = monde.classeurs if monde.classeurs is not None else CLASSEUR.DepotMemoire()
+    try:
+        fiche_k = await _fiche(monde, dossier)
+        lecture = referentiel()["lecture_humaine"]
+        async with monde.transaction():
+            vue_classeur = await CLASSEUR.etablir_au_dossier(
+                depot_classeur, carte_depot=depot_carte, comptes=comptes_f, emetteur=dossier, le=le,
+                specialite="" if fiche_k is None else fiche_k.specialite,
+                validation_requise=bool(lecture.get(CD.cle_lecture(CARTE.NOM_DU_MODULE, referentiel()["pas"]["carte"]),
+                                                    lecture.get(CARTE.NOM_DU_MODULE, True))))
+        if vue_classeur.erreur:
+            pannes.append(f"classeur : {vue_classeur.erreur}")
+    except Exception as exc:  # noqa: BLE001
+        pannes.append(f"classeur : {type(exc).__name__}: {exc}")
+
     # 4. Avancer et ranger, ensemble ou pas du tout.
     avant = apres = None
     try:
@@ -296,7 +319,8 @@ async def _passer(monde: Monde, dossier: str, *, le: str) -> Passage:
                            vue_lecture=await K.vue_lecture(monde.connaissance, recueil_depot=monde.recueil,
                                                           emetteur=dossier),
                            envoi=envoi, vue_comptes=vue_comptes, vue_filtres=vue_filtres,
-                           envoi_filtres=envoi_filtres, vue_carte=vue_carte, envoi_carte=envoi_carte)
+                           envoi_filtres=envoi_filtres, vue_carte=vue_carte, envoi_carte=envoi_carte,
+                           vue_classeur=vue_classeur)
             debut = avant
             if vue_filtres is not None and vue_filtres.a_declarer and referentiel()["pas"]["filtres"] in avant.faits:
                 # Une lecture refaite sur un pas déjà fait : sa dépense est à déclarer, le pas repasse.
@@ -312,6 +336,11 @@ async def _passer(monde: Monde, dossier: str, *, le: str) -> Passage:
                                           if vue_carte.a_demander and not vue_carte.a_declarer else
                                           "carte relevée de nouveau : les documents, les comptes ou la méthode ont "
                                           "changé"))
+            if (vue_classeur is not None and vue_classeur.nouveau
+                    and referentiel()["pas"]["classeur"] in debut.faits):
+                # Un classeur refait sur un pas déjà fait (carte revalidée, comptes changés) : le pas repasse.
+                debut = CD.rouvrir(debut, referentiel()["pas"]["classeur"], pas,
+                                   motif="classeur refait : la carte retenue, les comptes ou la méthode ont changé")
             apres = CD.avancer(debut, pas, lecture_humaine=referentiel()["lecture_humaine"])
             depot.ranger(dossier, apres.vers_dict())
             await R.ranger_envoi(monde.recueil, envoi)

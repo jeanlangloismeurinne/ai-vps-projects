@@ -14,12 +14,12 @@ Construit par le code, sans modèle de langage (dépense nulle), depuis deux con
 from __future__ import annotations
 
 from dataclasses import dataclass, field
-from typing import Any, Mapping, Sequence
+from typing import Any, Mapping, Protocol, Sequence
 
 from app.modules.carte import contrat as m6
 from app.modules.comptes import contrat as m4
 
-VERSION_CONTRAT = "1.0.0"
+VERSION_CONTRAT = "1.1.0"   # 1.1.0 (lot 2) : rangement par empreintes, dépôt, pas du chef de dossier ; rien ne change à l'objet
 NOM_DU_MODULE = "classeur"
 
 # ── Colonnes ────────────────────────────────────────────────────────────────────────────────────────
@@ -229,3 +229,118 @@ def empreinte(classeur: Classeur) -> tuple:
     """Ce qui fait qu'un classeur est le même : ses versions et ce qu'il a lu."""
     return (classeur.version_contrat, classeur.version_referentiel, classeur.carte, classeur.comptes,
             classeur.specialite)
+
+
+# ── Dans le dossier (lot 2) ─────────────────────────────────────────────────────────────────────────
+
+def cle(carte: m6.Carte, gestes: Sequence[m6.Geste], comptes: m4.Comptes | None, *, specialite: str = "",
+        referentiel_: Mapping[str, Any] | None = None) -> str:
+    """La clé de rangement du classeur de ces entrées, SANS l'établir : la carte retenue (relevée + corrections),
+    les comptes, la spécialité, les versions du contrat et du référentiel. Même clé : même classeur."""
+    from . import coeur
+    return coeur.cle_a_venir(carte, gestes, comptes, specialite=specialite, ref=referentiel_)
+
+
+class ClasseurRefuse(ValueError):
+    """Un classeur qui contredit le contrat, ou dont la clé est déjà rangée : refusé AVANT d'être rangé."""
+
+
+@dataclass(frozen=True)
+class ClasseurRange:
+    """Un classeur rangé avec ce qu'il a lu : `cle` (voir `cle`), la carte vue chez M6 (son rang et son empreinte) et le
+    nombre de corrections de votre validation rejouées. Rangé tel qu'établi, relu à l'identique."""
+    rang: int
+    emetteur: str
+    cle: str
+    le: str
+    carte_rang: int
+    carte_empreinte: str
+    corrections: int
+    classeur: Classeur
+
+
+@dataclass(frozen=True)
+class VueClasseur:
+    """Ce que le pas du classeur sait à ce passage (calculé par l'appelant, avant le pas) : le classeur en vigueur,
+    s'il a été établi à CE passage (`nouveau` : une clé neuve, le pas déjà fait se rouvre), ce qui l'attend, ou la
+    panne nommée."""
+    emetteur: str
+    rangee: ClasseurRange | None = None
+    a_jour: bool = False
+    nouveau: bool = False
+    attente: str = ""
+    erreur: str = ""
+    sans_carte: bool = False     # la carte n'est pas lue (jamais relevée, sans passage, en échec) : rien à chiffrer
+
+
+class Depot(Protocol):
+    """Le rangement du classeur (table `chiffrage_classeurs`, migration 071) : en ajout seul. Les gestes typés du
+    classeur (lot 3) n'ont pas encore de table."""
+
+    async def ranger_classeur(self, ligne: Mapping[str, Any]) -> int: ...
+
+    async def classeurs(self, emetteur: str) -> Sequence[Mapping[str, Any]]: ...
+
+    async def classeur(self, emetteur: str, rang: int) -> Mapping[str, Any] | None: ...
+
+
+class DepotMemoire:
+    """Le même rangement en mémoire (contrôles ; passage sans base). Ajout seul, ordre d'arrivée ; refuse comme la
+    base une clé déjà rangée pour l'émetteur."""
+
+    def __init__(self) -> None:
+        self.lignes: list[dict[str, Any]] = []
+
+    async def ranger_classeur(self, ligne: Mapping[str, Any]) -> int:
+        import json
+        if any(l["emetteur"] == ligne["emetteur"] and l["cle"] == ligne["cle"] for l in self.lignes):
+            raise ValueError("clé déjà rangée pour cet émetteur")   # la base refuse aussi (unicité)
+        self.lignes.append({"rang": len(self.lignes) + 1, **json.loads(json.dumps(dict(ligne)))})
+        return len(self.lignes)
+
+    async def classeurs(self, emetteur: str) -> Sequence[Mapping[str, Any]]:
+        return [{"rang": l["rang"], "cle": l["cle"], "le": l["le"]} for l in self.lignes if l["emetteur"] == emetteur]
+
+    async def classeur(self, emetteur: str, rang: int) -> Mapping[str, Any] | None:
+        for l in self.lignes:
+            if l["emetteur"] == emetteur and l["rang"] == rang:
+                return {k: v for k, v in l.items() if k != "rang"}
+        return None
+
+
+def depot_base(connexion: Any) -> Depot:
+    """Le rangement en base sur une connexion que l'appelant possède (migration 071)."""
+    from .depot_base import DepotBase
+    return DepotBase(connexion)
+
+
+async def etablir_au_dossier(depot: Depot, *, carte_depot: m6.Depot, comptes: m4.Comptes | None, emetteur: str,
+                             le: str, specialite: str = "", validation_requise: bool = True) -> VueClasseur:
+    """Le classeur d'un émetteur à ce passage : gratuit (aucun modèle). Il attend — sans comptes, sans carte lue,
+    sans votre validation de la carte en vigueur — et ne se fait jamais au jugé ; sinon il est établi depuis la
+    carte retenue (relevée + corrections de votre validation, lues par le contrat de M6) et les comptes (M4) et rangé
+    sous sa clé ; la même clé, rien n'est refait. `carte_depot` : le rangement de la carte (M6). `validation_requise`
+    faux : la lecture humaine de la carte est coupée, la carte relevée suffit (aucune correction à rejouer)."""
+    from . import dossier
+    return await dossier.etablir_au_dossier(depot, carte_depot=carte_depot, comptes=comptes, emetteur=emetteur,
+                                            le=le, specialite=specialite, validation_requise=validation_requise)
+
+
+def pas_classeur(nom: str, vue: VueClasseur | None, *, apres: tuple[str, ...] = ()) -> Any:
+    """Le pas du classeur déclaré au chef de dossier (H11) : après le pas de la carte, dont votre validation est la
+    lecture humaine ; dépense nulle. « Fait » quand le classeur est établi, « indisponible » (le manque nommé) quand
+    les comptes n'ont pas de base. Rouvert par l'appelant quand une clé neuve est rangée (`VueClasseur.nouveau`)."""
+    from . import dossier
+    return dossier.pas_classeur(nom, vue, apres=apres)
+
+
+async def classeur_en_vigueur(depot: Depot, emetteur: str, *, cle_: str) -> ClasseurRange | None:
+    """Le classeur rangé sous la clé `cle_` (voir `cle`) : celui des entrées d'aujourd'hui, relu à l'identique."""
+    from . import rangement
+    return await rangement.de_cle(depot, emetteur, cle_)
+
+
+async def classeurs_ranges(depot: Depot, emetteur: str) -> list[ClasseurRange]:
+    """Tous les classeurs rangés de l'émetteur, dans l'ordre où ils ont été établis : l'ancien reste lisible."""
+    from . import rangement
+    return await rangement.rangees(depot, emetteur)
