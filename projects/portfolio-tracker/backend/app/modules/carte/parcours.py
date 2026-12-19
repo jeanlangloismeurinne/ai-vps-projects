@@ -267,13 +267,23 @@ def _classement_controle(objet: Any, entrees: Mapping[str, Mapping[str, Any]]
     return classes, anomalies
 
 
+def _decoupages(segments: Sequence[C.EntreeDeListe], pa: Mapping[str, Any]) -> str:
+    """Les découpages publiés dans les derniers comptes, chacun sous son nom (référentiel 2.4.0) : la société a pu
+    publier ses secteurs opérationnels (des activités, ou des zones) ET une ventilation par produits."""
+    noms = pa.get("libelles_axes") or {}
+    out = []
+    for a in dict.fromkeys(s.axe for s in segments):
+        out.append(f"Découpage « {noms.get(a, a)} » :\n" + "\n".join(f"- {s.membre} : {s.nom}" for s in segments
+                                                                     if s.axe == a))
+    return "\n".join(out) or "(aucun)"
+
+
 async def _parcours(L: _Lecteur, pa: Mapping[str, Any], synthese: list[dict[str, Any]],
-                    pages: list[dict[str, Any]], plancher: Sequence[C.EntreeDeListe]) -> dict[str, Any]:
+                    pages: list[dict[str, Any]], segments: Sequence[C.EntreeDeListe]) -> dict[str, Any]:
     stade_re = re.compile(str(pa["stade_avance"]), re.I)
     accord_re = re.compile(str(pa["accord"]), re.I)
     moments = {str(k): str(v) for k, v in pa["moments"].items()}
-    msg_synth = ("Segments publiés dans les derniers comptes :\n" +
-                 ("\n".join(f"- {s.membre} : {s.nom}" for s in plancher) or "(aucun)") +
+    msg_synth = ("Segments publiés dans les derniers comptes :\n" + _decoupages(segments, pa) +
                  "\n\nPassages :\n\n" + corps(synthese))
 
     # 1. Métiers ; les segments des derniers comptes en plancher
@@ -283,12 +293,26 @@ async def _parcours(L: _Lecteur, pa: Mapping[str, Any], synthese: list[dict[str,
     _, metiers = await L.appeler("1 métiers", str(pa["consigne_metiers"]), msg_synth,
                                  lambda o: _liste(o, "metiers"), lambda xs: L.verifier(xs, en_plus=statut_metier))
     metiers = [dict(m) for m in metiers]
+    # Le découpage que la société a choisi (relecture G7, 2026-12-19) : celui dont les métiers, lus dans les documents
+    # les plus récents, reprennent le plus de segments ; à égalité, ou si aucun n'est repris, l'ordre `axes_plancher`.
+    # Un seul découpage : un segment d'un autre est refusé et nommé (les ventes seraient comptées deux fois).
+    lus = {id(m): [x for x in (coeur.membre_de(str(s or ""), segments) for s in m.get("segments") or []) if x]
+           for m in metiers}
+    for m in metiers:
+        for s in m.get("segments") or []:
+            if coeur.membre_de(str(s or ""), segments) is None:
+                L.signaux.append(f"métier « {m['nom']} » : segment {s!r} non publié dans les comptes — retiré")
+    ordre = list(dict.fromkeys(s.axe for s in segments))
+    compte = {a: sum(1 for xs in lus.values() for x in xs if x.axe == a) for a in ordre}
+    retenu = max(ordre, key=lambda a: (compte[a], -ordre.index(a))) if ordre else None
+    plancher = tuple(s for s in segments if s.axe == retenu)
     for m in metiers:
         segs = []
-        for s in m.get("segments") or []:
-            seg = coeur.membre_de(str(s or ""), plancher)
-            if seg is None:
-                L.signaux.append(f"métier « {m['nom']} » : segment {s!r} non publié au plancher — retiré")
+        for seg in lus[id(m)]:
+            if seg.axe != retenu:
+                L.refus.append(f"1 métiers : « {m['nom']} » reprend « {seg.nom} », d'un autre découpage des comptes "
+                               f"({seg.axe}) que celui retenu ({retenu}) — retiré : un seul découpage, sinon les ventes "
+                               "seraient comptées deux fois")
             elif seg.membre not in segs:
                 segs.append(seg.membre)
         m["segments"] = segs
@@ -546,6 +570,7 @@ async def _parcours(L: _Lecteur, pa: Mapping[str, Any], synthese: list[dict[str,
         if x["decision"] == C.LIGNE_PROPRE and not x["marche"] and any(alias(x["nom"]) & g for g in avec_marche):
             x["decision"], x["critere"] = C.FONDU, "déjà porté par ses lignes par marché"
     return {"metiers": metiers, "regroupes": regroupes, "ecarts": ecarts, "msg_synth": msg_synth, "liste": liste,
+            "plancher": plancher,
             "union": list(union.values())}
 
 
@@ -555,7 +580,11 @@ async def relever(depot: Any, *, emetteur: str, comptes: Any, modele: C.Modele, 
     r = releve._ref(ref)
     lecture, pa = r["lecture"], r["parcours"]
     segments = coeur.segments_publies(comptes)
-    axe = next((a for a in pa["axes_plancher"] if any(s.axe == a for s in segments)), None)
+    # Les découpages des comptes qui peuvent porter les métiers, dans l'ordre `axes_plancher` (jamais la ventilation
+    # géographique d'ensemble : une société découpée par zones les publie comme secteurs opérationnels). Le plancher
+    # est celui que les métiers retiennent (`_parcours`) ; avant eux, le premier publié.
+    segments = tuple(s for a in pa["axes_plancher"] for s in segments if s.axe == a)
+    axe = segments[0].axe if segments else None
     plancher = tuple(s for s in segments if s.axe == axe)
     synthese, pages, documents, signaux = await montrer(depot, emetteur=emetteur, comptes=comptes, fiche=fiche, r=r,
                                                         documents_demandes=documents_demandes)
@@ -571,12 +600,13 @@ async def relever(depot: Any, *, emetteur: str, comptes: Any, modele: C.Modele, 
     L = _Lecteur(modele, lecture, par_id)
     L.signaux += signaux
     try:
-        res = await _parcours(L, pa, synthese, pages, plancher)
+        res = await _parcours(L, pa, synthese, pages, segments)
     except _Echec as exc:
         return C.Carte(elements=(), listes=coeur.couvrir((), (), plancher, r), refus=tuple(L.refus),
                        signaux=tuple(L.signaux), statut_lecture=C.EN_ECHEC,
                        raison=f"étape « {exc.etape} » en échec : {exc.exc}", depense=L.depense,
                        journal=tuple(L.journal), **base)
+    plancher = res["plancher"]
     auteur = str(lecture["auteur"])
 
     async def citer(pid: Any, phrase: Any, quoi: str) -> C.Piece | None:

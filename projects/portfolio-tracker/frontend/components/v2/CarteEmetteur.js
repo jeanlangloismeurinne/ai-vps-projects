@@ -346,7 +346,14 @@ function Validation({ vue, emetteur, onFait }) {
         qui informe les hypothèses de croissance des lignes nommées. Aucun plafond : retenez ceux dont la thèse dépend.
       </p>
       {axesProposes.length === 0 && <p className="text-xs text-gray-500">La carte n'en propose aucun.</p>}
-      {axesProposes.map((a, i) => (
+      {[['transverses', axesProposes.map((a, i) => i).filter(i => axesProposes[i].lignes.length >= 2)],
+        ['une_ligne', axesProposes.map((a, i) => i).filter(i => axesProposes[i].lignes.length < 2)]].map(([groupe, idx]) => idx.length === 0 ? null : (
+        <details key={groupe} open={groupe === 'transverses'} className="space-y-2">
+          <summary className="cursor-pointer text-xs text-gray-400">
+            {groupe === 'transverses' ? `Axes qui traversent au moins deux lignes (${idx.length})`
+              : `Moteurs d'une seule ligne (${idx.length}) — pour les hypothèses de cette ligne ; à retenir s'ils sont un vrai axe (ex. les neoclouds pour ACIE)`}
+          </summary>
+          {idx.map(i => [axesProposes[i], i]).map(([a, i]) => (
         <div key={`x${i}`} className="rounded-lg border border-gray-800 p-2 space-y-1 text-xs">
           <label className="flex items-start gap-2 text-gray-200">
             <input type="checkbox" checked={axesGardes[i]} onChange={e => setAxesGardes(axesGardes.map((g, j) => j === i ? e.target.checked : g))} />
@@ -359,6 +366,8 @@ function Validation({ vue, emetteur, onFait }) {
           </div>
           <ul className="pl-5"><Piece p={a.piece} ecran={vue.pieces} /></ul>
         </div>
+          ))}
+        </details>
       ))}
       {axesMiens.map((a, i) => {
         const maj = ch => setAxesMiens(axesMiens.map((x, j) => j === i ? { ...x, ...ch } : x))

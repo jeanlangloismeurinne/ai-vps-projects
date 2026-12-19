@@ -1,0 +1,225 @@
+Passage de l'étude sur NVDA le 2026-12-19, plafond de la carte 0.10 $
+Passage : issue deja_en_cours — arrêt  — 
+Appels de la carte : 0, dépense 0.0000 $
+
+=== Carte NVDA — rang 585, le 2026-12-18, statut lue — 48 passages, 40 documents
+    modèle deepseek-ai/DeepSeek-V4.1-Flash-1017 — référentiel 2.2.1 — contrat 2.1.0
+    dépense : carte 0.0068 $ + relecture 0.0004 $ = 0.0072 $
+    empreinte 4b95f4a723ab459f01a5f05465d6cb7141c080acd47e57b1b3994674601f80c2
+
+ Métiers :
+  ■ Data Center — vendu, synthese, prévu sous_marches — segments nvda:DataCenterMember — anciens noms Compute & Networking, Data Center compute, Data Center networking, Mellanox — La société publie explicitement deux sous-marchés (Hyperscale et ACIE) dans ses communications récentes, avec des définitions précises. Ces sous-marchés correspondent à des types de clients et d'usages distincts, et non à des produits individuels. Le découpage par sous-marchés est donc approprié.
+     « Our platforms address large markets where our expertise is critical: Data Center and Edge Computing. » — annonces_importantes https://www.sec.gov/Archives/edgar/data/1045810/000104581026000088/0001045810-26-000088.txt
+     sous-marché Hyperscale : « Within Data Center, we will report two sub-markets, Hyperscale and ACIE which incorporates AI Clouds, Industrial, and Enterprise. Hyperscale will include revenue from the public clouds and the world's »
+     sous-marché ACIE : « Within Data Center, we will report two sub-markets, Hyperscale and ACIE which incorporates AI Clouds, Industrial, and Enterprise. Hyperscale will include revenue from the public clouds and the world's »
+  ■ Edge Computing — vendu, synthese, prévu bloc — segments nvda:EdgeComputingMember — anciens noms Graphics, Gaming, Professional Visualization, Automotive — La société ne publie pas de sous-marchés pour Edge Computing ; elle le présente comme un marché unique regroupant divers dispositifs (PC, consoles, stations de travail, stations de base AI-RAN, robotique, automobile) sans ventilation plus fine. Les produits au sein de ce métier (GeForce, RTX, etc.) ne sont pas des générations ou variantes se remplaçant sur une même demande, mais couvrent des usages divers. Faute de sous-marchés publiés, on prévoit le métier en bloc.
+     « Our platforms address large markets where our expertise is critical: Data Center and Edge Computing. » — annonces_importantes https://www.sec.gov/Archives/edgar/data/1045810/000104581026000088/0001045810-26-000088.txt
+  ■ Hugging Face — en_construction, synthese, prévu bloc — Hugging Face est une acquisition récente (accord définitif en septembre 2026) et la société ne publie pas de sous-marchés pour cette activité. Il s'agit d'une plateforme et communauté pour le développement, le partage et le déploiement de modèles open source, sans segmentation produit publiée. On prévoit donc ce métier en bloc.
+     « On September 2, 2026, NVIDIA Corporation ("NVIDIA") entered into a definitive agreement to acquire Hugging Face, Inc. ("Hugging Face"). Hugging Face operates a platform and community for developing, sharing and deploying open-source models, datasets and applications. » — annonces_importantes https://www.sec.gov/Archives/edgar/data/1045810/000104581026000078/0001045810-26-000078.txt
+
+ Lignes de la carte (5) :
+  1. métier « Data Center »
+  2. sous-marché « Hyperscale » de « Data Center »
+  3. sous-marché « ACIE » de « Data Center »
+  4. métier « Edge Computing »
+  5. métier « Hugging Face »
+
+ Inventaire (chaque élément et sa décision) :
+  • [Data Center] Vera Rubin NVL72 × AI training [hyperscale] — vendu, interne — autres noms NVIDIA Vera Rubin NVL72, Rubin
+     décision : dans_son_metier — métier prévu par sous-marchés
+     « Ramped production and began shipping NVIDIA Vera Rubin NVL72 - the fastest product ramp in the company's history - with racks running at partners including CoreWeave, Google Cloud, Microsoft Azure, Oracle Cloud Infrastructure and Nebius, and coming online soon at SpaceXSI. » — annonces_importantes https://www.sec.gov/Archives/edgar/data/1045810/000104581026000088/0001045810-26-000088.txt
+  • [Data Center] Vera CPU × AI training [hyperscale] — vendu, interne — autres noms NVIDIA Vera, Vera CPUs
+     décision : dans_son_metier — métier prévu par sous-marchés
+     « Expanded the Vera Rubin cloud ecosystem, announcing general availability of Vera Rubin NVL72 systems and Vera CPUs on Oracle Cloud Infrastructure, general availability of Google Cloud's Vera Rubin-powered A5X instances and the continued buildout of SpaceXSI's infrastructure. » — annonces_importantes https://www.sec.gov/Archives/edgar/data/1045810/000104581026000088/0001045810-26-000088.txt
+  • [Data Center] Blackwell Ultra × AI training [hyperscale] — vendu, interne — autres noms GB300 NVL72
+     décision : dans_son_metier — métier prévu par sous-marchés
+     « Our Hyperscale and AI Clouds, Industrial, & Enterprise platforms both grew substantially, driven by the introduction of our Rubin infrastructure, our fastest architecture ramp ever, standalone Vera CPUs and the continued growth of Blackwell Ultra. » — annonces_importantes https://www.sec.gov/Archives/edgar/data/1045810/000104581026000088/0001045810-26-000088.txt
+  • [Data Center] Hopper × AI training [hyperscale] — vendu, interne — autres noms H20, H200
+     décision : dans_son_metier — métier prévu par sous-marchés
+     « Shipments of Data Center Hopper products to China during the quarter were $2.4 billion. » — annonces_importantes https://www.sec.gov/Archives/edgar/data/1045810/000104581026000088/0001045810-26-000088.txt
+  • [Data Center] DGX Cloud × AI training [hyperscale] — vendu, interne — autres noms NVIDIA DGX Cloud
+     décision : dans_son_metier — métier prévu par sous-marchés
+     « DGXTM Cloud is NVIDIA's internal cloud environment for building and operating AI at scale to support NVIDIA's most demanding internal AI use cases. » — liste_des_programmes_ou_produits https://www.nvidia.com/en-eu/data-center/dgx-cloud/
+  • [Data Center] DSX × AI training [hyperscale] — vendu, interne — autres noms DSX Exchange, DSX Flex, DSX MaxLPS, DSX OS, DSX POD, DSX Reference Design, DSX Sim, NVIDIA DSX
+     décision : dans_son_metier — métier prévu par sous-marchés
+     « Launched the NVIDIA DSXTM platform, providing infrastructure builders a complete playbook to design, build and operate AI factories at scale. » — annonces_importantes https://www.sec.gov/Archives/edgar/data/1045810/000104581026000073/0001045810-26-000073.txt
+  • [Data Center] Spectrum-X × AI training [hyperscale] — vendu, interne — autres noms NVIDIA Spectrum-X, Spectrum-X Ethernet, Spectrum-XGS
+     décision : dans_son_metier — métier prévu par sous-marchés
+     « The NVIDIA Spectrum-X Ethernet platform is purpose-built for AI, delivering 1.6x higher network performance than off-the-shelf (OTS) Ethernet. » — liste_des_programmes_ou_produits https://www.nvidia.com/en-us/networking/
+  • [Data Center] Quantum InfiniBand × AI training [hyperscale] — vendu, interne — autres noms NVIDIA Quantum InfiniBand, Quantum-X800
+     décision : dans_son_metier — métier prévu par sous-marchés
+     « With ultra-low latency, in-network computing, and next-generation silicon-photonics CPO systems, the NVIDIA Quantum InfiniBand architecture provides the industry's fastest, most scalable networking for AI and HPC. » — liste_des_programmes_ou_produits https://www.nvidia.com/en-us/networking/
+  • [Data Center] BlueField × AI training [hyperscale] — vendu, interne — autres noms BlueField DPU, BlueField-4, NVIDIA BlueField
+     décision : dans_son_metier — métier prévu par sous-marchés
+     « NVIDIA BlueField combines high-performance AI networking with powerful computing to power agentic AI factories. » — liste_des_programmes_ou_produits https://www.nvidia.com/en-us/networking/
+  • [Data Center] DOCA × AI training [hyperscale] — vendu, interne — autres noms NVIDIA DOCA
+     décision : dans_son_metier — métier prévu par sous-marchés
+     « NVIDIA DOCA is the unified software platform that unlocks the full potential of NVIDIA BlueField and NVIDIA ConnectXTM for agentic AI. » — liste_des_programmes_ou_produits https://www.nvidia.com/en-us/networking/
+  • [Data Center] Sentry × AI training [hyperscale] — vendu, interne — autres noms NVIDIA Sentry
+     décision : dans_son_metier — métier prévu par sous-marchés
+     « NVIDIA Sentry and NVIDIA BlueField bring real-time, out-of-band, in-silicon security enforcement to agentic AI, continuously monitoring agent behavior and quarantining threats in milliseconds, part of NVIDIA OpenShell reference architecture. » — liste_des_programmes_ou_produits https://www.nvidia.com/en-us/networking/
+  • [Data Center] OpenShell × AI training [hyperscale] — vendu, interne — autres noms NVIDIA Open Agent Safety Platform, NVIDIA OpenShell Reference Architecture
+     décision : dans_son_metier — métier prévu par sous-marchés
+     « Launched NVIDIA Open Agent Safety Platform and introduced the NVIDIA OpenShell Reference Architecture, combining open source OpenShell software, Vera Rubin for model inference, Vera CPUs for agent execution and BlueField®-4 DPUs running NVIDIA Sentry to independently monitor agent behavior and enfor » — annonces_importantes https://www.sec.gov/Archives/edgar/data/1045810/000104581026000088/0001045810-26-000088.txt
+  • [Data Center] NVLink Fusion × AI training [hyperscale] — vendu, interne — autres noms NVIDIA NVLink Fusion
+     décision : dans_son_metier — métier prévu par sous-marchés
+     « Deepened partnership with MediaTek across cloud infrastructure, local computing and automotive, extending NVIDIA's rack-scale platform to custom XPUs through NVIDIA NVLink FusionTM. » — annonces_importantes https://www.sec.gov/Archives/edgar/data/1045810/000104581026000088/0001045810-26-000088.txt
+  • [Data Center] AI Enterprise × AI training [hyperscale] — vendu, interne — autres noms NVIDIA AI Enterprise
+     décision : dans_son_metier — métier prévu par sous-marchés
+     « In addition to software delivered to customers as an integral part of our data center computing and networking platform, we offer paid licenses to NVIDIA AI Enterprise, a comprehensive suite of enterprise-grade AI software and NVIDIA vGPU software for graphics-rich virtual desktops and workstations. » — derniers_comptes_annuels https://www.sec.gov/Archives/edgar/data/1045810/000104581026000021/nvda-20260125.htm
+  • [Data Center] Nemotron × AI training [hyperscale] — vendu, interne — autres noms NVIDIA Nemotron
+     décision : dans_son_metier — métier prévu par sous-marchés
+     « NVIDIA NemotronTM is a family of open models trained and optimized on NVIDIA DGX Cloud, demonstrating the scale and reliability of NVIDIA's AI factory, and supporting multi-node training across tens of thousands of GPUs in production. » — liste_des_programmes_ou_produits https://www.nvidia.com/en-eu/data-center/dgx-cloud/
+  • [Data Center] Cosmos × AI training [hyperscale] — vendu, interne — autres noms NVIDIA Cosmos
+     décision : dans_son_metier — métier prévu par sous-marchés
+     « NVIDIA CosmosTM is a platform of state-of-the-art generative world foundation models, advanced tokenizers, guardrails, and an accelerated data processing and curation pipeline built to accelerate the development of physical AI systems such as autonomous vehicles and robots. » — liste_des_programmes_ou_produits https://www.nvidia.com/en-eu/data-center/dgx-cloud/
+  • [Data Center] Isaac GR00T × AI training [hyperscale] — vendu, interne — autres noms GR00T, NVIDIA Isaac GR00T
+     décision : dans_son_metier — métier prévu par sous-marchés
+     « NVIDIA IsaacTM GR00T is an open vision-language-action model for humanoid robots, delivering humanlike reasoning powered by Cosmos Reason to understand and act in the physical world. » — liste_des_programmes_ou_produits https://www.nvidia.com/en-eu/data-center/dgx-cloud/
+  • [Data Center] Alpamayo × AI training [hyperscale] — vendu, interne — autres noms NVIDIA Alpamayo
+     décision : dans_son_metier — métier prévu par sous-marchés
+     « NVIDIA Alpamayo is an open portfolio of AI models, simulation frameworks, and physical AI datasets designed to accelerate the development of safe, transparent, and reasoning-based autonomous vehicles. » — liste_des_programmes_ou_produits https://www.nvidia.com/en-eu/data-center/dgx-cloud/
+  • [Data Center] Groq 3 LPX × AI training [hyperscale] — vendu, licence — autres noms LPX, NVIDIA Groq 3 LPX
+     décision : dans_son_metier — métier prévu par sous-marchés
+     « NVIDIA Groq 3 LPXTM is the inference accelerator for NVIDIA Vera Rubin, designed to meet the low-latency and large-context demands of agentic systems. » — liste_des_programmes_ou_produits https://www.nvidia.com/en-us/data-center/products/
+  • [Edge Computing] GeForce RTX × gaming [consumer] — vendu, interne — autres noms GeForce RTX 50 Series, GeForce RTX GPUs
+     décision : dans_son_metier — métier prévu en bloc
+     « Our products for the gaming market include GeForce RTX GPUs for gaming desktop and laptop PCs, GeForce NOW cloud gaming service, as well as SoCs and development services for game consoles. » — derniers_comptes_annuels https://www.sec.gov/Archives/edgar/data/1045810/000104581026000021/nvda-20260125.htm
+  • [Edge Computing] GeForce NOW × gaming [consumer] — vendu, interne
+     décision : dans_son_metier — métier prévu en bloc
+     « Our products for the gaming market include GeForce RTX GPUs for gaming desktop and laptop PCs, GeForce NOW cloud gaming service, as well as SoCs and development services for game consoles. » — derniers_comptes_annuels https://www.sec.gov/Archives/edgar/data/1045810/000104581026000021/nvda-20260125.htm
+  • [Edge Computing] RTX Spark × gaming [consumer] — vendu, interne — autres noms NVIDIA RTX Spark
+     décision : dans_son_metier — métier prévu en bloc
+     « Reinvented Windows PCs with NVIDIA RTX SparkTM laptops, now shipping from ASUS, Dell, HP, Lenovo, Microsoft Surface and MSI. » — annonces_importantes https://www.sec.gov/Archives/edgar/data/1045810/000104581026000088/0001045810-26-000088.txt
+  • [Edge Computing] DLSS 5 × gaming [consumer] — vendu, interne — autres noms DLSS, NVIDIA DLSS 5
+     décision : dans_son_metier — métier prévu en bloc
+     « Launched NVIDIA DLSS 5 in NBA 2K27 and Hogwarts Legacy, bringing AI-powered, photorealistic lighting and materials to GeForce RTX 50 Series GPUs, GeForce NOW and RTX Spark, and coming soon to Where Winds Meet. » — annonces_importantes https://www.sec.gov/Archives/edgar/data/1045810/000104581026000088/0001045810-26-000088.txt
+  • [Edge Computing] DGX Spark × gaming [consumer] — vendu, interne — autres noms NVIDIA DGX Spark
+     décision : dans_son_metier — métier prévu en bloc
+     « Expanded the NVIDIA local AI lineup with a new NVIDIA DGX Spark 64GB model, bringing near-frontier AI capabilities to desktops at a more accessible price point, and accelerated leading AI models from NVIDIA Nemotron, Black Forest Labs, Liquid AI and Qwen for running AI agents locally, with expanded  » — annonces_importantes https://www.sec.gov/Archives/edgar/data/1045810/000104581026000088/0001045810-26-000088.txt
+  • [Edge Computing] Halos × gaming [consumer] — vendu, interne — autres noms Halos OS, NVIDIA Halos, NVIDIA Halos SAFE framework
+     décision : dans_son_metier — métier prévu en bloc
+     « Introduced new NVIDIA AlpamayoTM development tools and the NVIDIA HalosTM SAFE framework to help developers build and evaluate autonomous-driving systems. » — annonces_importantes https://www.sec.gov/Archives/edgar/data/1045810/000104581026000088/0001045810-26-000088.txt
+  • [Edge Computing] IGX Thor × gaming [consumer] — vendu, interne — autres noms IGX, NVIDIA IGX Thor
+     décision : dans_son_metier — métier prévu en bloc
+     « Discover NVIDIA IGX ThorTM, an industrial-grade platform delivering breakthrough edge AI performance, safety, and reliability for next-gen robots, medical devices, and intelligent industrial systems. » — liste_des_programmes_ou_produits https://www.nvidia.com/en-eu/edge-computing/products/igx/
+  • [Edge Computing] DRIVE Hyperion × gaming [consumer] — vendu, interne — autres noms DRIVE, NVIDIA DRIVE Hyperion
+     décision : dans_son_metier — métier prévu en bloc
+     « Leveraging our technology leadership in AI and building on long-standing relationships across several hundred automotive ecosystem partners, we are delivering a full stack end-to-end solution for the AV market under the DRIVE Hyperion platform. » — derniers_comptes_annuels https://www.sec.gov/Archives/edgar/data/1045810/000104581026000021/nvda-20260125.htm
+  • [Edge Computing] Quadro/NVIDIA RTX × gaming [consumer] — vendu, interne — autres noms NVIDIA RTX GPUs, Quadro, RTX PRO
+     décision : dans_son_metier — métier prévu en bloc
+     « The Graphics segment includes GeForce GPUs for gaming and PCs, and Quadro/NVIDIA RTX GPUs for enterprise workstation graphics. » — comptes_intermediaires https://www.sec.gov/Archives/edgar/data/1045810/000104581026000075/nvda-20260726.htm
+  • [Data Center] HGX × AI training [hyperscale] — vendu, interne — autres noms NVIDIA HGX
+     décision : dans_son_metier — métier prévu par sous-marchés
+     « The NVIDIA HGXTM platform brings together the full power of NVIDIA GPUs, NVIDIA NVLink, NVIDIA networking, and fully optimized AI and high-performance computing (HPC) software stacks to drive the highest application performance and the fastest time to insights for every data center. » — liste_des_programmes_ou_produits https://www.nvidia.com/en-us/data-center/products/
+  • [Data Center] MGX × AI training [hyperscale] — vendu, interne — autres noms NVIDIA MGX
+     décision : dans_son_metier — métier prévu par sous-marchés
+     « NVIDIA MGXTM is a modular reference architecture for accelerated computing that supports hundreds of GPU, DPU, CPU, storage, and networking combinations for AI, high-performance computing, and NVIDIA OmniverseTM workloads. » — liste_des_programmes_ou_produits https://www.nvidia.com/en-us/data-center/products/
+  • [Data Center] STX × AI training [hyperscale] — vendu, interne — autres noms NVIDIA STX, Vera BlueField-4 STX
+     décision : dans_son_metier — métier prévu par sous-marchés
+     « By leveraging the NVIDIA Vera Rubin architecture, BlueField-4, and Spectrum-X networking, the NVIDIA STX modular foundation serves as the basis for building a universal data engine that accelerates the full AI lifecycle, from training and analytics to real-time agentic inference. » — liste_des_programmes_ou_produits https://www.nvidia.com/en-us/data-center/products/
+  • [Data Center] RTX PRO 6000 Blackwell Server Edition × AI training [hyperscale] — vendu, interne — autres noms NVIDIA RTX PRO 6000 Blackwell Server Edition
+     décision : dans_son_metier — métier prévu par sous-marchés
+     « The NVIDIA RTX PRO 6000 Blackwell Server Edition GPU delivers a powerful combination of AI and visual computing capabilities to accelerate enterprise data center workloads. » — liste_des_programmes_ou_produits https://www.nvidia.com/en-us/data-center/products/
+  • [Data Center] RTX PRO 4500 Blackwell Server Edition × AI training [hyperscale] — vendu, interne — autres noms NVIDIA RTX PRO 4500 Blackwell Server Edition
+     décision : dans_son_metier — métier prévu par sous-marchés
+     « The NVIDIA RTX PROTM 4500 Blackwell Server Edition GPU, based on the revolutionary NVIDIA Blackwell architecture, is an energy-efficient, multi-workload accelerator designed to deliver breakthrough performance across a broad range of enterprise workloads, from AI inference, data science, and process » — liste_des_programmes_ou_produits https://www.nvidia.com/en-us/data-center/products/
+  • [Data Center] DGX Rubin NVL8 × AI training [hyperscale] — vendu, interne — autres noms NVIDIA DGX Rubin NVL8
+     décision : dans_son_metier — métier prévu par sous-marchés
+     « NVIDIA DGX Rubin NVL8 is a liquid-cooled AI system powered by eight NVIDIA Rubin GPUs and sixth-generation NVLink, purpose-built to accelerate training, inference, and post-training for every AI workload. » — liste_des_programmes_ou_produits https://www.nvidia.com/en-us/data-center/products/
+  • [Data Center] DGX Vera Rubin NVL72 × AI training [hyperscale] — vendu, interne — autres noms NVIDIA DGX Vera Rubin NVL72
+     décision : dans_son_metier — métier prévu par sous-marchés
+     « NVIDIA DGXTM Vera Rubin NVL72 provides enterprises with a turnkey, ready-to-deploy AI infrastructure solution built upon the NVIDIA Rubin platform, purpose-built to be deployed at scale to accelerate the most complex AI models. » — liste_des_programmes_ou_produits https://www.nvidia.com/en-us/data-center/products/
+  • [Data Center] GB200 NVL72 × AI training [hyperscale] — vendu, interne — autres noms NVIDIA GB200 NVL72
+     décision : dans_son_metier — métier prévu par sous-marchés
+     « The NVIDIA GB200 NVL72 connects 36 NVIDIA Grace CPUs and 72 NVIDIA Blackwell GPUs in a rack-scale design, supercharging generative AI, data processing, and high-performance computing. » — liste_des_programmes_ou_produits https://www.nvidia.com/en-us/data-center/products/
+
+ Listes de l'émetteur :
+   [couvert] segment_publie : Data Center (activites / nvda:DataCenterMember)
+   [couvert] segment_publie : Edge Computing (activites / nvda:EdgeComputingMember)
+   [couvert] liste_du_document : Data Center
+   [couvert] liste_du_document : Edge Computing
+   [couvert] liste_du_document : Compute & Networking
+   [couvert] liste_du_document : Graphics
+   [couvert] liste_du_document : Hyperscale
+   [NON COUVERT] liste_du_document : AI Clouds, Industrial, & Enterprise
+   [NON COUVERT] liste_du_document : GeForce GPUs
+   [couvert] liste_du_document : Quadro/NVIDIA RTX GPUs
+   [couvert] liste_du_document : ACIE
+   [NON COUVERT] liste_du_document : AI Clouds, Industrial, and Enterprise
+   [NON COUVERT] liste_du_document : Data Center accelerated computing and networking platforms
+   [NON COUVERT] liste_du_document : AI solutions and software
+   [NON COUVERT] liste_du_document : Automotive platforms and autonomous and electric vehicle solutions
+   [couvert] liste_du_document : Gaming
+   [couvert] liste_du_document : Professional Visualization
+   [couvert] liste_du_document : Automotive
+   [couvert] liste_du_document : GeForce RTX GPUs
+   [couvert] liste_du_document : GeForce NOW cloud gaming service
+   [NON COUVERT] liste_du_document : SoCs and development services for game consoles
+ Débat : Faut-il scinder Edge Computing en sous-lignes (Gaming, Professionnel, Automobile) pour refléter la diversité des moteurs de croissance, alors que le modèle le prévoit en bloc ? — lignes [('edge computing', '')] — « Edge Computing highlights devices for agentic and physical AI including PCs, game consoles, workstations, AI-RAN base stations, robotics and automotive. »
+   gestes : scinder ('edge computing', '') ['Gaming', 'Professionnel', 'Automobile']
+   après : Data Center |   Hyperscale |   ACIE | Gaming | Professionnel | Automobile | Hugging Face
+ Axe de suivi : [Géographie] China — paramètre : Montant des livraisons de produits Data Center vers la Chine (licences USG, restrictions PRC, tarif 25%) — lignes [('data center', 'hyperscale'), ('data center', 'acie')]
+   effet : Les revenus Data Center en Chine sont plafonnés par les licences et les restrictions d'export ; le paramètre fixe la contribution China dans les hypothèses Hyperscale et ACIE, et le Q4 FY27 exclut explicitement le compute Data Center Chine.
+   dernier point : « Shipments of Data Center Hopper products to China during the quarter were $2.4 billion. »
+ Axe de suivi : [Type de client] neoclouds — paramètre : Revenus sous accords avec les neoclouds et ramp des racks chez ces partenaires — lignes [('data center', 'hyperscale'), ('data center', 'acie')]
+   effet : La croissance des neoclouds (CoreWeave, Nebius, SpaceXSI…) alimente les hypothèses de revenus Hyperscale et ACIE, car ils absorbent les nouveaux racks Vera Rubin et les CPU Vera.
+   dernier point : « expectations regarding revenue under agreements with neoclouds »
+ Axe de suivi : [Partenaire] OpenAI / SB Energy PORTS-Pike — paramètre : GW sécurisés (4,25 GW + option 3,8 GW), calendrier de mise en service et revenus attendus par génération d'infrastructure — lignes [('data center', 'hyperscale'), ('data center', 'acie')]
+   effet : Le campus dédié à OpenAI, avec ~1,5 M de GPU et 150-200 Md$ de revenus par génération, constitue un volume pluriannuel à intégrer dans les hypothèses Hyperscale et ACIE.
+   dernier point : « Each generation of NVIDIA infrastructure deployed at PORTS-Pike could represent approximately 1.5 million NVIDIA GPUs, or approximately $150 billion to $200 billion in NVIDIA revenue. »
+ Axe de suivi : [Canal] CSP / hyperscalers cloud — paramètre : Disponibilité générale des instances Vera Rubin et CPU Vera chez les CSP (OCI, Google Cloud, Azure, etc.) — lignes [('data center', 'hyperscale')]
+   effet : Le déploiement des instances Vera Rubin chez les CSP conditionne le rythme de ramp et donc les hypothèses de revenus Hyperscale.
+   dernier point : « announcing general availability of Vera Rubin NVL72 systems and Vera CPUs on Oracle Cloud Infrastructure, general availability of Google Cloud's Vera Rubin-powered A5X instances »
+ Axe de suivi : [Type de client] frontier labs / modèles ouverts — paramètre : Adoption des modèles ouverts (Nemotron, Cosmos, GR00T) et demande de compute des frontier labs — lignes [('data center', 'hyperscale'), ('data center', 'acie'), ('hugging face', '')]
+   effet : La popularité des modèles ouverts et la demande des frontier labs soutiennent les hypothèses de revenus Hyperscale/ACIE et la monétisation de Hugging Face.
+   dernier point : « Open-source foundation models are rapidly growing in popularity with developers worldwide. »
+ Axe de suivi : [Canal] OEM/ODM PC (ASUS, Dell, HP, Lenovo, Microsoft, MSI) — paramètre : Lancement et volumes de laptops RTX Spark chez les OEM — lignes [('edge computing', '')]
+   effet : Le ramp des PC RTX Spark via les OEM détermine la trajectoire des revenus Edge Computing, en plus de la pression sur les prix mémoire et systèmes.
+   dernier point : « Reinvented Windows PCs with NVIDIA RTX SparkTM laptops, now shipping from ASUS, Dell, HP, Lenovo, Microsoft Surface and MSI. »
+ Axe de suivi : [Partenaire] MediaTek / NVLink Fusion custom XPUs — paramètre : Étendue du partenariat et adoption de NVLink Fusion par les designers de XPUs custom — lignes [('data center', 'hyperscale'), ('data center', 'acie')]
+   effet : L'extension du rack-scale aux XPUs custom via NVLink Fusion élargit le marché adressable et alimente les hypothèses Hyperscale et ACIE.
+   dernier point : « Deepened partnership with MediaTek across cloud infrastructure, local computing and automotive, extending NVIDIA's rack-scale platform to custom XPUs through NVIDIA NVLink FusionTM. »
+ Axe de suivi : [Partenaire] Chaîne d'approvisionnement (Amkor, Samsung, Siliconware, etc.) — paramètre : Montant des engagements d'approvisionnement (390 Md$) et capacité de packaging/mémoire — lignes [('data center', 'hyperscale'), ('data center', 'acie'), ('edge computing', '')]
+   effet : La capacité sécurisée auprès des partenaires fixe le plafond de livraisons et donc les hypothèses de revenus Data Center et Edge Computing.
+   dernier point : « Our supply commitments increased from $279 billion last quarter to $390 billion, primarily related to the multi-year procurement of memory supply. »
+ Axe de suivi : [Type de client] capital providers / plateformes de financement — paramètre : Montant de capital tiers mobilisé (>500 Md$) via Apollo, BlackRock, Blackstone, Brookfield, Goldman Sachs, KKR — lignes [('data center', 'hyperscale'), ('data center', 'acie')]
+   effet : La disponibilité de financement tiers pour les clients AI clouds lève la contrainte de capital et soutient les hypothèses de revenus Hyperscale et ACIE.
+   dernier point : « Announced strategic partnerships to establish independent compute financing platforms with Apollo, BlackRock, Blackstone, Brookfield, Goldman Sachs and KKR to mobilize over $500 billion of third-party »
+ Écart entre les deux lectures : ai enterprise × sans marché : lu par la lecture 2 seulement
+ Écart entre les deux lectures : dgx rubin nvl8 × sans marché : lu par la lecture 1 seulement
+ Écart entre les deux lectures : dgx vera rubin nvl72 × sans marché : lu par la lecture 1 seulement
+ Écart entre les deux lectures : gb200 nvl72 × sans marché : lu par la lecture 1 seulement
+ Écart entre les deux lectures : hgx × sans marché : lu par la lecture 1 seulement
+ Écart entre les deux lectures : mgx × sans marché : lu par la lecture 1 seulement
+ Écart entre les deux lectures : nvidia rtx pro 4500 blackwell server edition × sans marché : lu par la lecture 1 seulement
+ Écart entre les deux lectures : nvidia rtx pro 6000 blackwell server edition × sans marché : lu par la lecture 1 seulement
+ Écart entre les deux lectures : nvidia stx × sans marché : lu par la lecture 1 seulement
+ Journal : 1 métiers : 0 refus → 0
+ Journal : 2 métier manquant : 0 refus → 0
+ Journal : 3a découpage : 1 refus → 0
+ Journal : 3b inventaire 1 : 0 refus → 0
+ Journal : 3b inventaire 2 : 0 refus → 0
+ Journal : 3c classement : 0 refus → 0
+ Journal : 4 débats : 2 refus → 2
+ Journal : 5 axes de suivi : 0 refus → 0
+ Journal : listes : 0 refus → 0
+ Refus : 4 débats : On September 2, 2026, NVIDIA Corporation (“NVIDIA”) entered into a definitive agreement to acquire Hugging Face, Inc. (“Hugging Face”). — point d'arrivée : geste 1 (creer) : c'est déjà une ligne
+ Refus : 4 débats : Shipments of Data Center Hopper products to China during the quarter were $2.4 billion. — point d'arrivée : geste 1 (deplacer) : ligne absente du tableau à ce moment (('hopper', 'ai training'))
+ Signal : métier « Data Center » : société absorbée « Mellanox » rangée comme ancien nom
+ Signal : inventaire : 2 entrée(s) retirée(s) (un métier, un de ses anciens noms ou un sous-marché relevé comme élément)
+ Signal : nom publié par la société non couvert : « AI Clouds, Industrial, & Enterprise »
+ Signal : nom publié par la société non couvert : « GeForce GPUs »
+ Signal : nom publié par la société non couvert : « AI Clouds, Industrial, and Enterprise »
+ Signal : nom publié par la société non couvert : « Data Center accelerated computing and networking platforms »
+ Signal : nom publié par la société non couvert : « AI solutions and software »
+ Signal : nom publié par la société non couvert : « Automotive platforms and autonomous and electric vehicle solutions »
+ Signal : nom publié par la société non couvert : « SoCs and development services for game consoles »
+
+ Relecture (lue) : 5 remarque(s)
+   - double_compte ('hugging face', '')  : Hugging Face n'est qu'un accord d'acquisition signé non conclu, pas un métier en construction générant des revenus ; il est déjà couvert par la règle des accords signés non conclus et ne doit pas être une ligne de métier à côté des produits.
+   - classement ('halos', 'gaming')  : Les phrases présentent Halos comme un framework de sécurité pour le développement de systèmes de conduite autonome (automotive), pas comme un produit gaming du métier Edge Computing.
+   - classement ('igx thor', 'gaming')  : Les phrases décrivent IGX Thor comme une plateforme edge AI industrielle pour robots, dispositifs médicaux et systèmes industriels, pas un produit gaming.
+   - classement ('drive hyperion', 'gaming')  : Les phrases présentent DRIVE Hyperion comme une solution full stack pour le marché des véhicules autonomes (automotive), pas un produit gaming.
+   - classement ('quadro nvidia rtx', 'gaming')  : Les phrases classent Quadro/NVIDIA RTX dans le segment Graphics pour le graphisme professionnel en station de travail, pas dans le gaming.
+   refus : remarque 6 : marché de L29, qui n'est pas une ligne propre

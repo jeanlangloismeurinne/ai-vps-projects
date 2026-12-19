@@ -20,7 +20,7 @@ KP="app/modules/connaissance/passages.py"
 mutations=(
 # [P1] métiers
 "$P¦        if s.membre not in couverts and F(s.nom) not in noms:¦        if False:¦[P1] un segment du plancher"
-"$P¦            if seg is None:¦            if seg is None and False:¦[P1] un segment que le plancher ne publie pas"
+"$P¦            if coeur.membre_de(str(s or \"\"), segments) is None:¦            if False:¦[P1] un segment que le plancher ne publie pas"
 "$P¦        return \"\" if x.get(\"statut\") in (C.METIER_VENDU, C.EN_CONSTRUCTION) else \\¦        return \"\" if True else \\¦[P1] un statut hors de la liste"
 "$P¦        if avant:¦        if False:¦[P1] une phrase paraphrasée déclenche"
 "$P¦            elif not dans(x.get(\"phrase\"), p[\"texte\"]):¦            elif False:¦[P1] une phrase paraphrasée déclenche"
@@ -172,6 +172,11 @@ mutations=(
 "$K¦        if parents(rangs) == parents(self.arbre()) and not any(g.genre == SUIVRE for g in gestes):¦        if False:¦[A] geste impossible refusé et nommé : un geste sans effet"
 "$K¦        if parents(rangs) == parents(self.arbre()) and not any(g.genre == SUIVRE for g in gestes):¦        if parents(rangs) == parents(self.arbre()):¦[A] suivre : un débat conclut"
 "$K¦                    raise GesteImpossible(f\"{quoi} : le nom de ce qu'on suit, et un seul\")¦                    pass¦[A] suivre sans nommer"
+# [P1] le découpage choisi par la société (référentiel 2.4.0)
+"$P¦    retenu = max(ordre, key=lambda a: (compte[a], -ordre.index(a))) if ordre else None¦    retenu = ordre[0] if ordre else None¦[P1] une société découpée par zones"
+"$P¦            if seg.axe != retenu:¦            if False:¦[P1] des métiers qui mélangent"
+"$P¦    for a in dict.fromkeys(s.axe for s in segments):¦    for a in list(dict.fromkeys(s.axe for s in segments))[:1]:¦[P1] deux découpages publiés"
+"$P¦    plancher = res[\"plancher\"]¦    pass¦[P1] une société découpée par zones"
 # [X] axes de suivi (contrat 2.1.0)
 "$P¦        if not lids or [v for v in lids if v not in lignes_modele]:¦        if not lids:¦[X] un axe qui désigne un élément"
 "$P¦        for champ in (\"angle\", \"nom\", \"parametre\", \"effet\"):¦        for champ in (\"angle\", \"nom\", \"effet\"):¦[X] un axe sans paramètre"

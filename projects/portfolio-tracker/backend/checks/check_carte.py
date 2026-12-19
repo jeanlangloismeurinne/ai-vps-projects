@@ -131,6 +131,32 @@ check(c5 is not None and "1 métiers : 1 refus → 0" in c5.journal
       and getattr(metier(c5, "Instruments"), "origine", None) == C.DE_LA_SYNTHESE
       and not c5.refus, "[P1] la correction juste est gardée", str(c5 and c5.journal))
 
+# ── [P1] le découpage choisi par la société (référentiel 2.4.0) ─────────────────────────────────────
+
+c_dp, s_dp, _ = relever(cpt=comptes_deux())
+noms_dp = [m.nom for m in (c_dp.metiers if c_dp else ())]
+msg_dp = appels(s_dp, "metiers")[0][2] if appels(s_dp, "metiers") else ""
+check(c_dp is not None and "North America" not in noms_dp and "Europe" not in noms_dp
+      and not [x for x in c_dp.listes if x.nom in ("North America", "Europe")]
+      and "Découpage « secteurs opérationnels" in msg_dp and "Découpage « chiffre d'affaires ventilé" in msg_dp,
+      "[P1] deux découpages publiés : le modèle voit les deux ; celui que ses métiers reprennent fait le plancher, "
+      "l'autre n'ajoute aucun métier", f"{noms_dp} {[x.nom for x in (c_dp.listes if c_dp else ())]}")
+ZONES = [{"nom": "North America", "phrase": ANNUEL[8], "statut": "vendu", "anciens_noms": [], "segments": ["North America"]},
+         {"nom": "Europe", "phrase": ANNUEL[8], "statut": "vendu", "anciens_noms": [], "segments": ["Europe"]}]
+c_zn, _, _ = relever(Simule(metiers=ZONES, decoupage=[]), cpt=comptes_deux())
+noms_zn = [m.nom for m in (c_zn.metiers if c_zn else ())]
+check(c_zn is not None and noms_zn[:2] == ["North America", "Europe"] and "Instruments" not in noms_zn
+      and "Therapeutics" not in noms_zn and c_zn.metiers[0].segments == ("North America",)
+      and [x.nom for x in c_zn.listes if x.source == C.SEGMENT_PUBLIE] == ["North America", "Europe"],
+      "[P1] une société découpée par zones : ses métiers sont des zones, la ventilation par produits n'ajoute aucun "
+      "métier", str(noms_zn))
+c_mx, _, _ = relever(Simule(metiers=ZONES + [{**METIERS[0], "segments": ["Instruments"]}], decoupage=[]),
+                     cpt=comptes_deux())
+check(c_mx is not None and any("d'un autre découpage" in r and "Instruments" in r for r in c_mx.refus)
+      and all(s_ in ("North America", "Europe") for m in c_mx.metiers for s_ in m.segments),
+      "[P1] des métiers qui mélangent deux découpages : le segment de l'autre est refusé et nommé",
+      str(c_mx and c_mx.refus))
+
 # ── [P2] métier manquant (pages produits) ────────────────────────────────────────────────────────────
 
 PAGE_PRODUITS = ["Zeta Cloud gives every hospital a secure archive of its analyzer results, sold by subscription.",

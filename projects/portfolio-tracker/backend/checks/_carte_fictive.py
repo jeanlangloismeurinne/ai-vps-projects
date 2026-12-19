@@ -42,6 +42,20 @@ def run(coro):
 
 # ── La société fictive : ses comptes (deux secteurs publiés) et ses documents ──────────────────────
 
+def comptes_deux(secteurs=("North America", "Europe"), activites=("Instruments", "Therapeutics")):
+    """Deux découpages publiés (référentiel 2.4.0) : secteurs opérationnels par zones, ventilation par produits."""
+    cellules = tuple(m4.CelluleVentilee(axe=a, ligne="chiffre_affaires", membre=m, libelle=m, periode="FY2025",
+                                        valeur=100.0, origine="publie", parent="", concept="Revenues",
+                                        document="doc-xbrl", depot="0000-25")
+                     for a, ms in (("secteurs", secteurs), ("activites", activites)) for m in ms)
+    v = m4.Ventilation(statut=m4.VENTILEE, axes=("secteurs", "activites"), cellules=cellules,
+                       decoupages=(m4.Decoupage(axe="secteurs", id="d1", membres=tuple(secteurs), motif="fictif"),
+                                   m4.Decoupage(axe="activites", id="d2", membres=tuple(activites), motif="fictif")))
+    return m4.Comptes(emetteur=EMETTEUR, etat="etabli", famille=m4.Famille(
+        id="generaliste", libelle="généraliste", a_un_gabarit=True, auteur="systeme", motif="fictif"),
+        document="doc-xbrl", ventilation=v)
+
+
 def comptes(membres=("Instruments", "Therapeutics"), axe=AXE):
     cellules = tuple(m4.CelluleVentilee(axe=axe, ligne="chiffre_affaires", membre=m, libelle=m,
                                         periode="FY2025", valeur=100.0, origine="publie", parent="",
@@ -63,6 +77,7 @@ ANNUEL = [
     "Fictinib entered Phase 2 for psoriasis in March 2026.",                                           # 5
     "Our platform has generated three additional preclinical programs that we have not disclosed.",    # 6
     "Rien d'autre.",                                                                                   # 7
+    "We also present our sales by region: North America and Europe.",                                 # 8
 ]
 COMMUNIQUE = [
     "Communiqué fictif.",

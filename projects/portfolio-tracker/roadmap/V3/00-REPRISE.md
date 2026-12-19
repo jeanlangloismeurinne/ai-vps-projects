@@ -59,9 +59,12 @@ sections repliables, débats lisibles, maquette du tableau de lignes au glisser-
 l'identité d'une ligne ; débats avec point d'arrivée en gestes appliqués par le code (avant / après à l'écran ; geste
 sans effet refusé) ; étape « axes de suivi » ; validation des axes. Relevés NVDA 585, RVMD 583, SpaceX 584
 (`mesures/2026-12-18-lot4c/`). Détail et constats : `M6-carte-sources-profit.md` « Arbitrages du 2026-12-18 ».
-**Prochain pas** : votre lecture des trois cartes à l'écran ; arbitrages ouverts — (1) trop d'axes, dont des moteurs
-d'une seule ligne : resserrer la consigne ou laisser à votre arbitrage ; (2) ajouter le geste « suivre en axe »
-comme point d'arrivée d'un débat ; (3) validation de la maquette du tableau — puis lot 5.
+**2026-12-19 (arbitrages rendus, référentiel 2.4.0)** : axes triés à l'écran (transverses / moteurs d'une seule ligne) ;
+geste « suivre » ; le découpage choisi par la société (tous les découpages des comptes montrés, un seul retenu par le
+code, un métier peut être une zone) ; **maquette du tableau VALIDÉE**. Détail : `M6-carte-sources-profit.md`
+« Arbitrages du 2026-12-19 ».
+**Prochain pas** : spécification du lot 5 (relecture de la carte : gestes enregistrés au PV, rejoués sur une carte
+relevée de nouveau, chat qui propose des gestes), à faire valider, puis construction.
 
 **Ensuite, lot 5 de M6 (arbitré le 2026-12-13)** : relecture conversationnelle de la carte (glisser-déposer + chat ;
 le chat propose, un geste typé confirmé modifie la carte ; journal des corrections = mesure de l'autonomie) —

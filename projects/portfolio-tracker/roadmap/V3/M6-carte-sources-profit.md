@@ -382,4 +382,22 @@ La charte dit qu'un module qui produit du sens est relu par un humain tant que s
   Le vocabulaire des gestes ne sait pas dire « ce débat se suit en axe » (BeOne : le modèle a proposé un geste sans
   effet, désormais refusé).
 
+### Arbitrages du 2026-12-19 — référentiel 2.4.0
+
+- **Axes** : consigne resserrée (un axe concerne au moins deux lignes ou un paramètre non publié ; le moteur d'une
+  seule ligne relève de ses hypothèses) — insuffisante seule (SpaceX 587 : 11 axes dont 6 sur la seule ligne SI) ;
+  l'écran **trie** : axes qui traversent au moins deux lignes, puis, repliés, les moteurs d'une seule ligne (un vrai
+  axe sur une ligne reste possible : neoclouds → ACIE). Aucun filtre par le code.
+- **Geste « suivre »** : un débat peut conclure en un axe de suivi, lignes inchangées (SpaceX : partage de la valeur
+  avec EchoStar → suivi pour Starlink Mobile).
+- **La géographie n'est pas un axe par principe** (mise en garde de l'utilisateur : une société découpée par zones a
+  ses produits en axes). Constat : la consigne des métiers disait « activités », et le plancher lisait la ventilation
+  par produits avant les secteurs opérationnels. Correction : le modèle voit TOUS les découpages publiés des comptes
+  (secteurs opérationnels, ventilation par produits), suit celui des documents les plus récents ; un métier peut
+  être une zone ; le code retient le découpage que les métiers reprennent le plus (égalité : `axes_plancher`) et
+  refuse, nommé, un segment d'un autre (double compte). L'ordre `axes_plancher` est gardé : mesuré à blanc, chez
+  NVDA les secteurs opérationnels portent encore l'ancien découpage (Compute & Networking / Graphics).
+- **Maquette du tableau des lignes : VALIDÉE** (tableau à gauche, débats et axes à droite, trois niveaux, un motif
+  par validation). Prochain : spécification puis construction du lot 5.
+
 6. **Acceptation** puis suppression de l'inventaire de l'ancien code.
