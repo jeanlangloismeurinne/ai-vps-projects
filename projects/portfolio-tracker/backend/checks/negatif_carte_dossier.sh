@@ -23,9 +23,9 @@ mutations=(
 "$D¦    documents = sorted(f\"{e}:{l}\" for e, l in await K.lectures_lues(connaissance, emetteur))¦    documents = []¦[R] un document lu de plus"
 "$D¦    methode = {k: v for k, v in r.items() if not k.startswith(\"_\") and k not in _SECTIONS_SANS_EFFET}¦    methode = {}¦[R] une méthode de relevé ou des segments publiés changés"
 "$D¦                        \"segments\": S.vers_dict(C.segments_publies(comptes)),¦                        \"segments\": [],¦[R] une méthode de relevé ou des segments publiés changés"
-"$D¦_SECTIONS_SANS_EFFET = (\"dossier\", \"ecran\", \"version\")¦_SECTIONS_SANS_EFFET = (\"ecran\", \"version\")¦[R] la section de la validation"
-"$D¦_SECTIONS_SANS_EFFET = (\"dossier\", \"ecran\", \"version\")¦_SECTIONS_SANS_EFFET = (\"dossier\", \"version\")¦[R] l'écran et le numéro de version"
-"$D¦_SECTIONS_SANS_EFFET = (\"dossier\", \"ecran\", \"version\")¦_SECTIONS_SANS_EFFET = (\"dossier\", \"ecran\")¦[R] l'écran et le numéro de version"
+"$D¦_SECTIONS_SANS_EFFET = (\"dossier\", \"ecran\", \"chat\", \"version\")¦_SECTIONS_SANS_EFFET = (\"ecran\", \"chat\", \"version\")¦[R] la section de la validation"
+"$D¦_SECTIONS_SANS_EFFET = (\"dossier\", \"ecran\", \"chat\", \"version\")¦_SECTIONS_SANS_EFFET = (\"dossier\", \"chat\", \"version\")¦[R] l'écran et le numéro de version"
+"$D¦_SECTIONS_SANS_EFFET = (\"dossier\", \"ecran\", \"chat\", \"version\")¦_SECTIONS_SANS_EFFET = (\"dossier\", \"ecran\", \"chat\")¦[R] l'écran et le numéro de version"
 "$D¦        courantes = [x for x in rangees if x.cle == cle]¦        courantes = []¦[R] mêmes documents, mêmes comptes"
 # [P] permis, comptes, modèle
 "$D¦        if a_relever and not releve_permis:¦        if False:¦[P] relevé non permis"

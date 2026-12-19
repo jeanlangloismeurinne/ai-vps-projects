@@ -11,6 +11,7 @@ import { useState, useEffect, useCallback } from 'react'
 import { Card, CardHeader, CardBody, Badge, EmptyState } from './index'
 import Repli from './Repli'
 import TableauLignes, { geste, versServeur, QUALIFS } from './TableauLignes'
+import ChatCarte from './ChatCarte'
 
 const API = process.env.NEXT_PUBLIC_API_URL || 'http://localhost:8050'
 
@@ -432,6 +433,7 @@ export default function CarteEmetteur({ emetteur }) {
   const [vue, setVue] = useState(null)
   const [err, setErr] = useState(null)
   const [journal, setJournal] = useState([])
+  const [demande, setDemande] = useState(null)   // lot 5b-1 : « pourquoi ? » sur une ligne, envoyé au chat
   const [conflits, setConflits] = useState([])
   const [abandons, setAbandons] = useState([])
   useEffect(() => {
@@ -495,7 +497,15 @@ export default function CarteEmetteur({ emetteur }) {
             {(c.arbre || []).length > 0 && (
               <Repli niveau={2} titre={`Lignes de la carte (${(c.retenue ? c.retenue.arbre : c.arbre).length})`}
                 resume={journal.length ? `${journal.length} correction(s) de votre part` : 'telles que relevées'}>
-                <TableauLignes key={c.empreinte} vue={vue} emetteur={emetteur} journal={journal} setJournal={setJournal} />
+                <div className="flex flex-wrap items-start gap-4">
+                  <div className="min-w-0" style={{ flex: '999 1 420px' }}>
+                    <TableauLignes key={c.empreinte} vue={vue} emetteur={emetteur} journal={journal} setJournal={setJournal}
+                      onPourquoi={r => setDemande({ texte: `Pourquoi « ${r.nom} » est-elle une ligne ?`, ligne: r.cle, n: Date.now() })} />
+                  </div>
+                  <div className="min-w-0" style={{ flex: '1 1 340px' }}>
+                    <ChatCarte key={c.empreinte} vue={vue} emetteur={emetteur} journal={journal} setJournal={setJournal} demande={demande} />
+                  </div>
+                </div>
               </Repli>
             )}
             {(carte.metiers || []).length > 0 && (

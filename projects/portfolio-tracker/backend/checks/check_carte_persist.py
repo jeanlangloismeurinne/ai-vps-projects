@@ -14,6 +14,9 @@ réseau, aucun modèle réel, aucune dépense.
   [B4] même résultat que la connexion ait ou non le codec JSON du service
   [B5] le passage du déclencheur avec la carte rangée en base (collecte et modèles simulés) : même carte, même
        dépense déclarée une fois qu'en mémoire, le dossier arrêté pour votre relecture ; votre validation rangée
+  [B6] (migration 069, lot 5b-1) la dépense du chat : relue comme en mémoire (le budget de l'écran compris) ; la
+       base refuse ce que le contrat refuse — un texte de question ou de réponse (la conversation n'est pas
+       gardée), une dépense négative, un statut inconnu, une carte mal formée, un nombre de validations absent
 
 Lancer : `bash checks/avec_base.sh check_carte_persist` (VPS, une fois 068 appliquée), ou sur une base jetable où
 063 → 068 sont appliquées : `CHECK_DB_URL=postgresql://… python3 checks/check_carte_persist.py`.
@@ -49,9 +52,12 @@ from app.modules.carte import serialisation as S  # noqa: E402
 from app.modules.chef_de_dossier import contrat as CD  # noqa: E402
 from app.modules.etude import contrat as T  # noqa: E402
 
-TABLES = ("profits_cartes", "profits_declarations", "profits_validations")
+TABLES = ("profits_cartes", "profits_declarations", "profits_validations", "profits_chat")
 E_ = CF.EMETTEUR
 JOUR = CF.LE
+QUESTION = {"emetteur": E_, "carte": "e" * 64, "validations": 0, "le": JOUR, "statut": "lue",
+            "depense": {"modeles_usd": 0.002, "web_usd": 0.0}, "renvoyee": False, "citations": 1,
+            "citations_non_retrouvees": 0, "propositions": 0, "ecartees": 0}
 
 
 async def _refuse(conn, sql: str, *args) -> bool:
@@ -82,7 +88,10 @@ async def _gestes(depot) -> tuple:
         refus = ""
     except C.ValidationRefusee as exc:
         refus = str(exc)
+    await depot.ajouter_question(QUESTION)       # [B6] une question au chat avant la 1re validation : hors budget
+    await depot.ajouter_question({**QUESTION, "validations": 2})
     ecran = await C.vue_ecran(depot, E_)
+    ecran["questions"] = [dict(x) for x in await depot.questions(E_)]
     ecran["refus"] = refus
     for x in ecran["validations"]:      # le rang est celui de la base ou de la mémoire : il n'est pas comparé
         x.pop("rang", None)
@@ -109,6 +118,10 @@ async def _comparer(conn, etiquette: str) -> tuple:
     b.check(base[3] == 2 and base[4] == 1 and base[0]["validation_en_vigueur"]["sur_la_carte_en_vigueur"] is True,
             f"[B1]{etiquette} deux cartes rangées (l'échec garde sa dépense), une déclarée, la validation sur la "
             "carte en vigueur")
+    b.check(base[0]["chat"] == {"depense_usd": 0.002, "plafond_usd": base[0]["chat"]["plafond_usd"], "validations": 2}
+            and base[0]["questions"] == mem[0]["questions"] and len(base[0]["questions"]) == 2,
+            f"[B6]{etiquette} la dépense du chat relue de la base comme en mémoire ; le budget ne compte que depuis "
+            "la dernière validation")
     return base[0], base[2]
 
 
@@ -176,6 +189,28 @@ async def _verifier_contraintes(conn, etiquette: str) -> None:
     b.check(await va({**val, "debats": val["debats"] * 4}), f"[B3]{etiquette} validation avec trop de débats : refusée")
     b.check(await va(val, emetteur="AUTRE"), f"[B3]{etiquette} validation qui contredit sa colonne : refusée")
 
+    async def qu(l, emetteur=E_):
+        return await _refuse(conn, "INSERT INTO profits_chat (emetteur, contenu) VALUES ($1, $2::text::jsonb)",
+                             emetteur, json.dumps(l))
+    b.check(not await qu(QUESTION), f"[B6]{etiquette} (témoin) une question bien formée est acceptée")
+    b.check(await qu({**QUESTION, "question": "Pourquoi ?"}),
+            f"[B6]{etiquette} chat : le texte d'une question refusé (la conversation n'est pas gardée)")
+    b.check(await qu({**QUESTION, "reponse": "Parce que."}),
+            f"[B6]{etiquette} chat : le texte d'une réponse refusé")
+    b.check(await qu({**QUESTION, "depense": {"modeles_usd": -0.1, "web_usd": 0.0}}),
+            f"[B6]{etiquette} chat : dépense négative refusée")
+    b.check(await qu({**QUESTION, "depense": {"modeles_usd": 0.0, "web_usd": -0.1}}),
+            f"[B6]{etiquette} chat : dépense web négative refusée")
+    b.check(await qu({k: v for k, v in QUESTION.items() if k != "depense"}),
+            f"[B6]{etiquette} chat : sans dépense, refusée")
+    b.check(await qu({**QUESTION, "statut": "devinee"}), f"[B6]{etiquette} chat : statut inconnu refusé")
+    b.check(await qu({**QUESTION, "carte": "x"}), f"[B6]{etiquette} chat : carte mal formée refusée")
+    b.check(await qu({k: v for k, v in QUESTION.items() if k != "validations"}),
+            f"[B6]{etiquette} chat : sans le nombre de validations vues, refusée")
+    b.check(await qu({**QUESTION, "validations": "1"}),
+            f"[B6]{etiquette} chat : le nombre de validations écrit en texte, refusé")
+    b.check(await qu(QUESTION, emetteur="AUTRE"), f"[B6]{etiquette} chat : contenu qui contredit sa colonne refusé")
+
 
 async def _verifier_passage(conn, etiquette: str) -> None:
     """[B5] le déclencheur, la carte rangée en base, collecte et modèles simulés."""
@@ -207,7 +242,7 @@ async def main() -> None:
         if avec_codec:
             await conn.set_type_codec("jsonb", encoder=json.dumps, decoder=json.loads, schema="pg_catalog")
         absentes = [t for t in TABLES if await table_absente(conn, t)]
-        if not b.check(not absentes, f"[B0]{etiquette} migration 068 appliquée sur cette base"
+        if not b.check(not absentes, f"[B0]{etiquette} migrations 068 et 069 appliquées sur cette base"
                                      + (f" — tables absentes : {', '.join(absentes)}" if absentes else "")):
             await conn.close()
             return

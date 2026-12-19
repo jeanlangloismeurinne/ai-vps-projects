@@ -30,7 +30,7 @@ export const geste = (genre, ligne, { vers = null, noms = [], texte = '', qualif
   ({ genre, ligne, vers, noms, qualification, texte })
 export const versServeur = g => ({ genre: g.genre, ligne: g.ligne, vers: g.vers, noms: g.noms, qualification: g.qualification })
 
-export default function TableauLignes({ vue, emetteur, journal, setJournal }) {
+export default function TableauLignes({ vue, emetteur, journal, setJournal, onPourquoi }) {
   const c = vue.carte
   const carte = c.carte
   const niveauMax = ((vue.regles_validation || {}).tableau_niveaux || 3) - 1
@@ -195,7 +195,9 @@ export default function TableauLignes({ vue, emetteur, journal, setJournal }) {
                     </select>
                     <button className="text-[11px] text-gray-500 hover:text-gray-200" onClick={() => scinder(i)}>scinder</button>
                   </td>
-                  <td className="py-1.5 px-2 text-right">
+                  <td className="py-1.5 px-2 text-right whitespace-nowrap">
+                    {onPourquoi && <button className="mr-2 text-[11px] text-gray-500 hover:text-blue-300" title="demander au chat pourquoi cette ligne"
+                      onClick={() => onPourquoi(r)}>pourquoi ?</button>}
                     <button className="text-gray-600 hover:text-red-400" title="retirer" onClick={() => retirer(i)}>✕</button>
                   </td>
                 </tr>

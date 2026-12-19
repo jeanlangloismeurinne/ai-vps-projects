@@ -21,6 +21,9 @@ monde. Les routes sont appelées par `TestClient` sur un `FastAPI()` local qui n
        serveur, en vigueur sur la carte en vigueur, et l'acte « relire la carte » du dossier est enregistré
   [A5] la route n'importe des modules que leurs `contrat` (vérifié par `ast`)
   [A6] le référentiel de l'écran : réglage absent ou hors bornes, refusé et nommé
+  [A7] (lot 5b-1) le chat : un corps qui porte un auteur : 422 ; la carte refaite depuis : 409 qui le dit, sans appel
+       au modèle ; sinon la réponse vérifiée, sa dépense et le budget, le modèle ayant reçu les pièces de l'écran
+       (les lignes du document autour de la citation de la ligne interrogée) ; rien de rangé hors la dépense
 """
 from __future__ import annotations
 
@@ -218,6 +221,48 @@ def _corps() -> None:
             and len(CDK.run(monde.cartes.validations(DOSSIER))[0]) == 0,
             "[A4] l'aperçu de vos corrections : le tableau rejoué par le serveur, 409 sur une carte refaite, rien "
             "de rangé", f"{ap.status_code} {ap.text[:200]} {ap_ref.status_code}")
+    # ── [A7] le chat (lot 5b-1) : le modèle simulé remplace le modèle réel de la route ────────────────
+    class ChatSimule:
+        def __init__(self):
+            self.messages = []
+
+        async def completer(self, *, modele, consigne, message, temperature, max_jetons):
+            self.messages.append(message)
+            return {"reponse": "Parce que la société le publie.", "citations": [], "corrections": []}, \
+                CD.Depense(modeles_usd=0.001)
+    simule = ChatSimule()
+    reel, A._modele_du_chat = A._modele_du_chat, (lambda: simule)
+    try:
+        sm = next((r for r in arbre if r["niveau"] == 1), None)
+        q = {"carte": emp, "question": "Pourquoi cette ligne ?", "ligne": sm["cle"] if sm else None, "gestes": [corr]}
+        c422 = cl.post(f"{url}/chat", json={**q, "auteur": "quelqu'un"})
+        c409 = cl.post(f"{url}/chat", json={**q, "carte": "0" * 64})
+        n_appels = len(simule.messages)
+        c200 = cl.post(f"{url}/chat", json=q)
+    finally:
+        A._modele_du_chat = reel
+    cj = c200.json() if c200.status_code == 200 else {}
+    b.check(c422.status_code == 422 and c409.status_code == 409 and "refaite" in c409.json().get("detail", "")
+            and n_appels == 0, "[A7] le chat : un corps qui porte un auteur (422), une carte refaite (409 qui le dit) — "
+            "refusés sans appel au modèle", f"{c422.status_code} {c409.status_code} {n_appels}")
+    b.check(c200.status_code == 200 and cj.get("reponse") == "Parce que la société le publie."
+            and cj.get("depense_usd") == 0.001 and (cj.get("budget") or {}).get("depense_usd") == 0.001
+            and len(simule.messages) == 1 and "Nom corrigé" in simule.messages[0],
+            "[A7] le chat répond, sa dépense et le budget sont rendus ; il voit vos corrections en cours",
+            f"{c200.status_code} {c200.text[:300]}")
+    # les lignes autour de la citation de la ligne interrogée, qui ne sont la phrase d'aucune pièce de la carte
+    pid_sm = next((x["piece"]["origines"]["piece"] for m in carte_obj.get("metiers", [])
+                   for x in m.get("sous_marches", []) if sm and x["nom"] == sm["nom"] and x.get("piece")), "")
+    phrases = str(carte_obj)
+    lignes_vues = [x["texte"] for x in ((v.get("pieces") or {}).get(pid_sm) or {}).get("contexte") or []
+                   if not x.get("citee") and x["texte"] not in phrases]
+    b.check(bool(lignes_vues) and bool(simule.messages) and any(t in simule.messages[0] for t in lignes_vues),
+            "[A7] le modèle reçoit les pièces de l'écran : les lignes du document autour de la citation interrogée",
+            f"{len(lignes_vues)} lignes autour")
+    b.check(len(CDK.run(monde.cartes.validations(DOSSIER))[0]) == 0
+            and len(CDK.run(monde.cartes.questions(DOSSIER))[0]) == 1,
+            "[A7] rien de rangé hors la dépense de la question")
+
     bon = {**bon, "gestes": [{**corr, "qualification": "propre_au_dossier"}]}
     ok = cl.post(f"{url}/validation", json=bon)
     w = ok.json() if ok.status_code == 200 else {}

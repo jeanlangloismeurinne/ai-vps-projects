@@ -4,6 +4,27 @@ Dossier d'ouverture, tri, arbitrages et acceptation (G1-G14) : `roadmap/V3/M6-ca
 
 ## Ce qui existe (lots 1 à 4b ; contrat 2.0.0, référentiel 2.0.0, 2026-12-13)
 
+**Lot 5b-1 (2026-12-19, contrat 2.3.0, référentiel 2.6.0, migration 069 — le chat de la relecture ; spécification
+validée le même jour)** :
+- `chat.py` : `repondre` — le modèle (section `chat` du référentiel, Flash) reçoit le tableau TEL QUE VOUS LE VOYEZ (vos
+  corrections en cours rejouées, listées), l'inventaire hors lignes, les pièces de la carte P1, P2… (celles de la
+  ligne interrogée d'abord, avec les lignes du document autour, prises dans `pieces` de la vue de l'écran) ;
+  `_lire` vérifie chaque citation (pièce montrée, extrait d'au moins `extrait_mots_min` mots retrouvé mot pour mot
+  dans le texte montré) et renvoie UNE fois une réponse fautive, puis la rend citations marquées ; chaque correction
+  proposée (vocabulaire `GESTES`, identifiants L…) est rejouée APRÈS vos corrections en cours : montrée seulement si
+  elle s'applique et change quelque chose (avec avant / après), sinon écartée avec son motif (sans renvoi) ;
+- `rangement.demander_au_chat` (exporté par `contrat`) : refus AVANT l'appel (`QuestionRefusee` : carte refaite,
+  question vide ou trop longue, ligne absente, correction en cours en conflit, modèle absent, plafond atteint) ;
+  range la dépense de chaque question (`Depot.ajouter_question`, table `profits_chat`) — jamais son texte (la base
+  le refuse) ; `budget_du_chat` : dépense depuis votre dernière validation (une question se range avec le nombre de
+  validations vues) et plafond (`chat.plafond_usd`, 0,50 $), servi à l'écran (`vue_ecran()["chat"]`) ;
+- la section `chat` est sans effet sur la clé de relevé (`dossier._SECTIONS_SANS_EFFET`) ;
+- route `POST /v2/emetteurs/{e}/carte/chat` (seule route payante du module, sur votre clic) ; écran `ChatCarte.js`
+  à côté du tableau (« pourquoi ? » par ligne ; proposition qualifiée puis confirmée → journal des corrections ; la
+  saisie suit le dernier message, le fil défile au-delà de la hauteur de l'écran) ;
+- gardé par `checks/check_carte_chat.py` [H1-H7] (+ `checks/negatif_carte_chat.sh`), `check_carte_api` [A7], `check_carte_persist` [B6]
+  (+ leurs négatifs, migration 069 mutée comprise).
+
 **Lot 5a (2026-12-19, contrat 2.2.0, référentiel 2.5.0 — vos corrections, spécification validée le même jour)** :
 - deux gestes de plus pour vos corrections : `retirer` (une ligne sans sous-lignes sort du tableau ; son élément reste
   à l'inventaire) et `rattacher` (un élément non classé reçoit un métier ; lignes inchangées). Un débat proposé ne
@@ -158,8 +179,9 @@ de chaque métier que la société publie, puis va chercher ce qu'il n'a pas su 
 
 ## Ce qui n'existe PAS encore
 
-- **Lot 5b** (le chat : « pourquoi cette ligne ? », « il manque X », gestes proposés) : voir
-  `roadmap/V3/M6-carte-sources-profit.md` « Spécification du lot 5 ». Mesure agrégée sur le portefeuille : à faire. Outil de mesure du
+- **Lot 5b-2** (« il manque X » : la recherche ciblée demandée depuis le chat, lancée par la tâche de fond, puis la
+  carte relevée de nouveau même validée, vos corrections rejouées) : voir `roadmap/V3/M6-carte-sources-profit.md`
+  « Spécification du lot 5b ». Mesure agrégée sur le portefeuille : à faire. Outil de mesure du
   relecteur seul : `tools/mesurer_carte.sh relire TICKER` (rien rangé).
 
 ## L'écran (lot 3c, 2026-12-12 ; contrat 1.4.0, référentiel 1.5.0)

@@ -103,6 +103,18 @@ def valider(r: Mapping[str, Any]) -> None:
         raise C.ReferentielInvalide("dossier : motif_min d'une validation, au moins 1")
     if not 0 <= int(d.get("debats_min", -1)) <= int(r["parcours"]["debats_max"]):
         raise C.ReferentielInvalide("dossier : debats_min entre 0 et le plafond des débats (parcours.debats_max)")
+    ch = r.get("chat")
+    if not isinstance(ch, Mapping):
+        raise C.ReferentielInvalide("section « chat » absente")
+    manque = [k for k in ("modele", "temperature", "max_jetons", "plafond_usd", "extrait_mots_min", "question_max",
+                          "consigne") if k not in ch]
+    if manque:
+        raise C.ReferentielInvalide(f"chat : paramètre(s) absent(s) {manque}")
+    if not float(ch["plafond_usd"]) > 0 or int(ch["extrait_mots_min"]) < 1 or int(ch["question_max"]) < 1:
+        raise C.ReferentielInvalide("chat : plafond_usd positif, extrait_mots_min et question_max d'au moins 1")
+    for mot in C.GESTES:   # une consigne qui ne nomme pas un geste ferait écarter toutes ses propositions
+        if f'"{mot}"' not in str(ch["consigne"]):
+            raise C.ReferentielInvalide(f"la consigne du chat ne nomme pas le geste {mot!r}")
 
 
 @lru_cache(maxsize=1)

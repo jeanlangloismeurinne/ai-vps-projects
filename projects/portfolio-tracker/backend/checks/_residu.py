@@ -28,7 +28,8 @@ _DU_TEST = {
     "emetteurs_sources_actes": f"{_SOURCE_D_ESSAI} AND $1 = $1",
 }
 _PAR_EMETTEUR = (
-    "profits_cartes", "profits_declarations", "profits_validations", "comptes_etablissements", "comptes_corrections",
+    "profits_cartes", "profits_declarations", "profits_validations", "profits_chat", "comptes_etablissements",
+    "comptes_corrections",
     "emetteurs_fiches", "filtres_lectures", "filtres_declarations", "filtres_versions", "filtres_gestes",
     "recueil_documents", "recueil_reponses", "recueil_travaux", "recueil_sources_rencontrees",
     "connaissance_lectures", "connaissance_pieces",

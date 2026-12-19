@@ -1,5 +1,6 @@
 #!/usr/bin/env bash
-# TEST NÉGATIF de `check_carte_persist.py` — le rangement en base de la carte (M6 lot 3, migration 068). Deux
+# TEST NÉGATIF de `check_carte_persist.py` — le rangement en base de la carte (M6 lot 3, migration 068 ; lot 5b-1,
+# migration 069 : la dépense du chat). Deux
 # parties, sur une base JETABLE (`db_068_neg`, recréée vide ; 063 → 067 appliquées d'abord) :
 #
 #   1. le CODE du rangement est muté (`carte/depot_base.py`, le passage chez `etude`, harnais `_negatif.sh`), le
@@ -16,6 +17,7 @@ set -u
 cd "$(dirname "$0")/.." || exit 1
 CHECK="checks/check_carte_persist.py"
 SQL="app/db/migrations/068_v3_carte.sql"
+SQL_CHAT="app/db/migrations/069_v3_carte_chat.sql"
 SCRATCH="${SCRATCH_DB:-db_068_neg}"
 DB="app/modules/carte/depot_base.py"
 TE="app/modules/etude/coeur.py"
@@ -32,20 +34,29 @@ NET="${NET:-coolify}"
 MUTEE=$(mktemp)
 psql_adm() { docker exec -i "$ADM_CONTENEUR" psql -U "$ADM_UTILISATEUR" -v ON_ERROR_STOP=1 -q "$@"; }
 
-appliquer() {  # $1 = motif, $2 = remplaçant (vides : 068 intacte) ; exit ≠ 0 si une migration lève
+appliquer() {  # $1 = motif, $2 = remplaçant (vides : intactes), $3 = la migration mutée (068 par défaut) ;
+               # 068 puis 069 appliquées ; exit ≠ 0 si une migration lève
+  local cible="${3:-$SQL}" m out
   psql_adm -d postgres -c "DROP DATABASE IF EXISTS $SCRATCH;" -c "CREATE DATABASE $SCRATCH;" >/dev/null 2>&1 \
     || { echo "ERREUR : base jetable"; return 2; }
   for f in 063_v3_emetteurs_et_chef_de_dossier 064_v3_recueil 065_v3_connaissance_etude 066_v3_comptes 067_v3_filtres; do
     psql_adm -d "$SCRATCH" < "app/db/migrations/$f.sql" >/dev/null 2>&1 || { echo "ERREUR : $f préalable"; return 2; }
   done
-  python3 -c "
+  for m in "$SQL" "$SQL_CHAT"; do
+    if [ "$m" = "$cible" ]; then
+      python3 -c "
 import sys, pathlib
 s = pathlib.Path(sys.argv[1]).read_text(encoding='utf-8')
 if sys.argv[2] and sys.argv[2] not in s:
     sys.exit(3)
 sys.stdout.write(s.replace(sys.argv[2], sys.argv[3], 1) if sys.argv[2] else s)
-" "$SQL" "$1" "$2" > "$MUTEE" || { echo "MOTIF INTROUVABLE"; return 3; }
-  psql_adm -d "$SCRATCH" < "$MUTEE" 2>&1
+" "$m" "$1" "$2" > "$MUTEE" || { echo "MOTIF INTROUVABLE"; return 3; }
+      out=$(psql_adm -d "$SCRATCH" < "$MUTEE" 2>&1) || { printf '%s\n' "$out"; return 1; }
+    else
+      out=$(psql_adm -d "$SCRATCH" < "$m" 2>&1) || { printf '%s\n' "$out"; return 1; }
+    fi
+    printf '%s\n' "$out"
+  done
 }
 
 echo "── 1. le code du rangement, muté (base jetable $SCRATCH, 063-068 intactes)"
@@ -60,6 +71,8 @@ mutations=(
 "$DB¦FROM profits_declarations WHERE emetteur = \$1\", emetteur)¦FROM profits_declarations WHERE emetteur = \$1 OR true\", emetteur)¦[B5] le passage range en base"
 # [B4] le JSON n'est plus passé en texte : avec le codec du service, il serait encodé deux fois.
 "$DB¦\"VALUES (\$1, \$2, \$3, \$4, \$5::text::jsonb) RETURNING rang\",¦\"VALUES (\$1, \$2, \$3, \$4, \$5::jsonb) RETURNING rang\",¦(codec JSON)"
+# [B6] la dépense du chat relue à l'envers (lot 5b-1).
+"$DB¦FROM profits_chat WHERE emetteur = \$1 ORDER BY rang\", emetteur)¦FROM profits_chat WHERE emetteur = \$1 ORDER BY rang DESC\", emetteur)¦[B6] la dépense du chat relue de la base comme en mémoire"
 # [B5] le passage ne range plus les déclarations (chez `etude`, détenteur du passage).
 "$TE¦            await CARTE.ranger_envoi(depot_carte, envoi_carte)¦            pass¦[B5] le passage range en base"
 )
@@ -73,9 +86,9 @@ lancer_check() {
   docker run --rm --network "$NET" -v "$PWD:/app:ro" -w /app -e PYTHONPATH=/app -e PYTHONDONTWRITEBYTECODE=1 \
     --env-file checks/env.checks -e "CHECK_DB_URL=$SCRATCH_URL" "$IMG" python "$CHECK" 2>&1
 }
-rougit() {  # $1 = motif SQL, $2 = remplaçant, $3 = assert attendu
+rougit() {  # $1 = motif SQL, $2 = remplaçant, $3 = assert attendu, $4 = migration mutée (068 par défaut)
   local out rc
-  out=$(appliquer "$1" "$2"); rc=$?
+  out=$(appliquer "$1" "$2" "${4:-$SQL}"); rc=$?
   if [ "$rc" -ne 0 ]; then echo "  FAIL $3 — la migration mutée ne s'applique pas : $(printf '%s' "$out" | tail -1)"; ko=$((ko+1)); return; fi
   out=$(lancer_check); rc=$?
   if ! printf '%s' "$out" | grep -q 'vérifications OK'; then echo "  FAIL $3 — contrôle mort avant son bilan"; ko=$((ko+1))
@@ -83,16 +96,17 @@ rougit() {  # $1 = motif SQL, $2 = remplaçant, $3 = assert attendu
   elif printf '%s' "$out" | grep -F 'FAIL' | grep -qF -- "$3"; then echo "  ok   $3"; ok=$((ok+1))
   else echo "  FAIL $3 — rouge, mais pas sur l'assert visé : $(printf '%s' "$out" | grep -F FAIL | head -1)"; ko=$((ko+1)); fi
 }
-se_refuse() {  # la migration mutée doit LEVER par sa garde [068/K1]
-  local out
-  if out=$(appliquer "$1" "$2"); then echo "  FAIL $3 — la migration mutée s'applique"; ko=$((ko+1))
-  elif printf '%s' "$out" | grep -q '068/K1'; then echo "  ok   $3"; ok=$((ok+1))
+se_refuse() {  # la migration mutée doit LEVER par sa garde [068/K1] ($4 = 069 : par [069/K1])
+  local out garde="068/K1"
+  [ "${4:-$SQL}" = "$SQL_CHAT" ] && garde="069/K1"
+  if out=$(appliquer "$1" "$2" "${4:-$SQL}"); then echo "  FAIL $3 — la migration mutée s'applique"; ko=$((ko+1))
+  elif printf '%s' "$out" | grep -q "$garde"; then echo "  ok   $3"; ok=$((ok+1))
   else echo "  FAIL $3 — refusée, mais pas par [068/K1] : $(printf '%s' "$out" | tail -1)"; ko=$((ko+1)); fi
 }
 if out=$(appliquer "" "") && out=$(lancer_check) && printf '%s' "$out" | grep -q ' 0 échec'; then
   echo "  ok   [sat] la 068 non mutée : contrôle vert"; ok=$((ok+1))
 else echo "  FAIL [sat] la 068 non mutée ne passe pas : $(printf '%s' "$out" | tail -2)"; ko=$((ko+1)); fi
-for t in profits_cartes profits_declarations profits_validations; do
+for t in profits_cartes profits_declarations profits_validations profits_chat; do
   n=$(psql_adm -d "$SCRATCH" -tA -c "SELECT count(*) FROM pg_trigger WHERE tgrelid = 'public.$t'::regclass AND tgname = '${t}_immuable'")
   if [ "$n" = "1" ]; then echo "  ok   [B2] $t : le trigger d'ajout seul est posé"; ok=$((ok+1))
   else echo "  FAIL [B2] $t : trigger d'ajout seul absent"; ko=$((ko+1)); fi
@@ -136,6 +150,30 @@ rougit "CREATE TRIGGER profits_cartes_immuable BEFORE UPDATE OR DELETE ON public
 se_refuse "GRANT SELECT, INSERT ON public.profits_cartes" \
           "GRANT SELECT, INSERT, UPDATE ON public.profits_cartes" \
           "[068/K1] un registre réécrivable par le service : la migration se refuse"
+
+# ── la migration 069 (lot 5b-1 : la dépense du chat), mutée ──
+rougit "        NOT (contenu ?| ARRAY['question', 'reponse', 'texte']))" "        true)" \
+       "[B6] chat : le texte d'une question refusé" "$SQL_CHAT"
+rougit "AND (contenu -> 'depense' ->> 'web_usd')::numeric >= 0, false))," "AND true, false))," \
+       "[B6] chat : dépense web négative refusée" "$SQL_CHAT"
+rougit "        (contenu -> 'depense' ->> 'modeles_usd')::numeric >= 0" "        true" \
+       "[B6] chat : dépense négative refusée" "$SQL_CHAT"
+rougit "AND contenu ->> 'statut' IN ('lue', 'en_echec')" "AND true" "[B6] chat : statut inconnu refusé" "$SQL_CHAT"
+rougit "AND contenu ->> 'carte' ~ '^[0-9a-f]{64}\$' AND contenu ->> 'le'" "AND contenu ->> 'le'" \
+       "[B6] chat : carte mal formée refusée" "$SQL_CHAT"
+rougit "        AND jsonb_typeof(contenu -> 'validations') = 'number' AND" "        AND" \
+       "[B6] chat : le nombre de validations écrit en texte, refusé" "$SQL_CHAT"
+rougit "AND (contenu ->> 'validations')::int >= 0, false))," "AND (contenu ->> 'validations')::int >= 0))," \
+       "[B6] chat : sans le nombre de validations vues, refusée" "$SQL_CHAT"
+rougit "        AND (contenu -> 'depense' ->> 'web_usd')::numeric >= 0, false))," "        AND (contenu -> 'depense' ->> 'web_usd')::numeric >= 0))," \
+       "[B6] chat : sans dépense, refusée" "$SQL_CHAT"
+rougit "        btrim(emetteur) <> '' AND contenu ->> 'emetteur' = emetteur" "        btrim(emetteur) <> ''" \
+       "[B6] chat : contenu qui contredit sa colonne refusé" "$SQL_CHAT"
+rougit "CREATE TRIGGER profits_chat_immuable BEFORE UPDATE OR DELETE ON public.profits_chat
+    FOR EACH ROW EXECUTE FUNCTION public.profits_registre_immuable();" "" \
+       "[B2] profits_chat : le trigger d'ajout seul est posé" "$SQL_CHAT"
+se_refuse "GRANT SELECT, INSERT ON public.profits_chat" "GRANT SELECT, INSERT, UPDATE ON public.profits_chat" \
+          "[069/K1] la dépense du chat réécrivable par le service : la migration se refuse" "$SQL_CHAT"
 
 psql_adm -d postgres -c "DROP DATABASE IF EXISTS $SCRATCH;" >/dev/null 2>&1
 rm -f "$MUTEE"

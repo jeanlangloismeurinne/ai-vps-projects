@@ -238,6 +238,64 @@ async def apercu(depot: Any, emetteur: str, *, carte: str, gestes: Sequence[Mapp
     return {"arbre": [S.vers_dict(x) for x in rangs], "sorts": [S.vers_dict(x) for x in sorts]}
 
 
+async def budget_du_chat(depot: Any, emetteur: str) -> dict[str, Any]:
+    """La dépense du chat depuis votre dernière validation (lot 5b-1) et son plafond (`chat.plafond_usd`) : le
+    compteur repart à chaque validation (une question se range avec le nombre de validations qu'elle a vues)."""
+    vues = len(await depot.validations(emetteur))
+    depense = sum(float(q["depense"]["modeles_usd"]) + float(q["depense"]["web_usd"])
+                  for q in await depot.questions(emetteur) if int(q["validations"]) == vues)
+    return {"depense_usd": round(depense, 6), "plafond_usd": float(coeur.referentiel()["chat"]["plafond_usd"]),
+            "validations": vues}
+
+
+async def demander_au_chat(depot: Any, emetteur: str, *, carte: str, gestes: Sequence[Mapping[str, Any]],
+                           ligne: Sequence[str] | None, question: str, pieces: Mapping[str, Any], modele: Any,
+                           le: str) -> dict[str, Any]:
+    """Voir `contrat.demander_au_chat`. Tout ce qui se refuse se refuse AVANT l'appel au modèle ; la dépense est
+    rangée même quand le modèle échoue (une dépense ne se perd pas)."""
+    from . import chat
+    ref = coeur.referentiel()
+    en_vigueur = await derniere(depot, emetteur)
+    if en_vigueur is None or en_vigueur.empreinte != carte:
+        raise C.QuestionRefusee("la carte a été refaite depuis celle que vous avez vue : relisez la carte en vigueur")
+    q = str(question or "").strip()
+    if not q:
+        raise C.QuestionRefusee("question vide")
+    if len(q) > int(ref["chat"]["question_max"]):
+        raise C.QuestionRefusee(f"question de plus de {int(ref['chat']['question_max'])} caractères")
+    try:
+        en_cours = [g.geste for g in _lire_gestes(gestes, qualifiees=False)]
+    except C.ValidationRefusee as exc:
+        raise C.QuestionRefusee(str(exc)) from None
+    rangs, sorts = en_vigueur.carte.rejouer(en_cours)
+    if any(x.sort == C.CONFLIT for x in sorts):
+        raise C.QuestionRefusee("une de vos corrections en cours ne s'applique pas : reprenez-la avant de questionner")
+    cle = None
+    if ligne is not None:
+        try:
+            cle = _cle(ligne, "ligne interrogée")
+        except C.ValidationRefusee as exc:
+            raise C.QuestionRefusee(str(exc)) from None
+        if cle not in {r.cle for r in rangs}:
+            raise C.QuestionRefusee("la ligne interrogée n'est pas au tableau")
+    if modele is None:
+        raise C.QuestionRefusee("le modèle n'est pas branché (clef absente) : le chat ne peut pas répondre")
+    budget = await budget_du_chat(depot, emetteur)
+    if budget["depense_usd"] >= budget["plafond_usd"]:
+        raise C.QuestionRefusee(f"plafond du chat atteint ({budget['depense_usd']:.3f} $ sur {budget['plafond_usd']:.2f} $ "
+                                f"depuis votre dernière validation) : validez la carte pour le rouvrir")
+    r = await chat.repondre(en_vigueur.carte, en_cours=en_cours, ligne=cle, question=q, pieces_ecran=pieces,
+                            modele=modele, ref=ref)
+    d = r.pop("depense")
+    await depot.ajouter_question({
+        "emetteur": emetteur, "carte": en_vigueur.empreinte, "validations": budget["validations"], "le": le,
+        "statut": r["statut"], "depense": {"modeles_usd": d.modeles_usd, "web_usd": d.web_usd},
+        "renvoyee": r["renvoyee"], "citations": len(r["citations"]),
+        "citations_non_retrouvees": sum(not c["retrouvee"] for c in r["citations"]),
+        "propositions": len(r["propositions"]), "ecartees": len(r["ecartees"])})
+    return {**r, "depense_usd": d.total_usd, "budget": await budget_du_chat(depot, emetteur)}
+
+
 def mesure(carte: C.Carte, v: C.Validation) -> dict[str, Any]:
     """Le journal des corrections chiffré (lot 5a) : sur une carte, les corrections par qualification et la part
     des lignes touchées par une cause de méthode (ce qui, un jour, justifiera de couper l'arrêt pour relecture)."""
@@ -284,6 +342,7 @@ async def vue_ecran(depot: Any, emetteur: str, *, connaissance: Any = None,
                                                                 "tableau_niveaux")},
                               "qualifications": list(C.QUALIFICATIONS), "gestes": list(C.GESTES)},
         "emetteur": emetteur,
+        "chat": await budget_du_chat(depot, emetteur),   # lot 5b-1 : sa dépense depuis votre validation, son plafond
         "carte": None if c is None else {"rang": c.rang, "le": c.le, "empreinte": c.empreinte,
                                          "carte": S.vers_dict(c.carte),
                                          # la clé de chaque élément (même ordre) : ce que les remarques du

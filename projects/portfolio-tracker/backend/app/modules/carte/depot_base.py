@@ -1,4 +1,4 @@
-"""Le rangement en base de la carte (tables `profits_*` de la migration 068).
+"""Le rangement en base de la carte (tables `profits_*` des migrations 068 et 069).
 
 Seul fichier du système à nommer ces tables. Il reçoit une connexion qu'il ne possède pas. Le JSON voyage en
 texte : même résultat avec ou sans codec JSON sur la connexion. Tout est en AJOUT SEUL (la base refuse UPDATE et
@@ -50,4 +50,14 @@ class DepotBase:
     async def validations(self, emetteur: str) -> Sequence[Mapping[str, Any]]:
         lignes = await self._c.fetch(
             "SELECT contenu::text AS contenu FROM profits_validations WHERE emetteur = $1 ORDER BY rang", emetteur)
+        return [json.loads(l["contenu"]) for l in lignes]
+
+    async def ajouter_question(self, ligne: Mapping[str, Any]) -> None:
+        """Migration 069 (lot 5b-1) : la dépense d'une question au chat, jamais son texte."""
+        await self._c.execute("INSERT INTO profits_chat (emetteur, contenu) VALUES ($1, $2::text::jsonb)",
+                              ligne["emetteur"], _texte(ligne))
+
+    async def questions(self, emetteur: str) -> Sequence[Mapping[str, Any]]:
+        lignes = await self._c.fetch(
+            "SELECT contenu::text AS contenu FROM profits_chat WHERE emetteur = $1 ORDER BY rang", emetteur)
         return [json.loads(l["contenu"]) for l in lignes]

@@ -37,7 +37,7 @@ from typing import Any, Mapping, Protocol, Sequence
 from app.modules.chef_de_dossier.contrat import Depense
 from app.modules.comptes import contrat as m4
 
-VERSION_CONTRAT = "2.2.0"
+VERSION_CONTRAT = "2.3.0"   # 2.3.0 (lot 5b-1) : le chat de la relecture, sa dépense rangée
 NOM_DU_MODULE = "carte"
 
 # Le statut d'un élément (fermé ; arbitrage du 2026-12-12, question 1 → a).
@@ -636,6 +636,11 @@ class ValidationRefusee(ValueError):
     une ligne inconnue) ou qui ne porte pas sur la carte en vigueur."""
 
 
+class QuestionRefusee(ValidationRefusee):
+    """Une question au chat refusée AVANT tout appel au modèle (lot 5b-1) : carte refaite depuis, question vide ou
+    trop longue, ligne absente du tableau, modèle non branché, plafond de dépense atteint — motif nommé."""
+
+
 @dataclass(frozen=True)
 class CarteRangee:
     """Une carte relevée et sa relecture indépendante, rangées avec leur dépense (réussies ou non : une dépense
@@ -766,12 +771,18 @@ class Depot(Protocol):
 
     async def validations(self, emetteur: str) -> Sequence[Mapping[str, Any]]: ...
 
+    # contrat 2.3.0 (lot 5b-1, migration 069) : la dépense de chaque question au chat — jamais son texte
+    async def ajouter_question(self, ligne: Mapping[str, Any]) -> None: ...
+
+    async def questions(self, emetteur: str) -> Sequence[Mapping[str, Any]]: ...
+
 
 class DepotMemoire:
     """Le même rangement en mémoire (contrôles ; passage sans base). Ajout seul, ordre d'arrivée."""
 
     def __init__(self) -> None:
-        self.lignes: dict[str, list[dict[str, Any]]] = {"cartes": [], "declarations": [], "validations": []}
+        self.lignes: dict[str, list[dict[str, Any]]] = {"cartes": [], "declarations": [], "validations": [],
+                                                        "questions": []}
 
     def _ajouter(self, table: str, ligne: Mapping[str, Any]) -> int:
         import json
@@ -809,6 +820,12 @@ class DepotMemoire:
 
     async def validations(self, emetteur: str) -> Sequence[Mapping[str, Any]]:
         return [{k: v for k, v in l.items() if k != "rang"} for l in self._de("validations", emetteur)]
+
+    async def ajouter_question(self, ligne: Mapping[str, Any]) -> None:
+        self._ajouter("questions", ligne)
+
+    async def questions(self, emetteur: str) -> Sequence[Mapping[str, Any]]:
+        return [{k: v for k, v in l.items() if k != "rang"} for l in self._de("questions", emetteur)]
 
 
 def depot_base(connexion: Any) -> Depot:
@@ -889,6 +906,21 @@ async def apercu(depot: Depot, emetteur: str, *, carte: str, gestes: Sequence[Ma
     return await rangement.apercu(depot, emetteur, carte=carte, gestes=gestes)
 
 
+async def demander_au_chat(depot: Depot, emetteur: str, *, carte: str, gestes: Sequence[Mapping[str, Any]],
+                           ligne: Sequence[str] | None, question: str, pieces: Mapping[str, Any], modele: Any,
+                           le: str) -> dict[str, Any]:
+    """Une question du gérant au chat de la relecture (lot 5b-1), sur la carte `carte` (son empreinte) et vos
+    corrections en cours `gestes` (forme de `apercu`) ; `ligne` : la clé de la ligne interrogée, ou rien ;
+    `pieces` : les pièces de la vue de l'écran (M3). Payant (le modèle reçu) : refusée AVANT l'appel
+    (`QuestionRefusee`) si la carte a été refaite, si la question est vide ou trop longue, si la ligne n'est pas
+    au tableau, sans modèle, ou si le plafond de dépense entre deux validations est atteint. Rend la réponse vérifiée
+    par le code (citations retrouvées ou non, corrections proposées rejouées) et la dépense ; seule la dépense est
+    rangée, jamais la conversation."""
+    from . import rangement
+    return await rangement.demander_au_chat(depot, emetteur, carte=carte, gestes=gestes, ligne=ligne,
+                                            question=question, pieces=pieces, modele=modele, le=le)
+
+
 async def validation_en_vigueur(depot: Depot, emetteur: str) -> Validation | None:
     from . import rangement
     return await rangement.validation_en_vigueur(depot, emetteur)
@@ -919,5 +951,5 @@ __all__ = [
     "DepotMemoire", "depot_base", "etablir_au_dossier", "pas_carte", "ranger_envoi", "carte_en_vigueur", "valider",
     "validation_en_vigueur", "vue_ecran", "documents_des_demandes",
     "Geste", "Rangee", "GesteImpossible", "GESTES", "RETIRER", "RATTACHER", "QUALIFICATIONS", "PROPRE_AU_DOSSIER",
-    "CAUSE_DE_METHODE", "GESTES_DES_DEBATS", "apercu", "GesteValide", "Sort", "SORTS", "APPLIQUE", "DEJA_ACQUIS", "CONFLIT", "appliquer",
+    "CAUSE_DE_METHODE", "GESTES_DES_DEBATS", "apercu", "demander_au_chat", "QuestionRefusee", "GesteValide", "Sort", "SORTS", "APPLIQUE", "DEJA_ACQUIS", "CONFLIT", "appliquer",
 ]

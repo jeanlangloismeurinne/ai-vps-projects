@@ -464,7 +464,7 @@ déploiement du frontend (bloqué par le disque) ; la mesure agrégée sur le po
 « ça me convient » — mais **sans aucune correction** : ni le rejeu ni le conflit ne sont éprouvés par elle. RVMD et
 SpaceX à faire plus tard par l'utilisateur, avec au moins une correction (RVMD : la ligne « EU » de daraxonrasib).
 
-### Spécification du lot 5b (le chat) — PROPOSÉE le 2026-12-19, à valider
+### Spécification du lot 5b (le chat) — VALIDÉE le 2026-12-19 (proposée et validée le même jour)
 
 Maquette cliquable sur la vraie carte NVDA (rang 620) : https://claude.ai/artifact/ARpoPzjUYTHpiiMKBrNden (rien
 d'enregistré, aucun appel au modèle ; les textes de l'analyste y sont écrits à la main, les citations sont les vraies).
@@ -505,4 +505,23 @@ plafond de 0,50 $ par carte.
 « il manque » joué jusqu'au relevé (documents demandés, carte relevée, corrections rejouées, réponse dans le fil) ;
 une correction proposée par le chat, qualifiée, confirmée, rangée dans une validation. Contrôles et tests négatifs :
 citation non retrouvée → renvoyée puis signalée ; correction impossible → jamais montrée ; plafond tenu.
+
+**Arbitrages du 2026-12-19 (« Ok continue »)** : (a) relever de nouveau après « il manque » ; (b) la conversation
+n'est pas gardée ; (c) plafond 0,50 $ par société entre deux validations. Et pour l'écran : la zone de saisie
+proche du haut au début, qui descend avec la discussion jusqu'à la hauteur de l'écran de l'appareil (le fil défile
+au-delà).
+
+**Découpage de la construction** : **5b-1** (le chat : « pourquoi ? », corrections proposées — aucune collecte) puis
+**5b-2** (« il manque X » : il faut qu'une recherche demandée depuis l'écran soit lancée par la tâche de fond, et
+qu'une carte DÉJÀ VALIDÉE soit relevée de nouveau à l'arrivée des documents — aujourd'hui une carte relue n'est
+jamais refaite d'elle-même : `releve_si_perimee`).
+
+**Lot 5b-1 CONSTRUIT le 2026-12-19** (contrat 2.3.0, référentiel 2.6.0, migration 069 `profits_chat` ; détail :
+`app/modules/carte/ARCHITECTURE.md`). Précisé à la construction : (1) seule la dépense de chaque question est rangée,
+avec sa mesure (renvoyée, citations non retrouvées, propositions montrées / écartées) — la base refuse un texte ;
+(2) le plafond repart à chaque validation ; (3) une proposition est rejouée APRÈS vos corrections en cours, et
+écartée (motif nommé, sans renvoi) si elle ne s'applique pas ou ne change rien ; (4) la section `chat` du référentiel
+ne refait aucune carte. Contrôles : `check_carte_chat` 45/0 (négatif 31/31), `check_carte_api` 28/0 (négatif 31/31),
+`check_carte_persist` [B6] (négatif : partie 1 6/6, partie 2 34/34 — deux trous trouvés par lui et fermés : un champ
+absent rendait le CHECK NULL, donc accepté ; la dépense web négative n'était pas éprouvée).
 6. **Acceptation** puis suppression de l'inventaire de l'ancien code.

@@ -62,6 +62,10 @@ mutations=(
 "$API¦                                  le=date.today().isoformat(), debats=corps.debats,¦                                  le=\"2001-01-01\", debats=corps.debats,¦[A4] la validation est signée de l'utilisateur"
 # [A5] la route importe l'intérieur d'un module.
 "$API¦from app.modules.carte import contrat as CARTE¦from app.modules.carte import contrat as CARTE\nfrom app.modules.carte import ecran  # noqa: F401¦[A5] la route n'importe des modules que leurs"
+# [A7] lot 5b-1 : le chat sans les pièces de l'écran, sans vos corrections en cours, ou une question refusée muette.
+"$API¦        pieces = (await _vue(monde, emetteur))[\"pieces\"] or {}¦        pieces = {}¦[A7] le modèle reçoit les pièces de l'écran"
+"$API¦emetteur, carte=corps.carte, gestes=corps.gestes,¦emetteur, carte=corps.carte, gestes=[],¦[A7] le chat répond, sa dépense et le budget sont rendus ; il voit vos corrections"
+"$API¦            raise HTTPException(409, str(e)) from None   # refusée avant tout appel au modèle¦            raise HTTPException(500, \"erreur\") from None¦[A7] le chat : un corps qui porte un auteur"
 # [A6] le réglage de l'écran n'est plus vérifié.
 "$CC¦    if not isinstance(ec, Mapping) or int(ec.get(\"lignes_autour\", -1)) < 0 or int(ec.get(\"lignes_citees_max\", 0)) < 1:¦    if False:¦[A6] le réglage de l'écran absent ou hors bornes"
 )
