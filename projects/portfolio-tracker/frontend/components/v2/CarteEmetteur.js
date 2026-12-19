@@ -429,11 +429,44 @@ function departDe(vue) {
   return { journal, conflits }
 }
 
+// Lot 5b-2 : vos recherches ciblées et ce qu'elles sont devenues (la conversation n'est pas gardée : c'est ici que la
+// réponse revient — où la carte relevée après elle range le sujet).
+const COLLECTE = {
+  pas_encore_lancee: 'pas encore lancée : la tâche de fond la lance à son prochain passage (toutes les 5 min)',
+  lancee: 'en cours de collecte', en_cours: 'en cours de collecte', repondue: 'documents rapportés',
+  indisponible: 'rien trouvé', echouee: 'collecte en échec (relancée par le pas de la carte)',
+}
+function Recherches({ recherches }) {
+  if (!recherches || !recherches.length) return null
+  const ou = r => {
+    const c = r.carte_relevee
+    if (!c) return r.collecte === 'repondue' ? 'carte relevée dès que les documents sont lus' : ''
+    if (c.ou === 'ligne') return `carte relevée le ${c.le} : « ${r.sujet} » est une ligne (« ${c.nom} »)`
+    if (c.ou === 'inventaire') return `carte relevée le ${c.le} : dans l’inventaire, hors des lignes (« ${c.nom} », ${String(c.decision).replace(/_/g, ' ')}${c.metier ? `, métier ${c.metier}` : ''}) — « créer » au tableau si vous la voulez en ligne`
+    return `carte relevée le ${c.le} : « ${r.sujet} » n’y est nulle part` + (r.collecte === 'repondue'
+      ? ' alors qu’un document est arrivé — cause de méthode probable (le relevé n’a pas su le placer)' : '')
+  }
+  return (
+    <div className="mt-3 space-y-1 rounded-xl border border-gray-800 p-3 text-xs">
+      <p className="font-semibold text-gray-200">Vos recherches ciblées</p>
+      <ul className="space-y-1">{recherches.map((r, i) => (
+        <li key={i} className="text-gray-300">
+          <span className="font-semibold">« {r.sujet} »</span> <span className="text-gray-500">demandée le {r.le}</span>
+          <span className="block text-gray-400">{COLLECTE[r.collecte] || r.collecte || ''}{r.detail ? ` — ${r.detail}` : ''}</span>
+          {ou(r) && <span className="block text-blue-300">{ou(r)}</span>}
+        </li>))}
+      </ul>
+    </div>
+  )
+}
+
 export default function CarteEmetteur({ emetteur }) {
   const [vue, setVue] = useState(null)
   const [err, setErr] = useState(null)
   const [journal, setJournal] = useState([])
   const [demande, setDemande] = useState(null)   // lot 5b-1 : « pourquoi ? » sur une ligne, envoyé au chat
+  const [recherches, setRecherches] = useState([])   // lot 5b-2 : vos recherches ciblées (« il manque X »)
+  useEffect(() => { setRecherches((vue && vue.recherches) || []) }, [vue])
   const [conflits, setConflits] = useState([])
   const [abandons, setAbandons] = useState([])
   useEffect(() => {
@@ -503,7 +536,9 @@ export default function CarteEmetteur({ emetteur }) {
                       onPourquoi={r => setDemande({ texte: `Pourquoi « ${r.nom} » est-elle une ligne ?`, ligne: r.cle, n: Date.now() })} />
                   </div>
                   <div className="min-w-0" style={{ flex: '1 1 340px' }}>
-                    <ChatCarte key={c.empreinte} vue={vue} emetteur={emetteur} journal={journal} setJournal={setJournal} demande={demande} />
+                    <ChatCarte key={c.empreinte} vue={vue} emetteur={emetteur} journal={journal} setJournal={setJournal} demande={demande}
+                      setRecherches={setRecherches} />
+                    <Recherches recherches={recherches} />
                   </div>
                 </div>
               </Repli>

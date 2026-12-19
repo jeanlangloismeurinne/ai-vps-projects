@@ -107,11 +107,15 @@ def valider(r: Mapping[str, Any]) -> None:
     if not isinstance(ch, Mapping):
         raise C.ReferentielInvalide("section « chat » absente")
     manque = [k for k in ("modele", "temperature", "max_jetons", "plafond_usd", "extrait_mots_min", "question_max",
-                          "consigne") if k not in ch]
+                          "recherches_max", "consigne") if k not in ch]
     if manque:
         raise C.ReferentielInvalide(f"chat : paramètre(s) absent(s) {manque}")
     if not float(ch["plafond_usd"]) > 0 or int(ch["extrait_mots_min"]) < 1 or int(ch["question_max"]) < 1:
         raise C.ReferentielInvalide("chat : plafond_usd positif, extrait_mots_min et question_max d'au moins 1")
+    if int(ch["recherches_max"]) < 0:
+        raise C.ReferentielInvalide("chat : recherches_max, au moins 0 (0 : aucune recherche depuis le chat)")
+    if '"manque"' not in str(ch["consigne"]):   # lot 5b-2 : sans le champ, le chat ne proposerait jamais de recherche
+        raise C.ReferentielInvalide("la consigne du chat ne nomme pas le champ \"manque\"")
     for mot in C.GESTES:   # une consigne qui ne nomme pas un geste ferait écarter toutes ses propositions
         if f'"{mot}"' not in str(ch["consigne"]):
             raise C.ReferentielInvalide(f"la consigne du chat ne nomme pas le geste {mot!r}")

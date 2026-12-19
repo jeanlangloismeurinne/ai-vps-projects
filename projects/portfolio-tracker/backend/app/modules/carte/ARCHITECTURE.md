@@ -4,6 +4,24 @@ Dossier d'ouverture, tri, arbitrages et acceptation (G1-G14) : `roadmap/V3/M6-ca
 
 ## Ce qui existe (lots 1 à 4b ; contrat 2.0.0, référentiel 2.0.0, 2026-12-13)
 
+**Lot 5b-2 (2026-12-19, contrat 2.4.0, référentiel 2.7.0, migration 070 — « il manque X »)** :
+- `chat._manque` : le modèle peut nommer ce qui manque (champ `manque`) ; proposé en recherche ciblée seulement si c'est
+  un sujet pour la collecte, que la carte ne le range nulle part (`rangement.ou_est`, même règle que `coeur.couvrir`)
+  et qu'aucune pièce montrée ne le nomme ; sinon `recherche_ecartee` (motif), sans renvoi ;
+- `rangement.demander_une_recherche` (exporté par `contrat`, route `POST …/carte/recherche`, gratuite) : refus AVANT de
+  ranger (`RechercheRefusee`) — carte refaite, pas un sujet, déjà rangé par la carte, **nommé par les documents du
+  dossier** (`K.chercher` : le relevé l'a manqué, cause de méthode), déjà cherché par M2, déjà demandé, au-delà de
+  `chat.recherches_max` entre deux validations ; rangée (table `profits_recherches`) avec le genre ciblé
+  (`dossier.genre_cible`), l'empreinte ET le rang de la carte vue, les validations vues ;
+- `dossier.toutes_les_demandes(…, recherches=)` : chaque recherche est une demande de la carte à M2 (sujet = X) ; une
+  recherche pas encore lancée rouvre le pas (`VueCarte.a_demander`) même carte validée, si `recherches_permises` (étude :
+  hors pause, filtres faits — seconde couche : le chef tient la pause) ; le pas rouvert, la carte se relève à l'arrivée
+  des documents par la règle ordinaire (clé changée), une fois ;
+- `rangement.recherches_a_l_ecran` (`vue_ecran(…, vue_recueil=)["recherches"]`) : état de la collecte (pas encore
+  lancée, lancée, répondue, indisponible) et, sur la première carte rangée APRÈS celle vue (par le rang), où elle range
+  le sujet ; écran : bouton « Chercher X » dans `ChatCarte.js`, liste « Vos recherches ciblées » dans `CarteEmetteur.js` ;
+- gardé par `check_carte_chat` [H7-H9], `check_carte_dossier` [X], `check_carte_persist` [B7] et leurs négatifs.
+
 **Lot 5b-1 (2026-12-19, contrat 2.3.0, référentiel 2.6.0, migration 069 — le chat de la relecture ; spécification
 validée le même jour)** :
 - `chat.py` : `repondre` — le modèle (section `chat` du référentiel, Flash) reçoit le tableau TEL QUE VOUS LE VOYEZ (vos
@@ -179,9 +197,7 @@ de chaque métier que la société publie, puis va chercher ce qu'il n'a pas su 
 
 ## Ce qui n'existe PAS encore
 
-- **Lot 5b-2** (« il manque X » : la recherche ciblée demandée depuis le chat, lancée par la tâche de fond, puis la
-  carte relevée de nouveau même validée, vos corrections rejouées) : voir `roadmap/V3/M6-carte-sources-profit.md`
-  « Spécification du lot 5b ». Mesure agrégée sur le portefeuille : à faire. Outil de mesure du
+- Mesure agrégée sur le portefeuille : à faire. Outil de mesure du
   relecteur seul : `tools/mesurer_carte.sh relire TICKER` (rien rangé).
 
 ## L'écran (lot 3c, 2026-12-12 ; contrat 1.4.0, référentiel 1.5.0)

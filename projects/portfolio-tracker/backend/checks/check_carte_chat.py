@@ -15,7 +15,16 @@ aucune dépense.
        branché, correction en cours en conflit, plafond atteint ; le plafond repart à la validation suivante
   [H6] un modèle en échec : la réponse le dit, sa dépense est rangée
   [H7] le référentiel : la consigne nomme chaque geste (sinon refusé) ; la section « chat » ne change pas la clé de
-       relevé (régler le chat ne refait aucune carte) ; l'écran reçoit la dépense du chat et son plafond
+       relevé (régler le chat ne refait aucune carte) ; l'écran reçoit la dépense du chat et son plafond ; (lot 5b-2)
+       une consigne qui ne nomme pas le champ « manque », ou sans plafond de recherches, est refusée
+  [H8] (lot 5b-2) « il manque X » : un nom que la carte ne range nulle part et qu'aucune pièce montrée ne nomme est
+       proposé en recherche ciblée ; un nom déjà rangé, nommé par une pièce, ou qui n'est pas un sujet (trop long)
+       est écarté avec son motif, sans renvoi
+  [H9] (lot 5b-2) votre recherche : rangée (sujet, genre ciblé, carte vue, validations vues — jamais la
+       conversation) ; refusée AVANT d'être rangée si la carte a été refaite, si ce n'est pas un sujet, si la carte
+       le range déjà, si les documents du dossier le nomment (cause de méthode), si la collecte l'a déjà cherché, s'il
+       est déjà demandé, au-delà du plafond (qui repart à la validation) ; l'écran dit son état : pas encore lancée,
+       puis, une carte relevée après elle, où elle range le sujet
 
 Lancer : `python3 checks/check_carte_chat.py` (depuis `backend/`).
 """
@@ -314,5 +323,163 @@ async def vue():
 v = run(vue())
 b.check(v["chat"] == {"depense_usd": plafond, "plafond_usd": plafond, "validations": 0},
         "[H7] l'écran reçoit la dépense du chat depuis la dernière validation et son plafond")
+def ck(condition, label, detail=""):
+    """`b.check` avec le détail du constat ajouté au libellé quand il échoue (lot 5b-2)."""
+    return b.check(bool(condition), label if condition or not detail else f"{label} — constaté : {detail}")
+
+
+r_sans = copy.deepcopy(coeur.referentiel())
+r_sans["chat"]["consigne"] = r_sans["chat"]["consigne"].replace('"manque"', "manque")
+try:
+    coeur.valider(r_sans)
+    ck(False, "[H7] une consigne du chat qui ne nomme pas le champ « manque » est refusée")
+except C.ReferentielInvalide as exc:
+    ck("manque" in str(exc), "[H7] une consigne du chat qui ne nomme pas le champ « manque » est refusée")
+r_sans = copy.deepcopy(coeur.referentiel())
+del r_sans["chat"]["recherches_max"]
+try:
+    coeur.valider(r_sans)
+    ck(False, "[H7] un chat sans plafond de recherches est refusé")
+except Exception as exc:  # noqa: BLE001
+    ck(isinstance(exc, C.ReferentielInvalide), "[H7] un chat sans plafond de recherches est refusé")
+ck('"manque"' in coeur.referentiel()["chat"]["consigne"] and int(coeur.referentiel()["chat"]["recherches_max"]) >= 1,
+        "[H7] la consigne demande le champ « manque » et le référentiel permet des recherches")
+
+# ── [H8] « il manque X » dans la réponse ───────────────────────────────────────────────────────────
+ABSENT = "Delta Kit"          # nommé ni par la carte, ni par une pièce, ni par les documents du dossier
+DANS_LES_DOCUMENTS = "North America"   # absent de la carte, mais dans les documents du dossier
+RANGE = "Omega Diagnostics"   # dans l'inventaire de la carte
+
+
+def manque(nom):
+    return lambda message: {**juste(message), "manque": nom}
+
+
+m = Chat(manque(ABSENT))
+r, refus, _ = ask(m)
+ck(r is not None and r["recherche"] == {"sujet": ABSENT} and not r["recherche_ecartee"] and len(m.appels) == 1,
+        f"[H8] un nom que rien ne range ni ne nomme : la recherche ciblée est proposée ({refus})")
+m = Chat(manque("  Delta   Kit "))
+r, _, _ = ask(m)
+ck(r is not None and r["recherche"] == {"sujet": ABSENT}, "[H8] le sujet proposé est ramené à ses mots")
+for nom, attendu, quoi in ((RANGE, "range déjà", "déjà rangé par la carte"),
+                           ("chronic urticaria", "nomme déjà", "nommé par une pièce montrée"),
+                           ("un nom beaucoup trop long pour être un sujet de recherche de la collecte", "pas un sujet",
+                            "trop long pour la collecte")):
+    m = Chat(manque(nom))
+    r, _, _ = ask(m)
+    ck(r is not None and r["recherche"] is None and attendu in r["recherche_ecartee"] and len(m.appels) == 1,
+            f"[H8] {quoi} : écarté, motif nommé, sans renvoi", f"{r and r['recherche_ecartee']}")
+m = Chat(juste)
+r, _, _ = ask(m)
+ck(r is not None and r["recherche"] is None and r["recherche_ecartee"] == "",
+        "[H8] sans « manque » : rien de proposé, rien d'écarté")
+
+
+# ── [H9] votre recherche ───────────────────────────────────────────────────────────────────────────
+from app.modules.recueil import contrat as R  # noqa: E402
+
+
+async def chercher(sujet=ABSENT, *, carte=None, avant=None, deja_collecte=False, n=1):
+    depot, rangee = await monde()
+    kd = await CF.depot_fictif()
+    if avant is not None:
+        await avant(depot)
+    travaux = {}
+    if deja_collecte:
+        d = R.Demande(genre=CDOS.genre_cible(), emetteur=EM, depuis="", sujet=sujet)
+        travaux[d.cle] = {"cle": d.cle, "statut": R.REPONDUE}
+    vue = R.VueTravaux(travaux)
+    rendu, refus = None, ""
+    for _ in range(n):
+        try:
+            rendu = await C.demander_une_recherche(depot, EM, carte=carte or rangee.empreinte, sujet=sujet,
+                                                   connaissance=kd, vue_recueil=vue, le=CF.LE)
+        except C.RechercheRefusee as exc:
+            refus = str(exc)
+    return rendu, refus, depot, rangee
+
+
+r = run(chercher())
+rendu, refus, depot, rangee = r if r else (None, "exception", C.DepotMemoire(), None)
+rs = run(depot.recherches(EM)) or []
+ck(rendu is not None and not refus and len(rs) == 1, f"[H9] votre recherche est rangée ({refus})")
+ck(len(rs) == 1 and rs[0]["sujet"] == ABSENT and rs[0]["genre"] == CDOS.genre_cible() and rs[0]["genre"]
+        and rangee is not None and rs[0]["carte"] == rangee.empreinte and rs[0]["rang_carte"] == rangee.rang
+        and rs[0]["validations"] == 0
+        and rs[0]["par"] == "utilisateur", "[H9] rangée avec son sujet, le genre ciblé, la carte vue, les validations vues")
+ck(len(rs) == 1 and not ({"question", "reponse", "texte"} & set(rs[0])),
+        "[H9] la conversation n'est pas gardée avec la recherche")
+ck(rendu is not None and rendu["recherches"] and rendu["recherches"][0]["collecte"] == "pas_encore_lancee"
+        and rendu["recherches"][0]["carte_relevee"] is None,
+        "[H9] l'écran la dit pas encore lancée, aucune carte relevée depuis", f"{rendu}")
+
+cas_r = {
+    "carte refaite": dict(carte="b" * 64),
+    "pas un sujet": dict(sujet="un nom beaucoup trop long pour être un sujet de recherche de la collecte"),
+    "déjà rangée par la carte": dict(sujet=RANGE),
+    "nommée par les documents du dossier (cause de méthode)": dict(sujet=DANS_LES_DOCUMENTS),
+    "déjà cherchée par la collecte": dict(deja_collecte=True),
+}
+attendus = {"carte refaite": "refaite", "pas un sujet": "pas un sujet", "déjà rangée par la carte": "range déjà",
+            "nommée par les documents du dossier (cause de méthode)": "cause de méthode",
+            "déjà cherchée par la collecte": "déjà été cherché"}
+for nom, k in cas_r.items():
+    r = run(chercher(**k))
+    rendu, refus, depot, _ = r if r else (None, "", C.DepotMemoire(), None)
+    ck(rendu is None and attendus[nom] in refus and not run(depot.recherches(EM)),
+            f"[H9] {nom} : refusée avant d'être rangée, motif nommé", refus)
+r = run(chercher(n=2))
+rendu, refus, depot, _ = r if r else (None, "", C.DepotMemoire(), None)
+ck("déjà demandé" in refus and len(run(depot.recherches(EM)) or []) == 1,
+        "[H9] la même recherche demandée deux fois : refusée la seconde", refus)
+pl = int(coeur.referentiel()["chat"]["recherches_max"])
+
+
+async def pleines(depot):
+    for i in range(pl):
+        await depot.ajouter_recherche({"emetteur": EM, "carte": "c" * 64, "rang_carte": 1, "sujet": f"Produit {i}", "genre": "g",
+                                       "le": CF.LE, "par": "utilisateur", "validations": 0})
+
+
+r = run(chercher(avant=pleines))
+rendu, refus, depot, _ = r if r else (None, "", C.DepotMemoire(), None)
+ck(rendu is None and "validez la carte" in refus and len(run(depot.recherches(EM)) or []) == pl,
+        "[H9] plafond de recherches atteint : refusée", refus)
+
+
+async def pleines_puis_valide(depot):
+    await pleines(depot)
+    await depot.ajouter_validation({"emetteur": EM, "auteur": "vous", "motif": "validation d'essai", "le": CF.LE})
+
+
+r = run(chercher(avant=pleines_puis_valide))
+rendu, refus, depot, _ = r if r else (None, "", C.DepotMemoire(), None)
+rs = run(depot.recherches(EM)) or []
+ck(rendu is not None and len(rs) == pl + 1 and rs[-1]["validations"] == 1,
+        "[H9] après une validation, le plafond de recherches repart", refus)
+
+
+async def apres_releve():
+    depot, rangee = await monde()
+    kd = await CF.depot_fictif()
+    await C.demander_une_recherche(depot, EM, carte=rangee.empreinte, sujet=ABSENT, connaissance=kd,
+                                   vue_recueil=R.VueTravaux({}), le=CF.LE)
+    # une carte relevée après la recherche — ici À L'IDENTIQUE (même empreinte : la reconnaître par son rang) :
+    # l'écran dit où elle range le sujet (ici, nulle part)
+    autre = await CF._relever(CF.Simule())
+    await RG.ranger(depot, autre, None, cle="d" * 64)
+    d = R.Demande(genre=CDOS.genre_cible(), emetteur=EM, depuis="", sujet=ABSENT)
+    v = await C.vue_ecran(depot, EM, vue_recueil=R.VueTravaux({d.cle: {"cle": d.cle, "statut": R.REPONDUE}}))
+    return v["recherches"], RG.ou_est(autre, "Zeta Analyzer Pro")
+
+
+r = run(apres_releve())
+rech, ou = r if r else ([], {})
+ck(len(rech) == 1 and rech[0]["collecte"] == R.REPONDUE and rech[0]["carte_relevee"] is not None
+        and rech[0]["carte_relevee"]["ou"] == "nulle_part", "[H9] une carte relevée après la recherche : l'écran dit "
+        "l'état de sa collecte et où la carte range le sujet", f"{rech}")
+ck(ou.get("ou") in ("ligne", "inventaire") and ou.get("nom"),
+        "[H9] où la carte range un nom : une ligne ou un élément de l'inventaire, nommé", f"{ou}")
 
 sys.exit(b.summary())

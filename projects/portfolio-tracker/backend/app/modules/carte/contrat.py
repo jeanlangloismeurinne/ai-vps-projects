@@ -37,7 +37,8 @@ from typing import Any, Mapping, Protocol, Sequence
 from app.modules.chef_de_dossier.contrat import Depense
 from app.modules.comptes import contrat as m4
 
-VERSION_CONTRAT = "2.3.0"   # 2.3.0 (lot 5b-1) : le chat de la relecture, sa dépense rangée
+VERSION_CONTRAT = "2.4.0"   # 2.3.0 (lot 5b-1) : le chat de la relecture, sa dépense rangée ; 2.4.0 (lot 5b-2) :
+#                              « il manque X » — la recherche ciblée que vous demandez, relevé de nouveau à l'arrivée
 NOM_DU_MODULE = "carte"
 
 # Le statut d'un élément (fermé ; arbitrage du 2026-12-12, question 1 → a).
@@ -636,6 +637,10 @@ class ValidationRefusee(ValueError):
     une ligne inconnue) ou qui ne porte pas sur la carte en vigueur."""
 
 
+class RechercheRefusee(ValidationRefusee):
+    """Lot 5b-2 : une recherche ciblée que vous demandez est refusée AVANT d'être rangée (motif nommé)."""
+
+
 class QuestionRefusee(ValidationRefusee):
     """Une question au chat refusée AVANT tout appel au modèle (lot 5b-1) : carte refaite depuis, question vide ou
     trop longue, ligne absente du tableau, modèle non branché, plafond de dépense atteint — motif nommé."""
@@ -776,13 +781,18 @@ class Depot(Protocol):
 
     async def questions(self, emetteur: str) -> Sequence[Mapping[str, Any]]: ...
 
+    # contrat 2.4.0 (lot 5b-2, migration 070) : les recherches ciblées que vous demandez (« il manque X »)
+    async def ajouter_recherche(self, ligne: Mapping[str, Any]) -> None: ...
+
+    async def recherches(self, emetteur: str) -> Sequence[Mapping[str, Any]]: ...
+
 
 class DepotMemoire:
     """Le même rangement en mémoire (contrôles ; passage sans base). Ajout seul, ordre d'arrivée."""
 
     def __init__(self) -> None:
         self.lignes: dict[str, list[dict[str, Any]]] = {"cartes": [], "declarations": [], "validations": [],
-                                                        "questions": []}
+                                                        "questions": [], "recherches": []}
 
     def _ajouter(self, table: str, ligne: Mapping[str, Any]) -> int:
         import json
@@ -827,6 +837,12 @@ class DepotMemoire:
     async def questions(self, emetteur: str) -> Sequence[Mapping[str, Any]]:
         return [{k: v for k, v in l.items() if k != "rang"} for l in self._de("questions", emetteur)]
 
+    async def ajouter_recherche(self, ligne: Mapping[str, Any]) -> None:
+        self._ajouter("recherches", ligne)
+
+    async def recherches(self, emetteur: str) -> Sequence[Mapping[str, Any]]:
+        return [{k: v for k, v in l.items() if k != "rang"} for l in self._de("recherches", emetteur)]
+
 
 def depot_base(connexion: Any) -> Depot:
     """Le rangement en base sur une connexion que l'appelant possède (migration 068)."""
@@ -837,7 +853,8 @@ def depot_base(connexion: Any) -> Depot:
 async def etablir_au_dossier(depot: Depot, *, comptes: m4.Comptes | None, connaissance: Any, emetteur: str,
                              modele: Modele | None, le: str, releve_permis: bool, echecs: int,
                              vue_recueil: Any, vue_lecture: Any, fiche: Any = None,
-                             releve_si_perimee: bool = False, recueil_depot: Any = None) -> VueCarte:
+                             releve_si_perimee: bool = False, recueil_depot: Any = None,
+                             recherches_permises: bool = False) -> VueCarte:
     """La carte d'un émetteur à ce passage : relevée (payante : trois lectures, puis le relecteur) seulement si
     c'est permis (tri des filtres fait, pas de la carte pas encore fait, dossier hors pause), une fois ses demandes
     à la collecte réglées et chaque document collecté mis en lecture (`vue_recueil`, `vue_lecture` : lus par
@@ -845,12 +862,15 @@ async def etablir_au_dossier(depot: Depot, *, comptes: m4.Comptes | None, connai
     relevée de nouveau tant que le pas n'a pas échoué deux fois. Rangée avec sa dépense, réussie ou non. Sans
     modèle : elle attend. `releve_si_perimee` (lot 4) : hors de ce qui est permis, relevée quand même si sa clé a
     changé (une carte que vous n'avez pas encore relue suit la méthode et les documents en vigueur) — jamais pour
-    réessayer un échec."""
+    réessayer un échec. `recherches_permises` (lot 5b-2 : hors pause, tri des filtres fait) : une recherche ciblée
+    que vous avez demandée est lancée (le pas se rouvre, même carte validée), et la carte est relevée UNE fois
+    à l'arrivée de ses documents (sa clé a changé), même validée."""
     from . import dossier
     return await dossier.etablir_au_dossier(depot, comptes=comptes, connaissance=connaissance, emetteur=emetteur,
                                             modele=modele, le=le, releve_permis=releve_permis, echecs=echecs,
                                             vue_recueil=vue_recueil, vue_lecture=vue_lecture, fiche=fiche,
-                                            releve_si_perimee=releve_si_perimee, recueil_depot=recueil_depot)
+                                            releve_si_perimee=releve_si_perimee, recueil_depot=recueil_depot,
+                                            recherches_permises=recherches_permises)
 
 
 def demandes_du_dossier(comptes: m4.Comptes, ref: Mapping[str, Any] | None = None) -> tuple[DemandeDeLaCarte, ...]:
@@ -921,19 +941,34 @@ async def demander_au_chat(depot: Depot, emetteur: str, *, carte: str, gestes: S
                                             question=question, pieces=pieces, modele=modele, le=le)
 
 
+async def demander_une_recherche(depot: Depot, emetteur: str, *, carte: str, sujet: str, connaissance: Any,
+                                 vue_recueil: Any, le: str) -> dict[str, Any]:
+    """« Il manque X » (lot 5b-2) : votre demande d'une recherche ciblée sur `sujet`, depuis la carte `carte` (son
+    empreinte). Gratuite ici (rien n'est cherché : la tâche de fond la lance au passage suivant, la dépense web est
+    déclarée par le dossier). Refusée AVANT d'être rangée (`RechercheRefusee`) si la carte a été refaite, si le
+    sujet n'en est pas un pour la collecte, si la carte le couvre déjà, si les documents du dossier le nomment DÉJÀ
+    (`connaissance` : M3 — alors un document ne manque pas : le relevé l'a manqué, une cause de méthode), si la
+    même recherche a déjà été faite (`vue_recueil` : M2) ou demandée, ou au-delà de `chat.recherches_max` entre deux
+    validations. Rend l'état des recherches que l'écran montre."""
+    from . import rangement
+    return await rangement.demander_une_recherche(depot, emetteur, carte=carte, sujet=sujet,
+                                                  connaissance=connaissance, vue_recueil=vue_recueil, le=le)
+
+
 async def validation_en_vigueur(depot: Depot, emetteur: str) -> Validation | None:
     from . import rangement
     return await rangement.validation_en_vigueur(depot, emetteur)
 
 
 async def vue_ecran(depot: Depot, emetteur: str, *, connaissance: Any = None,
-                    connaissance_depot: Any = None) -> dict[str, Any]:
+                    connaissance_depot: Any = None, vue_recueil: Any = None) -> dict[str, Any]:
     """Ce que l'écran montre (lot 3c) : la carte en vigueur et sa relecture, l'historique, les validations et,
     avec la connaissance de M3 (`lire_connaissance`) et son dépôt, `pieces` : pour chaque pièce citée, ses lignes
-    surlignées dans le document, sa page et ce que vaut sa source aujourd'hui (G10). Les deux ou aucun."""
+    surlignées dans le document, sa page et ce que vaut sa source aujourd'hui (G10). Les deux ou aucun.
+    `vue_recueil` (M2, lot 5b-2) : l'état de la collecte de chacune de vos recherches ciblées."""
     from . import rangement
     return await rangement.vue_ecran(depot, emetteur, connaissance=connaissance,
-                                     connaissance_depot=connaissance_depot)
+                                     connaissance_depot=connaissance_depot, vue_recueil=vue_recueil)
 
 
 __all__ = [
@@ -951,5 +986,6 @@ __all__ = [
     "DepotMemoire", "depot_base", "etablir_au_dossier", "pas_carte", "ranger_envoi", "carte_en_vigueur", "valider",
     "validation_en_vigueur", "vue_ecran", "documents_des_demandes",
     "Geste", "Rangee", "GesteImpossible", "GESTES", "RETIRER", "RATTACHER", "QUALIFICATIONS", "PROPRE_AU_DOSSIER",
-    "CAUSE_DE_METHODE", "GESTES_DES_DEBATS", "apercu", "demander_au_chat", "QuestionRefusee", "GesteValide", "Sort", "SORTS", "APPLIQUE", "DEJA_ACQUIS", "CONFLIT", "appliquer",
+    "CAUSE_DE_METHODE", "GESTES_DES_DEBATS", "apercu", "demander_au_chat", "QuestionRefusee",
+    "demander_une_recherche", "RechercheRefusee", "GesteValide", "Sort", "SORTS", "APPLIQUE", "DEJA_ACQUIS", "CONFLIT", "appliquer",
 ]

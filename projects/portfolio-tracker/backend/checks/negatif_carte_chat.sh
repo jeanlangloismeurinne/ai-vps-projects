@@ -9,6 +9,7 @@ CH="app/modules/carte/chat.py"
 RG="app/modules/carte/rangement.py"
 CC="app/modules/carte/coeur.py"
 DS="app/modules/carte/dossier.py"
+CO="app/modules/carte/contrat.py"
 
 mutations=(
 # [H1] la ligne interrogée n'est plus dite au modèle.
@@ -73,6 +74,41 @@ mutations=(
 "$DS¦_SECTIONS_SANS_EFFET = (\"dossier\", \"ecran\", \"chat\", \"version\")¦_SECTIONS_SANS_EFFET = (\"dossier\", \"ecran\", \"version\")¦[H7] régler le chat ne change pas la clé de relevé"
 # [H7] l'écran ne reçoit plus le budget.
 "$RG¦        \"chat\": await budget_du_chat(depot, emetteur),¦        \"chat\": None,¦[H7] l'écran reçoit la dépense du chat"
+# [H7] (lot 5b-2) la consigne sans le champ « manque » passe.
+"$CC¦    if '\"manque\"' not in str(ch[\"consigne\"]):¦    if False:¦[H7] une consigne du chat qui ne nomme pas le champ « manque »"
+"$CC¦                          \"recherches_max\", \"consigne\") if k not in ch]¦                          \"consigne\") if k not in ch]¦[H7] un chat sans plafond de recherches"
+# [H8] « manque » n'est plus lu.
+"$CH¦    brut = objet.get(\"manque\")¦    brut = None¦[H8] un nom que rien ne range ni ne nomme"
+# [H8] un nom déjà rangé est proposé.
+"$CH¦        return None, f\"la carte range déjà « {x} » (« {ou['nom']} »)\"¦        pass¦[H8] déjà rangé par la carte"
+# [H8] un nom que les pièces nomment est proposé.
+"$CH¦    if nommee:¦    if False:¦[H8] nommé par une pièce montrée"
+# [H8] un nom trop long est proposé.
+"$CH¦        return None, f\"« {brut} » n'est pas un sujet de recherche (un nom court)\"¦        pass¦[H8] trop long pour la collecte"
+# [H8] un « manque » écarté fait renvoyer la réponse.
+"$CH¦        if not refus:¦        if not refus and not recherche_ecartee:¦[H8] déjà rangé par la carte"
+# [H9] la recherche n'est plus rangée.
+"$RG¦    await depot.ajouter_recherche({¦    0 and await depot.ajouter_recherche({¦[H9] votre recherche est rangée"
+# [H9] carte refaite acceptée.
+"$RG¦        raise C.RechercheRefusee(\"la carte a été refaite¦        0 and print(\"la carte a été refaite¦[H9] carte refaite"
+# [H9] les documents du dossier ne sont plus interrogés.
+"$RG¦    if passages:¦    if False:¦[H9] nommée par les documents du dossier"
+# [H9] la collecte n'est plus consultée.
+"$RG¦    if t is not None:¦    if False:¦[H9] déjà cherchée par la collecte"
+# [H9] la carte qui range déjà le sujet n'est plus consultée.
+"$RG¦        raise C.RechercheRefusee(f\"la carte range déjà¦        0 and print(f\"la carte range déjà¦[H9] déjà rangée par la carte"
+# [H9] un sujet invalide passe.
+"$RG¦        raise C.RechercheRefusee(f\"« {x} » n'est pas un sujet¦        0 and print(f\"« {x} » n'est pas un sujet¦[H9] pas un sujet"
+# [H9] la même recherche demandée deux fois passe.
+"$RG¦        raise C.RechercheRefusee(f\"« {x} » est déjà demandé\")¦        pass¦[H9] la même recherche demandée deux fois"
+# [H9] plafond non tenu.
+"$RG¦    if _recherches_validations(recherches, vues) >= plafond:¦    if False:¦[H9] plafond de recherches atteint"
+# [H9] le plafond ne repart plus à la validation.
+"$RG¦    return sum(1 for x in recherches if int(x[\"validations\"]) == vues)¦    return len(recherches)¦[H9] après une validation, le plafond de recherches repart"
+# [H9] la carte relevée après reconnue par son empreinte (une carte relevée à l'identique serait ignorée).
+"$RG¦        apres = next((r for r in rangs if r.rang > int(x[\"rang_carte\"])), None)¦        apres = next((r for r in rangs if r.empreinte != x[\"carte\"]), None)¦[H9] une carte relevée après la recherche"
+# [H9] l'écran ne reçoit plus les recherches.
+"$RG¦        \"recherches\": await recherches_a_l_ecran(depot, emetteur, vue_recueil=vue_recueil),   # lot 5b-2¦        \"recherches\": [],¦[H9] une carte relevée après la recherche"
 )
 
 source "$(dirname "$0")/_negatif.sh"

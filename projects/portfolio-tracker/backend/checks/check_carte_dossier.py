@@ -22,6 +22,10 @@ simulé). Rougi par `negatif_carte_dossier.sh`.
   [L]  un dossier terminé dont la méthode change, `relire_dossier_termine` allumé : la carte relevée de nouveau,
        le pas rouvert, votre relecture REDEMANDÉE (un pas rouvert redemande sa relecture, chef de dossier)
   [K]  pause de dépense : rien n'est relevé
+  [X]  (lot 5b-2) « il manque X » : une carte VALIDÉE (dossier terminé, interrupteur coupé) ; votre recherche
+       rangée → le pas de la carte se rouvre et la lance (sujet cherché par la collecte) ; ses documents lus, la
+       carte est relevée UNE fois (relevés suivants : aucun appel), votre relecture redemandée ; l'écran dit où la
+       carte relevée range le sujet ; en pause de dépense, rien n'est lancé
   [Q]  (lot 3b) ce que la carte demande à la collecte : la présentation aux investisseurs depuis la clôture, la liste
        des programmes ou produits ; une demande mal formée refusée au référentiel ; la carte n'est relevée qu'une
        fois ses demandes réglées (ni en cours, ni en échec) ET chaque document collecté mis en lecture ; le pas lance, suit, relance un échec à
@@ -118,6 +122,11 @@ class CollecteCarte(FDK.CollecteFiltres):
     async def chercher(self, appel):
         if appel.demande.sujet:   # une demande ciblée (lot 4) : notée à part ; rien de publié sur ce sujet
             self.sujets.append((appel.demande.genre, appel.demande.sujet))
+            page = getattr(self, "trouvables", {}).get(appel.demande.sujet)
+            if page is not None:   # lot 5b-2 : une page de la société sur ce sujet
+                prov = R.Provenance(adaptateur="site_simule", adresse=f"https://{KD.SITE}/{page[0]}",
+                                    identifiant=page[0], partie="page")
+                return AD.Trouvaille(trouves=[AD.Trouve(prov, page[1], "text/html")], depense=CD.Depense(web_usd=0.004))
             return AD.Trouvaille(raison="rien_publie", detail=f"rien sur « {appel.demande.sujet} »")
         if appel.demande.genre == "liste_des_programmes_ou_produits" and not self.avec_lot3b:
             self.appels.append((appel.demande.genre, appel.demande.depuis))
@@ -959,6 +968,88 @@ def _corps() -> None:
     b.check(r is not None and r[0] == 0 and r[1] and r[2] == 0,
             "[N] une carte non relue se refait seulement si sa clé a changé : jamais sans carte rangée, jamais un échec "
             "réessayé", f"{r}")
+
+    # [X] (lot 5b-2) « il manque X » sur une carte validée.
+    SUJET = "Delta Kit"
+    PAGE = ("delta-kit.html", (b"<html><body><p>The Delta Kit is our new reagent kit for research institutes, "
+                               b"launched in November 2026 and sold with the Zeta Analyzer.</p></body></html>"))
+
+    async def s_recherche(pause=False):
+        m = CF.Simule()
+        monde = await monde_carte(m, avec_lot3b=False)
+        monde.outils.adaptateurs[0].trouvables = {SUJET: PAGE}
+        await jusqu_a(monde, CD.ARRET_ACTE_HUMAIN)
+        c = await C.carte_en_vigueur(monde.cartes, DOSSIER)
+        await T.valider_carte(monde, DOSSIER, carte=c.empreinte, auteur="gerant", motif="carte relue contre le rapport",
+                              le=JOUR, debats=[bon_debat(c.carte)])
+        await jusqu_a(monde, CD.ARRET_PARCOURS_TERMINE)
+        n_avant, cartes_avant = len(m.appels), len(await monde.cartes.cartes(DOSSIER))
+        await C.demander_une_recherche(monde.cartes, DOSSIER, carte=c.empreinte, sujet=SUJET,
+                                       connaissance=monde.connaissance,
+                                       vue_recueil=await R.vue_travaux(monde.recueil, DOSSIER), le=JOUR)
+        if pause:
+            depot = await monde.chef.ouvrir(DOSSIER)
+            e = CD.lire_etat(depot, DOSSIER)
+            from dataclasses import replace
+            arret = CD.Arret(motif=CD.ARRET_PAUSE_DEPENSE, detail="pause simulée", depense_totale_usd=e.depense.total_usd)
+            depot.ranger(DOSSIER, replace(e, arret=arret).vers_dict())
+            await monde.chef.refermer(DOSSIER, depot)
+        e1 = None
+        for i in range(6):
+            await T.passer(monde, DOSSIER, le=JOUR)
+            if i == 0:
+                e1 = await etat(monde)
+        e2 = await etat(monde)
+        n_releve, cartes_releve = len(m.appels), len(await monde.cartes.cartes(DOSSIER))
+        for _ in range(3):   # relevée une fois : les passages suivants ne relèvent plus rien
+            await T.passer(monde, DOSSIER, le=JOUR)
+        sujets = [x for _, x in monde.outils.adaptateurs[0].sujets]
+        v = await C.vue_ecran(monde.cartes, DOSSIER, vue_recueil=await R.vue_travaux(monde.recueil, DOSSIER))
+        return dict(pause_tenue=(e2.arret is not None and e2.arret.motif == CD.ARRET_PAUSE_DEPENSE),
+                    n_avant=n_avant, n_releve=n_releve, n_fin=len(m.appels), cartes_avant=cartes_avant,
+                    cartes_releve=cartes_releve, cartes_fin=len(await monde.cartes.cartes(DOSSIER)), sujets=sujets,
+                    e1=e1, e2=e2, recherches=v["recherches"],
+                    dernier=[a[2] for a in m.appels if a[0] == "inventaire"][-1] if m.appels else "")
+    r, exc = run(s_recherche())
+    if r:
+        b.check(SUJET in r["sujets"] and any(l.pas == "carte" and l.evenement == "pas_rouvert" for l in r["e1"].journal),
+                "[X] votre recherche sur une carte validée : le pas de la carte se rouvre et la lance (sujet cherché "
+                "par la collecte)", f"{r['sujets']} {r['e1'].arret}")
+        b.check(r["n_releve"] > r["n_avant"] and r["cartes_releve"] == r["cartes_avant"] + 1 and "Delta Kit" in r["dernier"],
+                "[X] ses documents lus, la carte est relevée de nouveau (le document montré au relevé), même validée",
+                f"{r['n_avant']} {r['n_releve']} {r['cartes_avant']} {r['cartes_releve']}")
+        b.check(r["n_fin"] == r["n_releve"] and r["cartes_fin"] == r["cartes_releve"],
+                "[X] relevée UNE fois : les passages suivants ne relèvent plus rien",
+                f"{r['n_releve']} {r['n_fin']} {r['cartes_releve']} {r['cartes_fin']}")
+        b.check(r["e2"].arret and r["e2"].arret.motif == CD.ARRET_ACTE_HUMAIN and r["e2"].arret.cle == "lecture:carte",
+                "[X] votre relecture est redemandée sur la carte relevée", f"{r['e2'].arret}")
+        rc = r["recherches"][0] if r["recherches"] else {}
+        b.check(len(r["recherches"]) == 1 and rc.get("collecte") == R.REPONDUE and rc.get("carte_relevee")
+                and rc["carte_relevee"].get("ou") in ("ligne", "inventaire", "nulle_part"),
+                "[X] l'écran dit la collecte rapportée et où la carte relevée range le sujet", f"{r['recherches']}")
+    else:
+        b.check(False, f"[X] le scénario de la recherche a planté : {exc!r}")
+    async def s_rien():
+        m = CF.Simule()
+        monde = await monde_carte(m, avec_lot3b=False)   # aucune page sur le sujet : la collecte ne trouve rien
+        await jusqu_a(monde, CD.ARRET_ACTE_HUMAIN)
+        c = await C.carte_en_vigueur(monde.cartes, DOSSIER)
+        await C.demander_une_recherche(monde.cartes, DOSSIER, carte=c.empreinte, sujet=SUJET,
+                                       connaissance=monde.connaissance,
+                                       vue_recueil=await R.vue_travaux(monde.recueil, DOSSIER), le=JOUR)
+        for _ in range(4):
+            await T.passer(monde, DOSSIER, le=JOUR)
+        v = await C.vue_ecran(monde.cartes, DOSSIER, vue_recueil=await R.vue_travaux(monde.recueil, DOSSIER))
+        return v["recherches"]
+    r, exc = run(s_rien())
+    b.check(bool(r) and r[0]["collecte"] == "indisponible" and SUJET in r[0]["detail"],
+            "[X] une recherche qui ne trouve rien : l'écran la dit « indisponible », avec ce que la collecte a dit",
+            f"{r} {exc!r}")
+    r, exc = run(s_recherche(pause=True))
+    b.check(r is not None and SUJET not in r["sujets"] and r["n_fin"] == r["n_avant"] and r["pause_tenue"],
+            "[X] en pause de dépense : votre recherche ne rouvre pas le dossier (il reste en pause), rien n'est lancé "
+            "ni relevé",
+            f"{r and (r['sujets'], r['n_avant'], r['n_fin'])} {exc!r}")
 
     async def s_pause():
         m = CF.Simule()

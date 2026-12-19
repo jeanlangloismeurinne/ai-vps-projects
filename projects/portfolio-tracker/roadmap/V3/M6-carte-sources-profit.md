@@ -529,4 +529,27 @@ absent rendait le CHECK NULL, donc accepté ; la dépense web négative n'était
 « rattacher Hugging Face à Data Center » écartée à juste titre (rattacher ne vaut que pour un élément de
 l'inventaire ; Hugging Face est un métier : le geste juste serait « fondre » ou « deplacer ») — à surveiller à
 l'acceptation : si le modèle confond encore les gestes, préciser la consigne (ce que chaque geste peut viser).
+**Lot 5b-2 CONSTRUIT le 2026-12-19** (« continue en attendant mes tests » ; contrat 2.4.0, référentiel 2.7.0, migration
+070 `profits_recherches`). Précisé à la construction :
+(1) *Le chat propose, le code filtre* : le modèle peut nommer ce qui manque (champ `manque`) ; la recherche n'est
+proposée que si c'est un sujet pour la collecte (nom court), que la carte ne le range nulle part (même règle que le
+contrôle d'exhaustivité) et qu'aucune pièce montrée ne le nomme — sinon écartée, motif nommé, sans renvoi.
+(2) *Votre clic* (`POST …/carte/recherche`, gratuit) range la demande ; refusée avant si la carte a été refaite, si la
+carte la range déjà, **si les documents du dossier la nomment déjà** (recherche M3 dans tout le dossier : un document ne
+manque pas, le relevé l'a manqué — une cause de méthode, garde-fou « l'écran n'excuse pas le défaut du modèle »), si la
+collecte l'a déjà cherchée, si elle est déjà demandée, ou au-delà de `chat.recherches_max` (3) entre deux validations.
+(3) *La tâche de fond* : la demande entre dans les demandes de la carte (genre de la demande « par métier », sujet = X) ;
+le pas de la carte se rouvre et la lance, même carte validée (hors pause de dépense) ; ses documents lus, la carte est
+relevée **une fois** (la recherche est rattachée au RANG de la carte vue : une carte relevée à l'identique a la même
+empreinte) ; votre relecture est redemandée, vos corrections rejouées (5a, conflits nommés).
+(4) *La réponse revient* sous le chat, « Vos recherches ciblées » : état de la collecte, puis où la carte relevée range X
+(une ligne ; l'inventaire hors lignes → « créer » au tableau ; nulle part alors qu'un document est arrivé → cause de
+méthode probable).
+Contrôles : `check_carte_chat` [H7-H9] (négatif 49/49), `check_carte_dossier` [X] (bout en bout par le déclencheur),
+`check_carte_persist` [B7].
+**À savoir pour l'acceptation sur NVDA** : le dossier NVDA est arrêté depuis le 2026-12-12 (« carte » en échec deux fois
+sous la méthode 1.11.0, réponse coupée) ; les cartes rangées depuis l'ont été par l'outil de mesure. La tâche de fond ne
+lancera rien tant que vous n'aurez pas relancé le pas (écran de l'étude) — la relance relèvera la carte sous la méthode
+en vigueur (≈ 0,02 $), puis votre recherche partira au passage suivant.
+
 6. **Acceptation** puis suppression de l'inventaire de l'ancien code.

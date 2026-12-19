@@ -14,6 +14,10 @@ décide, et le procès-verbal garde la décision, pas la conversation.
 - Les corrections proposées sont du vocabulaire de 5a, désignées par identifiant ; le code les rejoue sur vos
   corrections en cours : seule une correction qui s'APPLIQUE et CHANGE quelque chose est montrée ; les autres sont
   écartées avec leur motif (jamais renvoyées : une proposition de moins n'est pas une faute de réponse).
+- « Il manque X » (lot 5b-2) : le modèle peut nommer CE QUI MANQUE (`manque`, un nom court) quand aucune pièce
+  montrée n'en parle ; le code ne propose la recherche ciblée que si c'est un sujet pour la collecte, que la carte
+  ne le range nulle part et qu'aucune pièce montrée ne le nomme (sinon écartée, motif nommé, sans renvoi). Vous la
+  lancez d'un clic (`rangement.demander_une_recherche`, qui interroge aussi tous les documents du dossier).
 - Rien n'est écrit ici, et la conversation n'est gardée nulle part (arbitrage du 2026-12-19) : seule la dépense de
   chaque question est rangée, par `rangement.demander_au_chat`, pour tenir le plafond.
 
@@ -144,6 +148,25 @@ def message(carte: C.Carte, rangs: Sequence[C.Rangee], en_cours: Sequence[C.Gest
             f"Pièces du dossier :\n{blocs}\n\n{sujet}Question du gérant : {question}")
 
 
+def _manque(carte: C.Carte, objet: Mapping[str, Any], pieces: Sequence[Mapping[str, Any]]
+            ) -> tuple[dict | None, str]:
+    """Lot 5b-2 : la recherche ciblée proposée (`{"sujet"}`), ou le motif qui l'écarte ("" : rien de proposé)."""
+    from . import dossier, rangement
+    brut = objet.get("manque")
+    if brut in (None, "", []):
+        return None, ""
+    x = " ".join(str(brut).split()) if isinstance(brut, str) else ""
+    if not dossier._sujet_valable(x):
+        return None, f"« {brut} » n'est pas un sujet de recherche (un nom court)"
+    ou = rangement.ou_est(carte, x)
+    if ou["ou"] != "nulle_part":
+        return None, f"la carte range déjà « {x} » (« {ou['nom']} »)"
+    nommee = next((p["id"] for p in pieces if K.normaliser(x) in K.normaliser(p["texte"])), None)
+    if nommee:
+        return None, f"la pièce {nommee} nomme déjà « {x} » : ce n'est pas un document qui manque"
+    return {"sujet": x}, ""
+
+
 def _lire(carte: C.Carte, rangs: Sequence[C.Rangee], en_cours: Sequence[C.Geste], objet: Any,
           pieces: Sequence[Mapping[str, Any]], ref: Mapping[str, Any]) -> tuple[str, list[dict], list[dict],
                                                                              list[dict], list[str]]:
@@ -234,7 +257,7 @@ async def repondre(carte: C.Carte, *, en_cours: Sequence[C.Geste], ligne: tuple[
     msg = message(carte, rangs, en_cours, ligne, question, pieces)
     depense = Depense()
     rendu: dict[str, Any] = {"reponse": "", "citations": [], "propositions": [], "ecartees": [], "refus": [],
-                             "renvoyee": False}
+                             "renvoyee": False, "recherche": None, "recherche_ecartee": ""}
     for tour in (1, 2):
         try:
             objet, d = await modele.completer(modele=str(rc["modele"]), consigne=consigne(ref), message=msg,
@@ -247,8 +270,11 @@ async def repondre(carte: C.Carte, *, en_cours: Sequence[C.Geste], ligne: tuple[
             return {**rendu, "statut": C.EN_ECHEC, "raison": f"le modèle n'a pas répondu : {exc}", "depense": depense}
         depense = _plus(depense, d)
         texte, citations, montrees, ecartees, refus = _lire(carte, rangs, en_cours, objet, pieces, rc)
+        recherche, recherche_ecartee = (_manque(carte, objet, pieces) if isinstance(objet, Mapping)
+                                        else (None, ""))
         rendu = {"reponse": texte, "citations": citations, "propositions": montrees, "ecartees": ecartees,
-                 "refus": refus, "renvoyee": tour == 2}
+                 "refus": refus, "renvoyee": tour == 2, "recherche": recherche,
+                 "recherche_ecartee": recherche_ecartee}
         if not refus:
             break
         msg = (msg + "\n\nVotre réponse précédente a été refusée par le contrôle :\n"

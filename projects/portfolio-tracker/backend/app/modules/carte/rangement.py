@@ -296,6 +296,96 @@ async def demander_au_chat(depot: Any, emetteur: str, *, carte: str, gestes: Seq
     return {**r, "depense_usd": d.total_usd, "budget": await budget_du_chat(depot, emetteur)}
 
 
+def ou_est(carte: C.Carte, sujet: str) -> dict[str, Any]:
+    """Où la carte range `sujet` (lot 5b-2), par la même règle que le contrôle d'exhaustivité (`coeur.couvrir`) :
+    une ligne du tableau, un élément de l'inventaire hors des lignes (avec sa décision), ou nulle part."""
+    entree = C.EntreeDeListe(source=C.LISTE_DU_DOCUMENT, nom=sujet)
+    par = coeur.couvrir(carte.metiers, carte.elements, [entree], coeur.referentiel())[0].couvert_par
+    lignes = {r.cle: r for r in carte.arbre()}
+    for k in par:
+        if k in lignes:
+            return {"ou": "ligne", "cle": list(k), "nom": lignes[k].nom, "niveau": lignes[k].niveau}
+    for e in carte.elements:
+        if e.cle() in par:
+            return {"ou": "inventaire", "cle": list(e.cle()), "nom": e.nom + (f" × {e.marche}" if e.marche else ""),
+                    "metier": e.metier, "decision": e.traitement or "non classé"}
+    return {"ou": "nulle_part"}
+
+
+def _recherches_validations(recherches: Sequence[Mapping[str, Any]], vues: int) -> int:
+    return sum(1 for x in recherches if int(x["validations"]) == vues)
+
+
+async def demander_une_recherche(depot: Any, emetteur: str, *, carte: str, sujet: str, connaissance: Any,
+                                 vue_recueil: Any, le: str) -> dict[str, Any]:
+    """Voir `contrat.demander_une_recherche`. Tout se refuse AVANT de ranger ; rien n'est cherché ici."""
+    from app.modules.connaissance import contrat as K
+    from app.modules.recueil import contrat as R
+    from . import dossier
+    ref = coeur.referentiel()
+    en_vigueur = await derniere(depot, emetteur)
+    if en_vigueur is None or en_vigueur.empreinte != carte:
+        raise C.RechercheRefusee("la carte a été refaite depuis celle que vous avez vue : relisez la carte en vigueur")
+    x = " ".join(str(sujet or "").split())
+    if not dossier._sujet_valable(x):
+        raise C.RechercheRefusee(f"« {x} » n'est pas un sujet de recherche : un nom d'au plus "
+                                 f"{R.sujet_mots_max()} mots, avec une lettre")
+    genre = dossier.genre_cible(ref)
+    if not genre:
+        raise C.RechercheRefusee("la carte ne demande rien sur un sujet (aucune demande « par métier » au référentiel)")
+    ou = ou_est(en_vigueur.carte, x)
+    if ou["ou"] != "nulle_part":
+        raise C.RechercheRefusee(f"la carte range déjà « {x} » ({'ligne' if ou['ou'] == 'ligne' else 'inventaire'} "
+                                 f"« {ou['nom']} ») : rien ne manque — corrigez le tableau si elle est mal placée")
+    passages = await K.chercher(connaissance, emetteur=emetteur, mots=x)
+    if passages:
+        p = passages[0]
+        raise C.RechercheRefusee(
+            f"les documents du dossier nomment déjà « {x} » ({len(passages)} passage(s), dont {p.genre or 'un document'}"
+            f"{' du ' + p.publie_le if p.publie_le else ''} : « {p.texte[:160]} ») : un document ne manque pas, le "
+            f"relevé l'a manqué — une cause de méthode, à qualifier comme telle")
+    demande = R.Demande(genre=genre, emetteur=emetteur, depuis="", sujet=x)
+    t = (getattr(vue_recueil, "travaux", None) or {}).get(demande.cle)
+    if t is not None:
+        raise C.RechercheRefusee(f"« {x} » a déjà été cherché par la collecte (statut : {t.get('statut')}) : "
+                                 f"la même recherche ne rapporterait rien de neuf")
+    recherches = list(await depot.recherches(emetteur))
+    if any(coeur.forme(str(r["sujet"])) == coeur.forme(x) for r in recherches):
+        raise C.RechercheRefusee(f"« {x} » est déjà demandé")
+    vues = len(await depot.validations(emetteur))
+    plafond = int(ref["chat"]["recherches_max"])
+    if _recherches_validations(recherches, vues) >= plafond:
+        raise C.RechercheRefusee(f"{plafond} recherche(s) déjà demandée(s) depuis votre dernière validation : "
+                                 f"validez la carte pour en demander d'autres")
+    await depot.ajouter_recherche({"emetteur": emetteur, "carte": carte, "rang_carte": en_vigueur.rang, "sujet": x,
+                                   "genre": genre, "le": le, "par": "utilisateur", "validations": vues})
+    return {"recherches": await recherches_a_l_ecran(depot, emetteur, vue_recueil=vue_recueil)}
+
+
+async def recherches_a_l_ecran(depot: Any, emetteur: str, *, vue_recueil: Any = None) -> list[dict[str, Any]]:
+    """L'état de chacune de vos recherches (lot 5b-2) : sa collecte (M2 : pas encore lancée, en cours, documents
+    rapportés, rien trouvé) et, une fois une carte relevée après elle, où cette carte range le sujet — nulle part
+    avec un document arrivé : une cause de méthode probable (le relevé n'a pas su le placer)."""
+    from app.modules.recueil import contrat as R
+    rangs = await rangees(depot, emetteur)
+    travaux = getattr(vue_recueil, "travaux", None) or {}
+    out = []
+    for x in await depot.recherches(emetteur):
+        t = travaux.get(R.Demande(genre=str(x["genre"]), emetteur=emetteur, depuis="", sujet=str(x["sujet"])).cle)
+        # la première carte rangée APRÈS celle que vous avez vue (par son rang : une carte relevée à l'identique a
+        # la même empreinte, pas le même rang)
+        apres = next((r for r in rangs if r.rang > int(x["rang_carte"])), None)
+        out.append({"sujet": x["sujet"], "le": x["le"],
+                    # une réponse « rien trouvé » est rangée répondue avec son indisponibilité : dite comme telle
+                    "collecte": None if vue_recueil is None else ("pas_encore_lancee" if not t
+                                                                  else "indisponible" if t.get("indisponible")
+                                                                  else t.get("statut")),
+                    "detail": "" if not t else str(t.get("indisponible") or t.get("motif") or ""),
+                    "carte_relevee": None if apres is None else {"rang": apres.rang, "le": apres.le,
+                                                                 **ou_est(apres.carte, str(x["sujet"]))}})
+    return out
+
+
 def mesure(carte: C.Carte, v: C.Validation) -> dict[str, Any]:
     """Le journal des corrections chiffré (lot 5a) : sur une carte, les corrections par qualification et la part
     des lignes touchées par une cause de méthode (ce qui, un jour, justifiera de couper l'arrêt pour relecture)."""
@@ -324,7 +414,7 @@ async def validation_en_vigueur(depot: Any, emetteur: str) -> C.Validation | Non
 
 
 async def vue_ecran(depot: Any, emetteur: str, *, connaissance: Any = None,
-                    connaissance_depot: Any = None) -> dict[str, Any]:
+                    connaissance_depot: Any = None, vue_recueil: Any = None) -> dict[str, Any]:
     if (connaissance is None) != (connaissance_depot is None):
         raise ValueError("l'écran de la carte reçoit la connaissance ET son dépôt, ou aucun des deux")
     c = await derniere(depot, emetteur)
@@ -343,6 +433,7 @@ async def vue_ecran(depot: Any, emetteur: str, *, connaissance: Any = None,
                               "qualifications": list(C.QUALIFICATIONS), "gestes": list(C.GESTES)},
         "emetteur": emetteur,
         "chat": await budget_du_chat(depot, emetteur),   # lot 5b-1 : sa dépense depuis votre validation, son plafond
+        "recherches": await recherches_a_l_ecran(depot, emetteur, vue_recueil=vue_recueil),   # lot 5b-2
         "carte": None if c is None else {"rang": c.rang, "le": c.le, "empreinte": c.empreinte,
                                          "carte": S.vers_dict(c.carte),
                                          # la clé de chaque élément (même ordre) : ce que les remarques du

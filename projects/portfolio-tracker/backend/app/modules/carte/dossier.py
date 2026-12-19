@@ -125,12 +125,32 @@ def demandes_des_manques(rangees: Sequence[C.CarteRangee], ref: Mapping[str, Any
     return tuple(rendus[: int(r["dossier"]["manques_max"])])
 
 
-def toutes_les_demandes(comptes: Any, rangees: Sequence[C.CarteRangee], ref: Mapping[str, Any] | None = None
-                        ) -> tuple[C.DemandeDeLaCarte, ...]:
-    """Ce que la carte demande à la collecte : avant son relevé (`demandes_du_dossier`), puis ses manques."""
+def genre_cible(ref: Mapping[str, Any] | None = None) -> str:
+    """Le genre que la carte demande sur un sujet (la demande « par métier » du référentiel), ou "" s'il n'y en a pas."""
+    r = ref if ref is not None else C.referentiel()
+    return next((str(x["genre"]) for x in _demandes_du_referentiel(r) if x.get("par_metier")), "")
+
+
+def demandes_des_recherches(recherches: Sequence[Mapping[str, Any]], ref: Mapping[str, Any] | None = None
+                            ) -> tuple[C.DemandeDeLaCarte, ...]:
+    """Lot 5b-2 : chaque recherche ciblée que vous avez demandée (« il manque X ») devient une demande de la carte à
+    la collecte — toujours la même (même clé), donc collectée une seule fois par M2."""
+    return tuple(C.DemandeDeLaCarte(genre=str(x["genre"]), depuis="", sujet=str(x["sujet"]),
+                                    motif=f"« {x['sujet']} » : demandé par vous depuis le chat de la relecture")
+                 for x in recherches)
+
+
+def toutes_les_demandes(comptes: Any, rangees: Sequence[C.CarteRangee], ref: Mapping[str, Any] | None = None,
+                        recherches: Sequence[Mapping[str, Any]] = ()) -> tuple[C.DemandeDeLaCarte, ...]:
+    """Ce que la carte demande à la collecte : avant son relevé (`demandes_du_dossier`), puis ses manques, puis les
+    recherches ciblées que vous avez demandées (lot 5b-2)."""
     demandes = demandes_du_dossier(comptes, ref)
     deja = {(x.genre, x.depuis, x.sujet) for x in demandes}
-    return demandes + tuple(d for d in demandes_des_manques(rangees, ref) if (d.genre, d.depuis, d.sujet) not in deja)
+    for d in demandes_des_manques(rangees, ref) + demandes_des_recherches(recherches, ref):
+        if (d.genre, d.depuis, d.sujet) not in deja:
+            deja.add((d.genre, d.depuis, d.sujet))
+            demandes += (d,)
+    return demandes
 
 
 async def documents_des_demandes(recueil_depot: Any, emetteur: str, demandes: Sequence[C.DemandeDeLaCarte]
@@ -180,10 +200,11 @@ class _SansModele:
 async def etablir_au_dossier(depot: Any, *, comptes: Any, connaissance: Any, emetteur: str, modele: Any, le: str,
                              releve_permis: bool, echecs: int, vue_recueil: Any, vue_lecture: Any,
                              fiche: Any = None, releve_si_perimee: bool = False,
-                             recueil_depot: Any = None) -> C.VueCarte:
+                             recueil_depot: Any = None, recherches_permises: bool = False) -> C.VueCarte:
     try:
         rangees = await rangement.rangees(depot, emetteur)
         declarees = await depot.declarees(emetteur)
+        recherches = list(await depot.recherches(emetteur))   # lot 5b-2 : « il manque X », demandées par vous
 
         demandes: tuple[C.DemandeDeLaCarte, ...] = ()
 
@@ -193,7 +214,7 @@ async def etablir_au_dossier(depot: Any, *, comptes: Any, connaissance: Any, eme
 
         if comptes is None:
             return vue(attente="comptes pas encore établis par M4")
-        demandes = toutes_les_demandes(comptes, rangees)
+        demandes = toutes_les_demandes(comptes, rangees, recherches=recherches)
         # Les demandes réglées (rendues ou indisponibles) et chaque document collecté mis en lecture : sinon la carte
         # serait relevée sans eux, puis relevée et payée de nouveau à leur arrivée (sa clé change).
         suivi = R.suivre_demandes(_collecte(emetteur, demandes), vue_recueil, R.Envoi(), relancer_echouees=False)
@@ -208,6 +229,12 @@ async def etablir_au_dossier(depot: Any, *, comptes: Any, connaissance: Any, eme
         a_relever = courante is None or (bool(courante.en_echec()) and echecs < ECHECS_AVANT_ARRET)
         # Une carte périmée (sa clé a changé) que vous n'avez pas encore relue se refait — jamais un échec réessayé.
         releve_permis = releve_permis or (releve_si_perimee and courante is None and bool(rangees))
+        # Lot 5b-2 : une recherche que vous avez demandée, pas encore lancée, rouvre le pas de la carte même validée
+        # (hors pause) : seul ce pas lance ses demandes. Le pas rouvert, la carte se relève à l'arrivée des documents
+        # par la règle ordinaire (sa clé a changé) — une fois : la carte relevée porte la nouvelle clé.
+        a_chercher = ({(d.genre, d.depuis, d.sujet) for d in demandes_des_recherches(recherches)}
+                      if recherches_permises else set())
+        lancer_recherches = any((d.genre, d.depuis, d.sujet) in a_chercher for d in suivi.lancees)
         if a_relever and not releve_permis:
             attente = "" if courante is not None else "relevé de la carte non permis à ce passage"
         elif a_relever and not pret:
@@ -232,10 +259,10 @@ async def etablir_au_dossier(depot: Any, *, comptes: Any, connaissance: Any, eme
                 rangees.append(courante)
                 # Les manques de la carte qu'on vient de relever : demandés dans ce même pas (sinon le pas se
                 # fermerait sans les avoir lancés).
-                demandes = toutes_les_demandes(comptes, rangees)   # avec les manques de cette carte
+                demandes = toutes_les_demandes(comptes, rangees, recherches=recherches)   # avec ses manques
         en_vigueur = courante or (rangees[-1] if rangees else None)
         return vue(rangee=en_vigueur, a_jour=courante is not None and not courante.en_echec(),
-                   attente=attente, sans_modele=sans_modele, a_demander=a_demander,
+                   attente=attente, sans_modele=sans_modele, a_demander=a_demander or lancer_recherches,
                    echec="" if courante is None else " ; ".join(courante.en_echec()))
     except Exception as exc:  # noqa: BLE001 — une panne se nomme dans le pas, elle ne reste pas muette
         return C.VueCarte(emetteur, erreur=f"{type(exc).__name__}: {exc}")

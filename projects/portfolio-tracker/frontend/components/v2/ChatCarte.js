@@ -4,6 +4,9 @@
 // déjà rejouées par le serveur sur vos corrections en cours. Rien ne passe du chat à la carte sans vous : une
 // proposition se qualifie puis se confirme, et entre alors au journal comme un glisser-déposer. La conversation
 // n'est gardée nulle part (elle vit le temps de la page) ; seule la dépense de chaque question est rangée.
+// « Il manque X » (lot 5b-2) : quand aucune pièce ne parle de ce qui manque, le chat propose une recherche ciblée ;
+// votre clic la range (gratuit), la tâche de fond la lance, et la carte est relevée une fois ses documents lus — même
+// validée. Ce qu'elle devient s'affiche sous le chat (« Vos recherches ciblées »).
 // La zone de saisie suit le dernier message : en haut au début, elle descend avec la discussion, et le fil défile
 // au-delà de la hauteur de l'écran.
 import { useState, useEffect, useRef } from 'react'
@@ -12,7 +15,7 @@ import { geste, versServeur, QUALIFS } from './TableauLignes'
 const API = process.env.NEXT_PUBLIC_API_URL || 'http://localhost:8050'
 const usd = x => `${Number(x || 0).toFixed(3).replace('.', ',')} $`
 
-export default function ChatCarte({ vue, emetteur, journal, setJournal, demande }) {
+export default function ChatCarte({ vue, emetteur, journal, setJournal, demande, setRecherches }) {
   const c = vue.carte
   const [fil, setFil] = useState([])
   const [saisie, setSaisie] = useState('')
@@ -57,6 +60,21 @@ export default function ChatCarte({ vue, emetteur, journal, setJournal, demande 
     majProposition(m, k, { etat: 'confirmee', erreur: '' })
   }
 
+  async function chercher(m, sujet) {
+    majMessage(m, { rechercheEtat: 'envoi', rechercheErreur: '' })
+    try {
+      const r = await fetch(`${API}/v2/emetteurs/${encodeURIComponent(emetteur)}/carte/recherche`, {
+        method: 'POST', headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ carte: c.empreinte, sujet }),
+      })
+      const data = await r.json().catch(() => null)
+      if (!r.ok) { majMessage(m, { rechercheEtat: 'refusee', rechercheErreur: (data && data.detail) || `erreur ${r.status}` }); return }
+      majMessage(m, { rechercheEtat: 'demandee' })
+      if (setRecherches && data && data.recherches) setRecherches(data.recherches)
+    } catch (e) { majMessage(m, { rechercheEtat: 'refusee', rechercheErreur: String(e) }) }
+  }
+  function majMessage(m, maj) { setFil(f => f.map((x, i) => i !== m ? x : { ...x, ...maj })) }
+
   const soumettre = e => { e.preventDefault(); const t = saisie; setSaisie(''); envoyer(t) }
   const plein = budget && budget.depense_usd >= budget.plafond_usd
 
@@ -70,7 +88,8 @@ export default function ChatCarte({ vue, emetteur, journal, setJournal, demande 
         et peut proposer des corrections : rien ne change sans votre confirmation.</p>
 
       <div className="flex flex-col gap-2 overflow-y-auto overscroll-contain" style={{ maxHeight: 'calc(100dvh - 12rem)' }}>
-        {fil.map((m, i) => <Message key={i} m={m} i={i} journal={journal} majProposition={majProposition} confirmer={confirmer} />)}
+        {fil.map((m, i) => <Message key={i} m={m} i={i} journal={journal} majProposition={majProposition} confirmer={confirmer}
+          chercher={chercher} />)}
         {attente && <p className="text-[11px] text-gray-500">L’analyste lit les pièces…</p>}
         <div ref={bas} />
       </div>
@@ -88,7 +107,7 @@ export default function ChatCarte({ vue, emetteur, journal, setJournal, demande 
   )
 }
 
-function Message({ m, i, journal, majProposition, confirmer }) {
+function Message({ m, i, journal, majProposition, confirmer, chercher }) {
   if (m.qui === 'vous') {
     return <div className="self-end max-w-[92%] rounded-lg bg-blue-900/60 px-3 py-2 text-xs text-gray-100">{m.texte}</div>
   }
@@ -136,6 +155,21 @@ function Message({ m, i, journal, majProposition, confirmer }) {
           )}
         </div>
       ))}
+      {m.recherche && (
+        <div className="rounded border border-blue-800 px-2 py-2 space-y-1">
+          <p className="text-[10px] font-semibold text-blue-300">Il manque « {m.recherche.sujet} » ?</p>
+          <p className="text-[11px] text-gray-400">Aucune pièce du dossier n’en parle. Une recherche ciblée va chercher le document ;
+            la carte sera relevée de nouveau à son arrivée (même validée) et vos corrections rejouées.</p>
+          {!m.rechercheEtat || m.rechercheEtat === 'refusee' ? (
+            <button onClick={() => chercher(i, m.recherche.sujet)} className="rounded bg-blue-700 px-2 py-0.5 text-[11px] font-semibold text-white">
+              Chercher « {m.recherche.sujet} »</button>
+          ) : m.rechercheEtat === 'envoi' ? <p className="text-[11px] text-gray-500">Envoi…</p> : (
+            <p className="text-[11px] text-emerald-400">Demandée : suivez-la sous le chat (« Vos recherches ciblées »).</p>
+          )}
+          {m.rechercheErreur && <p className="text-[11px] text-amber-300">{m.rechercheErreur}</p>}
+        </div>
+      )}
+      {m.recherche_ecartee && <p className="text-[10px] text-gray-500">Recherche non proposée : {m.recherche_ecartee}.</p>}
       {(m.ecartees || []).length > 0 && (
         <p className="text-[10px] text-gray-500">{m.ecartees.length} proposition(s) écartée(s) par le contrôle (ne s’appliquaient pas).</p>
       )}

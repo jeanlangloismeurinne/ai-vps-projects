@@ -18,6 +18,7 @@ cd "$(dirname "$0")/.." || exit 1
 CHECK="checks/check_carte_persist.py"
 SQL="app/db/migrations/068_v3_carte.sql"
 SQL_CHAT="app/db/migrations/069_v3_carte_chat.sql"
+SQL_RECH="app/db/migrations/070_v3_carte_recherches.sql"
 SCRATCH="${SCRATCH_DB:-db_068_neg}"
 DB="app/modules/carte/depot_base.py"
 TE="app/modules/etude/coeur.py"
@@ -42,7 +43,7 @@ appliquer() {  # $1 = motif, $2 = remplaçant (vides : intactes), $3 = la migrat
   for f in 063_v3_emetteurs_et_chef_de_dossier 064_v3_recueil 065_v3_connaissance_etude 066_v3_comptes 067_v3_filtres; do
     psql_adm -d "$SCRATCH" < "app/db/migrations/$f.sql" >/dev/null 2>&1 || { echo "ERREUR : $f préalable"; return 2; }
   done
-  for m in "$SQL" "$SQL_CHAT"; do
+  for m in "$SQL" "$SQL_CHAT" "$SQL_RECH"; do
     if [ "$m" = "$cible" ]; then
       python3 -c "
 import sys, pathlib
@@ -99,6 +100,7 @@ rougit() {  # $1 = motif SQL, $2 = remplaçant, $3 = assert attendu, $4 = migrat
 se_refuse() {  # la migration mutée doit LEVER par sa garde [068/K1] ($4 = 069 : par [069/K1])
   local out garde="068/K1"
   [ "${4:-$SQL}" = "$SQL_CHAT" ] && garde="069/K1"
+  [ "${4:-$SQL}" = "$SQL_RECH" ] && garde="070/K1"
   if out=$(appliquer "$1" "$2" "${4:-$SQL}"); then echo "  FAIL $3 — la migration mutée s'applique"; ko=$((ko+1))
   elif printf '%s' "$out" | grep -q "$garde"; then echo "  ok   $3"; ok=$((ok+1))
   else echo "  FAIL $3 — refusée, mais pas par [068/K1] : $(printf '%s' "$out" | tail -1)"; ko=$((ko+1)); fi
@@ -106,7 +108,7 @@ se_refuse() {  # la migration mutée doit LEVER par sa garde [068/K1] ($4 = 069 
 if out=$(appliquer "" "") && out=$(lancer_check) && printf '%s' "$out" | grep -q ' 0 échec'; then
   echo "  ok   [sat] la 068 non mutée : contrôle vert"; ok=$((ok+1))
 else echo "  FAIL [sat] la 068 non mutée ne passe pas : $(printf '%s' "$out" | tail -2)"; ko=$((ko+1)); fi
-for t in profits_cartes profits_declarations profits_validations profits_chat; do
+for t in profits_cartes profits_declarations profits_validations profits_chat profits_recherches; do
   n=$(psql_adm -d "$SCRATCH" -tA -c "SELECT count(*) FROM pg_trigger WHERE tgrelid = 'public.$t'::regclass AND tgname = '${t}_immuable'")
   if [ "$n" = "1" ]; then echo "  ok   [B2] $t : le trigger d'ajout seul est posé"; ok=$((ok+1))
   else echo "  FAIL [B2] $t : trigger d'ajout seul absent"; ko=$((ko+1)); fi
@@ -174,6 +176,27 @@ rougit "CREATE TRIGGER profits_chat_immuable BEFORE UPDATE OR DELETE ON public.p
        "[B2] profits_chat : le trigger d'ajout seul est posé" "$SQL_CHAT"
 se_refuse "GRANT SELECT, INSERT ON public.profits_chat" "GRANT SELECT, INSERT, UPDATE ON public.profits_chat" \
           "[069/K1] la dépense du chat réécrivable par le service : la migration se refuse" "$SQL_CHAT"
+
+# ── la migration 070 (lot 5b-2 : vos recherches ciblées), mutée ──
+rougit "        NOT (contenu ?| ARRAY['question', 'reponse', 'texte']))" "        true)" \
+       "[B7] recherche : le texte d'une question refusé" "$SQL_RECH"
+rougit "AND contenu ->> 'par' <> 'systeme' AND" "AND" "[B7] recherche : signée du système, refusée" "$SQL_RECH"
+rougit "AND btrim(contenu ->> 'par') <> ''" "" "[B7] recherche : sans auteur, refusée" "$SQL_RECH"
+rougit "AND btrim(contenu ->> 'sujet') <> '' AND" "AND" "[B7] recherche : sans sujet, refusée" "$SQL_RECH"
+rougit "AND btrim(contenu ->> 'genre') <> '' AND" "AND" "[B7] recherche : sans genre, refusée" "$SQL_RECH"
+rougit "        AND jsonb_typeof(contenu -> 'rang_carte') = 'number' AND (contenu ->> 'rang_carte')::int >= 1" "" \
+       "[B7] recherche : sans le rang de la carte vue, refusée" "$SQL_RECH"
+rougit "AND contenu ->> 'carte' ~ '^[0-9a-f]{64}\$' AND contenu ->> 'le'" "AND contenu ->> 'le'" \
+       "[B7] recherche : carte mal formée refusée" "$SQL_RECH"
+rougit "AND (contenu ->> 'validations')::int >= 0, false))," "AND (contenu ->> 'validations')::int >= 0))," \
+       "[B7] recherche : sans le nombre de validations vues, refusée" "$SQL_RECH"
+rougit "        btrim(emetteur) <> '' AND contenu ->> 'emetteur' = emetteur" "        btrim(emetteur) <> ''" \
+       "[B7] recherche : contenu qui contredit sa colonne refusé" "$SQL_RECH"
+rougit "CREATE TRIGGER profits_recherches_immuable BEFORE UPDATE OR DELETE ON public.profits_recherches
+    FOR EACH ROW EXECUTE FUNCTION public.profits_registre_immuable();" "" \
+       "[B2] profits_recherches : le trigger d'ajout seul est posé" "$SQL_RECH"
+se_refuse "GRANT SELECT, INSERT ON public.profits_recherches" "GRANT SELECT, INSERT, UPDATE ON public.profits_recherches" \
+          "[070/K1] vos recherches réécrivables par le service : la migration se refuse" "$SQL_RECH"
 
 psql_adm -d postgres -c "DROP DATABASE IF EXISTS $SCRATCH;" >/dev/null 2>&1
 rm -f "$MUTEE"

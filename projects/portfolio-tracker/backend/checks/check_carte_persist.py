@@ -17,6 +17,9 @@ réseau, aucun modèle réel, aucune dépense.
   [B6] (migration 069, lot 5b-1) la dépense du chat : relue comme en mémoire (le budget de l'écran compris) ; la
        base refuse ce que le contrat refuse — un texte de question ou de réponse (la conversation n'est pas
        gardée), une dépense négative, un statut inconnu, une carte mal formée, un nombre de validations absent
+  [B7] (migration 070, lot 5b-2) vos recherches ciblées : relues comme en mémoire (l'état de l'écran compris) ; la
+       base refuse un texte de conversation, une recherche signée du système, sans sujet, sans genre, sans rang de
+       la carte vue, une carte mal formée, un nombre de validations absent, un contenu qui contredit sa colonne
 
 Lancer : `bash checks/avec_base.sh check_carte_persist` (VPS, une fois 068 appliquée), ou sur une base jetable où
 063 → 068 sont appliquées : `CHECK_DB_URL=postgresql://… python3 checks/check_carte_persist.py`.
@@ -52,12 +55,14 @@ from app.modules.carte import serialisation as S  # noqa: E402
 from app.modules.chef_de_dossier import contrat as CD  # noqa: E402
 from app.modules.etude import contrat as T  # noqa: E402
 
-TABLES = ("profits_cartes", "profits_declarations", "profits_validations", "profits_chat")
+TABLES = ("profits_cartes", "profits_declarations", "profits_validations", "profits_chat", "profits_recherches")
 E_ = CF.EMETTEUR
 JOUR = CF.LE
 QUESTION = {"emetteur": E_, "carte": "e" * 64, "validations": 0, "le": JOUR, "statut": "lue",
             "depense": {"modeles_usd": 0.002, "web_usd": 0.0}, "renvoyee": False, "citations": 1,
             "citations_non_retrouvees": 0, "propositions": 0, "ecartees": 0}
+RECHERCHE = {"emetteur": E_, "carte": "e" * 64, "rang_carte": 1, "sujet": "Delta Kit",
+             "genre": "liste_des_programmes_ou_produits", "le": JOUR, "par": "utilisateur", "validations": 0}
 
 
 async def _refuse(conn, sql: str, *args) -> bool:
@@ -90,8 +95,11 @@ async def _gestes(depot) -> tuple:
         refus = str(exc)
     await depot.ajouter_question(QUESTION)       # [B6] une question au chat avant la 1re validation : hors budget
     await depot.ajouter_question({**QUESTION, "validations": 2})
+    await depot.ajouter_recherche({**RECHERCHE, "carte": v.rangee.empreinte, "rang_carte": v.rangee.rang})  # [B7]
     ecran = await C.vue_ecran(depot, E_)
     ecran["questions"] = [dict(x) for x in await depot.questions(E_)]
+    ecran["recherches_rangees"] = [{k: x for k, x in dict(r).items() if k != "rang_carte"}
+                                   for r in await depot.recherches(E_)]   # le rang diffère entre base et mémoire
     ecran["refus"] = refus
     for x in ecran["validations"]:      # le rang est celui de la base ou de la mémoire : il n'est pas comparé
         x.pop("rang", None)
@@ -122,6 +130,11 @@ async def _comparer(conn, etiquette: str) -> tuple:
             and base[0]["questions"] == mem[0]["questions"] and len(base[0]["questions"]) == 2,
             f"[B6]{etiquette} la dépense du chat relue de la base comme en mémoire ; le budget ne compte que depuis "
             "la dernière validation")
+    b.check(len(base[0]["recherches_rangees"]) == 1 and base[0]["recherches_rangees"] == mem[0]["recherches_rangees"]
+            and base[0]["recherches"] == mem[0]["recherches"] and base[0]["recherches"][0]["sujet"] == "Delta Kit"
+            and base[0]["recherches"][0]["carte_relevee"] is None,
+            f"[B7]{etiquette} vos recherches relues de la base comme en mémoire ; l'écran les dit sans carte relevée "
+            "depuis")
     return base[0], base[2]
 
 
@@ -211,6 +224,22 @@ async def _verifier_contraintes(conn, etiquette: str) -> None:
             f"[B6]{etiquette} chat : le nombre de validations écrit en texte, refusé")
     b.check(await qu(QUESTION, emetteur="AUTRE"), f"[B6]{etiquette} chat : contenu qui contredit sa colonne refusé")
 
+    async def re(l, emetteur=E_):
+        return await _refuse(conn, "INSERT INTO profits_recherches (emetteur, contenu) VALUES ($1, $2::text::jsonb)",
+                             emetteur, json.dumps(l))
+    sans = lambda k: {x: v for x, v in RECHERCHE.items() if x != k}  # noqa: E731
+    b.check(not await re(RECHERCHE), f"[B7]{etiquette} (témoin) une recherche bien formée est acceptée")
+    b.check(await re({**RECHERCHE, "question": "Il manque Delta Kit ?"}),
+            f"[B7]{etiquette} recherche : le texte d'une question refusé (la conversation n'est pas gardée)")
+    b.check(await re({**RECHERCHE, "par": "systeme"}), f"[B7]{etiquette} recherche : signée du système, refusée")
+    b.check(await re({**RECHERCHE, "par": "  "}), f"[B7]{etiquette} recherche : sans auteur, refusée")
+    b.check(await re({**RECHERCHE, "sujet": "  "}), f"[B7]{etiquette} recherche : sans sujet, refusée")
+    b.check(await re(sans("genre")), f"[B7]{etiquette} recherche : sans genre, refusée")
+    b.check(await re(sans("rang_carte")), f"[B7]{etiquette} recherche : sans le rang de la carte vue, refusée")
+    b.check(await re({**RECHERCHE, "carte": "x"}), f"[B7]{etiquette} recherche : carte mal formée refusée")
+    b.check(await re(sans("validations")), f"[B7]{etiquette} recherche : sans le nombre de validations vues, refusée")
+    b.check(await re(RECHERCHE, emetteur="AUTRE"), f"[B7]{etiquette} recherche : contenu qui contredit sa colonne refusé")
+
 
 async def _verifier_passage(conn, etiquette: str) -> None:
     """[B5] le déclencheur, la carte rangée en base, collecte et modèles simulés."""
@@ -242,7 +271,7 @@ async def main() -> None:
         if avec_codec:
             await conn.set_type_codec("jsonb", encoder=json.dumps, decoder=json.loads, schema="pg_catalog")
         absentes = [t for t in TABLES if await table_absente(conn, t)]
-        if not b.check(not absentes, f"[B0]{etiquette} migrations 068 et 069 appliquées sur cette base"
+        if not b.check(not absentes, f"[B0]{etiquette} migrations 068, 069 et 070 appliquées sur cette base"
                                      + (f" — tables absentes : {', '.join(absentes)}" if absentes else "")):
             await conn.close()
             return

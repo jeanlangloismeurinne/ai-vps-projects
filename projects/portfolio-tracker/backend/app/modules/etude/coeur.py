@@ -269,6 +269,8 @@ async def _passer(monde: Monde, dossier: str, *, le: str) -> Passage:
                                and (noms_pas["carte"] not in etat_c.faits
                                     or bool(referentiel()["relire_dossier_termine"]))),
                 releve_si_perimee=not pause and noms_pas["filtres"] in etat_c.faits and non_relue,
+                # lot 5b-2 : vos recherches ciblées (« il manque X ») se lancent et relèvent la carte, même validée
+                recherches_permises=not pause and noms_pas["filtres"] in etat_c.faits,
                 recueil_depot=monde.recueil,
                 echecs=dict(etat_c.echecs).get(noms_pas["carte"], 0))
         if vue_carte.erreur:

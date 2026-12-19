@@ -109,8 +109,8 @@ mutations=(
 "$D¦        if x.get(\"lecture\") not in LECTURES:¦        if False:¦[M] refusés au référentiel"
 "$D¦        if x.get(\"par_metier\") and not g.get(\"sujet\"):¦        if False:¦[M] refusés au référentiel"
 "$D¦    if rendues and (not isinstance(d.get(\"axes_des_metiers\"), list) or int(d.get(\"metiers_max\", 0)) < 1¦    if rendues and (False¦[M] refusés au référentiel"
-"$D¦                demandes = toutes_les_demandes(comptes, rangees)   # avec les manques de cette carte¦                pass¦[M] bout en bout : chaque nom publié"
-"$D¦    return demandes + tuple(d for d in demandes_des_manques(rangees, ref) if (d.genre, d.depuis, d.sujet) not in deja)¦    return demandes¦[M] bout en bout : chaque nom publié"
+"$D¦                demandes = toutes_les_demandes(comptes, rangees, recherches=recherches)   # avec ses manques¦                pass¦[M] bout en bout : chaque nom publié"
+"$D¦    for d in demandes_des_manques(rangees, ref) + demandes_des_recherches(recherches, ref):¦    for d in demandes_des_recherches(recherches, ref):¦[M] bout en bout : chaque nom publié"
 # [N] (lot 4) une carte non relue suit la méthode ; de nouvelles demandes rouvrent son pas.
 "$TE¦                releve_si_perimee=not pause and noms_pas[\"filtres\"] in etat_c.faits and non_relue,¦                releve_si_perimee=False,¦[N] une carte non relue"
 "$TE¦        non_relue = (etat_c.arret is not None and etat_c.arret.motif == CD.ARRET_ACTE_HUMAIN¦        non_relue = True or (etat_c.arret is not None¦[N] une carte relue"
@@ -125,6 +125,19 @@ mutations=(
 # [W] la tâche de fond ne donne plus de lecteur à la carte, ou un autre que le modèle réel des filtres.
 "app/main.py¦                                                                       lecteur_carte=lecteur_carte), le=le)¦                                                                       ), le=le)¦[W] la tâche de fond donne un lecteur à la carte"
 "app/main.py¦    lecteur_carte = (R.modele_reel(outils, clef_modele=settings.DEEPINFRA_API_KEY)¦    lecteur_carte = (None¦[W] la tâche de fond donne un lecteur à la carte"
+# [X] (lot 5b-2) vos recherches ne sont plus demandées à la collecte.
+"$D¦    for d in demandes_des_manques(rangees, ref) + demandes_des_recherches(recherches, ref):¦    for d in demandes_des_manques(rangees, ref):¦[X] votre recherche sur une carte validée"
+# [X] une recherche ne rouvre plus le pas (la carte validée ne la lancerait jamais).
+"$D¦                   attente=attente, sans_modele=sans_modele, a_demander=a_demander or lancer_recherches,¦                   attente=attente, sans_modele=sans_modele, a_demander=a_demander,¦[X] votre recherche sur une carte validée"
+# [X] la carte relevée ne range plus les recherches déjà demandées (le relevé reçoit les demandes sans elles).
+"$D¦        demandes = toutes_les_demandes(comptes, rangees, recherches=recherches)¦        demandes = toutes_les_demandes(comptes, rangees)¦[X] ses documents lus, la carte est relevée de nouveau"
+# [X] « relevée UNE fois » et « en pause de dépense » : gardes DÉLÉGUÉES, mutées chez leur détenteur — la clé de relevé
+# ([R]) et la pause du chef de dossier ([K]) ; `recherches_permises=not pause` n'en est qu'une seconde couche (mesuré
+# le 2026-12-19 : la retirer laisse le check vert, le chef tient la pause).
+# [X] une recherche qui n'a rien trouvé dite « répondue » à l'écran.
+"$G¦                                                                  else \"indisponible\" if t.get(\"indisponible\")¦                                                                  else \"x\" if False¦[X] une recherche qui ne trouve rien"
+# [X] l'étude ne passe plus la permission (aucune recherche ne part).
+"$TE¦                recherches_permises=not pause and noms_pas[\"filtres\"] in etat_c.faits,¦¦[X] votre recherche sur une carte validée"
 )
 source "$(dirname "$0")/_negatif.sh"
 run_mutations

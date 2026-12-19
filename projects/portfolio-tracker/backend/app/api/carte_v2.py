@@ -11,6 +11,8 @@
   POST /v2/emetteurs/{emetteur}/carte/apercu       le tableau après vos corrections en cours (rien d'écrit)
   POST /v2/emetteurs/{emetteur}/carte/chat         lot 5b-1 : une question au chat de la relecture — SEULE route
                                                    payante d'ici, sur votre clic, sous le plafond du référentiel
+  POST /v2/emetteurs/{emetteur}/carte/recherche    lot 5b-2 : « il manque X » — votre recherche ciblée, rangée
+                                                   (gratuite ici : la tâche de fond la lance, puis relève la carte)
 
 Aucune règle ici : tout passe par les `contrat` des modules. Le corps n'accepte NI auteur NI date
 (`extra="forbid"`) : l'auteur est toujours l'utilisateur, la date celle du serveur. La validation passe par le
@@ -47,9 +49,11 @@ class CorpsValidation(BaseModel):
 
 
 async def _vue(monde: Any, emetteur: str) -> dict:
+    from app.modules.recueil import contrat as R
     c = await K.lire_connaissance(monde.connaissance, recueil_depot=monde.recueil, emetteurs_depot=monde.emetteurs,
                                   emetteur=emetteur)
-    return await CARTE.vue_ecran(monde.cartes, emetteur, connaissance=c, connaissance_depot=monde.connaissance)
+    return await CARTE.vue_ecran(monde.cartes, emetteur, connaissance=c, connaissance_depot=monde.connaissance,
+                                 vue_recueil=await R.vue_travaux(monde.recueil, emetteur))
 
 
 @router.get("/v2/emetteurs/{emetteur}/carte")
@@ -121,3 +125,29 @@ async def chat(emetteur: str, corps: CorpsChat) -> dict:
                                                 modele=_modele_du_chat(), le=date.today().isoformat())
         except CARTE.QuestionRefusee as e:
             raise HTTPException(409, str(e)) from None   # refusée avant tout appel au modèle
+
+
+class CorpsRecherche(BaseModel):
+    model_config = ConfigDict(extra="forbid")
+    carte: str
+    sujet: str
+
+
+@router.post("/v2/emetteurs/{emetteur}/carte/recherche")
+async def recherche(emetteur: str, corps: CorpsRecherche) -> dict:
+    """Lot 5b-2 : « il manque X ». Votre recherche ciblée est rangée (rien n'est cherché ici) ; la tâche de fond la
+    lance au passage suivant, et la carte est relevée une fois ses documents lus. Refusée (409, motif nommé) si la
+    carte a été refaite, si la carte ou les documents du dossier nomment déjà X, si la collecte l'a déjà cherché,
+    ou au-delà du plafond de recherches entre deux validations."""
+    from app.modules.recueil import contrat as R
+    async with get_db_session() as conn:
+        monde = T.monde_en_base(conn)
+        if await monde.etude.etude(emetteur) is None:
+            raise HTTPException(409, f"{emetteur} n'est pas à l'étude : aucune tâche de fond ne lancerait la recherche")
+        try:
+            return await CARTE.demander_une_recherche(monde.cartes, emetteur, carte=corps.carte, sujet=corps.sujet,
+                                                      connaissance=monde.connaissance,
+                                                      vue_recueil=await R.vue_travaux(monde.recueil, emetteur),
+                                                      le=date.today().isoformat())
+        except CARTE.RechercheRefusee as e:
+            raise HTTPException(409, str(e)) from None
