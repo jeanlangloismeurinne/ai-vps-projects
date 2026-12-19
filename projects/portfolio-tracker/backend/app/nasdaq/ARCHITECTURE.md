@@ -7,6 +7,7 @@ page `/nasdaq`). Aucune dépendance vers les agents, la KB ou les tickers V1/V2.
 |---|---|
 | `universe.py` | univers = `nasdaqlisted.txt` (hors ETF/test) + screener Nasdaq (capitalisation) ; filtre warrants/droits/préférentielles ; une ligne par entreprise (la plus liquide) |
 | `indicators.py` | fonctions pures : ancienneté du cours (première date où le cours a touché le niveau du jour), multiple 10 ans, nettoyage des aberrations ; `series_tail` = les mêmes indicateurs à chacune des ~260 dernières séances (vectorisé, même définition) |
+| `alertes.py` | phase 3 : alerte « bénéfices en recul » → Slack pour la liste suivie, une par épisode (`nasdaq_alerts`), lancée en fin de job |
 | `job.py` | job quotidien (17h30 New York, lun-ven) : cours yfinance ajustés `period=max` par lots → `nasdaq_prices` → instantané `nasdaq_indicators` ; dégradé ⟹ aucun instantané écrit, la veille reste servie + avertissement |
 | `../api/nasdaq.py` | `GET /nasdaq/snapshot`, `/status`, `/history/{ticker}`, `/series`, `/series/{ticker}?range=1y|5y|max` (fiche), `/watchlist` (GET, PUT/DELETE `/{t}`), `/search?q=`, `/proba/{ticker}?years=`, `/proba-calib`, `POST /nasdaq/run` |
 
@@ -100,6 +101,20 @@ Du nom d'une entreprise à une décision, sans calcul nouveau : l'écran met en 
   `ValeurPanel.js`) : creux = PER 12 mois trompeur, pas un signal d'achat ; pic cyclique = probable haut de cycle (orange) ;
   pic hors cyclique = croissance probablement durable, renvoi à ③. Gardé par `check_nasdaq_valeur.py` (bornes 0,59/0,61/2,99/3,01,
   branche, transmission série → résumé) + 9 mutations.
+- **Alerte « bénéfices en recul » — phase 3** (`valeur.recent_drop` + `alertes.py`, arbitrée le 2026-12-19 : seule une
+  baisse des bénéfices déclenche « relire la thèse », jamais « cher » ; pas de journal). Recul récent = bénéfice 12 mois,
+  inflation retirée, < `RECENT_BELOW` = 0,9 × son plus haut des `RECENT_WINDOW` = 12 derniers mois (mois courant compris,
+  12 mois connus exigés) ; `since` = début de l'épisode, `peak`, `loss` (passé en perte : pas de pourcentage). Choisi
+  contre l'état de ① (moyenne 3 ans) par la mesure du 2026-12-19 (scratchpad `p3/p3.py`, 78 titres, 2012-2026) : arrive à
+  −19 % de recul médian au lieu de −35 %, épisodes de ≤ 2 mois 7 % au lieu de 24 %, voit META 2022 que ① rate ; aucune des
+  deux ne prédit le cours (−1 à −2 % contre la médiane du mois) : un « relire la thèse », pas une vente. Porté par
+  `summary["recent"]` → badge sur la carte de « Ma liste », encadré rouge en ① de la fiche (tout titre), ligne du schéma.
+  Message Slack (`SLACK_PORTFOLIO_CHANNEL_ID`, #portfolio-management) pour les titres de `nasdaq_watchlist` seulement :
+  `alertes.run()` en fin de `run_daily` (après les deux marchés, échec isolé) ; une ligne ouverte par épisode dans
+  `nasdaq_alerts` (`nasdaq_04_alertes.sql`, index unique partiel), fermée au retour au sain (réarme) ; un message non parti
+  n'ouvre pas de ligne (repart au job suivant) ; un titre sans données ce jour garde son alerte ouverte. Un titre ajouté
+  à la liste alors qu'il est déjà en recul est signalé au job suivant. Garde : `check_nasdaq_valeur.py` (13 asserts dont
+  `alertes.run` sur base simulée) + 14 mutations.
 - **Schéma du raisonnement** (`Reasoning` de `ValeurPanel.js`, tiroir « Comment l'outil raisonne ») : les trois questions,
   tous leurs cas, le cadre bleu sur le chemin du titre. Seuils de calcul lus dans `thresholds()` (renvoyé par `read_one`,
   détenteur unique `valeur.py`) ; seuils de couleur du prix payé = `PAID_OK`/`PAID_WARN` (2 / 3, affichage seul, non gardés

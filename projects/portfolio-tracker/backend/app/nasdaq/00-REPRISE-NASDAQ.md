@@ -4,7 +4,7 @@
 ni n'écrit rien du reste du système. Ce qu'il fait et ce qui le garde : `ARCHITECTURE.md` (même dossier),
 `check_nasdaq_proba.py`, `check_nasdaq_valeur.py` (+ `negatif_nasdaq_valeur.sh`).
 
-## État (2026-12-12)
+## État (2026-12-19)
 
 - Seuils du cycle (creux 0,6 / pic 3 / branche cyclique) et schéma du raisonnement dans la fiche : voir « Parcours de décision ».
 
@@ -34,8 +34,15 @@ But : un chemin de pensée du nom d'une entreprise à « acheter / attendre / re
   passé borné 12-30) face à celle livrée depuis le premier mois exploitable ; alerte orange « à vérifier, pas un
   signal de vente » si ((1+supposée)/(1+livrée))^10 > 2,5. Refusée si le mois courant est dégradé (bénéfices en
   recul), à la différence de la mesure (Cisco, TXN, Qualcomm refusés aujourd'hui). Question ③ de la fiche.
-  Check 61 ok, 48 mutations. Prochain pas : phase 3 (alertes « bénéfices en recul »).
-- **Phase 3 — suivre** : alertes « bénéfices en recul » seulement (pas de journal, pas d'alerte « cher », arbitrage du 2026-12-12).
+  Check 61 ok, 48 mutations.
+- **Phase 3 — LIVRÉE le 2026-12-19** (backend déployé, commit ccd9697 ; frontend commité, PAS déployé, voir « Reste à
+  faire ») : alerte « bénéfices en recul ». Arbitrages du 2026-12-19 après mesure (`p3/p3.py`, 78 titres 2012-2026) :
+  définition RAPIDE (bénéfice 12 mois réel < 0,9 × son plus haut des 12 mois : −19 % de recul médian à l'alerte contre
+  −35 % pour l'état de ①, 7 % d'épisodes ≤ 2 mois contre 24 %, voit META 2022) ; Slack pour la liste suivie, badge
+  partout (carte, fiche). Mesuré : ni l'une ni l'autre ne prédit le cours → « relire la thèse », pas une vente (l'utilisateur
+  le voyait comme un indicateur de sortie : corrigé). En production le 2026-12-19 : 16 titres Nasdaq et 9 CAC 40 en recul
+  récent, aucun de la liste suivie ; `alertes.run()` exécuté à blanc (rien envoyé), bot Slack membre du canal.
+  Détail : `ARCHITECTURE.md` § Alerte. Check 123 ok, 102 mutations. Migration `nasdaq_04_alertes` appliquée.
 - **Arbitrages du 2026-12-12 (2ᵉ tour)** : (1) pas de juste valeur affichée ; (2) seule une baisse des bénéfices
   déclenche « revoir la thèse », jamais « cher » : l'écart supposée/livrée > 2,5 reste un repère orange dans la fiche,
   sans alerte ; (3) la probabilité de nouveau plus haut reste dans « Élan du cours », hors décision ; (4) PAS de journal
@@ -77,6 +84,12 @@ But : un chemin de pensée du nom d'une entreprise à « acheter / attendre / re
   76 titres sur 93 en ont une, 17 restent sans branche (non investigué). CAC 40 pas encore rafraîchi.
 
 ## Reste à faire
+
+- **Frontend de la phase 3 à déployer** (badge de la carte, encadré en ①, ligne du schéma) : non déployé le 2026-12-19
+  parce qu'un build du frontend depuis `main` aurait aussi mis en ligne l'écran du lot 5a de M6 (autre session, en
+  attente de son propre déploiement). `compose-deploy.sh portfolio-frontend --rebuild-only` quand ce lot est déployé
+  ou avec l'accord de l'utilisateur.
+- Le parcours de décision (phases 0-3) est terminé ; aucune phase suivante n'est inscrite.
 
 - Bénéfice publié ou ajusté : arbitré le 2026-11-23, PUBLIÉ ; le retraitement (plus-values sur participations
   d'Alphabet et d'Amazon en 2026…) est en roadmap avec ses raisons dans `00-REPRISE-CAC40.md`.
