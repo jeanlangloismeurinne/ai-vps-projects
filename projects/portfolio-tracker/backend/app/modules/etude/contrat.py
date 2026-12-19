@@ -279,6 +279,13 @@ async def vue_ecran(monde: Monde, dossier: str) -> dict[str, Any]:
     return await coeur.vue_ecran(monde, dossier)
 
 
+async def classeur_du_dossier(monde: Monde, dossier: str) -> Any:
+    """Le classeur en vigueur du dossier (M7), sans rien écrire : mêmes entrées qu'au passage (comptes, carte,
+    spécialité, interrupteur de lecture de la carte) ; pas encore établi, il le dit."""
+    from . import coeur
+    return await coeur.classeur_du_dossier(monde, dossier)
+
+
 def intervalle_min() -> int:
     """Tous les combien de minutes la tâche de fond repasse (référentiel)."""
     from . import coeur

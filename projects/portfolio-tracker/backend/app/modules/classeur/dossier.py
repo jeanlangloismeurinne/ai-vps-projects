@@ -21,30 +21,42 @@ from . import contrat as C
 from . import rangement
 
 
+async def _entrees(carte_depot: Any, comptes: m4.Comptes | None, emetteur: str, specialite: str,
+                   validation_requise: bool) -> tuple[Any, tuple, str] | C.VueClasseur:
+    """Ce que le classeur lit à ce passage — la carte en vigueur, les corrections à rejouer, la clé — ou ce qui
+    l'attend (une `VueClasseur` qui le dit).
+
+    Lecture humaine de la carte ALLUMÉE : votre validation de LA carte en vigueur est attendue, et ses corrections
+    sont rejouées. COUPÉE (arbitrage du 2026-12-19) : la carte relevée suffit, mais vos corrections de la dernière
+    validation sont rejouées quand même, même si elle portait sur une carte plus ancienne — celles qui s'appliquent
+    sont gardées, celles qui ne s'appliquent plus sont écartées et nommées en réserve du classeur (signaux), jamais
+    abandonnées en silence."""
+    if comptes is None:
+        return C.VueClasseur(emetteur, attente="comptes pas encore établis par M4")
+    rangee = await m6.carte_en_vigueur(carte_depot, emetteur)
+    if rangee is None or rangee.carte.statut_lecture != m6.LUE:
+        return C.VueClasseur(emetteur, attente="carte pas lue par M6", sans_carte=True)
+    validation = await m6.validation_en_vigueur(carte_depot, emetteur)
+    if validation_requise:
+        if validation is None:
+            return C.VueClasseur(emetteur, attente="carte pas encore validée par vous")
+        if validation.carte != rangee.empreinte:
+            return C.VueClasseur(emetteur, attente="carte refaite depuis votre validation : à valider de nouveau")
+    gestes = tuple(g.geste for g in validation.gestes) if validation is not None else ()
+    return rangee, gestes, coeur.cle_a_venir(rangee.carte, gestes, comptes, specialite=specialite)
+
+
 async def etablir_au_dossier(depot: Any, *, carte_depot: Any, comptes: m4.Comptes | None, emetteur: str, le: str,
                              specialite: str = "", validation_requise: bool = True) -> C.VueClasseur:
     """Le classeur d'un émetteur à ce passage. Il attend (dit pourquoi, jamais un classeur « au jugé ») : sans
-    comptes de M4 ; sans carte lue ; sans votre validation de LA carte en vigueur (une carte refaite depuis n'est pas
-    celle que vous avez validée ; `validation_requise` faux — la lecture humaine de la carte est coupée —, la carte
-    relevée suffit, sans correction). Une carte jamais lue (`sans_carte`) ne se chiffre pas. Sinon : la carte retenue (relevée + corrections de votre validation) et les comptes
-    donnent une clé ; déjà rangée, rien n'est refait ; sinon il est établi (pur, sans dépense) et rangé. Une panne
-    se nomme (`erreur`), elle ne reste pas muette."""
+    comptes de M4 ; sans carte lue ; lecture humaine de la carte allumée, sans votre validation de LA carte en
+    vigueur. Sinon : la carte, vos corrections (voir `_entrees`) et les comptes donnent une clé ; déjà rangée, rien
+    n'est refait ; sinon il est établi (pur, sans dépense) et rangé. Une panne se nomme (`erreur`)."""
     try:
-        if comptes is None:
-            return C.VueClasseur(emetteur, attente="comptes pas encore établis par M4")
-        rangee = await m6.carte_en_vigueur(carte_depot, emetteur)
-        if rangee is None or rangee.carte.statut_lecture != m6.LUE:
-            return C.VueClasseur(emetteur, attente="carte pas lue par M6", sans_carte=True)
-        validation = await m6.validation_en_vigueur(carte_depot, emetteur)
-        gestes: tuple = ()
-        if validation_requise:
-            if validation is None:
-                return C.VueClasseur(emetteur, attente="carte pas encore validée par vous")
-            if validation.carte != rangee.empreinte:
-                return C.VueClasseur(emetteur, attente="carte refaite depuis votre validation : à valider de nouveau")
-        if validation is not None and validation.carte == rangee.empreinte:
-            gestes = tuple(g.geste for g in validation.gestes)
-        cle = coeur.cle_a_venir(rangee.carte, gestes, comptes, specialite=specialite)
+        e = await _entrees(carte_depot, comptes, emetteur, specialite, validation_requise)
+        if isinstance(e, C.VueClasseur):
+            return e
+        rangee, gestes, cle = e
         existant = await rangement.de_cle(depot, emetteur, cle)
         if existant is not None:
             return C.VueClasseur(emetteur, rangee=existant, a_jour=True)
@@ -53,6 +65,22 @@ async def etablir_au_dossier(depot: Any, *, carte_depot: Any, comptes: m4.Compte
                                           carte_empreinte=rangee.empreinte, corrections=len(gestes))
         return C.VueClasseur(emetteur, rangee=rangee_k, a_jour=True, nouveau=True)
     except Exception as exc:  # noqa: BLE001 — une panne se nomme dans le pas, elle ne reste pas muette
+        return C.VueClasseur(emetteur, erreur=f"{type(exc).__name__}: {exc}")
+
+
+async def vue_au_dossier(depot: Any, *, carte_depot: Any, comptes: m4.Comptes | None, emetteur: str,
+                         specialite: str = "", validation_requise: bool = True) -> C.VueClasseur:
+    """Le classeur en vigueur, sans rien écrire (l'écran) : mêmes entrées, même clé ; pas encore rangé, il attend le
+    passage suivant."""
+    try:
+        e = await _entrees(carte_depot, comptes, emetteur, specialite, validation_requise)
+        if isinstance(e, C.VueClasseur):
+            return e
+        existant = await rangement.de_cle(depot, emetteur, e[2])
+        if existant is None:
+            return C.VueClasseur(emetteur, attente="classeur à établir au prochain passage de la tâche de fond")
+        return C.VueClasseur(emetteur, rangee=existant, a_jour=True)
+    except Exception as exc:  # noqa: BLE001
         return C.VueClasseur(emetteur, erreur=f"{type(exc).__name__}: {exc}")
 
 

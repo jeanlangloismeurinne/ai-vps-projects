@@ -220,5 +220,23 @@ reste à donner à M6.
 1. **Contrat et cœur** (pur) : `Classeur`, lignes depuis la carte retenue, période de base, cases de base et
    raccords (H3-H6), gabarits de moteurs au référentiel (H7), cas fictif (H2), `check_classeur` + négatif.
 2. **Dans le dossier** : tables `chiffrage_*` (préfixe décidé le 2026-12-19 : `classeur_` percute une fonction de la 061), rangement par empreintes, pas du chef de dossier (H9, H11). **CONSTRUIT le 2026-12-19, non déployé** : migration 071 (une table, `chiffrage_classeurs`, ajout seul) éprouvée sur base jetable, non appliquée à la production ; `check_classeur_persist`, `negatif_classeur_persist.sh`, `check_chef_de_dossier` [D14] ; détail : `app/modules/classeur/ARCHITECTURE.md`. Reste de H9 (vos gestes rejoués sur le classeur) : lot 3, avec la table de gestes.
-3. **Écran et gestes** : route de lecture, gestes typés avec aperçu (H10), écran (H8, H12).
+3. **Écran et gestes** : route de lecture, gestes typés avec aperçu (H10), écran (H8, H12). **CONSTRUIT le 2026-12-19**
+   (contrat 1.2.0, référentiel 1.1.0, migration 072 `chiffrage_gestes` appliquée à la production ; détail :
+   `app/modules/classeur/ARCHITECTURE.md`). Règles retenues, sur le modèle des corrections de la carte (lot 5a de M6) :
+   - *Ce que ferait un vrai fonds* : le classeur établi par l'analyste reste tel quel ; le directeur de la recherche y
+     porte ses décisions, motivées, datées, qualifiées (propre au dossier / cause de méthode) ; quand le classeur est
+     refait, elles sont reprises une par une, et celle qui ne s'applique plus lui revient, nommée.
+   - Trois gestes : **changer la méthode** d'une ligne (catalogue du référentiel ; l'ancienne reste lisible) ;
+     **saisir une hypothèse** (bas, central, haut, avec motif) — **un chiffre publié par la société ne se saisit jamais
+     à la main** ; des parts saisies qui contredisent le montant publié sont signalées ; **sortir une hypothèse de la
+     commande de M8** (elle reste vide). Une annulation s'inscrit, rien ne s'efface.
+   - Chaque geste se voit **en aperçu** (rejoué par le serveur, rien d'écrit) avant d'être confirmé ; un geste sans
+     effet ou en conflit est refusé, motif dit.
+   - **Arbitrage du 2026-12-19 (variante validée par l'utilisateur)** : lecture humaine de la carte coupée → le
+     classeur part de la carte relevée, mais les corrections de votre dernière validation sont rejouées même si elle
+     portait sur une carte plus ancienne ; celles qui ne s'appliquent plus sont nommées en réserve du classeur (la règle
+     d'abord proposée — corrections abandonnées — est écartée). Sans effet aujourd'hui : l'interrupteur est allumé.
+   Contrôles : `check_classeur_gestes` 74/0, négatif 42/42 ; `check_classeur_gestes_persist` 54/0 (production,
+   transaction annulée), négatif 2 + 20/0 ; suite 8712 (seul rouge connu : `check_signature_modele_persist`).
+   Reste ouvert : report des hypothèses d'une ligne que la carte scinde ou fond (aujourd'hui un conflit nommé).
 4. **Passage réel** NVDA, RVMD (SpaceX en troisième cas), lu en texte ; tri soldé (H13).

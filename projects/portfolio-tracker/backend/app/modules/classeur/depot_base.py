@@ -1,4 +1,5 @@
-"""Le rangement en base du classeur (table `chiffrage_classeurs` de la migration 071).
+"""Le rangement en base du classeur (table `chiffrage_classeurs`, migration 071) et le journal de vos gestes
+(table `chiffrage_gestes`, migration 072).
 
 Seul fichier du système à nommer ces tables. Il reçoit une connexion qu'il ne possède pas. Le JSON voyage en
 texte : même résultat avec ou sans codec JSON sur la connexion. Tout est en AJOUT SEUL (la base refuse UPDATE et
@@ -32,3 +33,15 @@ class DepotBase:
         texte = await self._c.fetchval(
             "SELECT contenu::text FROM chiffrage_classeurs WHERE emetteur = $1 AND rang = $2", emetteur, rang)
         return None if texte is None else json.loads(texte)
+
+    # ── Lot 3 : le journal de vos gestes (table `chiffrage_gestes`, migration 072) ──────────────────
+
+    async def ranger_geste(self, ligne: Mapping[str, Any]) -> int:
+        return await self._c.fetchval(
+            "INSERT INTO chiffrage_gestes (emetteur, le, auteur, contenu) VALUES ($1, $2, $3, $4::text::jsonb) "
+            "RETURNING rang", ligne["emetteur"], ligne["le"], ligne["auteur"], _texte(ligne))
+
+    async def gestes(self, emetteur: str) -> Sequence[Mapping[str, Any]]:
+        lignes = await self._c.fetch(
+            "SELECT rang, contenu::text AS contenu FROM chiffrage_gestes WHERE emetteur = $1 ORDER BY rang", emetteur)
+        return [{"rang": l["rang"], **json.loads(l["contenu"])} for l in lignes]

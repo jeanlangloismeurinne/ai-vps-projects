@@ -19,7 +19,7 @@ from typing import Any, Mapping, Protocol, Sequence
 from app.modules.carte import contrat as m6
 from app.modules.comptes import contrat as m4
 
-VERSION_CONTRAT = "1.1.0"   # 1.1.0 (lot 2) : rangement par empreintes, dépôt, pas du chef de dossier ; rien ne change à l'objet
+VERSION_CONTRAT = "1.2.0"   # 1.1.0 (lot 2) : rangement par empreintes ; 1.2.0 (lot 3) : vos gestes, rejoués à la lecture
 NOM_DU_MODULE = "classeur"
 
 # ── Colonnes ────────────────────────────────────────────────────────────────────────────────────────
@@ -39,7 +39,9 @@ CALCULE = "calcule"                      # ratio ou somme calculés par le code,
 PAS_ENCORE_VENDU = "pas_encore_vendu"    # zéro, par statut (en développement, en construction, plateforme)
 PART_A_ESTIMER = "part_a_estimer"        # plusieurs lignes sous un total publié sans détail : vide, sous contrainte
 VIDE = "vide"                            # une hypothèse à remplir (M8)
-ORIGINES = (PUBLIE, PAR_DIFFERENCE, DIFFERENCE_DE_CUMULS, CALCULE, PAS_ENCORE_VENDU, PART_A_ESTIMER, VIDE)
+SAISI = "saisi"                          # lot 3 : une hypothèse saisie par vous (bas ≤ central ≤ haut, motif dit) ;
+                                         # n'existe que dans le classeur RETENU (jamais dans le classeur rangé)
+ORIGINES = (PUBLIE, PAR_DIFFERENCE, DIFFERENCE_DE_CUMULS, CALCULE, PAS_ENCORE_VENDU, PART_A_ESTIMER, VIDE, SAISI)
 ORIGINES_AVEC_VALEUR = (PUBLIE, PAR_DIFFERENCE, DIFFERENCE_DE_CUMULS, CALCULE, PAS_ENCORE_VENDU)
 
 # ── Raccords ────────────────────────────────────────────────────────────────────────────────────────
@@ -55,6 +57,18 @@ COUT = "cout"
 # ── État du classeur ────────────────────────────────────────────────────────────────────────────────
 ETABLI = "etabli"
 PAS_DE_BASE = "pas_de_base"              # aucune colonne publiée (comptes sans compte de résultat) : nommé
+
+
+# ── Vos gestes sur le classeur (lot 3) ──────────────────────────────────────────────────────────────
+CHANGER_METHODE = "changer_methode"      # la ligne prend une autre méthode du référentiel (motif dit)
+SAISIR = "saisir"                        # une hypothèse vide (ou une part à estimer) reçoit bas, central, haut
+HORS_COMMANDE = "hors_commande"          # une hypothèse sort de la commande de M8 (elle reste vide, motif dit)
+GESTES = (CHANGER_METHODE, SAISIR, HORS_COMMANDE)
+# La qualification : celle des corrections de la carte (le décompte du directeur de la recherche).
+QUALIFICATIONS = m6.QUALIFICATIONS
+# Le sort d'un geste rejoué sur un classeur.
+APPLIQUE, DEJA_ACQUIS, CONFLIT = m6.APPLIQUE, m6.DEJA_ACQUIS, m6.CONFLIT
+SORTS = (APPLIQUE, DEJA_ACQUIS, CONFLIT)
 
 
 class ReferentielInvalide(Exception):
@@ -211,6 +225,50 @@ class Classeur:
         return tuple(c for c in self.colonnes if c.genre != PROJECTION)
 
 
+@dataclass(frozen=True)
+class Geste:
+    """Un de vos gestes sur le classeur (lot 3). La ligne par sa clé (jamais sa position) ; `variable` et `colonne`
+    désignent l'hypothèse (`saisir`, `hors_commande` : toutes ses colonnes) ; `methode` : l'identifiant au
+    référentiel (`changer_methode`) ; `bas`, `central`, `haut` : la saisie. Le motif fait partie du geste."""
+    genre: str
+    ligne: tuple[str, str]
+    motif: str
+    variable: str = ""
+    colonne: str = ""
+    methode: str = ""
+    bas: float | None = None
+    central: float | None = None
+    haut: float | None = None
+
+
+@dataclass(frozen=True)
+class GesteRange:
+    """Une inscription au journal de vos gestes (ajout seul) : un geste qualifié, ou l'annulation (`annule` : le rang
+    du geste annulé, avec son motif). Les gestes en vigueur sont ceux qu'aucune annulation ne vise, dans l'ordre."""
+    rang: int
+    emetteur: str
+    le: str
+    auteur: str
+    geste: Geste | None = None
+    qualification: str = ""
+    annule: int = 0
+    motif_annulation: str = ""
+
+
+@dataclass(frozen=True)
+class Sort:
+    """Ce qu'il advient d'un geste rejoué sur un classeur : son rang dans la suite rejouée (à partir de 1), son sort
+    (`SORTS`), le motif (un conflit dit pourquoi le geste ne s'applique plus)."""
+    rang: int
+    sort: str
+    motif: str = ""
+
+
+class GesteRefuse(ValueError):
+    """Un geste refusé avant d'être rangé (motif trop court, qualification absente, sans effet, en conflit, classeur
+    refait depuis celui que vous avez vu) : le motif le dit, rien n'est écrit."""
+
+
 def referentiel() -> dict[str, Any]:
     """Le référentiel du classeur, validé (`ReferentielInvalide` sinon)."""
     from . import coeur
@@ -274,10 +332,14 @@ class VueClasseur:
 
 
 class Depot(Protocol):
-    """Le rangement du classeur (table `chiffrage_classeurs`, migration 071) : en ajout seul. Les gestes typés du
-    classeur (lot 3) n'ont pas encore de table."""
+    """Le rangement du classeur (table `chiffrage_classeurs`, migration 071) et le journal de vos gestes (table
+    `chiffrage_gestes`, migration 072) : en ajout seul."""
 
     async def ranger_classeur(self, ligne: Mapping[str, Any]) -> int: ...
+
+    async def ranger_geste(self, ligne: Mapping[str, Any]) -> int: ...
+
+    async def gestes(self, emetteur: str) -> Sequence[Mapping[str, Any]]: ...
 
     async def classeurs(self, emetteur: str) -> Sequence[Mapping[str, Any]]: ...
 
@@ -290,6 +352,15 @@ class DepotMemoire:
 
     def __init__(self) -> None:
         self.lignes: list[dict[str, Any]] = []
+        self.journal: list[dict[str, Any]] = []
+
+    async def ranger_geste(self, ligne: Mapping[str, Any]) -> int:
+        import json
+        self.journal.append({"rang": len(self.journal) + 1, **json.loads(json.dumps(dict(ligne)))})
+        return len(self.journal)
+
+    async def gestes(self, emetteur: str) -> Sequence[Mapping[str, Any]]:
+        return [dict(l) for l in self.journal if l["emetteur"] == emetteur]
 
     async def ranger_classeur(self, ligne: Mapping[str, Any]) -> int:
         import json
@@ -320,7 +391,8 @@ async def etablir_au_dossier(depot: Depot, *, carte_depot: m6.Depot, comptes: m4
     sans votre validation de la carte en vigueur — et ne se fait jamais au jugé ; sinon il est établi depuis la
     carte retenue (relevée + corrections de votre validation, lues par le contrat de M6) et les comptes (M4) et rangé
     sous sa clé ; la même clé, rien n'est refait. `carte_depot` : le rangement de la carte (M6). `validation_requise`
-    faux : la lecture humaine de la carte est coupée, la carte relevée suffit (aucune correction à rejouer)."""
+    faux : la lecture humaine de la carte est coupée, la carte relevée suffit ; les corrections de votre dernière
+    validation sont rejouées quand même (celles qui ne s'appliquent plus : nommées en réserve, arbitrage du 2026-12-19)."""
     from . import dossier
     return await dossier.etablir_au_dossier(depot, carte_depot=carte_depot, comptes=comptes, emetteur=emetteur,
                                             le=le, specialite=specialite, validation_requise=validation_requise)
@@ -344,3 +416,69 @@ async def classeurs_ranges(depot: Depot, emetteur: str) -> list[ClasseurRange]:
     """Tous les classeurs rangés de l'émetteur, dans l'ordre où ils ont été établis : l'ancien reste lisible."""
     from . import rangement
     return await rangement.rangees(depot, emetteur)
+
+
+async def vue_au_dossier(depot: Depot, *, carte_depot: m6.Depot, comptes: m4.Comptes | None, emetteur: str,
+                         specialite: str = "", validation_requise: bool = True) -> VueClasseur:
+    """Le classeur en vigueur d'un émetteur, SANS rien écrire (lecture de l'écran) : mêmes entrées et même clé que
+    `etablir_au_dossier` ; pas encore rangé sous cette clé : il attend le passage suivant, et le dit."""
+    from . import dossier
+    return await dossier.vue_au_dossier(depot, carte_depot=carte_depot, comptes=comptes, emetteur=emetteur,
+                                        specialite=specialite, validation_requise=validation_requise)
+
+
+# ── Vos gestes (lot 3 : H9 seconde moitié, H10) ─────────────────────────────────────────────────────
+
+def retenir(classeur: Classeur, gestes: Sequence[Geste], *, referentiel_: Mapping[str, Any] | None = None
+            ) -> tuple[Classeur, tuple[Sort, ...]]:
+    """Le classeur RETENU : le classeur établi et vos gestes, rejoués un par un (appliqué, déjà acquis, ou conflit
+    nommé — jamais avalé) ; la commande de M8 recalculée. Pure. Le classeur rangé ne change jamais : vos gestes
+    s'appliquent à la lecture, et se rejouent sur chaque classeur refait."""
+    from . import gestes as G
+    return G.retenir(classeur, gestes, ref=referentiel_)
+
+
+async def journal(depot: Depot, emetteur: str) -> list[GesteRange]:
+    """Le journal de vos gestes sur le classeur de l'émetteur, dans l'ordre (annulations comprises)."""
+    from . import gestes as G
+    return await G.journal(depot, emetteur)
+
+
+def gestes_en_vigueur(inscriptions: Sequence[GesteRange]) -> tuple[GesteRange, ...]:
+    """Les gestes qu'aucune annulation ne vise, dans l'ordre où vous les avez joués."""
+    from . import gestes as G
+    return G.en_vigueur(inscriptions)
+
+
+async def apercu(depot: Depot, vue: VueClasseur, *, classeur: str, gestes: Sequence[Mapping[str, Any]]
+                 ) -> dict[str, Any]:
+    """Le classeur après vos gestes en vigueur ET ceux en cours (`gestes`, pas encore rangés), rejoués par le code
+    (détenteur unique : l'écran ne recalcule rien), chacun avec son sort. Rien d'écrit. `classeur` : la clé du
+    classeur que vous voyez (refait depuis : `GesteRefuse`)."""
+    from . import gestes as G
+    return await G.apercu(depot, vue, classeur=classeur, gestes=gestes)
+
+
+async def ranger_geste(depot: Depot, vue: VueClasseur, *, classeur: str, geste: Mapping[str, Any],
+                       qualification: str, auteur: str, le: str) -> GesteRange:
+    """Range un de vos gestes, après l'avoir rejoué sur le classeur en vigueur : refusé (`GesteRefuse`, motif nommé)
+    s'il est mal formé, sans motif suffisant ou sans qualification, sans effet (déjà acquis) ou en conflit, ou si
+    le classeur a été refait depuis celui que vous avez vu."""
+    from . import gestes as G
+    return await G.ranger(depot, vue, classeur=classeur, geste=geste, qualification=qualification, auteur=auteur,
+                          le=le)
+
+
+async def annuler_geste(depot: Depot, emetteur: str, *, rang: int, motif: str, auteur: str, le: str) -> GesteRange:
+    """Annule un de vos gestes (inscrit au journal, rien n'est effacé) : refusé si le rang ne désigne pas un geste en
+    vigueur, ou sans motif suffisant."""
+    from . import gestes as G
+    return await G.annuler(depot, emetteur, rang=rang, motif=motif, auteur=auteur, le=le)
+
+
+async def vue_ecran(depot: Depot, vue: VueClasseur) -> dict[str, Any]:
+    """Ce que l'écran du classeur montre (H8, H12) : le classeur retenu (lignes, méthodes, colonnes, cases, raccords,
+    ponts, contraintes, axes hors somme, commande de M8 triée, écartés, signaux), ce qui l'attend, le journal de vos
+    gestes avec leur sort, les méthodes et variables du référentiel, les bornes des gestes."""
+    from . import gestes as G
+    return await G.vue_ecran(depot, vue)

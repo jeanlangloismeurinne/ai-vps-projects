@@ -75,11 +75,11 @@ mutations=(
 # [B1] la clé ignore la carte retenue : votre correction ne referait pas le classeur.
 "$CO¦json.dumps([version_contrat, version_referentiel, carte_, comptes_, specialite], ensure_ascii=False)¦json.dumps([version_contrat, version_referentiel, '', comptes_, specialite], ensure_ascii=False)¦[B1] NVDA : votre correction change la carte retenue"
 # [B1] vos corrections ne sont plus rejouées : la carte retenue serait la carte relevée.
-"$DO¦            gestes = tuple(g.geste for g in validation.gestes)¦            gestes = ()¦[B1] NVDA : votre correction change la carte retenue"
+"$DO¦    gestes = tuple(g.geste for g in validation.gestes) if validation is not None else ()¦    gestes = ()¦[B1] NVDA : votre correction change la carte retenue"
 # [B1] une carte refaite depuis votre validation n'est plus signalée.
-"$DO¦            if validation.carte != rangee.empreinte:¦            if False:¦[B1] NVDA : une carte refaite depuis votre validation"
+"$DO¦        if validation.carte != rangee.empreinte:¦        if False:¦[B1] NVDA : une carte refaite depuis votre validation"
 # [B1] le classeur s'établit sans que vous ayez validé la carte.
-"$DO¦            if validation is None:¦            if False:¦[B1] NVDA : sans votre validation de la carte, le classeur attend"
+"$DO¦        if validation is None:¦        if False:¦[B1] NVDA : sans votre validation de la carte, le classeur attend"
 # [B1] la même clé : le classeur est refait à chaque passage.
 "$DO¦        if existant is not None:¦        if False:¦[B1] NVDA : validé, le classeur est établi et rangé ; la même clé, rien n'est refait (H9)"
 # [B1] le classeur relu n'est plus celui qu'on a rangé (les tuples deviennent des listes).
@@ -93,7 +93,7 @@ mutations=(
 # [B5] le passage ne range plus le classeur dans le dépôt du monde.
 "$TE¦    depot_classeur = monde.classeurs if monde.classeurs is not None else CLASSEUR.DepotMemoire()¦    depot_classeur = CLASSEUR.DepotMemoire()¦[B5] validée, la carte laisse le pas du classeur s'exécuter"
 # [B5] le classeur s'établit sans votre validation (la lecture humaine de la carte passe pour coupée).
-"$TE¦                validation_requise=bool(¦                validation_requise=False and bool(¦[B5] avant votre validation de la carte : le pas du classeur n'est pas fait"
+"$TE¦            \"validation_requise\": bool(¦            \"validation_requise\": False and bool(¦[B5] avant votre validation de la carte : le pas du classeur n'est pas fait"
 # [B5] le pas du classeur ne dépend plus de celui de la carte.
 "$TE¦        CLASSEUR.pas_classeur(noms[\"classeur\"], vue_classeur, apres=(noms[\"carte\"],)),¦        CLASSEUR.pas_classeur(noms[\"classeur\"], vue_classeur, apres=()),¦[B5] avant votre validation de la carte : le pas du classeur n'est pas fait"
 # [B5] un classeur refait sur un pas déjà fait ne rouvre pas le pas.

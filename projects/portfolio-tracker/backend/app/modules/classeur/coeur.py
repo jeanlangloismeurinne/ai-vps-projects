@@ -68,6 +68,9 @@ def valider(r: Mapping[str, Any]) -> None:
     for s in r["statuts_qui_vendent"]:
         if s not in statuts:
             refus(f"statut qui vend inconnu : {s}")
+    # Lot 3 : vos gestes sur le classeur.
+    if "gestes" not in r or int(r["gestes"].get("motif_min", 0)) < 1:
+        refus("gestes : motif_min absent ou inférieur à 1")
 
 
 @lru_cache(maxsize=1)
@@ -407,15 +410,23 @@ def _cases_de_base(lignes: Sequence[C.Ligne], carte: m6.Carte, cols: Sequence[C.
 
 # ── Les hypothèses à remplir ────────────────────────────────────────────────────────────────────────
 
-def _hypotheses(lignes: Sequence[C.Ligne], proj: Sequence[C.Colonne], ref: Mapping[str, Any]) -> list[C.Case]:
+def cases_de_methode(cle: tuple[str, str], m: C.Methode, proj: Sequence[C.Colonne], ref: Mapping[str, Any]
+                     ) -> list[C.Case]:
+    """Les hypothèses vides d'une méthode pour une ligne : un moteur annuel a une case par année détaillée ; une
+    variable de convergence (ou sans période) une case sans colonne. Détenteur unique (lignes, coûts, gestes)."""
     detail = [c.id for c in proj if c.etage == C.DETAILLE]
     out: list[C.Case] = []
+    for v in list(m.moteurs) + list(m.convergence):
+        per = ref["variables"][v]["periode"]
+        for col in (detail if per == "exercice" and v not in m.convergence else [""]):
+            out.append(C.Case(cle, v, col, C.VIDE))
+    return out
+
+
+def _hypotheses(lignes: Sequence[C.Ligne], proj: Sequence[C.Colonne], ref: Mapping[str, Any]) -> list[C.Case]:
+    out: list[C.Case] = []
     for x in lignes:
-        m = x.methode
-        for v in list(m.moteurs) + list(m.convergence):
-            per = ref["variables"][v]["periode"]
-            for col in (detail if per == "exercice" and v not in m.convergence else [""]):
-                out.append(C.Case(x.cle, v, col, C.VIDE))
+        out += cases_de_methode(x.cle, x.methode, proj, ref)
     return out
 
 
@@ -445,9 +456,8 @@ def _couts(comptes: m4.Comptes, base: C.Colonne, proj: Sequence[C.Colonne], ref:
         motif = "" if en_part else (f"dernier exercice : au-delà de {float(k['part_au_plus']):.0%} du chiffre "
                                     "d'affaires, ou chiffre d'affaires nul ou non relevé")
         lignes.append(C.Ligne(cle=cle, nom=str(spec["libelle"]), niveau=0, parent=None, genre=C.COUT, statut="",
-                              methodes=(C.Methode(id=mid, libelle=str(m["libelle"]), moteurs=tuple(m["moteurs"]),
-                                                  formule=f"{spec['libelle']} : {m['formule']}",
-                                                  convergence=tuple(m["convergence"]), motif=motif),)))
+                              methodes=(methode_de_cout(ref, mid, str(spec["libelle"]), motif=motif),)))
+        methode_ = lignes[-1].methode
         var = m["moteurs"][0]
         for e in exercices:
             n, d = lu(spec["id"], e), lu(den_id, e)
@@ -461,13 +471,30 @@ def _couts(comptes: m4.Comptes, base: C.Colonne, proj: Sequence[C.Colonne], ref:
             cases.append(C.Case(cle, var, e, C.CALCULE, r, r, r, pieces,
                                 formule=f"{spec['id']} / {den_id} (comptes)" if en_part
                                 else f"{spec['id']} (comptes, valeur absolue)"))
-        cases += [C.Case(cle, var, c, C.VIDE) for c in detail]
-        cases += [C.Case(cle, v, "", C.VIDE) for v in m["convergence"]]
+        cases += cases_de_methode(cle, methode_, proj, ref)
     return lignes, cases, signaux
+
+
+def methode_de_cout(ref: Mapping[str, Any], mid: str, libelle_ligne: str, origine: str = "gabarit", motif: str = ""
+                    ) -> C.Methode:
+    m = ref["methodes_des_couts"][mid]
+    return C.Methode(id=mid, libelle=str(m["libelle"]), moteurs=tuple(m["moteurs"]),
+                     formule=f"{libelle_ligne} : {m['formule']}", convergence=tuple(m["convergence"]),
+                     origine=origine, motif=motif)
 
 
 def _commande(lignes: Sequence[C.Ligne], cases: Sequence[C.Case], cols: Sequence[C.Colonne], carte: m6.Carte,
               ref: Mapping[str, Any], raccords: Sequence[C.Raccord]) -> list[C.Commande]:
+    debats: dict[tuple[str, str], list[str]] = {}
+    for d in carte.debats:
+        for k in d.lignes:
+            debats.setdefault(k, []).append(d.question)
+    return commande(lignes, cases, cols, {k: tuple(v) for k, v in debats.items()}, ref, raccords)
+
+
+def commande(lignes: Sequence[C.Ligne], cases: Sequence[C.Case], cols: Sequence[C.Colonne],
+             debats: Mapping[tuple[str, str], Sequence[str]], ref: Mapping[str, Any], raccords: Sequence[C.Raccord],
+             hors: frozenset = frozenset()) -> list[C.Commande]:
     """Les hypothèses à remplir par M8, triées par poids. Une ligne de revenu pèse sa part du chiffre d'affaires de la
     dernière colonne publiée (une part à estimer : celle de son parent, « au plus ») ; une ligne qui ne vend pas
     encore n'a pas de poids tant que ses ventes au pic sont vides. Une ligne de coûts pèse son montant du dernier
@@ -500,13 +527,9 @@ def _commande(lignes: Sequence[C.Ligne], cases: Sequence[C.Case], cols: Sequence
             return p, True
         return None, False
 
-    debats: dict[tuple[str, str], list[str]] = {}
-    for d in carte.debats:
-        for k in d.lignes:
-            debats.setdefault(k, []).append(d.question)
     groupes: dict[tuple[tuple[str, str], str], list[str]] = {}
     for c in cases:
-        if c.origine in (C.VIDE, C.PART_A_ESTIMER):
+        if c.origine in (C.VIDE, C.PART_A_ESTIMER) and (c.ligne, c.variable) not in hors:
             groupes.setdefault((c.ligne, c.variable), []).append(c.colonne)
     out = []
     for (cle, var), colonnes in groupes.items():
@@ -602,6 +625,11 @@ def defauts(classeur: C.Classeur) -> list[str]:
     for c in classeur.cases:
         if c.origine not in C.ORIGINES:
             out.append(f"origine inconnue {c.ligne} {c.variable}")
+        elif c.origine == C.SAISI:   # lot 3 : votre saisie — trois valeurs ordonnées et son motif
+            if None in (c.bas, c.central, c.haut) or not (c.bas <= c.central <= c.haut):
+                out.append(f"saisie sans ses trois valeurs ordonnées {c.ligne} {c.variable}")
+            if not c.formule.strip():
+                out.append(f"saisie sans motif {c.ligne} {c.variable}")
         elif c.origine in C.ORIGINES_AVEC_VALEUR:
             if c.central is None or not (c.bas == c.central == c.haut):
                 out.append(f"valeur manquante ou trois valeurs inégales {c.ligne} {c.variable}")

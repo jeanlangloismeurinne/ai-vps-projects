@@ -1,5 +1,5 @@
 {
-  "version": "1.0.0",
+  "version": "1.1.0",
   "_role": "Référentiel du classeur (M7) : ce que le fonds décide, jamais écrit dans le code. Dossier : roadmap/V3/M7-modele-entreprise.md (arbitrages du 2026-12-19).",
   "horizon": {
     "_role": "Dix ans en deux étages : détaillé ligne par ligne, puis convergence vers un état normatif ; au-delà, la valeur terminale (M10).",
@@ -220,5 +220,9 @@
         "croissance_de_long_terme"
       ]
     }
+  },
+  "gestes": {
+    "_role": "Vos gestes sur le classeur (lot 3) : changer la méthode d'une ligne, saisir une hypothèse à la main (bas, central, haut), sortir une hypothèse de la commande de M8. Chacun motivé (au moins motif_min caractères) et qualifié comme les corrections de la carte ; rangés en ajout seul et rejoués sur chaque classeur refait (un geste qui ne s'applique plus est un conflit nommé, jamais avalé). Un chiffre publié ou calculé depuis les comptes ne se saisit jamais à la main.",
+    "motif_min": 10
   }
 }

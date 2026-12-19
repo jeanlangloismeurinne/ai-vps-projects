@@ -135,6 +135,31 @@ def parcours(dossier: str, *, fiche: Any, demandes: Sequence[R.Demande], vue_rec
 
 # ── Le passage ───────────────────────────────────────────────────────────────────────────────
 
+async def _entrees_du_classeur(monde: Monde, dossier: str) -> dict[str, Any]:
+    """Ce que le classeur reçoit du dossier hors la carte et les comptes : la spécialité de la fiche (son kit) et
+    l'interrupteur de lecture humaine de la carte. Détenteur unique (passage et écran)."""
+    fiche = await _fiche(monde, dossier)
+    lecture = referentiel()["lecture_humaine"]
+    return {"specialite": "" if fiche is None else fiche.specialite,
+            "validation_requise": bool(lecture.get(CD.cle_lecture(CARTE.NOM_DU_MODULE, referentiel()["pas"]["carte"]),
+                                                   lecture.get(CARTE.NOM_DU_MODULE, True)))}
+
+
+async def classeur_du_dossier(monde: Monde, dossier: str) -> Any:
+    """Le classeur en vigueur du dossier, sans rien écrire (l'écran du classeur, M7 lot 3) : les comptes classés
+    (à défaut ceux relevés), la carte, la spécialité et l'interrupteur, comme au passage."""
+    comptes = None
+    if monde.comptes is not None:
+        e = await COMPTES.lire_comptes_classes(monde.comptes, dossier)
+        comptes = None if e is None else e.comptes
+    if comptes is None:
+        comptes = (await COMPTES.vue_comptes(monde.recueil, dossier)).comptes
+    depot_carte = monde.cartes if monde.cartes is not None else CARTE.DepotMemoire()
+    depot = monde.classeurs if monde.classeurs is not None else CLASSEUR.DepotMemoire()
+    return await CLASSEUR.vue_au_dossier(depot, carte_depot=depot_carte, comptes=comptes, emetteur=dossier,
+                                         **await _entrees_du_classeur(monde, dossier))
+
+
 async def _fiche(monde: Monde, dossier: str) -> Any:
     """La fiche de l'émetteur, ou None : sans fiche, le pas de la fiche nomme l'acte attendu."""
     try:
@@ -290,14 +315,10 @@ async def _passer(monde: Monde, dossier: str, *, le: str) -> Passage:
     vue_classeur = None
     depot_classeur = monde.classeurs if monde.classeurs is not None else CLASSEUR.DepotMemoire()
     try:
-        fiche_k = await _fiche(monde, dossier)
-        lecture = referentiel()["lecture_humaine"]
+        entrees = await _entrees_du_classeur(monde, dossier)
         async with monde.transaction():
             vue_classeur = await CLASSEUR.etablir_au_dossier(
-                depot_classeur, carte_depot=depot_carte, comptes=comptes_f, emetteur=dossier, le=le,
-                specialite="" if fiche_k is None else fiche_k.specialite,
-                validation_requise=bool(lecture.get(CD.cle_lecture(CARTE.NOM_DU_MODULE, referentiel()["pas"]["carte"]),
-                                                    lecture.get(CARTE.NOM_DU_MODULE, True))))
+                depot_classeur, carte_depot=depot_carte, comptes=comptes_f, emetteur=dossier, le=le, **entrees)
         if vue_classeur.erreur:
             pannes.append(f"classeur : {vue_classeur.erreur}")
     except Exception as exc:  # noqa: BLE001
