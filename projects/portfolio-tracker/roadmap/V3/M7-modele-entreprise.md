@@ -153,6 +153,16 @@ haut)**. Conséquences :
   qu'il avait pourtant en base (« défaut de rangement »), avec cette condition de réouverture : « seulement si, le
   rangement fait, une approximation reste bloquée faute de méthode ». Le rangement est fait (M3) et M8 a sa recherche
   propre : la condition est remplie. Rouvert par l'utilisateur le 2026-12-19.
+  ⚠️ **Réserve (2026-12-19, acceptée par l'utilisateur)** : « remplie » est un raisonnement, pas un constat — M8
+  n'existe pas, aucun cas bloqué après rangement n'a été observé. La condition de septembre se mesure donc dans
+  l'acceptation de M8 (ligne ci-dessous), sans quoi la réouverture reste une hypothèse.
+
+**Ligne d'acceptation de M8, écrite dès maintenant (le tri avant le changement de méthode)** : sur NVDA et RVMD,
+compter les cases vides que M8 ne remplit pas après ses recherches nommées ; pour chacune, vérifier si la pièce
+était **déjà au dossier**. Pièce présente → défaut de rangement, renvoyé à M3, **jamais** un changement de méthode.
+Le geste « changer de méthode » ne sert qu'aux cas qui survivent à ce tri ; leur nombre est publié avec
+l'acceptation. Aucun survivant → le geste reste construit, mais la mesure dit qu'il ne compense rien (c'est la
+réfutation de septembre rejouée honnêtement).
 
 Acceptation ajustée : **H7** devient « la méthode de départ d'une ligne vient du kit ou du gabarit générique selon son
 statut ; une méthode est un objet de la ligne, qu'un geste typé change avec motif, l'ancienne restant lisible » ;
