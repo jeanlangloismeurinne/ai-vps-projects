@@ -400,4 +400,52 @@ La charte dit qu'un module qui produit du sens est relu par un humain tant que s
 - **Maquette du tableau des lignes : VALIDÉE** (tableau à gauche, débats et axes à droite, trois niveaux, un motif
   par validation). Prochain : spécification puis construction du lot 5.
 
+### Spécification du lot 5 — proposée le 2026-12-19, À VALIDER
+
+**Ce que ferait un vrai fonds.** L'analyste produit le découpage ; le gérant le corrige en séance ; le
+procès-verbal garde **l'avant, chaque correction et son motif**. Au trimestre suivant, l'analyste refait son
+travail sur les nouveaux documents et **réapplique les décisions du comité** ; une décision devenue sans objet
+(la ligne a disparu, a été renommée par la société) est **remontée au comité**, jamais oubliée en silence. Le
+directeur de la recherche compte les corrections : celles qui tiennent au dossier (un cas particulier) et celles
+qui trahissent un défaut de méthode (à corriger pour tout le portefeuille).
+
+**Découpage proposé en deux lots** (le chat seul coûte des appels au modèle ; le reste est gratuit et déterministe) :
+
+- **5a — les corrections enregistrées et rejouées (gratuit).**
+  1. *Le vocabulaire* : les gestes du tableau validé sont ceux des débats (fondre, scinder, créer depuis
+     l'inventaire, déplacer — qui couvre le changement de niveau —, renommer, suivre) plus **retirer** (la ligne
+     sort du tableau ; son élément reste à l'inventaire, décision « dans son métier ») et **rattacher** (un élément
+     non classé reçoit un métier). Chacun désigne les lignes par leur clé, jamais par leur position.
+  2. *Le rangement* : les gestes font partie de la validation (même lot signé, un motif par validation, comme la
+     maquette validée), dans l'ordre joué, chacun **qualifié** « propre au dossier » ou « cause de méthode ». Le
+     code les rejoue sur la carte vue avant de ranger (un geste qui ne s'applique pas fait refuser la validation,
+     motif nommé). Aucune table neuve : la validation est déjà un document en ajout seul (contrat 2.2.0).
+  3. *La carte retenue* = la carte relevée + les gestes de la validation en vigueur. C'est elle que M7 lira ;
+     l'écran montre côte à côte ce que le système a proposé et ce qui est retenu.
+  4. *Le rejeu sur une carte relevée de nouveau* (G4) : les gestes de la dernière validation sont appliqués, un par
+     un, à la nouvelle carte. Un geste qui ne s'applique plus (ligne disparue, déjà fondue, renommée par la société)
+     est un **conflit nommé**, montré à la relecture : vous le reprenez ou l'abandonnez — jamais avalé. Un geste
+     devenu inutile (la nouvelle carte fait déjà ce qu'il faisait) est dit « déjà acquis » et n'est pas rejoué.
+  5. *La mesure* (le journal des corrections) : par carte, le nombre de lignes touchées par un geste « cause de
+     méthode », rapporté au nombre de lignes. Elle s'affiche par titre et pour le portefeuille ; c'est elle qui,
+     plus tard, justifiera de couper l'arrêt pour relecture (interrupteur de l'étude) — pas ce lot.
+  6. *L'écran* : le tableau de la maquette devient réel (enregistrement à la validation) ; le bac des non classés ;
+     la file des conflits en tête quand il y en a.
+- **5b — le chat (payant, modèle Flash).** « Pourquoi cette ligne ? » : réponse citant les pièces de M3 ; « il
+  manque X » : une demande ciblée à la collecte (M2, recherche ciblée du lot 4), et la ligne revient à confirmer ;
+  le chat **propose** des gestes du même vocabulaire, que vous confirmez d'un clic, et le code applique. Rien ne
+  passe du chat à la carte sans geste confirmé.
+
+**Garde-fous** (déjà arbitrés) : l'écran n'excuse pas le défaut du modèle — une correction « cause de méthode »
+ouvre une correction de la méthode, pas une habitude de corriger à la main ; le grain de la carte se règle au
+relevé.
+
+**Acceptation proposée** : 5a — sur NVDA, RVMD et SpaceX, une validation avec gestes jouée à l'écran ; la carte
+relevée de nouveau (même référentiel) rejoue tous les gestes sans conflit ; une carte fictive où une ligne a disparu
+montre le conflit nommé ; la mesure affichée. Contrôles et tests négatifs : `check_carte` (gestes, rejeu, conflits),
+`check_carte_persist` (validation avec gestes en base). 5b — une question « pourquoi » et une demande « il manque »
+jouées sur un vrai dossier.
+
+**Questions à trancher** — voir le compte rendu de la session du 2026-12-19 (réponses à consigner ici).
+
 6. **Acceptation** puis suppression de l'inventaire de l'ancien code.
