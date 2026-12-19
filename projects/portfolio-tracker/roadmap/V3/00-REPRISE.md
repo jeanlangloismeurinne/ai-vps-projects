@@ -67,8 +67,11 @@ code, un métier peut être une zone) ; **maquette du tableau VALIDÉE**. Détai
 1,4 Go libre, le build du frontend l'a porté à 100 % le 2026-12-19 ; aucune image Docker inutilisée, cache de build
 vide ; l'utilisateur a refusé de réduire les journaux système. À déployer (`compose-deploy.sh portfolio-frontend
 --rebuild-only`) quand de la place aura été faite. Cartes NVDA/RVMD/SpaceX à relever de nouveau sous 2.4.0 (≈ 0,04 $).
-**Prochain pas** : spécification du lot 5 (relecture de la carte : gestes enregistrés au PV, rejoués sur une carte
-relevée de nouveau, chat qui propose des gestes), à faire valider, puis construction.
+**Spécification du lot 5 VALIDÉE le 2026-12-19** (`M6-carte-sources-profit.md` « Spécification du lot 5 ») : 5a
+d'abord (corrections enregistrées dans la validation, chacune qualifiée propre au dossier / cause de méthode, carte
+retenue = relevée + corrections, rejouées sur une carte relevée de nouveau, conflit tranché par l'utilisateur, mesure)
+— gratuit ; 5b ensuite (chat). **Prochain pas : construire 5a** (contrat 2.2.0 : gestes `retirer`, `rattacher` ;
+`Validation.gestes` ; rejeu et conflits ; écran réel du tableau).
 
 **Ensuite, lot 5 de M6 (arbitré le 2026-12-13)** : relecture conversationnelle de la carte (glisser-déposer + chat ;
 le chat propose, un geste typé confirmé modifie la carte ; journal des corrections = mesure de l'autonomie) —

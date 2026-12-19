@@ -400,7 +400,7 @@ La charte dit qu'un module qui produit du sens est relu par un humain tant que s
 - **Maquette du tableau des lignes : VALIDÉE** (tableau à gauche, débats et axes à droite, trois niveaux, un motif
   par validation). Prochain : spécification puis construction du lot 5.
 
-### Spécification du lot 5 — proposée le 2026-12-19, À VALIDER
+### Spécification du lot 5 — VALIDÉE le 2026-12-19
 
 **Ce que ferait un vrai fonds.** L'analyste produit le découpage ; le gérant le corrige en séance ; le
 procès-verbal garde **l'avant, chaque correction et son motif**. Au trimestre suivant, l'analyste refait son
@@ -446,6 +446,9 @@ montre le conflit nommé ; la mesure affichée. Contrôles et tests négatifs : 
 `check_carte_persist` (validation avec gestes en base). 5b — une question « pourquoi » et une demande « il manque »
 jouées sur un vrai dossier.
 
-**Questions à trancher** — voir le compte rendu de la session du 2026-12-19 (réponses à consigner ici).
+**Réponses de l'utilisateur (2026-12-19)** : (1) les corrections d'abord (5a), le chat ensuite (5b) ; (2) chaque
+correction est qualifiée d'un clic, « propre au dossier » ou « cause de méthode » ; (3) une correction qui ne
+s'applique plus au trimestre suivant est **tranchée par l'utilisateur** (montrée nommée en tête de la relecture,
+reprise ou abandonnée), jamais abandonnée d'elle-même.
 
 6. **Acceptation** puis suppression de l'inventaire de l'ancien code.
