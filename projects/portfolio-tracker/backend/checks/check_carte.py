@@ -451,6 +451,12 @@ g_dep = apres(C.Geste(C.DEPLACER, k["Research Institutes"], vers=k["Hospital Lab
 check(isinstance(g_dep, list) and g_dep[:3] == [("Instruments", 0), ("Hospital Laboratories", 1),
                                                 ("Research Institutes", 2)],
       "[A] déplacer : la ligne passe sous sa nouvelle ligne parente, un niveau sous elle", str(g_dep))
+g_sv = apres(C.Geste(C.SUIVRE, k["Hospital Laboratories"], noms=("partage de la valeur avec le distributeur",)))
+check(isinstance(g_sv, list) and g_sv == [(r.nom, r.niveau) for r in arb],
+      "[A] suivre : un débat conclut en un axe de suivi, les lignes ne changent pas (ce n'est pas un geste sans effet)",
+      str(g_sv))
+g_sv0 = apres(C.Geste(C.SUIVRE, k["Hospital Laboratories"]))
+check(isinstance(g_sv0, str) and "ce qu'on suit" in g_sv0, "[A] suivre sans nommer ce qu'on suit : refusé", str(g_sv0))
 g_ren = apres(C.Geste(C.RENOMMER, k["Therapeutics"], noms=("Pharma",)))
 check(isinstance(g_ren, list) and ("Pharma", 0) in g_ren, "[A] renommer", str(g_ren))
 for libelle, gestes in (

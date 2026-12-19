@@ -169,7 +169,9 @@ mutations=(
 "$K¦            if g.genre not in GESTES:¦            if False:¦[A] geste impossible refusé et nommé : un genre inconnu"
 "$K¦                rangs[i] = Rangee(rangs[i].cle, g.noms[0].strip(), rangs[i].niveau)¦                pass¦[A] renommer"
 "$K¦                d = cible.niveau + 1 - bloc[0].niveau¦                d = 0¦[A] déplacer"
-"$K¦        if parents(rangs) == parents(self.arbre()):¦        if False:¦[A] geste impossible refusé et nommé : un geste sans effet"
+"$K¦        if parents(rangs) == parents(self.arbre()) and not any(g.genre == SUIVRE for g in gestes):¦        if False:¦[A] geste impossible refusé et nommé : un geste sans effet"
+"$K¦        if parents(rangs) == parents(self.arbre()) and not any(g.genre == SUIVRE for g in gestes):¦        if parents(rangs) == parents(self.arbre()):¦[A] suivre : un débat conclut"
+"$K¦                    raise GesteImpossible(f\"{quoi} : le nom de ce qu'on suit, et un seul\")¦                    pass¦[A] suivre sans nommer"
 # [X] axes de suivi (contrat 2.1.0)
 "$P¦        if not lids or [v for v in lids if v not in lignes_modele]:¦        if not lids:¦[X] un axe qui désigne un élément"
 "$P¦        for champ in (\"angle\", \"nom\", \"parametre\", \"effet\"):¦        for champ in (\"angle\", \"nom\", \"effet\"):¦[X] un axe sans paramètre"

@@ -70,6 +70,7 @@ const GESTES = {
   creer: (g, n) => `faire de « ${n(g.ligne)} » une ligne sous « ${n(g.vers)} »`,
   deplacer: (g, n) => g.vers ? `déplacer « ${n(g.ligne)} » sous « ${n(g.vers)} »` : `remonter « ${n(g.ligne)} » au premier niveau`,
   renommer: (g, n) => `renommer « ${n(g.ligne)} » en « ${g.noms[0]} »`,
+  suivre: (g, n) => `suivre « ${g.noms[0]} » en axe de suivi pour « ${n(g.ligne)} » (les lignes ne changent pas)`,
 }
 
 // Le point d'arrivée d'un débat (contrat 2.1.0) : les gestes en mots, puis le tableau avant / après, calculé par le

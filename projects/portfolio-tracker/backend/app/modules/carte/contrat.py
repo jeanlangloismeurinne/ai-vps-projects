@@ -88,7 +88,8 @@ SCINDER = "scinder"        # la ligne est remplacée, à son niveau, par les lig
 CREER = "creer"            # un élément de l'inventaire devient une ligne sous `vers`
 DEPLACER = "deplacer"      # la ligne (et ses sous-lignes) passe sous `vers` (vide : au premier niveau)
 RENOMMER = "renommer"      # la ligne prend le nom `noms[0]`
-GESTES = (FONDRE, SCINDER, CREER, DEPLACER, RENOMMER)
+SUIVRE = "suivre"          # les lignes ne changent pas : on suit `noms[0]` en axe de suivi, qui informe `ligne`
+GESTES = (FONDRE, SCINDER, CREER, DEPLACER, RENOMMER, SUIVRE)
 
 
 class ReferentielInvalide(Exception):
@@ -332,6 +333,10 @@ class Carte:
                 continue
             i = ou(g.ligne, quoi)
             j = fin(i)
+            if g.genre == SUIVRE:
+                if len(g.noms) != 1 or not g.noms[0].strip():
+                    raise GesteImpossible(f"{quoi} : le nom de ce qu'on suit, et un seul")
+                continue
             if g.genre == RENOMMER:
                 if len(g.noms) != 1 or not g.noms[0].strip():
                     raise GesteImpossible(f"{quoi} : un nom, et un seul")
@@ -378,7 +383,7 @@ class Carte:
                 out.append((r.nom, r.niveau, pile[-1].nom if pile else ""))
                 pile.append(r)
             return sorted(out)
-        if parents(rangs) == parents(self.arbre()):
+        if parents(rangs) == parents(self.arbre()) and not any(g.genre == SUIVRE for g in gestes):
             raise GesteImpossible("les gestes ne changent rien aux lignes (même nom, même niveau, même parente) : "
                                   "décrivez le changement que le débat propose")
         return tuple(rangs)
