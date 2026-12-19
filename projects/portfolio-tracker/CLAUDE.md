@@ -40,8 +40,11 @@ DeepSeek via DeepInfra (`DEEPINFRA_API_KEY`) ; embeddings `BAAI/bge-m3` 1024d ; 
 - **Outils qui écrivent/dépensent** (`tools/executer_chaine.sh`, mesureurs) : instance neuve de l'image,
   jamais dans `portfolio-backend` ; vérifier `ps aux`/`docker ps` avant toute relance (deux passages
   concurrents ont déjà écrit en même temps).
-- **Suite** : `bash backend/checks/run_all.sh` (rejouer EN ENTIER après tout changement de contrat partagé) ;
-  test négatif : `bash backend/checks/negatif_<module>.sh`.
+- **Suite** : `JOBS=2 QUIET=1 bash backend/checks/run_all.sh` (~3 min ; rejouer EN ENTIER après tout
+  changement de contrat partagé) — n'affiche que les scripts non verts + `TOTAL`. Test négatif :
+  `JOBS=2 QUIET=1 bash backend/checks/negatif_<module>.sh` (n'affiche que les mutations non détectées +
+  bilan). `JOBS=2` ne parallélise que le hors-ligne (les checks « base » restent en série) ; jamais plus
+  de 2 (2 vCPU, pas de swap). Sans variables : comportement historique, une ligne par script.
 - **Règle #19/#39** : tout changement de contrat = prompt en base + exemple JSON + frontend + import.
 
 ## Système de pilotage

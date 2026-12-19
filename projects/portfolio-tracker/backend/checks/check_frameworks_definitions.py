@@ -35,6 +35,8 @@ asserte sur `enonce`, `libelle`, `variable` et `motif_gabarit`, jamais sur `p.re
 
 Cible : pydantic v2 (container). Tester en container, **pas** le python hôte.
 """
+import copy
+import functools
 import inspect
 import re
 import sys
@@ -176,22 +178,36 @@ def fw_base(**over):
     return d
 
 
+@functools.lru_cache(maxsize=None)
+def _parse_yaml(texte: str):
+    """Un parse par CONTENU de fichier : le même `frameworks.yaml` était reparsé 267 fois (60 s sur
+    une suite de 7 min, parseur YAML en Python pur). La clef est le TEXTE relu à chaque appel, pas le
+    chemin : un référentiel muté (test négatif) a un autre texte, donc son propre parse."""
+    return yaml.safe_load(texte)
+
+
+def _referentiel_yaml():
+    """Le référentiel réel, relu sur disque, en COPIE PROFONDE à chaque appel : chaque appelant reçoit
+    un objet neuf qu'il peut muter sans contaminer le suivant — exactement comme un `safe_load` frais."""
+    return copy.deepcopy(_parse_yaml(FRAMEWORKS_YAML.read_text(encoding="utf-8")))
+
+
 def _catalogue_reel():
     """Le catalogue `types_evenement` COPIÉ du référentiel réel, jamais écrit à la main : une
     fixture plus favorable que le réel serait aveugle au vert (`feedback_fixture_copiee_du_reel`)."""
-    brut = yaml.safe_load(FRAMEWORKS_YAML.read_text(encoding="utf-8"))
+    brut = _referentiel_yaml()
     return [dict(t) for t in brut["types_evenement"]]
 
 
 def _table_reelle():
     """La table des causes de révision COPIÉE du référentiel réel (même raison que le catalogue)."""
-    brut = yaml.safe_load(FRAMEWORKS_YAML.read_text(encoding="utf-8"))
+    brut = _referentiel_yaml()
     return [dict(c) for c in brut["revisions_de_prevision"]]
 
 
 def _fonds_reel():
     """Les décisions du fonds COPIÉES du référentiel réel (même raison que le catalogue)."""
-    brut = yaml.safe_load(FRAMEWORKS_YAML.read_text(encoding="utf-8"))
+    brut = _referentiel_yaml()
     return {k: dict(v) for k, v in brut["parametres_du_fonds"].items()}
 
 
@@ -199,8 +215,7 @@ def fichier_base(**over):
     d = {
         "schema_version": FRAMEWORK_DEFINITION_SCHEMA_VERSION,
         "archetypes": list(ARCHETYPES),
-        "types_evenement_version": yaml.safe_load(
-            FRAMEWORKS_YAML.read_text(encoding="utf-8"))["types_evenement_version"],
+        "types_evenement_version": _referentiel_yaml()["types_evenement_version"],
         "rappels_ecartes": True,
         "fraicheur_par_duree_de_vie": True,
         "fraicheur_par_sujet": True,

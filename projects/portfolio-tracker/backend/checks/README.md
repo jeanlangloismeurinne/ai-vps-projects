@@ -11,6 +11,14 @@ cd projects/portfolio-tracker/backend
 bash checks/run_all.sh          # une ligne par script + « TOTAL assertions = … », exit ≠ 0 si un échec
 ```
 
+Variables (2026-12-19), aussi comprises par le harnais `_negatif.sh` :
+
+- `JOBS=2` — les checks **hors ligne** (et les mutations d'un check hors ligne) tournent deux par deux ;
+  les checks « base » restent **en série**, sur une seule voie (ils partagent `db_portfolio`). Mesuré :
+  suite 5 min 02 → 3 min 03, `negatif_filtres_lecture` 237 s → 133 s. Jamais plus de 2 (2 vCPU, pas de swap).
+- `QUIET=1` — n'imprime que ce qui n'est pas vert (avec le même détail qu'avant) et le bilan.
+  Le bilan reste reconnu par sa **forme** ; la sortie est la même en série et en parallèle (ordre de la table).
+
 C'est le **chemin recommandé** : il porte les invocations correctes (montage `/contract_frozen`,
 réseau et `CHECK_DB_URL` pour `check_entry_nature`) et il reconnaît le bilan de chaque script à sa
 **forme**, pas à sa position. ⚠️ Ce lanceur a longtemps vécu dans `/tmp`, réécrit de mémoire à

@@ -23,6 +23,7 @@ from __future__ import annotations
 
 import re
 import unicodedata
+from functools import lru_cache
 from typing import Iterable, Optional
 
 _GUILLEMETS = str.maketrans({"‘": "'", "’": "'", "“": '"', "”": '"',
@@ -48,10 +49,25 @@ def _typographie(texte: str) -> str:
     return unicodedata.normalize("NFKC", texte).translate(_GUILLEMETS)
 
 
-def normaliser(texte: str) -> str:
-    """Forme comparable d'un texte. Cf. docstring du module : rien au-delà de la typographie."""
+def _normaliser(texte: str) -> str:
     t = _DEVISE_DETACHEE.sub(r"\1", _typographie(texte))
     return re.sub(r"\s+", " ", t).strip().casefold()
+
+
+# Les textes COURTS (une ligne, un extrait) sont mémoïsés : `chercher` (M3) renormalise chaque ligne de
+# chaque lecture à CHAQUE recherche — 981 736 appels pour 20 054 chaînes distinctes dans
+# `check_filtres_lecture`, 78 s d'un check de 131 s dans `check_connaissance_persist` (mesuré le
+# 2026-12-19). La fonction est PURE (chaîne → chaîne, aucun état) : le cache ne change aucun résultat.
+# Les textes LONGS (un corpus entier passe ici : note flash, `extrait_introuvable`, jusqu'à 1,4 Mo) ne
+# sont jamais gardés — le VPS n'a pas de swap et le processus de production vit longtemps. Borne : 2¹⁵
+# entrées × 1 000 caractères ≈ 65 Mo au pire théorique, ~5 Mo mesurés.
+_COURT_MAX_CARS = 1_000
+_normaliser_court = lru_cache(maxsize=1 << 15)(_normaliser)
+
+
+def normaliser(texte: str) -> str:
+    """Forme comparable d'un texte. Cf. docstring du module : rien au-delà de la typographie."""
+    return _normaliser_court(texte) if len(texte) <= _COURT_MAX_CARS else _normaliser(texte)
 
 
 def extrait_introuvable(extraits: Iterable[str], textes: Iterable[str]) -> Optional[str]:

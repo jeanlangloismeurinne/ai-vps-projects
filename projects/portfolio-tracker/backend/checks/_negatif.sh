@@ -14,6 +14,8 @@
 #   WITH_FROZEN=1                        # défaut 0 — monte ../roadmap/V3/provenance-cards en /contract_frozen
 #   NET=none                             # défaut none — ou "coolify" (+ CHECK_DB_URL) pour les checks d'état
 #   HOTE_SI_SANS_CONTENEUR=1             # défaut 0 — check pur stdlib : python3 de l'hôte si pas de conteneur
+#   JOBS=2                               # défaut 1 — mutations en parallèle, SEULEMENT si NET=none (voir plus bas)
+#   QUIET=1                              # défaut 0 — n'imprime que les mutations NON détectées, et le bilan
 #   WITH_FRONT=1                         # défaut 0 — copie pages/ + components/ du frontend en /frontend
 #   mutations=( "fichier¦vieux¦neuf¦assert attendu" … )   # FROZEN:<f> vise un doc figé, FRONT:<f> un écran
 #   source "$(dirname "$0")/_negatif.sh"
@@ -50,9 +52,12 @@ run_mutations() {
     fi
   fi
 
-  local passes=0 ratees=0 m fichier vieux neuf attendu tmp cible out rc bilan rouge
-  local mounts extra
-  for m in "${mutations[@]}"; do
+  # Une mutation = un bac à sable, un conteneur, un statut écrit dans `$res/<i>.st` et ses lignes dans
+  # `$res/<i>.txt`. Rien n'est compté pendant le passage : le bilan se fait APRÈS, dans l'ordre de la
+  # table, quel que soit l'ordre d'arrivée — la sortie est la même en série et en parallèle.
+  local res; res=$(mktemp -d)
+  _muter() {
+    local m="$1" st="$2" fichier vieux neuf attendu tmp cible out rc bilan rouge mounts extra
     IFS='¦' read -r fichier vieux neuf attendu <<< "$m"
     tmp=$(mktemp -d)
     cp -r . "$tmp/backend" 2>/dev/null
@@ -95,7 +100,7 @@ if vieux not in s:
 p.write_text(s.replace(vieux, neuf, 1), encoding='utf-8')
 " "$cible" "$vieux" "$neuf"; then
       printf '  ?? %-58.58s MUTATION CADUQUE (motif absent du source)\n' "$attendu"
-      ratees=$((ratees + 1)); rm -rf "$tmp"; continue
+      echo ko > "$st"; rm -rf "$tmp"; return
     fi
 
     if [ "$hote" = "1" ]; then
@@ -115,18 +120,48 @@ p.write_text(s.replace(vieux, neuf, 1), encoding='utf-8')
 
     if [ -z "$bilan" ]; then
       printf '  FAIL %-56.56s script MORT avant son bilan (2ᵉ faux vert)\n' "$attendu"
-      printf '%s\n' "$out" | tail -4; ratees=$((ratees + 1))
+      printf '%s\n' "$out" | tail -4; echo ko > "$st"
     elif [ "$rc" -eq 0 ]; then
       printf '  FAIL %-56.56s le check reste VERT — ce critère ne garde rien\n' "$attendu"
-      ratees=$((ratees + 1))
+      echo ko > "$st"
     elif [ -z "$rouge" ]; then
       printf '  FAIL %-56.56s rouge, mais PAS sur l'\''assert visé\n' "$attendu"
-      printf '%s\n' "$out" | grep -E 'FAIL|KO' | head -3 | sed 's/^/         /'; ratees=$((ratees + 1))
+      printf '%s\n' "$out" | grep -E 'FAIL|KO' | head -3 | sed 's/^/         /'; echo ko > "$st"
     else
       printf '  ok   %-56.56s rouge sur son assert · %s\n' "$attendu" "$bilan"
-      passes=$((passes + 1))
+      echo ok > "$st"
+    fi
+  }
+
+  # JOBS>1 seulement pour un check SANS base (NET=none) : chaque mutation a son bac à sable, mais les
+  # checks d'état partagent `db_portfolio`, et deux transactions sur les mêmes clés fictives se
+  # bloqueraient. Ne pas dépasser 2 : 2 vCPU, pas de swap.
+  local jobs="${JOBS:-1}" i=0
+  [ "$net" = "none" ] || jobs=1
+  for m in "${mutations[@]}"; do
+    i=$((i + 1))
+    if [ "$jobs" -le 1 ]; then
+      _muter "$m" "$res/$i.st" > "$res/$i.txt"
+    else
+      while [ "$(jobs -rp | wc -l)" -ge "$jobs" ]; do wait -n; done
+      _muter "$m" "$res/$i.st" > "$res/$i.txt" &
     fi
   done
+  wait
+
+  local passes=0 ratees=0 k
+  for k in $(seq 1 "$i"); do
+    if [ "$(cat "$res/$k.st" 2>/dev/null)" = "ok" ]; then
+      passes=$((passes + 1))
+      [ "${QUIET:-0}" = "1" ] || cat "$res/$k.txt"
+    else
+      # Pas de statut = la mutation n'a pas fini son passage : c'est un échec, jamais un succès muet.
+      ratees=$((ratees + 1))
+      cat "$res/$k.txt"
+      [ -s "$res/$k.st" ] || echo "  FAIL mutation n°$k : aucun statut écrit — passage interrompu"
+    fi
+  done
+  rm -rf "$res"
 
   echo
   echo "============================================================"
