@@ -299,9 +299,13 @@ async def demander_au_chat(depot: Any, emetteur: str, *, carte: str, gestes: Seq
 def ou_est(carte: C.Carte, sujet: str) -> dict[str, Any]:
     """Où la carte range `sujet` (lot 5b-2), par la même règle que le contrôle d'exhaustivité (`coeur.couvrir`) :
     une ligne du tableau, un élément de l'inventaire hors des lignes (avec sa décision), ou nulle part."""
+    lignes = {r.cle: r for r in carte.arbre()}
+    # une ligne qui porte exactement ce nom d'abord (« Data Center » est un métier, pas le marché d'un produit)
+    exacte = next((r for r in lignes.values() if coeur.forme(r.nom) == coeur.forme(sujet)), None)
+    if exacte is not None:
+        return {"ou": "ligne", "cle": list(exacte.cle), "nom": exacte.nom, "niveau": exacte.niveau}
     entree = C.EntreeDeListe(source=C.LISTE_DU_DOCUMENT, nom=sujet)
     par = coeur.couvrir(carte.metiers, carte.elements, [entree], coeur.referentiel())[0].couvert_par
-    lignes = {r.cle: r for r in carte.arbre()}
     for k in par:
         if k in lignes:
             return {"ou": "ligne", "cle": list(k), "nom": lignes[k].nom, "niveau": lignes[k].niveau}

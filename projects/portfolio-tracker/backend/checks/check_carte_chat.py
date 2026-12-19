@@ -479,6 +479,12 @@ rech, ou = r if r else ([], {})
 ck(len(rech) == 1 and rech[0]["collecte"] == R.REPONDUE and rech[0]["carte_relevee"] is not None
         and rech[0]["carte_relevee"]["ou"] == "nulle_part", "[H9] une carte relevée après la recherche : l'écran dit "
         "l'état de sa collecte et où la carte range le sujet", f"{rech}")
+# « Hospital Laboratories » est une ligne (sous-marché) ; la règle de couverture seule la rend à son métier Instruments
+# (constaté sur NVDA le 2026-12-19 : « Data Center » rendu comme l'élément « UFM » dont le marché le contient)
+_hl = RG.ou_est(rangee.carte, "Hospital Laboratories") if rangee is not None else {}
+ck(_hl.get("ou") == "ligne" and _hl.get("nom") == "Hospital Laboratories",
+   "[H9] un nom qui est celui d'une ligne : rangé comme cette ligne (pas comme le métier ou le produit qui le couvre)",
+   f"{_hl}")
 ck(ou.get("ou") in ("ligne", "inventaire") and ou.get("nom"),
         "[H9] où la carte range un nom : une ligne ou un élément de l'inventaire, nommé", f"{ou}")
 

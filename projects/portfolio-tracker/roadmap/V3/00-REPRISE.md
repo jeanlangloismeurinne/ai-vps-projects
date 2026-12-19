@@ -81,10 +81,19 @@ appliquée) : « pourquoi ? » par ligne et questions libres, citations vérifi�
 corrections proposées rejouées puis confirmées et qualifiées par vous → journal de 5a. Détail :
 `M6-carte-sources-profit.md` « Lot 5b-1 CONSTRUIT » et `app/modules/carte/ARCHITECTURE.md`. Maquette :
 https://claude.ai/artifact/ARpoPzjUYTHpiiMKBrNden.
-**Prochain pas** : (1) acceptation de 5b-1 à l'écran par l'utilisateur (NVDA : une question « pourquoi » dont les
-citations sont retrouvées, une correction proposée confirmée) — premier usage payant réel du chat ; (2) construire
-**5b-2** (« il manque X » : demande ciblée depuis l'écran lancée par la tâche de fond, carte relevée de nouveau même
-validée, corrections rejouées). Reste aussi : la mesure agrégée sur le portefeuille.
+**Écran (2026-12-19, commit a6130b3)** : le chat était introuvable (deux sections repliées) — la section « Lignes de la
+carte et chat de l'analyste » s'ouvre désormais d'elle-même. **Lot 5b-2 CONSTRUIT et DÉPLOYÉ le 2026-12-19** (« il
+manque X » ; contrat 2.4.0, référentiel 2.7.0, migration 070 `profits_recherches` APPLIQUÉE ; détail :
+`M6-carte-sources-profit.md` « Lot 5b-2 CONSTRUIT ») : le chat propose une recherche ciblée seulement si ni la carte ni
+les pièces ne nomment X ; votre clic la range (refusée si les documents du dossier la nomment déjà : cause de méthode) ;
+la tâche de fond la lance (pas rouvert, même carte validée), la carte est relevée une fois ses documents lus ; « Vos
+recherches ciblées » sous le chat dit où la carte range X. Négatifs : chat 50/50, dossier [X] 7/7 (deux gardes
+déléguées constatées : la clé de relevé, la pause du chef), persist 6/6 + 46/0 ; suite 8327 (seul rouge connu).
+Vérifié en production : refus « déjà rangé » sans écriture (table vide).
+**Prochain pas** : (1) acceptation de 5b par l'utilisateur sur NVDA : une question « pourquoi » aux citations retrouvées,
+une correction proposée confirmée, un « il manque » joué jusqu'au relevé — **le dossier NVDA est arrêté depuis le
+2026-12-12 (pas « carte » en échec répété sous la méthode 1.11.0)** : relancer le pas à l'écran de l'étude avant
+d'attendre une recherche (la relance relève la carte sous 2.7.0, ≈ 0,02 $) ; (2) la mesure agrégée sur le portefeuille.
 
 **Ensuite, lot 5 de M6 (arbitré le 2026-12-13)** : relecture conversationnelle de la carte (glisser-déposer + chat ;
 le chat propose, un geste typé confirmé modifie la carte ; journal des corrections = mesure de l'autonomie) —
@@ -158,7 +167,7 @@ payante avant le module M6 (carte).**
 - **Chapitres instruits de l'ancien enchaînement** (NVDA, RVMD, MSFT, mesurés le 2026-10-16/17) : archive, « 2026-11-21 — sorti de la reprise » ; ils ne sont pas repris (charte 7).
 - **Suite** `bash backend/checks/run_all.sh` (rouge connu : `check_signature_modele_persist`, données de l'ancien enchaînement) : total, date et commit du dernier passage dans `backend/checks/LIGNE_DE_BASE.md` (écrit par le lanceur — seule source du chiffre, ne pas le recopier ici). Négatifs (2026-10-23, après B4f : explorateur 5/5, architecte 51/51, modèle 71/71, architecture 6/6, périmètre 32/32, ventilation 19/19 — les négatifs se lancent DEPUIS `backend/`).
 - **Production** : rebuild de sécurité du 31/10 (`46a663f`) — embarque B4d, #143, B4f, B4g et le maillon 1 (vérifié fichier par fichier le 2026-11-16) ; M1 pas encore déployé. Migration 062 appliquée. Détail des déploiements et porte de l'architecte NVDA : archive, « 2026-11-13 — sortis de la reprise ».
-- **Migration 063 APPLIQUÉE le 2026-11-16** (fiches des émetteurs, journal des sources avec évaluations et mises en suspens, état des dossiers) ; **064** (`recueil_*`) et **065** (`connaissance_*`, `etude_*`) APPLIQUÉES le 2026-11-22 ; prochaine : 070 (069 = dépense du chat de M6, `profits_chat`, appliquée le 2026-12-19 ; 068 = carte de M6, `profits_*`, appliquée le 2026-12-12 ; 067 = filtres de M5, appliquée le 2026-12-11 ; 066 = classement des comptes, appliquée le 2026-12-05 ; 062 = PV de l'architecture, appliquée le 2026-10-22 ; 061 = registres du classeur : architectures, fourchettes, scénarios, déplacements ; 060 = geste `retablir` au PV ; 059 = classement décidé par le comité ; 058 = geste `reinitialiser` au PV ; 056/057 = prompt search-worker v5/v6). Catalogue d'événements **1.7.0** ; notes flash 1.7.0 : RVMD #730-#739,
+- **Migration 063 APPLIQUÉE le 2026-11-16** (fiches des émetteurs, journal des sources avec évaluations et mises en suspens, état des dossiers) ; **064** (`recueil_*`) et **065** (`connaissance_*`, `etude_*`) APPLIQUÉES le 2026-11-22 ; prochaine : 071 (070 = recherches ciblées du chat de M6, `profits_recherches`, appliquée le 2026-12-19 ; 069 = dépense du chat de M6, `profits_chat`, appliquée le 2026-12-19 ; 068 = carte de M6, `profits_*`, appliquée le 2026-12-12 ; 067 = filtres de M5, appliquée le 2026-12-11 ; 066 = classement des comptes, appliquée le 2026-12-05 ; 062 = PV de l'architecture, appliquée le 2026-10-22 ; 061 = registres du classeur : architectures, fourchettes, scénarios, déplacements ; 060 = geste `retablir` au PV ; 059 = classement décidé par le comité ; 058 = geste `reinitialiser` au PV ; 056/057 = prompt search-worker v5/v6). Catalogue d'événements **1.7.0** ; notes flash 1.7.0 : RVMD #730-#739,
   NVDA #740-#745, MSFT #746-#750.
 - **Réglage `v2_auto_enabled` = FALSE** (le matin ne fait que recenser). Crédit DeepInfra : vérifier par
   un appel minimal avant toute grosse dépense.

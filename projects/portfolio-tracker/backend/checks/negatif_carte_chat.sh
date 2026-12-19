@@ -109,6 +109,8 @@ mutations=(
 "$RG¦        apres = next((r for r in rangs if r.rang > int(x[\"rang_carte\"])), None)¦        apres = next((r for r in rangs if r.empreinte != x[\"carte\"]), None)¦[H9] une carte relevée après la recherche"
 # [H9] l'écran ne reçoit plus les recherches.
 "$RG¦        \"recherches\": await recherches_a_l_ecran(depot, emetteur, vue_recueil=vue_recueil),   # lot 5b-2¦        \"recherches\": [],¦[H9] une carte relevée après la recherche"
+# [H9] la ligne exacte n'est plus cherchée d'abord.
+"$RG¦    if exacte is not None:¦    if False:¦[H9] un nom qui est celui d'une ligne"
 )
 
 source "$(dirname "$0")/_negatif.sh"
