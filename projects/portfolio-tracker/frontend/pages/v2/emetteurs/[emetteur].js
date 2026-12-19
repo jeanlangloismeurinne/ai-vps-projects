@@ -340,7 +340,7 @@ export default function FicheEmetteur() {
           <Repli titre="Étude (dossier)"><EtudeEmetteur emetteur={emetteur} /></Repli>
           <Repli titre="Comptes"><ComptesEmetteur emetteur={emetteur} /></Repli>
           <Repli titre="Filtres"><FiltresEmetteur emetteur={emetteur} /></Repli>
-          <Repli titre="Carte des sources de profit"><CarteEmetteur emetteur={emetteur} /></Repli>
+          <Repli titre="Carte des sources de profit" resume="lignes, corrections, chat de l’analyste"><CarteEmetteur emetteur={emetteur} /></Repli>
           {/* key : le formulaire repart des valeurs de la révision en vigueur après chaque correction */}
           <Repli titre="Corriger la fiche"><Corriger key={vue.fiche.revision} f={vue.fiche} emetteur={emetteur} onFait={setVue} /></Repli>
           <Repli titre="Sources admises" resume={`${vue.fiche.sources.length}`}><SourcesAdmises sources={vue.fiche.sources} /></Repli>

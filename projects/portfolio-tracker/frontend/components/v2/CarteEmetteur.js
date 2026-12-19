@@ -495,7 +495,7 @@ export default function CarteEmetteur({ emetteur }) {
               </div>
             )}
             {(c.arbre || []).length > 0 && (
-              <Repli niveau={2} titre={`Lignes de la carte (${(c.retenue ? c.retenue.arbre : c.arbre).length})`}
+              <Repli niveau={2} ouvert titre={`Lignes de la carte et chat de l’analyste (${(c.retenue ? c.retenue.arbre : c.arbre).length} lignes)`}
                 resume={journal.length ? `${journal.length} correction(s) de votre part` : 'telles que relevées'}>
                 <div className="flex flex-wrap items-start gap-4">
                   <div className="min-w-0" style={{ flex: '999 1 420px' }}>
