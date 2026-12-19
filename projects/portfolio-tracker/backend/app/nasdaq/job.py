@@ -235,4 +235,9 @@ async def _run(log: _Log, today: date) -> dict:
         await europe.refresh_eu()  # comptes ESEF en cache : seuls les cours et le consensus sont relus chaque jour
     except Exception:  # noqa: BLE001 — le CAC 40 ne doit jamais faire échouer le calcul du jour
         logging.getLogger("nasdaq").exception("europe.refresh_eu a échoué")
+    try:
+        from app.nasdaq import alertes
+        await alertes.run()  # après les deux marchés : la liste suivie mêle Nasdaq et CAC 40
+    except Exception:  # noqa: BLE001 — une alerte manquée ne doit jamais faire échouer le calcul du jour
+        logging.getLogger("nasdaq").exception("alertes.run a échoué")
     return {"status": "ok", "run_date": str(ref_date), "shown": len(rows), "alerts": n_alert}

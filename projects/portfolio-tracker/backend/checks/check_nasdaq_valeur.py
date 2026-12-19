@@ -402,6 +402,99 @@ check("le résumé porte lows, identique à lows_trend", (sL.get("lows") or {}).
 check("seuils de la droite des creux exposés = constantes du calcul (± 8 %, 1,10 / 0,97)",
       V.thresholds().get("lows_tol") == 0.08 and V.thresholds().get("lows_fast") == 1.10 and V.thresholds().get("lows_slow") == 0.97)
 
+# ── recul récent (phase 3, 2026-12-19) : bénéfice 12 mois réel < 0,9 × son plus haut des 12 derniers mois ──
+mR = [f"2020-{k:02d}" if k <= 12 else f"2021-{k - 12:02d}" for k in range(1, 25)] + [f"2022-{k:02d}" for k in range(1, 13)]
+def rd(e, cpi=None):
+    return safe(V.recent_drop, e, cpi or [100.0] * len(e), mR[:len(e)]) or {"on": None, "drop": None, "since": None, "why": ""}
+r1 = rd([1.0] * 20 + [0.89] * 4)
+check("recul : 0,89 × le plus haut des 12 mois → en recul, −11 %, épisode depuis le 1er mois bas",
+      r1["on"] is True and abs((r1["drop"] or 0) + 0.11) < 1e-9 and r1["since"] == mR[20] and r1.get("peak") == mR[12])
+r2 = rd([1.0] * 20 + [0.9] * 4)
+check("recul : exactement 0,9 × le plus haut → pas en recul (borne exclue)", r2["on"] is False and r2["since"] is None)
+r3 = rd([1.0] * 24, [100.0 * 1.01 ** k for k in range(24)])
+check("recul : bénéfice nominal plat, inflation 1 %/mois → recul réel (−10,4 %)",
+      r3["on"] is True and abs((r3["drop"] or 0) - (1 / 1.01 ** 11 - 1)) < 1e-9)
+r4 = rd([1.0] * 20 + [0.8] * 2 + [1.0] * 2 + [0.8] * 3)
+check("recul : l'épisode en cours commence après le dernier mois sain", r4["on"] is True and r4["since"] == mR[24])
+r5 = rd([1.0] * 11)
+check("recul : moins de 12 mois → refusé, et dit", r5["on"] is False and "moins d'un an" in (r5["why"] or ""))
+r6 = rd([1.0] * 5 + [None] + [1.0] * 10 + [0.5])
+check("recul : un mois inconnu dans la fenêtre → refusé", r6["on"] is False and "moins d'un an" in (r6["why"] or ""))
+r7 = rd([1.0] * 20 + [-0.5] * 2)
+check("recul : passé en perte → en recul, loss, pas de pourcentage", r7["on"] is True and r7.get("loss") is True and r7["drop"] is None)
+r8 = rd([-1.0] * 20)
+check("recul : perte toute l'année → pas de recul, et dit", r8["on"] is False and "négatif" in (r8["why"] or ""))
+sR = safe(V.summary, {"ticker": "X", "m": mR, "p": [10.0] * 36, "tr": [10.0] * 36, "e": [1.0] * 30 + [0.8] * 6,
+                      "cpi": [100.0] * 36, "sp": [1000.0] * 36}, None) or {}
+check("le résumé porte recent, identique à recent_drop", (sR.get("recent") or {}).get("since") == mR[30]
+      and (sR.get("recent") or {}).get("on") is True)
+check("seuils du recul récent exposés = constantes du calcul (0,9 sur 12 mois)",
+      V.thresholds().get("recent_below") == 0.9 and V.thresholds().get("recent_months") == 12)
+
+# ── alertes (phase 3) : Slack pour la liste suivie, une alerte par épisode, un message raté ne compte pas ──
+import asyncio  # noqa: E402
+from app.nasdaq import alertes as A  # noqa: E402
+on_, off_ = {"on": True, "drop": -0.19, "loss": False, "peak": "2026-03"}, {"on": False}
+send, close = A.decide({"A": on_, "B": on_, "C": off_, "D": off_}, {"B", "D", "E"})
+check("alerte : seul un titre en recul sans alerte ouverte est prévenu", send == ["A"])
+check("alerte : retour au sain → fermée ; titre sans données ce jour → reste ouverte", close == ["D"])
+msg = A.message("NVDA", "Nvidia", on_)
+check("message : nom, recul en %, plus haut, « relire la thèse », lien vers la fiche",
+      "Nvidia (NVDA)" in msg and "19 %" in msg and "2026-03" in msg and "relire la thèse" in msg and "?t=NVDA" in msg)
+check("message : passé en perte dit en mots", "passé en perte" in A.message("X", None, {"on": True, "loss": True, "drop": None}))
+
+
+class _Conn:
+    def __init__(self, db): self.db = db
+    async def fetch(self, sql, *a):
+        if "nasdaq_watchlist" in sql:
+            return [{"ticker": t} for t in self.db["watch"]]
+        return [{"ticker": t} for t in sorted(self.db["open"])]
+    async def execute(self, sql, *a):
+        if sql.lstrip().startswith("INSERT"):
+            self.db["open"].add(a[0])
+        elif sql.lstrip().startswith("UPDATE"):
+            self.db["open"] -= set(a[1])
+
+
+class _Sess:
+    def __init__(self, db): self.db = db
+    async def __aenter__(self): return _Conn(self.db)
+    async def __aexit__(self, *x): return False
+
+
+def _run_alerts(db, ok=True):
+    sent_msgs = []
+    async def post(text):
+        sent_msgs.append(text)
+        return ok
+    pay = lambda e: {"m": mR, "p": [10.0] * 36, "e": e, "name": "Nom"}  # noqa: E731
+    series = {"DOWN": pay([1.0] * 30 + [0.8] * 6), "FLAT": pay([1.0] * 36), "BACK": pay([1.0] * 36)}
+    async def load(tickers=None):
+        return {"nasdaq": {"m": mR}}, {t: series[t] for t in tickers if t in series}, {}, {}
+    def assemble(t, payload, macro):
+        return {"ticker": t, "m": payload["m"], "p": payload["p"], "e": payload["e"], "cpi": [100.0] * 36}
+    saved = (A.get_db_session, A.valeur.load, A.valeur.assemble)
+    A.get_db_session, A.valeur.load, A.valeur.assemble = (lambda: _Sess(db)), load, assemble
+    try:
+        return asyncio.run(A.run(post)), sent_msgs
+    except Exception as ex:  # noqa: BLE001
+        ko.append(f"alertes.run lève {type(ex).__name__}: {ex}")
+        return {"sent": [], "closed": []}, sent_msgs
+    finally:
+        A.get_db_session, A.valeur.load, A.valeur.assemble = saved
+
+
+db = {"watch": ["DOWN", "FLAT", "BACK"], "open": {"BACK"}}
+res, msgs = _run_alerts(db)
+check("alertes.run : le titre suivi en recul est prévenu une fois, l'alerte du titre revenu au sain est fermée",
+      res["sent"] == ["DOWN"] and len(msgs) == 1 and res["closed"] == ["BACK"] and db["open"] == {"DOWN"})
+res2, msgs2 = _run_alerts(db)
+check("alertes.run : le lendemain, même épisode → aucun nouveau message", res2["sent"] == [] and msgs2 == [])
+db3 = {"watch": ["DOWN"], "open": set()}
+res3, msgs3 = _run_alerts(db3, ok=False)
+check("alertes.run : Slack en échec → aucune alerte ouverte, le message repartira", len(msgs3) == 1 and db3["open"] == set())
+
 # ── contrôle croisé : un bénéfice désavoué par Yahoo ne s'affiche pas ──
 check("contrôle croisé en défaut : analyse masquée", V.usable({"m": [], "check": {"ok": False}}) is False)
 check("contrôle croisé réussi ou absent : analyse affichée",

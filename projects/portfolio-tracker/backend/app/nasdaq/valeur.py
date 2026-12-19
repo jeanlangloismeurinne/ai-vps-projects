@@ -258,6 +258,44 @@ def cycle_position(e: list, cpi: list, industry: str | None = None) -> dict:
     return {**base, "x": x, "avg": avg, "zone": zone, "why": None}
 
 
+RECENT_BELOW = 0.9   # bénéfice 12 mois réel < 90 % de son plus haut des 12 derniers mois : recul récent (alerte, phase 3)
+RECENT_WINDOW = 12   # mois lus, le mois courant compris
+
+
+def _recent_on(r: list, i: int) -> tuple[bool | None, int | None]:
+    """(recul au mois i ?, indice du plus haut de la fenêtre) ; None si moins de RECENT_WINDOW mois connus ou plus haut ≤ 0."""
+    j0 = i - RECENT_WINDOW + 1
+    if j0 < 0 or any(r[j] is None for j in range(j0, i + 1)):
+        return None, None
+    top = max(range(j0, i + 1), key=lambda j: r[j])
+    if r[top] <= 0:
+        return None, top
+    return r[i] < RECENT_BELOW * r[top], top
+
+
+def recent_drop(e: list, cpi: list, months: list | None = None) -> dict:
+    """Recul récent des bénéfices (phase 3, arbitré le 2026-12-19) : bénéfice des 12 derniers mois, inflation retirée,
+    sous RECENT_BELOW × son plus haut des RECENT_WINDOW derniers mois. Déclenche l'alerte « relire la thèse » (Slack pour
+    la liste suivie, badge partout) ; ne touche ni le plancher ni « bénéfices en recul » de ① (moyenne 3 ans, plus lente).
+    Mesure du 2026-12-19 (78 titres, 2012-2026) : arrive au recul médian de −19 % (−35 % pour l'état de ①), épisodes de
+    2 mois ou moins 7 % (24 %), cours ensuite neutre (−1 % à 12 mois contre la médiane du mois) : pas un signal de vente.
+    `since` = premier mois de l'épisode en cours (mois consécutifs en recul) ; `peak` = mois du plus haut de la fenêtre ;
+    `loss` = bénéfice 12 mois ≤ 0 aujourd'hui (alors `drop` est None)."""
+    n = len(e) - 1
+    r = [e[i] / cpi[i] if e[i] is not None and cpi[i] else None for i in range(n + 1)]
+    on, top = _recent_on(r, n) if n >= 0 else (None, None)
+    if on is None:
+        why = "moins d'un an de bénéfices" if top is None else "bénéfice négatif sur toute l'année"
+        return {"on": False, "drop": None, "loss": False, "peak": None, "since": None, "why": why}
+    i = n
+    while on and i > 0 and _recent_on(r, i - 1)[0]:
+        i -= 1
+    m = months or [None] * (n + 1)
+    loss = r[n] <= 0  # passé en perte : le pourcentage (< −100 %) ne veut plus rien dire, l'écran dit « passé en perte »
+    return {"on": on, "drop": None if loss else r[n] / r[top] - 1, "loss": loss, "peak": m[top],
+            "since": m[i] if on else None, "why": None}
+
+
 # Scénario de repli (arbitré le 2026-12-12) : un plancher qui suit la dynamique du cycle, appris des retournements
 # passés du titre. Mesure du même jour (78 titres, toutes branches, hors échantillon) : percé dans les 3 ans 17 % des mois.
 BUST_MIN_DROP = 0.15   # recul du bénéfice 12 mois (inflation retirée) sous son pic compté comme un retournement
@@ -382,7 +420,8 @@ def thresholds() -> dict:
             "growth_min_years": GROWTH_MIN_MONTHS // 12, "growth_alert": GROWTH_ALERT,
             "bust_min_drop": BUST_MIN_DROP, "bust_lag": BUST_LAG,
             "lows_window_years": LOWS_WINDOW // 12, "lows_min_years": LOWS_MIN // 12, "lows_tol": LOWS_TOL,
-            "lows_fast": LOWS_FAST, "lows_slow": LOWS_SLOW}
+            "lows_fast": LOWS_FAST, "lows_slow": LOWS_SLOW,
+            "recent_below": RECENT_BELOW, "recent_months": RECENT_WINDOW}
 
 
 def floor_series(e: list, p: list, cpi: list) -> dict:
@@ -487,6 +526,7 @@ def summary(d: dict, fwd: dict | None, market: str = "nasdaq") -> dict:
          "growth": growth_gap(d["e"], d["p"], d["cpi"], d["m"]),
          "bust": bust_floor(d["e"], d["p"], d["cpi"], d["m"], d.get("industry")),
          "lows": lows_trend(d["p"], d["m"], d["e"]),
+         "recent": recent_drop(d["e"], d["cpi"], d["m"]),
          "eps_ttm": d["e"][n], "pe_ttm": d["p"][n] / d["e"][n] if d["e"][n] and d["e"][n] > 0 else None,
          "check": d.get("check"),
          "periods": {k: decompose(d, k) if k in mk["periods"] else {"ok": False, "reason": mk["no_history"]} for k in PERIODS}}

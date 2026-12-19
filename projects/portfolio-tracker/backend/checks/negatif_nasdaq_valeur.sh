@@ -3,13 +3,14 @@
 #
 #   bash checks/negatif_nasdaq_valeur.sh
 #
-# SATISFIABILITÉ mesurée avant toute mutation : 106 ok / 0 FAIL (2026-12-13, droite des creux).
+# SATISFIABILITÉ mesurée avant toute mutation : 123 ok / 0 FAIL (2026-12-19, recul récent et alertes, phase 3).
 # ⚠️ LA MUTATION QUI COMPTE est la n°1 : elle remet le défaut du premier essai (divisions d'actions
 # ajustées APRÈS l'addition des quatre trimestres), qui allumait « plancher caduc » chez Apple et Nvidia.
 set -u
 cd "$(dirname "$0")/.." || exit 1
 
 VA="app/nasdaq/valeur.py"
+AL="app/nasdaq/alertes.py"
 CHECK="checks/check_nasdaq_valeur.py"
 NET=none
 
@@ -102,6 +103,20 @@ mutations=(
   "$VA¦    elif a0 <= 0 or a1 <= 0:¦    elif a0 <= -1e9:¦creux : bénéfices négatifs : pas de comparaison"
   "$VA¦\"lows\": lows_trend(¦\"lows_off\": lows_trend(¦le résumé porte lows"
   "$VA¦\"lows_tol\": LOWS_TOL,¦\"lows_tol\": 0.1,¦seuils de la droite des creux exposés"
+  "$VA¦RECENT_BELOW = 0.9 ¦RECENT_BELOW = 0.95 ¦recul : exactement 0,9 × le plus haut → pas en recul (borne exclue)"
+  "$VA¦    return r[i] < RECENT_BELOW * r[top], top¦    return r[i] <= RECENT_BELOW * r[top], top¦recul : exactement 0,9 × le plus haut → pas en recul (borne exclue)"
+  "$VA¦    r = [e[i] / cpi[i] if e[i] is not None and cpi[i] else None for i in range(n + 1)]¦    r = [e[i] if e[i] is not None and cpi[i] else None for i in range(n + 1)]¦recul : bénéfice nominal plat, inflation 1 %/mois → recul réel (−10,4 %)"
+  "$VA¦    while on and i > 0 and _recent_on(r, i - 1)[0]:¦    while False:¦recul : 0,89 × le plus haut des 12 mois → en recul, −11 %, épisode depuis le 1er mois bas"
+  "$VA¦    if j0 < 0 or any(r[j] is None for j in range(j0, i + 1)):¦    if j0 < 0:¦recul : un mois inconnu dans la fenêtre → refusé"
+  "$VA¦    loss = r[n] <= 0 ¦    loss = False ¦recul : passé en perte → en recul, loss, pas de pourcentage"
+  "$VA¦    if r[top] <= 0:¦    if False:¦recul : perte toute l'année → pas de recul, et dit"
+  "$VA¦\"recent\": recent_drop(¦\"recent_off\": recent_drop(¦le résumé porte recent, identique à recent_drop"
+  "$VA¦\"recent_below\": RECENT_BELOW,¦\"recent_below\": 0.8,¦seuils du recul récent exposés = constantes du calcul (0,9 sur 12 mois)"
+  "$AL¦if r.get(\"on\") and t not in open_)¦if r.get(\"on\"))¦alerte : seul un titre en recul sans alerte ouverte est prévenu"
+  "$AL¦if t in states and not states[t].get(\"on\"))¦if not states.get(t, {}).get(\"on\"))¦alerte : retour au sain → fermée ; titre sans données ce jour → reste ouverte"
+  "$AL¦        if await post(message(t, names.get(t), r)):¦        if await post(message(t, names.get(t), r)) or True:¦alertes.run : Slack en échec → aucune alerte ouverte, le message repartira"
+  "$AL¦abs(r['drop']) * 100:.0f¦abs(r['drop']):.0f¦message : nom, recul en %, plus haut, « relire la thèse », lien vers la fiche"
+  "$AL¦            sent.append(t)¦            pass¦alertes.run : le titre suivi en recul est prévenu une fois, l'alerte du titre revenu au sain est fermée"
 )
 
 source "$(dirname "$0")/_negatif.sh"

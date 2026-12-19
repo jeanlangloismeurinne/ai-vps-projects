@@ -287,6 +287,21 @@ export function earnings(v) {
   return { tone: 'ok', branch: 'solide', short: 'bénéfices solides', text: 'Oui. Les bénéfices (moyenne des 3 dernières années, inflation retirée) restent à moins de 10 % de leur meilleur niveau des 10 dernières années.' }
 }
 
+// Recul récent (phase 3, `valeur.recent_drop`) : le signal qui déclenche l'alerte « relire la thèse » (Slack pour la
+// liste suivie). Plus rapide que « bénéfices en recul » ci-dessus (moyenne 3 ans) : mesuré le 2026-12-19, il arrive au
+// recul médian de −19 % au lieu de −35 %. Ce n'est pas un signal de vente : le cours ensuite ne fait ni mieux ni pire.
+export function recent(v) {
+  const r = v?.recent
+  if (!r || !r.on) return null
+  const pct = r.loss ? 'passé en perte' : `−${fr(100 * Math.abs(r.drop), 0)} %`
+  const since = r.since ? ` depuis ${monthFr(r.since)}` : ''
+  const how = r.loss ? 'est passé en perte' : `a reculé de ${fr(100 * Math.abs(r.drop), 0)} %`
+  return {
+    tone: 'bad', short: `recul récent (${pct})`,
+    text: `Alerte : le bénéfice des 12 derniers mois (inflation retirée) ${how} depuis son plus haut de ${monthFr(r.peak)}, en recul${since}. Relisez la thèse : la raison de garder ce titre tient-elle encore ? Ce n'est pas un signal de vente : mesuré sur 78 titres (2012-2026), le cours ne fait ensuite ni mieux ni moins bien que les autres.`,
+  }
+}
+
 // Position dans le cycle : éclaire ①, ne change aucun chiffre. Mesure du 2026-12-12 (61 titres, 2019-2026) :
 // entre les deux seuils rien ne départage ; au creux le bénéfice rebondit mais le cours l'a déjà anticipé ;
 // au pic, seule la branche (cyclique ou non) dit si le bénéfice tiendra.
@@ -479,6 +494,7 @@ export function Reasoning({ d, e, cy, pd }) {
           <Box tone="bad" active={e.branch === 'recul'} title="Bénéfices en recul">Moins de {fr(100 * T.degraded_below, 0)} % du meilleur niveau des {T.own_years} ans. Seule situation qui invite à revoir la thèse ; le plancher n'est plus fiable.</Box>
           <Box tone="ok" active={e.branch === 'solide'} title="Bénéfices solides">À {fr(100 * T.degraded_below, 0)} % ou plus du meilleur niveau. On passe au prix.</Box>
         </div>
+        <div className="text-xs text-gray-500"><b className="text-red-300">Alerte « recul récent »</b> : bénéfice des 12 derniers mois (inflation retirée) sous {fr(100 * (T.recent_below ?? 0.9), 0)} % de son plus haut des {T.recent_months ?? 12} derniers mois. Plus rapide que la moyenne 3 ans ci-dessus, il déclenche « relire la thèse » (message Slack pour les titres de Ma liste). Ni signal de vente ni changement de plancher.</div>
         <div className="text-xs text-gray-500">Repère complémentaire : <b className="text-gray-300">position dans le cycle</b> = bénéfice des 12 derniers mois ÷ moyenne des 10 derniers exercices (inflation retirée). Il dit quel PER croire, pas quand acheter.</div>
         <div className="grid gap-2 sm:grid-cols-2 lg:grid-cols-4">
           <Box tone="na" active={cy.branch === 'creux'} title={`Creux : moins de ${low}`}>PER des 12 mois trompeur (paraît cher). Le bénéfice a rebondi (×2,7 en 3 ans, 14 titres) mais le cours l'avait anticipé : pas un signal d'achat.</Box>
@@ -533,8 +549,8 @@ export default function ValeurPanel({ ticker, name }) {
   const sym = L.symbol
   const eu = d.market === 'cac40'
   const nm = name || d.name || ticker
-  const e = earnings(d), cy = cycle(d), pd = paid(d, sym), bs = bust(d, sym)
-  const stepTwoTone = e.tone === 'ok' && cy.tone === 'warn' ? 'warn' : e.tone
+  const e = earnings(d), cy = cycle(d), pd = paid(d, sym), bs = bust(d, sym), rc = recent(d)
+  const stepTwoTone = rc ? 'bad' : e.tone === 'ok' && cy.tone === 'warn' ? 'warn' : e.tone
 
   return (
     <div className="space-y-5">
@@ -545,6 +561,7 @@ export default function ValeurPanel({ ticker, name }) {
 
       <div className="space-y-4">
         <Step n="①" title="Les bénéfices tiennent-ils ?" tone={stepTwoTone}>
+          {rc && <p className="rounded-md border border-red-900 bg-red-950/40 px-2.5 py-1.5 text-red-300">{rc.text}</p>}
           <p className={TONE[e.tone]}>{e.text}</p>
           <p className={cy.tone === 'warn' ? TONE.warn : 'text-gray-400'}>{cy.text}</p>
         </Step>

@@ -3,7 +3,7 @@ import { useCallback, useEffect, useMemo, useState } from 'react'
 import { fmtCap } from '../../components/nasdaq/BubbleChart'
 import SlidePanes, { useSelectedTicker } from '../../components/nasdaq/SlidePanes'
 import TickerSheet from '../../components/nasdaq/TickerSheet'
-import { Ruler, TONE, cycle, earnings, paid } from '../../components/nasdaq/ValeurPanel'
+import { Ruler, TONE, cycle, earnings, paid, recent } from '../../components/nasdaq/ValeurPanel'
 
 const API = process.env.NEXT_PUBLIC_API_URL || 'http://localhost:8050'
 const MARKET = { nasdaq: 'Nasdaq', cac40: 'CAC 40' }
@@ -15,7 +15,7 @@ const money = (x, sym) => x == null ? '—' : `${x.toLocaleString('fr-FR', { min
 function Card({ t, v, row, onOpen, onRemove }) {
   const mk = v?.market || (row ? 'nasdaq' : null)
   const sym = SYM[mk] || '$'
-  const e = earnings(v), pd = paid(v, sym), cy = cycle(v)
+  const e = earnings(v), pd = paid(v, sym), cy = cycle(v), rc = recent(v)
   return (
     <div className="min-w-0 rounded-xl border border-gray-800 bg-gray-900/50 p-3 hover:border-sky-800 cursor-pointer" onClick={() => onOpen(t)}>
       <div className="flex items-start gap-2">
@@ -28,6 +28,7 @@ function Card({ t, v, row, onOpen, onRemove }) {
       </div>
       {v?.price != null ? (
         <>
+          {rc && <div className="mt-1 inline-block rounded bg-red-950/60 border border-red-900 px-1.5 py-0.5 text-xs text-red-300" title="Relire la thèse (alerte Slack envoyée)">⚠ {rc.short} · relire la thèse</div>}
           <Ruler v={v} sym={sym} compact />
           <div className="mt-2 flex flex-wrap items-baseline gap-x-2 gap-y-0.5 text-xs">
             <span className={`text-base font-bold ${TONE[pd.tone]}`}>{pd.short}</span>
