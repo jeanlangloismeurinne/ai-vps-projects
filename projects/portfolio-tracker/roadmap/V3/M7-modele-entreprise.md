@@ -1,6 +1,6 @@
 ---
 id: m7-modele-entreprise
-status: OUVERT le 2026-12-19 — tri, mesure gratuite et acceptation écrits AVANT la construction ; questions §4 posées
+status: OUVERT le 2026-12-19 — tri, mesure gratuite et acceptation écrits AVANT la construction ; questions §4 tranchées le même jour (1, 3, 4 validées ; 2 corrigée : méthode ligne à ligne, changée par M8 faute de données, trois valeurs)
 created: 2026-12-19
 project: portfolio-tracker
 role: >
@@ -132,7 +132,33 @@ jamais comblé au jugé).
      publiée** ; la R&D d'un programme en développement en case propre.
    - (b) une marge par ligne partout (beaucoup de cases vides, presque toutes au jugé).
 
-### Réponses de l'utilisateur (2026-12-19) et propositions en retour — À CONFIRMER
+### Arbitrages du 2026-12-19 — propositions 1, 3 et 4 VALIDÉES ; 2 CORRIGÉE par l'utilisateur
+
+**Les moteurs se décident ligne à ligne (correction de l'utilisateur, remplace la proposition 2).** *Comme un vrai
+fonds* : l'analyste part d'une méthode type (le kit, ou le gabarit générique) ; s'il ne trouve pas les données
+qu'elle demande, **il n'invente pas** : il change de méthode pour la ligne, la plus juste possible avec ce qu'on
+trouve (publications de la société, données de marché sur internet), et **chiffre sa sensibilité (bas, central,
+haut)**. Conséquences :
+- **M7** donne à chaque ligne une **méthode de départ** (kit ou gabarit générique selon le statut) : une méthode =
+  ses moteurs et la formule qui les combine. La méthode est **propre à la ligne**, versionnée, avec son historique.
+- **M8** cherche les données de la méthode ; quand une donnée reste introuvable (recherches faites, nommées), il
+  **propose une autre méthode pour cette ligne** : geste typé « changer de méthode », motivé par ce qui manque,
+  chaque ingrédient avec sa pièce. Vous confirmez (règle simple ; l'autonomie viendra quand le taux d'erreur sera
+  mesuré, comme pour la carte).
+- **Toute hypothèse porte trois valeurs** (bas, central, haut) ; l'écart dit l'incertitude de la méthode (méthodes de
+  fourchette du catalogue d'octobre : fourchette publiée, dispersion observée, classe de référence, récit chiffré).
+  Le calcul des scénarios est M10.
+- Ce que l'on rouvre en connaissance de cause : la « capacité 5, barreau 4 » (l'agent propose une méthode
+  d'approximation) avait été fermée en septembre parce que l'ancien système **ne retrouvait pas** les ingrédients
+  qu'il avait pourtant en base (« défaut de rangement »), avec cette condition de réouverture : « seulement si, le
+  rangement fait, une approximation reste bloquée faute de méthode ». Le rangement est fait (M3) et M8 a sa recherche
+  propre : la condition est remplie. Rouvert par l'utilisateur le 2026-12-19.
+
+Acceptation ajustée : **H7** devient « la méthode de départ d'une ligne vient du kit ou du gabarit générique selon son
+statut ; une méthode est un objet de la ligne, qu'un geste typé change avec motif, l'ancienne restant lisible » ;
+**H6** ajoute « toute case d'hypothèse a trois valeurs, ou est vide ».
+
+### Réponses de l'utilisateur (2026-12-19) et propositions en retour
 
 1. **Colonnes** (utilisateur) : le dernier exercice déclaré, puis **chaque trimestre publié depuis**, puis la
    projection. *Proposé* : chaque colonne publiée est raccordée à son propre total (H3 par colonne). **Changement de

@@ -91,7 +91,7 @@ recherches ciblées » sous le chat dit où la carte range X. Négatifs : chat 5
 déléguées constatées : la clé de relevé, la pause du chef), persist 6/6 + 46/0 ; suite 8327 (seul rouge connu).
 Vérifié en production : refus « déjà rangé » sans écriture (table vide).
 **Orientation du 2026-12-19** : le chat de M6 est un prototype du futur pilotage de tout l'outil en langage naturel (construit à la fin, après M11) — **ne pas le déboguer à fond** ; en revanche chaque module expose dès maintenant ses actions en gestes typés avec aperçu (`ARCHITECTURE-CIBLE.md` § « Cible transverse »).
-**M7 « Modèle de l'entreprise » OUVERT le 2026-12-19** (`roadmap/V3/M7-modele-entreprise.md`) : tri, mesure gratuite, acceptation H1-H13 ; **4 questions posées (§4) — attendre les réponses avant le lot 1**. L'utilisateur relit RVMD en parallèle (acceptation 5a avec correction).
+**M7 « Modèle de l'entreprise » OUVERT le 2026-12-19** (`roadmap/V3/M7-modele-entreprise.md`) : tri, mesure gratuite, acceptation H1-H13 ; **questions tranchées le 2026-12-19** (colonnes exercice + trimestres avec pont de découpage ; méthode ligne à ligne, changée par M8 faute de données, trois valeurs bas/central/haut ; dix ans en deux étages ; coûts société + axes de suivi des coûts) — prochain : lot 1 (contrat et cœur, sans dépense). L'utilisateur relit RVMD en parallèle (acceptation 5a avec correction).
 **Prochain pas** : (1) acceptation LÉGÈRE de 5b par l'utilisateur sur NVDA, quand il le souhaite (non bloquante) : une question « pourquoi » aux citations retrouvées,
 une correction proposée confirmée, un « il manque » joué jusqu'au relevé — **le dossier NVDA est arrêté depuis le
 2026-12-12 (pas « carte » en échec répété sous la méthode 1.11.0)** : relancer le pas à l'écran de l'étude avant
@@ -203,7 +203,7 @@ au 2026-10-18 : archive, section « 2026-10-19 — sortis de la reprise (arbitra
 
 Grille MVDD / `SYNTHESIS_TARGETS` supprimés · hybridation RRF interdite · tout levier du modèle sur
 l'exigence (plancher, nature, champs requis) · dégrader le tier d'une source selon l'émetteur ·
-« capacité 5 barreau 4 » (l'agent propose une méthode d'approximation).
+« capacité 5 barreau 4 » (l'agent propose une méthode d'approximation) — **ROUVERT par l'utilisateur le 2026-12-19 pour M7/M8** (condition de réouverture remplie : rangement fait), voir `M7-modele-entreprise.md`.
 
 ## À lire selon le besoin
 
