@@ -90,7 +90,8 @@ la tâche de fond la lance (pas rouvert, même carte validée), la carte est rel
 recherches ciblées » sous le chat dit où la carte range X. Négatifs : chat 50/50, dossier [X] 7/7 (deux gardes
 déléguées constatées : la clé de relevé, la pause du chef), persist 6/6 + 46/0 ; suite 8327 (seul rouge connu).
 Vérifié en production : refus « déjà rangé » sans écriture (table vide).
-**Prochain pas** : (1) acceptation de 5b par l'utilisateur sur NVDA : une question « pourquoi » aux citations retrouvées,
+**Orientation du 2026-12-19** : le chat de M6 est un prototype du futur pilotage de tout l'outil en langage naturel (construit à la fin, après M11) — **ne pas le déboguer à fond** ; en revanche chaque module expose dès maintenant ses actions en gestes typés avec aperçu (`ARCHITECTURE-CIBLE.md` § « Cible transverse »).
+**Prochain pas** : (1) acceptation LÉGÈRE de 5b par l'utilisateur sur NVDA, quand il le souhaite (non bloquante) : une question « pourquoi » aux citations retrouvées,
 une correction proposée confirmée, un « il manque » joué jusqu'au relevé — **le dossier NVDA est arrêté depuis le
 2026-12-12 (pas « carte » en échec répété sous la méthode 1.11.0)** : relancer le pas à l'écran de l'étude avant
 d'attendre une recherche (la relance relève la carte sous 2.7.0, ≈ 0,02 $) ; (2) la mesure agrégée sur le portefeuille.

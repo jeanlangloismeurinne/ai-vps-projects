@@ -65,6 +65,25 @@ Deux règles tiennent le schéma (constitution §3) : **un bloc ne lit d'un autr
 sortie** ; **le non coté et l'UE n'ajoutent que des adaptateurs, un kit de spécialité et une famille de
 comptes**.
 
+## Cible transverse — piloter l'outil en langage naturel (orientation du 2026-12-19)
+
+L'utilisateur voudra de plus en plus agir **en langage naturel sur ce qu'il a sous les yeux**. Le chat de la
+carte (M6 lot 5b) en est le micro-prototype : le modèle **propose** (explique, cite, suggère), un **geste typé**
+confirmé par l'utilisateur **modifie**, le **code applique** et journalise. Le système complet (chat unique ou un
+chat par module : **non tranché**) se construit **à la fin**, car il revient à piloter tout le backend.
+Ce qu'il exige DÈS MAINTENANT de chaque module, pour ne pas avoir à le reconstruire :
+
+1. **Toute action de l'écran est un geste typé exposé par l'API** (nom, paramètres, motif d'impossibilité
+   nommé), jamais une logique enfouie dans le frontend : le chat appellera les mêmes gestes que les boutons.
+2. **Aperçu sans écriture** de chaque geste (le « avant / après » de M6) : le chat montre avant que l'on confirme.
+3. **Lecture de l'état en clair** : chaque module sait dire ce qu'il montre (objet versionné + pièces), pour que
+   le modèle réponde « pourquoi ? » sur des citations vérifiées, comme dans M6.
+4. **Le modèle n'écrit jamais** : il ne fait que proposer des gestes ; la confirmation reste humaine, la dépense
+   plafonnée et comptée par le chef de dossier.
+
+Le chat de M6 n'est donc **pas à déboguer à fond** : il sert d'exemple ; l'effort va aux gestes et aux aperçus
+de chaque module.
+
 ## Registre 1 — modules reconstruits (`backend/app/modules/`)
 
 | Module | Rôle | Contrôle | `ARCHITECTURE.md` |
