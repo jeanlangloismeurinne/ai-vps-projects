@@ -70,8 +70,11 @@ vide ; l'utilisateur a refusé de réduire les journaux système. À déployer (
 **Spécification du lot 5 VALIDÉE le 2026-12-19** (`M6-carte-sources-profit.md` « Spécification du lot 5 ») : 5a
 d'abord (corrections enregistrées dans la validation, chacune qualifiée propre au dossier / cause de méthode, carte
 retenue = relevée + corrections, rejouées sur une carte relevée de nouveau, conflit tranché par l'utilisateur, mesure)
-— gratuit ; 5b ensuite (chat). **Prochain pas : construire 5a** (contrat 2.2.0 : gestes `retirer`, `rattacher` ;
-`Validation.gestes` ; rejeu et conflits ; écran réel du tableau).
+— gratuit ; 5b ensuite (chat). **Lot 5a CONSTRUIT le 2026-12-19** (contrat 2.2.0, référentiel 2.5.0 : gestes `retirer`,
+`rattacher` ; corrections qualifiées dans la validation ; rejeu et conflits ; route d'aperçu ; écran réel du tableau) —
+contrôles et négatifs : voir `LIGNE_DE_BASE.md` et le commit. **Prochain pas** : déployer (backend possible ; frontend
+quand le disque le permet), puis acceptation de 5a à l'écran sur NVDA, RVMD, SpaceX (une validation avec corrections ;
+carte relevée de nouveau sous le même référentiel : tout se rejoue sans conflit) ; puis spécifier 5b (chat).
 
 **Ensuite, lot 5 de M6 (arbitré le 2026-12-13)** : relecture conversationnelle de la carte (glisser-déposer + chat ;
 le chat propose, un geste typé confirmé modifie la carte ; journal des corrections = mesure de l'autonomie) —

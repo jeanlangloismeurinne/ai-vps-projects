@@ -11,6 +11,8 @@ simulé). Rougi par `negatif_carte_dossier.sh`.
        de nouveau tant que le pas n'a pas échoué deux fois
   [D]  le pas : la dépense déclarée une fois (rejeu compris) ; « fait » quand tout est couvert et classé,
        « indisponible » avec ce qui reste sinon
+  [C]  vos corrections (lot 5a) : qualifiées, rejouées avant d'être rangées, carte retenue, mesure ; carte relevée
+       de nouveau : conflit nommé, à reprendre ou abandonner (jamais perdu en silence)
   [V]  votre validation (G7) : refus nommés (système, sans motif, carte refaite depuis, carte non lue, débats hors
        des bornes, ligne inconnue, débat proposé inconnu) ; un débat proposé garde sa pièce, le vôtre n'en a pas ;
        la plus récente en vigueur ; l'écran dit si elle porte sur la carte en vigueur
@@ -440,6 +442,107 @@ def _corps() -> None:
                 "[V] la carte refaite : l'écran dit que la validation porte sur la précédente", f"{ecran2['cartes']}")
     else:
         b.check(False, "[V] le scénario de la validation a planté")
+
+    # ── [C] vos corrections (contrat 2.2.0, lot 5a) ─────────────────────────────────────────────────────
+    async def s_corrections():
+        depot, kd = C.DepotMemoire(), await CF.depot_fictif()
+        c = (await etablir(depot, kd, modele=CF.Simule())).rangee
+        k = {r.nom: list(r.cle) for r in c.carte.arbre()}
+        bon = dict(carte=c.empreinte, auteur="gerant", motif="carte relue contre le rapport", le=JOUR,
+                   debats=[bon_debat(c.carte)])
+        g1 = {"genre": C.RENOMMER, "ligne": k["Hospital Laboratories"], "noms": ["Hôpitaux"],
+              "qualification": C.CAUSE_DE_METHODE}
+        g2 = {"genre": C.RENOMMER, "ligne": k["Therapeutics"], "noms": ["Pharma"], "qualification": C.PROPRE_AU_DOSSIER}
+        refus = {}
+        for quoi, gs in {
+                "sans qualification": [{**g1, "qualification": ""}],
+                "qualification inconnue": [{**g1, "qualification": "autre"}],
+                "ligne absente": [{**g1, "ligne": ["disparue", ""]}],
+                "correction sans effet": [{**g1, "noms": ["Hospital Laboratories"]}],
+                "clé mal formée": [{**g1, "ligne": "Hospital Laboratories"}],
+                "champ inconnu": [{**g1, "pourquoi": "x"}]}.items():
+            try:      # sur une copie : un refus manqué ne fausse pas la suite du scénario
+                await C.valider(copy.deepcopy(depot), EM, **bon, gestes=gs)
+                refus[quoi] = None
+            except C.ValidationRefusee as exc:
+                refus[quoi] = str(exc)
+        rien = len(await depot.validations(EM))
+        ap = await C.apercu(depot, EM, carte=c.empreinte, gestes=[{**g1, "qualification": ""}, g2,
+                                                                  {**g1, "ligne": ["disparue", ""]}])
+        try:
+            await C.apercu(depot, EM, carte="0" * 64, gestes=[g1])
+            ap_refaite = None
+        except C.ValidationRefusee as exc:
+            ap_refaite = str(exc)
+        rien_ap = len(await depot.validations(EM))
+        v1 = await C.valider(depot, EM, **bon, gestes=[g1, g2])
+        ecran1 = await C.vue_ecran(depot, EM)
+        # relevée de nouveau sur un nouveau document, Instruments désormais en bloc : « Hospital Laboratories »
+        # n'est plus une ligne — la correction n° 1 est en conflit, la n° 2 s'applique encore
+        lec, lignes = CF.lecture_m3("doc-communique-3", "annonces_importantes", "2026-12-02",
+                                    ["Communiqué fictif trois.", "Our products include the Zeta Analyzer 4."])
+        await kd.ranger_lecture(lec, lignes)
+        bloc = [{**CF.DECOUPAGE[0], "decoupage": "bloc", "sous_marches": []}, CF.DECOUPAGE[1]]
+        c2 = (await etablir(depot, kd, modele=CF.Simule(decoupage=bloc))).rangee
+        ecran2 = await C.vue_ecran(depot, EM)
+        bon2 = {**bon, "carte": c2.empreinte,   # ses débats proposés visaient des lignes disparues : le vôtre
+                "debats": [{"question": "Instruments en bloc tient-il ?", "lignes": [list(c2.carte.lignes()[0][0])]}]}
+        tranche = {}
+        for quoi, kw in {"rien repris": dict(gestes=[]),
+                         "le conflit ni repris ni abandonné": dict(gestes=[g2]),
+                         "abandon hors des corrections précédentes": dict(gestes=[g2], abandons=[1, 3])}.items():
+            try:
+                await C.valider(copy.deepcopy(depot), EM, **bon2, **kw)
+                tranche[quoi] = None
+            except C.ValidationRefusee as exc:
+                tranche[quoi] = str(exc)
+        try:
+            v2 = await C.valider(depot, EM, **bon2, gestes=[g2], abandons=[1])
+        except C.ValidationRefusee as exc:   # un résultat, comparé ci-dessous — pas un plantage
+            v2 = str(exc)
+        ecran3 = await C.vue_ecran(depot, EM)
+        return refus, rien, v1, ecran1, ecran2, tranche, v2, ecran3, c.carte, ap, ap_refaite, rien_ap
+    r, _ = run(s_corrections())
+    if r:
+        refus, rien, v1, ecran1, ecran2, tranche, v2, ecran3, carte1, ap, ap_refaite, rien_ap = r
+        b.check([x["sort"] for x in ap["sorts"]] == [C.APPLIQUE, C.APPLIQUE, C.CONFLIT]
+                and "Hôpitaux" in [x["nom"] for x in ap["arbre"]] and ap_refaite and rien_ap == 0,
+                "[C] l'aperçu : vos corrections en cours rejouées par le serveur (qualification pas encore exigée), "
+                "chacune avec son sort ; sur une carte refaite, refusé ; rien d'écrit", f"{ap} {ap_refaite}")
+        b.check(refus and all(refus.values()) and rien == 0,
+                "[C] correction sans qualification, qualification inconnue, ligne absente, sans effet, clé mal formée, "
+                "champ inconnu : refusées et nommées, rien de rangé", f"{refus}")
+        b.check([(g.geste.genre, g.qualification) for g in v1.gestes]
+                == [(C.RENOMMER, C.CAUSE_DE_METHODE), (C.RENOMMER, C.PROPRE_AU_DOSSIER)]
+                and S.depuis_dict(C.Validation, S.vers_dict(v1)) == v1,
+                "[C] vos corrections sont rangées dans la validation, dans l'ordre, qualifiées, relues à l'identique",
+                f"{v1.gestes}")
+        ret1 = ecran1["carte"]["retenue"]
+        noms1 = [x["nom"] for x in ret1["arbre"]]
+        b.check("Hôpitaux" in noms1 and "Pharma" in noms1 and ret1["conflits"] == 0,
+                "[C] la carte retenue = la carte relevée + vos corrections", f"{ret1}")
+        m = ecran1["carte"]["mesure"]
+        b.check(m == {"corrections": 2, "propres_au_dossier": 1, "causes_de_methode": 1,
+                      "lignes": len(carte1.arbre()), "lignes_touchees_par_la_methode": 1,
+                      "part_methode": round(1 / len(carte1.arbre()), 4)},
+                "[C] la mesure : corrections par qualification, part des lignes touchées par une cause de méthode",
+                f"{m}")
+        ret2 = ecran2["carte"]["retenue"]
+        b.check([x["sort"] for x in ret2["sorts"]] == [C.CONFLIT, C.APPLIQUE] and ret2["conflits"] == 1
+                and "absente" in ret2["sorts"][0]["motif"] and ecran2["carte"]["mesure"] is None
+                and "Pharma" in [x["nom"] for x in ret2["arbre"]],
+                "[C] carte relevée de nouveau : vos corrections rejouées, le conflit nommé, la suivante appliquée ; "
+                "pas de mesure tant que la nouvelle carte n'est pas validée", f"{ret2} {ecran2['carte']['mesure']}")
+        b.check(all(tranche.values()) and "n° 1" in tranche["le conflit ni repris ni abandonné"]
+                and "n° 2" in tranche["rien repris"],
+                "[C] une correction précédente ni reprise ni abandonnée fait refuser la validation, nommée (jamais "
+                "perdue en silence)", f"{tranche}")
+        b.check(not isinstance(v2, str) and v2.abandons == (1,) and [g.geste.noms for g in v2.gestes] == [("Pharma",)]
+                and ecran3["carte"]["retenue"]["conflits"] == 0 and (ecran3["carte"]["mesure"] or {}).get("corrections") == 1,
+                "[C] le conflit tranché (abandonné), la correction reprise : validation rangée, plus de conflit",
+                f"{v2} {ecran3['carte']['retenue']}")
+    else:
+        b.check(False, "[C] le scénario des corrections a planté")
 
     # ── [Q] ce que la carte demande à la collecte (lot 3b) ─────────────────────────────────────────────
     ref = C.referentiel()

@@ -22,7 +22,7 @@ _CLES_PARCOURS = ("debats_max", "gammes_max", "genre_pages", "axes_plancher", "o
 # Ce que chaque consigne doit nommer : une valeur fermée qu'elle tairait ferait refuser chaque réponse.
 _NOMMES = {"consigne_decoupage": C.DECOUPAGES, "consigne_inventaire": C.STATUTS + ("{gammes_max}",),
            "consigne_classement": ("quoi", "precision", "moment", "ou", "produit"),
-           "consigne_debats": ("{debats_max}", "lignes", "arrivee") + C.GESTES,
+           "consigne_debats": ("{debats_max}", "lignes", "arrivee") + C.GESTES_DES_DEBATS,
            "consigne_axes": ("angle", "nom", "parametre", "lignes", "effet", "phrase"),
            "consigne_metiers": ("vendu", "en_construction")}
 _CLES_RELECTURE = ("modele", "temperature", "max_jetons", "rappel_min", "consigne")
@@ -97,6 +97,8 @@ def valider(r: Mapping[str, Any]) -> None:
     d = r.get("dossier")
     if not isinstance(d, Mapping):
         raise C.ReferentielInvalide("section « dossier » absente")
+    if int(d.get("tableau_niveaux", 0)) < 2:
+        raise C.ReferentielInvalide("dossier : tableau_niveaux, au moins 2 (le métier et ses lignes)")
     if int(d.get("motif_min", 0)) < 1:
         raise C.ReferentielInvalide("dossier : motif_min d'une validation, au moins 1")
     if not 0 <= int(d.get("debats_min", -1)) <= int(r["parcours"]["debats_max"]):

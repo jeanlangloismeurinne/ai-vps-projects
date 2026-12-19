@@ -1,5 +1,5 @@
 {
- "version": "2.4.0",
+ "version": "2.5.0",
  "_note": "Paramètres de la carte des sources de profit (M6). Dossier : roadmap/V3/M6-carte-sources-profit.md. Le vocabulaire des expressions est celui des documents (anglais des dépôts) ; un kit de spécialité pourra en ajouter.",
  "_modele": "Arbitrage de l'utilisateur du 2026-12-12 (référentiel 1.2.0) : toutes les lectures — étapes du parcours (référentiel 2.0.0), relecteur — tournent sur le meilleur DeepSeek Flash du catalogue DeepInfra (V4.1-Flash-1017, vérifié au catalogue le même jour), V4-Pro n'est plus utilisé, pour ménager le budget. L'indépendance du relecteur tient à ce qu'il voit (la carte et ses pièces seulement), pas à son modèle. Gardé par check_carte [G11].",
  "lecture": {
@@ -107,6 +107,7 @@
  "dossier": {
   "motif_min": 10,
   "debats_min": 1,
+  "tableau_niveaux": 3,
   "_recherche_ciblee": "Lot 4 (2026-12-12, référentiel 1.9.0 ; 1.10.0 : plafond d'ensemble des documents montrés en entier porté de 60 000 à 120 000 caractères — mesuré sur NVDA : la présentation (9 700) et trois pages de produits sans leurs lignes courtes (12 000 à 16 000 chacune) remplissaient 60 000, et quatre réponses aux demandes en cours restaient dehors ; arbitrage de l'utilisateur) : la demande « par_metier » devient une demande CIBLÉE par métier publié (membres des axes_des_metiers, au plus metiers_max ; un seul métier : la demande générique) ; après la première carte lue sous la méthode en vigueur, chaque nom publié non couvert devient une demande ciblée, une fois, au plus manques_max. « lecture » : entier (une présentation se lit d'un bout à l'autre) ou lignes_longues (une page de produits : ses menus et ses listes de pays sont des lignes courtes).",
   "axes_des_metiers": [
    "secteurs",
@@ -130,5 +131,6 @@
    }
   ]
  },
+ "_note_2_5_0": "Lot 5a (2026-12-19, contrat 2.2.0) : vos corrections au tableau des lignes — gestes qualifiés (propre au dossier / cause de méthode), rangés dans la validation, rejoués sur une carte relevée de nouveau (appliqué, déjà acquis, conflit que vous tranchez). « dossier.tableau_niveaux » : au plus trois niveaux (métier, ligne, sous-ligne ; maquette validée le 2026-12-19) — hors de la clé de relevé.",
  "_note_2_2_0": "Lot 4c (2026-12-18, référentiel 2.2.0, contrat 2.1.0) : relecture G7 de l'utilisateur. La zone n'est plus dans l'identité d'une ligne ; les débats portent leur point d'arrivée en gestes typés (fondre, scinder, creer, deplacer, renommer) appliqués par le code ; nouvelle étape « axes de suivi » (consigne_axes), sans plafond, arbitrés par l'utilisateur à la validation. 2.2.1 (même jour, relevé NVDA rang 582) : un axe n'est ni une ligne, ni le chiffre d'affaires d'une ligne, ni l'issue d'un accord — le modèle proposait « revenus du sous-marché Hyperscale » et « clôture de l'acquisition de Hugging Face ». 2.3.0 (2026-12-19, arbitrages de l'utilisateur) : un axe concerne au moins deux lignes ou suit un paramètre non publié dans le découpage (le moteur d'une seule ligne relève de ses hypothèses) ; l'axe est « l'autre découpage » que celui de la société — jamais la géographie par principe (une société découpée par zones a ses produits en axes) ; geste « suivre » : un débat peut conclure en un axe de suivi. 2.4.0 (2026-12-19) : le découpage choisi par la société — le modèle voit tous les découpages publiés des comptes (secteurs opérationnels, ventilation par produits) et suit celui des documents les plus récents ; un métier peut être une zone ; le code retient un seul découpage (celui que les métiers reprennent le plus) et refuse, nommé, un segment d'un autre."
 }

@@ -392,7 +392,7 @@ async def geste(monde: Monde, dossier: str, quoi: str, *, le: str, cle: str = ""
 
 
 async def valider_carte(monde: Monde, dossier: str, *, carte: str, auteur: str, motif: str, le: str,
-                        debats: Any, axes: Any = ()) -> CARTE.Validation:
+                        debats: Any, axes: Any = (), gestes: Any = (), abandons: Any = ()) -> CARTE.Validation:
     """Votre validation de la carte et des débats (rangée chez la carte) et, si le dossier attend votre relecture
     de la carte, l'acte enregistré : dans UNE transaction, ensemble ou pas du tout."""
     if await monde.etude.etude(dossier) is None:
@@ -405,7 +405,7 @@ async def valider_carte(monde: Monde, dossier: str, *, carte: str, auteur: str, 
         etat = CD.lire_etat(depot, dossier)
         try:
             v = await CARTE.valider(monde.cartes, dossier, carte=carte, auteur=auteur, motif=motif, le=le,
-                                    debats=debats, axes=axes)
+                                    debats=debats, axes=axes, gestes=gestes, abandons=abandons)
         except CARTE.ValidationRefusee as exc:
             raise GesteRefuse(str(exc)) from exc
         attendu = etat.arret is not None and any(a.cle == cle for a in etat.arret.attentes)

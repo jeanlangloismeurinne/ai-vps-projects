@@ -71,11 +71,14 @@ async def _gestes(depot) -> tuple:
     await depot.declarer(E_, [v.rangee.rang])
     mien = {"question": "Omega Diagnostics se conclura-t-il au premier semestre ?", "lignes": [["Omega Diagnostics", ""]]}
     try:     # un refus est un RÉSULTAT (comparé), pas un plantage : la base qui servirait une autre carte se voit
+        k = {r.nom: list(r.cle) for r in v.rangee.carte.arbre()}
+        corr = {"genre": C.RENOMMER, "ligne": k["Therapeutics"], "noms": ["Pharma"],
+                "qualification": C.CAUSE_DE_METHODE}   # lot 5a : une correction, rangée avec la validation
         await C.valider(depot, E_, carte=v.rangee.empreinte, auteur="gerant", motif="carte relue contre le rapport",
-                        le=JOUR, debats=[CDK.bon_debat(v.rangee.carte), mien])
+                        le=JOUR, debats=[CDK.bon_debat(v.rangee.carte), mien], gestes=[corr])
         # une seconde validation : la plus récente est en vigueur (l'ordre de la base est celui du rang)
         await C.valider(depot, E_, carte=v.rangee.empreinte, auteur="gerant", motif="débat d'acquisition seul retenu",
-                        le=JOUR, debats=[mien])
+                        le=JOUR, debats=[mien], abandons=[1])   # la correction précédente, abandonnée
         refus = ""
     except C.ValidationRefusee as exc:
         refus = str(exc)
@@ -99,8 +102,10 @@ async def _comparer(conn, etiquette: str) -> tuple:
             and mem[1].empreinte == base[1].empreinte,
             f"[B1]{etiquette} même carte relue (avec sa relecture) en base et en mémoire")
     b.check(mem[2] == base[2] and base[2] is not None and base[2].motif == "débat d'acquisition seul retenu"
-            and len(base[0]["validations"]) == 2 and base[0]["validations"][0]["debats"][0]["piece"] is not None,
-            f"[B1]{etiquette} même validation en vigueur (la plus récente) ; le débat proposé garde sa pièce")
+            and len(base[0]["validations"]) == 2 and base[0]["validations"][0]["debats"][0]["piece"] is not None
+            and base[2].abandons == (1,) and base[0]["validations"][0]["gestes"][0]["qualification"] == C.CAUSE_DE_METHODE,
+            f"[B1]{etiquette} même validation en vigueur (la plus récente) ; le débat proposé garde sa pièce ; vos "
+            "corrections et leurs abandons relus de la base (lot 5a)")
     b.check(base[3] == 2 and base[4] == 1 and base[0]["validation_en_vigueur"]["sur_la_carte_en_vigueur"] is True,
             f"[B1]{etiquette} deux cartes rangées (l'échec garde sa dépense), une déclarée, la validation sur la "
             "carte en vigueur")

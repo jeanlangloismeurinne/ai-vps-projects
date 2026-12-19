@@ -237,14 +237,15 @@ def monde_en_base(connexion: Any, *, outils: Any = None, evaluateur: Any = None,
 
 
 async def valider_carte(monde: Monde, dossier: str, *, carte: str, auteur: str, motif: str, le: str,
-                        debats: Any, axes: Any = ()) -> Any:
+                        debats: Any, axes: Any = (), gestes: Any = (), abandons: Any = ()) -> Any:
     """Vous validez la carte des sources de profit et les débats retenus, en un lot (M6, G7) : la validation est
     rangée chez la carte et, si le dossier attend votre relecture de la carte, l'acte est enregistré — ensemble ou
     pas du tout. Refusée (motif nommé) si la carte n'est plus celle que vous avez vue. `axes` : les axes de suivi
-    retenus (contrat de la carte 2.1.0)."""
+    retenus (contrat de la carte 2.1.0). `gestes`, `abandons` (contrat de la carte 2.2.0) : vos corrections au
+    tableau des lignes, qualifiées, et les corrections précédentes abandonnées."""
     from . import coeur
     return await coeur.valider_carte(monde, dossier, carte=carte, auteur=auteur, motif=motif, le=le, debats=debats,
-                                     axes=axes)
+                                     axes=axes, gestes=gestes, abandons=abandons)
 
 
 async def enregistrer_acte(monde: Monde, dossier: str, cle: str, *, le: str) -> str:

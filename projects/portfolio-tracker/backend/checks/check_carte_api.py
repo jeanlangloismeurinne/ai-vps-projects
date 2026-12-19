@@ -107,8 +107,11 @@ def _corps() -> None:
     sec = C.referentiel()
     b.check(v.get("regles_validation") == {"motif_min": int(sec["dossier"]["motif_min"]),
                                            "debats_min": int(sec["dossier"]["debats_min"]),
-                                           "debats_max": int(sec["parcours"]["debats_max"])},
-            "[A1] l'écran reçoit les bornes de la validation du référentiel (motif, nombre de débats)",
+                                           "debats_max": int(sec["parcours"]["debats_max"]),
+                                           "tableau_niveaux": int(sec["dossier"]["tableau_niveaux"]),
+                                           "qualifications": list(C.QUALIFICATIONS), "gestes": list(C.GESTES)},
+            "[A1] l'écran reçoit les bornes de la validation du référentiel (motif, nombre de débats, niveaux du "
+            "tableau, qualifications et gestes des corrections)",
             f"{v.get('regles_validation')}")
     b.check(r.status_code == 200 and v.get("carte") is None and v.get("pieces") == {} and v.get("validations") == []
             and v.get("validation_en_vigueur") is None,
@@ -203,12 +206,27 @@ def _corps() -> None:
             and hors.status_code == 409 and "absente" in hors.json().get("detail", "") and n_avant == 0,
             "[A4] la carte refaite depuis, ou un débat hors de la carte : 409 qui le dit, rien de rangé",
             f"{refaite.status_code} {refaite.text[:160]} {hors.status_code} {hors.text[:160]} {n_avant}")
+    # lot 5a : l'aperçu de vos corrections (rien d'écrit) puis une validation qui les porte
+    arbre = (v.get("carte") or {}).get("arbre") or []
+    r0 = next((r for r in arbre if r["niveau"] == 0), None)
+    corr = {"genre": "renommer", "ligne": r0["cle"] if r0 else ["", ""], "noms": ["Nom corrigé"]}
+    ap = cl.post(f"{url}/apercu", json={"carte": emp, "gestes": [corr]})
+    ap_ref = cl.post(f"{url}/apercu", json={"carte": "0" * 64, "gestes": [corr]})
+    a_j = ap.json() if ap.status_code == 200 else {}
+    b.check(ap.status_code == 200 and [x["sort"] for x in a_j.get("sorts", [])] == ["applique"]
+            and "Nom corrigé" in [x["nom"] for x in a_j.get("arbre", [])] and ap_ref.status_code == 409
+            and len(CDK.run(monde.cartes.validations(DOSSIER))[0]) == 0,
+            "[A4] l'aperçu de vos corrections : le tableau rejoué par le serveur, 409 sur une carte refaite, rien "
+            "de rangé", f"{ap.status_code} {ap.text[:200]} {ap_ref.status_code}")
+    bon = {**bon, "gestes": [{**corr, "qualification": "propre_au_dossier"}]}
     ok = cl.post(f"{url}/validation", json=bon)
     w = ok.json() if ok.status_code == 200 else {}
     ve = w.get("validation_en_vigueur") or {}
     b.check(ok.status_code == 200 and ve.get("auteur") == T.UTILISATEUR and ve.get("le") == date.today().isoformat()
-            and ve.get("sur_la_carte_en_vigueur") is True and len(w.get("validations", [])) == 1,
-            "[A4] la validation est signée de l'utilisateur, datée du jour du serveur, en vigueur sur la carte vue",
+            and ve.get("sur_la_carte_en_vigueur") is True and len(w.get("validations", [])) == 1
+            and len(ve.get("gestes", [])) == 1 and (w.get("carte") or {}).get("mesure", {}).get("corrections") == 1,
+            "[A4] la validation est signée de l'utilisateur, datée du jour du serveur, en vigueur sur la carte vue, "
+            "avec vos corrections et leur mesure",
             f"{ok.status_code} {ok.text[:300]}")
     e2 = CDK.run(CDK.etat(monde))[0]
     b.check(e2 is not None and "lecture:carte" in e2.actes_accomplis,

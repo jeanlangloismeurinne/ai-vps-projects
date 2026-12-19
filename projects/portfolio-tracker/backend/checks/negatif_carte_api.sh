@@ -15,7 +15,7 @@ mutations=(
 # [A1] sans connaissance, l'écran n'a plus de pièces : la route ne les demande plus.
 "$API¦    return await CARTE.vue_ecran(monde.cartes, emetteur, connaissance=c, connaissance_depot=monde.connaissance)¦    return await CARTE.vue_ecran(monde.cartes, emetteur)¦[A1] une société sans carte se lit"
 # [A1] les bornes de la validation écrites en dur.
-"$RG¦        \"regles_validation\": {k: int(section[k]) for k in (\"motif_min\", \"debats_min\", \"debats_max\")},¦        \"regles_validation\": {\"motif_min\": 99, \"debats_min\": 0, \"debats_max\": 9},¦[A1] l'écran reçoit les bornes de la validation"
+"$RG¦        \"regles_validation\": {**{k: int(section[k]) for k in (\"motif_min\",¦        \"regles_validation\": {**{k: 99 for k in (\"motif_min\",¦[A1] l'écran reçoit les bornes de la validation"
 # [A2] les clés des éléments servies sous une autre forme que celle de la carte.
 "$RG¦\"cles\": [list(e.cle()) for e in c.carte.elements],¦\"cles\": [[e.nom, e.marche] for e in c.carte.elements],¦[A2] la clé de chaque élément est servie"
 # [A2] les pièces des débats proposés ne sont plus montrées.
@@ -52,10 +52,14 @@ mutations=(
 "$API¦    debats: list[dict[str, Any]]¦    debats: list[dict[str, Any]]\n    auteur: str = \"\"\n    le: str = \"\"¦[A4] un corps qui porte un auteur ou une date"
 # [A4] un geste refusé devient une erreur muette du serveur.
 "$API¦            raise HTTPException(status_code=409, detail=str(e))¦            raise HTTPException(status_code=500, detail=\"erreur\")¦[A4] la carte refaite depuis"
+# [A4] lot 5a : l'aperçu ne rejoue pas vos corrections, ou ne refuse pas une carte refaite ; la validation les perd.
+"$API¦            return await CARTE.apercu(T.monde_en_base(conn).cartes, emetteur, carte=corps.carte, gestes=corps.gestes)¦            return {\"arbre\": [], \"sorts\": []}¦[A4] l'aperçu de vos corrections"
+"$API¦            raise HTTPException(409, detail=str(e)) from None   # aperçu : la carte refaite depuis¦            return {}¦[A4] l'aperçu de vos corrections"
+"$API¦                                  axes=corps.axes, gestes=corps.gestes, abandons=corps.abandons)¦                                  axes=corps.axes)¦[A4] la validation est signée"
 # [A4] la validation signée d'un autre que l'utilisateur.
 "$API¦auteur=T.UTILISATEUR, motif=corps.motif,¦auteur=\"gerant\", motif=corps.motif,¦[A4] la validation est signée de l'utilisateur"
 # [A4] la validation datée d'autre chose que du jour du serveur.
-"$API¦                                  le=date.today().isoformat(), debats=corps.debats)¦                                  le=\"2001-01-01\", debats=corps.debats)¦[A4] la validation est signée de l'utilisateur"
+"$API¦                                  le=date.today().isoformat(), debats=corps.debats,¦                                  le=\"2001-01-01\", debats=corps.debats,¦[A4] la validation est signée de l'utilisateur"
 # [A5] la route importe l'intérieur d'un module.
 "$API¦from app.modules.carte import contrat as CARTE¦from app.modules.carte import contrat as CARTE\nfrom app.modules.carte import ecran  # noqa: F401¦[A5] la route n'importe des modules que leurs"
 # [A6] le réglage de l'écran n'est plus vérifié.

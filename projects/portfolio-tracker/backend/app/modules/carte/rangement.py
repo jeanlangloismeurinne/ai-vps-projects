@@ -130,8 +130,70 @@ def _axes(carte: C.Carte, axes: Sequence[Mapping[str, Any]]) -> tuple[C.AxeValid
     return tuple(rendus)
 
 
+def _cle(x: Any, quoi: str) -> tuple[str, str]:
+    if not isinstance(x, (list, tuple)) or len(x) != 2 or not all(isinstance(v, str) for v in x):
+        raise C.ValidationRefusee(f"{quoi} : une ligne se désigne par sa clé [nom, marché], telle que servie")
+    return (x[0], x[1])
+
+
+def _lire_gestes(gestes: Sequence[Mapping[str, Any]], *, qualifiees: bool) -> list[C.GesteValide]:
+    rendus = []
+    for i, g in enumerate(gestes, start=1):
+        quoi = f"correction {i}"
+        if not isinstance(g, Mapping) or set(g) - {"genre", "ligne", "vers", "noms", "qualification"}:
+            raise C.ValidationRefusee(f"{quoi} mal formée : genre, ligne, vers, noms, qualification")
+        if qualifiees and g.get("qualification") not in C.QUALIFICATIONS:
+            raise C.ValidationRefusee(f"{quoi} : dites si elle est propre au dossier ou une cause de méthode "
+                                      f"({', '.join(C.QUALIFICATIONS)})")
+        noms = g.get("noms") or ()
+        if not isinstance(noms, (list, tuple)) or not all(isinstance(n, str) for n in noms):
+            raise C.ValidationRefusee(f"{quoi} : les noms sont des textes")
+        vers = g.get("vers")
+        geste = C.Geste(genre=str(g.get("genre") or ""), ligne=_cle(g.get("ligne"), quoi),
+                        vers=None if vers is None else _cle(vers, quoi), noms=tuple(n.strip() for n in noms))
+        rendus.append(C.GesteValide(geste=geste, qualification=str(g.get("qualification") or "")))
+    return rendus
+
+
+def _gestes(carte: C.Carte, gestes: Sequence[Mapping[str, Any]]) -> tuple[C.GesteValide, ...]:
+    """Vos corrections (lot 5a), dans l'ordre joué, chacune qualifiée ; rejouées sur la carte vue : une correction
+    qui ne s'applique pas, ou qui ne change rien, fait refuser la validation (motif nommé)."""
+    rendus = _lire_gestes(gestes, qualifiees=True)
+    _, sorts = carte.rejouer([r.geste for r in rendus])
+    for s in sorts:
+        if s.sort == C.CONFLIT:
+            raise C.ValidationRefusee(s.motif)
+        if s.sort == C.DEJA_ACQUIS:
+            raise C.ValidationRefusee(f"correction {s.rang} : elle ne change rien ({s.motif})")
+    return tuple(rendus)
+
+
+def _abandons(carte: C.Carte, precedente: C.Validation | None, gestes: tuple[C.GesteValide, ...],
+              abandons: Sequence[Any]) -> tuple[int, ...]:
+    """Chaque correction de la validation précédente est reprise (le même geste figure dans les vôtres), déjà
+    acquise sur cette carte, ou abandonnée par vous — jamais perdue en silence (arbitrage du 2026-12-19)."""
+    anciennes = () if precedente is None else precedente.gestes
+    try:
+        rangs = tuple(sorted({int(a) for a in abandons}))
+    except (TypeError, ValueError):
+        raise C.ValidationRefusee("les corrections abandonnées se désignent par leur rang") from None
+    if any(isinstance(a, bool) or not 1 <= int(a) <= len(anciennes) for a in abandons):
+        raise C.ValidationRefusee(f"corrections abandonnées {list(abandons)} : la validation précédente en compte "
+                                  f"{len(anciennes)}")
+    _, sorts = carte.rejouer([a.geste for a in anciennes])
+    reprises = {r.geste for r in gestes}
+    oubliees = [s for s, a in zip(sorts, anciennes)
+                if a.geste not in reprises and s.sort != C.DEJA_ACQUIS and s.rang not in rangs]
+    if oubliees:
+        raise C.ValidationRefusee("corrections de la validation précédente ni reprises ni abandonnées : " + " ; ".join(
+            f"n° {s.rang} ({anciennes[s.rang - 1].geste.genre}" + (f" — {s.motif}" if s.motif else "") + ")"
+            for s in oubliees))
+    return rangs
+
+
 async def valider(depot: Any, emetteur: str, *, carte: str, auteur: str, motif: str, le: str,
-                  debats: Sequence[Mapping[str, Any]], axes: Sequence[Mapping[str, Any]] = ()) -> C.Validation:
+                  debats: Sequence[Mapping[str, Any]], axes: Sequence[Mapping[str, Any]] = (),
+                  gestes: Sequence[Mapping[str, Any]] = (), abandons: Sequence[Any] = ()) -> C.Validation:
     section = _section()
     if not auteur.strip() or auteur.strip() == C.AUTEUR_SYSTEME:
         raise C.ValidationRefusee("une validation porte le nom de celui qui la fait (jamais celui du système)")
@@ -146,8 +208,12 @@ async def valider(depot: Any, emetteur: str, *, carte: str, auteur: str, motif: 
     if en_vigueur.carte.statut_lecture != C.LUE:
         raise C.ValidationRefusee(f"la carte en vigueur n'est pas lue ({en_vigueur.carte.statut_lecture} : "
                                   f"{en_vigueur.carte.raison})")
+    corrections = _gestes(en_vigueur.carte, gestes)
+    precedente = await validation_en_vigueur(depot, emetteur)
     v = C.Validation(emetteur=emetteur, auteur=auteur.strip(), motif=motif.strip(), le=le, carte=carte,
-                     debats=_debats(en_vigueur.carte, debats, section), axes=_axes(en_vigueur.carte, axes))
+                     debats=_debats(en_vigueur.carte, debats, section), axes=_axes(en_vigueur.carte, axes),
+                     gestes=corrections,
+                     abandons=_abandons(en_vigueur.carte, precedente, corrections, abandons))
     await depot.ajouter_validation(S.vers_dict(v))
     return v
 
@@ -159,6 +225,39 @@ def _arrivee(carte: C.Carte, d: C.Debat) -> dict[str, Any]:
         return {"lignes": [S.vers_dict(x) for x in carte.arrivee(d.arrivee)], "motif": ""}
     except C.GesteImpossible as exc:
         return {"lignes": None, "motif": str(exc)}
+
+
+async def apercu(depot: Any, emetteur: str, *, carte: str, gestes: Sequence[Mapping[str, Any]]) -> dict[str, Any]:
+    """Le tableau des lignes après vos corrections en cours, avant toute validation (lot 5a) : rejouées par le code
+    sur la carte en vigueur (détenteur unique — l'écran ne recalcule rien), chacune avec son sort. Rien d'écrit ;
+    la qualification n'est exigée qu'à la validation."""
+    en_vigueur = await derniere(depot, emetteur)
+    if en_vigueur is None or carte != en_vigueur.empreinte:
+        raise C.ValidationRefusee("la carte a été refaite depuis celle que vous avez vue : relisez la carte en vigueur")
+    rangs, sorts = en_vigueur.carte.rejouer([g.geste for g in _lire_gestes(gestes, qualifiees=False)])
+    return {"arbre": [S.vers_dict(x) for x in rangs], "sorts": [S.vers_dict(x) for x in sorts]}
+
+
+def mesure(carte: C.Carte, v: C.Validation) -> dict[str, Any]:
+    """Le journal des corrections chiffré (lot 5a) : sur une carte, les corrections par qualification et la part
+    des lignes touchées par une cause de méthode (ce qui, un jour, justifiera de couper l'arrêt pour relecture)."""
+    lignes = len(carte.arbre())
+    touchees = {g.geste.ligne for g in v.gestes if g.qualification == C.CAUSE_DE_METHODE}
+    return {"corrections": len(v.gestes),
+            "propres_au_dossier": sum(g.qualification == C.PROPRE_AU_DOSSIER for g in v.gestes),
+            "causes_de_methode": sum(g.qualification == C.CAUSE_DE_METHODE for g in v.gestes),
+            "lignes": lignes, "lignes_touchees_par_la_methode": len(touchees),
+            "part_methode": round(len(touchees) / lignes, 4) if lignes else None}
+
+
+def retenue(carte: C.Carte, v: C.Validation | None) -> dict[str, Any]:
+    """La carte retenue (lot 5a) : la carte relevée + les corrections de la validation en vigueur, rejouées une à
+    une. Sur la carte qu'elle a validée, tout s'applique ; sur une carte relevée depuis, chaque correction dit son
+    sort, et un conflit attend votre arbitrage (repris ou abandonné à la prochaine validation)."""
+    gestes = () if v is None else tuple(g.geste for g in v.gestes)
+    rangs, sorts = carte.rejouer(gestes)
+    return {"arbre": [S.vers_dict(x) for x in rangs], "sorts": [S.vers_dict(x) for x in sorts],
+            "conflits": sum(s.sort == C.CONFLIT for s in sorts)}
 
 
 async def validation_en_vigueur(depot: Any, emetteur: str) -> C.Validation | None:
@@ -181,7 +280,9 @@ async def vue_ecran(depot: Any, emetteur: str, *, connaissance: Any = None,
     section = _section()
     return {
         "pieces": pieces,
-        "regles_validation": {k: int(section[k]) for k in ("motif_min", "debats_min", "debats_max")},
+        "regles_validation": {**{k: int(section[k]) for k in ("motif_min", "debats_min", "debats_max",
+                                                                "tableau_niveaux")},
+                              "qualifications": list(C.QUALIFICATIONS), "gestes": list(C.GESTES)},
         "emetteur": emetteur,
         "carte": None if c is None else {"rang": c.rang, "le": c.le, "empreinte": c.empreinte,
                                          "carte": S.vers_dict(c.carte),
@@ -195,6 +296,12 @@ async def vue_ecran(depot: Any, emetteur: str, *, connaissance: Any = None,
                                          "arbre": [S.vers_dict(x) for x in c.carte.arbre()],
                                          "arrivees": [_arrivee(c.carte, d) for d in c.carte.debats],
                                          "cles_metiers": [list(m.cle()) for m in c.carte.metiers],
+                                         # lot 5a : la carte retenue (vos corrections rejouées) et leur mesure
+                                         "retenue": retenue(c.carte, v),
+                                         "mesure": None if v is None or v.carte != c.empreinte
+                                         else mesure(c.carte, v),
+                                         # les éléments non classés (le bac) : leur clé
+                                         "non_classes": [list(e.cle()) for e in c.carte.non_classes()],
                                          "relecture": None if c.relecture is None else S.vers_dict(c.relecture),
                                          "depense_usd": c.depense().total_usd, "en_echec": list(c.en_echec())},
         "cartes": [{"rang": h["rang"], "le": h["le"], "empreinte": h["empreinte"]} for h in await depot.cartes(emetteur)],

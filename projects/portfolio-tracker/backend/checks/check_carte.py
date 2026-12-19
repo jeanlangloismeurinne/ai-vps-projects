@@ -23,6 +23,8 @@ répondrait, ou se trompe exprès). Acceptation : `roadmap/V3/M6-carte-sources-p
   [A]   point d'arrivée d'un débat (contrat 2.1.0) : gestes typés appliqués par le code à une copie des lignes ;
         un geste qui ne s'applique pas est refusé et nommé ; [X] axes de suivi : sans plafond, lignes du modèle
         seulement, phrase citée, leur échec laisse la carte lue ; [Z] la zone n'est jamais l'identité d'une ligne
+  [R]   vos corrections (contrat 2.2.0, lot 5a) : retirer, rattacher, trois niveaux au plus ; rejeu geste par geste
+        (appliqué, déjà acquis, conflit nommé qui n'arrête pas les suivants) ; un débat ne retire pas
   [G3]  contrôle contre les énumérations : segments couverts par les métiers, noms par les éléments, leurs autres noms
         et les métiers ; un sigle ne couvre qu'un nom égal ; un produit oublié est nommé « non couvert »
   [G5]  chaque élément, métier et sous-marché a sa pièce citée par M3 ; une citation refusée est nommée
@@ -92,8 +94,8 @@ def traitement(c, nom, marche=""):
 # ── La société fictive traverse ──────────────────────────────────────────────────────────────────────
 
 carte, sim, exc = relever()
-check(carte is not None and carte.statut_lecture == C.LUE and not carte.refus and carte.version_contrat == "2.1.0",
-      "[P] fictif : la carte 2.1.0 est relevée, sans refus", repr(exc) if exc else str(carte and carte.refus))
+check(carte is not None and carte.statut_lecture == C.LUE and not carte.refus and carte.version_contrat == C.VERSION_CONTRAT,
+      "[P] fictif : la carte (contrat en cours) est relevée, sans refus", repr(exc) if exc else str(carte and carte.refus))
 check([a[0] for a in sim.appels] == ["metiers", "decoupage", "inventaire", "inventaire", "classement", "debats", "axes", "listes"],
       "[P] les étapes dans l'ordre ; sans page produits, pas d'étape du métier manquant", str([a[0] for a in sim.appels]))
 
@@ -497,6 +499,60 @@ for libelle, gestes in (
                                                                      vers=k["Instruments"]),))):
     r_ = apres(*gestes)
     check(isinstance(r_, str) and r_.startswith("refusé"), f"[A] geste impossible refusé et nommé : {libelle}", str(r_))
+# ── [R] vos corrections (contrat 2.2.0, lot 5a) : retirer, rattacher, niveaux, rejeu ────────────────────────────
+g_ret = apres(C.Geste(C.RETIRER, k["Research Institutes"]))
+check(isinstance(g_ret, str) and "genre inconnu d'un débat" in g_ret,
+      "[R] un débat proposé ne peut pas retirer une ligne (vos corrections seulement)", str(g_ret))
+
+
+def corrige(*gestes, sur=None):
+    c_ = carte if sur is None else sur
+    if c_ is None:
+        return "pas de carte", ()
+    t, sorts = c_.rejouer(list(gestes))
+    return [(r.nom, r.niveau) for r in t], [(s.sort, s.motif) for s in sorts]
+
+
+t_ret, s_ret = corrige(C.Geste(C.RETIRER, k["Research Institutes"]))
+check(isinstance(t_ret, list) and not any(n == "Research Institutes" for n, _ in t_ret)
+      and len(t_ret) == len(arb) - 1 and [x for x, _ in s_ret] == [C.APPLIQUE],
+      "[R] retirer : la ligne sort du tableau", f"{t_ret} {s_ret}")
+_, s_ret2 = corrige(C.Geste(C.RETIRER, k["Instruments"]))
+check([x for x, _ in s_ret2] == [C.CONFLIT] and "sous-lignes" in s_ret2[0][1],
+      "[R] retirer une ligne qui a des sous-lignes : refusé, nommé", str(s_ret2))
+non_cl = next((e for e in carte.elements if e.traitement not in C.TRAITEMENTS), None) if carte else None
+deja = next((e for e in carte.elements if e.traitement in C.TRAITEMENTS), None) if carte else None
+t_rat, s_rat = corrige(C.Geste(C.RATTACHER, deja.cle() if deja else ABSENT, vers=k["Instruments"]),
+                       C.Geste(C.RATTACHER, deja.cle() if deja else ABSENT, vers=k["Hospital Laboratories"]))
+check(t_rat == [(r.nom, r.niveau) for r in arb] and [x for x, _ in s_rat] == [C.DEJA_ACQUIS, C.CONFLIT]
+      and "métier" in s_rat[1][1],
+      "[R] rattacher : les lignes ne changent pas ; un élément qui a déjà un métier est « déjà acquis » ; on ne "
+      "rattache qu'à un métier", f"{t_rat} {s_rat}")
+if non_cl is not None:   # la carte fictive n'a pas forcément d'élément non classé
+    _, s_rat2 = corrige(C.Geste(C.RATTACHER, non_cl.cle(), vers=k["Instruments"]))
+    check([x for x, _ in s_rat2] == [C.APPLIQUE], "[R] rattacher un élément non classé à un métier", str(s_rat2))
+niv = C.referentiel()["dossier"]["tableau_niveaux"]
+t_niv, s_niv = corrige(C.Geste(C.DEPLACER, k["Research Institutes"], vers=k["Hospital Laboratories"]),
+                       C.Geste(C.DEPLACER, k["Therapeutics"], vers=k["Research Institutes"]))
+check(niv == 3 and [x for x, _ in s_niv] == [C.APPLIQUE, C.CONFLIT] and "au plus 3 niveaux" in s_niv[1][1],
+      "[R] le tableau a au plus trois niveaux (métier, ligne, sous-ligne) : un geste qui en ferait un quatrième est "
+      "refusé", f"{t_niv} {s_niv}")
+_, s_inc = corrige(C.Geste("supprimer", k["Research Institutes"]))
+check([x for x, _ in s_inc] == [C.CONFLIT] and "genre inconnu" in s_inc[0][1],
+      "[R] un genre inconnu de vos corrections : conflit nommé", str(s_inc))
+t_rj, s_rj = corrige(C.Geste(C.RENOMMER, ("disparue", ""), noms=("x",)),
+                     C.Geste(C.RENOMMER, k["Therapeutics"], noms=("Therapeutics",)),
+                     C.Geste(C.RENOMMER, k["Therapeutics"], noms=("Pharma",)))
+check([x for x, _ in s_rj] == [C.CONFLIT, C.DEJA_ACQUIS, C.APPLIQUE] and "absente" in s_rj[0][1]
+      and isinstance(t_rj, list) and ("Pharma", 0) in t_rj,
+      "[R] rejeu : chaque correction dit son sort — conflit nommé (ligne disparue), déjà acquis (ne change rien), "
+      "appliqué ; un conflit n'arrête pas les suivantes", f"{s_rj}")
+sans_sm = (dataclasses.replace(carte, metiers=tuple(dataclasses.replace(m, sous_marches=()) for m in carte.metiers))
+           if carte is not None else None)
+_, s_dis = corrige(C.Geste(C.FONDRE, k["Research Institutes"], vers=k["Hospital Laboratories"]), sur=sans_sm)
+check([x for x, _ in s_dis] == [C.CONFLIT],
+      "[R] relevée de nouveau sans ses sous-marchés, la carte ne peut plus recevoir la fusion : conflit", str(s_dis))
+
 c_ap, _, _ = relever(Simule(debats=[{**DEBATS[0], "arrivee": [{"geste": "fondre", "ligne": "métier « Instruments »",
                                                                 "vers": "sous-marché « Hospital Laboratories »"}]}]))
 check(c_ap is not None and not c_ap.debats and any("point d'arrivée" in r for r in c_ap.refus),
@@ -640,7 +696,7 @@ c31, _, _ = relever(m31, avec_documents=False)
 check(c31 is not None and c31.statut_lecture == C.SANS_PASSAGE and not m31.appels and "aucun document" in c31.raison,
       "[G11] sans document : aucun appel au modèle, la raison est dite", str(c31))
 e = C.empreinte(carte) if carte else ()
-check(carte is not None and carte.modele in e and LE in e and "doc-xbrl" in e and "2.1.0" in e,
+check(carte is not None and carte.modele in e and LE in e and "doc-xbrl" in e and C.VERSION_CONTRAT in e,
       "[G11] le contrat, le modèle, la date et les comptes lus entrent dans l'empreinte", str(e))
 check(sim.appels and all(a[1] == ref()["lecture"]["modele"] for a in sim.appels),
       "[G11] chaque étape est lue par le modèle de la lecture", str({a[1] for a in sim.appels}))

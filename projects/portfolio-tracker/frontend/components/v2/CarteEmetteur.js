@@ -4,12 +4,13 @@
 // structure en tire ; chaque phrase citée se montre à sa place dans le document, ses lignes surlignées, avec sa page
 // et ce que vaut sa source aujourd'hui. Puis : la couverture des listes de la société, la relecture indépendante, les
 // débats proposés avec leur point d'arrivée (avant / après), les axes de suivi (contrat 2.1.0), et votre validation
-// (carte + débats + axes retenus, en un lot).
+// (carte + débats + axes retenus, en un lot). Lot 5a (2026-12-19) : le tableau des lignes et vos corrections
+// (journal qualifié, rejoué par le serveur), les corrections précédentes en conflit à trancher, la mesure.
 // Tout vient de GET /v2/emetteurs/{e}/carte ; rien de payant ne part d'ici.
 import { useState, useEffect, useCallback } from 'react'
 import { Card, CardHeader, CardBody, Badge, EmptyState } from './index'
 import Repli from './Repli'
-import TableauLignes from './TableauLignes'
+import TableauLignes, { geste, versServeur, QUALIFS } from './TableauLignes'
 
 const API = process.env.NEXT_PUBLIC_API_URL || 'http://localhost:8050'
 
@@ -256,7 +257,7 @@ function Listes({ listes, ecran }) {
 
 // ── Votre validation : la carte vue et les débats retenus, en un lot ─────────────────────────────
 
-function Validation({ vue, emetteur, onFait }) {
+function Validation({ vue, emetteur, onFait, journal, conflits, abandons }) {
   const c = vue.carte
   const carte = c.carte
   const regles = vue.regles_validation || { motif_min: 1, debats_min: 1, debats_max: 3 }
@@ -276,6 +277,8 @@ function Validation({ vue, emetteur, onFait }) {
     .filter((x, i, t) => x.k && t.findIndex(y => y.k && cle(y.k[0], y.k[1]) === cle(x.k[0], x.k[1])) === i)
 
   const nb = retenus.filter(r => r.garde).length + miens.length
+  const nonQualifiees = journal.filter(g => !g.qualification).length
+  const nonTranches = conflits.filter(x => !abandons.includes(x.rang)).length
   const envoyer = async () => {
     setEnvoi(true); setErr(null)
     const debats = [
@@ -289,7 +292,8 @@ function Validation({ vue, emetteur, onFait }) {
     try {
       const r = await fetch(`${API}/v2/emetteurs/${encodeURIComponent(emetteur)}/carte/validation`, {
         method: 'POST', headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ carte: c.empreinte, motif, debats, axes }),
+        body: JSON.stringify({ carte: c.empreinte, motif, debats, axes, gestes: journal.map(versServeur),
+                               abandons: conflits.filter(x => abandons.includes(x.rang)).map(x => x.rang) }),
       })
       const data = await r.json().catch(() => null)
       if (!r.ok) { setErr(detailDe(data, r.status)); return }
@@ -394,9 +398,11 @@ function Validation({ vue, emetteur, onFait }) {
       <textarea className={INPUT} rows={2} value={motif} onChange={e => setMotif(e.target.value)}
         placeholder={`Pourquoi vous validez cette carte (au moins ${regles.motif_min} caractères)`} />
       <div className="flex items-center gap-3">
-        <button className={`${BTN} bg-emerald-700 hover:bg-emerald-600`} disabled={envoi || c.carte.statut_lecture !== 'lue'} onClick={envoyer}>
-          Valider la carte, {nb} débat(s) et {axesGardes.filter(Boolean).length + axesMiens.length} axe(s)
+        <button className={`${BTN} bg-emerald-700 hover:bg-emerald-600`} disabled={envoi || c.carte.statut_lecture !== 'lue' || nonQualifiees > 0 || nonTranches > 0} onClick={envoyer}>
+          Valider la carte, {journal.length} correction(s), {nb} débat(s) et {axesGardes.filter(Boolean).length + axesMiens.length} axe(s)
         </button>
+        {nonQualifiees > 0 && <span className="text-xs text-amber-400">{nonQualifiees} correction(s) à qualifier (tableau des lignes)</span>}
+        {nonTranches > 0 && <span className="text-xs text-amber-400">{nonTranches} conflit(s) à trancher (en tête de la carte)</span>}
         {c.carte.statut_lecture !== 'lue' && <span className="text-xs text-amber-400">une carte non lue ne se valide pas</span>}
       </div>
       {err && <p className="text-xs text-red-400">{err}</p>}
@@ -404,9 +410,34 @@ function Validation({ vue, emetteur, onFait }) {
   )
 }
 
+// Lot 5a : les corrections de la validation en vigueur, rejouées par le serveur sur la carte affichée (`retenue`) :
+// appliquées → reprises dans votre journal ; déjà acquises → laissées ; en conflit → à trancher (abandonner, puis
+// refaire à la main si elle garde son sens). Rien n'est perdu en silence : le serveur refuse une validation qui oublie.
+function departDe(vue) {
+  const ve = vue && vue.validation_en_vigueur
+  const c = vue && vue.carte
+  const journal = [], conflits = []
+  if (!ve || !c) return { journal, conflits }
+  const sorts = (c.retenue && c.retenue.sorts) || []
+  ;(ve.gestes || []).forEach((g, i) => {
+    const s = sorts[i] || {}
+    const texte = `${g.geste.ligne[0]}${g.geste.noms.length ? ` → ${g.geste.noms.join(', ')}` : ''}${g.geste.vers ? ` (vers ${g.geste.vers[0] || 'premier niveau'})` : ''} — validation du ${ve.le}`
+    if (s.sort === 'conflit') conflits.push({ rang: i + 1, genre: g.geste.genre, texte, motif: s.motif, qualification: g.qualification })
+    else if (s.sort !== 'deja_acquis') journal.push(geste(g.geste.genre, g.geste.ligne, { vers: g.geste.vers, noms: g.geste.noms, qualification: g.qualification, texte }))
+  })
+  return { journal, conflits }
+}
+
 export default function CarteEmetteur({ emetteur }) {
   const [vue, setVue] = useState(null)
   const [err, setErr] = useState(null)
+  const [journal, setJournal] = useState([])
+  const [conflits, setConflits] = useState([])
+  const [abandons, setAbandons] = useState([])
+  useEffect(() => {
+    const d = departDe(vue)
+    setJournal(d.journal); setConflits(d.conflits); setAbandons([])
+  }, [vue])
 
   const charger = useCallback(async () => {
     try {
@@ -443,9 +474,28 @@ export default function CarteEmetteur({ emetteur }) {
         )}
         {c && (
           <>
-            {(c.lignes || []).length > 0 && (
-              <Repli niveau={2} titre={`Lignes de la carte (${c.lignes.length})`} resume="tableau à réorganiser (maquette)">
-                <TableauLignes key={c.empreinte} carte={carte} />
+            {conflits.length > 0 && (
+              <div className="space-y-1 rounded-xl border border-red-900 px-3 py-2 text-xs">
+                <Titre>Corrections à trancher ({conflits.length})</Titre>
+                <p className="text-gray-400">La carte a été relevée de nouveau : ces corrections de votre validation précédente ne
+                  s'appliquent plus. Abandonnez-les ; si l'une garde son sens, refaites-la sur le tableau.</p>
+                <ul className="space-y-1">{conflits.map(x => (
+                  <li key={x.rang} className="text-gray-300">
+                    <label className="flex items-start gap-2">
+                      <input type="checkbox" checked={abandons.includes(x.rang)}
+                        onChange={e => setAbandons(a => e.target.checked ? [...a, x.rang] : a.filter(r => r !== x.rang))} />
+                      <span>n° {x.rang} <span className="font-mono text-gray-500">{x.genre}</span> — {x.texte}
+                        <span className="text-gray-500"> ({QUALIFS[x.qualification] || x.qualification})</span>
+                        <span className="block text-red-300">{x.motif}</span></span>
+                    </label>
+                  </li>))}
+                </ul>
+              </div>
+            )}
+            {(c.arbre || []).length > 0 && (
+              <Repli niveau={2} titre={`Lignes de la carte (${(c.retenue ? c.retenue.arbre : c.arbre).length})`}
+                resume={journal.length ? `${journal.length} correction(s) de votre part` : 'telles que relevées'}>
+                <TableauLignes key={c.empreinte} vue={vue} emetteur={emetteur} journal={journal} setJournal={setJournal} />
               </Repli>
             )}
             {(carte.metiers || []).length > 0 && (
@@ -485,15 +535,21 @@ export default function CarteEmetteur({ emetteur }) {
                 <p>par {ve.auteur} le {ve.le} — « {ve.motif} »
                   {!ve.sur_la_carte_en_vigueur && <span className="text-amber-400"> · la carte a été refaite depuis : à revalider</span>}</p>
                 <ul className="list-disc pl-5 text-gray-400">{ve.debats.map((d, i) => <li key={i}>{d.question} <span className="text-gray-600">({d.origine === 'propose' ? 'proposé' : 'le vôtre'})</span></li>)}</ul>
+                {ve.sur_la_carte_en_vigueur && c.mesure && c.mesure.corrections > 0 && (
+                  <p className="text-gray-400">Vos corrections : {c.mesure.corrections} ({c.mesure.propres_au_dossier} propre(s) au dossier,
+                    {' '}{c.mesure.causes_de_methode} cause(s) de méthode) — {c.mesure.lignes_touchees_par_la_methode} ligne(s) sur {c.mesure.lignes} touchée(s) par la méthode.</p>
+                )}
                 {(ve.axes || []).length > 0 && <>
                   <p className="text-gray-500">Axes de suivi retenus :</p>
                   <ul className="list-disc pl-5 text-gray-400">{ve.axes.map((a, i) => <li key={i}>{a.nom} — {a.parametre} <span className="text-gray-600">({a.origine === 'propose' ? 'proposé' : 'le vôtre'})</span></li>)}</ul>
                 </>}
               </div>
             )}
-            {(!ve || !ve.sur_la_carte_en_vigueur) && (
+            {(!ve || !ve.sur_la_carte_en_vigueur || JSON.stringify(journal.map(versServeur))
+                !== JSON.stringify((ve.gestes || []).map(g => ({ ...g.geste, qualification: g.qualification })).map(versServeur))) && (
               <Repli niveau={2} titre={`Débats, axes de suivi et validation (${(carte.debats || []).length} débat(s), ${(carte.axes || []).length} axe(s) proposé(s))`}>
-                <Validation key={c.empreinte} vue={vue} emetteur={emetteur} onFait={setVue} />
+                <Validation key={c.empreinte} vue={vue} emetteur={emetteur} onFait={setVue}
+                  journal={journal} conflits={conflits} abandons={abandons} />
               </Repli>
             )}
             <p className="text-[11px] text-gray-500">

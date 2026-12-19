@@ -451,4 +451,12 @@ correction est qualifiée d'un clic, « propre au dossier » ou « cause de mét
 s'applique plus au trimestre suivant est **tranchée par l'utilisateur** (montrée nommée en tête de la relecture,
 reprise ou abandonnée), jamais abandonnée d'elle-même.
 
+**Lot 5a CONSTRUIT le 2026-12-19** (contrat 2.2.0, référentiel 2.5.0 ; détail : `app/modules/carte/ARCHITECTURE.md`).
+Précisé à la construction : (1) un débat proposé par le modèle ne peut ni retirer ni rattacher (consigne des débats
+inchangée — aucune carte n'est refaite par ce lot) ; (2) une correction qui ne change rien est refusée à la
+validation, et « déjà acquise » au rejeu (elle n'a pas à être reprise) ; (3) l'ordre des lignes sous une même
+parente n'est pas une correction ; (4) le tableau affiché est toujours celui que rend le serveur (route d'aperçu,
+rien d'écrit) — l'écran ne recalcule rien. Reste à faire : l'acceptation à l'écran (NVDA, RVMD, SpaceX) après le
+déploiement du frontend (bloqué par le disque) ; la mesure agrégée sur le portefeuille.
+
 6. **Acceptation** puis suppression de l'inventaire de l'ancien code.

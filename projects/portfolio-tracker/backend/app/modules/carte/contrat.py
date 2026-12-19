@@ -24,6 +24,10 @@ faisant foi ; segments des comptes en plancher ; un métier trouvé dans les pag
 relecture), le découpage de chacun (par produits, par sous-marchés publiés, en bloc), l'inventaire des produits ×
 marchés classé en champs fixes et groupé par le code, et la DÉCISION de chaque élément, prise par la structure
 (`parcours.py`). Le modèle ne propose plus que les débats.
+Lot 5a (2026-12-19, contrat 2.2.0) : vos CORRECTIONS enregistrées — les gestes du tableau des lignes (deux genres de
+plus : `retirer`, `rattacher`), chacun qualifié « propre au dossier » ou « cause de méthode », rangés dans la
+validation ; la carte RETENUE = la carte relevée + ces gestes ; sur une carte relevée de nouveau, les gestes de la
+validation précédente sont REJOUÉS un par un (appliqué, déjà acquis, ou conflit nommé que vous tranchez).
 """
 from __future__ import annotations
 
@@ -33,7 +37,7 @@ from typing import Any, Mapping, Protocol, Sequence
 from app.modules.chef_de_dossier.contrat import Depense
 from app.modules.comptes import contrat as m4
 
-VERSION_CONTRAT = "2.1.0"
+VERSION_CONTRAT = "2.2.0"
 NOM_DU_MODULE = "carte"
 
 # Le statut d'un élément (fermé ; arbitrage du 2026-12-12, question 1 → a).
@@ -89,7 +93,24 @@ CREER = "creer"            # un élément de l'inventaire devient une ligne sous
 DEPLACER = "deplacer"      # la ligne (et ses sous-lignes) passe sous `vers` (vide : au premier niveau)
 RENOMMER = "renommer"      # la ligne prend le nom `noms[0]`
 SUIVRE = "suivre"          # les lignes ne changent pas : on suit `noms[0]` en axe de suivi, qui informe `ligne`
-GESTES = (FONDRE, SCINDER, CREER, DEPLACER, RENOMMER, SUIVRE)
+GESTES_DES_DEBATS = (FONDRE, SCINDER, CREER, DEPLACER, RENOMMER, SUIVRE)   # ce qu'un débat proposé peut dire
+# Contrat 2.2.0 (lot 5a) : vos corrections au tableau.
+RETIRER = "retirer"        # la ligne sort du tableau (sans sous-lignes) ; son élément reste à l'inventaire
+RATTACHER = "rattacher"    # un élément non classé (`ligne`, clé de l'inventaire) reçoit le métier `vers` ; les
+                           # lignes ne changent pas
+GESTES = (FONDRE, SCINDER, CREER, DEPLACER, RENOMMER, SUIVRE, RETIRER, RATTACHER)
+GESTES_SANS_EFFET_SUR_LES_LIGNES = (SUIVRE, RATTACHER)
+
+# La qualification d'une correction (arbitrage du 2026-12-19) : le décompte du directeur de la recherche.
+PROPRE_AU_DOSSIER = "propre_au_dossier"     # un cas particulier de cette société
+CAUSE_DE_METHODE = "cause_de_methode"       # un défaut de méthode, à corriger pour tout le portefeuille
+QUALIFICATIONS = (PROPRE_AU_DOSSIER, CAUSE_DE_METHODE)
+
+# Le sort d'un geste rejoué sur une carte (lot 5a).
+APPLIQUE = "applique"
+DEJA_ACQUIS = "deja_acquis"     # la carte fait déjà ce que le geste faisait : rien à rejouer
+CONFLIT = "conflit"             # le geste ne s'applique plus : à trancher par vous, jamais avalé
+SORTS = (APPLIQUE, DEJA_ACQUIS, CONFLIT)
 
 
 class ReferentielInvalide(Exception):
@@ -303,90 +324,44 @@ class Carte:
 
     def arrivee(self, gestes: tuple[Geste, ...]) -> tuple[Rangee, ...]:
         """Le tableau des lignes après les gestes, appliqués dans l'ordre à une copie. Pure. `GesteImpossible`
-        (motif nommé) si un geste ne s'applique pas."""
-        rangs = list(self.arbre())
-        noms_inv = {e.cle(): e.nom + (f" × {e.marche}" if e.marche else "") for e in self.elements}
-
-        def ou(cle: tuple[str, str] | None, quoi: str) -> int:
-            i = next((i for i, r in enumerate(rangs) if r.cle == cle), None)
-            if i is None:
-                raise GesteImpossible(f"{quoi} : ligne absente du tableau à ce moment ({cle})")
-            return i
-
-        def fin(i: int) -> int:    # l'indice qui suit la ligne i et ses sous-lignes
-            j = i + 1
-            while j < len(rangs) and rangs[j].niveau > rangs[i].niveau:
-                j += 1
-            return j
-
+        (motif nommé) si un geste ne s'applique pas, ou si l'ensemble ne change rien aux lignes (sauf un geste
+        sans effet sur les lignes : suivre, rattacher)."""
+        rangs = self.arbre()
         for n, g in enumerate(gestes, 1):
-            quoi = f"geste {n} ({g.genre})"
-            if g.genre not in GESTES:
-                raise GesteImpossible(f"{quoi} : genre inconnu (permis : {', '.join(GESTES)})")
-            if g.genre == CREER:
-                if any(r.cle == g.ligne for r in rangs):
-                    raise GesteImpossible(f"{quoi} : c'est déjà une ligne")
-                if g.ligne not in noms_inv:
-                    raise GesteImpossible(f"{quoi} : élément absent de l'inventaire ({g.ligne})")
-                p = ou(g.vers, quoi)
-                rangs.insert(fin(p), Rangee(g.ligne, noms_inv[g.ligne], rangs[p].niveau + 1))
-                continue
-            i = ou(g.ligne, quoi)
-            j = fin(i)
-            if g.genre == SUIVRE:
-                if len(g.noms) != 1 or not g.noms[0].strip():
-                    raise GesteImpossible(f"{quoi} : le nom de ce qu'on suit, et un seul")
-                continue
-            if g.genre == RENOMMER:
-                if len(g.noms) != 1 or not g.noms[0].strip():
-                    raise GesteImpossible(f"{quoi} : un nom, et un seul")
-                rangs[i] = Rangee(rangs[i].cle, g.noms[0].strip(), rangs[i].niveau)
-            elif g.genre == SCINDER:
-                noms = [x.strip() for x in g.noms if x.strip()]
-                if len(noms) < 2:
-                    raise GesteImpossible(f"{quoi} : au moins deux lignes d'arrivée")
-                r = rangs[i]
-                neuves = [Rangee((r.cle[0], f"{r.cle[1]}#{k}"), x, r.niveau) for k, x in enumerate(noms, 1)]
-                rangs[i:j] = neuves[:1] + rangs[i + 1:j] + neuves[1:]   # les sous-lignes suivent la première
-            elif g.genre == FONDRE:
-                p = ou(g.vers, quoi)
-                if i <= p < j:
-                    raise GesteImpossible(f"{quoi} : une ligne ne se fond pas dans une de ses sous-lignes")
-                r, sous = rangs[i], rangs[i + 1:j]
-                cible = rangs[p]
-                del rangs[i:j]
-                p = ou(cible.cle, quoi)
-                rangs[p] = Rangee(cible.cle, f"{cible.nom} (avec {r.nom})", cible.niveau)
-                d = cible.niveau + 1 - (r.niveau + 1)
-                rangs[fin(p):fin(p)] = [Rangee(x.cle, x.nom, x.niveau + d) for x in sous]
-            else:   # DEPLACER
-                bloc = rangs[i:j]
-                if g.vers is None or g.vers == ("", ""):
-                    del rangs[i:j]
-                    d = -bloc[0].niveau
-                    rangs += [Rangee(x.cle, x.nom, x.niveau + d) for x in bloc]
-                    continue
-                p = ou(g.vers, quoi)
-                if i <= p < j:
-                    raise GesteImpossible(f"{quoi} : une ligne ne se déplace pas sous une de ses sous-lignes")
-                cible = rangs[p]
-                del rangs[i:j]
-                p = ou(cible.cle, quoi)
-                d = cible.niveau + 1 - bloc[0].niveau
-                rangs[fin(p):fin(p)] = [Rangee(x.cle, x.nom, x.niveau + d) for x in bloc]
-
-        def parents(t: Sequence[Rangee]) -> list[tuple[str, int, str]]:   # chaque ligne, son niveau, sa parente
-            pile: list[Rangee] = []
-            out = []
-            for r in t:
-                pile = [x for x in pile if x.niveau < r.niveau]
-                out.append((r.nom, r.niveau, pile[-1].nom if pile else ""))
-                pile.append(r)
-            return sorted(out)
-        if parents(rangs) == parents(self.arbre()) and not any(g.genre == SUIVRE for g in gestes):
+            if g.genre not in GESTES_DES_DEBATS:   # retirer, rattacher : vos corrections, jamais un débat proposé
+                raise GesteImpossible(f"geste {n} ({g.genre}) : genre inconnu d'un débat (permis : "
+                                      f"{', '.join(GESTES_DES_DEBATS)})")
+            rangs = appliquer(self, rangs, g, f"geste {n} ({g.genre})")
+        if _forme_du_tableau(rangs) == _forme_du_tableau(self.arbre()) and not any(
+                g.genre in GESTES_SANS_EFFET_SUR_LES_LIGNES for g in gestes):
             raise GesteImpossible("les gestes ne changent rien aux lignes (même nom, même niveau, même parente) : "
                                   "décrivez le changement que le débat propose")
-        return tuple(rangs)
+        return rangs
+
+    def rejouer(self, gestes: Sequence[Geste]) -> tuple[tuple[Rangee, ...], tuple["Sort", ...]]:
+        """Rejoue des gestes (ceux d'une validation) sur cette carte, un par un (lot 5a) : chacun est appliqué, déjà
+        acquis (il ne changerait rien : la carte le fait déjà) ou en conflit (il ne s'applique plus, motif nommé) —
+        un conflit n'arrête pas les suivants. Pure. Rend le tableau obtenu et le sort de chaque geste."""
+        rangs = self.arbre()
+        sorts = []
+        for n, g in enumerate(gestes, 1):
+            try:
+                apres = appliquer(self, rangs, g, f"correction {n} ({g.genre})")
+            except GesteImpossible as exc:
+                sorts.append(Sort(n, CONFLIT, str(exc)))
+                continue
+            if g.genre == RATTACHER:
+                fait = not any(e.cle() == g.ligne and e.traitement not in TRAITEMENTS for e in self.elements)
+                sorts.append(Sort(n, DEJA_ACQUIS if fait else APPLIQUE,
+                                  "l'élément a déjà un métier sur cette carte" if fait else ""))
+            elif g.genre == SUIVRE:
+                sorts.append(Sort(n, APPLIQUE))
+            elif _forme_du_tableau(apres) == _forme_du_tableau(rangs):
+                sorts.append(Sort(n, DEJA_ACQUIS, "la carte fait déjà ce que ce geste faisait"))
+            else:
+                sorts.append(Sort(n, APPLIQUE))
+            rangs = apres
+        return rangs, tuple(sorts)
 
     def cles(self) -> frozenset[tuple[str, str]]:
         """Ce qu'un débat ou une remarque peut désigner : les lignes et les éléments de l'inventaire."""
@@ -395,6 +370,122 @@ class Carte:
     def non_couverts(self) -> tuple[EntreeDeListe, ...]:
         """Les éléments des listes de l'émetteur qu'aucune ligne ne couvre (G3 : doit être vide)."""
         return tuple(e for e in self.listes if not e.couvert_par)
+
+
+@dataclass(frozen=True)
+class Sort:
+    """Ce qu'il advient d'un geste rejoué (lot 5a) : son rang (à partir de 1), son sort (`SORTS`), le motif."""
+    rang: int
+    sort: str
+    motif: str = ""
+
+
+def _forme_du_tableau(t: Sequence[Rangee]) -> list[tuple[str, int, str]]:
+    """Chaque ligne, son niveau, sa parente (par leurs noms) : deux tableaux de même forme ne diffèrent en rien
+    pour le lecteur."""
+    pile: list[Rangee] = []
+    out = []
+    for r in t:
+        pile = [x for x in pile if x.niveau < r.niveau]
+        out.append((r.nom, r.niveau, pile[-1].nom if pile else ""))
+        pile.append(r)
+    return sorted(out)
+
+
+def appliquer(carte: "Carte", rangs: Sequence[Rangee], g: Geste, quoi: str) -> tuple[Rangee, ...]:
+    """Un geste appliqué au tableau `rangs` d'une carte (son inventaire : `creer`, `rattacher`). Pure.
+    `GesteImpossible` (motif nommé, préfixé de `quoi`) s'il ne s'applique pas à ce tableau."""
+    from . import coeur
+    rangs = list(rangs)
+    noms_inv = {e.cle(): e.nom + (f" × {e.marche}" if e.marche else "") for e in carte.elements}
+    niveaux_max = int(coeur.referentiel()["dossier"]["tableau_niveaux"])
+
+    def ou(cle: tuple[str, str] | None) -> int:
+        i = next((i for i, r in enumerate(rangs) if r.cle == cle), None)
+        if i is None:
+            raise GesteImpossible(f"{quoi} : ligne absente du tableau à ce moment ({cle})")
+        return i
+
+    def fin(i: int) -> int:    # l'indice qui suit la ligne i et ses sous-lignes
+        j = i + 1
+        while j < len(rangs) and rangs[j].niveau > rangs[i].niveau:
+            j += 1
+        return j
+
+    def borne(bloc: Sequence[Rangee]) -> None:
+        if any(x.niveau >= niveaux_max for x in bloc):
+            raise GesteImpossible(f"{quoi} : le tableau a au plus {niveaux_max} niveaux")
+
+    if g.genre not in GESTES:
+        raise GesteImpossible(f"{quoi} : genre inconnu (permis : {', '.join(GESTES)})")
+    if g.genre == CREER:
+        if any(r.cle == g.ligne for r in rangs):
+            raise GesteImpossible(f"{quoi} : c'est déjà une ligne")
+        if g.ligne not in noms_inv:
+            raise GesteImpossible(f"{quoi} : élément absent de l'inventaire ({g.ligne})")
+        p = ou(g.vers)
+        neuve = Rangee(g.ligne, noms_inv[g.ligne], rangs[p].niveau + 1)
+        borne([neuve])
+        rangs.insert(fin(p), neuve)
+        return tuple(rangs)
+    if g.genre == RATTACHER:
+        if g.ligne not in noms_inv:
+            raise GesteImpossible(f"{quoi} : élément absent de l'inventaire ({g.ligne})")
+        p = ou(g.vers)
+        if rangs[p].niveau != 0:
+            raise GesteImpossible(f"{quoi} : on rattache un élément à un métier (une ligne du premier niveau)")
+        return tuple(rangs)
+    i = ou(g.ligne)
+    j = fin(i)
+    if g.genre == SUIVRE:
+        if len(g.noms) != 1 or not g.noms[0].strip():
+            raise GesteImpossible(f"{quoi} : le nom de ce qu'on suit, et un seul")
+    elif g.genre == RETIRER:
+        if j > i + 1:
+            raise GesteImpossible(f"{quoi} : la ligne a des sous-lignes — déplacez-les ou retirez-les d'abord")
+        del rangs[i]
+    elif g.genre == RENOMMER:
+        if len(g.noms) != 1 or not g.noms[0].strip():
+            raise GesteImpossible(f"{quoi} : un nom, et un seul")
+        rangs[i] = Rangee(rangs[i].cle, g.noms[0].strip(), rangs[i].niveau)
+    elif g.genre == SCINDER:
+        noms = [x.strip() for x in g.noms if x.strip()]
+        if len(noms) < 2:
+            raise GesteImpossible(f"{quoi} : au moins deux lignes d'arrivée")
+        r = rangs[i]
+        neuves = [Rangee((r.cle[0], f"{r.cle[1]}#{k}"), x, r.niveau) for k, x in enumerate(noms, 1)]
+        rangs[i:j] = neuves[:1] + rangs[i + 1:j] + neuves[1:]   # les sous-lignes suivent la première
+    elif g.genre == FONDRE:
+        p = ou(g.vers)
+        if i <= p < j:
+            raise GesteImpossible(f"{quoi} : une ligne ne se fond pas dans une de ses sous-lignes")
+        r, sous = rangs[i], rangs[i + 1:j]
+        cible = rangs[p]
+        d = cible.niveau + 1 - (r.niveau + 1)
+        sous = [Rangee(x.cle, x.nom, x.niveau + d) for x in sous]
+        borne(sous)
+        del rangs[i:j]
+        p = ou(cible.cle)
+        rangs[p] = Rangee(cible.cle, f"{cible.nom} (avec {r.nom})", cible.niveau)
+        rangs[fin(p):fin(p)] = sous
+    else:   # DEPLACER
+        bloc = rangs[i:j]
+        if g.vers is None or g.vers == ("", ""):
+            del rangs[i:j]
+            d = -bloc[0].niveau
+            rangs += [Rangee(x.cle, x.nom, x.niveau + d) for x in bloc]
+            return tuple(rangs)
+        p = ou(g.vers)
+        if i <= p < j:
+            raise GesteImpossible(f"{quoi} : une ligne ne se déplace pas sous une de ses sous-lignes")
+        cible = rangs[p]
+        d = cible.niveau + 1 - bloc[0].niveau
+        bloc = [Rangee(x.cle, x.nom, x.niveau + d) for x in bloc]
+        borne(bloc)
+        del rangs[i:j]
+        p = ou(cible.cle)
+        rangs[fin(p):fin(p)] = bloc
+    return tuple(rangs)
 
 
 LUE = "lue"
@@ -597,6 +688,13 @@ class AxeValide:
 
 
 @dataclass(frozen=True)
+class GesteValide:
+    """Une de vos corrections (lot 5a) : le geste et sa qualification (`QUALIFICATIONS`), dans l'ordre joué."""
+    geste: Geste
+    qualification: str
+
+
+@dataclass(frozen=True)
 class Validation:
     """Votre validation de la carte et des débats, en un lot (G7) : signée, motivée, datée, sur la carte que vous
     avez vue (son empreinte). Jamais prise par le système. La plus récente est en vigueur."""
@@ -607,6 +705,11 @@ class Validation:
     carte: str
     debats: tuple[DebatValide, ...]
     axes: tuple[AxeValide, ...] = ()
+    # Contrat 2.2.0 (lot 5a) : vos corrections, rejouées sur la carte vue avant d'être rangées ; `abandons` : les
+    # rangs (à partir de 1) des corrections de la validation précédente que vous abandonnez — toute correction
+    # précédente est reprise, déjà acquise, ou abandonnée par vous (jamais perdue en silence).
+    gestes: tuple[GesteValide, ...] = ()
+    abandons: tuple[int, ...] = ()
 
 
 @dataclass(frozen=True)
@@ -763,15 +866,27 @@ async def carte_en_vigueur(depot: Depot, emetteur: str) -> CarteRangee | None:
 
 
 async def valider(depot: Depot, emetteur: str, *, carte: str, auteur: str, motif: str, le: str,
-                  debats: Sequence[Mapping[str, Any]], axes: Sequence[Mapping[str, Any]] = ()) -> Validation:
+                  debats: Sequence[Mapping[str, Any]], axes: Sequence[Mapping[str, Any]] = (),
+                  gestes: Sequence[Mapping[str, Any]] = (), abandons: Sequence[Any] = ()) -> Validation:
     """Votre validation de la carte `carte` (son empreinte, celle que vous avez vue) et des débats retenus.
     `debats` : chacun `{"question", "lignes": [[nom, marche], …]}` et, pour un débat proposé, `"propose": i`
     (son rang dans les débats de la carte : sa pièce suit). `axes` (contrat 2.1.0) : les axes de suivi retenus,
     chacun `{"nom", "parametre", "lignes", "angle", "effet"}` et, proposé, `"propose": i` — sans plafond.
+    `gestes` (contrat 2.2.0, lot 5a) : vos corrections au tableau, dans l'ordre joué, chacune `{"genre", "ligne":
+    [clé], "vers": [clé] | None, "noms": [...], "qualification"}` — rejouées sur la carte avant d'être rangées.
+    `abandons` : les rangs des corrections de la validation précédente que vous abandonnez (toute correction
+    précédente est reprise, déjà acquise ou abandonnée).
     Refusée si la carte n'est plus celle en vigueur."""
     from . import rangement
     return await rangement.valider(depot, emetteur, carte=carte, auteur=auteur, motif=motif, le=le, debats=debats,
-                                   axes=axes)
+                                   axes=axes, gestes=gestes, abandons=abandons)
+
+
+async def apercu(depot: Depot, emetteur: str, *, carte: str, gestes: Sequence[Mapping[str, Any]]) -> dict[str, Any]:
+    """Le tableau des lignes après vos corrections en cours (lot 5a), sur la carte `carte` (son empreinte) : chacune
+    rejouée par le code, avec son sort (appliqué, déjà acquis, conflit nommé). Rien d'écrit."""
+    from . import rangement
+    return await rangement.apercu(depot, emetteur, carte=carte, gestes=gestes)
 
 
 async def validation_en_vigueur(depot: Depot, emetteur: str) -> Validation | None:
@@ -803,4 +918,6 @@ __all__ = [
     "ValidationRefusee", "CarteRangee", "DebatValide", "Validation", "VueCarte", "EnvoiCarte", "Depot",
     "DepotMemoire", "depot_base", "etablir_au_dossier", "pas_carte", "ranger_envoi", "carte_en_vigueur", "valider",
     "validation_en_vigueur", "vue_ecran", "documents_des_demandes",
+    "Geste", "Rangee", "GesteImpossible", "GESTES", "RETIRER", "RATTACHER", "QUALIFICATIONS", "PROPRE_AU_DOSSIER",
+    "CAUSE_DE_METHODE", "GESTES_DES_DEBATS", "apercu", "GesteValide", "Sort", "SORTS", "APPLIQUE", "DEJA_ACQUIS", "CONFLIT", "appliquer",
 ]

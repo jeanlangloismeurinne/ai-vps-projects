@@ -38,6 +38,8 @@ class CorpsValidation(BaseModel):
     motif: str
     debats: list[dict[str, Any]]
     axes: list[dict[str, Any]] = []
+    gestes: list[dict[str, Any]] = []      # lot 5a : vos corrections au tableau, qualifiées
+    abandons: list[int] = []               # lot 5a : corrections précédentes abandonnées (leur rang)
 
 
 async def _vue(monde: Any, emetteur: str) -> dict:
@@ -52,6 +54,22 @@ async def vue_carte(emetteur: str) -> dict:
         return await _vue(T.monde_en_base(conn), emetteur)
 
 
+class CorpsApercu(BaseModel):
+    model_config = ConfigDict(extra="forbid")
+    carte: str
+    gestes: list[dict[str, Any]] = []
+
+
+@router.post("/v2/emetteurs/{emetteur}/carte/apercu")
+async def apercu(emetteur: str, corps: CorpsApercu) -> dict:
+    """Lot 5a : le tableau après vos corrections en cours, rejouées par le serveur. Rien d'écrit."""
+    async with get_db_session() as conn:
+        try:
+            return await CARTE.apercu(T.monde_en_base(conn).cartes, emetteur, carte=corps.carte, gestes=corps.gestes)
+        except CARTE.ValidationRefusee as e:
+            raise HTTPException(409, detail=str(e)) from None   # aperçu : la carte refaite depuis
+
+
 @router.post("/v2/emetteurs/{emetteur}/carte/validation")
 async def valider(emetteur: str, corps: CorpsValidation) -> dict:
     async with get_db_session() as conn:
@@ -59,7 +77,7 @@ async def valider(emetteur: str, corps: CorpsValidation) -> dict:
         try:
             await T.valider_carte(monde, emetteur, carte=corps.carte, auteur=T.UTILISATEUR, motif=corps.motif,
                                   le=date.today().isoformat(), debats=corps.debats,
-                                  axes=corps.axes)
+                                  axes=corps.axes, gestes=corps.gestes, abandons=corps.abandons)
         except T.GesteRefuse as e:
             raise HTTPException(status_code=409, detail=str(e))
         except CD.EcritureConcurrente:

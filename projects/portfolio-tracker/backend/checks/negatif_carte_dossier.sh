@@ -54,6 +54,17 @@ mutations=(
 "$G¦    if en_vigueur.carte.statut_lecture != C.LUE:¦    if False:¦[V] une carte non lue"
 "$G¦                                    piece=carte.debats[propose - 1].piece))¦                                    piece=None))¦[V] un débat proposé garde sa pièce"
 "$G¦\"sur_la_carte_en_vigueur\": c is not None and v.carte == c.empreinte¦\"sur_la_carte_en_vigueur\": c is not None¦[V] la carte refaite"
+# [C] vos corrections (contrat 2.2.0, lot 5a)
+"$G¦        if qualifiees and g.get(\"qualification\") not in C.QUALIFICATIONS:¦        if False:¦[C] correction sans qualification"
+"$G¦        if s.sort == C.CONFLIT:¦        if False:¦[C] correction sans qualification"
+"$G¦        if s.sort == C.DEJA_ACQUIS:¦        if False:¦[C] correction sans qualification"
+"$G¦                if a.geste not in reprises and s.sort != C.DEJA_ACQUIS and s.rang not in rangs]¦                if False]¦[C] une correction précédente ni reprise ni abandonnée"
+"$G¦                     gestes=corrections,¦                     gestes=(),¦[C] vos corrections sont rangées"
+"$G¦    gestes = () if v is None else tuple(g.geste for g in v.gestes)¦    gestes = ()¦[C] la carte retenue"
+"$G¦    touchees = {g.geste.ligne for g in v.gestes if g.qualification == C.CAUSE_DE_METHODE}¦    touchees = {g.geste.ligne for g in v.gestes}¦[C] la mesure"
+"$G¦    rangs, sorts = en_vigueur.carte.rejouer([g.geste for g in _lire_gestes(gestes, qualifiees=False)])¦    rangs, sorts = en_vigueur.carte.rejouer([])¦[C] l'aperçu"
+"$G¦    if en_vigueur is None or carte != en_vigueur.empreinte:¦    if en_vigueur is None:¦[C] l'aperçu"
+"$G¦\"mesure\": None if v is None or v.carte != c.empreinte¦\"mesure\": None if v is None¦[C] carte relevée de nouveau"
 # [B] le dossier, conduit par le déclencheur
 "$TE¦                releve_permis=(not pause and noms_pas[\"filtres\"] in etat_c.faits¦                releve_permis=(not pause¦[B] sans demande à la collecte aussi"
 "$TJ¦    \"carte\": true¦    \"carte\": false¦[B] après le tri des filtres"

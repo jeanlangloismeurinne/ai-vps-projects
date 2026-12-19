@@ -4,6 +4,25 @@ Dossier d'ouverture, tri, arbitrages et acceptation (G1-G14) : `roadmap/V3/M6-ca
 
 ## Ce qui existe (lots 1 à 4b ; contrat 2.0.0, référentiel 2.0.0, 2026-12-13)
 
+**Lot 5a (2026-12-19, contrat 2.2.0, référentiel 2.5.0 — vos corrections, spécification validée le même jour)** :
+- deux gestes de plus pour vos corrections : `retirer` (une ligne sans sous-lignes sort du tableau ; son élément reste
+  à l'inventaire) et `rattacher` (un élément non classé reçoit un métier ; lignes inchangées). Un débat proposé ne
+  dit que `GESTES_DES_DEBATS` (consigne inchangée : aucune carte refaite) ; `Carte.arrivee` refuse les autres ;
+- le moteur est `contrat.appliquer` (un geste, pur) ; `Carte.rejouer(gestes)` les rejoue un par un et rend le sort de
+  chacun (`Sort` : appliqué, déjà acquis — il ne changerait rien —, conflit nommé ; un conflit n'arrête pas les
+  suivants). Le tableau a au plus `dossier.tableau_niveaux` niveaux (3 : métier, ligne, sous-ligne) ;
+- `Validation.gestes` (`GesteValide` : le geste et sa qualification, propre au dossier / cause de méthode) et
+  `Validation.abandons` : rejouées sur la carte vue avant d'être rangées (conflit ou geste sans effet : refusée) ;
+  toute correction de la validation précédente est reprise (même geste), déjà acquise, ou abandonnée — sinon la
+  validation est refusée en la nommant (arbitrage du 2026-12-19 : jamais perdue en silence). Aucune table neuve ;
+- `rangement.retenue` (la carte retenue = relevée + corrections de la validation en vigueur, avec le sort de
+  chacune), `rangement.mesure` (corrections par qualification, part des lignes touchées par une cause de méthode ;
+  seulement sur la carte validée), `rangement.apercu` (vos corrections en cours rejouées, rien d'écrit — route
+  `POST /v2/emetteurs/{e}/carte/apercu` ; l'écran ne recalcule jamais le tableau) ;
+- écran : `TableauLignes.js` (réel : glisser-déposer → gestes typés par clé, journal qualifié, bac des non classés,
+  inventaire hors lignes) ; `CarteEmetteur.js` (journal repris de la validation en vigueur, conflits à trancher en
+  tête, validation envoyant gestes et abandons, mesure affichée).
+
 **Lot 4c (2026-12-18, contrat 2.1.0, référentiel 2.2.0 — relecture G7 de l'utilisateur)** :
 - la **zone** n'est plus dans l'identité d'une ligne (`Element.cle` = produit × quoi × moment ; `ou` est un
   paramètre, les zones relevées jointes par « / ») ; la géographie s'exprime dans les métiers et sous-marchés
@@ -139,7 +158,8 @@ de chaque métier que la société publie, puis va chercher ce qu'il n'a pas su 
 
 ## Ce qui n'existe PAS encore
 
-- **Lot 5** (relecture conversationnelle) : voir `roadmap/V3/M6-carte-sources-profit.md` §5. Outil de mesure du
+- **Lot 5b** (le chat : « pourquoi cette ligne ? », « il manque X », gestes proposés) : voir
+  `roadmap/V3/M6-carte-sources-profit.md` « Spécification du lot 5 ». Mesure agrégée sur le portefeuille : à faire. Outil de mesure du
   relecteur seul : `tools/mesurer_carte.sh relire TICKER` (rien rangé).
 
 ## L'écran (lot 3c, 2026-12-12 ; contrat 1.4.0, référentiel 1.5.0)
