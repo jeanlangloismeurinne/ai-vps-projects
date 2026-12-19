@@ -524,4 +524,9 @@ avec sa mesure (renvoyée, citations non retrouvées, propositions montrées / �
 ne refait aucune carte. Contrôles : `check_carte_chat` 45/0 (négatif 31/31), `check_carte_api` 28/0 (négatif 31/31),
 `check_carte_persist` [B6] (négatif : partie 1 6/6, partie 2 34/34 — deux trous trouvés par lui et fermés : un champ
 absent rendait le CHECK NULL, donc accepté ; la dépense web négative n'était pas éprouvée).
+**Déployé le 2026-12-19 (commit dc50d0a, backend et écran)** ; essai réel sur NVDA (« pourquoi Hugging Face… ? »,
+0,0005 $) : réponse sourcée, 4 citations toutes retrouvées mot pour mot, aucun renvoi ; une proposition
+« rattacher Hugging Face à Data Center » écartée à juste titre (rattacher ne vaut que pour un élément de
+l'inventaire ; Hugging Face est un métier : le geste juste serait « fondre » ou « deplacer ») — à surveiller à
+l'acceptation : si le modèle confond encore les gestes, préciser la consigne (ce que chaque geste peut viser).
 6. **Acceptation** puis suppression de l'inventaire de l'ancien code.
