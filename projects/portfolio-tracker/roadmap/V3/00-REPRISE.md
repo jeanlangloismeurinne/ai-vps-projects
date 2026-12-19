@@ -63,6 +63,10 @@ sans effet refusé) ; étape « axes de suivi » ; validation des axes. Relevés
 geste « suivre » ; le découpage choisi par la société (tous les découpages des comptes montrés, un seul retenu par le
 code, un métier peut être une zone) ; **maquette du tableau VALIDÉE**. Détail : `M6-carte-sources-profit.md`
 « Arbitrages du 2026-12-19 ».
+⚠️ **Écran NON déployé** (commit 99b0570 : tri des axes, geste « suivre » déjà en ligne depuis 5c233d8) : disque à
+1,4 Go libre, le build du frontend l'a porté à 100 % le 2026-12-19 ; aucune image Docker inutilisée, cache de build
+vide ; l'utilisateur a refusé de réduire les journaux système. À déployer (`compose-deploy.sh portfolio-frontend
+--rebuild-only`) quand de la place aura été faite. Cartes NVDA/RVMD/SpaceX à relever de nouveau sous 2.4.0 (≈ 0,04 $).
 **Prochain pas** : spécification du lot 5 (relecture de la carte : gestes enregistrés au PV, rejoués sur une carte
 relevée de nouveau, chat qui propose des gestes), à faire valider, puis construction.
 
