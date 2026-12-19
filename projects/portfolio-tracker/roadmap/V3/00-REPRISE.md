@@ -63,18 +63,18 @@ sans effet refusé) ; étape « axes de suivi » ; validation des axes. Relevés
 geste « suivre » ; le découpage choisi par la société (tous les découpages des comptes montrés, un seul retenu par le
 code, un métier peut être une zone) ; **maquette du tableau VALIDÉE**. Détail : `M6-carte-sources-profit.md`
 « Arbitrages du 2026-12-19 ».
-⚠️ **Écran NON déployé** (commit 99b0570 : tri des axes, geste « suivre » déjà en ligne depuis 5c233d8) : disque à
-1,4 Go libre, le build du frontend l'a porté à 100 % le 2026-12-19 ; aucune image Docker inutilisée, cache de build
-vide ; l'utilisateur a refusé de réduire les journaux système. À déployer (`compose-deploy.sh portfolio-frontend
---rebuild-only`) quand de la place aura été faite. Cartes NVDA/RVMD/SpaceX à relever de nouveau sous 2.4.0 (≈ 0,04 $).
+Écran du 2026-12-19 déployé avec le lot 5a (voir ci-dessous).
 **Spécification du lot 5 VALIDÉE le 2026-12-19** (`M6-carte-sources-profit.md` « Spécification du lot 5 ») : 5a
 d'abord (corrections enregistrées dans la validation, chacune qualifiée propre au dossier / cause de méthode, carte
 retenue = relevée + corrections, rejouées sur une carte relevée de nouveau, conflit tranché par l'utilisateur, mesure)
 — gratuit ; 5b ensuite (chat). **Lot 5a CONSTRUIT le 2026-12-19** (contrat 2.2.0, référentiel 2.5.0 : gestes `retirer`,
 `rattacher` ; corrections qualifiées dans la validation ; rejeu et conflits ; route d'aperçu ; écran réel du tableau) —
-contrôles et négatifs : voir `LIGNE_DE_BASE.md` et le commit. **Prochain pas** : déployer (backend possible ; frontend
-quand le disque le permet), puis acceptation de 5a à l'écran sur NVDA, RVMD, SpaceX (une validation avec corrections ;
-carte relevée de nouveau sous le même référentiel : tout se rejoue sans conflit) ; puis spécifier 5b (chat).
+négatifs carte 156/156, dossier 95/95, écran 28/28 ; suite 8173 (seul rouge connu). **Déployé le 2026-12-19 (commit
+a911037, backend ET écran — l'écran du 2026-12-19 part avec)** après avoir vidé le cache npm (disque : 1,4 → 9,6 Go
+libres). Vérifié en production : carte NVDA rang 620, 11 lignes, aperçu d'une correction rejoué par le serveur.
+**Prochain pas** : acceptation de 5a à l'écran par l'utilisateur sur NVDA, RVMD, SpaceX (une validation avec
+corrections qualifiées ; carte relevée de nouveau sous le même référentiel : tout se rejoue sans conflit) ; puis
+spécifier 5b (chat).
 
 **Ensuite, lot 5 de M6 (arbitré le 2026-12-13)** : relecture conversationnelle de la carte (glisser-déposer + chat ;
 le chat propose, un geste typé confirmé modifie la carte ; journal des corrections = mesure de l'autonomie) —
