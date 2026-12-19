@@ -459,4 +459,50 @@ parente n'est pas une correction ; (4) le tableau affiché est toujours celui qu
 rien d'écrit) — l'écran ne recalcule rien. Reste à faire : l'acceptation à l'écran (NVDA, RVMD, SpaceX) après le
 déploiement du frontend (bloqué par le disque) ; la mesure agrégée sur le portefeuille.
 
+
+**Acceptation de 5a à l'écran (2026-12-19)** : NVDA validée par l'utilisateur (validation rang 461, carte 620) —
+« ça me convient » — mais **sans aucune correction** : ni le rejeu ni le conflit ne sont éprouvés par elle. RVMD et
+SpaceX à faire plus tard par l'utilisateur, avec au moins une correction (RVMD : la ligne « EU » de daraxonrasib).
+
+### Spécification du lot 5b (le chat) — PROPOSÉE le 2026-12-19, à valider
+
+Maquette cliquable sur la vraie carte NVDA (rang 620) : https://claude.ai/artifact/ARpoPzjUYTHpiiMKBrNden (rien
+d'enregistré, aucun appel au modèle ; les textes de l'analyste y sont écrits à la main, les citations sont les vraies).
+
+**Ce que ferait un vrai fonds.** En séance, le gérant demande à l'analyste « pourquoi cette ligne ? » : l'analyste
+répond la pièce sous les yeux, pas de mémoire. « Il manque X » : l'analyste ne l'ajoute pas au tableau sur parole ;
+il va chercher le document, refait son travail, et revient. L'analyste peut proposer de déplacer une ligne ; c'est
+le gérant qui décide, et le procès-verbal garde la décision, pas la conversation.
+
+**Proposé :**
+1. *« Pourquoi ? »* — un clic sur une ligne (ou une question libre) : le modèle (Flash) reçoit la carte, la ligne et
+   les pièces qu'elle cite (texte de M3 autour des lignes citées) ; il répond en citant ses pièces par leur clé et
+   leurs lignes, **le code retrouve chaque extrait mot pour mot** (#126, #141) ; une réponse dont un extrait ne se
+   retrouve pas est renvoyée une fois (#101), puis montrée avec la mention « citation non retrouvée ». Coût estimé :
+   ≈ 0,002 $ la question.
+2. *« Il manque X »* — si aucune pièce du dossier ne nomme X, le chat le dit et propose une **recherche ciblée**
+   (M2, `Demande.sujet` = X, la même que celle du lot 4) que vous lancez d'un clic. Les documents arrivés, **la carte
+   est relevée de nouveau** (sa clé a changé) et vos corrections sont rejouées dessus (5a, conflits nommés). La
+   réponse revient dans le fil : où le relevé a rangé X. Si X reste hors du tableau et que vous le voulez en ligne,
+   le chat propose « créer » (point 3). Pourquoi relever plutôt qu'ajouter : un manque que le relevé ne corrige pas
+   avec le document en main est une **cause de méthode** à corriger pour toutes les sociétés, pas une ligne à
+   ajouter à la main (garde-fou « l'écran n'excuse pas le défaut du modèle »).
+3. *Les corrections proposées* — le chat ne propose que le vocabulaire de 5a (fondre, scinder, créer, déplacer,
+   renommer, retirer, rattacher, suivre), désigné par clé ; **le code les rejoue avant de les montrer** (une
+   correction impossible ou sans effet n'est pas montrée). Montrée avec l'avant / après rendus par le serveur
+   (route d'aperçu de 5a). Vous la **qualifiez** (dossier / méthode) puis confirmez : elle entre au journal de la
+   validation en cours, exactement comme un glisser-déposer. Le modèle ne qualifie pas.
+4. *Ce qui est gardé* — **pas la conversation** : ce qui compte est rangé ailleurs (corrections dans la validation,
+   demandes dans le journal de M2, dépense déclarée comme toute lecture). Le fil vit le temps de la relecture.
+5. *Le budget* — un plafond de dépense du chat par carte entre deux validations, au référentiel (proposé : 0,50 $) ;
+   au-delà, le chat se tait en le disant.
+
+**Questions à trancher** : (a) relever de nouveau après « il manque » (proposé) ou laisser le chat créer la ligne
+sur le document trouvé ; (b) ne pas garder la conversation (proposé) ou la ranger avec la validation ; (c) le
+plafond de 0,50 $ par carte.
+
+**Acceptation proposée** : sur NVDA, une question « pourquoi » dont chaque extrait est retrouvé par le code ; un
+« il manque » joué jusqu'au relevé (documents demandés, carte relevée, corrections rejouées, réponse dans le fil) ;
+une correction proposée par le chat, qualifiée, confirmée, rangée dans une validation. Contrôles et tests négatifs :
+citation non retrouvée → renvoyée puis signalée ; correction impossible → jamais montrée ; plafond tenu.
 6. **Acceptation** puis suppression de l'inventaire de l'ancien code.

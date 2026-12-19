@@ -72,9 +72,13 @@ retenue = relevée + corrections, rejouées sur une carte relevée de nouveau, c
 négatifs carte 156/156, dossier 95/95, écran 28/28 ; suite 8173 (seul rouge connu). **Déployé le 2026-12-19 (commit
 a911037, backend ET écran — l'écran du 2026-12-19 part avec)** après avoir vidé le cache npm (disque : 1,4 → 9,6 Go
 libres). Vérifié en production : carte NVDA rang 620, 11 lignes, aperçu d'une correction rejoué par le serveur.
-**Prochain pas** : acceptation de 5a à l'écran par l'utilisateur sur NVDA, RVMD, SpaceX (une validation avec
-corrections qualifiées ; carte relevée de nouveau sous le même référentiel : tout se rejoue sans conflit) ; puis
-spécifier 5b (chat).
+**Acceptation de 5a** : NVDA validée par l'utilisateur le 2026-12-19 (rang 461) mais sans correction ; RVMD et
+SpaceX à faire plus tard par lui, avec au moins une correction (rejeu et conflit pas encore éprouvés à l'écran).
+**Prochain pas** : arbitrer la **spécification de 5b (le chat), PROPOSÉE le 2026-12-19** — maquette cliquable
+https://claude.ai/artifact/ARpoPzjUYTHpiiMKBrNden ; questions (a) relever de nouveau après « il manque », (b) ne
+pas garder la conversation, (c) plafond 0,50 $ par carte (`M6-carte-sources-profit.md` « Spécification du lot 5b »).
+Puis construire 5b. Reste aussi : la mesure agrégée sur le portefeuille (vide tant qu'aucune validation n'a de
+correction).
 
 **Ensuite, lot 5 de M6 (arbitré le 2026-12-13)** : relecture conversationnelle de la carte (glisser-déposer + chat ;
 le chat propose, un geste typé confirmé modifie la carte ; journal des corrections = mesure de l'autonomie) —
