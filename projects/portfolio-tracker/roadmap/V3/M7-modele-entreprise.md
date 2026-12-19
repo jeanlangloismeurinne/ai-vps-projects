@@ -1,0 +1,141 @@
+---
+id: m7-modele-entreprise
+status: OUVERT le 2026-12-19 — tri, mesure gratuite et acceptation écrits AVANT la construction ; questions §4 posées
+created: 2026-12-19
+project: portfolio-tracker
+role: >
+  Le dossier d'ouverture du module M7 « Modèle de l'entreprise » : le tri de l'ancien code, ce que les vrais
+  dossiers montrent, puis l'acceptation, écrite AVANT la construction (charte, points 6 et 7). Part dans
+  `roadmap/archive/` le jour où M7 est accepté.
+---
+
+# M7 — Modèle de l'entreprise
+
+*Ce que ferait un vrai fonds* : une fois la carte des sources de profit relue, l'analyste ouvre **le classeur** :
+une ligne par source de profit, et sous chacune **les quelques moteurs** qui la font bouger (pour un métier vendu :
+le marché, la part prise, la marge ; pour un médicament en développement : la date de lancement, la probabilité de
+succès, les ventes au pic). Il **cale la première colonne sur les comptes publiés** — la somme des lignes doit
+redonner le chiffre d'affaires publié, faute de quoi le classeur ment dès le départ — puis il liste **les cases
+vides**, chacune avec son poids, que la recherche (M8) ira remplir, en commençant par les plus lourdes et celles
+dont dépendent les débats. Il ne remplit **rien** au jugé : M7 construit le squelette, M8 le remplit.
+
+## 0. Ce que M7 rend
+
+Pour chaque émetteur, **un seul objet** (contrat `classeur`, version 1), construit **par le code, sans modèle de
+langage** (dépense nulle) à partir de deux contrats de sortie seulement : la **carte retenue** de M6 (relevée +
+vos corrections) et les **comptes** de M4.
+
+- **Des lignes**, une par ligne de la carte (métier, sous-marché, produit × marché), dans l'arbre de la carte ; les
+  éléments « dans son métier » ne font pas de ligne, ils sont rappelés sous leur métier ; les plateformes font
+  **une** ligne par métier (sans chiffre d'affaires, elles portent une dépense) ; ce que la carte écarte est listé
+  avec son motif, jamais compté.
+- **Une période de base** (question 1) et, pour chaque ligne, sa **case de base** :
+  - `publie` : la ligne correspond à un membre publié (NVDA Hyperscale, ACIE) — montant et pièce de M4 ;
+  - `seule_vendue` : une seule ligne vendue sous un total publié (RVMD : daraxonrasib × PDAC 2L+ porte les ventes
+    de produits) — calculé par le code, dit ;
+  - `part_a_estimer` : plusieurs lignes sous un total publié sans détail (NVDA Edge : PCs, consoles, …) — **case
+    vide**, contrainte : la somme des sœurs redonne le parent publié ;
+  - `pas_encore_vendu` : zéro, par statut (en développement, en construction).
+- **Les moteurs de chaque ligne**, choisis **par le code** selon le statut de la ligne dans un gabarit du
+  référentiel (repris du catalogue d'octobre, §1) ; un kit de spécialité peut les affiner, sans kit le gabarit
+  généraliste s'applique (question 2). Chaque moteur = des **cases** (ligne × variable × année), chacune avec sa
+  valeur, son **origine** (`publie`, `calcule`, `vide`) et sa pièce.
+- **L'agrégé au format des comptes de M4** (même gabarit, mêmes lignes) : historique de M4 et projection côte à
+  côte ; les coûts au niveau de la société (question 4).
+- **Les axes de suivi** de la carte (Chine, neoclouds…) : une case chacun, marquée **hors somme**, rattachée aux
+  lignes qu'ils informent (principe de la relecture G7 : ils informent les hypothèses, jamais le découpage).
+- **La liste des cases vides**, chacune avec son **poids** (part de la ligne dans la base, ou ventes au pic à
+  dire d'M8) et les **débats** de la carte qui la touchent : c'est la commande de M8.
+- **Les raccords** : base = chiffre d'affaires publié (au dollar, ou écart nommé) ; somme des sœurs = parent publié.
+
+M7 **ne chiffre aucune hypothèse** (c'est M8) et **ne valorise pas** (M10).
+
+**Pilotage en langage naturel** (`ARCHITECTURE-CIBLE.md` § « Cible transverse ») : toute modification du classeur
+passe par un **geste typé** de l'API avec son aperçu (changer le moteur d'une ligne, fixer une case à la main avec
+motif, marquer une case hors périmètre…), que l'écran et, plus tard, le chat appelleront de la même façon.
+
+## 1. Le tri (charte, point 7)
+
+Inventaire du 2026-12-19 (code et base relus en lecture seule). L'ancien classeur (`app/modele_entreprise/`,
+B1, octobre) faisait **dessiner** la structure par un agent, l'« architecte ». En V3, la structure vient de la carte
+validée : M7 n'a plus besoin d'architecte.
+
+| Ce que l'ancien système contient | Où | Décision |
+|---|---|---|
+| Catalogue de variables (22 fiches : définition maison, unité, période, contrôle) et patrons `rentable`, `pre_revenus`, `financiere` | `frameworks/modele_entreprise.yaml` | **Repris derrière le contrat** : les fiches passent au référentiel de M7, les patrons deviennent les gabarits de moteurs par statut. |
+| Contrôles déterministes (`positif`, `proportion`, `probabilite`, `annee`…) ; dimensions et unités (`dimensions.py`) | `modele_entreprise/controles.py`, `dimensions.py` | **Repris tels quels** (purs, déjà testés), appelés depuis M7. |
+| Ids de période du classeur (`FY####`) | `modele_entreprise/periodes.py` | **Repris** si la question 1 garde l'exercice ; sinon réécrit pour la période de base. |
+| Scénarios (`appliquer_scenario`, pur, jamais branché) | `modele_entreprise/scenarios.py` | **Laissé pour M10** (valorisation). |
+| L'architecte (agent), sa porte, sa matière, ses contrôles de structure [S1]-[S12], la signature de l'architecture | `architecte.py`, `porte.py`, `matiere.py`, `structure.py`, `faits_publies.py`, `signature.py` ; migrations 061-062 | **Laissé** : la carte validée remplace l'architecture proposée ; les idées utiles (somme des sœurs = parent publié, découpage estimé marqué) sont reprises dans le contrat. Supprimé à l'acceptation de M7, avec l'inventaire que M6 remplace (G14). |
+| Spécification métier B1 (deux mailles, classeur vivant, cases avec origine) | `roadmap/V3/09-modele-entreprise.md` | **Reprise en idée** (§0) ; archivée à l'acceptation. |
+
+## 2. Ce que les vrais dossiers montrent déjà (mesuré le 2026-12-19, gratuit)
+
+Cartes les plus récentes (NVDA rang 620, RVMD 621, SpaceX 622) et comptes classés (NVDA 71, RVMD 72, SpaceX 73),
+lus en lecture seule.
+
+- **NVDA** : la carte suit le **nouveau découpage** (Data Center → Hyperscale, ACIE ; Edge Computing en six
+  sous-marchés ; Hugging Face en construction). M4 le relève, mais **seulement par cumuls trimestriels** de
+  l'exercice en cours (H1 FY27 : Data Center 164,3 Md$ = Hyperscale 91,8 + ACIE 72,5 ; Edge 13,6) ; les douze
+  derniers mois et les exercices ne sont publiés que dans l'**ancien découpage** (Compute & Networking 275,4 /
+  Graphics 27,6 ; total 302,97 Md$). → la période de base est une vraie question (Q1). Hyperscale et ACIE sont
+  **publiés** ; les six sous-marchés d'Edge ne le sont pas (parts à estimer).
+- **RVMD** : ventes de produits 197,6 M$ sur douze mois (zéro un an plus tôt) ; une seule ligne vendue
+  (daraxonrasib × PDAC 2L+) → elle porte tout, sans hypothèse. Cinq lignes en développement (Phase 3) à zéro ; douze
+  éléments rangés « plateforme » (molécules précoces, doublets) → une ligne plateforme qui porte une dépense.
+- **SpaceX** : M4 n'a **aucun compte de résultat** (manque nommé : « comptes publiés en texte à ressaisir », société
+  récemment introduite) — seul un bilan au 2026-09-30. Le raccord de base est impossible tant que M4 ne relit pas le
+  prospectus (#148). SpaceX reste le troisième cas, hors acceptation, comme en M6.
+
+## 3. L'acceptation (charte, point 6) — écrite avant la construction
+
+Passée sur **NVDA et RVMD**, sans kit de spécialité ; SpaceX en troisième cas (le manque de M4 doit y être **nommé**,
+jamais comblé au jugé).
+
+| # | Ligne d'acceptation | Comment on le constate |
+|---|---|---|
+| H1 | Un seul objet versionné, lu par une seule fonction ; tables au préfixe `classeur_` ; M7 ne lit de M6 et M4 que leurs contrats de sortie | `check_charte_modules` vert ; il rougit sur un accès interdit |
+| H2 | Une société fictive (un segment publié avec sous-marchés publiés, un autre avec sous-marchés non publiés, une seule ligne vendue sous un total, un produit en développement, une plateforme, un axe de suivi, un changement de découpage) traverse M7 sans dépense | `check_classeur` ; `negatif_classeur.sh` |
+| H3 | **Base = chiffre d'affaires publié** : la somme des lignes de la période de base égale le total publié de M4, ou l'écart est nommé avec son montant | réel NVDA, RVMD ; SpaceX : « pas de base » nommé |
+| H4 | **Sœurs = parent** : sous un parent publié, la somme des sœurs est contrainte au parent ; une part non publiée est une case vide, jamais répartie au prorata par le code | contrôle ; NVDA Edge |
+| H5 | Une ligne de carte = une ligne du classeur ; rien n'est compté deux fois ; ce que la carte écarte est listé avec son motif | contrôle contre la carte retenue |
+| H6 | Chaque case a une origine (`publie` avec pièce de M4, `calcule` avec sa formule, `vide`) ; aucune valeur sans origine | contrôle |
+| H7 | Les moteurs d'une ligne viennent du gabarit du référentiel selon son statut (kit s'il existe) ; ajouter un statut ou un moteur ne touche aucun fichier de code | contrôle ; cas fictif |
+| H8 | **La commande de M8** : chaque case vide a son poids et les débats qui la touchent ; triée par poids | écran ; réel |
+| H9 | Le classeur se **reconstruit** quand la carte retenue ou les comptes changent (clé = leurs empreintes), et vos gestes sur le classeur sont rejoués (même mécanique que les corrections de la carte, lot 5a de M6) | contrôle ; réel après une correction de carte |
+| H10 | Gestes typés avec aperçu sans écriture, exposés par l'API (principe de pilotage en langage naturel) | `check_classeur_api` |
+| H11 | M7 déclare son pas au chef de dossier, après la validation de la carte ; dépense nulle | contrôle du chef |
+| H12 | L'écran montre le classeur (lignes, moteurs, base et raccords, cases vides triées, axes hors somme) | écran sur NVDA et RVMD |
+| H13 | Le tri est soldé : l'architecte et ses dépendances (et l'inventaire remplacé par M6) sont supprimés le jour de l'acceptation | suite verte après suppression |
+
+## 4. Questions pour l'utilisateur
+
+1. **La période de base** (la première colonne, calée sur les comptes).
+   - (a) *recommandé* — **les douze derniers mois publiés** (NVDA 302,97 Md$ ; RVMD 197,6 M$) ; quand le découpage
+     retenu n'existe que sur une période plus courte (NVDA : six mois), les lignes prennent **la part publiée de
+     cette période**, calculée par le code et marquée comme telle. Le plus récent, et rien d'estimé au jugé.
+   - (b) le dernier exercice annuel (NVDA FY26 : 215,9 Md$) : plus propre comptablement, mais en retard de deux
+     trimestres pour une société qui croît de 60 % — et le nouveau découpage n'y existe pas.
+   - (c) le dernier trimestre multiplié par quatre : le plus frais, mais saisonnier et non publié tel quel.
+2. **Qui choisit les moteurs d'une ligne.**
+   - (a) *recommandé* — **le code**, par statut (vendu : marché, croissance, part, marge ; en développement :
+     lancement, probabilité de succès, ventes au pic, exclusivité, coût restant ; plateforme : dépense), affiné par
+     un kit s'il existe ; vous (ou plus tard le chat) changez un moteur par un geste.
+   - (b) un modèle propose les moteurs ligne par ligne (payant, instable, à relire à chaque fois).
+3. **L'horizon de projection.**
+   - (a) *recommandé* — **cinq ans** pour toute ligne, **prolongé jusqu'au pic** pour une ligne en développement
+     (paramètre du référentiel) ; la valeur au-delà relève de M10.
+   - (b) dix ans pour tout le monde.
+4. **Où vivent les coûts.**
+   - (a) *recommandé* — au niveau de la **société** (marge brute, R&D, frais commerciaux, impôt, investissements,
+     besoin en fonds de roulement, en ratios des comptes de M4), avec une marge par segment **quand elle est
+     publiée** ; la R&D d'un programme en développement en case propre.
+   - (b) une marge par ligne partout (beaucoup de cases vides, presque toutes au jugé).
+
+## 5. Construction, lot par lot (proposé, ajusté après les réponses)
+
+1. **Contrat et cœur** (pur) : `Classeur`, lignes depuis la carte retenue, période de base, cases de base et
+   raccords (H3-H6), gabarits de moteurs au référentiel (H7), cas fictif (H2), `check_classeur` + négatif.
+2. **Dans le dossier** : tables `classeur_*`, rangement par empreintes, pas du chef de dossier (H9, H11).
+3. **Écran et gestes** : route de lecture, gestes typés avec aperçu (H10), écran (H8, H12).
+4. **Passage réel** NVDA, RVMD (SpaceX en troisième cas), lu en texte ; tri soldé (H13).
