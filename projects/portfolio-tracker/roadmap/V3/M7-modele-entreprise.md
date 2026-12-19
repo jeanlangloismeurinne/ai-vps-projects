@@ -132,6 +132,35 @@ jamais comblé au jugé).
      publiée** ; la R&D d'un programme en développement en case propre.
    - (b) une marge par ligne partout (beaucoup de cases vides, presque toutes au jugé).
 
+### Réponses de l'utilisateur (2026-12-19) et propositions en retour — À CONFIRMER
+
+1. **Colonnes** (utilisateur) : le dernier exercice déclaré, puis **chaque trimestre publié depuis**, puis la
+   projection. *Proposé* : chaque colonne publiée est raccordée à son propre total (H3 par colonne). **Changement de
+   structure de publication** : la carte (nos lignes, décidées par l'économie) reste la référence ; le découpage
+   publié est un **pont** daté. Pour chaque colonne : découpage publié qui retombe sur nos lignes (égal ou somme) →
+   cases `publie` ; ancien découpage qui ne retombe pas → total raccordé, lignes `part_a_estimer`, le pont affiché
+   (« Compute & Networking 193,5 = Data Center + une part d'Edge ») ; **l'historique retraité par la société** passe
+   avant l'ancien (M4 le distingue déjà : `publie` / `passage` / `anterieur`). Un nouveau découpage publié est une
+   nouvelle liste pour la carte (M6 relève de nouveau) ; si la carte change ses lignes (scission, fusion), un geste
+   du classeur reporte les hypothèses de l'ancienne ligne comme point de départ « à revoir » — rien n'est perdu.
+2. **Diversité des entreprises** (question de l'utilisateur) : le code ne connaît aucun secteur ; il lit une table
+   du référentiel (famille de comptes × statut de la ligne → moteurs). Sans kit : moteurs génériques valables
+   partout (marché × part, croissance, marge). Le **kit de spécialité** d'un secteur remplace ces moteurs par ceux du
+   métier (biotech : probabilité par phase, ventes au pic, fin d'exclusivité ; semi-conducteurs : unités × prix ;
+   logiciel : clients × revenu par client × rétention ; banque : encours × marge). Nouveau secteur = un kit
+   (donnée), qu'un modèle peut **proposer une fois** et que vous validez, puis réutilisé pour toutes les sociétés du
+   secteur — jamais un choix de modèle société par société.
+3. **Horizon** (question de l'utilisateur : celui d'un fonds de long terme) : *proposé* **dix ans en deux étages**
+   — années 1 à 5 détaillées ligne par ligne ; années 6 à 10 en **convergence** vers un état normatif (croissance
+   vers un taux de long terme, marges vers une marge normative ; deux ou trois hypothèses par ligne) ; une ligne de
+   médicament va jusqu'à sa fin d'exclusivité. Au-delà : valeur terminale (M10). Paramètres du référentiel.
+4. **Coûts** (utilisateur) : au niveau société, **plus des axes de suivi des coûts** sur le modèle de la carte :
+   quand la société publie un paramètre de coût significatif (seuil 10 %, comme #140), il est suivi et informe la
+   projection de la ligne de coût (NVDA : engagements d'approvisionnement 390 Md$, coût de la mémoire — déjà relevé
+   par la carte comme axe « chaîne d'approvisionnement »). *Proposé* : M7 rattache aux lignes de coûts les axes de
+   la carte dont l'angle est un coût ; l'étape « axes » de M6 reçoit l'angle « coût » explicitement (petite
+   retouche du référentiel de M6).
+
 ## 5. Construction, lot par lot (proposé, ajusté après les réponses)
 
 1. **Contrat et cœur** (pur) : `Classeur`, lignes depuis la carte retenue, période de base, cases de base et
