@@ -470,14 +470,20 @@ const GENRE_COURRIER = {
 }
 function NonLus({ nonLus }) {
   if (!nonLus || !nonLus.length) return null
+  // Un dépôt range plusieurs pièces d'un même genre (instance, étiquettes…) : une ligne par genre et par dépôt.
+  const groupes = Object.values(nonLus.reduce((acc, d) => {
+    const k = `${d.genre}|${d.identifiant}`
+    acc[k] = acc[k] ? { ...acc[k], pieces: acc[k].pieces + 1 } : { ...d, pieces: 1 }
+    return acc
+  }, {}))
   return (
     <div className="space-y-1 rounded-xl border border-amber-900 px-3 py-2 text-xs">
-      <p className="font-semibold text-amber-300">{nonLus.length} document(s) arrivé(s) depuis cette carte, non lu(s) par elle</p>
+      <p className="font-semibold text-amber-300">{groupes.length} document(s) arrivé(s) depuis cette carte, non lu(s) par elle</p>
       <p className="text-gray-400">Les comptes et le classeur les ont pris en compte ; la carte n’est pas relevée pour un
         rapport périodique (elle l’est si le découpage publié change).</p>
-      <ul className="space-y-0.5">{nonLus.map(d => (
+      <ul className="space-y-0.5">{groupes.map(d => (
         <li key={d.empreinte} className="text-gray-300">
-          {GENRE_COURRIER[d.genre] || d.genre.replace(/_/g, ' ')}
+          {GENRE_COURRIER[d.genre] || d.genre.replace(/_/g, ' ')}{d.pieces > 1 ? ` (${d.pieces} pièces)` : ''}
           {d.identifiant ? <span className="text-gray-500"> · dépôt {d.identifiant}</span> : null}
           {d.publie_le ? <span className="text-gray-500"> · publié le {d.publie_le}</span> : null}
           <span className="text-gray-500"> · collecté le {String(d.collecte_le).slice(0, 10)}</span>

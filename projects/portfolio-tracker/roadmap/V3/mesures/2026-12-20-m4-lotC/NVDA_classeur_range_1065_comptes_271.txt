@@ -1,0 +1,43 @@
+(rangé : carte rang 620, 0 correction(s) rejouée(s), le 2026-12-20)
+# NVDA — état etabli 
+colonnes publiées : FY2026-01-25 [exercice] | 2026-01-26→2026-04-26 [trimestre] | 2026-04-27→2026-07-26 [trimestre] | 2026-07-27→2026-10-25 [trimestre]
+projection : A1=2027 (detaille), A2=2028 (detaille), A3=2029 (detaille), A4=2030 (detaille), A5=2031 (detaille), A6=2032 (convergence), A7=2033 (convergence), A8=2034 (convergence), A9=2035 (convergence), A10=2036 (convergence)
+- Data Center [vendu; méthode somme_des_sous_lignes; membre nvda:DataCenterMember] 193,737.0(publ) | 75,246.0(publ) | 89,023.0(diff) | 107,610.0(diff)
+  - Hyperscale [vendu; méthode marche_et_part; membre nvda:HyperscaleMember] —(part) | 43,051.0(publ) | 48,710.0(diff) | 60,136.0(diff)
+  - ACIE [vendu; méthode marche_et_part; membre nvda:AICloudsIndustrialEnterpriseMember] —(part) | 32,195.0(publ) | 40,313.0(diff) | 47,474.0(diff)
+- Edge Computing [vendu; méthode somme_des_sous_lignes; membre nvda:EdgeComputingMember] 22,201.0(par_) | 6,369.0(publ) | 7,199.0(diff) | 8,234.0(diff)
+  - PCs [vendu; méthode marche_et_part; membre —] —(part) | —(part) | —(part) | —(part)
+  - game consoles [vendu; méthode marche_et_part; membre —] —(part) | —(part) | —(part) | —(part)
+  - workstations [vendu; méthode marche_et_part; membre —] —(part) | —(part) | —(part) | —(part)
+  - AI-RAN base stations [vendu; méthode marche_et_part; membre —] —(part) | —(part) | —(part) | —(part)
+  - robotics [vendu; méthode marche_et_part; membre —] —(part) | —(part) | —(part) | —(part)
+  - automotive [vendu; méthode marche_et_part; membre —] —(part) | —(part) | —(part) | —(part)
+- Hugging Face [en_construction; méthode accord_a_conclure; membre —] 0.0(pas_) | 0.0(pas_) | 0.0(pas_) | 0.0(pas_)
+raccord FY2026-01-25: total 215,938.0 connu 215,938.0 reste 0.0 → boucle
+raccord 2026-01-26→2026-04-26: total 81,615.0 connu 81,615.0 reste 0.0 → boucle
+raccord 2026-04-27→2026-07-26: total 96,222.0 connu 96,222.0 reste 0.0 → boucle
+raccord 2026-07-27→2026-10-25: total 115,844.0 connu 115,844.0 reste 0.0 → boucle
+contrainte FY2026-01-25: sous ('data center', '') Σ ['hyperscale', 'acie'] = 193,737.0
+contrainte FY2026-01-25: sous ('edge computing', '') Σ ['pcs', 'game consoles', 'workstations', 'ai ran base stations', 'robotics', 'automotive'] = 22,201.0
+contrainte 2026-01-26→2026-04-26: sous ('edge computing', '') Σ ['pcs', 'game consoles', 'workstations', 'ai ran base stations', 'robotics', 'automotive'] = 6,369.0
+contrainte 2026-04-27→2026-07-26: sous ('edge computing', '') Σ ['pcs', 'game consoles', 'workstations', 'ai ran base stations', 'robotics', 'automotive'] = 7,199.0
+contrainte 2026-07-27→2026-10-25: sous ('edge computing', '') Σ ['pcs', 'game consoles', 'workstations', 'ai ran base stations', 'robotics', 'automotive'] = 8,234.0
+pont FY2026-01-25 (geographie): Taiwan 42,345.0, United States 149,617.0, China (including Hong Kong) 19,677.0, Other countries 4,299.0
+pont FY2026-01-25 (secteurs): Compute & Networking 193,479.0, Graphics 22,459.0
+coût coût des ventes part_du_chiffre_affaires ['FY2024-01-28:27.3%', 'FY2025-01-26:25.0%', 'FY2026-01-25:28.9%']
+coût recherche et développement part_du_chiffre_affaires ['FY2024-01-28:14.2%', 'FY2025-01-26:9.9%', 'FY2026-01-25:8.6%']
+coût frais commerciaux et administratifs part_du_chiffre_affaires ['FY2024-01-28:4.4%', 'FY2025-01-26:2.7%', 'FY2026-01-25:2.1%']
+coût investissements corporels part_du_chiffre_affaires ['FY2024-01-28:1.8%', 'FY2025-01-26:2.5%', 'FY2026-01-25:2.8%']
+suivis : 14 ; cases : 225 ; commande : 53 ; écartés : 0
+  M8 ← ('data center', 'hyperscale') chiffre_affaires_de_la_ligne poids 51.9% débats 1 colonnes 1
+  M8 ← ('data center', 'hyperscale') croissance_de_long_terme poids 51.9% débats 1 colonnes 1
+  M8 ← ('data center', 'hyperscale') croissance_du_marche poids 51.9% débats 1 colonnes 5
+  M8 ← ('data center', 'hyperscale') part_de_marche poids 51.9% débats 1 colonnes 5
+  M8 ← ('data center', 'hyperscale') taille_du_marche poids 51.9% débats 1 colonnes 5
+  M8 ← ('data center', 'acie') chiffre_affaires_de_la_ligne poids 41.0% débats 1 colonnes 1
+  M8 ← ('data center', 'acie') croissance_de_long_terme poids 41.0% débats 1 colonnes 1
+  M8 ← ('data center', 'acie') croissance_du_marche poids 41.0% débats 1 colonnes 5
+  M8 ← ('data center', 'acie') part_de_marche poids 41.0% débats 1 colonnes 5
+  M8 ← ('data center', 'acie') taille_du_marche poids 41.0% débats 1 colonnes 5
+  M8 ← ('#couts', 'cout_des_ventes') part_du_chiffre_affaires poids 28.9% débats 0 colonnes 5
+  M8 ← ('#couts', 'cout_des_ventes') part_normative poids 28.9% débats 0 colonnes 1

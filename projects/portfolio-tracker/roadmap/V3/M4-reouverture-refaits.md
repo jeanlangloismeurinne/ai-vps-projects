@@ -1,6 +1,6 @@
 ---
 id: m4-reouverture-refaits
-status: OUVERT le 2026-12-20 (arbitrage de l'utilisateur : corriger à la source, dans M4) — acceptation écrite avant la construction
+status: OUVERT le 2026-12-20 (arbitrage de l'utilisateur : corriger à la source, dans M4) — lots A, B, C déployés ; reste D
 created: 2026-12-20
 project: portfolio-tracker
 role: >
@@ -86,5 +86,19 @@ d'une période, jamais un mélange de l'ancienne et de la nouvelle ; un trimestr
   35/35 ; suite 8734 (seul rouge connu).
 - Écarté au lot B : sommer les anciens noms de la carte (NVDA Edge : un secteur, Graphics, mêlé aux marchés, OEM
   oublié — somme fausse de 619 M$). Signal pour M6 : les anciens noms d'un métier mêlent les axes.
-- **Reste** : lot C (10-Q de T3 NVDA, déposé le 2026-12-09, pas collecté), lot D (tableau de raccord : Hyperscale /
-  ACIE FY2026 restent des parts à estimer en attendant).
+- **Lot C DÉPLOYÉ le 2026-12-20** (commits e8aa706, b3ac79c ; recueil 1.2.0, référentiel 1.5.0 ; comptes 2.7.1 ; aucune
+  migration). Passage réel : courrier NVDA relevé (10-Q de T3, dépôt 0001045810-26-000101, 5 travaux relancés, 3 10-Q
+  rangés) ; RVMD et SpaceX : rien (dernier rapport déjà rangé) ; cartes NVDA 620, RVMD 621, SpaceX 622 **inchangées** ;
+  comptes rétablis (NVDA 1670) ; classeur NVDA rang 1065 : T1 43 051 / 32 195, T2 48 710 / 40 313, **T3 60 136 / 47 474**
+  (= trimestre seul publié au 10-Q), quatre colonnes bouclées, T3 sur 115 844
+  (`mesures/2026-12-20-m4-lotC/NVDA_classeur_range_1065_comptes_271.txt`). C1-C8 tenus.
+- **Défaut trouvé au passage réel, corrigé (comptes 2.7.1)** : le 10-Q de T3, sans période commune avec celui de T1,
+  rejoignait le PREMIER régime compatible (celui d'avant le refait) et ramenait Hyperscale T1 à 37 869
+  (`mesures/…/NVDA_classeur_range_958_courrier_T3.txt`) ; un dépôt rejoint désormais le régime compatible le PLUS
+  RÉCENT (`perimetre.etablir_regimes`). Garde : `check_comptes` [RF] (fictif à trois rapports + NVDA réel avec la
+  fixture du 10-Q de T3), mutation au négatif.
+- Contrôles : `check_courrier` 34/0, `negatif_courrier.sh` 22/22 ; `check_comptes` 139/0, négatif 91/91 ; négatifs
+  recueil 66/66, comptes_classement 28/28, carte_dossier 100/100, étude 33/33, périmètre 32/32 ; suite 8770 (seul rouge
+  connu).
+- **Reste** : lot D (tableau de raccord : Hyperscale / ACIE FY2026 restent des parts à estimer en attendant) ; le bouton
+  « relever la carte avec ces documents » (petit lot, migration 073).
