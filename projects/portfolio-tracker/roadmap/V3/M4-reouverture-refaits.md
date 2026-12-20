@@ -251,6 +251,7 @@ référentiel inchangé (2.8.0 du lot C ter).
   620), cliquer, laisser passer la tâche de fond, revalider.
 - **Lots C ter et C quater CONSTRUITS le 2026-12-20, déployés ensemble** : `check_carte_reconduction` 31/0 + négatif
   35/35 (T1-T9) ; `check_carte_identite` 17/0 + négatif 20/20 (Q1-Q7) ; négatifs carte 156/156, carte_dossier 100/100,
-  classeur_gestes 42/42 ; suite 8861 (seul rouge connu). T7 réel : `mesures/2026-12-20-m4-lotCter/`. Q8 à constater
-  à la prochaine relève NVDA.
+  classeur_gestes 42/42 ; suite 8861 (seul rouge connu). T7 réel : `mesures/2026-12-20-m4-lotCter/`. **Déployés (2a8dc68) ;
+  Q8 tenu au passage réel** : NVDA carte 1468, 3/3 axes et 3/3 débats reconductibles (Hopper retrouvé), découpage
+  reconduit ; RVMD 1469 et SpaceX 1470 relues (méthode 2.8.0).
 - **Reste** : lot D (tableau de raccord : Hyperscale / ACIE FY2026 restent des parts à estimer en attendant).
