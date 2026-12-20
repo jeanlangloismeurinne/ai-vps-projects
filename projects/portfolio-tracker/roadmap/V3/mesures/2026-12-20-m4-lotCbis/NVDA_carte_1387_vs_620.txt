@@ -1,0 +1,104 @@
+# NVDA — relève demandée (profits_releves rang 45, 11:45:17 UTC) servie par la carte 1387 (11:50:00 UTC), comparée à la carte 620 validée le 2026-12-19
+
+=== 620 ref=2.4.0 docs=40 depense={'web_usd': 0.0, 'modeles_usd': 0.017013}
+ metiers: ['Data Center', 'Edge Computing', 'Hugging Face']
+ elements: 39 keys: ['autres_noms', 'marche', 'metier', 'moment', 'motif', 'nom', 'origine', 'ou', 'pieces', 'precisions', 'quoi', 'segments', 'stade', 'statut', 'traitement']
+ axes: 14 debats: 3 signaux: 7
+=== 1387 ref=2.7.0 docs=41 depense={'web_usd': 0.0, 'modeles_usd': 0.015835}
+ metiers: ['Data Center', 'Edge Computing', 'Hugging Face']
+ elements: 44 keys: ['autres_noms', 'marche', 'metier', 'moment', 'motif', 'nom', 'origine', 'ou', 'pieces', 'precisions', 'quoi', 'segments', 'stade', 'statut', 'traitement']
+ axes: 9 debats: 3 signaux: 7
+
+axe keys: ['angle', 'effet', 'lignes', 'nom', 'parametre', 'piece']
+AXES retirés: ['CSP hyperscalers (Google Cloud, Microsoft Azure, Oracle Cloud Infrastructure)', 'China (y compris Hong Kong)', 'Clients directs concentrés (OEM/ODM/CSP/frontier labs)', 'Entreprises et secteurs industriels (ACIE)', 'MediaTek', "Mémoire et engagements d'approvisionnement", 'Neoclouds et AI clouds', 'OpenAI et campus PORTS-Pike (SB Energy)', 'PC OEM (ASUS, Dell, HP, Lenovo, Microsoft Surface, MSI)', 'Physical AI (robotics, automotive, AI-RAN)', 'Plateformes de financement tiers (Apollo, BlackRock, Blackstone, Brookfield, Goldman Sachs, KKR)', 'Réseau Data Center (Spectrum-X, InfiniBand, NVLink)', "Taiwan (chaîne d'approvisionnement et clients)", 'Vera Rubin (plateforme) vs Blackwell Ultra / Hopper']
+AXES nouveaux: ['Blackwell Ultra', 'China', 'Frontier labs', 'Hyperscalers (CSPs)', 'Neoclouds', 'OpenAI / SB Energy PORTS-Pike', 'Rubin (Vera Rubin NVL72)', 'Taiwan ODMs/OEMs', 'États-Unis']
+AXES communs: 0
+
+ELEMENTS retirés:
+   ('Data Center', 'AI Enterprise', '""')
+   ('Data Center', 'Blackwell Ultra', '""')
+   ('Data Center', 'BlueField', '""')
+   ('Data Center', 'ConnectX', '""')
+   ('Data Center', 'Cosmos', '""')
+   ('Data Center', 'DGX', '""')
+   ('Data Center', 'DGX Cloud', '""')
+   ('Data Center', 'DOCA', '""')
+   ('Data Center', 'DSX', '""')
+   ('Data Center', 'Ethernet and InfiniBand cables and transceivers', '""')
+   ('Data Center', 'GB200 NVL72', '""')
+   ('Data Center', 'Groq 3 LPX', '""')
+   ('Data Center', 'HGX', '""')
+   ('Data Center', 'Hopper', '""')
+   ('Data Center', 'MGX', '""')
+   ('Data Center', 'Minerva', '""')
+   ('Data Center', 'NVLink', '""')
+   ('Data Center', 'Nemotron', '""')
+   ('Data Center', 'Quantum InfiniBand', '""')
+   ('Data Center', 'STX', '""')
+   ('Data Center', 'Sentry', '""')
+   ('Data Center', 'Silicon photonics', '""')
+   ('Data Center', 'Spectrum-X', '""')
+   ('Data Center', 'UFM', '""')
+   ('Data Center', 'Vera CPU', '""')
+   ('Data Center', 'Vera Rubin NVL72', '""')
+   ('Edge Computing', 'Alpamayo', '""')
+   ('Edge Computing', 'DGX Spark', '""')
+   ('Edge Computing', 'DLSS 5', '""')
+   ('Edge Computing', 'DRIVE Hyperion', '""')
+   ('Edge Computing', 'GeForce NOW', '""')
+   ('Edge Computing', 'GeForce RTX', '""')
+   ('Edge Computing', 'Halos', '""')
+   ('Edge Computing', 'IGX', '""')
+   ('Edge Computing', 'Isaac GR00T', '""')
+   ('Edge Computing', 'Jetson Thor', '""')
+   ('Edge Computing', 'Quadro/NVIDIA RTX', '""')
+   ('Edge Computing', 'RTX Spark', '""')
+   ('Edge Computing', 'SoCs and development services for game consoles', '""')
+ELEMENTS nouveaux:
+   ('Data Center', 'AI Enterprise', '"AI training [hyperscale]"') | vendu | 
+   ('Data Center', 'Alpamayo', '"AI training [hyperscale]"') | vendu | 
+   ('Data Center', 'Blackwell', '"AI training [hyperscale]"') | vendu | 
+   ('Data Center', 'Blackwell Ultra', '"AI training [hyperscale]"') | vendu | 
+   ('Data Center', 'BlueField', '"AI training [hyperscale]"') | vendu | 
+   ('Data Center', 'ConnectX', '"AI training [hyperscale]"') | vendu | 
+   ('Data Center', 'Cosmos', '"AI training [hyperscale]"') | vendu | 
+   ('Data Center', 'DGX', '"AI training [hyperscale]"') | vendu | 
+   ('Data Center', 'DGX Cloud', '"AI training [hyperscale]"') | vendu | 
+   ('Data Center', 'DGX Rubin NVL8', '"AI training [hyperscale]"') | vendu | 
+   ('Data Center', 'DGX Vera Rubin NVL72', '"AI training [hyperscale]"') | vendu | 
+   ('Data Center', 'DOCA', '"AI training [hyperscale]"') | vendu | 
+   ('Data Center', 'DSX', '"AI training [hyperscale]"') | vendu | 
+   ('Data Center', 'Groq', '"AI training [hyperscale]"') | accord_non_conclu | 
+   ('Data Center', 'Groq 3 LPX', '"AI training [hyperscale]"') | vendu | 
+   ('Data Center', 'HGX', '"AI training [hyperscale]"') | vendu | 
+   ('Data Center', 'Hopper', '"AI training [hyperscale]"') | vendu | 
+   ('Data Center', 'Isaac GR00T', '"AI training [hyperscale]"') | vendu | 
+   ('Data Center', 'MGX', '"AI training [hyperscale]"') | vendu | 
+   ('Data Center', 'Minerva', '"AI training [hyperscale]"') | vendu | 
+   ('Data Center', 'NVLink', '"AI training [hyperscale]"') | vendu | 
+   ('Data Center', 'Nemotron', '"AI training [hyperscale]"') | vendu | 
+   ('Data Center', 'OpenShell', '"AI training [hyperscale]"') | vendu | 
+   ('Data Center', 'Poolside', '"AI training [hyperscale]"') | accord_non_conclu | 
+   ('Data Center', 'Quantum InfiniBand', '"AI training [hyperscale]"') | vendu | 
+   ('Data Center', 'RTX PRO 4500 Blackwell Server Edition', '"AI training [hyperscale]"') | vendu | 
+   ('Data Center', 'RTX PRO 6000 Blackwell Server Edition', '"AI training [hyperscale]"') | vendu | 
+   ('Data Center', 'STX', '"AI training [hyperscale]"') | vendu | 
+   ('Data Center', 'Sentry', '"AI training [hyperscale]"') | vendu | 
+   ('Data Center', 'Spectrum-X Ethernet', '"AI training [hyperscale]"') | vendu | 
+   ('Data Center', 'Spectrum-XGS Ethernet', '"AI training [hyperscale]"') | vendu | 
+   ('Data Center', 'Vera CPU', '"AI training [hyperscale]"') | vendu | 
+   ('Data Center', 'Vera Rubin NVL72', '"AI training [hyperscale]"') | vendu | 
+   ('Data Center', 'vGPU', '"AI training [hyperscale]"') | vendu | 
+   ('Edge Computing', 'DGX Spark', '"AI training [consumer]"') | vendu | 
+   ('Edge Computing', 'DLSS 5', '"gaming [consumer]"') | vendu | 
+   ('Edge Computing', 'DRIVE Hyperion', '"autonomous driving [automotive]"') | vendu | 
+   ('Edge Computing', 'GeForce NOW', '"gaming [consumer]"') | vendu | 
+   ('Edge Computing', 'GeForce RTX', '"gaming [consumer]"') | vendu | 
+   ('Edge Computing', 'Halos', '"autonomous driving [automotive]"') | vendu | 
+   ('Edge Computing', 'IGX Thor', '"industrial [industrial]"') | vendu | 
+   ('Edge Computing', 'RTX PRO', '"professional visualization [enterprise]"') | vendu | 
+   ('Edge Computing', 'RTX Spark', '"AI training [consumer]"') | vendu | 
+   ('Edge Computing', 'SoCs and development services for game consoles', '"gaming [console]"') | vendu | 
+
+DEBATS 620: ["Le chiffre d'affaires Data Center lié à la Chine (Hopper/H200) doit-il rester noyé dans le", "Hugging Face, prévu en bloc, doit-il rester une ligne unique alors que l'accord d'acquisit", "Les garanties de crédit sur les baux de data centers (SB Energy/OpenAI, jusqu'à 105 Md$) d"]
+DEBATS 1387: ["Faut-il isoler Hugging Face comme ligne de métier à part entière, alors que l'acquisition ", 'Faut-il suivre séparément le partage de valeur avec les néoclouds (revenus de partage et g', 'Faut-il scinder Edge Computing en deux lignes (Gaming/Consumer et Automotive/Industrial) p']

@@ -59,8 +59,68 @@ d'une période, jamais un mélange de l'ancienne et de la nouvelle ; un trimestr
   (≈ 0,02 $, même validée, hors pause), puis votre validation est redemandée (vos corrections rejouées, conflits
   nommés — lot 5a). Choix de construction (à votre relecture) : même permission que vos recherches ciblées ; la
   demande est servie par la première carte rangée après elle ; un courrier arrivé APRÈS elle reste dehors.
+- **Lot C ter — une relève part de la carte validée (spécification du 2026-12-20, À VALIDER)** — voir la section
+  « Lot C ter » plus bas.
 - **Lot D (plus tard, payant)** — le tableau de raccord de la société lu comme pièce (document, pas données
   structurées) ; à cadrer après A-C.
+
+## Lot C ter — une relève part de la carte validée (spécification du 2026-12-20, À VALIDER)
+
+**Constaté à l'acceptation du lot C bis (NVDA, 2026-12-20 ; `mesures/2026-12-20-m4-lotCbis/NVDA_carte_1387_vs_620.txt`)** :
+votre demande (11:45) est servie au passage suivant (carte 1387, 11:50, 0,017 $, sans échec ; le 10-Q de T3 cité 35
+fois). Les **lignes ne changent pas** (Data Center × {Hyperscale, ACIE}, Edge en bloc, Hugging Face). Mais la carte
+est relue **de zéro** : des 14 axes que vous aviez validés sur la carte 620, **aucun** ne revient sous le même nom
+(9 proposés ; disparus : ACIE, mémoire et engagements d'approvisionnement, financements tiers, Physical AI, réseau,
+PC OEM…) ; 2 débats sur 3 changent (Chine et garanties SB Energy/OpenAI remplacés par néoclouds et découpage
+d'Edge). Et l'écran de validation repart d'une feuille blanche : vos axes et débats du 19-12 n'y sont pas repris,
+alors qu'ils désignent des lignes qui existent toujours. Chaque relève vous ferait tout revalider.
+
+*Ce que ferait un vrai fonds* : l'analyste qui reçoit le trimestriel **reprend la note approuvée** par son gérant et
+n'y touche que ce que le document change ; il dit « voici ce que le T3 ajoute », pas « voici ma nouvelle note ».
+Ce que le gérant a retenu reste retenu tant qu'il ne l'abandonne pas lui-même — même règle que vos corrections du
+lot 5a (« reprise, déjà acquise ou abandonnée par vous, jamais perdue en silence »).
+
+**Ce qui change (deux parties ; la première est gratuite et vaut seule) :**
+
+1. **Reconduction (code, gratuit)** — sur une carte relevée après votre validation, chaque axe et chaque débat de la
+   validation en vigueur est **reconduit** : montré en tête, coché d'avance, marqué « retenu le <date> », avec sa
+   pièce d'origine. Condition structurelle : toutes ses lignes (clé [nom, marché]) existent sur la carte relevée ;
+   sinon il est montré décoché, motif nommé (« ligne X absente de la carte relevée »), à réécrire ou à abandonner.
+   Votre validation suivante dit, pour **chaque** axe et débat précédent, s'il est reconduit ou abandonné ; une
+   validation qui en oublie un est refusée (motif nommé). Origine nouvelle `reconduit` (pièce reprise de la
+   validation précédente). Les débats restent entre 1 et 3 (contrainte de base) : reconduits et proposés
+   ensemble. Vaut pour toute relève (courrier, recherche ciblée, clé changée), pas seulement le bouton.
+2. **Lecture qui part de la validation (modèle, même dépense ≈ 0,02 $)** — quand une validation existe, les étapes
+   « débats » et « axes de suivi » reçoivent ce que vous avez retenu (« déjà retenus par le gérant : ne pas les
+   reproposer ») et ne proposent que des **ajouts**, ou un changement d'un retenu en citant la phrase qui le motive.
+   Gardes de code (structure, jamais le sens) : une proposition qui porte le nom (forme comparable) d'un axe
+   reconduit est retirée, signal nommé ; un débat dont le point d'arrivée (gestes) est celui d'un débat reconduit,
+   idem. Chaque proposition est marquée par le code « document nouveau » si sa pièce vient d'un document que la
+   carte validée n'avait pas lu, « déjà lu » sinon (montrée, jamais refusée : un oubli de la première lecture reste
+   utile). Sans validation (première carte, RVMD et SpaceX aujourd'hui) : rien ne change.
+
+**Hors champ (nommé)** : l'inventaire et le classement se relisent comme aujourd'hui — les libellés de marché
+instables (sur 1387, tous les produits Data Center marqués « AI training [hyperscale] », Cosmos et Isaac GR00T
+compris) sont le point ouvert « stabilité du classement » de la reprise ; ils ne changent aucune ligne. Deux
+constats annexes, à ranger en « Reste ouvert » : la dépense d'une relève hors du pas du chef (0,017 $) n'entre pas
+au compte du dossier ; l'arrêt « carte en échec répété » du 2026-12-12 reste affiché alors que la carte est saine.
+
+**Versions** : carte contrat 2.6.0, référentiel 2.8.0 (consignes débats/axes, exemple JSON — #19/#39) ; aucune
+migration (la validation est du JSON ; la contrainte 1-3 débats tient).
+
+**Choix de construction à votre relecture** : (a) reconduits **cochés d'avance** (décocher = abandonner) plutôt qu'à
+recocher un par un ; (b) une proposition tirée d'un document « déjà lu » est **montrée, marquée**, pas cachée.
+
+| # | Ligne | Comment on le constate |
+|---|---|---|
+| T1 | Carte relevée après validation : chaque axe/débat validé dont les lignes existent est reconduit, coché, daté, avec sa pièce | contrôle, société fictive ; NVDA réel sur 1387 : 14 axes + 3 débats reconduits (lignes inchangées) |
+| T2 | Ligne disparue : montré décoché, motif nommé ; jamais reconduit en silence | contrôle ; négatif |
+| T3 | Validation suivante : chaque axe/débat précédent reconduit ou abandonné, sinon refusée (motif) ; origine `reconduit`, pièce reprise | contrôle ; négatif ; `check_carte_persist` |
+| T4 | Étapes débats/axes : la validation leur est montrée ; une proposition au nom d'un axe reconduit ou au point d'arrivée d'un débat reconduit est retirée et nommée | contrôle (modèle simulé) ; négatif |
+| T5 | Marque « document nouveau » / « déjà lu » posée par le code d'après les documents de la carte validée | contrôle ; négatif |
+| T6 | Sans validation : consignes et résultat inchangés | contrôle ; négatif |
+| T7 | NVDA réel, deux relevés hors dossier avec la validation du 19-12 (`mesurer_carte`, rien rangé, ≈ 0,04 $) : propositions peu nombreuses, aucune reprise d'un axe retenu, chaque ajout marqué ; lu en texte | réel |
+| T8 | Écran : reconduits en tête, marque des propositions, abandon d'un geste | écran |
 
 ## Acceptation (écrite avant la construction)
 
