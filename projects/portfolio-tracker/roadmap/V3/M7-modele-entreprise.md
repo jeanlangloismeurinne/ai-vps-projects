@@ -239,6 +239,10 @@ reste à donner à M6.
    Contrôles : `check_classeur_gestes` 74/0, négatif 42/42 ; `check_classeur_gestes_persist` 54/0 (production,
    transaction annulée), négatif 2 + 20/0 ; suite 8712 (seul rouge connu : `check_signature_modele_persist`).
    Reste ouvert : report des hypothèses d'une ligne que la carte scinde ou fond (aujourd'hui un conflit nommé).
+   **Risque identique au lot C quater de M4 (noté le 2026-12-20, à traiter plus tard)** : vos gestes sur le classeur
+   désignent leur ligne par sa clé de carte ; après une relève qui reclasse un produit (libellé de marché redécidé),
+   ils tomberaient en conflit « ligne disparue » alors que le produit est toujours là. Remède : les réancrer par
+   `Carte.retrouver` (carte de référence = la carte en vigueur à la date du geste). 0 geste en production à ce jour.
 4. **Passage réel** NVDA, RVMD (SpaceX en troisième cas), lu en texte ; tri soldé (H13).
    **Passage réel du 2026-12-20 — constats (gratuit ; textes : `mesures/2026-12-20-m7-lot4/`)** :
    - **NVDA** : classeur rangé en production (rang 214, carte 620, aucune correction) **identique ligne à ligne** à

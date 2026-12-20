@@ -1,6 +1,6 @@
 ---
 id: m4-reouverture-refaits
-status: OUVERT le 2026-12-20 (arbitrage de l'utilisateur : corriger à la source, dans M4) — lots A, B, C déployés ; reste D
+status: CLOS le 2026-12-20 — lots A, B, C, C bis, C ter, C quater déployés et acceptés en réel ; lot D TRANSFÉRÉ à M8 (décision de l'utilisateur, 2026-12-20) ; à archiver avec M7
 created: 2026-12-20
 project: portfolio-tracker
 role: >
@@ -63,8 +63,10 @@ d'une période, jamais un mélange de l'ancienne et de la nouvelle ; un trimestr
   « Lot C ter » plus bas.
 - **Lot C quater — une ligne garde son identité d'une relève à l'autre (spécification du 2026-12-20, VALIDÉE)** —
   voir la section « Lot C quater » plus bas. Déployé avec le lot C ter (une seule relecture des cartes).
-- **Lot D (plus tard, payant)** — le tableau de raccord de la société lu comme pièce (document, pas données
-  structurées) ; à cadrer après A-C.
+- **Lot D — TRANSFÉRÉ à M8 (décision de l'utilisateur, 2026-12-20)** — le tableau de raccord de la société lu comme
+  pièce : son seul effet serait de chiffrer Hyperscale et ACIE FY2026, deux cases vides de poids fort sous un parent
+  publié, déjà dans la commande de M8 (recherche ciblée par cellule, avec pièce) ; le construire ici ferait deux
+  outils pour une même capacité. M8 devra savoir lire ce genre de tableau (NVDA : « Revenue by Market Platform »).
 
 ## Lot C ter — une relève part de la carte validée (spécification du 2026-12-20, VALIDÉE avec l'option A)
 
@@ -254,4 +256,5 @@ référentiel inchangé (2.8.0 du lot C ter).
   classeur_gestes 42/42 ; suite 8861 (seul rouge connu). T7 réel : `mesures/2026-12-20-m4-lotCter/`. **Déployés (2a8dc68) ;
   Q8 tenu au passage réel** : NVDA carte 1468, 3/3 axes et 3/3 débats reconductibles (Hopper retrouvé), découpage
   reconduit ; RVMD 1469 et SpaceX 1470 relues (méthode 2.8.0).
-- **Reste** : lot D (tableau de raccord : Hyperscale / ACIE FY2026 restent des parts à estimer en attendant).
+- **M4 CLOS le 2026-12-20** : lot D transféré à M8 (Hyperscale / ACIE FY2026 restent des cases à chercher par M8).
+  Suite nommée : vos gestes sur le classeur à brancher sur `Carte.retrouver` (voir « Lot C quater », hors champ).
