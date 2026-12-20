@@ -119,7 +119,14 @@ validée le même jour)** :
   (2026-12-20)** : les documents arrivés par le relevé du courrier (`R.documents_du_courrier`) sont HORS de la clé —
   un rapport périodique met les chiffres à jour, il ne redessine pas les métiers ; la structure change si les
   segments publiés changent, ce que la clé lit déjà. L'écran les nomme (`non_lus`, `dossier.documents_non_lus`).
-  Garde : `checks/check_courrier.py` [C6] [C7]. Relevée seulement si l'appelant
+  Garde : `checks/check_courrier.py` [C6] [C7]. **Lot C bis (2026-12-20, contrat 2.5.0, migration 073
+  `profits_releves`)** : votre bouton « relever la carte avec ces documents » (`rangement.demander_releve_courrier`,
+  route `POST …/carte/releve`, gratuite) range une demande nommant les documents du courrier non lus (refus avant de
+  ranger : carte refaite, rien de neuf) ; ces documents entrent dans la clé (`dossier.documents_demandes_a_lire`), et
+  la carte sur laquelle vous l'avez demandé (son rang) est relevée UNE fois, même validée, sous la permission de vos
+  recherches (hors pause, filtres faits) ; le pas se rouvre par sa dépense, votre validation est redemandée. Un
+  courrier arrivé après la demande reste hors de la clé. L'écran dit le sort (`releves`). Garde : `check_courrier`
+  [L1-L6], `check_carte_persist` [B8]. Relevée seulement si l'appelant
   le permet (étude : filtres faits, hors pause, pas de la carte pas fait ou `relire_dossier_termine`) ; le
   **relecteur relit dans la même étape** ; la carte est rangée avec sa relecture et sa dépense, réussie ou non.
   Sans modèle : elle attend (rien de rangé) — sauf sans passage (aucun appel, carte vide rangée et dite). Après un

@@ -37,8 +37,9 @@ from typing import Any, Mapping, Protocol, Sequence
 from app.modules.chef_de_dossier.contrat import Depense
 from app.modules.comptes import contrat as m4
 
-VERSION_CONTRAT = "2.4.0"   # 2.3.0 (lot 5b-1) : le chat de la relecture, sa dépense rangée ; 2.4.0 (lot 5b-2) :
-#                              « il manque X » — la recherche ciblée que vous demandez, relevé de nouveau à l'arrivée
+VERSION_CONTRAT = "2.5.0"   # 2.3.0 (lot 5b-1) : le chat de la relecture, sa dépense rangée ; 2.4.0 (lot 5b-2) :
+#                              « il manque X » — la recherche ciblée que vous demandez, relevé de nouveau à l'arrivée ;
+#                              2.5.0 (M4 rouvert, lot C bis) : « relever la carte avec ces documents » du courrier
 NOM_DU_MODULE = "carte"
 
 # Le statut d'un élément (fermé ; arbitrage du 2026-12-12, question 1 → a).
@@ -649,6 +650,11 @@ class RechercheRefusee(ValidationRefusee):
     """Lot 5b-2 : une recherche ciblée que vous demandez est refusée AVANT d'être rangée (motif nommé)."""
 
 
+class ReleveRefuse(ValidationRefusee):
+    """M4 rouvert, lot C bis : votre demande de relever la carte avec les documents du courrier est refusée AVANT
+    d'être rangée (motif nommé)."""
+
+
 class QuestionRefusee(ValidationRefusee):
     """Une question au chat refusée AVANT tout appel au modèle (lot 5b-1) : carte refaite depuis, question vide ou
     trop longue, ligne absente du tableau, modèle non branché, plafond de dépense atteint — motif nommé."""
@@ -794,13 +800,18 @@ class Depot(Protocol):
 
     async def recherches(self, emetteur: str) -> Sequence[Mapping[str, Any]]: ...
 
+    # contrat 2.5.0 (M4 rouvert, lot C bis, migration 073) : vos demandes de relever la carte avec le courrier
+    async def ajouter_releve(self, ligne: Mapping[str, Any]) -> None: ...
+
+    async def releves(self, emetteur: str) -> Sequence[Mapping[str, Any]]: ...
+
 
 class DepotMemoire:
     """Le même rangement en mémoire (contrôles ; passage sans base). Ajout seul, ordre d'arrivée."""
 
     def __init__(self) -> None:
         self.lignes: dict[str, list[dict[str, Any]]] = {"cartes": [], "declarations": [], "validations": [],
-                                                        "questions": [], "recherches": []}
+                                                        "questions": [], "recherches": [], "releves": []}
 
     def _ajouter(self, table: str, ligne: Mapping[str, Any]) -> int:
         import json
@@ -851,6 +862,12 @@ class DepotMemoire:
     async def recherches(self, emetteur: str) -> Sequence[Mapping[str, Any]]:
         return [{k: v for k, v in l.items() if k != "rang"} for l in self._de("recherches", emetteur)]
 
+    async def ajouter_releve(self, ligne: Mapping[str, Any]) -> None:
+        self._ajouter("releves", ligne)
+
+    async def releves(self, emetteur: str) -> Sequence[Mapping[str, Any]]:
+        return [{k: v for k, v in l.items() if k != "rang"} for l in self._de("releves", emetteur)]
+
 
 def depot_base(connexion: Any) -> Depot:
     """Le rangement en base sur une connexion que l'appelant possède (migration 068)."""
@@ -872,7 +889,9 @@ async def etablir_au_dossier(depot: Depot, *, comptes: m4.Comptes | None, connai
     changé (une carte que vous n'avez pas encore relue suit la méthode et les documents en vigueur) — jamais pour
     réessayer un échec. `recherches_permises` (lot 5b-2 : hors pause, tri des filtres fait) : une recherche ciblée
     que vous avez demandée est lancée (le pas se rouvre, même carte validée), et la carte est relevée UNE fois
-    à l'arrivée de ses documents (sa clé a changé), même validée."""
+    à l'arrivée de ses documents (sa clé a changé), même validée. Sous la même permission (contrat 2.5.0) : les
+    documents du courrier que vous avez demandé de lire (`demander_releve_courrier`) entrent dans la clé, et la
+    carte sur laquelle vous l'avez demandé est relevée UNE fois avec eux, même validée."""
     from . import dossier
     return await dossier.etablir_au_dossier(depot, comptes=comptes, connaissance=connaissance, emetteur=emetteur,
                                             modele=modele, le=le, releve_permis=releve_permis, echecs=echecs,
@@ -963,6 +982,19 @@ async def demander_une_recherche(depot: Depot, emetteur: str, *, carte: str, suj
                                                   connaissance=connaissance, vue_recueil=vue_recueil, le=le)
 
 
+async def demander_releve_courrier(depot: Depot, emetteur: str, *, carte: str, recueil_depot: Any,
+                                   le: str) -> dict[str, Any]:
+    """« Relever la carte avec ces documents » (M4 rouvert, lot C bis) : votre demande que la carte `carte` (son
+    empreinte) soit relevée avec les documents arrivés par le relevé du courrier depuis elle. Gratuite ici (rien
+    n'est relevé : la tâche de fond relève la carte au passage suivant, hors pause, ≈ 0,02 $, puis redemande votre
+    validation ; vos corrections sont rejouées). La demande nomme les documents : un courrier arrivé APRÈS elle
+    reste hors de la clé. Refusée AVANT d'être rangée (`ReleveRefuse`) si la carte a été refaite, ou s'il n'y a
+    aucun document du courrier non lu et pas encore demandé. Rend l'état de vos demandes que l'écran montre."""
+    from . import rangement
+    return await rangement.demander_releve_courrier(depot, emetteur, carte=carte, recueil_depot=recueil_depot,
+                                                    le=le)
+
+
 async def validation_en_vigueur(depot: Depot, emetteur: str) -> Validation | None:
     from . import rangement
     return await rangement.validation_en_vigueur(depot, emetteur)
@@ -998,5 +1030,5 @@ __all__ = [
     "validation_en_vigueur", "vue_ecran", "documents_des_demandes",
     "Geste", "Rangee", "GesteImpossible", "GESTES", "RETIRER", "RATTACHER", "QUALIFICATIONS", "PROPRE_AU_DOSSIER",
     "CAUSE_DE_METHODE", "GESTES_DES_DEBATS", "apercu", "demander_au_chat", "QuestionRefusee",
-    "demander_une_recherche", "RechercheRefusee", "GesteValide", "Sort", "SORTS", "APPLIQUE", "DEJA_ACQUIS", "CONFLIT", "appliquer",
+    "demander_une_recherche", "RechercheRefusee", "demander_releve_courrier", "ReleveRefuse", "GesteValide", "Sort", "SORTS", "APPLIQUE", "DEJA_ACQUIS", "CONFLIT", "appliquer",
 ]

@@ -1,4 +1,4 @@
-"""Le rangement en base de la carte (tables `profits_*` des migrations 068, 069 et 070).
+"""Le rangement en base de la carte (tables `profits_*` des migrations 068, 069, 070 et 073).
 
 Seul fichier du système à nommer ces tables. Il reçoit une connexion qu'il ne possède pas. Le JSON voyage en
 texte : même résultat avec ou sans codec JSON sur la connexion. Tout est en AJOUT SEUL (la base refuse UPDATE et
@@ -70,4 +70,14 @@ class DepotBase:
     async def recherches(self, emetteur: str) -> Sequence[Mapping[str, Any]]:
         lignes = await self._c.fetch(
             "SELECT contenu::text AS contenu FROM profits_recherches WHERE emetteur = $1 ORDER BY rang", emetteur)
+        return [json.loads(l["contenu"]) for l in lignes]
+
+    async def ajouter_releve(self, ligne: Mapping[str, Any]) -> None:
+        """Migration 073 (M4 rouvert, lot C bis) : votre demande de relever la carte avec les documents du courrier."""
+        await self._c.execute("INSERT INTO profits_releves (emetteur, contenu) VALUES ($1, $2::text::jsonb)",
+                              ligne["emetteur"], _texte(ligne))
+
+    async def releves(self, emetteur: str) -> Sequence[Mapping[str, Any]]:
+        lignes = await self._c.fetch(
+            "SELECT contenu::text AS contenu FROM profits_releves WHERE emetteur = $1 ORDER BY rang", emetteur)
         return [json.loads(l["contenu"]) for l in lignes]

@@ -20,6 +20,9 @@ réseau, aucun modèle réel, aucune dépense.
   [B7] (migration 070, lot 5b-2) vos recherches ciblées : relues comme en mémoire (l'état de l'écran compris) ; la
        base refuse un texte de conversation, une recherche signée du système, sans sujet, sans genre, sans rang de
        la carte vue, une carte mal formée, un nombre de validations absent, un contenu qui contredit sa colonne
+  [B8] (migration 073, M4 rouvert lot C bis) vos demandes de relever la carte avec le courrier : relues comme en
+       mémoire (leur sort à l'écran compris) ; la base refuse une demande signée du système, sans auteur, sans
+       document, sans rang de la carte vue, une carte mal formée, un contenu qui contredit sa colonne
 
 Lancer : `bash checks/avec_base.sh check_carte_persist` (VPS, une fois 068 appliquée), ou sur une base jetable où
 063 → 068 sont appliquées : `CHECK_DB_URL=postgresql://… python3 checks/check_carte_persist.py`.
@@ -55,7 +58,8 @@ from app.modules.carte import serialisation as S  # noqa: E402
 from app.modules.chef_de_dossier import contrat as CD  # noqa: E402
 from app.modules.etude import contrat as T  # noqa: E402
 
-TABLES = ("profits_cartes", "profits_declarations", "profits_validations", "profits_chat", "profits_recherches")
+TABLES = ("profits_cartes", "profits_declarations", "profits_validations", "profits_chat", "profits_recherches",
+          "profits_releves")
 E_ = CF.EMETTEUR
 JOUR = CF.LE
 QUESTION = {"emetteur": E_, "carte": "e" * 64, "validations": 0, "le": JOUR, "statut": "lue",
@@ -63,6 +67,8 @@ QUESTION = {"emetteur": E_, "carte": "e" * 64, "validations": 0, "le": JOUR, "st
             "citations_non_retrouvees": 0, "propositions": 0, "ecartees": 0}
 RECHERCHE = {"emetteur": E_, "carte": "e" * 64, "rang_carte": 1, "sujet": "Delta Kit",
              "genre": "liste_des_programmes_ou_produits", "le": JOUR, "par": "utilisateur", "validations": 0}
+RELEVE = {"emetteur": E_, "carte": "e" * 64, "rang_carte": 1, "documents": ["doc-du-courrier"], "le": JOUR,
+          "par": "utilisateur"}
 
 
 async def _refuse(conn, sql: str, *args) -> bool:
@@ -96,7 +102,10 @@ async def _gestes(depot) -> tuple:
     await depot.ajouter_question(QUESTION)       # [B6] une question au chat avant la 1re validation : hors budget
     await depot.ajouter_question({**QUESTION, "validations": 2})
     await depot.ajouter_recherche({**RECHERCHE, "carte": v.rangee.empreinte, "rang_carte": v.rangee.rang})  # [B7]
+    await depot.ajouter_releve({**RELEVE, "carte": v.rangee.empreinte, "rang_carte": v.rangee.rang})  # [B8]
     ecran = await C.vue_ecran(depot, E_)
+    ecran["releves_ranges"] = [{k: x for k, x in dict(r).items() if k != "rang_carte"}
+                               for r in await depot.releves(E_)]
     ecran["questions"] = [dict(x) for x in await depot.questions(E_)]
     ecran["recherches_rangees"] = [{k: x for k, x in dict(r).items() if k != "rang_carte"}
                                    for r in await depot.recherches(E_)]   # le rang diffère entre base et mémoire
@@ -135,6 +144,9 @@ async def _comparer(conn, etiquette: str) -> tuple:
             and base[0]["recherches"][0]["carte_relevee"] is None,
             f"[B7]{etiquette} vos recherches relues de la base comme en mémoire ; l'écran les dit sans carte relevée "
             "depuis")
+    b.check(base[0]["releves_ranges"] == mem[0]["releves_ranges"] and len(base[0]["releves_ranges"]) == 1
+            and base[0]["releves"] == mem[0]["releves"] == [{"le": JOUR, "documents": 1, "carte_relevee": None}],
+            f"[B8]{etiquette} vos demandes de relevé relues de la base comme en mémoire ; l'écran les dit en attente")
     return base[0], base[2]
 
 
@@ -240,6 +252,20 @@ async def _verifier_contraintes(conn, etiquette: str) -> None:
     b.check(await re(sans("validations")), f"[B7]{etiquette} recherche : sans le nombre de validations vues, refusée")
     b.check(await re(RECHERCHE, emetteur="AUTRE"), f"[B7]{etiquette} recherche : contenu qui contredit sa colonne refusé")
 
+    async def rl(l, emetteur=E_):
+        return await _refuse(conn, "INSERT INTO profits_releves (emetteur, contenu) VALUES ($1, $2::text::jsonb)",
+                             emetteur, json.dumps(l))
+    sans_r = lambda k: {x: v for x, v in RELEVE.items() if x != k}  # noqa: E731
+    b.check(not await rl(RELEVE), f"[B8]{etiquette} (témoin) une demande de relevé bien formée est acceptée")
+    b.check(await rl({**RELEVE, "par": "systeme"}), f"[B8]{etiquette} relevé : signé du système, refusé")
+    b.check(await rl(sans_r("par")) and await rl({**RELEVE, "par": "  "}), f"[B8]{etiquette} relevé : sans auteur, refusé")
+    b.check(await rl({**RELEVE, "documents": []}), f"[B8]{etiquette} relevé : sans document, refusé")
+    b.check(await rl({**RELEVE, "documents": "doc"}), f"[B8]{etiquette} relevé : documents hors liste, refusé")
+    b.check(await rl(sans_r("rang_carte")), f"[B8]{etiquette} relevé : sans le rang de la carte vue, refusé")
+    b.check(await rl({**RELEVE, "carte": "x"}), f"[B8]{etiquette} relevé : carte mal formée refusée")
+    b.check(await rl({**RELEVE, "le": "hier"}), f"[B8]{etiquette} relevé : date mal formée refusée")
+    b.check(await rl(RELEVE, emetteur="AUTRE"), f"[B8]{etiquette} relevé : contenu qui contredit sa colonne refusé")
+
 
 async def _verifier_passage(conn, etiquette: str) -> None:
     """[B5] le déclencheur, la carte rangée en base, collecte et modèles simulés."""
@@ -271,7 +297,7 @@ async def main() -> None:
         if avec_codec:
             await conn.set_type_codec("jsonb", encoder=json.dumps, decoder=json.loads, schema="pg_catalog")
         absentes = [t for t in TABLES if await table_absente(conn, t)]
-        if not b.check(not absentes, f"[B0]{etiquette} migrations 068, 069 et 070 appliquées sur cette base"
+        if not b.check(not absentes, f"[B0]{etiquette} migrations 068, 069, 070 et 073 appliquées sur cette base"
                                      + (f" — tables absentes : {', '.join(absentes)}" if absentes else "")):
             await conn.close()
             return

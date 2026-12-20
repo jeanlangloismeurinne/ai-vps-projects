@@ -13,6 +13,9 @@
                                                    payante d'ici, sur votre clic, sous le plafond du référentiel
   POST /v2/emetteurs/{emetteur}/carte/recherche    lot 5b-2 : « il manque X » — votre recherche ciblée, rangée
                                                    (gratuite ici : la tâche de fond la lance, puis relève la carte)
+  POST /v2/emetteurs/{emetteur}/carte/releve       M4 rouvert, lot C bis : « relever la carte avec ces documents » du
+                                                   courrier — votre demande, rangée (gratuite ici : la tâche de fond
+                                                   relève la carte au passage suivant, puis redemande votre validation)
 
 Aucune règle ici : tout passe par les `contrat` des modules. Le corps n'accepte NI auteur NI date
 (`extra="forbid"`) : l'auteur est toujours l'utilisateur, la date celle du serveur. La validation passe par le
@@ -150,4 +153,26 @@ async def recherche(emetteur: str, corps: CorpsRecherche) -> dict:
                                                       vue_recueil=await R.vue_travaux(monde.recueil, emetteur),
                                                       le=date.today().isoformat())
         except CARTE.RechercheRefusee as e:
+            raise HTTPException(409, str(e)) from None
+
+
+class CorpsReleve(BaseModel):
+    model_config = ConfigDict(extra="forbid")
+    carte: str
+
+
+@router.post("/v2/emetteurs/{emetteur}/carte/releve")
+async def releve(emetteur: str, corps: CorpsReleve) -> dict:
+    """M4 rouvert, lot C bis : « relever la carte avec ces documents ». Votre demande nomme les documents arrivés par
+    le relevé du courrier depuis la carte vue ; elle est rangée (rien n'est relevé ici) ; la tâche de fond relève la
+    carte au passage suivant, hors pause (≈ 0,02 $), puis redemande votre validation. Refusée (409, motif nommé) si
+    la carte a été refaite ou s'il n'y a aucun document du courrier à lire."""
+    async with get_db_session() as conn:
+        monde = T.monde_en_base(conn)
+        if await monde.etude.etude(emetteur) is None:
+            raise HTTPException(409, f"{emetteur} n'est pas à l'étude : aucune tâche de fond ne relèverait la carte")
+        try:
+            return await CARTE.demander_releve_courrier(monde.cartes, emetteur, carte=corps.carte,
+                                                        recueil_depot=monde.recueil, le=date.today().isoformat())
+        except CARTE.ReleveRefuse as e:
             raise HTTPException(409, str(e)) from None

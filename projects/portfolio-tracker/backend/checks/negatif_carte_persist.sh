@@ -19,6 +19,7 @@ CHECK="checks/check_carte_persist.py"
 SQL="app/db/migrations/068_v3_carte.sql"
 SQL_CHAT="app/db/migrations/069_v3_carte_chat.sql"
 SQL_RECH="app/db/migrations/070_v3_carte_recherches.sql"
+SQL_REL="app/db/migrations/073_v3_carte_releves_courrier.sql"
 SCRATCH="${SCRATCH_DB:-db_068_neg}"
 DB="app/modules/carte/depot_base.py"
 TE="app/modules/etude/coeur.py"
@@ -43,7 +44,7 @@ appliquer() {  # $1 = motif, $2 = remplaçant (vides : intactes), $3 = la migrat
   for f in 063_v3_emetteurs_et_chef_de_dossier 064_v3_recueil 065_v3_connaissance_etude 066_v3_comptes 067_v3_filtres; do
     psql_adm -d "$SCRATCH" < "app/db/migrations/$f.sql" >/dev/null 2>&1 || { echo "ERREUR : $f préalable"; return 2; }
   done
-  for m in "$SQL" "$SQL_CHAT" "$SQL_RECH"; do
+  for m in "$SQL" "$SQL_CHAT" "$SQL_RECH" "$SQL_REL"; do
     if [ "$m" = "$cible" ]; then
       python3 -c "
 import sys, pathlib
@@ -74,6 +75,8 @@ mutations=(
 "$DB¦\"VALUES (\$1, \$2, \$3, \$4, \$5::text::jsonb) RETURNING rang\",¦\"VALUES (\$1, \$2, \$3, \$4, \$5::jsonb) RETURNING rang\",¦(codec JSON)"
 # [B6] la dépense du chat relue à l'envers (lot 5b-1).
 "$DB¦FROM profits_chat WHERE emetteur = \$1 ORDER BY rang\", emetteur)¦FROM profits_chat WHERE emetteur = \$1 ORDER BY rang DESC\", emetteur)¦[B6] la dépense du chat relue de la base comme en mémoire"
+# [B8] vos demandes de relevé lues pour un autre émetteur (migration 073).
+"$DB¦FROM profits_releves WHERE emetteur = \$1 ORDER BY rang\", emetteur)¦FROM profits_releves WHERE emetteur <> \$1 ORDER BY rang\", emetteur)¦[B8] vos demandes de relevé relues de la base comme en mémoire"
 # [B5] le passage ne range plus les déclarations (chez `etude`, détenteur du passage).
 "$TE¦            await CARTE.ranger_envoi(depot_carte, envoi_carte)¦            pass¦[B5] le passage range en base"
 )
@@ -101,6 +104,7 @@ se_refuse() {  # la migration mutée doit LEVER par sa garde [068/K1] ($4 = 069 
   local out garde="068/K1"
   [ "${4:-$SQL}" = "$SQL_CHAT" ] && garde="069/K1"
   [ "${4:-$SQL}" = "$SQL_RECH" ] && garde="070/K1"
+  [ "${4:-$SQL}" = "$SQL_REL" ] && garde="073/K1"
   if out=$(appliquer "$1" "$2" "${4:-$SQL}"); then echo "  FAIL $3 — la migration mutée s'applique"; ko=$((ko+1))
   elif printf '%s' "$out" | grep -q "$garde"; then echo "  ok   $3"; ok=$((ok+1))
   else echo "  FAIL $3 — refusée, mais pas par [068/K1] : $(printf '%s' "$out" | tail -1)"; ko=$((ko+1)); fi
@@ -108,7 +112,7 @@ se_refuse() {  # la migration mutée doit LEVER par sa garde [068/K1] ($4 = 069 
 if out=$(appliquer "" "") && out=$(lancer_check) && printf '%s' "$out" | grep -q ' 0 échec'; then
   echo "  ok   [sat] la 068 non mutée : contrôle vert"; ok=$((ok+1))
 else echo "  FAIL [sat] la 068 non mutée ne passe pas : $(printf '%s' "$out" | tail -2)"; ko=$((ko+1)); fi
-for t in profits_cartes profits_declarations profits_validations profits_chat profits_recherches; do
+for t in profits_cartes profits_declarations profits_validations profits_chat profits_recherches profits_releves; do
   n=$(psql_adm -d "$SCRATCH" -tA -c "SELECT count(*) FROM pg_trigger WHERE tgrelid = 'public.$t'::regclass AND tgname = '${t}_immuable'")
   if [ "$n" = "1" ]; then echo "  ok   [B2] $t : le trigger d'ajout seul est posé"; ok=$((ok+1))
   else echo "  FAIL [B2] $t : trigger d'ajout seul absent"; ko=$((ko+1)); fi
@@ -197,6 +201,25 @@ rougit "CREATE TRIGGER profits_recherches_immuable BEFORE UPDATE OR DELETE ON pu
        "[B2] profits_recherches : le trigger d'ajout seul est posé" "$SQL_RECH"
 se_refuse "GRANT SELECT, INSERT ON public.profits_recherches" "GRANT SELECT, INSERT, UPDATE ON public.profits_recherches" \
           "[070/K1] vos recherches réécrivables par le service : la migration se refuse" "$SQL_RECH"
+
+# ── la migration 073 (M4 rouvert, lot C bis : vos demandes de relever la carte avec le courrier), mutée ──
+rougit "AND contenu ->> 'par' <> 'systeme' AND" "AND" "[B8] relevé : signé du système, refusé" "$SQL_REL"
+rougit "AND btrim(contenu ->> 'par') <> ''" "" "[B8] relevé : sans auteur, refusé" "$SQL_REL"
+rougit " AND jsonb_array_length(contenu -> 'documents') >= 1" "" "[B8] relevé : sans document, refusé" "$SQL_REL"
+rougit "AND jsonb_typeof(contenu -> 'documents') = 'array' AND jsonb_array_length(contenu -> 'documents') >= 1" \
+       "AND true" "[B8] relevé : documents hors liste, refusé" "$SQL_REL"
+rougit "        AND jsonb_typeof(contenu -> 'rang_carte') = 'number' AND (contenu ->> 'rang_carte')::int >= 1" "" \
+       "[B8] relevé : sans le rang de la carte vue, refusé" "$SQL_REL"
+rougit "AND contenu ->> 'carte' ~ '^[0-9a-f]{64}\$' AND contenu ->> 'le'" "AND contenu ->> 'le'" \
+       "[B8] relevé : carte mal formée refusée" "$SQL_REL"
+rougit " AND contenu ->> 'le' ~ '^\d{4}-\d{2}-\d{2}\$'" "" "[B8] relevé : date mal formée refusée" "$SQL_REL"
+rougit "        btrim(emetteur) <> '' AND contenu ->> 'emetteur' = emetteur" "        btrim(emetteur) <> ''" \
+       "[B8] relevé : contenu qui contredit sa colonne refusé" "$SQL_REL"
+rougit "CREATE TRIGGER profits_releves_immuable BEFORE UPDATE OR DELETE ON public.profits_releves
+    FOR EACH ROW EXECUTE FUNCTION public.profits_registre_immuable();" "" \
+       "[B2] profits_releves : le trigger d'ajout seul est posé" "$SQL_REL"
+se_refuse "GRANT SELECT, INSERT ON public.profits_releves" "GRANT SELECT, INSERT, UPDATE ON public.profits_releves" \
+          "[073/K1] vos demandes de relevé réécrivables par le service : la migration se refuse" "$SQL_REL"
 
 psql_adm -d postgres -c "DROP DATABASE IF EXISTS $SCRATCH;" >/dev/null 2>&1
 rm -f "$MUTEE"

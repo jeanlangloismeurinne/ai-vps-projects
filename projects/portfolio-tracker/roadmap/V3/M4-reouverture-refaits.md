@@ -52,6 +52,13 @@ d'une période, jamais un mélange de l'ancienne et de la nouvelle ; un trimestr
   nouvelles les font rétablir même pas fait. (3) **M6** : un document arrivé par le courrier n'entre pas dans la clé de
   relevé (la structure ne change que si les SEGMENTS publiés changent, ce que la clé lit déjà) ; l'écran de la carte le
   nomme. (4) Plus tard (petit lot, migration) : votre bouton « relever la carte avec ces documents ».
+- **Lot C bis — le bouton (2026-12-20 ; migration 073, carte contrat 2.5.0)** — *ce que ferait un vrai fonds* : un
+  rapport trimestriel ne fait pas redessiner les métiers d'office ; si l'analyste juge qu'il change sa lecture, il la
+  refait, sur SA décision, avec ces documents. Votre clic range une demande qui nomme les documents du courrier non
+  lus par la carte en vigueur ; ils entrent dans la clé de relevé ; la carte est relevée une fois au passage suivant
+  (≈ 0,02 $, même validée, hors pause), puis votre validation est redemandée (vos corrections rejouées, conflits
+  nommés — lot 5a). Choix de construction (à votre relecture) : même permission que vos recherches ciblées ; la
+  demande est servie par la première carte rangée après elle ; un courrier arrivé APRÈS elle reste dehors.
 - **Lot D (plus tard, payant)** — le tableau de raccord de la société lu comme pièce (document, pas données
   structurées) ; à cadrer après A-C.
 
@@ -72,6 +79,12 @@ d'une période, jamais un mélange de l'ancienne et de la nouvelle ; un trimestr
 | C5 | Les comptes portent leurs pièces ; des pièces nouvelles les rétablissent, pas fait compris ; mêmes pièces : rien | contrôle ; négatif |
 | C6 | Un document arrivé par le courrier ne change pas la clé de relevé de la carte ; un segment publié nouveau la change | contrôle ; négatif |
 | C7 | L'écran de la carte nomme les documents arrivés par le courrier depuis la carte retenue | contrôle ; écran |
+| L1 | Votre demande nomme les documents du courrier non lus ; refusée, rien rangé, si la carte a été refaite, s'il n'y a rien, ou déjà demandé | `check_courrier` ; négatif |
+| L2 | Au passage suivant, hors pause, la carte VALIDÉE est relevée une fois avec eux ; sa dépense déclarée, le pas repasse, la validation est redemandée | contrôle ; négatif |
+| L3 | Une relève par demande ; la demande servie ne relève plus rien, même si la clé change ensuite pour une autre cause | contrôle ; négatif |
+| L4 | En pause : rien, la demande attend | contrôle ; négatif |
+| L5 | Un courrier arrivé après la demande reste hors de la clé | contrôle ; négatif |
+| L6 | L'écran : bouton sous les documents non lus, documents demandés retirés de la liste, sort de la demande ; base en ajout seul (073) | contrôle ; `check_carte_persist` [B8] ; écran |
 | C8 | NVDA réel : 10-Q de T3 rangé, classeur avec la colonne T3 raccordée au chiffre d'affaires publié, carte validée inchangée (même rang) ; RVMD, SpaceX : carte non relevée | réel |
 
 ## État
@@ -100,5 +113,8 @@ d'une période, jamais un mélange de l'ancienne et de la nouvelle ; un trimestr
 - Contrôles : `check_courrier` 34/0, `negatif_courrier.sh` 22/22 ; `check_comptes` 139/0, négatif 91/91 ; négatifs
   recueil 66/66, comptes_classement 28/28, carte_dossier 100/100, étude 33/33, périmètre 32/32 ; suite 8770 (seul rouge
   connu).
-- **Reste** : lot D (tableau de raccord : Hyperscale / ACIE FY2026 restent des parts à estimer en attendant) ; le bouton
-  « relever la carte avec ces documents » (petit lot, migration 073).
+- **Lot C bis (le bouton) CONSTRUIT le 2026-12-20** (carte contrat 2.5.0, migration 073 `profits_releves` APPLIQUÉE,
+  ajout seul) : `check_courrier` 51/0 + négatif 33/33 (L1-L6) ; `check_carte_persist` 157/0 + négatif 7/7 et 57/0
+  ([B8]) ; suite 8813 (seul rouge connu). Acceptation réelle à votre main : sur NVDA (10-Q de T3 non lu par la carte
+  620), cliquer, laisser passer la tâche de fond, revalider.
+- **Reste** : lot D (tableau de raccord : Hyperscale / ACIE FY2026 restent des parts à estimer en attendant).

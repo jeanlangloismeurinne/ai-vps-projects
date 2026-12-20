@@ -468,8 +468,29 @@ const GENRE_COURRIER = {
   donnees_comptables_structurees: 'données comptables structurées', donnees_detaillees_du_rapport: 'données détaillées du rapport',
   donnees_detaillees_des_rapports_annuels: 'données détaillées du rapport annuel',
 }
-function NonLus({ nonLus }) {
-  if (!nonLus || !nonLus.length) return null
+function NonLus({ nonLus, releves, emetteur, carte, onFait }) {
+  const [envoi, setEnvoi] = useState(false)
+  const [err, setErr] = useState(null)
+  // Lot C bis : votre demande de relever la carte avec ces documents (rangée ; la tâche de fond relève la carte)
+  const demander = async () => {
+    setEnvoi(true); setErr(null)
+    try {
+      const r = await fetch(`${API}/v2/emetteurs/${encodeURIComponent(emetteur)}/carte/releve`, {
+        method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ carte }),
+      })
+      const data = await r.json().catch(() => null)
+      if (!r.ok) { setErr(detailDe(data, r.status)); return }
+      onFait()
+    } catch (e) { setErr(String(e)) } finally { setEnvoi(false) }
+  }
+  const sorts = (releves || []).map((x, i) => (
+    <li key={i} className="text-gray-300">
+      Relevé demandé le {x.le} ({x.documents} document(s)) : {x.carte_relevee
+        ? <span className="text-blue-300">carte relevée le {x.carte_relevee.le}{x.carte_relevee.en_echec && x.carte_relevee.en_echec.length ? ' — en échec, relancée par le pas de la carte' : ' — à valider de nouveau'}</span>
+        : <span className="text-amber-300">en attente : la tâche de fond relève la carte à son prochain passage (hors pause de dépense)</span>}
+    </li>))
+  if (!nonLus || !nonLus.length) return sorts.length
+    ? <ul className="space-y-0.5 rounded-xl border border-gray-800 px-3 py-2 text-xs">{sorts}</ul> : null
   // Un dépôt range plusieurs pièces d'un même genre (instance, étiquettes…) : une ligne par genre et par dépôt.
   const groupes = Object.values(nonLus.reduce((acc, d) => {
     const k = `${d.genre}|${d.identifiant}`
@@ -480,7 +501,7 @@ function NonLus({ nonLus }) {
     <div className="space-y-1 rounded-xl border border-amber-900 px-3 py-2 text-xs">
       <p className="font-semibold text-amber-300">{groupes.length} document(s) arrivé(s) depuis cette carte, non lu(s) par elle</p>
       <p className="text-gray-400">Les comptes et le classeur les ont pris en compte ; la carte n’est pas relevée pour un
-        rapport périodique (elle l’est si le découpage publié change).</p>
+        rapport périodique (elle l’est si le découpage publié change, ou à votre demande ci-dessous).</p>
       <ul className="space-y-0.5">{groupes.map(d => (
         <li key={d.empreinte} className="text-gray-300">
           {GENRE_COURRIER[d.genre] || d.genre.replace(/_/g, ' ')}{d.pieces > 1 ? ` (${d.pieces} pièces)` : ''}
@@ -489,6 +510,14 @@ function NonLus({ nonLus }) {
           <span className="text-gray-500"> · collecté le {String(d.collecte_le).slice(0, 10)}</span>
         </li>))}
       </ul>
+      <div className="flex items-center gap-2 pt-1">
+        <button className={`${BTN} bg-amber-700 hover:bg-amber-600`} disabled={envoi} onClick={demander}>
+          Relever la carte avec ces documents
+        </button>
+        <span className="text-gray-500">≈ 0,02 $, au prochain passage ; votre validation sera redemandée, vos corrections rejouées.</span>
+      </div>
+      {err && <p className="text-red-400">{err}</p>}
+      {sorts.length > 0 && <ul className="space-y-0.5">{sorts}</ul>}
     </div>
   )
 }
@@ -542,7 +571,7 @@ export default function CarteEmetteur({ emetteur }) {
         )}
         {c && (
           <>
-            <NonLus nonLus={vue.non_lus} />
+            <NonLus nonLus={vue.non_lus} releves={vue.releves} emetteur={emetteur} carte={c.empreinte} onFait={charger} />
             {conflits.length > 0 && (
               <div className="space-y-1 rounded-xl border border-red-900 px-3 py-2 text-xs">
                 <Titre>Corrections à trancher ({conflits.length})</Titre>

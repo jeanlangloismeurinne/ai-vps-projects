@@ -412,9 +412,38 @@ def retenue(carte: C.Carte, v: C.Validation | None) -> dict[str, Any]:
             "conflits": sum(s.sort == C.CONFLIT for s in sorts)}
 
 
-async def _non_lus(recueil_depot: Any, emetteur: str, depuis: str) -> list[dict[str, str]]:
-    from .dossier import documents_non_lus
-    return await documents_non_lus(recueil_depot, emetteur, depuis)
+async def _non_lus(depot: Any, recueil_depot: Any, emetteur: str, depuis: str) -> list[dict[str, str]]:
+    from .dossier import documents_demandes_a_lire, documents_non_lus
+    return await documents_non_lus(recueil_depot, emetteur, depuis,
+                                   documents_demandes_a_lire(await depot.releves(emetteur)))
+
+
+async def demander_releve_courrier(depot: Any, emetteur: str, *, carte: str, recueil_depot: Any,
+                                   le: str) -> dict[str, Any]:
+    """Voir `contrat.demander_releve_courrier`. Tout se refuse AVANT de ranger ; rien n'est relevé ici."""
+    en_vigueur = await derniere(depot, emetteur)
+    if en_vigueur is None or en_vigueur.empreinte != carte:
+        raise C.ReleveRefuse("la carte a été refaite depuis celle que vous avez vue : relisez la carte en vigueur")
+    documents = sorted({d["empreinte"] for d in await _non_lus(depot, recueil_depot, emetteur, en_vigueur.le)})
+    if not documents:
+        raise C.ReleveRefuse("aucun document arrivé par le courrier depuis cette carte qui ne soit déjà lu ou "
+                             "demandé : rien de neuf à lire")
+    await depot.ajouter_releve({"emetteur": emetteur, "carte": carte, "rang_carte": en_vigueur.rang,
+                                "documents": documents, "le": le, "par": "utilisateur"})
+    return {"releves": await releves_a_l_ecran(depot, emetteur)}
+
+
+async def releves_a_l_ecran(depot: Any, emetteur: str) -> list[dict[str, Any]]:
+    """Le sort de chacune de vos demandes de relever la carte avec le courrier (lot C bis) : en attente du passage
+    de la tâche de fond, ou la carte relevée après elle (la première rangée après celle que vous avez vue)."""
+    rangs = await rangees(depot, emetteur)
+    out = []
+    for x in await depot.releves(emetteur):
+        apres = next((r for r in rangs if r.rang > int(x["rang_carte"])), None)
+        out.append({"le": x["le"], "documents": len(x["documents"]),
+                    "carte_relevee": None if apres is None else {"rang": apres.rang, "le": apres.le,
+                                                                 "en_echec": list(apres.en_echec())}})
+    return out
 
 
 async def validation_en_vigueur(depot: Any, emetteur: str) -> C.Validation | None:
@@ -446,7 +475,8 @@ async def vue_ecran(depot: Any, emetteur: str, *, connaissance: Any = None,
         "recherches": await recherches_a_l_ecran(depot, emetteur, vue_recueil=vue_recueil),   # lot 5b-2
         # M4 rouvert, lot C : les documents arrivés par le relevé du courrier depuis la carte en vigueur (non lus par
         # elle ; ils ne la font pas relever)
-        "non_lus": [] if c is None else await _non_lus(recueil_depot, emetteur, c.le),
+        "non_lus": [] if c is None else await _non_lus(depot, recueil_depot, emetteur, c.le),
+        "releves": await releves_a_l_ecran(depot, emetteur),   # lot C bis : vos demandes de relevé et leur sort
         "carte": None if c is None else {"rang": c.rang, "le": c.le, "empreinte": c.empreinte,
                                          "carte": S.vers_dict(c.carte),
                                          # la clé de chaque élément (même ordre) : ce que les remarques du

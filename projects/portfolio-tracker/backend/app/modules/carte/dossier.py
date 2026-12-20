@@ -188,13 +188,21 @@ async def cle_de_releve(connaissance: Any, emetteur: str, comptes: Any,
     return hashlib.sha256(texte.encode("utf-8")).hexdigest()
 
 
-async def documents_non_lus(recueil_depot: Any, emetteur: str, depuis: str) -> list[dict[str, str]]:
+def documents_demandes_a_lire(releves: Sequence[Mapping[str, Any]]) -> frozenset[str]:
+    """Lot C bis : les documents du courrier que vos demandes de relevé nomment (ils entrent dans la clé)."""
+    return frozenset(str(e) for x in releves for e in x.get("documents") or ())
+
+
+async def documents_non_lus(recueil_depot: Any, emetteur: str, depuis: str,
+                            demandes: frozenset[str] = frozenset()) -> list[dict[str, str]]:
     """Les documents arrivés par le relevé du courrier APRÈS la carte `depuis` (sa date de relevé) : ce que la carte
-    retenue n'a pas lu, nommé à l'écran (genre, dépôt, dates). Sans dépôt de la collecte : rien."""
+    retenue n'a pas lu, nommé à l'écran (genre, dépôt, dates). Sans dépôt de la collecte : rien. `demandes` (lot C
+    bis) : les documents que vous avez déjà demandé de lire, hors de la liste (l'écran dit le sort de la demande)."""
     if recueil_depot is None:
         return []
     return sorted(({"empreinte": e, **m} for e, m in (await R.documents_du_courrier(recueil_depot, emetteur)).items()
-                   if m["collecte_le"] >= depuis[:10]),   # le même jour : nommé (dire de trop plutôt que taire)
+                   if m["collecte_le"] >= depuis[:10]   # le même jour : nommé (dire de trop plutôt que taire)
+                   and e not in demandes),
                   key=lambda m: (m["publie_le"], m["identifiant"], m["genre"], m["empreinte"]))
 
 
@@ -235,8 +243,12 @@ async def etablir_au_dossier(depot: Any, *, comptes: Any, connaissance: Any, eme
         suivi = R.suivre_demandes(_collecte(emetteur, demandes), vue_recueil, R.Envoi(), relancer_echouees=False)
         a_lire = set(vue_lecture.documents) - set(vue_lecture.lus)
         pret = not suivi.lancees and not suivi.attendues and not suivi.echouees and not a_lire
+        # Lot C bis : les documents du courrier que vous avez demandé de lire entrent dans la clé ; les autres (dont
+        # ceux arrivés APRÈS votre demande) en restent dehors.
+        releves = list(await depot.releves(emetteur))
         courrier = (frozenset() if recueil_depot is None
-                    else frozenset(await R.documents_du_courrier(recueil_depot, emetteur)))
+                    else frozenset(await R.documents_du_courrier(recueil_depot, emetteur))
+                    - documents_demandes_a_lire(releves))
         cle = await cle_de_releve(connaissance, emetteur, comptes, fiche=fiche, courrier=courrier)
         courantes = [x for x in rangees if x.cle == cle]
         courante = courantes[-1] if courantes else None
@@ -252,6 +264,12 @@ async def etablir_au_dossier(depot: Any, *, comptes: Any, connaissance: Any, eme
         a_chercher = ({(d.genre, d.depuis, d.sujet) for d in demandes_des_recherches(recherches)}
                       if recherches_permises else set())
         lancer_recherches = any((d.genre, d.depuis, d.sujet) in a_chercher for d in suivi.lancees)
+        # Lot C bis : votre demande de relever la carte avec le courrier, faite sur la carte en vigueur (son rang),
+        # la relève une fois, même validée, sous la même permission que vos recherches ; la carte relevée porte un
+        # rang plus grand : la demande est servie.
+        if (recherches_permises and courante is None and rangees
+                and any(int(x["rang_carte"]) == rangees[-1].rang for x in releves)):
+            releve_permis = True
         if a_relever and not releve_permis:
             attente = "" if courante is not None else "relevé de la carte non permis à ce passage"
         elif a_relever and not pret:

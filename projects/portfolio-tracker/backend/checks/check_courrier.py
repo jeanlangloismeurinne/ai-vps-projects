@@ -14,6 +14,17 @@ et ses chiffres ; il ne redessine pas les métiers de la société, sauf si elle
   [C6] un document du courrier ne change pas la clé de relevé de la carte ; un segment publié nouveau la change ;
        au dossier, la carte n'est pas relevée de nouveau
   [C7] l'écran de la carte nomme les documents du courrier arrivés depuis elle
+
+Lot C bis — « relever la carte avec ces documents » (votre bouton, migration 073) :
+  [L1] votre demande nomme les documents du courrier non lus par la carte en vigueur ; refusée, rien rangé, si la
+       carte a été refaite, s'il n'y a aucun document du courrier, ou s'ils sont déjà demandés
+  [L2] au passage suivant, hors pause, la carte VALIDÉE est relevée une fois avec ces documents dans sa clé, sa
+       dépense à déclarer (le pas repasse, votre validation est redemandée)
+  [L3] une seule relève par demande : le passage d'après, rien ; ni quand la clé change ensuite pour une autre cause
+  [L4] en pause (vos demandes non permises) : rien, la demande attend
+  [L5] un courrier arrivé APRÈS la demande reste hors de la clé : pas de relevé
+  [L6] l'écran : les documents demandés sortent de la liste des non lus ; la demande dit son sort (en attente,
+       puis la carte relevée) ; l'écran porte le bouton et la route existe
 """
 from __future__ import annotations
 
@@ -195,12 +206,87 @@ async def scenario_carte():
             "cartes": await depot.cartes(em)}
 
 
+def _courrier(rd, empreinte, collecte_le, depot_sec):
+    """Un document arrivé par le courrier : sa réponse marquée du dépôt et sa fiche (pour les dates de l'écran)."""
+    rd._documents[empreinte] = {"empreinte": empreinte, "emetteur": CF.EMETTEUR, "genre": "comptes_intermediaires",
+                                "collecte_le": collecte_le, "type_media": "text/html", "taille": 10,
+                                "provenance": {"adaptateur": "registre_sec", "adresse": f"https://ex.test/{empreinte}",
+                                               "identifiant": depot_sec, "publie_le": collecte_le},
+                                "qualification": {"admise": True, "niveau": "A", "motif": "registre officiel"}}
+    return rd.ajouter_reponse({"version_contrat": R.VERSION_CONTRAT, "courrier": f"registre_sec:{depot_sec}",
+                               "demande": {"genre": "comptes_intermediaires", "emetteur": CF.EMETTEUR,
+                                           "depuis": "2025-06-30", "adresse": "", "sujet": ""},
+                               "documents": [empreinte], "indisponibilite": None,
+                               "depense": {"modeles_usd": 0.0, "web_usd": 0.0}, "collecte_le": collecte_le,
+                               "acte_attendu": "", "identite": {}, "essais": []})
+
+
+async def scenario_releve():
+    """[L1-L6] votre demande de relever la carte avec le courrier, jouée au dossier (carte déjà validée : le
+    relevé ordinaire n'est plus permis, seule votre demande le permet)."""
+    kd = await CF.depot_fictif()
+    em = CF.EMETTEUR
+    cpt = CF.comptes(("Instruments", "Therapeutics"), axe="segments")
+    depot, rd, m = C.DepotMemoire(), R.DepotMemoire(), CF.Simule()
+    out = {}
+
+    async def etablir(permis, demandes):
+        return await C.etablir_au_dossier(depot, comptes=cpt, connaissance=kd, emetteur=em, modele=m, le=CF.LE,
+                                          releve_permis=permis, echecs=0, vue_recueil=CDK.REGLEE,
+                                          vue_lecture=CDK.TOUT_LU, recueil_depot=rd, recherches_permises=demandes)
+
+    async def refus(**k):
+        try:
+            await C.demander_releve_courrier(depot, em, recueil_depot=rd, le="2026-12-20", **k)
+        except C.ReleveRefuse as exc:
+            return str(exc)
+        return None
+
+    v1 = await etablir(True, True)
+    out["v1"] = v1
+    out["n_v1"] = len(m.appels)
+    out["refus_rien"] = await refus(carte=v1.rangee.empreinte)
+    lec, lignes = CF.lecture_m3("doc-du-courrier", "comptes_intermediaires", "2026-12-19",
+                                ["Rapport trimestriel fictif.", "Net revenue rose in the quarter."])
+    await kd.ranger_lecture(lec, lignes)
+    await _courrier(rd, "doc-du-courrier", "2026-12-20", "0009000002-26-000010")
+    out["sans_demande"] = (await etablir(False, True), len(m.appels))
+    out["refus_refaite"] = await refus(carte="0" * 64)
+    out["ranges_apres_refus"] = len(await depot.releves(em))
+    out["ecran_avant"] = await C.vue_ecran(depot, em, recueil_depot=rd)
+    out["demande"] = await C.demander_releve_courrier(depot, em, carte=v1.rangee.empreinte, recueil_depot=rd,
+                                                      le="2026-12-20")
+    out["refus_double"] = await refus(carte=v1.rangee.empreinte)
+    out["ecran_attente"] = await C.vue_ecran(depot, em, recueil_depot=rd)
+    n0 = len(m.appels)
+    out["pause"] = (await etablir(False, False), len(m.appels) - n0)
+    out["releve"] = (await etablir(False, True), len(m.appels) - n0)
+    n1 = len(m.appels)
+    out["encore"] = (await etablir(False, True), len(m.appels) - n1)
+    lec2, lignes2 = CF.lecture_m3("doc-apres", "comptes_intermediaires", "2026-12-21",
+                                  ["Un autre rapport fictif.", "Revenue was flat."])
+    await kd.ranger_lecture(lec2, lignes2)
+    await _courrier(rd, "doc-apres", "2026-12-21", "0009000002-26-000013")
+    out["apres"] = (await etablir(False, True), len(m.appels) - n1)
+    out["ecran_apres"] = await C.vue_ecran(depot, em, recueil_depot=rd)
+    out["cartes"] = await depot.cartes(em)
+    # La clé change pour une autre cause (un document hors courrier) : la demande servie ne relève plus rien.
+    lec3, lignes3 = CF.lecture_m3("doc-autre", "presentation_aux_investisseurs", "2026-12-21",
+                                  ["Une présentation fictive.", "Nothing new."])
+    await kd.ranger_lecture(lec3, lignes3)
+    n2 = len(m.appels)
+    out["autre_cause"] = (await etablir(False, True), len(m.appels) - n2)
+    return out
+
+
 def main() -> int:
     b = RC.Bilan2()
     o, exc = CF.run(scenario())         # un scénario qui lève rougit ses asserts, le bilan est atteint
     o = RC.Plante(exc) if exc is not None else o
     oc, exc = CF.run(scenario_carte())
     oc = RC.Plante(exc) if exc is not None else oc
+    ol, exc = CF.run(scenario_releve())
+    ol = RC.Plante(exc) if exc is not None else ol
 
     def issue(lignes):
         try:
@@ -295,11 +381,70 @@ def main() -> int:
             "[C7] la carte nomme les documents du courrier arrivés depuis elle", str(o["non_lus"]))
     b.check(o["non_lus_tard"] == [], "[C7] arrivés avant la carte : rien à nommer")
     rg = (BACKEND / "app" / "modules" / "carte" / "rangement.py").read_text(encoding="utf-8")
-    b.check('"non_lus":' in rg and "_non_lus(recueil_depot" in rg, "[C7] l'écran de la carte rend `non_lus`")
+    b.check('"non_lus":' in rg and "_non_lus(depot, recueil_depot" in rg, "[C7] l'écran de la carte rend `non_lus`")
     front = Path(next((d for d in (Path("/frontend"), BACKEND.parent / "frontend") if d.exists()), Path("/frontend"))) / "components" / "v2" / "CarteEmetteur.js"
     if front.exists():
-        b.check("<NonLus nonLus={vue.non_lus} />" in front.read_text(encoding="utf-8"),
+        b.check("<NonLus nonLus={vue.non_lus} " in front.read_text(encoding="utf-8"),
                 "[C7] l'écran de la carte les montre")
+    # ── [L1] ──
+    def deux(x):    # un scénario qui a levé (Plante) : l'assert rougit, le contrôle atteint son bilan
+        return x if isinstance(x, tuple) else (RC.Plante(None), -1)
+    v1 = ol["v1"]
+    b.check(v1.rangee is not None and v1.a_jour, "[L1] fictif : une carte relevée (le monde du contrôle tient)")
+    b.check(ol["refus_rien"] is not None and "rien de neuf" in ol["refus_rien"],
+            "[L1] aucun document du courrier : demande refusée", str(ol["refus_rien"]))
+    b.check(ol["refus_refaite"] is not None and "refaite" in ol["refus_refaite"] and ol["ranges_apres_refus"] == 0,
+            "[L1] carte refaite depuis celle vue : refusée, rien rangé", str(ol["refus_refaite"]))
+    rel = ol["ecran_attente"].get("releves")
+    b.check(ol["demande"]["releves"] == rel and len(rel) == 1 and rel[0]["documents"] == 1
+            and rel[0]["carte_relevee"] is None,
+            "[L1] la demande rangée nomme le document du courrier ; l'écran la dit en attente", str(rel))
+    b.check(ol["refus_double"] is not None and "déjà" in ol["refus_double"],
+            "[L1] les mêmes documents déjà demandés : refusée", str(ol["refus_double"]))
+    # ── [L2] ──
+    vs, ns = deux(ol["sans_demande"])
+    b.check(vs.a_jour and ns == ol["n_v1"] and vs.rangee.rang == v1.rangee.rang,
+            "[L2] témoin : sans demande, le courrier lu ne fait pas relever la carte (règle C6 intacte)",
+            f"appels {ol['n_v1']} → {ns}")
+    vr, nr = deux(ol["releve"])
+    b.check(nr > 0 and vr.rangee is not None and vr.rangee.rang > v1.rangee.rang and vr.a_jour,
+            "[L2] votre demande : la carte relevée une fois avec le courrier, même relevé ordinaire non permis",
+            f"appels {nr}")
+    b.check(any(r == vr.rangee.rang for r, _ in vr.a_declarer),
+            "[L2] sa dépense à déclarer (le pas repasse et votre validation est redemandée)", str(vr.a_declarer))
+    # ── [L3] ──
+    ve, ne = deux(ol["encore"])
+    b.check(ne == 0 and ve.a_jour and ve.rangee.rang == vr.rangee.rang,
+            "[L3] la demande servie : le passage d'après ne relève rien", f"appels {ne}")
+    vo, no = deux(ol["autre_cause"])
+    b.check(no == 0 and vo.rangee.rang == vr.rangee.rang,
+            "[L3] la demande servie ne relève plus la carte validée quand sa clé change pour une autre cause",
+            f"appels {no}")
+    # ── [L4] ──
+    vp, np_ = deux(ol["pause"])
+    b.check(np_ == 0 and not vp.a_jour, "[L4] en pause : rien relevé, la demande attend", f"appels {np_}")
+    # ── [L5] ──
+    va, na = deux(ol["apres"])
+    b.check(na == 0 and va.a_jour and len(ol["cartes"]) == 2,
+            "[L5] un courrier arrivé après la demande reste hors de la clé : pas de relevé",
+            f"appels {na}, cartes {len(ol['cartes'])}")
+    # ── [L6] ──
+    b.check([d["empreinte"] for d in ol["ecran_avant"].get("non_lus", [])] == ["doc-du-courrier"]
+            and ol["ecran_attente"].get("non_lus") == [],
+            "[L6] le document demandé sort de la liste des non lus",
+            f"{ol['ecran_avant'].get('non_lus')} → {ol['ecran_attente'].get('non_lus')}")
+    ra = ol["ecran_apres"].get("releves") or []
+    b.check(len(ra) == 1 and ra[0]["carte_relevee"] is not None and ra[0]["carte_relevee"]["rang"] == vr.rangee.rang,
+            "[L6] l'écran dit la carte relevée après votre demande", str(ra))
+    b.check([d["empreinte"] for d in ol["ecran_apres"].get("non_lus", [])] == ["doc-apres"],
+            "[L6] le courrier arrivé après est nommé, à demander de nouveau", str(ol["ecran_apres"].get("non_lus", [])))
+    api = (BACKEND / "app" / "api" / "carte_v2.py").read_text(encoding="utf-8")
+    b.check('"/v2/emetteurs/{emetteur}/carte/releve"' in api and "CARTE.demander_releve_courrier(" in api
+            and "CARTE.ReleveRefuse" in api, "[L6] la route du bouton existe et dit ses refus")
+    if front.exists():
+        f = front.read_text(encoding="utf-8")
+        b.check("/carte/releve`" in f and "releves={vue.releves}" in f,
+                "[L6] l'écran de la carte porte le bouton et le sort de vos demandes")
     return b.summary()
 
 
