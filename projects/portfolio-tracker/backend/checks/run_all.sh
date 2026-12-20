@@ -51,8 +51,6 @@ BASE="
   check_socle_persist
   check_ventilation_persist
   check_prompts_exemples
-  check_modele_entreprise_persist
-  check_architecture_persist
   check_emetteurs_persist
   check_recueil_persist
   check_connaissance_persist

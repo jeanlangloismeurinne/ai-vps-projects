@@ -1,0 +1,34 @@
+(rangé : carte rang 1469, 0 correction(s) rejouée(s), le 2026-12-20)
+# RVMD — état etabli 
+colonnes publiées : FY2025-12-31 [exercice] | 2026-01-01→2026-09-30 [periode]
+projection : A1=2026 (detaille), A2=2027 (detaille), A3=2028 (detaille), A4=2029 (detaille), A5=2030 (detaille), A6=2031 (convergence), A7=2032 (convergence), A8=2033 (convergence), A9=2034 (convergence), A10=2035 (convergence)
+- RAS(ON) Inhibitors [vendu; méthode somme_des_sous_lignes; membre us-gaap:ProductMember] 0.0(par_) | 197.6(publ)
+  - daraxonrasib × PDAC · 2L+ [vendu; méthode marche_et_part; membre —] 0.0(par_) | 197.6(par_)
+  - daraxonrasib × PDAC · 1L [en_developpement; méthode lancement_et_pic; membre —] 0.0(pas_) | 0.0(pas_)
+  - daraxonrasib × PDAC · adjuvant [en_developpement; méthode lancement_et_pic; membre —] 0.0(pas_) | 0.0(pas_)
+  - daraxonrasib × NSCLC · 2L+ [RAS G12 / RAS mutant] [en_developpement; méthode lancement_et_pic; membre —] 0.0(pas_) | 0.0(pas_)
+  - zoldonrasib × CRC · 1L [KRAS G12D] [en_developpement; méthode lancement_et_pic; membre —] 0.0(pas_) | 0.0(pas_)
+  - zoldonrasib × PDAC · 1L [en_developpement; méthode lancement_et_pic; membre —] 0.0(pas_) | 0.0(pas_)
+  - programmes précoces et plateforme de « RAS(ON) Inhibitors » [plateforme; méthode depense_de_plateforme; membre —] 0.0(pas_) | 0.0(pas_)
+raccord FY2025-12-31: total 0.0 connu 0.0 reste 0.0 → boucle
+raccord 2026-01-01→2026-09-30: total 197.6 connu 197.6 reste 0.0 → boucle
+coût coût des ventes montant_annuel []
+coût recherche et développement montant_annuel ['FY2023-12-31:423.1', 'FY2024-12-31:592.2', 'FY2025-12-31:987.3']
+coût frais commerciaux et administratifs montant_annuel ['FY2023-12-31:75.6', 'FY2024-12-31:97.3', 'FY2025-12-31:195.0']
+coût investissements corporels montant_annuel ['FY2023-12-31:7.7', 'FY2024-12-31:10.3', 'FY2025-12-31:16.0']
+suivis : 12 ; cases : 98 ; commande : 38 ; écartés : 1
+  M8 ← ('daraxonrasib', 'pdac 2l') croissance_de_long_terme poids 100.0% débats 0 colonnes 1
+  M8 ← ('daraxonrasib', 'pdac 2l') croissance_du_marche poids 100.0% débats 0 colonnes 5
+  M8 ← ('daraxonrasib', 'pdac 2l') part_de_marche poids 100.0% débats 0 colonnes 5
+  M8 ← ('daraxonrasib', 'pdac 2l') taille_du_marche poids 100.0% débats 0 colonnes 5
+  M8 ← ('#couts', 'recherche_developpement') croissance_de_long_terme poids 82.4% débats 0 colonnes 1
+  M8 ← ('#couts', 'recherche_developpement') montant_annuel poids 82.4% débats 0 colonnes 5
+  M8 ← ('#couts', 'frais_commerciaux_administratifs') croissance_de_long_terme poids 16.3% débats 0 colonnes 1
+  M8 ← ('#couts', 'frais_commerciaux_administratifs') montant_annuel poids 16.3% débats 0 colonnes 5
+  M8 ← ('#couts', 'investissements_corporels') croissance_de_long_terme poids 1.3% débats 0 colonnes 1
+  M8 ← ('#couts', 'investissements_corporels') montant_annuel poids 1.3% débats 0 colonnes 5
+  M8 ← ('zoldonrasib', 'crc 1l') annee_de_lancement poids — débats 1 colonnes 1
+  M8 ← ('zoldonrasib', 'crc 1l') annee_du_pic poids — débats 1 colonnes 1
+signal : coût « coût des ventes » FY2023-12-31 : non relevé dans les comptes
+signal : coût « coût des ventes » FY2024-12-31 : non relevé dans les comptes
+signal : coût « coût des ventes » FY2025-12-31 : non relevé dans les comptes

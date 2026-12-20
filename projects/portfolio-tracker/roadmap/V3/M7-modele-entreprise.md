@@ -280,3 +280,23 @@ reste à donner à M6.
      tel quel plutôt qu'une différence de cumuls ; (2) différence interdite quand les comparatifs montrent un refait,
      motif nommé ; (3) le tableau de raccord de la société lu quand il existe ; (4) à défaut, l'ancien découpage pour
      le même membre ou les anciens noms, marqué comme tel ; puis NVDA recollecté (10-Q du T3). Le classeur suit.
+   **Reprise du lot 4 après M4 (2026-12-20, cartes validées par l'utilisateur à 21:02-21:12 UTC)** — gratuit ;
+   textes : `mesures/2026-12-20-m7-lot4/*_range_159[678]*` :
+   - **NVDA** (classeur 1596, carte 1468) : les quatre raccords bouclent — FY2026 215 938, T1 81 615, T2 96 222,
+     T3 115 844 (10-Q de T3 lu). Data Center FY2026 **publié** 193 737 (ancien découpage, même membre) ; Hyperscale /
+     ACIE refaits T1 43 051 / 32 195, T2 48 710 / 40 313 (les deux défauts du lot 4 corrigés) ; Edge FY2026
+     22 201 par différence ; six sous-marchés d'Edge et Hyperscale/ACIE FY2026 en parts à estimer (transférés à M8).
+     Commande : 53 cases, Hyperscale (51,9 %) puis ACIE (41,0 %) en tête.
+   - **RVMD** (1597, carte 1469) : base bouclée (197,6 M$ sur neuf mois, daraxonrasib × PDAC 2L+) ; la ligne
+     produit « daraxonrasib » écartée avec son motif (déjà portée par ses lignes par marché, H5).
+   - **SpaceX** (1598, carte 1470) : « pas de base », manques de M4 nommés (H3).
+   - Écran : la route `GET /v2/emetteurs/{e}/classeur` rend les trois (200).
+   - **Tri H13 SOLDÉ le 2026-12-20** : supprimés `modele_entreprise/{architecte,porte,matiere,structure,faits_publies,
+     signature,registre,inventaire,dimensions,periodes}.py`, la route `modele_entreprise_v2`, les schémas
+     `architecture_signature` et `inventaire`, les contrôles `check_{architecte,architecture_persist,inventaire,
+     modele_entreprise_persist}` et leurs négatifs, les fixtures `checks/fixtures/architecte/`, les outils
+     `architecte`, `inventaire`, `montrer_architecture` (≈ 6 700 lignes de code, contrôles et outils, plus 6 800 lignes de fixtures). **Gardés, avec leur raison** :
+     `referentiel.py` + `controles.py` + `modele_entreprise_schema.py` (lus par `knowledge/ventilation_feed`),
+     `scenarios.py` (laissé pour M10, §1), l'explorateur (décision « Laissé » de M6). Tables 061-062 laissées en base
+     (registres append-only, plus écrits). Dernier état lisible dans git au commit `9f5856d`. Suite : 8309
+     assertions, seul rouge connu `check_signature_modele_persist` ; `check_architecture` 318/0.
