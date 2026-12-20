@@ -1,5 +1,5 @@
 {
-  "version": "1.4.0",
+  "version": "1.5.0",
   "genres": {
     "derniers_comptes_annuels": {
       "libelle": "Les derniers comptes annuels audités publiés par la société.",
@@ -68,5 +68,11 @@
   },
   "_priorite_des_raisons": "La raison principale d'une indisponibilité : la plus précise des raisons constatées. Un document trouvé mais illisible en dit plus qu'une source injoignable ; tous les essais restent énumérés.",
   "priorite_des_raisons": ["fiche_absente", "homonyme", "illisible", "apercu", "trop_volumineux", "injoignable", "rien_publie", "non_applicable"],
-  "taille_max_octets": 60000000
+  "taille_max_octets": 60000000,
+  "_courrier": "Le relevé du courrier (M4 rouvert, lot C, arbitrage du 2026-12-20 : relevé AUTOMATIQUE). Ce que ferait un vrai fonds : l'analyste relève son courrier ; quand la société publie un nouveau rapport périodique, il met à jour ses pièces. À chaque passage (hors pause de dépense), chaque registre qui sait un genre `declencheurs` dit son dernier dépôt de ces genres (gratuit) ; s'il n'est pas rangé, les travaux DÉJÀ RÉPONDUS du dossier dont le genre est dans `genres` sont relancés (même clé, marqués de ce dépôt) ; une seule relance par dépôt. Les annonces importantes n'en sont pas : elles relèvent du suivi d'une position.",
+  "courrier": {
+    "declencheurs": ["derniers_comptes_annuels", "comptes_intermediaires"],
+    "genres": ["derniers_comptes_annuels", "comptes_intermediaires", "donnees_comptables_structurees",
+               "donnees_detaillees_du_rapport", "donnees_detaillees_des_rapports_annuels"]
+  }
 }

@@ -137,6 +137,18 @@ class Appel:
     le: str
 
 
+@dataclass(frozen=True)
+class Dernier:
+    """Ce qu'un registre dit de son dernier dépôt de certains genres (le relevé du courrier, M4 rouvert lot C) :
+    son identifiant chez le registre, sa date de dépôt et son formulaire ; ou une raison (vocabulaire du
+    référentiel du cœur) et son détail. Rien de publié : identifiant vide, sans raison."""
+    identifiant: str = ""
+    depose_le: str = ""
+    formulaire: str = ""
+    raison: str = ""
+    detail: str = ""
+
+
 class Adaptateur(Protocol):
     nom: str
     famille: str

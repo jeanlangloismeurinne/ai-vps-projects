@@ -205,7 +205,8 @@ async def _identifier(adaptateur: Any, fiche: Any, demande: Demande, *, emetteur
     return fiche, {}, "", (adaptateur.nom, f"{raison} : identité — {ident.detail}")
 
 
-async def collecter(demande: Demande, *, depot: Depot, emetteurs_depot: Any, outils: Any, le: str) -> Reponse:
+async def collecter(demande: Demande, *, depot: Depot, emetteurs_depot: Any, outils: Any, le: str,
+                    courrier: str = "") -> Reponse:
     genre = valider(demande)
     le = _date(le, "date de collecte")
     ref = referentiel()
@@ -318,7 +319,10 @@ async def collecter(demande: Demande, *, depot: Depot, emetteurs_depot: Any, out
             demande.genre, demande.emetteur, raison,
             f"{ref['raisons'][raison]} — " + " | ".join(f"{a} → {m}" for a, m in essais), tuple(essais)),
             depense, le, acte_attendu=acte, identite=identite, essais=tuple(essais))
-    await depot.ajouter_reponse(_vers_dict(rep))
+    rangee = _vers_dict(rep)
+    if courrier:   # le relevé du courrier (lot C) : le dépôt qui a fait relancer la demande
+        rangee["courrier"] = courrier
+    await depot.ajouter_reponse(rangee)
     return rep
 
 
@@ -330,7 +334,11 @@ async def lire_recueil(depot: Depot, emetteur: str) -> Recueil:
     for r in await depot.reponses(emetteur):
         if r.get("version_contrat") not in VERSIONS_LUES:
             raise ValueError(f"réponse en version {r.get('version_contrat')!r}, lues : {', '.join(VERSIONS_LUES)}")
-        dernieres[Demande(**r["demande"]).cle] = r
+        cle = Demande(**r["demande"]).cle
+        # Le relevé du courrier (lot C) : une relance qui ne rend rien ne retire pas les pièces que l'on avait (le
+        # relevé le dit dans le passage) ; sa dépense compte.
+        if not (r.get("courrier") and not r.get("documents") and cle in dernieres):
+            dernieres[cle] = r
         depense = depense.plus(Depense(**r["depense"]))
     for s in await depot.sources_rencontrees():
         if s["emetteur"] == emetteur and s.get("depense"):
@@ -342,15 +350,27 @@ async def lire_recueil(depot: Depot, emetteur: str) -> Recueil:
 
 # ── La tâche de fond ─────────────────────────────────────────────────────────────────────────
 
+class _SeulementLesRegistres:
+    """Les outils d'un passage réduits aux registres officiels (gratuits) : le courrier d'un dossier terminé."""
+
+    def __init__(self, outils: Any) -> None:
+        self.transport = outils.transport
+        self.moteur = None
+        self.adaptateurs = [a for a in _adaptateurs(outils) if a.famille == A.REGISTRE]
+
+
 async def traiter_les_travaux(*, depot: Depot, emetteurs_depot: Any, outils: Any, le: str,
-                              emetteur: str | None = None) -> list[dict[str, Any]]:
+                              emetteur: str | None = None, seulement_courrier: bool = False) -> list[dict[str, Any]]:
     lignes = []
+    if seulement_courrier:
+        outils = _SeulementLesRegistres(outils)
     for t in await depot.travaux(emetteur):
-        if t["statut"] != LANCEE:
+        if t["statut"] != LANCEE or (seulement_courrier and not t.get("courrier")):
             continue
         demande = Demande(**t["demande"])
         try:
-            rep = await collecter(demande, depot=depot, emetteurs_depot=emetteurs_depot, outils=outils, le=le)
+            rep = await collecter(demande, depot=depot, emetteurs_depot=emetteurs_depot, outils=outils, le=le,
+                                  courrier=str(t.get("courrier") or ""))
         except Exception as exc:  # noqa: BLE001 — une panne d'infrastructure est un échec NOMMÉ du travail
             t = {**t, "statut": ECHOUEE, "essais": int(t.get("essais", 0)) + 1,
                  "motif": f"{type(exc).__name__}: {exc}"}
@@ -363,6 +383,60 @@ async def traiter_les_travaux(*, depot: Depot, emetteurs_depot: Any, outils: Any
         await depot.ecrire_travail(t)
         lignes.append({"demande": demande.cle, "statut": t["statut"], "motif": t.get("motif", "")})
     return lignes
+
+
+async def relever_le_courrier(*, depot: Depot, emetteurs_depot: Any, outils: Any, emetteur: str,
+                              le: str) -> list[dict[str, Any]]:
+    """Le relevé du courrier (M4 rouvert, lot C) : le dernier dépôt des genres déclencheurs, dit par le premier
+    registre qui les sait ; s'il n'est pas rangé, les travaux répondus des genres du courrier sont relancés (même
+    clé, marqués du dépôt), une fois par dépôt. Rend une ligne par registre lu (ce que le passage dit)."""
+    ref = referentiel()["courrier"]
+    travaux = [t for t in await depot.travaux(emetteur)
+               if t["statut"] == REPONDUE and Demande(**t["demande"]).genre in ref["genres"]]
+    if not travaux:
+        return []
+    try:
+        fiche = await E.lire_fiche(emetteurs_depot, emetteur)
+    except E.FicheAbsente:
+        return []
+    for adaptateur in _adaptateurs(outils):
+        if not hasattr(adaptateur, "dernier_depot") or not any(adaptateur.sait(g) for g in ref["declencheurs"]):
+            continue
+        d = await adaptateur.dernier_depot(fiche, outils.transport, tuple(ref["declencheurs"]))
+        if d.raison:
+            return [{"courrier": adaptateur.nom, "issue": d.raison, "detail": d.detail}]
+        if not d.identifiant:
+            continue
+        marque = f"{adaptateur.nom}:{d.identifiant}"
+        ligne = {"courrier": marque, "depose_le": d.depose_le, "formulaire": d.formulaire}
+        if await depot.parties_rangees(emetteur, adaptateur.nom, d.identifiant):
+            return [{**ligne, "issue": "deja_range"}]
+        a_relancer = [t for t in travaux if t.get("courrier") != marque]
+        if not a_relancer:   # relancées une fois pour ce dépôt, il ne s'est pas rangé : dit, jamais en boucle
+            return [{**ligne, "issue": "non_range_apres_relance"}]
+        for t in a_relancer:
+            await depot.ecrire_travail({**t, "statut": LANCEE, "motif": "", "courrier": marque})
+        return [{**ligne, "issue": "relance", "travaux": sorted(t["cle"] for t in a_relancer)}]
+    return []
+
+
+async def documents_du_courrier(depot: Depot, emetteur: str) -> dict[str, dict[str, str]]:
+    """Les documents ARRIVÉS par le relevé du courrier : ceux dont la première réponse qui les cite porte la marque
+    d'un dépôt. empreinte → {courrier, genre, identifiant, publie_le, collecte_le}."""
+    vus: set[str] = set()
+    rendus: dict[str, dict[str, str]] = {}
+    for r in await depot.reponses(emetteur):
+        for e in r.get("documents") or ():
+            if e in vus:
+                continue
+            vus.add(e)
+            if r.get("courrier"):
+                d = await depot.document(e) or {}
+                p = d.get("provenance") or {}
+                rendus[e] = {"courrier": str(r["courrier"]), "genre": str(d.get("genre", "")),
+                             "identifiant": str(p.get("identifiant", "")), "publie_le": str(p.get("publie_le", "")),
+                             "collecte_le": str(d.get("collecte_le", ""))}
+    return rendus
 
 
 async def evaluer_les_sources_rencontrees(*, depot: Depot, emetteurs_depot: Any, evaluateur: Any,

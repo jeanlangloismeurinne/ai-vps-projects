@@ -10,12 +10,13 @@ from __future__ import annotations
 
 import json
 import re
-from typing import Any, Mapping
+from typing import Any, Mapping, Sequence
 
 from ..contrat import Provenance
 from . import (
     REGISTRE,
     Appel,
+    Dernier,
     Identification,
     Lu,
     Transport,
@@ -171,6 +172,23 @@ class RegistreSec:
             return Trouvaille(raison="rien_publie", detail=f"aucun des {len(choisis)} dépôts choisis n'a de "
                                                            "données détaillées")
         return t
+
+    async def dernier_depot(self, fiche: Any, transport: Transport, genres: Sequence[str]) -> Dernier:
+        """Le relevé du courrier : le dernier dépôt ORIGINAL (un amendement n'est pas un rapport nouveau) des
+        formulaires de ces genres, lu dans la liste des dépôts du registre (une lecture, gratuite)."""
+        ref = _ref()
+        numero = self._numero(fiche)
+        if numero is None:
+            return Dernier()
+        formes = {f for g in genres if g in ref["genres"] for f in ref["genres"][g].get("formulaires", ())}
+        depots, ou = await self._depots(transport, numero)
+        if depots is None:
+            return Dernier(raison="injoignable", detail=ou)
+        lignes = [l for l in self._lignes(depots) if l["form"] in formes]
+        if not lignes:
+            return Dernier()
+        d = max(lignes, key=lambda l: (l["filingDate"], l["accessionNumber"]))
+        return Dernier(identifiant=d["accessionNumber"], depose_le=d["filingDate"], formulaire=d["form"])
 
     def _lignes(self, depots: Mapping[str, Any]) -> list[dict[str, str]]:
         r = (depots.get("filings") or {}).get("recent") or {}

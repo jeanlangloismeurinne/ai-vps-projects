@@ -115,7 +115,11 @@ validée le même jour)** :
 ## La carte dans le dossier (lot 3a, 2026-12-12)
 
 - `dossier.py` — **relevée une fois** : la clé (`cle_de_releve`) = documents lus par M3 + segments publiés lus dans
-  les comptes de M4 + la méthode (référentiel hors notes et hors section `dossier`). Relevée seulement si l'appelant
+  les comptes de M4 + la méthode (référentiel hors notes et hors section `dossier`). **M4 rouvert, lot C
+  (2026-12-20)** : les documents arrivés par le relevé du courrier (`R.documents_du_courrier`) sont HORS de la clé —
+  un rapport périodique met les chiffres à jour, il ne redessine pas les métiers ; la structure change si les
+  segments publiés changent, ce que la clé lit déjà. L'écran les nomme (`non_lus`, `dossier.documents_non_lus`).
+  Garde : `checks/check_courrier.py` [C6] [C7]. Relevée seulement si l'appelant
   le permet (étude : filtres faits, hors pause, pas de la carte pas fait ou `relire_dossier_termine`) ; le
   **relecteur relit dans la même étape** ; la carte est rangée avec sa relecture et sa dépense, réussie ou non.
   Sans modèle : elle attend (rien de rangé) — sauf sans passage (aucun appel, carte vide rangée et dite). Après un

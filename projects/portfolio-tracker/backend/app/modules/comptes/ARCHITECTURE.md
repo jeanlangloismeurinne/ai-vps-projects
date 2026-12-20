@@ -80,6 +80,9 @@ pourquoi ; la plus récente l'emporte.
   change** (`contrat.a_retablir` : aucune version classée, ou la dernière établie sous un autre contrat,
   référentiel ou gabarit — `coeur.methode_perimee`, 2.5.0). Une règle corrigée monte donc la version du
   contrat, sinon elle ne touche jamais un dossier terminé (constaté au passage réel NVDA du 2026-12-05).
+  **2.7.0 (M4 rouvert, lot C, le relevé du courrier)** : les comptes portent les pièces lues (`Comptes.entrees`,
+  `dossier.entrees`, sans lire les contenus) ; `a_retablir(depot, emetteur, recueil_depot)` les refait aussi quand le
+  recueil en porte d'autres — un rapport arrivé par le courrier. Garde : `checks/check_courrier.py` [C5].
 - `contrat.lire_comptes_classes(depot, emetteur)` : la version qui fait foi, relue à l'IDENTIQUE
   (`serialisation.depuis_dict`, guidée par les types du contrat — un champ ajouté ne touche pas ce fichier) ;
   les ratios se recalculent dessus, ils ne sont jamais classés.

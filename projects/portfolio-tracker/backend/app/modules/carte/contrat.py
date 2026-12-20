@@ -969,14 +969,17 @@ async def validation_en_vigueur(depot: Depot, emetteur: str) -> Validation | Non
 
 
 async def vue_ecran(depot: Depot, emetteur: str, *, connaissance: Any = None,
-                    connaissance_depot: Any = None, vue_recueil: Any = None) -> dict[str, Any]:
+                    connaissance_depot: Any = None, vue_recueil: Any = None,
+                    recueil_depot: Any = None) -> dict[str, Any]:
     """Ce que l'écran montre (lot 3c) : la carte en vigueur et sa relecture, l'historique, les validations et,
     avec la connaissance de M3 (`lire_connaissance`) et son dépôt, `pieces` : pour chaque pièce citée, ses lignes
     surlignées dans le document, sa page et ce que vaut sa source aujourd'hui (G10). Les deux ou aucun.
-    `vue_recueil` (M2, lot 5b-2) : l'état de la collecte de chacune de vos recherches ciblées."""
+    `vue_recueil` (M2, lot 5b-2) : l'état de la collecte de chacune de vos recherches ciblées. `recueil_depot`
+    (M4 rouvert, lot C) : `non_lus`, les documents arrivés par le relevé du courrier depuis la carte en vigueur."""
     from . import rangement
     return await rangement.vue_ecran(depot, emetteur, connaissance=connaissance,
-                                     connaissance_depot=connaissance_depot, vue_recueil=vue_recueil)
+                                     connaissance_depot=connaissance_depot, vue_recueil=vue_recueil,
+                                     recueil_depot=recueil_depot)
 
 
 __all__ = [

@@ -42,7 +42,16 @@ d'une période, jamais un mélange de l'ancienne et de la nouvelle ; un trimestr
   retenu, le montant de l'ancien découpage est repris s'il porte **le même membre** que la ligne, ou s'il est **la
   somme des anciens noms** que la carte donne à la ligne ; marqué « ancien découpage » avec ses pièces ; le raccord
   vérifie la somme ; jamais de répartition au prorata.
-- **Lot C** — NVDA recollecté (10-Q de T3) ; passage réel lu en texte.
+- **Lot C — le relevé du courrier (arbitrage du 2026-12-20 : relevé AUTOMATIQUE ; la carte ne se refait pas)** —
+  constaté : aucun chemin ne faisait entrer un dépôt postérieur à la collecte (une demande, même clé, n'est collectée
+  qu'une fois ; des comptes au pas fait ne se refont que si leur méthode change). *Ce que ferait un vrai fonds* :
+  l'analyste relève son courrier ; un rapport trimestriel met à jour les chiffres, il ne redessine pas les métiers.
+  (1) **M2** : à chaque passage (hors pause de dépense ; dossier terminé compris, registres seuls), le registre dit son dernier rapport périodique (gratuit) ; s'il n'est
+  pas rangé, les travaux déjà répondus des genres du courrier (référentiel) sont relancés, même clé, marqués de ce
+  dépôt ; une seule relance par dépôt. (2) **M4** : les comptes portent les pièces qu'ils ont lues ; des pièces
+  nouvelles les font rétablir même pas fait. (3) **M6** : un document arrivé par le courrier n'entre pas dans la clé de
+  relevé (la structure ne change que si les SEGMENTS publiés changent, ce que la clé lit déjà) ; l'écran de la carte le
+  nomme. (4) Plus tard (petit lot, migration) : votre bouton « relever la carte avec ces documents ».
 - **Lot D (plus tard, payant)** — le tableau de raccord de la société lu comme pièce (document, pas données
   structurées) ; à cadrer après A-C.
 
@@ -56,6 +65,14 @@ d'une période, jamais un mélange de l'ancienne et de la nouvelle ; un trimestr
 | R4 | NVDA réel : T2 FY27 Hyperscale 48 710, ACIE 40 313 au classeur ; raccords bouclés | `montrer_classeur` |
 | R5 | Ancien découpage repris seulement par même membre ou somme des anciens noms de la carte, marqué ; NVDA FY2026 : Data Center 193 737, Edge 22 201, raccord bouclé ; aucune case publiée dans la commande de M8 | contrôle ; réel |
 | R6 | Rien ne change pour une société sans refait (RVMD : comptes identiques hormis la version) | réel |
+| C1 | Le dernier rapport périodique du registre non rangé → les travaux répondus des genres du courrier relancés (même clé, marqués du dépôt) ; déjà rangé → rien ; registre injoignable → dit, rien relancé | contrôle, société fictive ; négatif |
+| C2 | Une seule relance par dépôt : un dépôt qui ne se range pas ne relance pas en boucle | contrôle ; négatif |
+| C3 | En pause de dépense, sans numéro au registre, sans travail répondu : rien ; dossier TERMINÉ : le courrier est relevé, seuls ses travaux sont collectés, par les seuls registres (gratuit) | contrôle ; négatif |
+| C4 | Ce que le courrier apporte est rangé avec la marque du dépôt ; rien n'est retéléchargé | contrôle |
+| C5 | Les comptes portent leurs pièces ; des pièces nouvelles les rétablissent, pas fait compris ; mêmes pièces : rien | contrôle ; négatif |
+| C6 | Un document arrivé par le courrier ne change pas la clé de relevé de la carte ; un segment publié nouveau la change | contrôle ; négatif |
+| C7 | L'écran de la carte nomme les documents arrivés par le courrier depuis la carte retenue | contrôle ; écran |
+| C8 | NVDA réel : 10-Q de T3 rangé, classeur avec la colonne T3 raccordée au chiffre d'affaires publié, carte validée inchangée (même rang) ; RVMD, SpaceX : carte non relevée | réel |
 
 ## État
 

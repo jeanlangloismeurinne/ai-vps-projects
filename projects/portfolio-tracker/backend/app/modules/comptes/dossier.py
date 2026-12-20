@@ -11,6 +11,7 @@ demandes que l'appelant range avec l'état du dossier (`Envoi`).
 """
 from __future__ import annotations
 
+from dataclasses import replace
 from typing import Any, Mapping, Sequence
 
 from app.modules.chef_de_dossier.contrat import (
@@ -28,24 +29,40 @@ def _entrees() -> Mapping[str, Any]:
     return coeur.referentiel()["entrees"]
 
 
+async def _pieces(recueil_depot: Any, emetteur: str) -> tuple[Any, list[Any]]:
+    """Les pièces du recueil que M4 lit, sans leur contenu : les données structurées les plus récentes (ou
+    None) et les pièces des rapports détaillés. Détenteur unique (lecture et `entrees`)."""
+    ref = _entrees()
+    recueil = await R.lire_recueil(recueil_depot, emetteur)
+    documents = list({d.empreinte: d for rep in recueil.reponses for d in rep.documents}.values())
+    structurees = sorted((d for d in documents if d.genre == ref["donnees_structurees"]),
+                         key=lambda d: (d.provenance.publie_le, d.collecte_le, d.empreinte))
+    return (structurees[-1] if structurees else None), [d for d in documents if d.genre in ref["rapports_detailles"]]
+
+
+def _signature(dernier: Any, pieces: Sequence[Any]) -> tuple[str, ...]:
+    return tuple(sorted({*([dernier.empreinte] if dernier is not None else []), *(d.empreinte for d in pieces)}))
+
+
+async def entrees(recueil_depot: Any, emetteur: str) -> tuple[str, ...]:
+    """Les empreintes des pièces que M4 lirait aujourd'hui (2.7.0) : comparées à `Comptes.entrees`, elles disent
+    qu'un rapport est arrivé depuis (le relevé du courrier) ; aucun contenu n'est lu."""
+    return _signature(*await _pieces(recueil_depot, emetteur))
+
+
 async def lire_entrees(recueil_depot: Any, emetteur: str) -> tuple[dict[str, Any], str, list[dict[str, Any]]]:
     """Ce que M4 lit dans le recueil : les faits des données structurées les plus récentes (et leur
     document), et les rapports détaillés, un par dépôt (pièces réunies, chaque pièce une fois)."""
     ref = _entrees()
-    recueil = await R.lire_recueil(recueil_depot, emetteur)
-    documents = {d.empreinte: d for rep in recueil.reponses for d in rep.documents}.values()
-    structurees = sorted((d for d in documents if d.genre == ref["donnees_structurees"]),
-                         key=lambda d: (d.provenance.publie_le, d.collecte_le, d.empreinte))
+    dernier, pieces = await _pieces(recueil_depot, emetteur)
     faits: dict[str, Any] = {}
     document = ""
-    if structurees:
-        dernier = structurees[-1]
+    if dernier is not None:
         faits = lire_faits(await R.lire_contenu(recueil_depot, dernier.empreinte), ref["taxonomies"])
         document = dernier.empreinte
     par_depot: dict[str, list[Any]] = {}
-    for d in documents:
-        if d.genre in ref["rapports_detailles"]:
-            par_depot.setdefault(d.provenance.identifiant or d.empreinte, []).append(d)
+    for d in pieces:
+        par_depot.setdefault(d.provenance.identifiant or d.empreinte, []).append(d)
     rapports = []
     for depot, pieces in sorted(par_depot.items()):
         fichiers: dict[str, bytes] = {}
@@ -67,8 +84,8 @@ async def vue_comptes(recueil_depot: Any, emetteur: str, *,
                       correction: Mapping[str, str] | None = None) -> VueComptes:
     try:
         faits, document, rapports = await lire_entrees(recueil_depot, emetteur)
-        comptes = coeur.etablir(faits, emetteur=emetteur, document=document, rapports=rapports,
-                                correction=correction)
+        comptes = replace(coeur.etablir(faits, emetteur=emetteur, document=document, rapports=rapports,
+                                        correction=correction), entrees=await entrees(recueil_depot, emetteur))
         return VueComptes(emetteur, comptes, coeur.demandes_au_fil(comptes))
     except DonneesIllisibles as exc:
         return VueComptes(emetteur, erreur=f"données structurées illisibles : {exc}")

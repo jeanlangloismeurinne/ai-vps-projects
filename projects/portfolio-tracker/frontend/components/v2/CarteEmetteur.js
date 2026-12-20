@@ -460,6 +460,33 @@ function Recherches({ recherches }) {
   )
 }
 
+// M4 rouvert, lot C : les documents arrivés par le relevé du courrier depuis cette carte. Un rapport périodique met
+// les chiffres à jour (comptes, classeur) ; il ne fait pas relever la carte, qui ne change que si le découpage publié
+// change. Nommés ici pour que vous jugiez s'il faut la relever.
+const GENRE_COURRIER = {
+  comptes_intermediaires: 'rapport trimestriel', derniers_comptes_annuels: 'rapport annuel',
+  donnees_comptables_structurees: 'données comptables structurées', donnees_detaillees_du_rapport: 'données détaillées du rapport',
+  donnees_detaillees_des_rapports_annuels: 'données détaillées du rapport annuel',
+}
+function NonLus({ nonLus }) {
+  if (!nonLus || !nonLus.length) return null
+  return (
+    <div className="space-y-1 rounded-xl border border-amber-900 px-3 py-2 text-xs">
+      <p className="font-semibold text-amber-300">{nonLus.length} document(s) arrivé(s) depuis cette carte, non lu(s) par elle</p>
+      <p className="text-gray-400">Les comptes et le classeur les ont pris en compte ; la carte n’est pas relevée pour un
+        rapport périodique (elle l’est si le découpage publié change).</p>
+      <ul className="space-y-0.5">{nonLus.map(d => (
+        <li key={d.empreinte} className="text-gray-300">
+          {GENRE_COURRIER[d.genre] || d.genre.replace(/_/g, ' ')}
+          {d.identifiant ? <span className="text-gray-500"> · dépôt {d.identifiant}</span> : null}
+          {d.publie_le ? <span className="text-gray-500"> · publié le {d.publie_le}</span> : null}
+          <span className="text-gray-500"> · collecté le {String(d.collecte_le).slice(0, 10)}</span>
+        </li>))}
+      </ul>
+    </div>
+  )
+}
+
 export default function CarteEmetteur({ emetteur }) {
   const [vue, setVue] = useState(null)
   const [err, setErr] = useState(null)
@@ -509,6 +536,7 @@ export default function CarteEmetteur({ emetteur }) {
         )}
         {c && (
           <>
+            <NonLus nonLus={vue.non_lus} />
             {conflits.length > 0 && (
               <div className="space-y-1 rounded-xl border border-red-900 px-3 py-2 text-xs">
                 <Titre>Corrections à trancher ({conflits.length})</Titre>

@@ -24,6 +24,9 @@ Lot 5 (2.4.0, ajout seul) : le classement des comptes établis, version par vers
 changée : les comptes établis sous 2.4.0 sont à refaire) ; `a_retablir` dit quand une méthode a changé.
 2.5.1 (même jour) : le rapport qui SITUE le plus de titres, puis qui en MENTIONNE le plus (un rapport muet ne
 fait plus taire un montant nommé ailleurs).
+2.7.0 (2026-12-20, M4 rouvert lot C, le relevé du courrier) : les comptes portent les pièces qu'ils ont lues
+(`Comptes.entrees`) ; `a_retablir` les refait aussi quand le recueil en porte d'autres (un rapport arrivé par le
+courrier), même pas fait.
 Rien ici ne connaît une société, un pays, un formulaire ni un concept comptable : ce sont des données
 (`referentiel.json`, `gabarit_*.yaml`).
 """
@@ -34,7 +37,7 @@ from dataclasses import dataclass
 from pathlib import Path
 from typing import Any, Mapping, Protocol, Sequence
 
-VERSION_CONTRAT = "2.6.0"
+VERSION_CONTRAT = "2.7.0"
 NOM_DU_MODULE = "comptes"
 
 _REFERENTIEL = Path(__file__).resolve().parent / "referentiel.json"
@@ -329,6 +332,7 @@ class Comptes:
     version_gabarit: str = ""
     version_referentiel: str = ""
     version_contrat: str = VERSION_CONTRAT
+    entrees: tuple[str, ...] = ()     # 2.7.0 : les empreintes des pièces du recueil lues (triées)
 
     def case(self, ligne: str, periode: str) -> Case | None:
         for c in self.cases:
@@ -509,12 +513,15 @@ async def lire_comptes_classes(depot: Depot, emetteur: str) -> Etablissement | N
     return await rangement.dernier(depot, emetteur)
 
 
-async def a_retablir(depot: Depot, emetteur: str) -> bool:
-    """Les comptes de l'émetteur sont à (r)établir même si leur pas est fait : aucune version classée, ou
-    la dernière a été établie sous une autre méthode (contrat, référentiel ou gabarit)."""
-    from . import coeur
+async def a_retablir(depot: Depot, emetteur: str, recueil_depot: Any = None) -> bool:
+    """Les comptes de l'émetteur sont à (r)établir même si leur pas est fait : aucune version classée, la
+    dernière a été établie sous une autre méthode (contrat, référentiel ou gabarit), ou — `recueil_depot` donné —
+    le recueil porte d'autres pièces que celles qu'elle a lues (2.7.0 : un rapport arrivé par le courrier)."""
+    from . import coeur, dossier
     e = await lire_comptes_classes(depot, emetteur)
-    return e is None or coeur.methode_perimee(e.comptes)
+    if e is None or coeur.methode_perimee(e.comptes):
+        return True
+    return recueil_depot is not None and await dossier.entrees(recueil_depot, emetteur) != e.comptes.entrees
 
 
 async def correction_en_vigueur(depot: Depot, emetteur: str) -> dict[str, str] | None:

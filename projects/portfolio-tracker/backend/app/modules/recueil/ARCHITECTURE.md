@@ -93,6 +93,18 @@ web), lu ensuite par M3 — un contenu annoncé PDF qui n'en est pas un est illi
 (`caracteres_texte_entier`), seulement si les originaux ne suffisent pas, rangé en texte brut avec sa mention
 (`[X6]`, `exa.contenus(caracteres=…)`). Mesuré le 2026-12-12 : les PDF de NVDA et RVMD se téléchargent en direct.
 
+**Le relevé du courrier (M4 rouvert, lot C, 2026-12-20 ; contrat 1.2.0, référentiel 1.5.0, section `courrier`)** :
+*ce que ferait un vrai fonds* — l'analyste relève son courrier ; un rapport périodique publié depuis la collecte met
+ses pièces à jour. `relever_le_courrier`, appelé par l'étude à chaque passage hors pause AVANT la tâche de fond : le
+premier registre qui sait un genre `declencheurs` dit son dernier dépôt ORIGINAL de ces genres (une lecture de la liste
+des dépôts, gratuite ; `adaptateurs.Dernier`, méthode facultative `dernier_depot`) ; s'il n'est pas rangé, les travaux
+DÉJÀ RÉPONDUS du dossier dont le genre est dans `genres` sont relancés, **même clé**, marqués du dépôt (`courrier`) —
+une fois par dépôt (relancé sans se ranger : `non_range_apres_relance`, dit dans le passage, jamais en boucle).
+La tâche de fond porte la marque sur la réponse (`courrier`) ; une relance qui ne rend rien **ne remplace pas** la
+réponse qui portait les pièces (`lire_recueil`). `documents_du_courrier` : les documents arrivés ainsi (la carte ne
+les compte pas dans sa clé de relevé et les nomme à l'écran). Garde : `checks/check_courrier.py` [C1]-[C7] (société
+fictive), `checks/negatif_courrier.sh` (18 mutations).
+
 ## Invariant → assert garant
 
 Contrôle : `checks/check_recueil.py` (société fictive) ; test négatif : `checks/negatif_recueil.sh`

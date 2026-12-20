@@ -412,13 +412,19 @@ def retenue(carte: C.Carte, v: C.Validation | None) -> dict[str, Any]:
             "conflits": sum(s.sort == C.CONFLIT for s in sorts)}
 
 
+async def _non_lus(recueil_depot: Any, emetteur: str, depuis: str) -> list[dict[str, str]]:
+    from .dossier import documents_non_lus
+    return await documents_non_lus(recueil_depot, emetteur, depuis)
+
+
 async def validation_en_vigueur(depot: Any, emetteur: str) -> C.Validation | None:
     lignes = await depot.validations(emetteur)
     return None if not lignes else S.depuis_dict(C.Validation, dict(lignes[-1]))
 
 
 async def vue_ecran(depot: Any, emetteur: str, *, connaissance: Any = None,
-                    connaissance_depot: Any = None, vue_recueil: Any = None) -> dict[str, Any]:
+                    connaissance_depot: Any = None, vue_recueil: Any = None,
+                    recueil_depot: Any = None) -> dict[str, Any]:
     if (connaissance is None) != (connaissance_depot is None):
         raise ValueError("l'écran de la carte reçoit la connaissance ET son dépôt, ou aucun des deux")
     c = await derniere(depot, emetteur)
@@ -438,6 +444,9 @@ async def vue_ecran(depot: Any, emetteur: str, *, connaissance: Any = None,
         "emetteur": emetteur,
         "chat": await budget_du_chat(depot, emetteur),   # lot 5b-1 : sa dépense depuis votre validation, son plafond
         "recherches": await recherches_a_l_ecran(depot, emetteur, vue_recueil=vue_recueil),   # lot 5b-2
+        # M4 rouvert, lot C : les documents arrivés par le relevé du courrier depuis la carte en vigueur (non lus par
+        # elle ; ils ne la font pas relever)
+        "non_lus": [] if c is None else await _non_lus(recueil_depot, emetteur, c.le),
         "carte": None if c is None else {"rang": c.rang, "le": c.le, "empreinte": c.empreinte,
                                          "carte": S.vers_dict(c.carte),
                                          # la clé de chaque élément (même ordre) : ce que les remarques du

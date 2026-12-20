@@ -53,7 +53,7 @@ async def _vue(monde: Any, emetteur: str) -> dict:
     c = await K.lire_connaissance(monde.connaissance, recueil_depot=monde.recueil, emetteurs_depot=monde.emetteurs,
                                   emetteur=emetteur)
     return await CARTE.vue_ecran(monde.cartes, emetteur, connaissance=c, connaissance_depot=monde.connaissance,
-                                 vue_recueil=await R.vue_travaux(monde.recueil, emetteur))
+                                 vue_recueil=await R.vue_travaux(monde.recueil, emetteur), recueil_depot=monde.recueil)
 
 
 @router.get("/v2/emetteurs/{emetteur}/carte")

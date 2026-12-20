@@ -165,22 +165,37 @@ def _collecte(emetteur: str, demandes: Sequence[C.DemandeDeLaCarte]) -> list[R.D
 
 
 async def cle_de_releve(connaissance: Any, emetteur: str, comptes: Any,
-                        ref: Mapping[str, Any] | None = None, *, fiche: Any = None) -> str:
+                        ref: Mapping[str, Any] | None = None, *, fiche: Any = None,
+                        courrier: frozenset[str] = frozenset()) -> str:
     """Ce qui dit si une carte est à relever de nouveau : les documents lus par M3 pour l'émetteur, ceux dont la
     source n'est pas admise par la fiche (une source admise après coup fait relever la carte), les segments publiés
     lus dans les comptes de M4 (seule chose que la carte en lit), et la méthode (référentiel, hors notes et hors
-    les sections sans effet sur la lecture — sauf les genres que la carte lit en entier, tirés de ses demandes)."""
+    les sections sans effet sur la lecture — sauf les genres que la carte lit en entier, tirés de ses demandes).
+    `courrier` (M4 rouvert, lot C) : les documents arrivés par le relevé du courrier, HORS de la clé — un rapport
+    périodique met les chiffres à jour, il ne redessine pas les métiers ; la structure ne change que si les segments
+    publiés changent, ce que la clé lit déjà. L'écran les nomme (`documents_non_lus`)."""
     from . import coeur
     r = ref if ref is not None else C.referentiel()
-    documents = sorted(f"{e}:{l}" for e, l in await K.lectures_lues(connaissance, emetteur))
+    documents = sorted(f"{e}:{l}" for e, l in await K.lectures_lues(connaissance, emetteur) if e not in courrier)
     ecartes = (None if fiche is None else
-               sorted(e for e, _, _ in await K.documents_non_admis(connaissance, emetteur=emetteur, fiche=fiche)))
+               sorted(e for e, _, _ in await K.documents_non_admis(connaissance, emetteur=emetteur, fiche=fiche)
+                      if e not in courrier))
     methode = {k: v for k, v in r.items() if not k.startswith("_") and k not in _SECTIONS_SANS_EFFET}
     methode["genres_entiers"] = coeur.genres_entiers(r)
     texte = json.dumps({"documents": documents, "ecartes": ecartes,
                         "segments": S.vers_dict(C.segments_publies(comptes)),
                         "methode": methode}, ensure_ascii=False, sort_keys=True)
     return hashlib.sha256(texte.encode("utf-8")).hexdigest()
+
+
+async def documents_non_lus(recueil_depot: Any, emetteur: str, depuis: str) -> list[dict[str, str]]:
+    """Les documents arrivés par le relevé du courrier APRÈS la carte `depuis` (sa date de relevé) : ce que la carte
+    retenue n'a pas lu, nommé à l'écran (genre, dépôt, dates). Sans dépôt de la collecte : rien."""
+    if recueil_depot is None:
+        return []
+    return sorted(({"empreinte": e, **m} for e, m in (await R.documents_du_courrier(recueil_depot, emetteur)).items()
+                   if m["collecte_le"] >= depuis[:10]),   # le même jour : nommé (dire de trop plutôt que taire)
+                  key=lambda m: (m["publie_le"], m["identifiant"], m["genre"], m["empreinte"]))
 
 
 class _ModeleAbsent(Exception):
@@ -220,7 +235,9 @@ async def etablir_au_dossier(depot: Any, *, comptes: Any, connaissance: Any, eme
         suivi = R.suivre_demandes(_collecte(emetteur, demandes), vue_recueil, R.Envoi(), relancer_echouees=False)
         a_lire = set(vue_lecture.documents) - set(vue_lecture.lus)
         pret = not suivi.lancees and not suivi.attendues and not suivi.echouees and not a_lire
-        cle = await cle_de_releve(connaissance, emetteur, comptes, fiche=fiche)
+        courrier = (frozenset() if recueil_depot is None
+                    else frozenset(await R.documents_du_courrier(recueil_depot, emetteur)))
+        cle = await cle_de_releve(connaissance, emetteur, comptes, fiche=fiche, courrier=courrier)
         courantes = [x for x in rangees if x.cle == cle]
         courante = courantes[-1] if courantes else None
         attente, sans_modele, a_demander = "", False, False

@@ -197,18 +197,40 @@ async def _passer(monde: Monde, dossier: str, *, le: str) -> Passage:
     lectures: list[Mapping[str, Any]] = []
 
     # 2. Relever (payant).
-    suspendu = _payant_suspendu(await _peek(monde, dossier))
-    if not suspendu:
+    etat_0 = await _peek(monde, dossier)
+    suspendu = _payant_suspendu(etat_0)
+    # Le relevé du courrier (M4 rouvert, lot C) : gratuit, il passe aussi sur un dossier terminé (un vrai fonds relève
+    # le courrier des titres qu'il suit), jamais en pause de dépense (votre geste). Sur un dossier terminé, seuls les
+    # travaux relancés par le courrier sont collectés, et par les seuls registres (rien de payant).
+    courrier_permis = not (etat_0.arret is not None and etat_0.arret.motif == CD.ARRET_PAUSE_DEPENSE)
+    if courrier_permis:
         if monde.outils is None:
-            if any(t["statut"] == R.LANCEE for t in await monde.recueil.travaux(dossier)):
+            if not suspendu and any(t["statut"] == R.LANCEE for t in await monde.recueil.travaux(dossier)):
                 pannes.append("collecte : aucun outil de collecte donné à ce passage")
         else:
             try:
+                # Un rapport périodique publié depuis la collecte fait relancer les travaux des genres du courrier ;
+                # ils sont collectés juste après.
                 async with monde.transaction():
-                    collectes = await R.traiter_les_travaux(depot=monde.recueil, emetteurs_depot=monde.emetteurs,
-                                                            outils=monde.outils, le=le, emetteur=dossier)
+                    for c in await R.relever_le_courrier(depot=monde.recueil, emetteurs_depot=monde.emetteurs,
+                                                         outils=monde.outils, emetteur=dossier, le=le):
+                        if c["issue"] == "relance":
+                            collectes.append({"demande": f"courrier {c['courrier']} ({c['formulaire']} déposé le "
+                                                         f"{c['depose_le']})", "statut": "relance",
+                                              "motif": ", ".join(c["travaux"])})
+                        elif c["issue"] != "deja_range":
+                            pannes.append(f"courrier : {c['courrier']} — {c['issue']}"
+                                          + (f" ({c['detail']})" if c.get("detail") else ""))
+            except Exception as exc:  # noqa: BLE001 — une panne se dit dans le passage, la suite continue
+                pannes.append(f"courrier : {type(exc).__name__}: {exc}")
+            try:
+                async with monde.transaction():
+                    collectes += await R.traiter_les_travaux(depot=monde.recueil, emetteurs_depot=monde.emetteurs,
+                                                             outils=monde.outils, le=le, emetteur=dossier,
+                                                             seulement_courrier=suspendu)
             except Exception as exc:  # noqa: BLE001 — une panne se dit dans le passage, la suite continue
                 pannes.append(f"collecte : {type(exc).__name__}: {exc}")
+    if not suspendu:
         if monde.evaluateur is not None:
             try:
                 async with monde.transaction():
@@ -228,11 +250,12 @@ async def _passer(monde: Monde, dossier: str, *, le: str) -> Passage:
 
     # 3 bis. Établir les comptes (gratuit, même en pause) tant que leur pas n'est pas fait : ce qu'ils
     # font demander dépend de ce qui vient d'arriver. Pas fait, ils se refont quand leur méthode a changé
-    # (contrat, référentiel, gabarit) : sinon une règle corrigée ne toucherait jamais un dossier terminé.
+    # (contrat, référentiel, gabarit) : sinon une règle corrigée ne toucherait jamais un dossier terminé ; et
+    # quand le recueil porte d'autres pièces que celles qu'ils ont lues (le relevé du courrier, lot C).
     vue_comptes = None
     try:
         if (referentiel()["pas"]["comptes"] not in (await _peek(monde, dossier)).faits
-                or (monde.comptes is not None and await COMPTES.a_retablir(monde.comptes, dossier))):
+                or (monde.comptes is not None and await COMPTES.a_retablir(monde.comptes, dossier, monde.recueil))):
             correction = None if monde.comptes is None else await COMPTES.correction_en_vigueur(monde.comptes, dossier)
             vue_comptes = await COMPTES.vue_comptes(monde.recueil, dossier, correction=correction)
             if monde.comptes is not None:   # classés s'ils diffèrent de la dernière version (ajout seul)

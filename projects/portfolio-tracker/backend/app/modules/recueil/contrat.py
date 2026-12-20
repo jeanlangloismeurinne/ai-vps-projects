@@ -36,10 +36,11 @@ from app.modules.chef_de_dossier.contrat import (
     Resultat,
 )
 
-VERSION_CONTRAT = "1.1.0"   # 1.1.0 (2026-12-12) : `Demande.sujet`, la recherche ciblée (M6 lot 4)
+VERSION_CONTRAT = "1.2.0"   # 1.1.0 (2026-12-12) : `Demande.sujet`, la recherche ciblée (M6 lot 4) ; 1.2.0 (2026-12-20) :
+# le relevé du courrier (M4 rouvert, lot C) — une réponse rangée peut porter `courrier` (le dépôt qui l'a fait relancer)
 # Les versions d'une réponse rangée que ce contrat relit : 1.1.0 n'a fait qu'AJOUTER un champ facultatif (le sujet,
 # vide par défaut) ; une réponse 1.0.0 se relit telle quelle. Une version absente d'ici est refusée.
-VERSIONS_LUES = ("1.0.0", "1.1.0")
+VERSIONS_LUES = ("1.0.0", "1.1.0", "1.2.0")   # 1.2.0 n'ajoute qu'une clé facultative
 NOM_DU_MODULE = "recueil"
 
 # Qui signe ce que la collecte écrit chez M1 : la révision d'identité tirée d'un registre (#147).
@@ -302,13 +303,32 @@ async def collecter(demande: Demande, *, depot: Depot, emetteurs_depot: Any, out
 
 
 async def traiter_les_travaux(*, depot: Depot, emetteurs_depot: Any, outils: Outils, le: str,
-                              emetteur: str | None = None) -> list[dict[str, Any]]:
+                              emetteur: str | None = None, seulement_courrier: bool = False) -> list[dict[str, Any]]:
     """La tâche de fond : répond à chaque demande lancée et pas encore répondue (une collecte
     interrompue reprend là ; ce qui est déjà rangé n'est pas recollecté). Rend une ligne par demande
-    traitée."""
+    traitée. `seulement_courrier` (1.2.0) : les seuls travaux relancés par le courrier, par les seuls registres
+    officiels (gratuits) — le courrier d'un dossier terminé."""
     from . import coeur
     return await coeur.traiter_les_travaux(depot=depot, emetteurs_depot=emetteurs_depot, outils=outils,
-                                           le=le, emetteur=emetteur)
+                                           le=le, emetteur=emetteur, seulement_courrier=seulement_courrier)
+
+
+async def relever_le_courrier(*, depot: Depot, emetteurs_depot: Any, outils: Outils, emetteur: str,
+                              le: str) -> list[dict[str, Any]]:
+    """Le relevé du courrier (M4 rouvert, lot C ; référentiel `courrier`) : le dernier rapport périodique que le
+    registre dit (lecture gratuite) ; s'il n'est pas rangé, les travaux déjà répondus des genres du courrier sont
+    relancés, même clé, marqués de ce dépôt — une fois par dépôt. Rend ce que le passage dit (issue `relance`,
+    `deja_range`, `non_range_apres_relance` ou la raison d'un registre injoignable)."""
+    from . import coeur
+    return await coeur.relever_le_courrier(depot=depot, emetteurs_depot=emetteurs_depot, outils=outils,
+                                           emetteur=emetteur, le=le)
+
+
+async def documents_du_courrier(depot: Depot, emetteur: str) -> dict[str, dict[str, str]]:
+    """Les documents arrivés par le relevé du courrier (empreinte → courrier, genre, identifiant, dates) : ceux que
+    la carte ne compte pas dans sa clé de relevé et qu'elle nomme à l'écran."""
+    from . import coeur
+    return await coeur.documents_du_courrier(depot, emetteur)
 
 
 async def evaluer_les_sources_rencontrees(*, depot: Depot, emetteurs_depot: Any, evaluateur: Evaluateur,
@@ -458,7 +478,7 @@ __all__ = [
     "pas_evaluation", "sujet_mots_max", "OutilsReels", "outils_reels", "evaluateur_reel", "modele_reel", "genres",
     "VERSION_CONTRAT", "VERSIONS_LUES", "Demande", "Provenance", "Qualification", "Document", "Indisponibilite",
     "Reponse", "Recueil", "Depot", "DepotMemoire", "depot_base", "lire_recueil", "lire_contenu", "collecter",
-    "traiter_les_travaux", "evaluer_les_sources_rencontrees", "vue_ecran", "pas_collecte", "Envoi",
+    "traiter_les_travaux", "relever_le_courrier", "documents_du_courrier", "evaluer_les_sources_rencontrees", "vue_ecran", "pas_collecte", "Envoi",
     "VueTravaux", "vue_travaux", "ranger_envoi", "DemandeRefusee", "Contexte", "Resultat", "FAIT",
     "INDISPONIBLE", "EN_COURS", "ECHEC",
 ]

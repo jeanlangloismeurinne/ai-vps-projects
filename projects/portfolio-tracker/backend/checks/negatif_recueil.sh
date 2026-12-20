@@ -73,7 +73,7 @@ mutations=(
 # [B8] une demande en échec n'est jamais relancée.
 "$C¦            if t is None or t[\"statut\"] == ECHOUEE:¦            if t is None:¦[B8] une collecte en échec est relancée une fois"
 # [B8] la reprise relance aussi les demandes déjà répondues.
-"$C¦        if t[\"statut\"] != LANCEE:¦        if t[\"statut\"] == ECHOUEE:¦[B8] la reprise ne recollecte pas"
+"$C¦        if t[\"statut\"] != LANCEE or (seulement_courrier and not t.get(\"courrier\")):¦        if t[\"statut\"] == ECHOUEE:¦[B8] la reprise ne recollecte pas"
 # [B8] un échec d'infrastructure est avalé comme une réponse.
 "$C¦            return Resultat(issue=ECHEC, depense=nouvelle, motif=f\"collecte de « {d.genre} » en échec : {t['motif']}\")¦            return Resultat(issue=EN_COURS, depense=nouvelle, motif=\"x\")¦[B8] deux échecs de suite arrêtent le dossier"
 # [B9] la dépense de la collecte n'est jamais déclarée (chez `_declarer`, détenteur unique depuis le 2026-12-05).
@@ -138,7 +138,7 @@ mutations=(
 "$C¦        if not genre.get(\"sujet\"):¦        if False:¦[B14] un sujet sur un genre"
 "$C¦                or not any(c.isalpha() for c in demande.sujet):¦                or False:¦[B14] un sujet trop long, ou sans lettre"
 "$C¦        if demande.sujet != demande.sujet.strip() or not mots or len(mots) > int(referentiel()[\"sujet_mots_max\"]) \\¦        if demande.sujet != demande.sujet.strip() or not mots \\¦[B14] un sujet trop long, ou sans lettre"
-"$K¦VERSIONS_LUES = (\"1.0.0\", \"1.1.0\")¦VERSIONS_LUES = (\"1.1.0\",)¦[B14] une réponse rangée en 1.0.0"
+"$K¦VERSIONS_LUES = (\"1.0.0\", \"1.1.0\", \"1.2.0\")¦VERSIONS_LUES = (\"1.1.0\", \"1.2.0\")¦[B14] une réponse rangée en 1.0.0"
 "$C¦        if r.get(\"version_contrat\") not in VERSIONS_LUES:¦        if False:¦[B14] une réponse rangée en 1.0.0"
 "$SITE¦            retenus = list(dict.fromkeys(a.split(\"#\", 1)[0] for a in retenus))   # une adresse, une fois¦            pass¦[B14] la page consacrée au sujet d'abord"
 "$SITE¦                retenus.sort(key=lambda a: (not all(m in _plat(_chemin(a)) for m in sujet), _chemin(a).count(\"/\")))¦                pass¦[B14] la page consacrée au sujet d'abord"
