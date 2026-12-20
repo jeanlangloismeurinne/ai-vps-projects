@@ -56,3 +56,18 @@ d'une période, jamais un mélange de l'ancienne et de la nouvelle ; un trimestr
 | R4 | NVDA réel : T2 FY27 Hyperscale 48 710, ACIE 40 313 au classeur ; raccords bouclés | `montrer_classeur` |
 | R5 | Ancien découpage repris seulement par même membre ou somme des anciens noms de la carte, marqué ; NVDA FY2026 : Data Center 193 737, Edge 22 201, raccord bouclé ; aucune case publiée dans la commande de M8 | contrôle ; réel |
 | R6 | Rien ne change pour une société sans refait (RVMD : comptes identiques hormis la version) | réel |
+
+## État
+
+- **Lots A et B DÉPLOYÉS le 2026-12-20** (commit 0d05816). Vérifié en production au passage suivant : comptes
+  NVDA rang 1574 (contrat 2.6.0, 7 refaits nommés : Hyperscale et ACIE aux T1 FY2027 et FY2026, plus trois
+  amortissements par secteur), classeur NVDA rang 745 (référentiel 1.2.0) : FY2026, T1 et T2 **bouclés** ; T1
+  43 051 / 32 195, T2 48 710 / 40 313 ; Data Center FY2026 193 737 (ancien découpage, marqué), Edge 22 201 par
+  différence (`mesures/2026-12-20-m7-lot4/NVDA_classeur_range_745_apres_M4_260.txt`). R1-R5 tenus ; R6 : RVMD
+  classeur identique (comptes reclassés sous 2.6.0, rang 1575, sans refait).
+- Contrôles : `check_comptes` [RF] 137/0, `negatif_comptes.sh` 89/89 ; `check_classeur` 72/0, `negatif_classeur.sh`
+  35/35 ; suite 8734 (seul rouge connu).
+- Écarté au lot B : sommer les anciens noms de la carte (NVDA Edge : un secteur, Graphics, mêlé aux marchés, OEM
+  oublié — somme fausse de 619 M$). Signal pour M6 : les anciens noms d'un métier mêlent les axes.
+- **Reste** : lot C (10-Q de T3 NVDA, déposé le 2026-12-09, pas collecté), lot D (tableau de raccord : Hyperscale /
+  ACIE FY2026 restent des parts à estimer en attendant).
