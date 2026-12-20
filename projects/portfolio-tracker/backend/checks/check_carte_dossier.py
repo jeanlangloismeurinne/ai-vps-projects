@@ -394,13 +394,18 @@ def _corps() -> None:
             "axe proposé inconnu": {**bon, "debats": [bon_debat(c.carte)],
                                     "axes": [{"nom": "x", "parametre": "p", "lignes": ligne_mod, "propose": 9}]},
         }
+        ranges_par_refus = 0
         for quoi, k in cas.items():
+            # sur une copie : un refus manqué ne fausse pas la suite du scénario (lot C ter : une validation rangée
+            # à tort y ferait exiger la reconduction de ses débats) ; ce qu'elle aurait rangé est compté
+            d = copy.deepcopy(depot)
             try:
-                await C.valider(depot, EM, **k)
+                await C.valider(d, EM, **k)
                 refus[quoi] = None
             except C.ValidationRefusee as exc:
                 refus[quoi] = str(exc)
-        avant = len(await depot.validations(EM))
+            ranges_par_refus += len(await d.validations(EM))
+        avant = ranges_par_refus + len(await depot.validations(EM))
         mien = {"question": "Omega Diagnostics se conclura-t-il au premier semestre ?",
                 "lignes": [["Omega Diagnostics", ""]]}
         a0 = c.carte.axes[0]
@@ -486,16 +491,19 @@ def _corps() -> None:
         rien_ap = len(await depot.validations(EM))
         v1 = await C.valider(depot, EM, **bon, gestes=[g1, g2])
         ecran1 = await C.vue_ecran(depot, EM)
-        # relevée de nouveau sur un nouveau document, Instruments désormais en bloc : « Hospital Laboratories »
-        # n'est plus une ligne — la correction n° 1 est en conflit, la n° 2 s'applique encore
+        # relevée de nouveau sur un nouveau document : la société présente désormais Instruments comme Diagnostics,
+        # en bloc (lot C ter : un découpage validé n'est reconduit que si la présentation n'a pas changé) —
+        # « Hospital Laboratories » n'est plus une ligne, la correction n° 1 est en conflit, la n° 2 s'applique encore
+        renomme = "Our Instruments segment is now reported as Diagnostics."
         lec, lignes = CF.lecture_m3("doc-communique-3", "annonces_importantes", "2026-12-02",
-                                    ["Communiqué fictif trois.", "Our products include the Zeta Analyzer 4."])
+                                    ["Communiqué fictif trois.", "Our products include the Zeta Analyzer 4.", renomme])
         await kd.ranger_lecture(lec, lignes)
-        bloc = [{**CF.DECOUPAGE[0], "decoupage": "bloc", "sous_marches": []}, CF.DECOUPAGE[1]]
-        c2 = (await etablir(depot, kd, modele=CF.Simule(decoupage=bloc))).rangee
+        metiers = [{**CF.METIERS[0], "nom": "Diagnostics", "phrase": renomme}, CF.METIERS[1]]
+        bloc = [{**CF.DECOUPAGE[0], "nom": "Diagnostics", "decoupage": "bloc", "sous_marches": []}, CF.DECOUPAGE[1]]
+        c2 = (await etablir(depot, kd, modele=CF.Simule(metiers=metiers, decoupage=bloc))).rangee
         ecran2 = await C.vue_ecran(depot, EM)
         bon2 = {**bon, "carte": c2.empreinte,   # ses débats proposés visaient des lignes disparues : le vôtre
-                "debats": [{"question": "Instruments en bloc tient-il ?", "lignes": [list(c2.carte.lignes()[0][0])]}]}
+                "debats": [{"question": "Diagnostics en bloc tient-il ?", "lignes": [list(c2.carte.lignes()[0][0])]}]}
         tranche = {}
         for quoi, kw in {"rien repris": dict(gestes=[]),
                          "le conflit ni repris ni abandonné": dict(gestes=[g2]),
@@ -506,7 +514,8 @@ def _corps() -> None:
             except C.ValidationRefusee as exc:
                 tranche[quoi] = str(exc)
         try:
-            v2 = await C.valider(depot, EM, **bon2, gestes=[g2], abandons=[1])
+            # lot C ter : le débat de la validation précédente visait des lignes disparues — abandonné par vous
+            v2 = await C.valider(depot, EM, **bon2, gestes=[g2], abandons=[1], abandons_debats=[1])
         except C.ValidationRefusee as exc:   # un résultat, comparé ci-dessous — pas un plantage
             v2 = str(exc)
         ecran3 = await C.vue_ecran(depot, EM)

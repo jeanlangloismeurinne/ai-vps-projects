@@ -18,7 +18,7 @@ _CLES_LECTURE = ("modele", "temperature", "max_jetons", "auteur", "mots_intercal
 _CLES_PARCOURS = ("debats_max", "gammes_max", "genre_pages", "axes_plancher", "ouverture_genre", "ouverture_debut",
                   "ouverture_fin", "ouverture_caracteres", "ouverture_mots_min", "stade_avance", "moments", "accord",
                   "consigne_metiers", "consigne_metier_manquant", "consigne_decoupage", "consigne_inventaire",
-                  "consigne_classement", "consigne_debats", "consigne_axes")
+                  "consigne_classement", "consigne_debats", "consigne_axes", "consigne_retenus")
 # Ce que chaque consigne doit nommer : une valeur fermée qu'elle tairait ferait refuser chaque réponse.
 _NOMMES = {"consigne_decoupage": C.DECOUPAGES, "consigne_inventaire": C.STATUTS + ("{gammes_max}",),
            "consigne_classement": ("quoi", "precision", "moment", "ou", "produit"),

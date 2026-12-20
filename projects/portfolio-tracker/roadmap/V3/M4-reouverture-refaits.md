@@ -59,29 +59,40 @@ d'une période, jamais un mélange de l'ancienne et de la nouvelle ; un trimestr
   (≈ 0,02 $, même validée, hors pause), puis votre validation est redemandée (vos corrections rejouées, conflits
   nommés — lot 5a). Choix de construction (à votre relecture) : même permission que vos recherches ciblées ; la
   demande est servie par la première carte rangée après elle ; un courrier arrivé APRÈS elle reste dehors.
-- **Lot C ter — une relève part de la carte validée (spécification du 2026-12-20, À VALIDER)** — voir la section
+- **Lot C ter — une relève part de la carte validée (spécification du 2026-12-20, VALIDÉE avec l'option A)** — voir la section
   « Lot C ter » plus bas.
+- **Lot C quater — une ligne garde son identité d'une relève à l'autre (spécification du 2026-12-20, VALIDÉE)** —
+  voir la section « Lot C quater » plus bas. Déployé avec le lot C ter (une seule relecture des cartes).
 - **Lot D (plus tard, payant)** — le tableau de raccord de la société lu comme pièce (document, pas données
   structurées) ; à cadrer après A-C.
 
-## Lot C ter — une relève part de la carte validée (spécification du 2026-12-20, À VALIDER)
+## Lot C ter — une relève part de la carte validée (spécification du 2026-12-20, VALIDÉE avec l'option A)
 
 **Constaté à l'acceptation du lot C bis (NVDA, 2026-12-20 ; `mesures/2026-12-20-m4-lotCbis/NVDA_carte_1387_vs_620.txt`)** :
 votre demande (11:45) est servie au passage suivant (carte 1387, 11:50, 0,017 $, sans échec ; le 10-Q de T3 cité 35
-fois). Les **lignes ne changent pas** (Data Center × {Hyperscale, ACIE}, Edge en bloc, Hugging Face). Mais la carte
-est relue **de zéro** : des 14 axes que vous aviez validés sur la carte 620, **aucun** ne revient sous le même nom
-(9 proposés ; disparus : ACIE, mémoire et engagements d'approvisionnement, financements tiers, Physical AI, réseau,
-PC OEM…) ; 2 débats sur 3 changent (Chine et garanties SB Energy/OpenAI remplacés par néoclouds et découpage
-d'Edge). Et l'écran de validation repart d'une feuille blanche : vos axes et débats du 19-12 n'y sont pas repris,
-alors qu'ils désignent des lignes qui existent toujours. Chaque relève vous ferait tout revalider.
+fois). Mais la carte est relue **de zéro** : des 14 axes que la carte 620 proposait (vous en aviez **retenu 3** :
+Chine, néoclouds, OpenAI/SB Energy), aucun ne revient sous le même nom (9 proposés) ; 2 débats sur 3 changent. Et
+l'écran de validation repart d'une feuille blanche. **Corrigé le même jour (essai gratuit sur la validation du
+19-12)** : les **lignes changent aussi** — le modèle redécide le découpage à chaque relève : Edge passe de 6
+sous-marchés à « en bloc », « ACIE » devient « AI Clouds, Industrial, & Enterprise » (clé de ligne différente).
+Résultat : **aucun de vos 3 axes**, et un débat sur 3, ne serait reconductible. Hyperscale et ACIE ne sont pas des
+segments publiés au XBRL (seuls Data Center et Edge le sont) : rien n'ancre leur nom.
 
 *Ce que ferait un vrai fonds* : l'analyste qui reçoit le trimestriel **reprend la note approuvée** par son gérant et
 n'y touche que ce que le document change ; il dit « voici ce que le T3 ajoute », pas « voici ma nouvelle note ».
 Ce que le gérant a retenu reste retenu tant qu'il ne l'abandonne pas lui-même — même règle que vos corrections du
 lot 5a (« reprise, déjà acquise ou abandonnée par vous, jamais perdue en silence »).
 
-**Ce qui change (deux parties ; la première est gratuite et vaut seule) :**
+**Ce qui change (trois parties ; les deux premières sont gratuites) :**
 
+0. **Le découpage validé reconduit (option A, validée le 2026-12-20 ; code, gratuit, économise un appel)** — sur
+   une relève après validation, chaque métier de la carte validée qui recouvre les **mêmes segments publiés** (sans
+   segment de part et d'autre : le même nom ou un ancien nom, jamais un nom voisin) garde son découpage et ses
+   sous-marchés, pièces comprises ; l'étape 3a n'interroge le modèle que pour les autres (aucun appel s'il n'en
+   reste pas). Le découpage ne change donc que si la société change sa présentation (segments publiés différents,
+   métier nouveau ou renommé) — ou par votre correction. NVDA : les 3 métiers reconduits (Data Center × {Hyperscale,
+   ACIE}, Edge × 6 sous-marchés, Hugging Face), les lignes de vos 3 axes existent de nouveau (le débat Chine vise
+   aussi la ligne produit Hopper : elle dépend de l'inventaire, relu comme avant).
 1. **Reconduction (code, gratuit)** — sur une carte relevée après votre validation, chaque axe et chaque débat de la
    validation en vigueur est **reconduit** : montré en tête, coché d'avance, marqué « retenu le <date> », avec sa
    pièce d'origine. Condition structurelle : toutes ses lignes (clé [nom, marché]) existent sur la carte relevée ;
@@ -92,12 +103,17 @@ lot 5a (« reprise, déjà acquise ou abandonnée par vous, jamais perdue en sil
    ensemble. Vaut pour toute relève (courrier, recherche ciblée, clé changée), pas seulement le bouton.
 2. **Lecture qui part de la validation (modèle, même dépense ≈ 0,02 $)** — quand une validation existe, les étapes
    « débats » et « axes de suivi » reçoivent ce que vous avez retenu (« déjà retenus par le gérant : ne pas les
-   reproposer ») et ne proposent que des **ajouts**, ou un changement d'un retenu en citant la phrase qui le motive.
+   reproposer ») et ne proposent que des **ajouts**. (Écarté à la construction : « un changement d'un retenu » — de
+   même nom, il est structurellement indiscernable d'une répétition ; le changement reste votre geste : abandonner
+   le retenu, écrire le vôtre.)
    Gardes de code (structure, jamais le sens) : une proposition qui porte le nom (forme comparable) d'un axe
    reconduit est retirée, signal nommé ; un débat dont le point d'arrivée (gestes) est celui d'un débat reconduit,
    idem. Chaque proposition est marquée par le code « document nouveau » si sa pièce vient d'un document que la
    carte validée n'avait pas lu, « déjà lu » sinon (montrée, jamais refusée : un oubli de la première lecture reste
-   utile). Sans validation (première carte, RVMD et SpaceX aujourd'hui) : rien ne change.
+   utile). Une carte antérieure au contrat 2.6.0 ne gardait pas ses documents lus : la marque se lit alors sur le
+   courrier arrivé depuis la carte validée (`dossier.documents_non_lus`) ; une validation antérieure retrouve le
+   point d'arrivée de ses débats par leur pièce. Sans validation (première carte, RVMD et SpaceX aujourd'hui) : rien
+   ne change.
 
 **Hors champ (nommé)** : l'inventaire et le classement se relisent comme aujourd'hui — les libellés de marché
 instables (sur 1387, tous les produits Data Center marqués « AI training [hyperscale] », Cosmos et Isaac GR00T
@@ -113,7 +129,7 @@ recocher un par un ; (b) une proposition tirée d'un document « déjà lu » es
 
 | # | Ligne | Comment on le constate |
 |---|---|---|
-| T1 | Carte relevée après validation : chaque axe/débat validé dont les lignes existent est reconduit, coché, daté, avec sa pièce | contrôle, société fictive ; NVDA réel sur 1387 : 14 axes + 3 débats reconduits (lignes inchangées) |
+| T1 | Carte relevée après validation : chaque axe/débat validé dont les lignes existent est reconduit, coché, daté, avec sa pièce | contrôle, société fictive ; NVDA : sur 1387 (relevée avant ce lot) 0/3 axes et 2/3 débats reconductibles — à la prochaine relève, avec le découpage reconduit, 3/3 axes (lignes de métier et de sous-marché) ; le débat Chine vise aussi la ligne produit Hopper, qui dépend de l'inventaire |
 | T2 | Ligne disparue : montré décoché, motif nommé ; jamais reconduit en silence | contrôle ; négatif |
 | T3 | Validation suivante : chaque axe/débat précédent reconduit ou abandonné, sinon refusée (motif) ; origine `reconduit`, pièce reprise | contrôle ; négatif ; `check_carte_persist` |
 | T4 | Étapes débats/axes : la validation leur est montrée ; une proposition au nom d'un axe reconduit ou au point d'arrivée d'un débat reconduit est retirée et nommée | contrôle (modèle simulé) ; négatif |
@@ -121,6 +137,62 @@ recocher un par un ; (b) une proposition tirée d'un document « déjà lu » es
 | T6 | Sans validation : consignes et résultat inchangés | contrôle ; négatif |
 | T7 | NVDA réel, deux relevés hors dossier avec la validation du 19-12 (`mesurer_carte`, rien rangé, ≈ 0,04 $) : propositions peu nombreuses, aucune reprise d'un axe retenu, chaque ajout marqué ; lu en texte | réel |
 | T8 | Écran : reconduits en tête, marque des propositions, abandon d'un geste | écran |
+| T9 | Découpage : un métier validé (mêmes segments, sans segment le même nom) garde découpage et sous-marchés avec leurs pièces, même si le modèle répondrait autrement ; tous reconduits : aucun appel à l'étape 3a ; un métier renommé est seul demandé | contrôle ; négatif |
+
+## Lot C quater — une ligne garde son identité d'une relève à l'autre (spécification du 2026-12-20, VALIDÉE)
+
+**Constaté (mesure gratuite sur les cartes rangées, `mesures/2026-12-20-m4-lotCter/derive_des_cles.txt`)** : la clé
+d'un produit est [nom, ce qu'il traite + le moment], deux champs que l'étape de classement redécide à chaque relève.
+De la carte 620 à la 1387, **46 clés sur 50 changent** ; sur les 17 paires de cartes successives des trois titres,
+185 clés disparaissent. Exemple : Hopper, sans marché sur 620 (`['hopper','']`), « AI training » sur 1387
+(`['hopper','ai training']`) — or Hopper n'est pas une ligne propre (Data Center est découpé par sous-marchés) : son
+libellé de marché ne fait aucune ligne du modèle, il change pourtant son identité. Conséquence : votre débat
+« Chine » (qui nomme Hopper) n'est pas reconductible, et une correction (lot 5a) sur un tel produit tombe en conflit.
+Même dérive sur le nom d'un métier (SpaceX : « Super Intelligence (“SI”) » / « SI »).
+
+*Ce que ferait un vrai fonds* : l'analyste suit **le même produit** d'une note à l'autre, quel que soit le libellé
+qu'il lui donne ce trimestre ; il ne prend un produit pour un autre que si le doute est réel, et il le dit.
+
+**Ce qui change (code seul, gratuit ; aucune migration, référentiel inchangé — donc aucune relecture des cartes)** :
+
+1. **Une ligne retrouvée** (`Carte.retrouver`, détenteur unique) : une clé d'une carte précédente absente de la
+   carte relevée est cherchée par son **produit** — d'abord le même nom, à défaut un de ses autres noms. Si le
+   produit est une **ligne propre** (sur l'une ou l'autre carte : une indication, un marché qui fait une ligne), les
+   libellés doivent rester compatibles (les mots de l'un contenus dans l'autre : « AI » / « AI coding »,
+   « industrial » / « industrial AI ») ; sinon (produit dans son métier, en plateforme) le libellé n'est qu'une
+   description. **Un seul candidat** : la ligne est retrouvée, l'ancienne et la nouvelle clé nommées. **Plusieurs** :
+   ambiguë, les candidats nommés, jamais devinée. **Aucun** : absente, comme aujourd'hui.
+2. **Où elle sert** : (a) la reconduction de vos axes et débats (lot C ter) : une ligne retrouvée laisse l'axe ou le
+   débat reconductible, coché, avec la mention « ligne retrouvée : ancienne → nouvelle » ; reconduit, il porte les
+   nouvelles clés ; (b) le rejeu de vos corrections (lot 5a) : la ligne d'une correction (et sa ligne d'arrivée) est
+   retrouvée avant d'être appliquée, le sort le dit ; ambiguë ou absente : conflit nommé, comme aujourd'hui.
+3. **Le nom d'un métier reconduit** (suite de l'option A) : un métier dont le découpage est reconduit garde le nom
+   validé ; le nom que le modèle lui donne cette fois devient un ancien nom (les produits s'y rattachent encore).
+
+**Mesuré à blanc, règle appliquée aux 17 paires** : 132 des 185 clés retrouvées, 9 ambiguës (ex. RVMD
+`daraxonrasib` sans marché → trois indications ; NVDA `dgx` → deux DGX), 44 sans équivalent — dont, sur NVDA
+620 → 1387, les lignes de sous-marché qu'apporte déjà l'option A, et des produits renommés (GB200 NVL72, IGX).
+
+**Hors champ (nommé)** : un produit renommé sans autre nom commun (« DGX Vera Rubin NVL72 » / « Vera Rubin NVL72 »)
+reste absent — le rapprocher par ressemblance de noms serait deviner ; exiger « deux passages identiques » reste
+hors de portée (l'inventaire lui-même varie). Vos gestes sur le **classeur** (M7, lot 3 : méthode, hypothèses)
+désignent eux aussi une ligne par sa clé et tomberaient en conflit de la même façon — aucun n'existe en production
+(0 au 2026-12-20) : à brancher sur `Carte.retrouver` au premier besoin (la carte de référence d'un geste = la carte en
+vigueur à sa date), pas avant.
+
+**Versions** : carte contrat 2.7.0 (`Carte.retrouver`, mention « retrouvée » dans la reconduction et les sorts) ;
+référentiel inchangé (2.8.0 du lot C ter).
+
+| # | Ligne | Comment on le constate |
+|---|---|---|
+| Q1 | Même nom, marché changé, produit hors ligne propre : retrouvé (Hopper `''` → `ai training`) | contrôle, société fictive ; négatif |
+| Q2 | Ligne propre : libellés compatibles retrouvés (« asthma » / « asthma moderate ») ; incompatibles (« NSCLC 1L » / « PDAC 2L ») jamais | contrôle ; négatif |
+| Q3 | Par un autre nom, à défaut du même nom ; le même nom prime | contrôle ; négatif |
+| Q4 | Plusieurs candidats : ambiguë, candidats nommés, jamais choisie | contrôle ; négatif |
+| Q5 | Reconduction : axe/débat dont une ligne est retrouvée reconductible, mention ancienne → nouvelle ; reconduit avec les nouvelles clés | contrôle ; négatif |
+| Q6 | Rejeu des corrections : ligne retrouvée appliquée, le sort le dit ; ambiguë : conflit nommé | contrôle ; négatif |
+| Q7 | Métier reconduit : nom validé gardé, nom relu en ancien nom, ses produits rattachés | contrôle ; négatif |
+| Q8 | Réel, à blanc : validation NVDA du 19-12 contre la prochaine carte relevée (après déploiement) — vos 3 axes et 3 débats reconductibles, sinon motif nommé | réel |
 
 ## Acceptation (écrite avant la construction)
 
@@ -177,4 +249,8 @@ recocher un par un ; (b) une proposition tirée d'un document « déjà lu » es
   ajout seul) : `check_courrier` 51/0 + négatif 33/33 (L1-L6) ; `check_carte_persist` 157/0 + négatif 7/7 et 57/0
   ([B8]) ; suite 8813 (seul rouge connu). Acceptation réelle à votre main : sur NVDA (10-Q de T3 non lu par la carte
   620), cliquer, laisser passer la tâche de fond, revalider.
+- **Lots C ter et C quater CONSTRUITS le 2026-12-20, déployés ensemble** : `check_carte_reconduction` 31/0 + négatif
+  35/35 (T1-T9) ; `check_carte_identite` 17/0 + négatif 20/20 (Q1-Q7) ; négatifs carte 156/156, carte_dossier 100/100,
+  classeur_gestes 42/42 ; suite 8861 (seul rouge connu). T7 réel : `mesures/2026-12-20-m4-lotCter/`. Q8 à constater
+  à la prochaine relève NVDA.
 - **Reste** : lot D (tableau de raccord : Hyperscale / ACIE FY2026 restent des parts à estimer en attendant).

@@ -75,7 +75,7 @@ mutations=(
 # [B1] la clé ignore la carte retenue : votre correction ne referait pas le classeur.
 "$CO¦json.dumps([version_contrat, version_referentiel, carte_, comptes_, specialite], ensure_ascii=False)¦json.dumps([version_contrat, version_referentiel, '', comptes_, specialite], ensure_ascii=False)¦[B1] NVDA : votre correction change la carte retenue"
 # [B1] vos corrections ne sont plus rejouées : la carte retenue serait la carte relevée.
-"$DO¦    gestes = tuple(g.geste for g in validation.gestes) if validation is not None else ()¦    gestes = ()¦[B1] NVDA : votre correction change la carte retenue"
+"$DO¦    gestes = await m6.gestes_retenus(carte_depot, emetteur, rangee.carte) if validation is not None else ()¦    gestes = ()¦[B1] NVDA : votre correction change la carte retenue"
 # [B1] une carte refaite depuis votre validation n'est plus signalée.
 "$DO¦        if validation.carte != rangee.empreinte:¦        if False:¦[B1] NVDA : une carte refaite depuis votre validation"
 # [B1] le classeur s'établit sans que vous ayez validé la carte.

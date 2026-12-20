@@ -258,12 +258,25 @@ function Listes({ listes, ecran }) {
 
 // ── Votre validation : la carte vue et les débats retenus, en un lot ─────────────────────────────
 
+// Lot C ter : sur une carte relevée après votre validation, d'où vient la pièce d'une proposition (posé par le serveur).
+function Marque({ nouveau }) {
+  if (nouveau === true) return <p className="text-emerald-400">document nouveau (non lu par la carte validée)</p>
+  if (nouveau === false) return <p className="text-gray-500">déjà lu par la carte validée</p>
+  return null
+}
+
 function Validation({ vue, emetteur, onFait, journal, conflits, abandons }) {
   const c = vue.carte
   const carte = c.carte
   const regles = vue.regles_validation || { motif_min: 1, debats_min: 1, debats_max: 3 }
   const proposes = carte.debats || []
-  const [retenus, setRetenus] = useState(() => proposes.map(d => ({ question: d.question, garde: true })))
+  // Lot C ter : sur une carte relevée depuis votre validation, vos axes et débats retenus sont reconduits — cochés
+  // d'avance (décocher = abandonner) ; une ligne disparue : décoché, motif nommé. Les débats proposés ne sont alors
+  // plus cochés d'office (au plus trois débats en tout).
+  const rec = c.reconduction
+  const [recDebats, setRecDebats] = useState(() => (rec ? rec.debats : []).map(x => x.reconductible))
+  const [recAxes, setRecAxes] = useState(() => (rec ? rec.axes : []).map(x => x.reconductible))
+  const [retenus, setRetenus] = useState(() => proposes.map(d => ({ question: d.question, garde: !rec })))
   const [miens, setMiens] = useState([])
   // Les axes de suivi (contrat 2.1.0) : sans plafond, c'est vous qui les retenez — aucun n'est coché d'office.
   const axesProposes = carte.axes || []
@@ -277,16 +290,19 @@ function Validation({ vue, emetteur, onFait, journal, conflits, abandons }) {
                  ...(carte.elements || []).map((el, i) => ({ k: (c.cles || [])[i], d: `${el.nom}${el.marche ? ` × ${el.marche}` : ''}` }))]
     .filter((x, i, t) => x.k && t.findIndex(y => y.k && cle(y.k[0], y.k[1]) === cle(x.k[0], x.k[1])) === i)
 
-  const nb = retenus.filter(r => r.garde).length + miens.length
+  const nb = retenus.filter(r => r.garde).length + miens.length + recDebats.filter(Boolean).length
+  const nbAxes = axesGardes.filter(Boolean).length + axesMiens.length + recAxes.filter(Boolean).length
   const nonQualifiees = journal.filter(g => !g.qualification).length
   const nonTranches = conflits.filter(x => !abandons.includes(x.rang)).length
   const envoyer = async () => {
     setEnvoi(true); setErr(null)
     const debats = [
+      ...(rec ? rec.debats : []).map((x, i) => recDebats[i] ? { reconduit: x.rang } : null).filter(Boolean),
       ...proposes.map((d, i) => retenus[i].garde ? { question: retenus[i].question, lignes: d.lignes, propose: i + 1 } : null).filter(Boolean),
       ...miens.map(m => ({ question: m.question, lignes: m.lignes.map(k => k.split('␟')) })),
     ]
     const axes = [
+      ...(rec ? rec.axes : []).map((x, i) => recAxes[i] ? { reconduit: x.rang } : null).filter(Boolean),
       ...axesProposes.map((a, i) => axesGardes[i] ? { nom: a.nom, parametre: a.parametre, angle: a.angle, effet: a.effet, lignes: a.lignes, propose: i + 1 } : null).filter(Boolean),
       ...axesMiens.map(a => ({ nom: a.nom, parametre: a.parametre, angle: a.angle, effet: a.effet, lignes: a.lignes.map(k => k.split('␟')) })),
     ]
@@ -294,7 +310,9 @@ function Validation({ vue, emetteur, onFait, journal, conflits, abandons }) {
       const r = await fetch(`${API}/v2/emetteurs/${encodeURIComponent(emetteur)}/carte/validation`, {
         method: 'POST', headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({ carte: c.empreinte, motif, debats, axes, gestes: journal.map(versServeur),
-                               abandons: conflits.filter(x => abandons.includes(x.rang)).map(x => x.rang) }),
+                               abandons: conflits.filter(x => abandons.includes(x.rang)).map(x => x.rang),
+                               abandons_axes: (rec ? rec.axes : []).filter((x, i) => !recAxes[i]).map(x => x.rang),
+                               abandons_debats: (rec ? rec.debats : []).filter((x, i) => !recDebats[i]).map(x => x.rang) }),
       })
       const data = await r.json().catch(() => null)
       if (!r.ok) { setErr(detailDe(data, r.status)); return }
@@ -304,6 +322,38 @@ function Validation({ vue, emetteur, onFait, journal, conflits, abandons }) {
 
   return (
     <div className="space-y-3">
+      {rec && (
+        <div className="rounded-lg border border-emerald-900 p-2 space-y-2">
+          <Titre>Ce que vous avez retenu le {rec.le} — reconduit sur cette carte</Titre>
+          <p className="text-xs text-gray-500">
+            La carte a été relevée depuis votre validation. Vos débats et axes restent retenus : décochez ceux que vous
+            abandonnez. Une ligne disparue de la carte empêche la reconduction (réécrivez-le plus bas, ou laissez-le abandonné).
+          </p>
+          {rec.debats.map((x, i) => (
+            <div key={`rd${i}`} className="text-xs space-y-0.5">
+              <label className="flex items-start gap-2 text-gray-200">
+                <input type="checkbox" disabled={!x.reconductible} checked={recDebats[i]}
+                  onChange={e => setRecDebats(recDebats.map((g, j) => j === i ? e.target.checked : g))} />
+                <span><span className="text-gray-500">débat · retenu le {x.retenu_le} · </span>{x.question}</span>
+              </label>
+              {x.motif && <p className="pl-5 text-[11px] text-amber-400">{x.motif}</p>}
+              {(x.retrouvees || []).map((t, j) => <p key={j} className="pl-5 text-[11px] text-sky-400">{t}</p>)}
+            </div>
+          ))}
+          {rec.axes.map((x, i) => (
+            <div key={`ra${i}`} className="text-xs space-y-0.5">
+              <label className="flex items-start gap-2 text-gray-200">
+                <input type="checkbox" disabled={!x.reconductible} checked={recAxes[i]}
+                  onChange={e => setRecAxes(recAxes.map((g, j) => j === i ? e.target.checked : g))} />
+                <span><span className="text-gray-500">axe · retenu le {x.retenu_le} · {x.angle} · </span>
+                  <span className="font-semibold">{x.nom}</span> — {x.parametre}</span>
+              </label>
+              {x.motif && <p className="pl-5 text-[11px] text-amber-400">{x.motif}</p>}
+              {(x.retrouvees || []).map((t, j) => <p key={j} className="pl-5 text-[11px] text-sky-400">{t}</p>)}
+            </div>
+          ))}
+        </div>
+      )}
       <Titre>Les débats de la thèse, et votre validation</Titre>
       <p className="text-xs text-gray-500">
         Retenez entre {regles.debats_min} et {regles.debats_max} débats : ceux que la carte propose (avec leur pièce) et les vôtres.
@@ -319,6 +369,7 @@ function Validation({ vue, emetteur, onFait, journal, conflits, abandons }) {
               onChange={e => setRetenus(retenus.map((r, j) => j === i ? { ...r, question: e.target.value } : r))} />
           </label>
           <div className="pl-5 text-[11px] space-y-0.5">
+            <Marque nouveau={d.nouveau} />
             <p className="text-gray-500">Lignes concernées, et où elles sont aujourd'hui :</p>
             <ul className="list-disc pl-4 text-gray-400">{d.lignes.map((l, k) => <li key={k}>{ouEst(l, c, carte)}</li>)}</ul>
             <Arrivee d={d} arrivee={(c.arrivees || [])[i]} c={c} carte={carte} />
@@ -365,6 +416,7 @@ function Validation({ vue, emetteur, onFait, journal, conflits, abandons }) {
             <span><span className="text-gray-500">{a.angle} · </span><span className="font-semibold">{a.nom}</span> — {a.parametre}</span>
           </label>
           <div className="pl-5 text-[11px] space-y-0.5 text-gray-400">
+            <Marque nouveau={a.nouveau} />
             <p>Informe : {a.lignes.map(k => `« ${nomDe(k, c, carte)} »`).join(', ')}</p>
             <p>Effet sur la prévision : {a.effet}</p>
             <p className="text-gray-500">Dernier point publié :</p>
@@ -400,7 +452,7 @@ function Validation({ vue, emetteur, onFait, journal, conflits, abandons }) {
         placeholder={`Pourquoi vous validez cette carte (au moins ${regles.motif_min} caractères)`} />
       <div className="flex items-center gap-3">
         <button className={`${BTN} bg-emerald-700 hover:bg-emerald-600`} disabled={envoi || c.carte.statut_lecture !== 'lue' || nonQualifiees > 0 || nonTranches > 0} onClick={envoyer}>
-          Valider la carte, {journal.length} correction(s), {nb} débat(s) et {axesGardes.filter(Boolean).length + axesMiens.length} axe(s)
+          Valider la carte, {journal.length} correction(s), {nb} débat(s) et {nbAxes} axe(s)
         </button>
         {nonQualifiees > 0 && <span className="text-xs text-amber-400">{nonQualifiees} correction(s) à qualifier (tableau des lignes)</span>}
         {nonTranches > 0 && <span className="text-xs text-amber-400">{nonTranches} conflit(s) à trancher (en tête de la carte)</span>}
@@ -420,11 +472,14 @@ function departDe(vue) {
   const journal = [], conflits = []
   if (!ve || !c) return { journal, conflits }
   const sorts = (c.retenue && c.retenue.sorts) || []
-  ;(ve.gestes || []).forEach((g, i) => {
+  // lot C quater : chaque correction avec les clés de la carte affichée (ses lignes retrouvées par le serveur)
+  const ici = (c.retenue && c.retenue.gestes) || []
+  ;(ve.gestes || []).forEach((g0, i) => {
+    const g = ici[i] ? { ...g0, geste: ici[i] } : g0
     const s = sorts[i] || {}
     const texte = `${g.geste.ligne[0]}${g.geste.noms.length ? ` → ${g.geste.noms.join(', ')}` : ''}${g.geste.vers ? ` (vers ${g.geste.vers[0] || 'premier niveau'})` : ''} — validation du ${ve.le}`
     if (s.sort === 'conflit') conflits.push({ rang: i + 1, genre: g.geste.genre, texte, motif: s.motif, qualification: g.qualification })
-    else if (s.sort !== 'deja_acquis') journal.push(geste(g.geste.genre, g.geste.ligne, { vers: g.geste.vers, noms: g.geste.noms, qualification: g.qualification, texte }))
+    else if (s.sort !== 'deja_acquis') journal.push(geste(g.geste.genre, g.geste.ligne, { vers: g.geste.vers, noms: g.geste.noms, qualification: g.qualification, texte: s.motif ? `${texte} — ${s.motif}` : texte }))
   })
   return { journal, conflits }
 }

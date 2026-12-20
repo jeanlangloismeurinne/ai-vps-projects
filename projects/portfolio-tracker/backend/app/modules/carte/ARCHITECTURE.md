@@ -126,7 +126,27 @@ validée le même jour)** :
   la carte sur laquelle vous l'avez demandé (son rang) est relevée UNE fois, même validée, sous la permission de vos
   recherches (hors pause, filtres faits) ; le pas se rouvre par sa dépense, votre validation est redemandée. Un
   courrier arrivé après la demande reste hors de la clé. L'écran dit le sort (`releves`). Garde : `check_courrier`
-  [L1-L6], `check_carte_persist` [B8]. Relevée seulement si l'appelant
+  [L1-L6], `check_carte_persist` [B8]. **Lot C ter (2026-12-20, contrat 2.6.0, référentiel 2.8.0, sans
+  migration)** : une carte relevée après votre validation part de cette validation (`contrat.retenus_de` →
+  `C.Retenus`, passé par `dossier` à `parcours.relever`). (1) Le découpage de chaque métier validé est reconduit
+  (`parcours.metier_valide` : mêmes segments publiés, sans segment le même nom ou un ancien nom, jamais un nom
+  voisin) avec ses sous-marchés et leurs pièces ; seuls les autres métiers vont au modèle à l'étape 3a, aucun appel
+  s'il n'en reste pas. (2) Débats et axes : le modèle reçoit ce que vous avez retenu (`consigne_retenus`) et ne
+  propose que des ajouts ; un même point d'arrivée de débat ou un même nom d'axe est retiré par le code ; chaque
+  proposition est marquée « document nouveau » ou « déjà lu » (`Carte.documents_lus` ; carte antérieure : le
+  courrier arrivé depuis). (3) L'écran montre vos axes et débats à reconduire (`rangement.reconduction`, cochés
+  d'avance, non reconductibles si leurs lignes ont disparu) ; votre validation suivante reconduit
+  (`{"reconduit": rang}`) ou abandonne (`abandons_axes`, `abandons_debats`) chacun, sinon elle est refusée.
+  Garde : `checks/check_carte_reconduction.py` [T1-T9], rougi par `negatif_carte_reconduction.sh`. **Lot C quater
+  (2026-12-20, contrat 2.7.0, sans migration ni changement de référentiel)** : une ligne garde son identité d'une relève
+  à l'autre — `Carte.retrouver` (détenteur unique) cherche le PRODUIT d'une clé de la carte validée absente de la
+  carte relevée (même nom, à défaut un autre nom ; libellés compatibles exigés si l'un est une ligne propre) : un
+  candidat → retrouvée, mentionnée ; plusieurs → ambiguë, nommée ; une ligne de métier ou de sous-marché n'est
+  jamais « retrouvée » (le découpage reconduit la tient). Sert à la reconduction (`lignes_retrouvees`, les
+  reconduits portent les nouvelles clés), au rejeu de vos corrections (`Carte.rejouer(…, depuis)`, `reancrer` ;
+  l'écran les reprend réancrées, `retenue.gestes`) et au classeur (`gestes_retenus`). Un métier reconduit garde le
+  nom validé, le nom relu devient un ancien nom. Garde : `checks/check_carte_identite.py` [Q1-Q7], rougi par
+  `negatif_carte_identite.sh`. Relevée seulement si l'appelant
   le permet (étude : filtres faits, hors pause, pas de la carte pas fait ou `relire_dossier_termine`) ; le
   **relecteur relit dans la même étape** ; la carte est rangée avec sa relecture et sa dépense, réussie ou non.
   Sans modèle : elle attend (rien de rangé) — sauf sans passage (aucun appel, carte vide rangée et dite). Après un

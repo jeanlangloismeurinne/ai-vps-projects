@@ -42,7 +42,8 @@ async def _entrees(carte_depot: Any, comptes: m4.Comptes | None, emetteur: str, 
             return C.VueClasseur(emetteur, attente="carte pas encore validée par vous")
         if validation.carte != rangee.empreinte:
             return C.VueClasseur(emetteur, attente="carte refaite depuis votre validation : à valider de nouveau")
-    gestes = tuple(g.geste for g in validation.gestes) if validation is not None else ()
+    # lot C quater de M6 : sur une carte relevée depuis la validation, leurs lignes retrouvées d'abord
+    gestes = await m6.gestes_retenus(carte_depot, emetteur, rangee.carte) if validation is not None else ()
     return rangee, gestes, coeur.cle_a_venir(rangee.carte, gestes, comptes, specialite=specialite)
 
 

@@ -63,13 +63,59 @@ def _section() -> Mapping[str, Any]:
     return {**r["dossier"], "debats_max": int(r["parcours"]["debats_max"])}
 
 
-def _debats(carte: C.Carte, debats: Sequence[Mapping[str, Any]], section: Mapping[str, Any]) -> tuple[C.DebatValide, ...]:
+def lignes_retrouvees(carte: C.Carte, lignes: Sequence[tuple[str, str]], depuis: C.Carte | None,
+                      presentes: set) -> tuple[tuple[tuple[str, str], ...], list[str], list[str]]:
+    """Lot C quater : les lignes d'un axe ou d'un débat retenu sur la carte relevée (`Carte.retrouver`) — rend les
+    clés (retrouvées ou telles quelles), les mentions « ligne retrouvée », et les motifs de celles qui manquent."""
+    cles, notes, manques = [], [], []
+    for k in lignes:
+        nouvelle, note = carte.retrouver(tuple(k), depuis, presentes)
+        if nouvelle is None:
+            manques.append(note)
+            cles.append(tuple(k))
+        else:
+            cles.append(nouvelle)
+            if note:
+                notes.append(note)
+    return tuple(cles), notes, manques
+
+
+def _reconduit(x: Mapping[str, Any], anciens: Sequence[Any], quoi: str, presentes: set, le: str,
+               carte: C.Carte | None = None, depuis: C.Carte | None = None) -> Any:
+    """Lot C ter : un axe ou un débat de la validation précédente, reconduit tel quel (`{"reconduit": i}`) — sa
+    pièce et la date où vous l'avez retenu suivent ; ses lignes doivent exister sur cette carte (lot C quater :
+    retrouvées, le même produit sous un autre libellé ; il porte alors les clés de cette carte)."""
+    from dataclasses import replace
+    if set(x) != {"reconduit"}:
+        raise C.ValidationRefusee(f"{quoi} reconduit : seulement son rang dans la validation précédente")
+    n = x["reconduit"]
+    if isinstance(n, bool) or not isinstance(n, int) or not 1 <= n <= len(anciens):
+        raise C.ValidationRefusee(f"{quoi} : reconduit n° {n!r}, la validation précédente en compte {len(anciens)}")
+    ancien = anciens[n - 1]
+    if carte is None:
+        cles, manques = ancien.lignes, [str(list(l)) for l in ancien.lignes if l not in presentes]
+    else:
+        cles, _, manques = lignes_retrouvees(carte, ancien.lignes, depuis, presentes)
+    if manques:
+        raise C.ValidationRefusee(f"{quoi} : reconduit n° {n}, ligne(s) absente(s) de la carte relevée "
+                                  f"({' ; '.join(manques)}) — réécrivez-le ou abandonnez-le")
+    return replace(ancien, lignes=cles, origine=C.DEBAT_RECONDUIT, retenu_le=ancien.retenu_le or le)
+
+
+def _debats(carte: C.Carte, debats: Sequence[Mapping[str, Any]], section: Mapping[str, Any],
+            precedente: C.Validation | None = None, le: str = "",
+            depuis: C.Carte | None = None) -> tuple[C.DebatValide, ...]:
     if not int(section["debats_min"]) <= len(debats) <= int(section["debats_max"]):
         raise C.ValidationRefusee(f"retenez entre {section['debats_min']} et {section['debats_max']} débats "
                                   f"({len(debats)} reçus)")
     cles = carte.cles()   # les lignes de la carte (métiers, sous-marchés, lignes propres) et son inventaire
     rendus = []
+    anciens = () if precedente is None else precedente.debats
     for i, d in enumerate(debats, start=1):
+        if isinstance(d, Mapping) and "reconduit" in d:
+            rendus.append(_reconduit(d, anciens, f"débat {i}", set(cles), precedente.le if precedente else le,
+                                     carte, depuis))
+            continue
         if not isinstance(d, Mapping) or set(d) - {"question", "lignes", "propose"}:
             raise C.ValidationRefusee(f"débat {i} mal formé : question, lignes et, s'il est proposé, son rang")
         question = str(d.get("question") or "").strip()
@@ -87,21 +133,28 @@ def _debats(carte: C.Carte, debats: Sequence[Mapping[str, Any]], section: Mappin
             raise C.ValidationRefusee(f"débat {i} : ligne(s) absente(s) de la carte {inconnues}")
         propose = d.get("propose")
         if propose is None:
-            rendus.append(C.DebatValide(question=question, lignes=lignes, origine=C.DEBAT_DU_GERANT))
+            rendus.append(C.DebatValide(question=question, lignes=lignes, origine=C.DEBAT_DU_GERANT, retenu_le=le))
             continue
         if isinstance(propose, bool) or not isinstance(propose, int) or not 1 <= propose <= len(carte.debats):
             raise C.ValidationRefusee(f"débat {i} : proposé n° {propose!r}, la carte en propose {len(carte.debats)}")
         rendus.append(C.DebatValide(question=question, lignes=lignes, origine=C.DEBAT_PROPOSE,
-                                    piece=carte.debats[propose - 1].piece))
+                                    piece=carte.debats[propose - 1].piece, arrivee=carte.debats[propose - 1].arrivee,
+                                    retenu_le=le))
     return tuple(rendus)
 
 
-def _axes(carte: C.Carte, axes: Sequence[Mapping[str, Any]]) -> tuple[C.AxeValide, ...]:
+def _axes(carte: C.Carte, axes: Sequence[Mapping[str, Any]], precedente: C.Validation | None = None,
+          le: str = "", depuis: C.Carte | None = None) -> tuple[C.AxeValide, ...]:
     """Les axes de suivi que vous retenez (contrat 2.1.0) : sans plafond, c'est vous qui limitez leur nombre. Chacun
     nomme ce qu'il suit, le paramètre, et au moins une LIGNE de la carte (pas un élément de l'inventaire)."""
     lignes_carte = {k for k, _ in carte.lignes()}
     rendus = []
+    anciens = () if precedente is None else precedente.axes
     for i, a in enumerate(axes, start=1):
+        if isinstance(a, Mapping) and "reconduit" in a:
+            rendus.append(_reconduit(a, anciens, f"axe {i}", lignes_carte, precedente.le if precedente else le,
+                                     carte, depuis))
+            continue
         if not isinstance(a, Mapping) or set(a) - {"nom", "parametre", "lignes", "angle", "effet", "propose"}:
             raise C.ValidationRefusee(f"axe {i} mal formé : nom, paramètre, lignes, angle, effet et, s'il est "
                                       "proposé, son rang")
@@ -122,12 +175,41 @@ def _axes(carte: C.Carte, axes: Sequence[Mapping[str, Any]]) -> tuple[C.AxeValid
         commun = dict(nom=nom, parametre=parametre, lignes=lignes, angle=str(a.get("angle") or "").strip(),
                       effet=str(a.get("effet") or "").strip())
         if propose is None:
-            rendus.append(C.AxeValide(origine=C.DEBAT_DU_GERANT, **commun))
+            rendus.append(C.AxeValide(origine=C.DEBAT_DU_GERANT, retenu_le=le, **commun))
             continue
         if isinstance(propose, bool) or not isinstance(propose, int) or not 1 <= propose <= len(carte.axes):
             raise C.ValidationRefusee(f"axe {i} : proposé n° {propose!r}, la carte en propose {len(carte.axes)}")
-        rendus.append(C.AxeValide(origine=C.DEBAT_PROPOSE, piece=carte.axes[propose - 1].piece, **commun))
+        rendus.append(C.AxeValide(origine=C.DEBAT_PROPOSE, piece=carte.axes[propose - 1].piece, retenu_le=le, **commun))
     return tuple(rendus)
+
+
+def _abandons_retenus(quoi: str, anciens: Sequence[Any], envoyes: Sequence[Any], abandons: Sequence[Any],
+                      relevee_depuis: bool) -> tuple[int, ...]:
+    """Lot C ter : sur une carte relevée depuis la validation précédente, chacun de ses axes (débats) est reconduit
+    ou abandonné par vous — jamais perdu en silence. Sur la même carte : vos abandons sont rangés, rien n'est exigé."""
+    try:
+        rangs = tuple(sorted({int(a) for a in abandons}))
+    except (TypeError, ValueError):
+        raise C.ValidationRefusee(f"{quoi} abandonnés : désignés par leur rang") from None
+    if any(isinstance(a, bool) or not 1 <= int(a) <= len(anciens) for a in abandons):
+        raise C.ValidationRefusee(f"{quoi} abandonnés {list(abandons)} : la validation précédente en compte "
+                                  f"{len(anciens)}")
+    liste = [x["reconduit"] for x in envoyes if isinstance(x, Mapping) and "reconduit" in x]
+    reconduits = set(liste)
+    if len(liste) != len(reconduits):
+        raise C.ValidationRefusee(f"{quoi} : un même reconduit envoyé deux fois {sorted(liste)}")
+    if reconduits & set(rangs):
+        raise C.ValidationRefusee(f"{quoi} n° {sorted(reconduits & set(rangs))} à la fois reconduit(s) et abandonné(s)")
+    if relevee_depuis:
+        oublies = [i for i in range(1, len(anciens) + 1) if i not in reconduits and i not in rangs]
+        if oublies:
+            raise C.ValidationRefusee(f"{quoi} de la validation précédente ni reconduits ni abandonnés : n° "
+                                      + ", ".join(f"{i} ({_nom(anciens[i - 1])})" for i in oublies))
+    return rangs
+
+
+def _nom(x: Any) -> str:
+    return getattr(x, "nom", None) or getattr(x, "question", "")
 
 
 def _cle(x: Any, quoi: str) -> tuple[str, str]:
@@ -169,7 +251,7 @@ def _gestes(carte: C.Carte, gestes: Sequence[Mapping[str, Any]]) -> tuple[C.Gest
 
 
 def _abandons(carte: C.Carte, precedente: C.Validation | None, gestes: tuple[C.GesteValide, ...],
-              abandons: Sequence[Any]) -> tuple[int, ...]:
+              abandons: Sequence[Any], depuis: C.Carte | None = None) -> tuple[int, ...]:
     """Chaque correction de la validation précédente est reprise (le même geste figure dans les vôtres), déjà
     acquise sur cette carte, ou abandonnée par vous — jamais perdue en silence (arbitrage du 2026-12-19)."""
     anciennes = () if precedente is None else precedente.gestes
@@ -180,10 +262,12 @@ def _abandons(carte: C.Carte, precedente: C.Validation | None, gestes: tuple[C.G
     if any(isinstance(a, bool) or not 1 <= int(a) <= len(anciennes) for a in abandons):
         raise C.ValidationRefusee(f"corrections abandonnées {list(abandons)} : la validation précédente en compte "
                                   f"{len(anciennes)}")
-    _, sorts = carte.rejouer([a.geste for a in anciennes])
+    _, sorts = carte.rejouer([a.geste for a in anciennes], depuis)
     reprises = {r.geste for r in gestes}
+    # lot C quater : une correction reprise l'est avec les clés de cette carte (ses lignes retrouvées)
     oubliees = [s for s, a in zip(sorts, anciennes)
-                if a.geste not in reprises and s.sort != C.DEJA_ACQUIS and s.rang not in rangs]
+                if a.geste not in reprises and carte.reancrer(a.geste, depuis)[0] not in reprises
+                and s.sort != C.DEJA_ACQUIS and s.rang not in rangs]
     if oubliees:
         raise C.ValidationRefusee("corrections de la validation précédente ni reprises ni abandonnées : " + " ; ".join(
             f"n° {s.rang} ({anciennes[s.rang - 1].geste.genre}" + (f" — {s.motif}" if s.motif else "") + ")"
@@ -193,7 +277,8 @@ def _abandons(carte: C.Carte, precedente: C.Validation | None, gestes: tuple[C.G
 
 async def valider(depot: Any, emetteur: str, *, carte: str, auteur: str, motif: str, le: str,
                   debats: Sequence[Mapping[str, Any]], axes: Sequence[Mapping[str, Any]] = (),
-                  gestes: Sequence[Mapping[str, Any]] = (), abandons: Sequence[Any] = ()) -> C.Validation:
+                  gestes: Sequence[Mapping[str, Any]] = (), abandons: Sequence[Any] = (),
+                  abandons_axes: Sequence[Any] = (), abandons_debats: Sequence[Any] = ()) -> C.Validation:
     section = _section()
     if not auteur.strip() or auteur.strip() == C.AUTEUR_SYSTEME:
         raise C.ValidationRefusee("une validation porte le nom de celui qui la fait (jamais celui du système)")
@@ -210,10 +295,17 @@ async def valider(depot: Any, emetteur: str, *, carte: str, auteur: str, motif: 
                                   f"{en_vigueur.carte.raison})")
     corrections = _gestes(en_vigueur.carte, gestes)
     precedente = await validation_en_vigueur(depot, emetteur)
+    relevee_depuis = precedente is not None and precedente.carte != carte
+    depuis = await carte_validee(depot, emetteur, precedente)
+    vd = _debats(en_vigueur.carte, debats, section, precedente, le, depuis)
+    va = _axes(en_vigueur.carte, axes, precedente, le, depuis)
     v = C.Validation(emetteur=emetteur, auteur=auteur.strip(), motif=motif.strip(), le=le, carte=carte,
-                     debats=_debats(en_vigueur.carte, debats, section), axes=_axes(en_vigueur.carte, axes),
-                     gestes=corrections,
-                     abandons=_abandons(en_vigueur.carte, precedente, corrections, abandons))
+                     debats=vd, axes=va, gestes=corrections,
+                     abandons=_abandons(en_vigueur.carte, precedente, corrections, abandons, depuis),
+                     abandons_axes=_abandons_retenus("axes", () if precedente is None else precedente.axes, axes,
+                                                     abandons_axes, relevee_depuis),
+                     abandons_debats=_abandons_retenus("débats", () if precedente is None else precedente.debats,
+                                                       debats, abandons_debats, relevee_depuis))
     await depot.ajouter_validation(S.vers_dict(v))
     return v
 
@@ -402,14 +494,69 @@ def mesure(carte: C.Carte, v: C.Validation) -> dict[str, Any]:
             "part_methode": round(len(touchees) / lignes, 4) if lignes else None}
 
 
-def retenue(carte: C.Carte, v: C.Validation | None) -> dict[str, Any]:
+async def carte_validee(depot: Any, emetteur: str, v: C.Validation | None) -> C.Carte | None:
+    """La carte sur laquelle la validation `v` a été faite (lot C quater : ses lignes se retrouvent sur une carte
+    relevée depuis). None sans validation ou si elle n'est plus rangée."""
+    if v is None:
+        return None
+    r = next((x for x in await rangees(depot, emetteur) if x.empreinte == v.carte), None)
+    return None if r is None else r.carte
+
+
+def retenue(carte: C.Carte, v: C.Validation | None, depuis: C.Carte | None = None) -> dict[str, Any]:
     """La carte retenue (lot 5a) : la carte relevée + les corrections de la validation en vigueur, rejouées une à
     une. Sur la carte qu'elle a validée, tout s'applique ; sur une carte relevée depuis, chaque correction dit son
     sort, et un conflit attend votre arbitrage (repris ou abandonné à la prochaine validation)."""
     gestes = () if v is None else tuple(g.geste for g in v.gestes)
-    rangs, sorts = carte.rejouer(gestes)
+    rangs, sorts = carte.rejouer(gestes, depuis)
+    # lot C quater : chaque correction avec les clés de cette carte (ses lignes retrouvées) — ce que l'écran reprend
     return {"arbre": [S.vers_dict(x) for x in rangs], "sorts": [S.vers_dict(x) for x in sorts],
+            "gestes": [S.vers_dict(carte.reancrer(g, depuis)[0] if depuis is not None else g) for g in gestes],
             "conflits": sum(s.sort == C.CONFLIT for s in sorts)}
+
+
+def reconduction(c: C.CarteRangee, v: C.Validation | None, depuis: C.Carte | None = None) -> dict[str, Any] | None:
+    """Lot C ter : sur une carte relevée depuis votre validation, chacun de ses axes et débats, montré à reconduire —
+    coché d'avance si ses lignes existent sur cette carte, sinon décoché, motif nommé. Rien sur la carte validée.
+    Lot C quater : une ligne retrouvée (le même produit sous un autre libellé, `Carte.retrouver`) compte, mentionnée
+    « ligne retrouvée : ancienne → nouvelle » ; `lignes` dit les clés de cette carte."""
+    if v is None or v.carte == c.empreinte:
+        return None
+    lignes = {k for k, _ in c.carte.lignes()}
+    cles = set(c.carte.cles())
+
+    def un(rang: int, x: Any, presentes: set) -> dict[str, Any]:
+        cles_ici, notes, manques = lignes_retrouvees(c.carte, x.lignes, depuis, presentes)
+        return {"rang": rang, **S.vers_dict(x), "lignes": [list(k) for k in cles_ici],
+                "retenu_le": x.retenu_le or v.le, "reconductible": not manques, "retrouvees": notes,
+                "motif": "" if not manques else "ligne(s) absente(s) de la carte relevée : " + " ; ".join(manques)}
+    return {"le": v.le, "axes": [un(i, a, lignes) for i, a in enumerate(v.axes, 1)],
+            "debats": [un(i, d, cles) for i, d in enumerate(v.debats, 1)]}
+
+
+async def retenus_de(depot: Any, emetteur: str, *, recueil_depot: Any = None) -> C.Retenus | None:
+    """Voir `contrat.retenus_de`. Une validation antérieure au contrat 2.6.0 ne gardait ni le point d'arrivée de ses
+    débats ni les documents lus de sa carte : l'un se reprend du débat de la carte validée qui porte la même pièce,
+    l'autre se remplace par les documents arrivés par le courrier depuis elle (`documents_non_lus`)."""
+    from dataclasses import replace
+    v = await validation_en_vigueur(depot, emetteur)
+    if v is None:
+        return None
+    validee = next((r for r in await rangees(depot, emetteur) if r.empreinte == v.carte), None)
+    debats = []
+    for d in v.debats:
+        if not d.arrivee and d.piece is not None and validee is not None:
+            meme = next((x for x in validee.carte.debats if x.piece == d.piece), None)
+            if meme is not None:
+                d = replace(d, arrivee=meme.arrivee)
+        debats.append(d)
+    lus = None if validee is None or not validee.carte.documents_lus else frozenset(validee.carte.documents_lus)
+    nouveaux = frozenset()
+    if lus is None and validee is not None:
+        from .dossier import documents_non_lus    # tous, vos demandes de relevé comprises
+        nouveaux = frozenset(m["empreinte"] for m in await documents_non_lus(recueil_depot, emetteur, validee.le))
+    return C.Retenus(le=v.le, axes=v.axes, debats=tuple(debats), documents_lus=lus, documents_nouveaux=nouveaux,
+                     metiers=() if validee is None else tuple(validee.carte.metiers))
 
 
 async def _non_lus(depot: Any, recueil_depot: Any, emetteur: str, depuis: str) -> list[dict[str, str]]:
@@ -458,6 +605,7 @@ async def vue_ecran(depot: Any, emetteur: str, *, connaissance: Any = None,
         raise ValueError("l'écran de la carte reçoit la connaissance ET son dépôt, ou aucun des deux")
     c = await derniere(depot, emetteur)
     v = await validation_en_vigueur(depot, emetteur)
+    depuis = await carte_validee(depot, emetteur, v)
     pieces = None
     if connaissance is not None:
         from . import ecran
@@ -490,7 +638,9 @@ async def vue_ecran(depot: Any, emetteur: str, *, connaissance: Any = None,
                                          "arrivees": [_arrivee(c.carte, d) for d in c.carte.debats],
                                          "cles_metiers": [list(m.cle()) for m in c.carte.metiers],
                                          # lot 5a : la carte retenue (vos corrections rejouées) et leur mesure
-                                         "retenue": retenue(c.carte, v),
+                                         "retenue": retenue(c.carte, v, depuis),
+                                         # lot C ter : vos axes et débats de la validation précédente, à reconduire
+                                         "reconduction": reconduction(c, v, depuis),
                                          "mesure": None if v is None or v.carte != c.empreinte
                                          else mesure(c.carte, v),
                                          # les éléments non classés (le bac) : leur clé

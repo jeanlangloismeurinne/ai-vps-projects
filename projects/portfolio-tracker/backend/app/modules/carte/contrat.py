@@ -37,9 +37,11 @@ from typing import Any, Mapping, Protocol, Sequence
 from app.modules.chef_de_dossier.contrat import Depense
 from app.modules.comptes import contrat as m4
 
-VERSION_CONTRAT = "2.5.0"   # 2.3.0 (lot 5b-1) : le chat de la relecture, sa dépense rangée ; 2.4.0 (lot 5b-2) :
+VERSION_CONTRAT = "2.7.0"   # 2.7.0 (lot C quater) : `Carte.retrouver` — une ligne garde son identité d'une relève à l'autre ; 2.3.0 (lot 5b-1) : le chat de la relecture, sa dépense rangée ; 2.4.0 (lot 5b-2) :
 #                              « il manque X » — la recherche ciblée que vous demandez, relevé de nouveau à l'arrivée ;
-#                              2.5.0 (M4 rouvert, lot C bis) : « relever la carte avec ces documents » du courrier
+#                              2.5.0 (M4 rouvert, lot C bis) : « relever la carte avec ces documents » du courrier ;
+#                              2.6.0 (lot C ter) : une relève part de la carte validée — vos axes et débats reconduits,
+#                              la lecture ne propose que des ajouts, marqués « document nouveau » ou « déjà lu »
 NOM_DU_MODULE = "carte"
 
 # Le statut d'un élément (fermé ; arbitrage du 2026-12-12, question 1 → a).
@@ -248,6 +250,9 @@ class Debat:
     lignes: tuple[tuple[str, str], ...]
     piece: Piece
     arrivee: tuple[Geste, ...] = ()
+    # Contrat 2.6.0 (lot C ter) : sur une carte relevée après votre validation, sa pièce vient-elle d'un document que
+    # la carte validée n'avait pas lu ? (marque posée par le code ; None : aucune validation, sans objet)
+    nouveau: bool | None = None
 
 
 @dataclass(frozen=True)
@@ -263,6 +268,7 @@ class AxeDeSuivi:
     lignes: tuple[tuple[str, str], ...]
     effet: str
     piece: Piece
+    nouveau: bool | None = None     # contrat 2.6.0 (lot C ter) : comme `Debat.nouveau`
 
 
 @dataclass(frozen=True)
@@ -290,6 +296,9 @@ class Carte:
     ecarts: tuple[str, ...] = ()
     journal: tuple[str, ...] = ()
     axes: tuple[AxeDeSuivi, ...] = ()
+    # Contrat 2.6.0 (lot C ter) : les documents (empreintes) que la lecture avait sous les yeux — ce qui dira, sur la
+    # carte relevée après votre validation, si une proposition vient d'un document nouveau.
+    documents_lus: tuple[str, ...] = ()
     version_contrat: str = VERSION_CONTRAT
 
     def non_classes(self) -> tuple[Element, ...]:
@@ -340,17 +349,67 @@ class Carte:
                                   "décrivez le changement que le débat propose")
         return rangs
 
-    def rejouer(self, gestes: Sequence[Geste]) -> tuple[tuple[Rangee, ...], tuple["Sort", ...]]:
+    def retrouver(self, cle: tuple[str, str], depuis: "Carte | None",
+                  parmi: frozenset[tuple[str, str]] | set[tuple[str, str]] | None = None
+                  ) -> tuple[tuple[str, str] | None, str]:
+        """Lot C quater : une clé d'une carte précédente (`depuis`) sur cette carte — telle quelle si elle y est ; sinon,
+        si c'est un PRODUIT de l'inventaire de `depuis` (les lignes de métier et de sous-marché sont tenues par le
+        découpage reconduit, lot C ter), le même produit : d'abord le même nom, à défaut un de ses autres noms. Si
+        l'un ou l'autre est une ligne propre, les libellés de marché doivent être compatibles (les mots de l'un dans
+        l'autre) ; sinon le libellé n'est qu'une description. Un seul candidat : retrouvée ; plusieurs : ambiguë,
+        jamais choisie ; aucun : absente. `parmi` : les clés admises (défaut : `cles()`). Rend (clé ou None, motif)."""
+        from . import coeur
+        admises = self.cles() if parmi is None else parmi
+        if cle in admises:
+            return cle, ""
+        ancien = None if depuis is None else next((e for e in depuis.elements if e.cle() == cle), None)
+        if ancien is None:
+            return None, f"ligne {list(cle)} absente de la carte relevée"
+
+        def noms(e: Element) -> set[str]:
+            return {coeur.forme(e.nom)} | {coeur.forme(a) for a in e.autres_noms}
+        candidats = [e for e in self.elements if coeur.forme(e.nom) == cle[0]] or \
+            [e for e in self.elements if noms(e) & noms(ancien)]
+        trouves = sorted({e.cle() for e in candidats if e.cle() in admises and (
+            (ancien.traitement != LIGNE_PROPRE and e.traitement != LIGNE_PROPRE) or _compatibles(cle[1], e.cle()[1]))})
+        if len(trouves) == 1:
+            return trouves[0], f"ligne retrouvée : {list(cle)} → {list(trouves[0])}"
+        if trouves:
+            return None, f"ligne {list(cle)} ambiguë sur la carte relevée : {[list(k) for k in trouves]}"
+        return None, f"ligne {list(cle)} absente de la carte relevée"
+
+    def reancrer(self, g: Geste, depuis: "Carte | None") -> tuple[Geste, str]:
+        """Lot C quater : un geste d'une validation précédente, ses clés (ligne, arrivée) retrouvées sur cette carte ;
+        une clé non retrouvée reste telle quelle (le geste tombera en conflit, le motif dit pourquoi)."""
+        from dataclasses import replace
+        notes, champs = [], {}
+        for nom in ("ligne", "vers"):
+            k = getattr(g, nom)
+            if not k:
+                continue
+            nouvelle, note = self.retrouver(k, depuis, frozenset(self.cles()) | {r.cle for r in self.arbre()})
+            if note:
+                notes.append(note)
+            if nouvelle is not None and nouvelle != k:
+                champs[nom] = nouvelle
+        return (replace(g, **champs) if champs else g), " ; ".join(notes)
+
+    def rejouer(self, gestes: Sequence[Geste], depuis: "Carte | None" = None
+                ) -> tuple[tuple[Rangee, ...], tuple["Sort", ...]]:
         """Rejoue des gestes (ceux d'une validation) sur cette carte, un par un (lot 5a) : chacun est appliqué, déjà
         acquis (il ne changerait rien : la carte le fait déjà) ou en conflit (il ne s'applique plus, motif nommé) —
-        un conflit n'arrête pas les suivants. Pure. Rend le tableau obtenu et le sort de chaque geste."""
+        un conflit n'arrête pas les suivants. Pure. Rend le tableau obtenu et le sort de chaque geste. `depuis` (lot
+        C quater) : la carte où les gestes ont été faits — leurs lignes y sont retrouvées d'abord (`reancrer`)."""
         rangs = self.arbre()
         sorts = []
         for n, g in enumerate(gestes, 1):
+            note = ""
+            if depuis is not None and depuis is not self:
+                g, note = self.reancrer(g, depuis)
             try:
                 apres = appliquer(self, rangs, g, f"correction {n} ({g.genre})")
             except GesteImpossible as exc:
-                sorts.append(Sort(n, CONFLIT, str(exc)))
+                sorts.append(Sort(n, CONFLIT, str(exc) + (f" — {note}" if note else "")))
                 continue
             if g.genre == RATTACHER:
                 fait = not any(e.cle() == g.ligne and e.traitement not in TRAITEMENTS for e in self.elements)
@@ -362,6 +421,8 @@ class Carte:
                 sorts.append(Sort(n, DEJA_ACQUIS, "la carte fait déjà ce que ce geste faisait"))
             else:
                 sorts.append(Sort(n, APPLIQUE))
+            if note:
+                sorts[-1] = Sort(n, sorts[-1].sort, " ; ".join(x for x in (sorts[-1].motif, note) if x))
             rangs = apres
         return rangs, tuple(sorts)
 
@@ -380,6 +441,13 @@ class Sort:
     rang: int
     sort: str
     motif: str = ""
+
+
+def _compatibles(a: str, b: str) -> bool:
+    """Deux libellés de marché d'un même produit (lot C quater) : l'un vide, ou les mots de l'un dans l'autre."""
+    import re as _re
+    ma, mb = set(_re.findall(r"[a-z0-9]+", a)), set(_re.findall(r"[a-z0-9]+", b))
+    return not ma or not mb or ma <= mb or mb <= ma
 
 
 def _forme_du_tableau(t: Sequence[Rangee]) -> list[tuple[str, int, str]]:
@@ -518,7 +586,7 @@ def segments_publies(comptes: m4.Comptes | None) -> tuple[EntreeDeListe, ...]:
 
 async def relever(connaissance: Any, *, emetteur: str, comptes: m4.Comptes | None, modele: Modele, le: str,
                   referentiel_: Mapping[str, Any] | None = None, fiche: Any = None,
-                  documents_demandes: frozenset[str] | None = None) -> Carte:
+                  documents_demandes: frozenset[str] | None = None, retenus: "Retenus | None" = None) -> Carte:
     """Relève la carte d'un émetteur par le parcours v6 (contrat 2.0.0, `parcours.py`) : métiers, métier manquant
     d'après les pages produits (candidat), découpage de chaque métier, inventaire en deux lectures, classement en
     champs fixes groupé par le code, stade relevé par le code, décisions prises par la structure, débats, puis le
@@ -527,10 +595,21 @@ async def relever(connaissance: Any, *, emetteur: str, comptes: m4.Comptes | Non
     Montré au modèle (contrat 1.5.0) : les documents que la carte a demandés, EN ENTIER, puis les passages trouvés
     par expressions ; `fiche` (M1) : un document dont la source n'est pas admise n'est montré nulle part (sans
     fiche, rien n'est écarté et la carte le signale). `documents_demandes` (lot 4) : seuls ces documents (les
-    réponses aux demandes en cours de la carte, `documents_des_demandes`) sont montrés en entier."""
+    réponses aux demandes en cours de la carte, `documents_des_demandes`) sont montrés en entier. `retenus` (contrat
+    2.6.0, lot C ter) : ce que vous avez retenu à la validation en vigueur (`retenus_de`) — montré aux étapes des
+    débats et des axes, qui ne proposent que des ajouts ; une proposition qui répète un retenu est retirée, nommée ;
+    chacune est marquée « document nouveau » ou « déjà lu »."""
     from . import parcours
     return await parcours.relever(connaissance, emetteur=emetteur, comptes=comptes, modele=modele, le=le,
-                                ref=referentiel_, fiche=fiche, documents_demandes=documents_demandes)
+                                ref=referentiel_, fiche=fiche, documents_demandes=documents_demandes,
+                                retenus=retenus)
+
+
+async def retenus_de(depot: "Depot", emetteur: str, *, recueil_depot: Any = None) -> "Retenus | None":
+    """Lot C ter : ce que vous avez retenu à la validation en vigueur, pour la lecture d'une carte relevée depuis
+    (None : aucune validation)."""
+    from . import rangement
+    return await rangement.retenus_de(depot, emetteur, recueil_depot=recueil_depot)
 
 
 async def documents_des_demandes(recueil_depot: Any, emetteur: str, demandes: Sequence[DemandeDeLaCarte]
@@ -638,7 +717,8 @@ def comparer(a: Carte, b: Carte) -> Comparaison:
 AUTEUR_SYSTEME = "systeme"
 DEBAT_PROPOSE = "propose"          # proposé par le classement, avec sa pièce
 DEBAT_DU_GERANT = "gerant"         # écrit par vous à la validation (sans pièce : c'est votre question)
-ORIGINES_DEBAT = (DEBAT_PROPOSE, DEBAT_DU_GERANT)
+DEBAT_RECONDUIT = "reconduit"      # lot C ter : retenu à une validation précédente, reconduit tel quel (sa pièce suit)
+ORIGINES_DEBAT = (DEBAT_PROPOSE, DEBAT_DU_GERANT, DEBAT_RECONDUIT)
 
 
 class ValidationRefusee(ValueError):
@@ -696,6 +776,11 @@ class DebatValide:
     lignes: tuple[tuple[str, str], ...]
     origine: str
     piece: Piece | None = None
+    # Contrat 2.6.0 (lot C ter) : son point d'arrivée (proposé : celui de la carte ; reconduit : repris) — ce qui
+    # reconnaît, sur une carte relevée, une proposition qui le répète ; `retenu_le` : la date où vous l'avez
+    # retenu la première fois (reconduit : celle d'origine).
+    arrivee: tuple[Geste, ...] = ()
+    retenu_le: str = ""
 
 
 @dataclass(frozen=True)
@@ -709,6 +794,7 @@ class AxeValide:
     angle: str = ""
     effet: str = ""
     piece: Piece | None = None
+    retenu_le: str = ""     # contrat 2.6.0 (lot C ter) : comme `DebatValide.retenu_le`
 
 
 @dataclass(frozen=True)
@@ -734,6 +820,32 @@ class Validation:
     # précédente est reprise, déjà acquise, ou abandonnée par vous (jamais perdue en silence).
     gestes: tuple[GesteValide, ...] = ()
     abandons: tuple[int, ...] = ()
+    # Contrat 2.6.0 (lot C ter) : sur une carte relevée depuis la validation précédente, chacun de ses axes et débats
+    # est reconduit (origine `reconduit`) ou abandonné par vous (son rang, à partir de 1) — jamais perdu en silence.
+    abandons_axes: tuple[int, ...] = ()
+    abandons_debats: tuple[int, ...] = ()
+
+
+@dataclass(frozen=True)
+class Retenus:
+    """Lot C ter : ce que vous avez retenu à la validation en vigueur, montré à la lecture d'une carte relevée depuis
+    (« déjà retenus par le gérant : ne pas les reproposer »). `documents_lus` : ceux de la carte validée (None : carte
+    antérieure au contrat 2.6.0, qui ne les gardait pas) ; `documents_nouveaux` : à défaut, ceux arrivés par le
+    courrier depuis elle — ce qui marque une proposition « document nouveau » ou « déjà lu ». `metiers` : ceux de
+    la carte validée ; un métier relevé qui recouvre les mêmes segments publiés (sans segment : le même nom) garde leur
+    découpage et leurs sous-marchés, sans le redemander au modèle — la société n'a pas changé sa présentation."""
+    le: str
+    axes: tuple[AxeValide, ...]
+    debats: tuple[DebatValide, ...]
+    documents_lus: frozenset[str] | None = None
+    documents_nouveaux: frozenset[str] = frozenset()
+    metiers: tuple["Metier", ...] = ()    # ceux de la carte validée : leur découpage est reconduit (option A)
+
+    def nouveau(self, piece: Piece | None) -> bool:
+        doc = "" if piece is None else str(piece.origines.get("document") or "")
+        if self.documents_lus is not None:
+            return bool(doc) and doc not in self.documents_lus
+        return doc in self.documents_nouveaux
 
 
 @dataclass(frozen=True)
@@ -931,7 +1043,8 @@ async def carte_en_vigueur(depot: Depot, emetteur: str) -> CarteRangee | None:
 
 async def valider(depot: Depot, emetteur: str, *, carte: str, auteur: str, motif: str, le: str,
                   debats: Sequence[Mapping[str, Any]], axes: Sequence[Mapping[str, Any]] = (),
-                  gestes: Sequence[Mapping[str, Any]] = (), abandons: Sequence[Any] = ()) -> Validation:
+                  gestes: Sequence[Mapping[str, Any]] = (), abandons: Sequence[Any] = (),
+                  abandons_axes: Sequence[Any] = (), abandons_debats: Sequence[Any] = ()) -> Validation:
     """Votre validation de la carte `carte` (son empreinte, celle que vous avez vue) et des débats retenus.
     `debats` : chacun `{"question", "lignes": [[nom, marche], …]}` et, pour un débat proposé, `"propose": i`
     (son rang dans les débats de la carte : sa pièce suit). `axes` (contrat 2.1.0) : les axes de suivi retenus,
@@ -940,10 +1053,15 @@ async def valider(depot: Depot, emetteur: str, *, carte: str, auteur: str, motif
     [clé], "vers": [clé] | None, "noms": [...], "qualification"}` — rejouées sur la carte avant d'être rangées.
     `abandons` : les rangs des corrections de la validation précédente que vous abandonnez (toute correction
     précédente est reprise, déjà acquise ou abandonnée).
+    Contrat 2.6.0 (lot C ter) : un axe ou un débat de la validation précédente se reconduit par `{"reconduit": i}`
+    (son rang dans la validation précédente, à partir de 1 : repris tel quel, sa pièce et sa date suivent ; ses
+    lignes doivent exister sur cette carte) ; sur une carte relevée depuis la validation précédente, chacun de ses
+    axes et débats est reconduit ou abandonné (`abandons_axes`, `abandons_debats` : leurs rangs).
     Refusée si la carte n'est plus celle en vigueur."""
     from . import rangement
     return await rangement.valider(depot, emetteur, carte=carte, auteur=auteur, motif=motif, le=le, debats=debats,
-                                   axes=axes, gestes=gestes, abandons=abandons)
+                                   axes=axes, gestes=gestes, abandons=abandons, abandons_axes=abandons_axes,
+                                   abandons_debats=abandons_debats)
 
 
 async def apercu(depot: Depot, emetteur: str, *, carte: str, gestes: Sequence[Mapping[str, Any]]) -> dict[str, Any]:
@@ -1000,6 +1118,18 @@ async def validation_en_vigueur(depot: Depot, emetteur: str) -> Validation | Non
     return await rangement.validation_en_vigueur(depot, emetteur)
 
 
+async def gestes_retenus(depot: Depot, emetteur: str, carte: Carte) -> tuple[Geste, ...]:
+    """Lot C quater : les corrections de la validation en vigueur, prêtes à rejouer sur `carte` — leurs lignes
+    retrouvées depuis la carte validée (`Carte.reancrer`) ; sur la carte validée elle-même, telles quelles."""
+    from . import rangement
+    v = await rangement.validation_en_vigueur(depot, emetteur)
+    if v is None:
+        return ()
+    depuis = await rangement.carte_validee(depot, emetteur, v)
+    return tuple(carte.reancrer(g.geste, depuis)[0] if depuis is not None and depuis != carte else g.geste
+                 for g in v.gestes)
+
+
 async def vue_ecran(depot: Depot, emetteur: str, *, connaissance: Any = None,
                     connaissance_depot: Any = None, vue_recueil: Any = None,
                     recueil_depot: Any = None) -> dict[str, Any]:
@@ -1031,4 +1161,5 @@ __all__ = [
     "Geste", "Rangee", "GesteImpossible", "GESTES", "RETIRER", "RATTACHER", "QUALIFICATIONS", "PROPRE_AU_DOSSIER",
     "CAUSE_DE_METHODE", "GESTES_DES_DEBATS", "apercu", "demander_au_chat", "QuestionRefusee",
     "demander_une_recherche", "RechercheRefusee", "demander_releve_courrier", "ReleveRefuse", "GesteValide", "Sort", "SORTS", "APPLIQUE", "DEJA_ACQUIS", "CONFLIT", "appliquer",
+    "DEBAT_RECONDUIT", "Retenus", "retenus_de", "AxeValide", "AxeDeSuivi", "gestes_retenus",
 ]

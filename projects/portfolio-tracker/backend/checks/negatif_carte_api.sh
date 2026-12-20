@@ -13,7 +13,7 @@ CC="app/modules/carte/coeur.py"
 
 mutations=(
 # [A1] sans connaissance, l'écran n'a plus de pièces : la route ne les demande plus.
-"$API¦    return await CARTE.vue_ecran(monde.cartes, emetteur, connaissance=c, connaissance_depot=monde.connaissance)¦    return await CARTE.vue_ecran(monde.cartes, emetteur)¦[A1] une société sans carte se lit"
+"$API¦    return await CARTE.vue_ecran(monde.cartes, emetteur, connaissance=c, connaissance_depot=monde.connaissance,¦    return await CARTE.vue_ecran(monde.cartes, emetteur, connaissance=None, connaissance_depot=None,¦[A1] une société sans carte se lit"
 # [A1] les bornes de la validation écrites en dur.
 "$RG¦        \"regles_validation\": {**{k: int(section[k]) for k in (\"motif_min\",¦        \"regles_validation\": {**{k: 99 for k in (\"motif_min\",¦[A1] l'écran reçoit les bornes de la validation"
 # [A2] les clés des éléments servies sous une autre forme que celle de la carte.
@@ -55,7 +55,7 @@ mutations=(
 # [A4] lot 5a : l'aperçu ne rejoue pas vos corrections, ou ne refuse pas une carte refaite ; la validation les perd.
 "$API¦            return await CARTE.apercu(T.monde_en_base(conn).cartes, emetteur, carte=corps.carte, gestes=corps.gestes)¦            return {\"arbre\": [], \"sorts\": []}¦[A4] l'aperçu de vos corrections"
 "$API¦            raise HTTPException(409, detail=str(e)) from None   # aperçu : la carte refaite depuis¦            return {}¦[A4] l'aperçu de vos corrections"
-"$API¦                                  axes=corps.axes, gestes=corps.gestes, abandons=corps.abandons)¦                                  axes=corps.axes)¦[A4] la validation est signée"
+"$API¦                                  axes=corps.axes, gestes=corps.gestes, abandons=corps.abandons,¦                                  axes=corps.axes,¦[A4] la validation est signée"
 # [A4] la validation signée d'un autre que l'utilisateur.
 "$API¦auteur=T.UTILISATEUR, motif=corps.motif,¦auteur=\"gerant\", motif=corps.motif,¦[A4] la validation est signée de l'utilisateur"
 # [A4] la validation datée d'autre chose que du jour du serveur.

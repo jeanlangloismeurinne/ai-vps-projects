@@ -282,8 +282,10 @@ async def etablir_au_dossier(depot: Any, *, comptes: Any, connaissance: Any, eme
             # Seules les réponses aux demandes EN COURS sont montrées en entier (sans dépôt de la collecte : toutes).
             montrer = (None if recueil_depot is None
                        else await documents_des_demandes(recueil_depot, emetteur, demandes))
+            # Lot C ter : une relève part de la carte validée — ce que vous avez retenu est montré à la lecture.
             carte = await C.relever(connaissance, emetteur=emetteur, comptes=comptes, modele=lecteur, le=le,
-                                    fiche=fiche, documents_demandes=montrer)
+                                    fiche=fiche, documents_demandes=montrer,
+                                    retenus=await C.retenus_de(depot, emetteur, recueil_depot=recueil_depot))
             if isinstance(lecteur, _SansModele) and lecteur.appele:
                 attente, sans_modele = "carte : aucun modèle donné à ce passage", True
             else:

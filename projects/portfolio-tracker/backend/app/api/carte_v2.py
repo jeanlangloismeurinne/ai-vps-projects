@@ -49,6 +49,8 @@ class CorpsValidation(BaseModel):
     axes: list[dict[str, Any]] = []
     gestes: list[dict[str, Any]] = []      # lot 5a : vos corrections au tableau, qualifiées
     abandons: list[int] = []               # lot 5a : corrections précédentes abandonnées (leur rang)
+    abandons_axes: list[int] = []          # lot C ter : axes de la validation précédente abandonnés (leur rang)
+    abandons_debats: list[int] = []        # lot C ter : débats de la validation précédente abandonnés (leur rang)
 
 
 async def _vue(monde: Any, emetteur: str) -> dict:
@@ -88,7 +90,8 @@ async def valider(emetteur: str, corps: CorpsValidation) -> dict:
         try:
             await T.valider_carte(monde, emetteur, carte=corps.carte, auteur=T.UTILISATEUR, motif=corps.motif,
                                   le=date.today().isoformat(), debats=corps.debats,
-                                  axes=corps.axes, gestes=corps.gestes, abandons=corps.abandons)
+                                  axes=corps.axes, gestes=corps.gestes, abandons=corps.abandons,
+                                  abandons_axes=corps.abandons_axes, abandons_debats=corps.abandons_debats)
         except T.GesteRefuse as e:
             raise HTTPException(status_code=409, detail=str(e))
         except CD.EcritureConcurrente:

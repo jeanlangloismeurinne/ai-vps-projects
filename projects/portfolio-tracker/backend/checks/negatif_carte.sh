@@ -161,7 +161,7 @@ mutations=(
 # [A] point d'arrivée d'un débat (contrat 2.1.0)
 "$P¦        provisoire.arrivee(tuple(out))     # s'applique-t-il ? sinon le motif nommé part au tour de correction¦        pass¦[A] un débat dont le point d'arrivée ne s'applique pas"
 "$P¦            raise C.GesteImpossible(\"point d'arrivée absent : au moins un geste\")¦            brut = []¦[A] un débat sans point d'arrivée"
-"$P¦                              arrivee=gestes(d)))¦                              ))¦[A] le débat porte son point d'arrivée"
+"$P¦        arrivee = gestes(d)¦        arrivee = ()¦[A] le débat porte son point d'arrivée"
 "$K¦        rangs[p] = Rangee(cible.cle, f\"{cible.nom} (avec {r.nom})\", cible.niveau)¦        pass¦[A] fondre"
 "$K¦        rangs[i:j] = neuves[:1] + rangs[i + 1:j] + neuves[1:]   # les sous-lignes suivent la première¦        rangs[i:j] = neuves + rangs[i + 1:j]¦[A] scinder"
 "$K¦        if any(r.cle == g.ligne for r in rangs):¦        if False:¦[A] geste impossible refusé et nommé : créer une ligne qui en est déjà une"
@@ -194,7 +194,7 @@ mutations=(
 "$K¦        if any(x.niveau >= niveaux_max for x in bloc):¦        if False:¦[R] le tableau a au plus trois niveaux"
 "$K¦        if rangs[p].niveau != 0:¦        if False:¦[R] rattacher : les lignes ne changent pas"
 "$K¦                fait = not any(e.cle() == g.ligne and e.traitement not in TRAITEMENTS for e in self.elements)¦                fait = False¦[R] rattacher : les lignes ne changent pas"
-"$K¦                sorts.append(Sort(n, CONFLIT, str(exc)))¦                return rangs, tuple(sorts + [Sort(n, CONFLIT, str(exc))])¦[R] rejeu : chaque correction dit son sort"
+"$K¦                sorts.append(Sort(n, CONFLIT, str(exc) + (f\" — {note}\" if note else \"\")))¦                return rangs, tuple(sorts + [Sort(n, CONFLIT, str(exc))])¦[R] rejeu : chaque correction dit son sort"
 "$K¦            elif _forme_du_tableau(apres) == _forme_du_tableau(rangs):¦            elif False:¦[R] rejeu : chaque correction dit son sort"
 )
 HOTE_SI_SANS_CONTENEUR=0

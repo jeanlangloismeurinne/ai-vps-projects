@@ -710,8 +710,8 @@ INTERDITS = ("classeur", "archétype", "archetype", "horloge", "chemise", "frame
 pa = ref()["parcours"]
 consignes = " ".join([ref()["lecture"]["consigne_listes"], ref()["relecture"]["consigne"]]
                      + [v for k, v in pa.items() if k.startswith("consigne_")]).casefold()
-check(not [m for m in INTERDITS if m in consignes] and sum(1 for k in pa if k.startswith("consigne_")) == 7,
-      "[G13] aucun mot maison dans les sept consignes du parcours, les énumérations et le relecteur",
+check(not [m for m in INTERDITS if m in consignes] and sum(1 for k in pa if k.startswith("consigne_")) == 8,
+      "[G13] aucun mot maison dans les huit consignes du parcours, les énumérations et le relecteur",
       str([m for m in INTERDITS if m in consignes]))
 
 # ── [R] paramètres ───────────────────────────────────────────────────────────────────────────────────

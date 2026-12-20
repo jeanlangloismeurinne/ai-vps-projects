@@ -17,10 +17,12 @@ lance la carte sur tous les dossiers d'un coup (constat du 2026-12-12 : un dépl
                                                         un second relevé (sans relecteur), comparé à la carte
                                                         en vigueur — transaction ANNULÉE : rien n'est rangé,
                                                         la dépense n'est imprimée qu'ici
-    bash tools/mesurer_carte.sh deux TICKER [--plafond=0.10]
+    bash tools/mesurer_carte.sh deux TICKER [--plafond=0.10] [--retenus=oui]
                                                         deux relevés hors dossier (acceptation du lot 4b),
                                                         comparés — transaction ANNULÉE : rien n'est rangé ni
-                                                        déclaré, la dépense n'est imprimée qu'ici
+                                                        déclaré, la dépense n'est imprimée qu'ici ;
+                                                        `--retenus=oui` (lot C ter, T7) : la lecture reçoit ce
+                                                        que vous avez retenu à la validation en vigueur
     bash tools/mesurer_carte.sh montrer TICKER          gratuit : la carte en vigueur en texte
     bash tools/mesurer_carte.sh relire TICKER [--plafond=0.02]
                                                         le relecteur EN VIGUEUR sur la carte en vigueur, et sa
@@ -181,8 +183,10 @@ def imprimer_carte(rangee: CARTE.CarteRangee) -> None:
     for x in c.listes:
         print(f"   [{'couvert' if x.couvert_par else 'NON COUVERT'}] {x.source} : {x.nom}"
               + (f" ({x.axe} / {x.membre})" if x.axe else ""))
+    def marque(x: Any) -> str:     # lot C ter : posée sur une carte relevée après votre validation
+        return "" if x.nouveau is None else (" [document nouveau]" if x.nouveau else " [déjà lu]")
     for b in c.debats:
-        print(f" Débat : {b.question} — lignes {list(b.lignes)} — « {b.piece.libelle[:200]} »")
+        print(f" Débat{marque(b)} : {b.question} — lignes {list(b.lignes)} — « {b.piece.libelle[:200]} »")
         print("   gestes : " + " ; ".join(f"{g.genre} {g.ligne}" + (f" → {g.vers}" if g.vers else "")
                                          + (f" {list(g.noms)}" if g.noms else "") for g in b.arrivee))
         try:
@@ -190,7 +194,7 @@ def imprimer_carte(rangee: CARTE.CarteRangee) -> None:
         except CARTE.GesteImpossible as exc:
             print(f"   après : ne s'applique pas — {exc}")
     for a in c.axes:
-        print(f" Axe de suivi : [{a.angle}] {a.nom} — paramètre : {a.parametre} — lignes {list(a.lignes)}\n"
+        print(f" Axe de suivi{marque(a)} : [{a.angle}] {a.nom} — paramètre : {a.parametre} — lignes {list(a.lignes)}\n"
               f"   effet : {a.effet}\n   dernier point : « {a.piece.libelle[:200]} »")
     for x in c.ecarts:
         print(f" Écart entre les deux lectures : {x}")
@@ -322,12 +326,25 @@ async def reproduire(conn: Any, dossier: str, plafond: float) -> None:
                                      carte=carte))
 
 
-async def deux(conn: Any, dossier: str, plafond: float) -> None:
+async def deux(conn: Any, dossier: str, plafond: float, avec_retenus: bool = False) -> None:
     """L'acceptation du lot 4b : deux relevés, sans relecteur, rien rangé ni déclaré ; les deux cartes imprimées
-    et comparées (G4 : lignes identiques, le reste listé)."""
+    et comparées (G4 : lignes identiques, le reste listé). `avec_retenus` (lot C ter, T7) : la lecture reçoit ce que
+    vous avez retenu à la validation en vigueur, comme la tâche de fond le fait."""
     monde = T.monde_en_base(conn)
     lecteur = _reel(plafond, "deux relevés")
     cartes = []
+    retenus = (await CARTE.retenus_de(monde.cartes, dossier, recueil_depot=monde.recueil)) if avec_retenus else None
+    if avec_retenus:
+        print("Aucune validation en vigueur : rien de retenu." if retenus is None else
+              f"Retenus à la validation du {retenus.le} : {len(retenus.debats)} débat(s), {len(retenus.axes)} axe(s) ; "
+              f"documents lus de la carte validée : "
+              + ("non gardés (carte antérieure) — repli sur le courrier arrivé depuis : "
+                 f"{len(retenus.documents_nouveaux)} document(s)" if retenus.documents_lus is None
+                 else f"{len(retenus.documents_lus)}"))
+        for d in (retenus.debats if retenus else ()):
+            print(f"  débat retenu : {d.question} — point d'arrivée : {len(d.arrivee)} geste(s)")
+        for a in (retenus.axes if retenus else ()):
+            print(f"  axe retenu : [{a.angle}] {a.nom}")
     try:
         async with conn.transaction():
             comptes = await _comptes(monde, dossier)
@@ -335,7 +352,8 @@ async def deux(conn: Any, dossier: str, plafond: float) -> None:
             demandes = await _documents_demandes(monde, dossier, comptes)
             for _ in range(2):
                 cartes.append(await CARTE.relever(monde.connaissance, emetteur=dossier, comptes=comptes,
-                                                  modele=lecteur, le=_le(), fiche=fiche, documents_demandes=demandes))
+                                                  modele=lecteur, le=_le(), fiche=fiche, documents_demandes=demandes,
+                                                  retenus=retenus))
             raise _Annule
     except _Annule:
         pass
@@ -405,7 +423,8 @@ async def main(argv: list[str]) -> int:
             elif mode == "passage":
                 await passage(conn, dossier, float(options.get("--plafond", "0.40")))
             elif mode == "deux":
-                await deux(conn, dossier, float(options.get("--plafond", "0.10")))
+                await deux(conn, dossier, float(options.get("--plafond", "0.10")),
+                           avec_retenus=options.get("--retenus") == "oui")
             elif mode == "relire":
                 await relire(conn, dossier, float(options.get("--plafond", "0.02")))
             elif mode == "reproduire":

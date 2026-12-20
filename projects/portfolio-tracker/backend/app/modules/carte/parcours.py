@@ -65,6 +65,19 @@ def alias(nom: Any) -> set[str]:
     return coeur.noms_de(str(nom or ""))
 
 
+def metier_valide(m: Mapping[str, Any], valides: Sequence[C.Metier]) -> C.Metier | None:
+    """Lot C ter, option A : le métier de la carte validée qu'un métier relevé reprend — les mêmes segments publiés ;
+    sans segment de part et d'autre, le même nom (ou un ancien nom), jamais un nom voisin (`rattacher` accepte
+    l'inclusion). Des segments différents : la société a changé sa présentation, rien n'est reconduit."""
+    for v in valides:
+        if m["segments"] or v.segments:
+            if set(m["segments"]) == set(v.segments):
+                return v
+        elif (alias(v.nom) | {F(a) for a in v.anciens_noms}) & (alias(m["nom"]) | {F(a) for a in m["anciens_noms"]}):
+            return v
+    return None
+
+
 def _liste(objet: Any, cle: str) -> list[Any]:
     v = objet.get(cle) if isinstance(objet, Mapping) else None
     return list(v) if isinstance(v, list) else []
@@ -188,12 +201,13 @@ def ouverture(lignes: Sequence[str], pa: Mapping[str, Any]) -> str:
 
 async def montrer(depot: Any, *, emetteur: str, comptes: Any, fiche: Any, r: Mapping[str, Any],
                   documents_demandes: frozenset[str] | None) -> tuple[list[dict[str, Any]], list[dict[str, Any]], int,
-                                                                       list[str]]:
+                                                                       list[str], tuple[str, ...]]:
     """Les passages de synthèse (P1…, du plus récent au plus ancien) et les pages produits (S1…). La synthèse : ce
     que montre `releve.montres` (documents demandés en entier, puis passages par expressions) hors pages produits,
     le rapport annuel le plus récent remplacé par sa section sur l'activité. Les pages produits : en entier, sans
     leurs lignes courtes si leur demande le dit (`dossier.demandes`, détenteur unique du mode) — seulement celles qui répondent aux demandes en cours (`documents_demandes` ; None : toutes).
-    Un document d'une source non admise n'est montré nulle part."""
+    Un document d'une source non admise n'est montré nulle part. Rend aussi (contrat 2.6.0) les documents lus que la
+    lecture avait sous les yeux : ceux de M3, hors sources non admises."""
     pa, lecture = r["parcours"], r["lecture"]
     genre_pages = str(pa["genre_pages"])
     lues = await K.lectures_lues(depot, emetteur)
@@ -225,7 +239,8 @@ async def montrer(depot: Any, *, emetteur: str, comptes: Any, fiche: Any, r: Map
                                                     exclues=exclues, seulement=seulement, lignes_longues=longues)
         signaux += [f"page produits non montrée : {a} ({m})" for _, a, m in omis]
         pages = [{**p, "id": f"S{i}"} for i, p in enumerate(entiers, 1)]
-    return synthese, pages, documents, list(dict.fromkeys(signaux))
+    lus_ici = tuple(sorted(e for e in meta if e not in exclues))
+    return synthese, pages, documents, list(dict.fromkeys(signaux)), lus_ici
 
 
 def corps(passages: Sequence[Mapping[str, Any]]) -> str:
@@ -279,7 +294,8 @@ def _decoupages(segments: Sequence[C.EntreeDeListe], pa: Mapping[str, Any]) -> s
 
 
 async def _parcours(L: _Lecteur, pa: Mapping[str, Any], synthese: list[dict[str, Any]],
-                    pages: list[dict[str, Any]], segments: Sequence[C.EntreeDeListe]) -> dict[str, Any]:
+                    pages: list[dict[str, Any]], segments: Sequence[C.EntreeDeListe],
+                    retenus: C.Retenus | None = None) -> dict[str, Any]:
     stade_re = re.compile(str(pa["stade_avance"]), re.I)
     accord_re = re.compile(str(pa["accord"]), re.I)
     moments = {str(k): str(v) for k, v in pa["moments"].items()}
@@ -373,9 +389,26 @@ async def _parcours(L: _Lecteur, pa: Mapping[str, Any], synthese: list[dict[str,
                             "phrase": produits[0].get("phrase"), "motif_candidat": str(produits[0].get("motif") or ""),
                             "produits": [str(p["nom"]) for p in produits], "cite_ailleurs": cite})
 
-    # 3a. Découpage de chaque métier
-    liste = "\n".join(f"- {m['nom']}" + (" (candidat)" if m["statut"] == C.CANDIDAT else "") for m in metiers)
-    o3a, gardes = await L.appeler(
+    # 3a. Découpage de chaque métier. Lot C ter, option A : un métier de la carte validée qui recouvre les mêmes
+    # segments publiés (sans segment : le même nom) garde son découpage et ses sous-marchés, pièces comprises — la
+    # société n'a pas changé sa présentation ; seuls les autres sont demandés au modèle (aucun appel s'il n'en reste pas).
+    reconduits: dict[int, C.Metier] = {}
+    for m in metiers:
+        v = metier_valide(m, () if retenus is None else retenus.metiers)
+        if v is not None and m["statut"] != C.CANDIDAT:
+            reconduits[id(m)] = v
+            if m["nom"] != v.nom:   # lot C quater : le nom validé tient, le nom relu devient un ancien nom
+                L.signaux.append(f"métier « {m['nom']} » : nom validé « {v.nom} » gardé, « {m['nom']} » en ancien nom")
+                m["anciens_noms"] = list(dict.fromkeys([*m["anciens_noms"], m["nom"]]))
+                m["nom"] = v.nom
+            m["decoupage"] = v.decoupage
+            m["sous_marches"] = [{"nom": sm.nom, "piece_reconduite": sm.piece} for sm in v.sous_marches]
+            m["motif"] = f"découpage reconduit de la carte validée le {retenus.le} (« {v.nom} »)"
+            L.signaux.append(f"métier « {m['nom']} » : découpage de la carte validée reconduit — {v.decoupage}"
+                             + (f" ({', '.join(sm.nom for sm in v.sous_marches)})" if v.sous_marches else ""))
+    a_decouper = [m for m in metiers if id(m) not in reconduits]
+    liste = "\n".join(f"- {m['nom']}" + (" (candidat)" if m["statut"] == C.CANDIDAT else "") for m in a_decouper)
+    o3a, gardes = ({}, []) if not a_decouper else await L.appeler(
         "3a découpage", str(pa["consigne_decoupage"]), f"Métiers :\n{liste}\n\n{msg_synth}",
         # le nom d'un sous-marché est son identité : un article recopié en tête (« the sale of… ») n'en fait pas un
         # autre — retiré avant la vérification mot pour mot (le nom sans article reste écrit)
@@ -384,7 +417,7 @@ async def _parcours(L: _Lecteur, pa: Mapping[str, Any], synthese: list[dict[str,
                    for x in _liste(o, "metiers") if isinstance(x, Mapping)
                    and x.get("decoupage") == C.PAR_SOUS_MARCHES for sm in x.get("sous_marches") or []],
         lambda xs: L.verifier(xs))
-    for m in metiers:
+    for m in a_decouper:
         x = next((x for x in _liste(o3a, "metiers") if isinstance(x, Mapping) and rattacher(x.get("nom"), [m])), {})
         dec = x.get("decoupage") if x.get("decoupage") in C.DECOUPAGES else C.EN_BLOC
         sms = [sm for sm in gardes if rattacher(sm.get("metier"), [m])] if dec == C.PAR_SOUS_MARCHES else []
@@ -576,7 +609,7 @@ async def _parcours(L: _Lecteur, pa: Mapping[str, Any], synthese: list[dict[str,
 
 async def relever(depot: Any, *, emetteur: str, comptes: Any, modele: C.Modele, le: str,
                   ref: Mapping[str, Any] | None = None, fiche: Any = None,
-                  documents_demandes: frozenset[str] | None = None) -> C.Carte:
+                  documents_demandes: frozenset[str] | None = None, retenus: C.Retenus | None = None) -> C.Carte:
     r = releve._ref(ref)
     lecture, pa = r["lecture"], r["parcours"]
     segments = coeur.segments_publies(comptes)
@@ -586,9 +619,9 @@ async def relever(depot: Any, *, emetteur: str, comptes: Any, modele: C.Modele, 
     segments = tuple(s for a in pa["axes_plancher"] for s in segments if s.axe == a)
     axe = segments[0].axe if segments else None
     plancher = tuple(s for s in segments if s.axe == axe)
-    synthese, pages, documents, signaux = await montrer(depot, emetteur=emetteur, comptes=comptes, fiche=fiche, r=r,
-                                                        documents_demandes=documents_demandes)
-    base = dict(emetteur=emetteur, comptes_document=getattr(comptes, "document", "") or "",
+    synthese, pages, documents, signaux, lus_ici = await montrer(depot, emetteur=emetteur, comptes=comptes,
+                                                                 fiche=fiche, r=r, documents_demandes=documents_demandes)
+    base = dict(emetteur=emetteur, comptes_document=getattr(comptes, "document", "") or "", documents_lus=lus_ici,
                 version_referentiel=str(r["version"]), modele=str(lecture["modele"]), le=le, documents=documents,
                 passages=len(synthese) + len(pages))
     if not synthese:
@@ -600,7 +633,7 @@ async def relever(depot: Any, *, emetteur: str, comptes: Any, modele: C.Modele, 
     L = _Lecteur(modele, lecture, par_id)
     L.signaux += signaux
     try:
-        res = await _parcours(L, pa, synthese, pages, segments)
+        res = await _parcours(L, pa, synthese, pages, segments, retenus)
     except _Echec as exc:
         return C.Carte(elements=(), listes=coeur.couvrir((), (), plancher, r), refus=tuple(L.refus),
                        signaux=tuple(L.signaux), statut_lecture=C.EN_ECHEC,
@@ -623,8 +656,9 @@ async def relever(depot: Any, *, emetteur: str, comptes: Any, modele: C.Modele, 
     for m in res["metiers"]:
         sms = []
         for sm in m["sous_marches"]:
-            sms.append(C.SousMarche(nom=str(sm["nom"]), piece=await citer(sm.get("passage"), sm.get("phrase"),
-                                                                         f"sous-marché « {sm['nom']} »")))
+            sms.append(C.SousMarche(nom=str(sm["nom"]), piece=sm["piece_reconduite"] if "piece_reconduite" in sm
+                                    else await citer(sm.get("passage"), sm.get("phrase"),
+                                                     f"sous-marché « {sm['nom']} »")))
         motif = m["motif"] + (f" — candidat : {m['motif_candidat']}" if m.get("motif_candidat") else "")
         metiers.append(C.Metier(
             nom=str(m["nom"]), statut=str(m["statut"]), origine=str(m["origine"]), decoupage=m["decoupage"],
@@ -674,6 +708,23 @@ async def relever(depot: Any, *, emetteur: str, comptes: Any, modele: C.Modele, 
                               + (f" — zones : {el.ou}" if el is not None and el.ou else "")
                               + (f" — prévu {m.decoupage}" if m is not None else f" — {el.motif}" if el else ""))
     debats_max = int(pa["debats_max"])
+    # Lot C ter (contrat 2.6.0) : sur une carte relevée après votre validation, ce que vous avez retenu est montré aux
+    # étapes des débats et des axes (« ne pas les reproposer ») ; le code retire ce qui le répète (structure : le nom
+    # d'un axe, le point d'arrivée d'un débat) et marque chaque proposition « document nouveau » ou « déjà lu ».
+    deja, en_plus = "", ""
+    if retenus is not None:
+        def _lid(k: Any) -> str:
+            k = tuple(k)
+            return lid_de.get(k) or f"{k[0]}" + (f" × {k[1]}" if k[1] else "")
+        en_plus = "\n\n" + str(pa["consigne_retenus"])
+        deja = ("\n\nDéjà retenus par le gérant :\nDébats :\n"
+                + ("\n".join(f"- {d.question} (lignes {', '.join(_lid(k) for k in d.lignes)})" for d in retenus.debats)
+                   or "- aucun")
+                + "\nAxes de suivi :\n"
+                + ("\n".join(f"- {a.nom} ({a.angle}) : {a.parametre} (lignes {', '.join(_lid(k) for k in a.lignes)})"
+                             for a in retenus.axes) or "- aucun"))
+    arrivees_retenues = set() if retenus is None else {tuple(d.arrivee) for d in retenus.debats if d.arrivee}
+    noms_retenus = set() if retenus is None else {coeur.forme(a.nom) for a in retenus.axes}
 
     def gestes(x: Mapping[str, Any]) -> tuple[C.Geste, ...]:
         """Le point d'arrivée écrit par le modèle, en gestes typés (identifiants → clés). `GesteImpossible` sinon."""
@@ -706,20 +757,25 @@ async def relever(depot: Any, *, emetteur: str, comptes: Any, modele: C.Modele, 
             return f"point d'arrivée : {exc}"
         return ""
     _, debats_bruts = await _sans_echec(L, "4 débats", L.appeler(
-        "4 débats", str(pa["consigne_debats"]).replace("{debats_max}", str(debats_max)),
-        f"Métiers :\n{res['liste']}\n\nCarte :\n" + "\n".join(lignes_txt) + f"\n\n{res['msg_synth']}",
+        "4 débats", str(pa["consigne_debats"]).replace("{debats_max}", str(debats_max)) + en_plus,
+        f"Métiers :\n{res['liste']}\n\nCarte :\n" + "\n".join(lignes_txt) + deja + f"\n\n{res['msg_synth']}",
         lambda o: _liste(o, "debats"), lambda xs: L.verifier(xs, nom="phrase", en_plus=verif_debat)))
     debats: list[C.Debat] = []
     for i, d in enumerate(debats_bruts, 1):
         if len(debats) >= debats_max:
             L.refus.append(f"4 débats : débat {i} au-delà des {debats_max} débats permis")
             continue
+        arrivee = gestes(d)
+        if arrivee in arrivees_retenues:
+            L.signaux.append(f"débat {i} « {str(d['question']).strip()} » : même point d'arrivée qu'un débat que vous "
+                             "avez retenu — retiré (il reste retenu)")
+            continue
         pc = await citer(d.get("passage"), d.get("phrase"), f"débat {i}")
         if pc is None:
             continue
         debats.append(C.Debat(question=str(d["question"]).strip(),
                               lignes=tuple(dict.fromkeys(ids[str(v)] for v in d["lignes"])), piece=pc,
-                              arrivee=gestes(d)))
+                              arrivee=arrivee, nouveau=None if retenus is None else retenus.nouveau(pc)))
 
     # 5. Les axes de suivi (contrat 2.1.0, relecture G7) : ce qu'on suit à travers les lignes sans en faire une ligne
     # (une zone, un type de client, un partenaire). Sans plafond : vous les arbitrez à la validation. Comme les
@@ -736,18 +792,23 @@ async def relever(depot: Any, *, emetteur: str, comptes: Any, modele: C.Modele, 
                     " (un axe informe des LIGNES, pas des éléments de l'inventaire)")
         return ""
     _, axes_bruts = await _sans_echec(L, "5 axes de suivi", L.appeler(
-        "5 axes de suivi", str(pa["consigne_axes"]),
-        f"Métiers :\n{res['liste']}\n\nCarte :\n" + "\n".join(lignes_txt) + f"\n\n{res['msg_synth']}",
+        "5 axes de suivi", str(pa["consigne_axes"]) + en_plus,
+        f"Métiers :\n{res['liste']}\n\nCarte :\n" + "\n".join(lignes_txt) + deja + f"\n\n{res['msg_synth']}",
         lambda o: _liste(o, "axes"), lambda xs: L.verifier(xs, nom="phrase", en_plus=verif_axe)))
     axes: list[C.AxeDeSuivi] = []
     for i, a in enumerate(axes_bruts, 1):
+        if coeur.forme(str(a["nom"]).strip()) in noms_retenus:
+            L.signaux.append(f"axe {i} « {str(a['nom']).strip()} » : un axe que vous avez retenu porte ce nom — retiré "
+                             "(il reste retenu)")
+            continue
         pc = await citer(a.get("passage"), a.get("phrase"), f"axe {i}")
         if pc is None:
             continue
         axes.append(C.AxeDeSuivi(angle=str(a["angle"]).strip(), nom=str(a["nom"]).strip(),
                                  parametre=str(a["parametre"]).strip(),
                                  lignes=tuple(dict.fromkeys(ids[str(v)] for v in a["lignes"])),
-                                 effet=str(a["effet"]).strip(), piece=pc))
+                                 effet=str(a["effet"]).strip(), piece=pc,
+                                 nouveau=None if retenus is None else retenus.nouveau(pc)))
 
     # Contrôle contre les énumérations de la société : sans lui, l'exhaustivité ne serait pas vérifiée — son échec
     # fait une carte en échec (un contrôle qui n'a pas tourné n'est pas un vert).

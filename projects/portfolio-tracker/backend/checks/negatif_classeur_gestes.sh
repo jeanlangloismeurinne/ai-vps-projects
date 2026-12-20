@@ -81,7 +81,7 @@ mutations=(
 # [J5] l'écran montre le classeur établi, pas le classeur retenu.
 "$GS¦        base.update({\"classeur\": S.vers_dict(retenu), \"cle\": r.cle,¦        base.update({\"classeur\": S.vers_dict(r.classeur), \"cle\": r.cle,¦[J5] l'écran : classeur retenu, journal avec le sort"
 # [J7] coupée : les corrections de la dernière validation ne sont plus rejouées (règle de Sonnet).
-"$DO¦    gestes = tuple(g.geste for g in validation.gestes) if validation is not None else ()¦    gestes = tuple(g.geste for g in validation.gestes) if validation is not None and validation.carte == rangee.empreinte else ()¦[J7] coupée : la carte relevée suffit, la correction qui s'applique est gardée"
+"$DO¦    gestes = await m6.gestes_retenus(carte_depot, emetteur, rangee.carte) if validation is not None else ()¦    gestes = await m6.gestes_retenus(carte_depot, emetteur, rangee.carte) if validation is not None and validation.carte == rangee.empreinte else ()¦[J7] coupée : la carte relevée suffit, la correction qui s'applique est gardée"
 # [J7] allumée : le classeur n'attend plus votre validation de la carte refaite.
 "$DO¦        if validation.carte != rangee.empreinte:¦        if False:¦[J7] lecture de la carte allumée"
 # [J7] la lecture de l'écran range le classeur.
