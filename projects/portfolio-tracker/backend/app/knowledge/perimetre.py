@@ -225,9 +225,12 @@ def etablir_regimes(cellules: list[CelluleBrute], depots_filed: dict[str, str]) 
     for premier_niveau, membres, parent_de, periodes, depot in sorted(
         brouillons, key=lambda b: depots_filed.get(b[4], "")
     ):
+        # Le régime compatible le PLUS RÉCENT (le dépôt le plus récent fait foi, #133) : un rapport qui n'a aucune
+        # période commune avec une version refaite depuis (M4 rouvert, lot C — NVDA réel, 2026-12-20 : le 10-Q de
+        # T3 rejoignait le régime du 10-Q de T1 et ramenait le T1 d'avant le refait) continue la dernière version.
         cible = next(
-            (i for i, r in enumerate(regimes)
-             if r.premier_niveau == premier_niveau and _compatible(depot, r)),
+            (i for i in reversed(range(len(regimes)))
+             if regimes[i].premier_niveau == premier_niveau and _compatible(depot, regimes[i])),
             None)
         if cible is not None:
             ancien = regimes[cible]

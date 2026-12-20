@@ -198,6 +198,9 @@ mutations=(
 "$SG¦    u = 1.0¦    u = plafond¦[RF] au dollar près"
 # [RF] la durée d'un trimestre seul ne vient plus du référentiel.
 "$J¦\"jours_d_un_trimestre\": [80, 100]¦\"jours_d_un_trimestre\": [200, 300]¦[RF] R3 un reclassement entre membres"
+# [RF] (lot C) un rapport récent rejoint le PREMIER régime compatible, pas le plus récent : le T1 d'avant le refait revient.
+"app/knowledge/perimetre.py¦            (i for i in reversed(range(len(regimes)))¦            (i for i in range(len(regimes))¦[RF] un rapport plus récent, cohérent avec le refait, le garde"
+"app/knowledge/perimetre.py¦            (i for i in reversed(range(len(regimes)))¦            (i for i in range(len(regimes))¦[RF] NVDA réel avec le 10-Q de T3"
 )
 source "$(dirname "$0")/_negatif.sh"
 run_mutations

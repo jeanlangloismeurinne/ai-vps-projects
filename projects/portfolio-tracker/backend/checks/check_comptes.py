@@ -835,6 +835,21 @@ def verifier_refaits(b):
     b.check(v is not None and not any(c_.periode.startswith("cumul du 2026-04-01") for c_ in v.cellules),
             "[RF] R1 le trimestre seul ne devient jamais une période de la série : il prouve, il ne s'ajoute pas",
             str(v and sorted({c_.periode for c_ in v.cellules})))
+    # Un troisième rapport (T3 : neuf mois et trimestre seul), cohérent avec le rapport de T2 et sans période commune
+    # avec celui de T1 : le refait reste la référence — le rapport récent continue la version la plus récente
+    # (lot C, constaté sur NVDA réel le 2026-12-20 : le 10-Q de T3 ramenait le T1 d'avant le refait).
+    r3 = rapport_periodes([("A", "2026-01-01", "2026-09-30", 2150), ("B", "2026-01-01", "2026-09-30", 1450),
+                           (None, "2026-01-01", "2026-09-30", 3600),
+                           ("A", "2026-07-01", "2026-09-30", 750), ("B", "2026-07-01", "2026-09-30", 550),
+                           (None, "2026-07-01", "2026-09-30", 1300)],
+                          depot="0000000000-26-000013", publie_le="2026-11-01")
+    c, exc = _ventile(_rapports_refaits() + [r3])
+    v = c.ventilation if c else None
+    a = v.cellule("activites", "chiffre_affaires", "fic:AMember", Q1_ID) if v else None
+    b.check(a is not None and round(a.valeur / M) == 650 and a.origine == "refait"
+            and _rac(v, "activites", Q1_ID) == ("boucle", 1000, 1000),
+            "[RF] un rapport plus récent, cohérent avec le refait, le garde : T1 = 650 (jamais la version d'avant)",
+            str(exc or a))
     # Sans reclassement : rien n'est refait, le T1 reste celui du rapport de T1.
     c, exc = _ventile(_rapports_refaits(a_h1=1350, b_h1=950))
     v = c.ventilation if c else None
@@ -874,6 +889,19 @@ def verifier_refaits(b):
             "[RF] NVDA réel : le T1 refait retombe sur 81 615 ; seuls Hyperscale et ACIE sont refaits au chiffre "
             "d'affaires (les arrondis d'un million ne le sont pas)",
             str(v and (_rac(v, "activites", q1), [(r.libelle, r.periode) for r in v.refaits])))
+
+    # NVDA réel, le 10-Q de T3 en plus (lot C, le courrier) : le T1 refait reste la référence.
+    nv, exc = essai(C.etablir_comptes, fixture("socle_comptes/NVDA.json"), emetteur="NVDA", document=DOC,
+                    rapports=[_rapport_reel("NVDA", a) for a in NVDA_RAPPORTS + ("0001045810-26-000052",
+                                                                                "0001045810-26-000101")])
+    v = nv.ventilation if nv else None
+    val = (lambda m, p: (lambda x: x and (round(x.valeur / M), x.origine))(
+        v.cellule("activites", "chiffre_affaires", f"nvda:{m}Member", p))) if v else (lambda m, p: None)
+    got = (val("Hyperscale", q1), val("AICloudsIndustrialEnterprise", q1),
+           val("Hyperscale", "cumul du 2026-01-26 au 2026-07-26"), val("Hyperscale", "cumul du 2026-01-26 au 2026-10-25"))
+    b.check(got == ((43051, "refait"), (32195, "refait"), (91761, "publie"), (151897, "publie")),
+            "[RF] NVDA réel avec le 10-Q de T3 : T1 refait gardé (43 051 / 32 195), semestre 91 761, neuf mois 151 897",
+            str(exc or got))
 
 
 def verifier_ventilation(b):
