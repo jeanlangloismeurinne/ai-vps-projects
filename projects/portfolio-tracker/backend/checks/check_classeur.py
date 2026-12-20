@@ -4,7 +4,7 @@ SpaceX, copiées de la base le 2026-12-19), sans base, sans réseau, sans dépen
 
   [T0]  ni réseau, ni base, ni modèle dans le module ; il ne lit la carte, les comptes et le chef de dossier que par leur contrat
   [H2]  la société fictive traverse : dernier exercice puis chaque trimestre publié depuis, projection en deux étages
-  [H3]  base = chiffre d'affaires publié : raccord par colonne ; un ancien découpage → reste à répartir sous
+  [H3]  base = chiffre d'affaires publié : raccord par colonne (même membre de l'ancien découpage repris, marqué, 2026-12-20) ; un ancien découpage → reste à répartir sous
         contrainte et pont montré ; sans compte de résultat → « pas de base » nommé (SpaceX)
   [H4]  sœurs = parent : sous-marché publié relié (même nom ou sigle), seule ligne qui vend par différence,
         plusieurs parts à estimer sous contrainte (jamais réparties par le code), trimestre = différence de cumuls
@@ -332,9 +332,9 @@ check(len(k.suivis) == 1 and k.suivis[0].lignes == (T,), "[H8] fictif : l'axe de
 # ── Réel (fixtures copiées de la base le 2026-12-19) ───────────────────────────────────────────────
 
 
-def reel(t):
+def reel(t, comptes=""):
     cj = json.loads((FIXTURES / f"carte_{t}.json").read_text(encoding="utf-8"))
-    kj = json.loads((FIXTURES / f"comptes_{t}.json").read_text(encoding="utf-8"))
+    kj = json.loads((FIXTURES / (comptes or f"comptes_{t}.json")).read_text(encoding="utf-8"))
     return K.etablir(KS.depuis_dict(m6.Carte, cj["carte"], tolerant=True), (), CS.depuis_dict(kj["comptes"]))
 
 
@@ -345,8 +345,20 @@ if n is not None:
           and abs(rn["2026-01-26→2026-04-26"].total - 81_615e6) < 1, "[H3] NVDA réel : le trimestre 1 boucle sur 81 615 M$")
     check(rn.get("2026-04-27→2026-07-26") and rn["2026-04-27→2026-07-26"].statut == K.BOUCLE
           and abs(rn["2026-04-27→2026-07-26"].total - 96_222e6) < 1, "[H3] NVDA réel : le trimestre 2 boucle sur 96 222 M$")
-    check(rn.get("FY2026-01-25") and rn["FY2026-01-25"].statut == K.RESTE_A_REPARTIR,
-          "[H3] NVDA réel : l'exercice 2026 (ancien découpage) reste à répartir")
+    # Réouverture du 2026-12-20 : le chiffre publié dans l'ancien découpage pour le MÊME membre est repris, marqué.
+    check(rn.get("FY2026-01-25") and rn["FY2026-01-25"].statut == K.BOUCLE
+          and abs(rn["FY2026-01-25"].total - 215_938e6) < 1,
+          "[H3] NVDA réel : l'exercice 2026 boucle sur 215 938 M$ (ancien découpage repris pour le même membre)",
+          str(rn.get("FY2026-01-25")))
+    dc26 = n.case(("data center", ""), VAR, "FY2026-01-25")
+    check(dc26 is not None and dc26.origine == K.PUBLIE and abs(dc26.central - 193_737e6) < 1
+          and all(p.get("origine") == "anterieur" for p in dc26.pieces) and "ancien découpage" in dc26.formule,
+          "[H3] NVDA réel : Data Center 2026 = 193 737 M$, publié dans l'ancien découpage, marqué comme tel", str(dc26))
+    ed26 = n.case(("edge computing", ""), VAR, "FY2026-01-25")
+    check(ed26 is not None and ed26.origine == K.PAR_DIFFERENCE and abs(ed26.central - 22_201e6) < 1,
+          "[H3] NVDA réel : Edge 2026 = 22 201 M$ par différence (jamais par les anciens noms de la carte)", str(ed26))
+    check(not any(c.ligne == ("data center", "") and c.variable == VAR for c in n.commande),
+          "[H8] NVDA réel : un chiffre publié (Data Center 2026) ne part jamais à la recherche (commande de M8)")
     pn = [p for p in n.ponts if p.colonne == "FY2026-01-25"]
     check(pn and {lib for _, lib, _ in pn[0].montants} == {"Compute & Networking", "Graphics"},
           "[H3] NVDA réel : le pont montre Compute & Networking et Graphics", str(pn))
@@ -360,6 +372,26 @@ if n is not None:
     check(not defauts_h6(n), "[H6] NVDA réel : chaque case a son origine", "; ".join(defauts_h6(n)[:2]))
 else:
     check(False, "[H3] NVDA réel : le classeur s'établit", repr(en))
+
+# Comptes établis par M4 2.6.0 depuis les pièces réelles (10-Q de T1 et de T2 : reclassement d'ACIE vers Hyperscale).
+n2, en2 = essai(reel, "NVDA", "comptes_NVDA_refaits.json")
+if n2 is not None:
+    q1, q2 = "2026-01-26→2026-04-26", "2026-04-27→2026-07-26"
+    vals = {(x, c): (lambda k: k and (None if k.central is None else round(k.central / 1e6), k.origine))(n2.case(("data center", x), VAR, c))
+            for x in ("hyperscale", "acie") for c in (q1, q2)}
+    check(vals == {("hyperscale", q1): (43051, K.PUBLIE), ("hyperscale", q2): (48710, K.DIFFERENCE_DE_CUMULS),
+                   ("acie", q1): (32195, K.PUBLIE), ("acie", q2): (40313, K.DIFFERENCE_DE_CUMULS)},
+          "[H3] NVDA réel, périodes refaites : T1 43 051 / 32 195 et T2 48 710 / 40 313 (ceux de la société)",
+          str(vals))
+    h1 = n2.case(("data center", "hyperscale"), VAR, q1)
+    check(h1 is not None and "refaite par la société" in h1.formule
+          and any(p.get("origine") == "refait" for p in h1.pieces),
+          "[H6] NVDA réel : la case refaite le dit, avec sa pièce", str(h1))
+    rn2 = {r.colonne: r.statut for r in n2.raccords}
+    check(rn2.get(q1) == K.BOUCLE and rn2.get(q2) == K.BOUCLE and not defauts_h6(n2),
+          "[H3] NVDA réel, périodes refaites : les trimestres bouclent, chaque case a son origine", str(rn2))
+else:
+    check(False, "[H3] NVDA réel (comptes refaits) : le classeur s'établit", repr(en2))
 
 r_, er = essai(reel, "RVMD")
 if r_ is not None:

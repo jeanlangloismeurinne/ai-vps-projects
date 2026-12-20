@@ -34,7 +34,7 @@ from dataclasses import dataclass
 from pathlib import Path
 from typing import Any, Mapping, Protocol, Sequence
 
-VERSION_CONTRAT = "2.5.1"
+VERSION_CONTRAT = "2.6.0"
 NOM_DU_MODULE = "comptes"
 
 _REFERENTIEL = Path(__file__).resolve().parent / "referentiel.json"
@@ -139,7 +139,8 @@ SANS_VENTILATION = "sans_ventilation"
 class CelluleVentilee:
     """Un montant publié par membre d'un axe : (axe, ligne du gabarit, membre, période). `origine` :
     `publie` (déposé par la société), `passage` (addition vérifiée d'anciens membres, quand le découpage
-    a changé), `anterieur` (publié dans un découpage antérieur, tel quel, hors de la série). `parent` :
+    a changé), `anterieur` (publié dans un découpage antérieur, tel quel, hors de la série), `refait` (2.6.0 : période
+    refaite par la société, cumul − trimestre seul du même rapport, qui remplace la version d'un rapport ancien). `parent` :
     le membre qui le contient selon la hiérarchie déclarée (`""` : premier niveau). Une proportion
     (axe sans raccord) porte sa `base`. `document` et `depot` : le rapport de la collecte qui la porte."""
     axe: str
@@ -208,6 +209,21 @@ class Acquisition:
 
 
 @dataclass(frozen=True)
+class Refait:
+    """Une période refaite par la société (2.6.0) : la version d'un rapport plus ancien (`ancien`, `depot_ancien`)
+    remplacée par celle que le rapport récent implique (`nouveau` = son cumul − son trimestre seul, `depot`)."""
+    axe: str
+    ligne: str
+    membre: str
+    libelle: str
+    periode: str
+    ancien: float
+    nouveau: float
+    depot_ancien: str
+    depot: str
+
+
+@dataclass(frozen=True)
 class Perimetre:
     """Le périmètre d'une série (axe × ligne) : le découpage de référence (le plus récent), le nombre de
     découpages successifs, les transitions typées, la date d'où la série est comparable, et ce que la
@@ -251,6 +267,7 @@ class Ventilation:
     conflits: tuple[str, ...] = ()         # hiérarchie déclarée contradictoire, dite
     refus: tuple[str, ...] = ()            # rapports illisibles, invariants rompus
     rapports: tuple[tuple[str, str, str], ...] = ()   # (dépôt, formulaire, publié le) lus
+    refaits: tuple[Refait, ...] = ()       # 2.6.0 : périodes refaites par la société, nommées
 
     def cellule(self, axe: str, ligne: str, membre: str, periode: str) -> CelluleVentilee | None:
         for c in self.cellules:

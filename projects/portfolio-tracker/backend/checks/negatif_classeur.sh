@@ -73,6 +73,14 @@ mutations=(
 "$C¦            debats.setdefault(k, []).append(d.question)¦            pass¦[H8] fictif : une ligne qui ne vend pas encore : poids inconnu, ses débats attachés"
 # [H8] une part à estimer pèse zéro au lieu de son parent.
 "$C¦        if c is not None and c.origine == C.PART_A_ESTIMER and x.parent is not None:¦        if False:¦[H8] fictif : une part à estimer pèse au plus son parent"
+# [H3] (réouverture du 2026-12-20) l'ancien découpage n'est plus lu pour le même membre.
+"$C¦                    x = self.ant.get((mb, col.periode_m4))¦                    x = None¦[H3] NVDA réel : Data Center 2026"
+# [H3] le chiffre de l'ancien découpage n'est plus marqué comme tel.
+"$C¦                    formule = \"publié dans l'ancien découpage, même membre : le découpage retenu n'existe pas à cette période\"¦                    pass¦[H3] NVDA réel : Data Center 2026"
+# [H3] une période refaite par la société n'est plus lue (seules « publie » et « passage »).
+"$C¦            if c.ligne != \"chiffre_affaires\" or c.origine not in (\"publie\", \"passage\", \"refait\"):¦            if c.ligne != \"chiffre_affaires\" or c.origine not in (\"publie\", \"passage\"):¦[H3] NVDA réel, périodes refaites"
+# [H6] la case refaite ne le dit plus.
+"$C¦                if any(p.get(\"origine\") == \"refait\" for p in pieces):¦                if False:¦[H6] NVDA réel : la case refaite"
 )
 source "$(dirname "$0")/_negatif.sh"
 run_mutations

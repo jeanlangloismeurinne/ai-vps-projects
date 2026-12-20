@@ -80,6 +80,15 @@ jugé ; quand une donnée manque, M8 change de méthode pour la ligne (jamais d'
   sans rien ranger ; `vue_ecran` sert le classeur retenu, le journal avec le sort de chaque geste, les méthodes et
   variables du référentiel. Route : `app/api/classeur_v2.py` ; écran : `frontend/components/v2/ClasseurEmetteur.js`.
 
+## Réouverture du 2026-12-20 (référentiel 1.2.0)
+
+- Une période refaite par la société (origine `refait` chez M4 2.6.0) est lue comme un chiffre publié ; sa case le dit
+  (formule et pièce).
+- **L'ancien découpage pour le même membre** : quand le découpage retenu n'a rien à une période (NVDA exercice 2026),
+  le chiffre que M4 range `anterieur` sous le MÊME membre que la ligne est repris, marqué « ancien découpage » ; la
+  ligne restante tombe par différence (Edge 2026 = 22 201). Les anciens noms de la carte ne sont PAS sommés : sur
+  NVDA ils mêlent un secteur (Graphics) et des marchés et oublient OEM (619 M$) — leur somme serait fausse.
+
 ## Ce qui n'existe PAS encore
 
 Le report des hypothèses d'une ligne scindée ou fondue par la carte (aujourd'hui : conflit nommé, à reprendre à la main) ;

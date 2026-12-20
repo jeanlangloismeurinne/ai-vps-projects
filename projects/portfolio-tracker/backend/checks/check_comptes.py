@@ -499,6 +499,7 @@ def main() -> int:
 
     verifier_titres(b)
     verifier_ventilation(b)
+    verifier_refaits(b)
 
     # Les besoins initiaux restent ceux de l'arbitrage du 2026-11-21.
     b.check([x["genre"] for x in C.besoins_initiaux()] == ["derniers_comptes_annuels",
@@ -776,6 +777,103 @@ APPLE_FICTIVE = {   # Produits = A + B + C ; total = Produits + Services = A + B
     2024: {"Produits": 950, "Services": 450, "A": 560, "B": 290, "C": 100},
     2025: {"Produits": 1000, "Services": 500, "A": 610, "B": 270, "C": 120},
 }
+
+
+def rapport_periodes(faits, *, depot, publie_le, formulaire="trimestriel"):
+    """Un rapport fictif à périodes libres : `faits` = [(membre ou None pour le total, début, fin, montant (M))],
+    chaque membre sur l'axe des produits (sans hiérarchie). Sert aux périodes refaites (réouverture de M4)."""
+    ctx, xs = [], []
+    for n, (membre, debut, fin, v) in enumerate(faits, 1):
+        seg = ("" if membre is None else
+               f'<segment><xbrldi:explicitMember dimension="{AXE_PRODUITS}">fic:{membre}Member'
+               f'</xbrldi:explicitMember></segment>')
+        ctx.append(f'<context id="p{n}"><entity><identifier scheme="x">0</identifier>{seg}</entity><period>'
+                   f'<startDate>{debut}</startDate><endDate>{fin}</endDate></period></context>')
+        xs.append(f'<us-gaap:{CA} contextRef="p{n}" unitRef="usd" decimals="-6">{int(v * M)}</us-gaap:{CA}>')
+    xml = (f'<?xml version="1.0"?><xbrl {_NS_V}>' + "".join(ctx) +
+           '<unit id="usd"><measure>iso4217:USD</measure></unit>' + "".join(xs) + "</xbrl>")
+    return {"document": f"doc-{depot}", "depot": depot, "publie_le": publie_le, "formulaire": formulaire,
+            "fichiers": {"fictif_htm.xml": xml.encode()}}
+
+
+T1 = ("2026-01-01", "2026-03-31")
+S1 = ("2026-01-01", "2026-06-30")
+T2 = ("2026-04-01", "2026-06-30")
+Q1_ID = "cumul du 2026-01-01 au 2026-03-31"
+
+
+def _rapports_refaits(*, a_h1=1400, b_h1=900, a_t2=750, b_t2=550, a_t1=600, b_t1=400):
+    """Le 10-Q de T1 (A 600, B 400), puis celui de T2 : semestre et trimestre seul. Par défaut la société a
+    reclassé un client de B vers A : T1 vu par le rapport de T2 = A 650, B 350 (total inchangé, 1 000)."""
+    r1 = rapport_periodes([("A", *T1, a_t1), ("B", *T1, b_t1), (None, *T1, a_t1 + b_t1)],
+                          depot="0000000000-26-000011", publie_le="2026-05-01")
+    r2 = rapport_periodes([("A", *S1, a_h1), ("B", *S1, b_h1), (None, *S1, a_h1 + b_h1),
+                           ("A", *T2, a_t2), ("B", *T2, b_t2), (None, *T2, a_t2 + b_t2)],
+                          depot="0000000000-26-000012", publie_le="2026-08-01")
+    return [rapport_ventile({2025: {"A": 1000, "B": 500}}), r1, r2]
+
+
+def verifier_refaits(b):
+    """[RF] réouverture de M4 (2026-12-20) — les périodes refaites par la société : la dernière version publiée
+    d'une période, déduite à l'intérieur d'un même rapport (cumul − trimestre seul), jamais un mélange."""
+    c, exc = _ventile(_rapports_refaits())
+    v = c.ventilation if c else None
+    refs = sorted((r.membre, r.periode, round(r.ancien / M), round(r.nouveau / M), r.depot_ancien, r.depot)
+                  for r in v.refaits) if v else None
+    b.check(refs == [("fic:AMember", Q1_ID, 600, 650, "0000000000-26-000011", "0000000000-26-000012"),
+                     ("fic:BMember", Q1_ID, 400, 350, "0000000000-26-000011", "0000000000-26-000012")],
+            "[RF] R3 un reclassement entre membres : le T1 refait est nommé, membre par membre (ancien, nouveau, "
+            "rapports)", str(exc or refs))
+    a = v.cellule("activites", "chiffre_affaires", "fic:AMember", Q1_ID) if v else None
+    b.check(a is not None and round(a.valeur / M) == 650 and a.origine == "refait" and a.depot == "0000000000-26-000012"
+            and a.document == "doc-0000000000-26-000012",
+            "[RF] R2 la période sert la version du rapport récent : semestre − trimestre seul du MÊME rapport (650)",
+            str(a))
+    b.check(v is not None and _rac(v, "activites", Q1_ID) == ("boucle", 1000, 1000) and
+            not _manque(c, "ventilation_non_raccordee"),
+            "[RF] le T1 refait retombe sur son total (1 000), sans manque", str(v and _rac(v, "activites", Q1_ID)))
+    b.check(v is not None and not any(c_.periode.startswith("cumul du 2026-04-01") for c_ in v.cellules),
+            "[RF] R1 le trimestre seul ne devient jamais une période de la série : il prouve, il ne s'ajoute pas",
+            str(v and sorted({c_.periode for c_ in v.cellules})))
+    # Sans reclassement : rien n'est refait, le T1 reste celui du rapport de T1.
+    c, exc = _ventile(_rapports_refaits(a_h1=1350, b_h1=950))
+    v = c.ventilation if c else None
+    a = v.cellule("activites", "chiffre_affaires", "fic:AMember", Q1_ID) if v else None
+    b.check(v is not None and not v.refaits and a is not None and a.origine == "publie" and round(a.valeur / M) == 600
+            and a.depot == "0000000000-26-000011",
+            "[RF] R3 aucun écart : aucun refait, la période garde le chiffre de son rapport", str(exc or (v and v.refaits, a)))
+    # Un écart d'arrondi (un million sur des faits publiés au million) n'est pas un refait.
+    c, exc = _ventile(_rapports_refaits(a_h1=1351, b_h1=949))
+    v = c.ventilation if c else None
+    a = v.cellule("activites", "chiffre_affaires", "fic:AMember", Q1_ID) if v else None
+    b.check(v is not None and not v.refaits and a is not None and round(a.valeur / M) == 600,
+            "[RF] un écart d'un million sur des faits arrondis au million est un arrondi, pas un refait",
+            str(exc or (v and v.refaits, a)))
+    # Le même écart sur des faits publiés au dollar près EST un refait (l'unité se lit sur les montants).
+    c, exc = _ventile(_rapports_refaits(a_h1=1351.000001, b_h1=948.999999))
+    v = c.ventilation if c else None
+    b.check(v is not None and len(v.refaits) == 2,
+            "[RF] au dollar près, un million d'écart est un refait", str(exc or (v and v.refaits)))
+
+    # NVDA réel : le 10-Q de T1 puis celui de T2 (reclassement d'ACIE vers Hyperscale au T2 FY2027).
+    nv, exc = essai(C.etablir_comptes, fixture("socle_comptes/NVDA.json"), emetteur="NVDA", document=DOC,
+                    rapports=[_rapport_reel("NVDA", a) for a in NVDA_RAPPORTS + ("0001045810-26-000052",)])
+    v = nv.ventilation if nv else None
+    q1 = "cumul du 2026-01-26 au 2026-04-26"
+    val = (lambda m, p: (lambda x: x and (round(x.valeur / M), x.origine))(
+        v.cellule("activites", "chiffre_affaires", f"nvda:{m}Member", p))) if v else (lambda m, p: None)
+    got = (val("Hyperscale", q1), val("AICloudsIndustrialEnterprise", q1), val("DataCenter", q1),
+           val("Hyperscale", "cumul du 2025-01-27 au 2025-04-27"))
+    b.check(got == ((43051, "refait"), (32195, "refait"), (75246, "publie"), (22260, "refait")),
+            "[RF] R3 NVDA réel : T1 FY2027 Hyperscale 43 051 et ACIE 32 195 refaits (10-Q de T1 : 37 869 / 37 377), "
+            "Data Center inchangé (75 246) ; T1 FY2026 Hyperscale 22 260 (tableau de raccord de la société)",
+            str(exc or got))
+    b.check(v is not None and _rac(v, "activites", q1) == ("boucle", 81615, 81615) and
+            {r.membre for r in v.refaits if r.ligne == "chiffre_affaires"} ==
+            {"nvda:HyperscaleMember", "nvda:AICloudsIndustrialEnterpriseMember"},
+            "[RF] NVDA réel : le T1 refait retombe sur 81 615 ; seuls Hyperscale et ACIE sont refaits au chiffre "
+            "d'affaires (les arrondis d'un million ne le sont pas)",
+            str(v and (_rac(v, "activites", q1), [(r.libelle, r.periode) for r in v.refaits])))
 
 
 def verifier_ventilation(b):

@@ -1,6 +1,6 @@
 #!/usr/bin/env bash
 # TEST NÉGATIF de `check_comptes.py` — au moins une mutation par garde du module des comptes (M4, lots 1
-# à 3 : `roadmap/archive/V3-M4-comptes-segments.md` §3, C1, C2, C4, C5, C6, C7, C9, C9 bis, C10 et les exceptions), chacune exigeant
+# à 3 : `roadmap/archive/V3-M4-comptes-segments.md` §3, C1, C2, C4, C5, C6, C7, C9, C9 bis, C10 et les exceptions ; [RF] réouverture du 2026-12-20 : périodes refaites), chacune exigeant
 # exit≠0 + FAIL sur l'assert NOMMÉ + bilan atteint (harnais `_negatif.sh`). Les gardes déléguées à la
 # reconstitution reprise (`socle_comptes.py`) se mutent chez leur détenteur.
 #   bash checks/negatif_comptes.sh
@@ -165,7 +165,7 @@ mutations=(
 # [D] la hiérarchie déclarée est ignorée (chez l'adaptateur) : NVDA reçoit des découpages superposés.
 "$BA¦                hierarchie.setdefault(enfant, parent)¦                pass¦[D] NVDA réel avec sa hiérarchie"
 # [R] une addition vérifiée passe pour une valeur publiée.
-"$SG¦    cellules = tuple([_cellule(c, c.get(\"origine\") or \"publie\", document_de) for c in vue[\"cellules\"]]¦    cellules = tuple([_cellule(c, \"publie\", document_de) for c in vue[\"cellules\"]]¦[R] NVDA réel, activités"
+"$SG¦                               in marques else c.get(\"origine\") or \"publie\", document_de) for c in vue[\"cellules\"]]¦                               in marques else \"publie\", document_de) for c in vue[\"cellules\"]]¦[R] NVDA réel, activités"
 # [R] la série comparable ne dit plus d'où elle part.
 "$SG¦        exclut.append(f\"périodes d'avant {ch['comparable_depuis']} : rupture de découpage, hors de la série comparable\")¦        pass¦[R] NVDA réel, zones"
 # [R] le découpage antérieur rendu à part se tait.
@@ -186,6 +186,18 @@ mutations=(
 "$C¦            _bilan_clos(ir[1][0], concepts_actif) != p.fin, ir[0]))[1]¦            ir[0]))[1]¦[P] à information égale, un bilan se lit dans le rapport qu'il clôt"
 # [P] le bilan clos lu au PREMIER instant de l'actif : un rapport postérieur « clôt » le bilan qu'il reprend.
 "$C¦    return max((i for i in r.instants() if any(r.valeur(c, i) is not None for c in concepts_actif)), default=\"\")¦    return min((i for i in r.instants() if any(r.valeur(c, i) is not None for c in concepts_actif)), default=\"\")¦[P] à information égale, un bilan se lit dans le rapport qu'il clôt"
+# [RF] (réouverture du 2026-12-20) le refait n'est plus marqué : une période déduite passe pour publiée.
+"$SG¦    marques = {(x[\"axe\"], x[\"ligne\"], x[\"membre\"], x[\"periode\"], x[\"accn\"]) for x in refaits}¦    marques = set()¦[RF] R2 la période sert la version du rapport récent"
+# [RF] la période est refaite même sans écart (le rapport récent remplace tout).
+"$SG¦            if abs(ancien.valeur - d.valeur) > 1.5 * _arrondi(cumul, trimestre, ancien.valeur, plafond=plafond):¦            if abs(ancien.valeur - d.valeur) > -1:¦[RF] R3 aucun écart"
+# [RF] seuls les membres en écart sont repris : parents et enfants viennent de deux rapports.
+"$SG¦        deduites += [d for d in retenues if d.periode in periodes]¦        deduites += [d for d, _ in ecarts]¦[RF] R3 NVDA réel"
+# [RF] aucune tolérance d'arrondi : un million d'écart au million près devient un refait.
+"$SG¦            if abs(ancien.valeur - d.valeur) > 1.5 * _arrondi(cumul, trimestre, ancien.valeur, plafond=plafond):¦            if abs(ancien.valeur - d.valeur) > 0:¦[RF] un écart d'un million sur des faits arrondis"
+# [RF] l'unité d'arrondi n'est plus lue sur les montants (toujours le plafond).
+"$SG¦    u = 1.0¦    u = plafond¦[RF] au dollar près"
+# [RF] la durée d'un trimestre seul ne vient plus du référentiel.
+"$J¦\"jours_d_un_trimestre\": [80, 100]¦\"jours_d_un_trimestre\": [200, 300]¦[RF] R3 un reclassement entre membres"
 )
 source "$(dirname "$0")/_negatif.sh"
 run_mutations

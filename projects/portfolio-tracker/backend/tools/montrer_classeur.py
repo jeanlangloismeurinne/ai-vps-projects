@@ -1,5 +1,6 @@
 """Montre en texte le classeur (M7) établi depuis une carte et des comptes rangés en fichiers JSON (gratuit, sans base).
-Usage : python tools/montrer_classeur.py carte.json comptes.json [specialite]"""
+Usage : python tools/montrer_classeur.py carte.json comptes.json [specialite]
+        python tools/montrer_classeur.py --range contenu.json   (le `contenu` d'une ligne de `chiffrage_classeurs`)"""
 import json
 import sys
 
@@ -15,10 +16,16 @@ def md(v):
     return "—" if v is None else f"{v / 1e6:,.1f}"
 
 
-carte_j, comptes_j = json.load(open(sys.argv[1])), json.load(open(sys.argv[2]))
-carte = KS.depuis_dict(m6.Carte, carte_j.get("carte", carte_j), tolerant=True)
-comptes = CS.depuis_dict(comptes_j.get("comptes", comptes_j))
-k = K.etablir(carte, (), comptes, specialite=sys.argv[3] if len(sys.argv) > 3 else "")
+if sys.argv[1] == "--range":
+    from app.modules.classeur import serialisation as S  # noqa: E402
+    contenu = json.load(open(sys.argv[2]))
+    k = S.depuis_dict(K.Classeur, contenu["classeur"])
+    print(f"(rangé : carte rang {contenu['carte_vue']['rang']}, {contenu['corrections']} correction(s) rejouée(s), le {contenu['le']})")
+else:
+    carte_j, comptes_j = json.load(open(sys.argv[1])), json.load(open(sys.argv[2]))
+    carte = KS.depuis_dict(m6.Carte, carte_j.get("carte", carte_j), tolerant=True)
+    comptes = CS.depuis_dict(comptes_j.get("comptes", comptes_j))
+    k = K.etablir(carte, (), comptes, specialite=sys.argv[3] if len(sys.argv) > 3 else "")
 print(f"# {k.emetteur} — état {k.etat} {k.raison}")
 pub = k.colonnes_publiees()
 print("colonnes publiées :", " | ".join(f"{c.id} [{c.genre}]" for c in pub))

@@ -1,0 +1,25 @@
+# SpaceX — état pas_de_base aucune colonne publiée : aucun exercice publié avec un chiffre d'affaires dans les comptes; comptes annuels : aucune donnée structurée, comptes publiés en texte à ressaisir; titres de participation dont l'emplacement au bilan n'a pas pu être lu ou séparé
+colonnes publiées : 
+projection : 
+- Space [vendu; méthode marche_et_part; membre —] 
+- Connectivity [vendu; méthode somme_des_sous_lignes; membre spcx:ConnectivityMember] 
+  - broadband and mobile connectivity services provided through Starlink [vendu; méthode marche_et_part; membre —] 
+  - sale of the Starlink Kits (inclusive of the terminal) [vendu; méthode marche_et_part; membre —] 
+- SI [vendu; méthode somme_des_sous_lignes; membre spcx:SIMember] 
+  - Cursor × AI [vendu; méthode marche_et_part; membre —] 
+  - X × social media [vendu; méthode marche_et_part; membre —] 
+  - SI infrastructure solutions × cloud services [enterprise customers] [vendu; méthode marche_et_part; membre —] 
+  - Grok × AI [vendu; méthode marche_et_part; membre —] 
+  - programmes précoces et plateforme de « SI » [plateforme; méthode depense_de_plateforme; membre —] 
+- Starlink Mobile [en_construction; méthode accord_a_conclure; membre —] 
+suivis : 9 ; cases : 9 ; commande : 9 ; écartés : 0
+  M8 ← ('connectivity', 'broadband and mobile connectivity services provided through starlink') croissance_de_long_terme poids — débats 1 colonnes 1
+  M8 ← ('connectivity', 'sale of the starlink kits inclusive of the terminal') croissance_de_long_terme poids — débats 1 colonnes 1
+  M8 ← ('cursor', 'ai') croissance_de_long_terme poids — débats 0 colonnes 1
+  M8 ← ('grok', 'ai') croissance_de_long_terme poids — débats 0 colonnes 1
+  M8 ← ('si infrastructure solutions', 'cloud services') croissance_de_long_terme poids — débats 0 colonnes 1
+  M8 ← ('space', '') croissance_de_long_terme poids — débats 0 colonnes 1
+  M8 ← ('starlink mobile', '') croissance_de_long_terme poids — débats 0 colonnes 1
+  M8 ← ('starlink mobile', '') probabilite_de_conclusion poids — débats 0 colonnes 1
+  M8 ← ('x', 'social media') croissance_de_long_terme poids — débats 0 colonnes 1
+signal : aucun exercice publié avec un chiffre d'affaires dans les comptes

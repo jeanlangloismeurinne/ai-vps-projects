@@ -240,3 +240,39 @@ reste à donner à M6.
    transaction annulée), négatif 2 + 20/0 ; suite 8712 (seul rouge connu : `check_signature_modele_persist`).
    Reste ouvert : report des hypothèses d'une ligne que la carte scinde ou fond (aujourd'hui un conflit nommé).
 4. **Passage réel** NVDA, RVMD (SpaceX en troisième cas), lu en texte ; tri soldé (H13).
+   **Passage réel du 2026-12-20 — constats (gratuit ; textes : `mesures/2026-12-20-m7-lot4/`)** :
+   - **NVDA** : classeur rangé en production (rang 214, carte 620, aucune correction) **identique ligne à ligne** à
+     celui que le code établit sur les mêmes entrées (`tools/montrer_classeur.py --range`).
+   - **RVMD, SpaceX : pas de classeur rangé** — la route dit « carte pas encore validée par vous » : la lecture humaine
+     de la carte est ALLUMÉE en production, le classeur attend votre validation (cartes 621 et 622 relevées, pas
+     validées). Lus en texte hors rangement : RVMD base bouclée (197,6 M$ sur neuf mois, portés par daraxonrasib ×
+     PDAC 2L+) ; SpaceX « pas de base », le manque de M4 nommé (H3 tenu dans les deux cas).
+   - **DÉFAUT (H3, H8) — un chiffre publié part à la recherche** : NVDA exercice 2026, le classeur laisse 215,9 Md$
+     en « reste à répartir » et met **Data Center FY2026 en tête de la commande de M8 (poids 92,5 %)** ; or le 10-K
+     le publie : 193 737 M$, même membre `nvda:DataCenterMember` que la série neuve. M4 le range avec l'origine
+     `anterieur` (publié dans l'ancien découpage) et `_Publie` ne lit que `publie` et `passage`. Recoupement :
+     Data Center 193 737 + Gaming 16 042 + ProViz 3 191 + Automotive 2 349 + OEM 619 = **215 938, au dollar** —
+     les quatre derniers sont les anciens noms d'Edge sur la carte (Edge FY2026 = 22 201 M$), et « automotive »
+     est aussi un sous-marché d'Edge. À arbitrer (cause, pas l'exemple : toute société qui change de découpage).
+   - Tri H13 inventorié (rien supprimé) : `app/modele_entreprise/` (≈ 3 800 lignes) ; route `modele_entreprise_v2` ;
+     schémas `contracts/{modele_entreprise,architecture_signature,inventaire}_schema.py` ; `knowledge/ventilation_feed.py`
+     lit encore `modele_entreprise.referentiel` ; contrôles `check_{architecte,architecture_persist,inventaire,
+     modele_entreprise,modele_entreprise_persist,perimetre}` et leurs négatifs ; outils `architecte.py`,
+     `inventaire.py`, `montrer_architecture.py`. Le classeur n'importe rien de l'ancien paquet.
+   - **Le raccord de la société existe** (question de l'utilisateur, 2026-12-20 ; vérifié sur les pièces) : NVDA publie
+     le tableau « Revenue by Market Platform » (relations investisseurs, PDF trimestriel) avec **tous les trimestres
+     FY2025-FY2026 refaits dans le nouveau découpage**, et les 10-Q donnent les comparatifs refaits. FY2026 refait :
+     Hyperscale 123 781, ACIE 69 956 (Σ = Data Center 193 737), Edge 22 201 — au dollar avec l'ancien découpage.
+   - **DÉFAUT plus grave — trimestre par différence de cumuls à travers une reclassification** : au 2ᵉ trimestre
+     FY2027, NVDA a reclassé une société d'ACIE vers Hyperscale et refait les périodes passées. Le classeur prend
+     le T1 du 10-Q de T1 (Hyperscale 37 869, ACIE 37 377) et le T2 par différence (53 892 / 35 131) ; les chiffres
+     refaits sont **T1 43 050 / 32 196, T2 48 710 / 40 313**. Deux cases « publiées » fausses de 5 Md$, raccord
+     pourtant « bouclé » (le total, lui, ne bouge pas). Le 10-Q de T2 publie directement le trimestre (trois mois) :
+     M4 ne garde que les cumuls. Garde générale possible : comparatifs de l'an passé incohérents entre deux dépôts
+     (H1 FY26 46 428 − T1 FY26 17 599 = 28 829 ≠ T2 FY26 publié 24 168) → refait intervenu, différence interdite.
+   - **Corpus en retard** : le 10-Q du 3ᵉ trimestre FY2027 (déposé le 2026-12-09, chiffre d'affaires 115 844 M$)
+     n'est pas dans les comptes (établis le 2026-12-05).
+   - **Arbitrage du 2026-12-20 : corriger À LA SOURCE, dans M4** (lot ciblé, M4 rouvert) : (1) le trimestre publié
+     tel quel plutôt qu'une différence de cumuls ; (2) différence interdite quand les comparatifs montrent un refait,
+     motif nommé ; (3) le tableau de raccord de la société lu quand il existe ; (4) à défaut, l'ancien découpage pour
+     le même membre ou les anciens noms, marqué comme tel ; puis NVDA recollecté (10-Q du T3). Le classeur suit.

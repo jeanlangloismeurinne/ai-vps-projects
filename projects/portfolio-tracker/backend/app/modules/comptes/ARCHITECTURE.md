@@ -1,6 +1,6 @@
 # Comptes et segments — `app/modules/comptes/`
 
-Contrat **2.5.1**. Module M4 du plan `roadmap/V3/07-avant-comite.md` ; tri, questions tranchées et
+Contrat **2.6.0** (réouverture du 2026-12-20 : périodes refaites, `roadmap/V3/M4-reouverture-refaits.md`). Module M4 du plan `roadmap/V3/07-avant-comite.md` ; tri, questions tranchées et
 acceptation (C1-C12) : `roadmap/archive/V3-M4-comptes-segments.md`. **État : ACCEPTÉ le 2026-12-05** (C1-C12 tenus, passage réel NVDA, RVMD, SpaceX au contrat 2.5.1 ; relecture humaine laissée débrayée ; option C reportée, `roadmap/V3/07-avant-comite.md`).
 
 *Ce que ferait un vrai fonds* : quelqu'un remet les comptes au gabarit maison, chaque case avec son
@@ -92,6 +92,20 @@ pourquoi ; la plus récente l'emporte.
   Écran : `frontend/components/v2/ComptesEmetteur.js`, sur la page de l'émetteur.
 - Dépôts : `DepotMemoire` (contrôles), `depot_base` → `depot_base.py`, seul fichier à nommer les tables
   `comptes_etablissements` et `comptes_corrections` (migration 066, ajout seul gardé par trigger et privilèges).
+
+## Les périodes refaites par la société (réouverture du 2026-12-20, contrat 2.6.0)
+
+*Ce que ferait un vrai fonds* : quand la société reclasse un client ou change sa présentation, elle refait les
+périodes passées ; l'analyste prend la dernière version publiée d'une période, jamais un mélange de deux rapports.
+`segments.periodes_refaites` (pur), entre le relevé repris et la vue servie : un rapport publie le cumul depuis
+l'ouverture ET le trimestre seul ; leur différence, **dans le même rapport**, est le cumul précédent tel que ce rapport
+le voit. S'il diffère de la version d'un rapport plus ancien de plus d'1,5 unité d'arrondi (unité lue sur les
+montants, plafond au référentiel `periodes_refaites`), la période est refaite : le rapport récent en donne toute la
+vue (parents et enfants du même rapport ; un membre à l'arrondi près garde son chiffre publié), les cellules en écart
+portent l'origine `refait`, et chaque refait est nommé (`Ventilation.refaits` : membre, période, ancien, nouveau,
+rapports). Le trimestre seul ne devient jamais une période de la série. NVDA réel : T1 FY2027 Hyperscale
+37 869 → 43 051, ACIE 37 377 → 32 195 ; T1 FY2026 Hyperscale 17 599 → 22 260 (le tableau de raccord de la société).
+Gardé par `check_comptes` [RF] et `negatif_comptes.sh`.
 
 ## Comment c'est construit
 

@@ -261,11 +261,18 @@ class _Publie:
 
     def __init__(self, comptes: m4.Comptes | None):
         self.val: dict[tuple[str, str], tuple[float, Mapping[str, Any]]] = {}
+        # publié dans l'ANCIEN découpage (réouverture du 2026-12-20) : lu seulement pour le même membre que la ligne,
+        # quand le découpage retenu n'a rien à cette période (jamais réparti, jamais sommé sur des noms)
+        self.ant: dict[tuple[str, str], tuple[float, Mapping[str, Any]]] = {}
         self.enfants: dict[str, list[tuple[str, str]]] = {}
         self.axes: dict[str, str] = {}
         v = comptes.ventilation if comptes is not None else None
         for c in (v.cellules if v else ()):
-            if c.ligne != "chiffre_affaires" or c.origine not in ("publie", "passage"):
+            if c.ligne == "chiffre_affaires" and c.origine == "anterieur":
+                self.ant.setdefault((c.membre, c.periode), (float(c.valeur), {
+                    "document": c.document, "depot": c.depot, "concept": c.concept, "periode": c.periode,
+                    "membre": c.membre, "libelle": c.libelle, "origine": c.origine}))
+            if c.ligne != "chiffre_affaires" or c.origine not in ("publie", "passage", "refait"):
                 continue
             self.val.setdefault((c.membre, c.periode), (float(c.valeur), {
                 "document": c.document, "depot": c.depot, "concept": c.concept, "periode": c.periode,
@@ -289,6 +296,8 @@ class _Publie:
                 origine = C.DIFFERENCE_DE_CUMULS
             else:
                 x = self.val.get((mb, col.periode_m4))
+                if x is None and "+" not in membre:
+                    x = self.ant.get((mb, col.periode_m4))
                 if x is None:
                     return None
                 total += x[0]
@@ -351,9 +360,13 @@ def _cases_de_base(lignes: Sequence[C.Ligne], carte: m6.Carte, cols: Sequence[C.
             lu = P.montant(membres[x.cle], col) if membres[x.cle] else None
             if lu is not None:
                 v, pieces, origine = lu
-                cases.append(C.Case(x.cle, var, col.id, origine, v, v, v, pieces,
-                                    "cumul publié − cumul publié précédent" if origine == C.DIFFERENCE_DE_CUMULS
-                                    else ""))
+                formule = "cumul publié − cumul publié précédent" if origine == C.DIFFERENCE_DE_CUMULS else ""
+                if any(p.get("origine") == "anterieur" for p in pieces):
+                    formule = "publié dans l'ancien découpage, même membre : le découpage retenu n'existe pas à cette période"
+                if any(p.get("origine") == "refait" for p in pieces):
+                    formule = "; ".join(x for x in (formule, "période refaite par la société : cumul − trimestre "
+                                                    "seul du même rapport, qui remplace la version antérieure") if x)
+                cases.append(C.Case(x.cle, var, col.id, origine, v, v, v, pieces, formule))
                 connus[x.cle] = v
             elif x.statut not in vendent:
                 cases.append(C.Case(x.cle, var, col.id, C.PAS_ENCORE_VENDU, 0.0, 0.0, 0.0,
