@@ -71,6 +71,30 @@ def valider(r: Mapping[str, Any]) -> None:
     # Lot 3 : vos gestes sur le classeur.
     if "gestes" not in r or int(r["gestes"].get("motif_min", 0)) < 1:
         refus("gestes : motif_min absent ou inférieur à 1")
+    # Lot 5 : approximations (produits dont les dimensions se composent), lignes de la société, repères, calage.
+    for k in ("situation_financiere", "reperes", "calage", "triangulation"):
+        if k not in r:
+            refus(f"clé absente : {k}")
+    from . import approximation
+    for d in approximation.defauts_des_produits(r):
+        refus(d)
+    a = r["methode_de_depart"].get("approximation_de_depart")
+    if a is not None and not (a in r["methodes"] and r["methodes"][a].get("approximation")):
+        refus(f"approximation de départ : {a} n'est pas une méthode d'approximation du référentiel")
+    for spec in r["couts"]["lignes"]:
+        if spec.get("methode", "part_du_chiffre_affaires") not in r["methodes_des_couts"]:
+            refus(f"ligne de la société {spec['id']} : méthode inconnue")
+        if spec.get("genre", C.COUT) not in (C.COUT, C.SOCIETE):
+            refus(f"ligne de la société {spec['id']} : genre inconnu")
+    for mid, m in r["methodes_des_couts"].items():
+        for v in list(m["moteurs"]) + list(m.get("convergence", [])):
+            if v not in variables:
+                refus(f"méthode des coûts {mid} : variable inconnue {v}")
+    c = r["calage"]
+    if int(c["points_min"]) < 3 or not 0 < float(c["dispersion_max"]) or not 0 < float(c["ecart_hors_echantillon_max"]):
+        refus("calage : au moins 3 points, seuils positifs")
+    if not 0 < float(r["triangulation"]["poids_min"]) <= 1:
+        refus("triangulation : poids_min entre 0 et 1")
 
 
 @lru_cache(maxsize=1)
@@ -421,6 +445,31 @@ def _cases_de_base(lignes: Sequence[C.Ligne], carte: m6.Carte, cols: Sequence[C.
     return cases, raccords, contraintes, ponts, signaux
 
 
+def approximer(lignes: Sequence[C.Ligne], cases: Sequence[C.Case], cols: Sequence[C.Colonne],
+               ref: Mapping[str, Any]) -> tuple[list[C.Ligne], list[str]]:
+    """Arbitrage du 2026-12-21 : une ligne qui vend sans aucun chiffre publié à sa maille (toutes ses cases de base
+    sont des parts à estimer — son marché est réputé introuvable) prend la méthode d'approximation de départ du
+    référentiel, sauf si un kit lui en donne une. Une ligne somme de ses sous-lignes n'est jamais concernée."""
+    a = ref["methode_de_depart"].get("approximation_de_depart")
+    if not a or not cols:
+        return list(lignes), []
+    var = str(ref["variable_de_base"])
+    ids = {c.id for c in cols}
+    origines: dict[tuple[str, str], set[str]] = {}
+    for c in cases:
+        if c.variable == var and c.colonne in ids:
+            origines.setdefault(c.ligne, set()).add(c.origine)
+    out, signaux = [], []
+    for x in lignes:
+        if (x.genre == C.REVENU and x.methode.origine == "gabarit" and x.methode.id != "somme_des_sous_lignes"
+                and origines.get(x.cle) == {C.PART_A_ESTIMER}):
+            m = methode(ref, a, motif="aucun chiffre publié à la maille de la ligne : son marché est reconstruit "
+                                      "depuis des grandeurs observables")
+            x = C.Ligne(**{**x.__dict__, "methodes": (m,)})
+        out.append(x)
+    return out, signaux
+
+
 # ── Les hypothèses à remplir ────────────────────────────────────────────────────────────────────────
 
 def cases_de_methode(cle: tuple[str, str], m: C.Methode, proj: Sequence[C.Colonne], ref: Mapping[str, Any]
@@ -443,48 +492,190 @@ def _hypotheses(lignes: Sequence[C.Ligne], proj: Sequence[C.Colonne], ref: Mappi
     return out
 
 
+def valeur_des_comptes(comptes: m4.Comptes, ligne: str, periode: str) -> tuple[float, tuple[Mapping[str, Any], ...]] | None:
+    """Une ligne des comptes de M4 à une période : sa valeur et ses pièces ; « compté zéro » par M4 vaut zéro (une
+    valeur mesurée, #47) ; absente ou non relevée : None."""
+    c = comptes.case(ligne, periode)
+    if c is None:
+        return None
+    if c.valeur is not None:
+        return float(c.valeur), tuple(dict(o) for o in c.origines)
+    if c.etat == "compte_zero":
+        return 0.0, ({"ligne": ligne, "periode": periode, "etat": "compte_zero"},)
+    return None
+
+
+def _instant(exercice: str) -> str:
+    return "B" + exercice[2:]
+
+
+def _ratio_de(comptes: m4.Comptes, spec: Mapping[str, Any], e: str, den_id: str
+              ) -> tuple[float | None, float | None, tuple[Mapping[str, Any], ...], list[str]]:
+    """(numérateur, dénominateur, pièces, termes absents) d'une ligne de la société à l'exercice `e`. Un seul terme :
+    sa valeur absolue (les comptes publient les charges avec des signes variables) ; plusieurs : « -x » se soustrait."""
+    termes = list(spec.get("numerateur", [spec["id"]]))
+    per = _instant(e) if spec.get("instant") else e
+    num, pieces, absents = 0.0, [], []
+    for t in termes:
+        signe, nom = (-1.0, t[1:]) if t.startswith("-") else (1.0, t)
+        lu = valeur_des_comptes(comptes, nom, per)
+        if lu is None:
+            absents.append(nom)
+            continue
+        num += signe * (abs(lu[0]) if len(termes) == 1 else lu[0])
+        pieces += list(lu[1])
+    d = valeur_des_comptes(comptes, den_id, e)
+    if d is not None:
+        pieces += list(d[1])
+    return (None if absents else num), (None if d is None else d[0]), tuple(pieces), absents
+
+
 def _couts(comptes: m4.Comptes, base: C.Colonne, proj: Sequence[C.Colonne], ref: Mapping[str, Any]
            ) -> tuple[list[C.Ligne], list[C.Case], list[str]]:
-    """Les coûts au niveau de la société. Méthode de départ : la part du chiffre d'affaires ; mais quand la ligne
-    dépasse au dernier exercice le seuil du référentiel (une société qui vend peu ou rien), une part n'a pas de sens
-    et la méthode de départ est le montant annuel. L'historique suit la méthode retenue."""
+    """Les lignes de la société (coûts, impôt, besoin en fonds de roulement…). Chacune est un ratio des comptes de
+    M4 (référentiel, section `couts`) ; méthode de départ : la sienne (défaut : part du chiffre d'affaires), mais
+    quand le dénominateur est nul ou négatif au dernier exercice, ou le ratio au-delà du seuil (une société qui vend
+    peu ou rien), un ratio n'a pas de sens et la méthode de départ est le montant annuel, motivée. L'historique suit
+    la méthode retenue."""
     k = ref["couts"]
-    den_id = str(k["denominateur"])
     exercices = sorted({c.periode for c in comptes.cases if _EXERCICE.match(c.periode)})
     exercices = [e for e in exercices if e <= base.periode_m4][-int(k["exercices_d_historique"]):]
-    detail = [c.id for c in proj if c.etage == C.DETAILLE]
     lignes, cases, signaux = [], [], []
-
-    def lu(ligne: str, e: str) -> m4.Case | None:
-        c = comptes.case(ligne, e)
-        return c if c is not None and c.valeur is not None else None
-
     for spec in k["lignes"]:
         cle = ("#couts", spec["id"])
-        num, den = lu(spec["id"], base.periode_m4), lu(den_id, base.periode_m4)
-        en_part = num is not None and den is not None and den.valeur > 0 and \
-            abs(num.valeur) / den.valeur <= float(k["part_au_plus"])
-        mid = "part_du_chiffre_affaires" if en_part else "montant_annuel"
-        m = ref["methodes_des_couts"][mid]
-        motif = "" if en_part else (f"dernier exercice : au-delà de {float(k['part_au_plus']):.0%} du chiffre "
-                                    "d'affaires, ou chiffre d'affaires nul ou non relevé")
-        lignes.append(C.Ligne(cle=cle, nom=str(spec["libelle"]), niveau=0, parent=None, genre=C.COUT, statut="",
-                              methodes=(methode_de_cout(ref, mid, str(spec["libelle"]), motif=motif),)))
+        den_id = str(spec.get("denominateur", k["denominateur"]))
+        mid_ratio = str(spec.get("methode", "part_du_chiffre_affaires"))
+        genre = str(spec.get("genre", C.COUT))
+        num, den, _, _ = _ratio_de(comptes, spec, base.periode_m4, den_id)
+        en_ratio = num is not None and den is not None and den > 0 and abs(num) / den <= float(k["part_au_plus"])
+        mid = mid_ratio if en_ratio else "montant_annuel"
+        motif = "" if en_ratio else (f"dernier exercice : {den_id} nul, négatif ou non relevé, ou ratio au-delà de "
+                                     f"{float(k['part_au_plus']):.0%}")
+        lignes.append(C.Ligne(cle=cle, nom=str(spec["libelle"]), niveau=0, parent=None, genre=genre, statut="",
+                              methodes=(methode_de_cout(ref, mid, str(spec["libelle"]), motif=motif),),
+                              montant_de_base=None if num is None else abs(num)))
         methode_ = lignes[-1].methode
-        var = m["moteurs"][0]
+        var = ref["methodes_des_couts"][mid]["moteurs"][0]
         for e in exercices:
-            n, d = lu(spec["id"], e), lu(den_id, e)
-            if n is None or (en_part and (d is None or not d.valeur)):
-                cases.append(C.Case(cle, var, e, C.VIDE, formule="non calculable : ligne ou chiffre d'affaires non "
-                                                                  "relevé dans les comptes"))
-                signaux.append(f"coût « {spec['libelle']} » {e} : non relevé dans les comptes")
+            n, d, pieces, absents = _ratio_de(comptes, spec, e, den_id)
+            if n is None or (en_ratio and (d is None or not d > 0)):
+                manque = ", ".join(absents) or den_id
+                cases.append(C.Case(cle, var, e, C.VIDE, formule=f"non calculable : {manque} non relevé dans les "
+                                                                  "comptes, ou dénominateur nul ou négatif"))
+                signaux.append(f"« {spec['libelle']} » {e} : non calculable ({manque})")
                 continue
-            r = abs(float(n.valeur)) / float(d.valeur) if en_part else abs(float(n.valeur))
-            pieces = tuple(dict(o) for o in n.origines) + (tuple(dict(o) for o in d.origines) if en_part else ())
+            r = n / d if en_ratio else n
+            termes = " ".join(spec.get("numerateur", [spec["id"]]))
             cases.append(C.Case(cle, var, e, C.CALCULE, r, r, r, pieces,
-                                formule=f"{spec['id']} / {den_id} (comptes)" if en_part
-                                else f"{spec['id']} (comptes, valeur absolue)"))
+                                formule=(f"({termes}) / {den_id} (comptes)" if en_ratio else f"{termes} (comptes)")
+                                + (" — postes de bilan à la clôture" if spec.get("instant") else "")))
         cases += cases_de_methode(cle, methode_, proj, ref)
+    return lignes, cases, signaux
+
+
+def _methode_fixe(id_: str, libelle: str, moteurs: Sequence[str], formule: str) -> C.Methode:
+    """Une méthode propre aux lignes de la situation financière : aucune autre ne la remplace par un geste."""
+    return C.Methode(id=id_, libelle=libelle, moteurs=tuple(moteurs), formule=formule)
+
+
+def _situation(comptes: m4.Comptes, cols: Sequence[C.Colonne], proj: Sequence[C.Colonne], ref: Mapping[str, Any]
+               ) -> tuple[list[C.Ligne], list[C.Case], list[str]]:
+    """La situation financière (arbitrage du 2026-12-21) : trésorerie nette au dernier bilan et, si la société
+    consomme sa trésorerie, ses mois de survie ; les actions (émissions nettes passées, nombre d'actions, dilution à
+    venir) ; le flux de trésorerie disponible ; les repères de l'année 1 (prévision de la direction, consensus)."""
+    sf = ref["situation_financiere"]
+    detail = [c.id for c in proj if c.etage == C.DETAILLE]
+    lignes, cases, signaux = [], [], []
+    exercices = sorted({c.periode for c in comptes.cases if _EXERCICE.match(c.periode)})
+    exercices = [e for e in exercices if e <= cols[0].periode_m4][-int(ref["couts"]["exercices_d_historique"]):]
+    # Trésorerie nette au dernier bilan publié (colonne dont la fin est la date du bilan, sinon sans colonne).
+    bilans = sorted({c.periode for c in comptes.cases if c.periode.startswith("B")})
+    cle_t = ("#societe", "tresorerie")
+    lignes.append(C.Ligne(cle=cle_t, nom="trésorerie et financement", niveau=0, parent=None, genre=C.SOCIETE,
+                          statut="", methodes=(_methode_fixe(
+                              "situation_de_tresorerie", "trésorerie nette et mois de survie", (),
+                              "liquidités − dettes financières au dernier bilan ; mois de survie = liquidités ÷ "
+                              "consommation mensuelle du dernier exercice"),)))
+    if bilans:
+        b = bilans[-1]
+        col = next((c.id for c in cols if c.fin == b[1:]), "")
+        liq, det, pieces, absents = 0.0, 0.0, [], []
+        for nom in sf["liquidites"] + sf["dettes"]:
+            lu = valeur_des_comptes(comptes, nom, b)
+            if lu is None:
+                absents.append(nom)
+                continue
+            if nom in sf["liquidites"]:
+                liq += abs(lu[0])
+            else:
+                det += abs(lu[0])
+            pieces += list(lu[1])
+        if valeur_des_comptes(comptes, sf["liquidites"][0], b) is None:
+            cases.append(C.Case(cle_t, "tresorerie_nette", col, C.VIDE,
+                                formule=f"trésorerie non relevée au bilan du {b[1:]}"))
+            signaux.append(f"trésorerie non relevée au bilan du {b[1:]}")
+        else:
+            tn = liq - det
+            cases.append(C.Case(cle_t, "tresorerie_nette", col, C.CALCULE, tn, tn, tn, tuple(pieces),
+                                formule=f"({' + '.join(sf['liquidites'])}) − ({' + '.join(sf['dettes'])}) au bilan "
+                                        f"du {b[1:]}" + (f" ; non relevé, compté absent : {', '.join(absents)}"
+                                                         if absents else "")))
+            fl = valeur_des_comptes(comptes, sf["flux_disponible"], exercices[-1]) if exercices else None
+            if fl is not None and fl[0] < 0:
+                mois = liq / (-fl[0] / 12)
+                cases.append(C.Case(cle_t, "mois_de_survie", col, C.CALCULE, mois, mois, mois,
+                                    tuple(pieces) + fl[1], formule=f"liquidités au {b[1:]} ÷ (flux de trésorerie "
+                                                                   f"disponible de {exercices[-1]} ÷ 12)"))
+    else:
+        cases.append(C.Case(cle_t, "tresorerie_nette", "", C.VIDE, formule="aucun bilan dans les comptes"))
+        signaux.append("aucun bilan dans les comptes : trésorerie nette non calculable")
+    # Les actions.
+    cle_a = ("#societe", "actions")
+    lignes.append(C.Ligne(cle=cle_a, nom="actions et dilution", niveau=0, parent=None, genre=C.SOCIETE, statut="",
+                          methodes=(_methode_fixe("actions_et_dilution", "nombre d'actions et dilution nette",
+                                                  ("nombre_d_actions", "dilution_nette"),
+                                                  "actions à venir = actions diluées × (1 + dilution nette), année "
+                                                  "par année"),)))
+    for e in exercices:
+        em = valeur_des_comptes(comptes, sf["emissions"], e)
+        ra = valeur_des_comptes(comptes, sf["rachats"], e)
+        if em is None and ra is None:
+            cases.append(C.Case(cle_a, "emissions_nettes_d_actions", e, C.VIDE,
+                                formule="émissions et rachats d'actions non relevés dans les comptes"))
+            continue
+        n = abs(em[0] if em else 0.0) - abs(ra[0] if ra else 0.0)
+        cases.append(C.Case(cle_a, "emissions_nettes_d_actions", e, C.CALCULE, n, n, n,
+                            (em[1] if em else ()) + (ra[1] if ra else ()),
+                            formule=f"{sf['emissions']} − {sf['rachats']} (comptes)"
+                                    + ("" if em and ra else " ; un des deux non relevé, compté absent")))
+    cases.append(C.Case(cle_a, "nombre_d_actions", "", C.VIDE,
+                        formule="les comptes de M4 ne relèvent pas le nombre d'actions : à relever"))
+    cases += [C.Case(cle_a, "dilution_nette", col, C.VIDE) for col in detail]
+    # Le flux de trésorerie disponible : l'historique des comptes, projeté par la formule (rien à remplir ici).
+    cle_f = ("#societe", "flux_disponible")
+    lignes.append(C.Ligne(cle=cle_f, nom="flux de trésorerie disponible", niveau=0, parent=None, genre=C.SOCIETE,
+                          statut="", methodes=(_methode_fixe(
+                              "flux_disponible", "flux de trésorerie disponible", (),
+                              "résultat d'exploitation × (1 − taux d'impôt) + amortissements − investissements "
+                              "corporels − variation du besoin en fonds de roulement"),)))
+    for e in exercices:
+        fl = valeur_des_comptes(comptes, sf["flux_disponible"], e)
+        if fl is None:
+            cases.append(C.Case(cle_f, "flux_de_tresorerie_disponible", e, C.VIDE,
+                                formule="non relevé dans les comptes"))
+        else:
+            cases.append(C.Case(cle_f, "flux_de_tresorerie_disponible", e, C.CALCULE, fl[0], fl[0], fl[0], fl[1],
+                                formule=f"{sf['flux_disponible']} (comptes)"))
+    # Les repères de l'année 1.
+    cle_r = ("#societe", "reperes")
+    lignes.append(C.Ligne(cle=cle_r, nom="repères de l'année 1", niveau=0, parent=None, genre=C.SOCIETE, statut="",
+                          methodes=(_methode_fixe("reperes", "prévision de la direction et consensus des analystes",
+                                                  ("prevision_de_la_direction", "consensus_des_analystes"),
+                                                  "repères : la projection de l'année 1 se confronte à la prévision "
+                                                  "publiée et au consensus ; l'écart se justifie"),)))
+    cases.append(C.Case(cle_r, "prevision_de_la_direction", "", C.VIDE))
+    cases += [C.Case(cle_r, "consensus_des_analystes", c.id, C.VIDE)
+              for c in proj[:int(ref["reperes"]["annees_du_consensus"])]]
     return lignes, cases, signaux
 
 
@@ -518,17 +709,17 @@ def commande(lignes: Sequence[C.Ligne], cases: Sequence[C.Case], cols: Sequence[
     base = {c.ligne: c for c in cases if c.colonne == derniere and c.variable == var_base}
     total = next((r.total for r in raccords if r.colonne == derniere and r.total), 0.0)
     ca_ex = next((r.total for r in raccords if cols and r.colonne == cols[0].id and r.total is not None), 0.0)
-    montants: dict[tuple[str, str], float] = {}
-    for c in cases:
-        if cols and c.colonne == cols[0].id and c.origine == C.CALCULE and par_cle[c.ligne].genre == C.COUT:
-            montants[c.ligne] = c.central * ca_ex if c.variable == "part_du_chiffre_affaires" else c.central
-    echelle = max(ca_ex, sum(montants.values()))
+    montants = {x.cle: x.montant_de_base for x in lignes if x.montant_de_base is not None}
+    echelle = max(ca_ex, sum(m for k, m in montants.items() if par_cle[k].genre == C.COUT))
+    seuil = float(ref["triangulation"]["poids_min"])
 
     def poids(cle: tuple[str, str]) -> tuple[float | None, bool]:
         x = par_cle.get(cle)
         if x is None:
             return None, False
-        if x.genre == C.COUT:
+        if cle == ("#societe", "reperes"):
+            return 1.0, False     # les repères portent sur tout le chiffre d'affaires
+        if x.genre in (C.COUT, C.SOCIETE):
             return (montants[cle] / echelle, False) if cle in montants and echelle else (None, False)
         c = base.get(cle)
         if c is not None and c.origine == C.PAS_ENCORE_VENDU:
@@ -548,7 +739,8 @@ def commande(lignes: Sequence[C.Ligne], cases: Sequence[C.Case], cols: Sequence[
     for (cle, var), colonnes in groupes.items():
         p, au_plus = poids(cle)
         out.append(C.Commande(ligne=cle, variable=var, colonnes=tuple(colonnes), poids=p, au_plus=au_plus,
-                              debats=tuple(debats.get(cle, ()))))
+                              debats=tuple(debats.get(cle, ())),
+                              trianguler=p is not None and p >= seuil and cle != ("#societe", "reperes")))
     out.sort(key=lambda c: (-(c.poids if c.poids is not None else -1.0), -len(c.debats), c.ligne, c.variable))
     return out
 
@@ -578,12 +770,18 @@ def etablir(carte: m6.Carte, gestes: Sequence[m6.Geste], comptes: m4.Comptes | N
         c2, raccords, contraintes, ponts, s3 = _cases_de_base(lignes, carte, cols, comptes, ref)
         cases += c2
         signaux += s3
+        lignes, s5 = approximer(lignes, cases, cols, ref)
+        signaux += s5
     cases += _hypotheses(lignes, proj, ref)
     if cols:
         lc, cc, s4 = _couts(comptes, cols[0], proj, ref)
         lignes += lc
         cases += cc
         signaux += s4
+        ls, cs, s6 = _situation(comptes, cols, proj, ref)
+        lignes += ls
+        cases += cs
+        signaux += s6
     suivis = [C.Suivi(nom=a.nom, angle=a.angle, parametre=a.parametre, lignes=tuple(a.lignes),
                       piece={"libelle": a.piece.libelle, **dict(a.piece.origines)}) for a in carte.axes]
     return C.Classeur(
@@ -655,7 +853,7 @@ def defauts(classeur: C.Classeur) -> list[str]:
     out += [f"raccord de statut inconnu {r.colonne}" for r in classeur.raccords
             if r.statut not in (C.BOUCLE, C.ECART, C.RESTE_A_REPARTIR, C.PAS_DE_TOTAL)]
     out += [f"colonne de genre inconnu {x.id}" for x in classeur.colonnes if x.genre not in C.GENRES_DE_COLONNE]
-    out += [f"ligne de genre inconnu {x.nom}" for x in classeur.lignes if x.genre not in (C.REVENU, C.COUT)]
+    out += [f"ligne de genre inconnu {x.nom}" for x in classeur.lignes if x.genre not in C.GENRES_DE_LIGNE]
     out += [f"ligne sans méthode {x.nom}" for x in classeur.lignes if not x.methodes]
     if classeur.etat == C.PAS_DE_BASE:
         if classeur.raccords or not classeur.raison.strip():

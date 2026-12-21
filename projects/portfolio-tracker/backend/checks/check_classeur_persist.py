@@ -500,6 +500,13 @@ async def main() -> None:
                                      + (f" — tables absentes : {', '.join(absentes)}" if absentes else "")):
             await conn.close()
             return
+        # Lot 5 : la migration 074 élargit le genre d'une ligne (« societe ») ; sans elle, le classeur est refusé.
+        defn = await conn.fetchval("SELECT obj_description(oid, 'pg_constraint') FROM pg_constraint "
+                                   "WHERE conname = 'chiffrage_classeurs_lignes'")
+        if not b.check(defn is not None and "migration 074" in defn,
+                       f"[B0]{etiquette} migration 074 appliquée sur cette base (genre de ligne « societe »)"):
+            await conn.close()
+            return
         avant = [await RS.compte(conn, t) for t in TABLES + TABLES_DU_PASSAGE]
         tr = conn.transaction()
         await tr.start()

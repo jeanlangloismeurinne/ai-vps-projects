@@ -1,5 +1,5 @@
 {
-  "version": "1.2.0",
+  "version": "1.3.0",
   "_role": "Référentiel du classeur (M7) : ce que le fonds décide, jamais écrit dans le code. Dossier : roadmap/V3/M7-modele-entreprise.md (arbitrages du 2026-12-19).",
   "horizon": {
     "_role": "Dix ans en deux étages : détaillé ligne par ligne, puis convergence vers un état normatif ; au-delà, la valeur terminale (M10).",
@@ -19,13 +19,21 @@
       "libelle": "chiffre d'affaires de la ligne",
       "unite": "$",
       "periode": "exercice",
-      "definition": "Ce que la ligne vend sur la période : publié quand la société le publie à cette maille, sinon part à estimer sous le total publié qui la contient."
+      "definition": "Ce que la ligne vend sur la période : publié quand la société le publie à cette maille, sinon part à estimer sous le total publié qui la contient.",
+      "dimension": {
+        "$": 1,
+        "an": -1
+      }
     },
     "taille_du_marche": {
       "libelle": "taille du marché",
       "unite": "$",
       "periode": "exercice",
-      "definition": "Dépense annuelle des clients que l'offre de la ligne peut servir telle qu'elle existe, à la période dite ; un marché d'extension (offre non encore vendue) est une autre ligne, jamais un plafond de celle-ci."
+      "definition": "Dépense annuelle des clients que l'offre de la ligne peut servir telle qu'elle existe, à la période dite ; un marché d'extension (offre non encore vendue) est une autre ligne, jamais un plafond de celle-ci.",
+      "dimension": {
+        "$": 1,
+        "an": -1
+      }
     },
     "croissance_du_marche": {
       "libelle": "croissance du marché",
@@ -37,7 +45,8 @@
       "libelle": "part prise",
       "unite": "%",
       "periode": "exercice",
-      "definition": "Chiffre d'affaires de la ligne rapporté à la taille du marché, à la même période ; calculée, jamais déclarée, jamais mesurée sur des revenus futurs."
+      "definition": "Chiffre d'affaires de la ligne rapporté à la taille du marché, à la même période ; calculée, jamais déclarée, jamais mesurée sur des revenus futurs.",
+      "dimension": {}
     },
     "annee_de_lancement": {
       "libelle": "année de lancement",
@@ -104,10 +113,205 @@
       "unite": "$",
       "periode": "exercice",
       "definition": "Le montant d'une ligne de coûts sur l'exercice, quand une part du chiffre d'affaires n'a pas de sens (société qui vend peu ou rien)."
+    },
+    "population_observable": {
+      "libelle": "population observable",
+      "unite": "unités/an",
+      "periode": "exercice",
+      "definition": "Nombre annuel d'unités observables (véhicules vendus, patients traités, machines livrées…), publié par un tiers ou par la société, dont une part utilise le type d'offre de la ligne. Grandeur publiée : jamais une hypothèse.",
+      "dimension": {
+        "unite": 1,
+        "an": -1
+      }
+    },
+    "taux_de_penetration": {
+      "libelle": "taux de pénétration",
+      "unite": "(0-1)",
+      "periode": "exercice",
+      "definition": "Part de la population observable qui utilise (ou utilisera) le type d'offre de la ligne, l'année dite.",
+      "dimension": {}
+    },
+    "valeur_par_unite": {
+      "libelle": "valeur par unité",
+      "unite": "$/unité",
+      "periode": "exercice",
+      "definition": "Dépense pour le type d'offre de la ligne par unité de la population (contenu par véhicule, prix d'un traitement…).",
+      "dimension": {
+        "$": 1,
+        "unite": -1
+      }
+    },
+    "depense_des_clients": {
+      "libelle": "dépense d'un groupe de clients",
+      "unite": "$/an",
+      "periode": "exercice",
+      "definition": "Dépense annuelle publiée d'un groupe de clients identifié (investissements des grands clouds, budget d'un programme public…), dont une part va au type d'offre de la ligne.",
+      "dimension": {
+        "$": 1,
+        "an": -1
+      }
+    },
+    "part_consacree": {
+      "libelle": "part consacrée à l'offre",
+      "unite": "(0-1)",
+      "periode": "exercice",
+      "definition": "Part de la dépense du groupe de clients consacrée au type d'offre de la ligne.",
+      "dimension": {}
+    },
+    "base_installee": {
+      "libelle": "base installée",
+      "unite": "unités",
+      "periode": "exercice",
+      "definition": "Nombre d'unités de la ligne en service chez les clients, en fin d'année.",
+      "dimension": {
+        "unite": 1
+      }
+    },
+    "taux_de_renouvellement": {
+      "libelle": "taux de renouvellement",
+      "unite": "/an",
+      "periode": "exercice",
+      "definition": "Part de la base installée remplacée ou réapprovisionnée chaque année.",
+      "dimension": {
+        "an": -1
+      }
+    },
+    "prix_unitaire": {
+      "libelle": "prix unitaire",
+      "unite": "$/unité",
+      "periode": "exercice",
+      "definition": "Prix moyen d'une unité vendue par la ligne.",
+      "dimension": {
+        "$": 1,
+        "unite": -1
+      }
+    },
+    "volumes": {
+      "libelle": "volumes vendus",
+      "unite": "unités/an",
+      "periode": "exercice",
+      "definition": "Nombre d'unités vendues par la ligne dans l'année.",
+      "dimension": {
+        "unite": 1,
+        "an": -1
+      }
+    },
+    "nombre_de_clients": {
+      "libelle": "nombre de clients",
+      "unite": "clients",
+      "periode": "exercice",
+      "definition": "Clients actifs de la ligne en moyenne sur l'année.",
+      "dimension": {
+        "client": 1
+      }
+    },
+    "revenu_par_client": {
+      "libelle": "revenu par client",
+      "unite": "$/client/an",
+      "periode": "exercice",
+      "definition": "Chiffre d'affaires annuel moyen de la ligne par client actif.",
+      "dimension": {
+        "$": 1,
+        "client": -1,
+        "an": -1
+      }
+    },
+    "carnet_de_commandes": {
+      "libelle": "carnet de commandes",
+      "unite": "$",
+      "periode": "exercice",
+      "definition": "Commandes fermes de la ligne restant à livrer en début d'année, publiées par la société.",
+      "dimension": {
+        "$": 1
+      }
+    },
+    "rythme_d_ecoulement": {
+      "libelle": "rythme d'écoulement",
+      "unite": "/an",
+      "periode": "exercice",
+      "definition": "Part du carnet de commandes livrée (donc facturée) dans l'année.",
+      "dimension": {
+        "an": -1
+      }
+    },
+    "taux_d_impot": {
+      "libelle": "taux d'impôt",
+      "unite": "(0-1)",
+      "periode": "exercice",
+      "definition": "Impôt sur le résultat rapporté au résultat avant impôt de l'exercice.",
+      "dimension": {}
+    },
+    "tresorerie_nette": {
+      "libelle": "trésorerie nette",
+      "unite": "$",
+      "periode": "sans_periode",
+      "definition": "Trésorerie et placements moins dettes financières, au dernier bilan publié.",
+      "dimension": {
+        "$": 1
+      }
+    },
+    "mois_de_survie": {
+      "libelle": "mois de survie",
+      "unite": "mois",
+      "periode": "sans_periode",
+      "definition": "Liquidités du dernier bilan divisées par la consommation mensuelle de trésorerie du dernier exercice (flux de trésorerie disponible négatif) : combien de temps la société tient sans financement.",
+      "dimension": {}
+    },
+    "emissions_nettes_d_actions": {
+      "libelle": "émissions nettes d'actions",
+      "unite": "$",
+      "periode": "exercice",
+      "definition": "Émissions d'actions moins rachats d'actions de l'exercice (tableau des flux) : positif dilue, négatif relue.",
+      "dimension": {
+        "$": 1
+      }
+    },
+    "nombre_d_actions": {
+      "libelle": "nombre d'actions diluées",
+      "unite": "actions",
+      "periode": "sans_periode",
+      "definition": "Nombre moyen d'actions diluées du dernier exercice ; la valeur par action en dépend.",
+      "dimension": {}
+    },
+    "dilution_nette": {
+      "libelle": "dilution nette",
+      "unite": "%/an",
+      "periode": "exercice",
+      "definition": "Variation annuelle du nombre d'actions diluées : émissions (rémunération en actions, levées) moins rachats.",
+      "dimension": {}
+    },
+    "flux_de_tresorerie_disponible": {
+      "libelle": "flux de trésorerie disponible",
+      "unite": "$",
+      "periode": "exercice",
+      "definition": "Flux d'exploitation moins investissements corporels de l'exercice ; projeté : résultat d'exploitation après impôt + amortissements − investissements − variation du besoin en fonds de roulement.",
+      "dimension": {
+        "$": 1,
+        "an": -1
+      }
+    },
+    "prevision_de_la_direction": {
+      "libelle": "prévision de la direction",
+      "unite": "$",
+      "periode": "sans_periode",
+      "definition": "Chiffre d'affaires annoncé par la direction pour la prochaine période (trimestre ou exercice), fourchette publiée en bas et haut ; la période est dite avec la pièce.",
+      "dimension": {
+        "$": 1
+      }
+    },
+    "consensus_des_analystes": {
+      "libelle": "consensus des analystes",
+      "unite": "$",
+      "periode": "exercice",
+      "definition": "Moyenne des prévisions de chiffre d'affaires des analystes pour l'exercice, d'une source admise ; bas et haut = prévisions extrêmes publiées.",
+      "dimension": {
+        "$": 1,
+        "an": -1
+      }
     }
   },
   "methodes": {
-    "_role": "Une méthode = ses moteurs (variables à remplir) et la formule qui les combine. M8 en propose une autre pour une ligne quand une donnée reste introuvable (arbitrage du 2026-12-19).",
+    "_role": "Une méthode = ses moteurs (variables à remplir) et la formule qui les combine. `produit` : les moteurs dont le produit donne le chiffre d'affaires de la ligne — leurs dimensions se composent jusqu'à celle du chiffre d'affaires, vérifié à la lecture du référentiel. `approximation` : le marché est reconstruit depuis des grandeurs observables (arbitrage du 2026-12-21 : méthode de départ quand la grandeur visée est réputée introuvable). M8 en propose une autre pour une ligne quand une donnée reste introuvable (arbitrage du 2026-12-19).",
     "marche_et_part": {
       "libelle": "marché × part prise",
       "moteurs": [
@@ -118,6 +322,10 @@
       "formule": "chiffre d'affaires = taille du marché × part prise",
       "convergence": [
         "croissance_de_long_terme"
+      ],
+      "produit": [
+        "taille_du_marche",
+        "part_de_marche"
       ]
     },
     "lancement_et_pic": {
@@ -158,10 +366,110 @@
       "moteurs": [],
       "formule": "chiffre d'affaires = somme des sous-lignes",
       "convergence": []
+    },
+    "population_penetration_valeur": {
+      "libelle": "population × pénétration × valeur par unité × part prise",
+      "moteurs": [
+        "population_observable",
+        "taux_de_penetration",
+        "valeur_par_unite",
+        "part_de_marche"
+      ],
+      "produit": [
+        "population_observable",
+        "taux_de_penetration",
+        "valeur_par_unite",
+        "part_de_marche"
+      ],
+      "formule": "chiffre d'affaires = population observable × taux de pénétration × valeur par unité × part prise (le marché est reconstruit depuis une population publiée)",
+      "convergence": [
+        "croissance_de_long_terme"
+      ],
+      "approximation": true
+    },
+    "depense_des_clients_et_part": {
+      "libelle": "dépense des clients × part consacrée × part prise",
+      "moteurs": [
+        "depense_des_clients",
+        "part_consacree",
+        "part_de_marche"
+      ],
+      "produit": [
+        "depense_des_clients",
+        "part_consacree",
+        "part_de_marche"
+      ],
+      "formule": "chiffre d'affaires = dépense publiée d'un groupe de clients × part consacrée à l'offre × part prise",
+      "convergence": [
+        "croissance_de_long_terme"
+      ],
+      "approximation": true
+    },
+    "base_installee_et_renouvellement": {
+      "libelle": "base installée × renouvellement × prix",
+      "moteurs": [
+        "base_installee",
+        "taux_de_renouvellement",
+        "prix_unitaire"
+      ],
+      "produit": [
+        "base_installee",
+        "taux_de_renouvellement",
+        "prix_unitaire"
+      ],
+      "formule": "chiffre d'affaires = base installée × taux de renouvellement × prix unitaire",
+      "convergence": [
+        "croissance_de_long_terme"
+      ]
+    },
+    "volumes_et_prix": {
+      "libelle": "volumes × prix",
+      "moteurs": [
+        "volumes",
+        "prix_unitaire"
+      ],
+      "produit": [
+        "volumes",
+        "prix_unitaire"
+      ],
+      "formule": "chiffre d'affaires = volumes vendus × prix unitaire",
+      "convergence": [
+        "croissance_de_long_terme"
+      ]
+    },
+    "clients_et_revenu_par_client": {
+      "libelle": "clients × revenu par client",
+      "moteurs": [
+        "nombre_de_clients",
+        "revenu_par_client"
+      ],
+      "produit": [
+        "nombre_de_clients",
+        "revenu_par_client"
+      ],
+      "formule": "chiffre d'affaires = nombre de clients × revenu annuel par client",
+      "convergence": [
+        "croissance_de_long_terme"
+      ]
+    },
+    "carnet_et_ecoulement": {
+      "libelle": "carnet de commandes × écoulement",
+      "moteurs": [
+        "carnet_de_commandes",
+        "rythme_d_ecoulement"
+      ],
+      "produit": [
+        "carnet_de_commandes",
+        "rythme_d_ecoulement"
+      ],
+      "formule": "chiffre d'affaires = carnet de commandes en début d'année × rythme d'écoulement",
+      "convergence": [
+        "croissance_de_long_terme"
+      ]
     }
   },
   "methode_de_depart": {
-    "_role": "La méthode de départ d'une ligne selon son statut dans la carte ; un kit de spécialité la remplace statut par statut. Sans kit : le gabarit générique.",
+    "_role": "La méthode de départ d'une ligne : le kit de sa spécialité s'il en prévoit une pour son statut ; sinon, une ligne qui vend sans chiffre publié à sa maille dans AUCUNE colonne (son marché est réputé introuvable) prend `approximation_de_depart` ; sinon le gabarit générique par statut.",
     "generique": {
       "vendu": "marche_et_part",
       "en_construction": "accord_a_conclure",
@@ -170,13 +478,14 @@
       "accord_non_conclu": "accord_a_conclure",
       "plateforme": "depense_de_plateforme"
     },
-    "kits": {}
+    "kits": {},
+    "approximation_de_depart": "population_penetration_valeur"
   },
   "statuts_qui_vendent": [
     "vendu"
   ],
   "couts": {
-    "_role": "Les coûts vivent au niveau de la société (arbitrage du 2026-12-19), lignes des comptes de M4. Méthode de départ : part du chiffre d'affaires, sauf au-delà de `part_au_plus` au dernier exercice (une société qui vend peu ou rien) : montant annuel.",
+    "_role": "Les lignes de la société (arbitrages du 2026-12-19 et du 2026-12-21), lues dans les comptes de M4 : chacune est un ratio `numerateur` / `denominateur` (défaut : la ligne elle-même / chiffre d'affaires ; un terme « -x » se soustrait ; `instant` : postes de bilan à la date de clôture de l'exercice). Méthode de départ : `methode` (défaut : part du chiffre d'affaires), sauf dénominateur nul ou négatif, ou ratio au-delà de `part_au_plus` au dernier exercice : montant annuel, motivé. `genre` : cout (défaut) ou societe.",
     "denominateur": "chiffre_affaires",
     "exercices_d_historique": 3,
     "lignes": [
@@ -195,6 +504,31 @@
       {
         "id": "investissements_corporels",
         "libelle": "investissements corporels"
+      },
+      {
+        "id": "amortissements",
+        "libelle": "amortissements"
+      },
+      {
+        "id": "remuneration_en_actions",
+        "libelle": "rémunération en actions"
+      },
+      {
+        "id": "impot",
+        "libelle": "impôt sur le résultat",
+        "denominateur": "resultat_avant_impot",
+        "methode": "taux_d_impot"
+      },
+      {
+        "id": "besoin_en_fonds_de_roulement",
+        "libelle": "besoin en fonds de roulement",
+        "genre": "societe",
+        "instant": true,
+        "numerateur": [
+          "stocks",
+          "creances_clients",
+          "-fournisseurs"
+        ]
       }
     ],
     "part_au_plus": 1.0
@@ -219,10 +553,49 @@
       "convergence": [
         "croissance_de_long_terme"
       ]
+    },
+    "taux_d_impot": {
+      "libelle": "taux d'impôt",
+      "moteurs": [
+        "taux_d_impot"
+      ],
+      "formule": "taux × résultat avant impôt",
+      "convergence": [
+        "part_normative"
+      ]
     }
   },
   "gestes": {
     "_role": "Vos gestes sur le classeur (lot 3) : changer la méthode d'une ligne, saisir une hypothèse à la main (bas, central, haut), sortir une hypothèse de la commande de M8. Chacun motivé (au moins motif_min caractères) et qualifié comme les corrections de la carte ; rangés en ajout seul et rejoués sur chaque classeur refait (un geste qui ne s'applique plus est un conflit nommé, jamais avalé). Un chiffre publié ou calculé depuis les comptes ne se saisit jamais à la main.",
     "motif_min": 10
+  },
+  "situation_financiere": {
+    "_role": "Ce que l'actionnaire possède et ce qui le dilue (arbitrage du 2026-12-21), lu dans les comptes de M4, calculé par le code ; une hypothèse vide quand M4 ne le relève pas.",
+    "liquidites": [
+      "tresorerie",
+      "placements_court_terme",
+      "placements_long_terme"
+    ],
+    "dettes": [
+      "dette_financiere_courante",
+      "dette_financiere_non_courante"
+    ],
+    "emissions": "emissions_d_actions",
+    "rachats": "rachats_d_actions",
+    "flux_disponible": "flux_de_tresorerie_disponible"
+  },
+  "reperes": {
+    "_role": "Les repères de l'année 1 (arbitrage du 2026-12-21) : la prévision publiée par la direction et le consensus des analystes (collecté par M2, source gratuite admise ; sinon la case reste vide, nommée). Ils pèsent tout le chiffre d'affaires.",
+    "annees_du_consensus": 2
+  },
+  "calage": {
+    "_role": "Comment un fonds juge une approximation (arbitrage du 2026-12-21) : le lien implicite (ventes publiées de la ligne ÷ grandeur observable) colonne par colonne ; sa tendance et la dispersion autour d'elle donnent la fourchette ; erratique → rejetée ; prédiction de la dernière colonne depuis les autres (hors échantillon) ; à chaque publication, prévu contre réalisé décomposé par moteur.",
+    "points_min": 4,
+    "dispersion_max": 0.25,
+    "ecart_hors_echantillon_max": 0.25
+  },
+  "triangulation": {
+    "_role": "Deux méthodes pour les hypothèses qui pèsent (arbitrage du 2026-12-21) : provisoirement par poids (chiffre d'affaires, coûts) ; M10 reclassera par sensibilité de la valeur.",
+    "poids_min": 0.1
   }
 }

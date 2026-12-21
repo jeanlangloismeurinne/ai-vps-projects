@@ -53,6 +53,40 @@ function valeur(c, unite) {
   return c.bas !== c.central || c.haut !== c.central ? `${f(c.bas)} / ${f(c.central)} / ${f(c.haut)}` : f(c.central)
 }
 
+// ── Les lignes de la société (lot 5) : coûts, besoin en fonds de roulement, trésorerie, actions, flux disponible ──
+function Societe({ k, referentiel: ref }) {
+  const lignes = k.lignes.filter(l => l.genre === 'cout' || l.genre === 'societe')
+  const libVar = v => (ref.variables[v] ? ref.variables[v].libelle : v)
+  const unite = v => (ref.variables[v] ? ref.variables[v].unite : '')
+  const colLib = id => (id ? id.replace('FY', 'exercice ') : '')
+  return (
+    <div className="space-y-1">
+      {lignes.map(l => {
+        const m = l.methodes[l.methodes.length - 1]
+        const calc = k.cases.filter(c => c.ligne[0] === l.cle[0] && c.ligne[1] === l.cle[1] && c.central !== null && c.central !== undefined)
+        const vides = [...new Set(k.cases.filter(c => c.ligne[0] === l.cle[0] && c.ligne[1] === l.cle[1] && c.origine === 'vide').map(c => c.variable))]
+        return (
+          <div key={k2(l.cle)} className="border-t border-gray-800 py-1 text-xs">
+            <span className="text-gray-200">{l.nom}</span>
+            <span className="text-gray-400"> — {m.libelle}</span>
+            {m.motif && <span className="text-gray-500"> ({m.motif})</span>}
+            {calc.length > 0 && (
+              <p className="text-gray-400">
+                {calc.map((c, i) => (
+                  <span key={i} className="mr-3" title={c.formule}>
+                    {libVar(c.variable)}{c.colonne ? ` ${colLib(c.colonne)}` : ''} : <span className="text-sky-300">{valeur(c, unite(c.variable))}</span>
+                  </span>
+                ))}
+              </p>
+            )}
+            {vides.length > 0 && <p className="text-amber-300/80">à remplir : {vides.map(libVar).join(', ')}</p>}
+          </div>
+        )
+      })}
+    </div>
+  )
+}
+
 // ── La base : lignes de revenus × colonnes publiées, raccords et ponts ──────────────────────────
 function Base({ k, nomDe, referentiel: ref }) {
   const cols = k.colonnes.filter(c => c.genre !== 'projection')
@@ -257,6 +291,9 @@ export default function ClasseurEmetteur({ emetteur }) {
             <Repli niveau={2} ouvert titre="Base calée sur les comptes publiés" resume={`${k.raccords.length} colonne(s)`}>
               <Base k={k} nomDe={nomDe} referentiel={ref} />
             </Repli>
+            <Repli niveau={2} titre="Lignes de la société — coûts, trésorerie, actions, flux disponible, repères" resume={`${k.lignes.filter(l => l.genre !== 'revenu').length}`}>
+              <Societe k={k} referentiel={ref} />
+            </Repli>
             <Repli niveau={2} ouvert titre="Lignes et méthodes" resume={`${k.lignes.length}`}>
               <div className="space-y-1">
                 {k.lignes.map(l => {
@@ -272,7 +309,7 @@ export default function ClasseurEmetteur({ emetteur }) {
                         {l.methodes.length > 1 && <span className="text-gray-600"> · avant : {l.methodes.slice(0, -1).map(x => x.libelle).join(' → ')}</span>}
                         {l.rappels.length > 0 && <p className="text-gray-600">rappels : {l.rappels.join(', ')}</p>}
                       </div>
-                      {!parents.has(k2(l.cle)) && (
+                      {!parents.has(k2(l.cle)) && (ref.methodes[l.genre] || []).some(x => x.id === m.id) && (
                         <button type="button" className={LIEN} onClick={() => setBrouillon({ genre: 'changer_methode', ligne: l.cle, nom: l.nom, genre_ligne: l.genre, methode_actuelle: m.id })}>changer de méthode</button>
                       )}
                     </div>
@@ -289,6 +326,7 @@ export default function ClasseurEmetteur({ emetteur }) {
                       <span className="text-gray-200">{nomDe(c.ligne)}</span>
                       <span className="text-gray-400"> · {libVar(c.variable)}</span>
                       <span className="text-gray-600"> · {c.colonnes.length} case(s)</span>
+                      {c.trianguler && <span className="text-sky-300"> · à trianguler (deux méthodes)</span>}
                       {c.debats.length > 0 && <p className="text-amber-300/80">débat : {c.debats.join(' · ')}</p>}
                     </div>
                     <div className="flex gap-3 shrink-0">

@@ -70,7 +70,7 @@ def lire_geste(d: Mapping[str, Any], ref: Mapping[str, Any] | None = None) -> C.
 
 def catalogue(ref: Mapping[str, Any], genre: str) -> dict[str, Mapping[str, Any]]:
     """Les méthodes qu'une ligne de ce genre peut prendre par un geste (la somme des sous-lignes n'en est pas une)."""
-    if genre == C.COUT:
+    if genre in (C.COUT, C.SOCIETE):
         return dict(ref["methodes_des_couts"])
     return {k: v for k, v in ref["methodes"].items() if not k.startswith("_") and k != "somme_des_sous_lignes"}
 
@@ -95,12 +95,14 @@ class _Etat:
             return C.CONFLIT, "la ligne n'est plus dans le classeur (la carte a changé)"
         if x.cle in self.parents:
             return C.CONFLIT, f"« {x.nom} » est la somme de ses sous-lignes : sa méthode ne se change pas"
+        if x.methode.id not in catalogue(self.ref, x.genre) and x.methode.id != "somme_des_sous_lignes":
+            return C.CONFLIT, f"« {x.nom} » a une méthode fixe (« {x.methode.libelle} ») : elle ne se change pas"
         if g.methode not in catalogue(self.ref, x.genre):
             return C.CONFLIT, f"méthode « {g.methode} » inconnue du référentiel pour une ligne de ce genre"
         if x.methode.id == g.methode:
             return C.DEJA_ACQUIS, f"« {x.nom} » suit déjà la méthode « {x.methode.libelle} »"
         neuve = (coeur.methode_de_cout(self.ref, g.methode, x.nom, origine="geste", motif=g.motif)
-                 if x.genre == C.COUT else coeur.methode(self.ref, g.methode, origine="geste", motif=g.motif))
+                 if x.genre in (C.COUT, C.SOCIETE) else coeur.methode(self.ref, g.methode, origine="geste", motif=g.motif))
         saisies = {(c.variable, c.colonne): c for c in self.cases if self.hypothese(c, x.cle) and c.origine == C.SAISI}
         neuves = [saisies.get((c.variable, c.colonne), c) for c in coeur.cases_de_methode(x.cle, neuve, self.proj,
                                                                                             self.ref)]
@@ -262,7 +264,8 @@ def _referentiel_ecran(ref: Mapping[str, Any]) -> dict[str, Any]:
     def m(cat: Mapping[str, Any]) -> list[dict[str, Any]]:
         return [{"id": k, "libelle": v["libelle"], "moteurs": list(v["moteurs"]), "formule": v["formule"],
                  "convergence": list(v.get("convergence", ()))} for k, v in cat.items()]
-    return {"methodes": {C.REVENU: m(catalogue(ref, C.REVENU)), C.COUT: m(catalogue(ref, C.COUT))},
+    return {"methodes": {C.REVENU: m(catalogue(ref, C.REVENU)), C.COUT: m(catalogue(ref, C.COUT)),
+                         C.SOCIETE: m(catalogue(ref, C.SOCIETE))},
             "variables": {k: {"libelle": v["libelle"], "unite": v["unite"], "definition": v.get("definition", "")}
                           for k, v in ref["variables"].items()},
             "variable_de_base": ref["variable_de_base"], "motif_min": int(ref["gestes"]["motif_min"]),

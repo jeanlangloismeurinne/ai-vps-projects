@@ -300,3 +300,99 @@ reste à donner à M6.
      `scenarios.py` (laissé pour M10, §1), l'explorateur (décision « Laissé » de M6). Tables 061-062 laissées en base
      (registres append-only, plus écrits). Dernier état lisible dans git au commit `9f5856d`. Suite : 8309
      assertions, seul rouge connu `check_signature_modele_persist` ; `check_architecture` 318/0.
+
+## 6. Lot 5 — le bas du classeur et les approximations (PROPOSÉ le 2026-12-21, à valider)
+
+**Arbitrage du 2026-12-21 (utilisateur : « Ok pour avancer comme proposé »)** : (a) le bas du classeur — impôt et
+besoin en fonds de roulement (validés le 19-12 mais absents du référentiel 1.2.0 : oubli), amortissements,
+rémunération en actions et nombre d'actions, trésorerie et financement (mois de survie, levée), flux de trésorerie
+disponible ; (b) prévision de la direction et consensus comme repères de l'année 1 ; (c) des méthodes en **arbre**
+avec un catalogue générique d'approximations, la grandeur introuvable reconstruite depuis des grandeurs
+observables ; l'approximation est une **méthode de départ** quand la grandeur visée est réputée introuvable (le
+chiffre d'un cabinet, s'il existe, sert de recoupement), pas seulement un repli de M8.
+
+### Le même problème que la carte (remarque de l'utilisateur)
+
+Carte et arbre résolvent le même problème : **découper** (la société en sources de profit / un chiffre en grandeurs
+observables), **fixer une méthode**, **se confronter au réel**, **faire évoluer la méthode**. Ce que M6 a appris, et
+sa transposition :
+
+| M6 a appris | Transposé à l'arbre |
+|---|---|
+| **Plancher publié d'abord** : les segments des comptes sont repris par le code si le modèle les oublie | Une ligne dont la société publie le chiffre n'a pas d'arbre pour son passé ; une feuille publiée (série d'un tiers) passe avant toute hypothèse |
+| **Le modèle lit, le code décide** : classement en champs fixes, « la structure décide » | Le modèle (M8) ne propose qu'une **forme du catalogue** et nomme la grandeur observable de chaque case, pièce citée ; le code vérifie que les unités se composent jusqu'à la grandeur visée ($/an), que chaque feuille est publiée (pièce) ou une hypothèse à trois valeurs, et calcule |
+| **Identité sans la précision** (« KRAS G12D » / « RAS G12D » faisaient deux cartes) ; instabilité des libellés d'un passage à l'autre | Un nœud s'identifie par sa forme et son rôle dans la forme (population, pénétration, valeur unitaire), jamais par son libellé ; stabilité mesurée sur deux passages avant de l'exiger |
+| **Confrontation au réel** : contrôle contre les listes de la société, relecteur mesuré par erreurs injectées | Le réel est ici **chiffré** : l'arbre est rejoué sur les colonnes publiées de sa ligne (**calage**) ; écart au-delà d'un seuil → arbre refusé ou nommé, quelle que soit son élégance. Une erreur injectée (une feuille ×10) doit faire rougir le calage |
+| **Débats avec point d'arrivée en gestes** | Deux arbres possibles pour une ligne = un débat ; les deux sont chiffrés, l'écart **donne la fourchette** (triangulation) |
+| **Axes de suivi** : suivis et chiffrés pour informer les hypothèses, jamais dans le découpage | Une feuille publiée d'un arbre **est** un axe de suivi (investissements des grands clouds, véhicules vendus) : l'axe cesse d'être une note et entre dans le calcul ; un axe validé de la carte est proposé comme feuille |
+| **Corrections qualifiées** (propre au dossier / cause de méthode) ; le journal mesure l'autonomie | Même journal sur les arbres ; une correction « cause de méthode » fait évoluer le **catalogue de formes** (donnée), jamais un cas particulier dans le code |
+| **Une relève part de la validation** (C ter : sinon la carte se relisait de zéro et vos choix se perdaient) ; `Carte.retrouver` | Un arbre validé est reconduit quand le classeur est refait ; ses gestes réancrés par `Carte.retrouver` (la dette du lot 3, à solder ici) |
+| **Kit = donnée** proposée une fois par secteur, sans kit le générique | Formes génériques au référentiel ; un kit ajoute des formes de métier (unités × prix pour les semi-conducteurs) sans toucher au code |
+| **Frontière gratuite d'abord** ; un seul modèle Flash ; mesure N× à entrée identique | Catalogue, composition des unités, calage, triangulation : tout le code, gratuit, éprouvé sur cas fictif et NVDA/RVMD avant toute lecture payante |
+
+**Ce qui diffère** : la carte se confronte à des documents (texte, jugement), l'arbre à des chiffres (écart mesuré) —
+la confrontation est plus dure et plus automatique, ce qui doit permettre l'autonomie plus tôt que pour la carte.
+
+### Partage M7 / M8 (proposé)
+
+- **M7 (ce lot, gratuit, sans modèle)** : le catalogue de formes au référentiel ; l'objet « arbre » d'une ligne
+  (forme, feuilles, origine de chaque feuille) et son calcul ; le **calage** sur les colonnes publiées ; la
+  triangulation de deux arbres ; les lignes du bas ; les repères de l'année 1 (cases à remplir) ; gestes « choisir
+  une forme », « nommer la grandeur d'une feuille ». Méthode de départ d'une ligne : la forme générique de son statut ;
+  ses feuilles sont des cases vides de la commande de M8, **sans grandeur nommée**.
+- **M8 (lecture payante)** : pour chaque feuille, nommer la grandeur observable et la trouver (pièce) ; proposer un
+  arbre de rechange par le geste « changer de méthode » ; le tri rangement/méthode de §4 tient.
+
+Formes génériques proposées : population × pénétration × valeur unitaire ; base installée × renouvellement × prix ;
+dépense des clients × part captée ; clients × revenu par client ; volumes × prix ; carnet de commandes × rythme
+d'écoulement ; (existantes) marché × part, lancement et pic, accord à conclure, dépense de plateforme.
+
+### Questions pour l'utilisateur
+
+1. **Seuil du calage** : un arbre est accepté s'il retrouve le chiffre publié de sa ligne à ± X % sur les colonnes
+   publiées (*proposé* : ± 15 % sur la moyenne, sens des variations respecté) ; une ligne sans historique publié
+   (pas encore vendue, part à estimer) n'a pas de calage, et le classeur le dit.
+2. **Triangulation** : deux arbres par ligne pour les lignes lourdes seulement (*proposé* : poids ≥ 10 % de la base,
+   seuil des axes de coût #140), un seul ailleurs.
+3. **Consensus** : source à collecter par M2 (genre neuf) ; si aucune source admise ne le donne gratuitement, la
+   case reste vide et nommée (*proposé* : pas de source payante).
+
+### Réponses du 2026-12-21 et propositions en retour
+
+1. **Calage** (question de l'utilisateur : comment ferait un fonds ?). Un fonds ne fixe pas un seuil d'écart : avec
+   une hypothèse libre (le taux qui relie la grandeur observable à la ligne), on retrouve toujours le passé — un calage
+   en niveau est une tautologie. Il fait trois choses : (a) il calcule le **lien implicite** sur chaque colonne
+   publiée (ventes de la ligne ÷ grandeur observable) et regarde s'il est **stable** ou évolue de façon explicable ;
+   sa dispersion **donne la fourchette** bas / haut du lien ; un lien erratique (aucune relation) fait rejeter
+   l'approximation ; (b) **hors échantillon** : caler sur les colonnes anciennes, prédire la plus récente ;
+   (c) **au fil des publications** : à chaque nouveau trimestre, prévu contre réalisé, l'écart **décomposé par
+   feuille** (quelle grandeur s'est trompée) — c'est ce qui décide un changement de méthode. *Proposé* : les trois,
+   par le code ; peu de colonnes publiées (NVDA : nouveau découpage sur 3 trimestres) → calage dit « faible », et le
+   pont vers l'ancien découpage allonge l'historique quand il retombe sur la ligne. Le suivi prévu / réalisé se branche
+   sur la reconstruction du classeur à l'arrivée de nouveaux comptes (H9).
+2. **Triangulation** (utilisateur) : aussi pour les hypothèses qui pèsent sur la **valeur**, au-delà du compte de
+   résultat (marge normative, intensité des investissements et du besoin en fonds de roulement, dilution, durée de
+   l'avantage, probabilité de succès…). *Proposé* : le critère est la **sensibilité de la valeur** (une hypothèse
+   triangulée si l'écart bas / haut déplace la valeur de plus de X %), classement en « tornade » comme un fonds ; la
+   valeur est M10 → en attendant, M7 range provisoirement par poids (chiffre d'affaires, coûts), et M10 reclasse la
+   commande de M8 par sensibilité dès qu'il existe. Le taux d'actualisation et la croissance terminale sont M10.
+3. **Consensus** : collecté par M2 (genre neuf), source gratuite admise ; sinon case vide et nommée. VALIDÉ.
+
+**Validé par l'utilisateur le 2026-12-21 (« Ok je valide »)** : calage en trois vérifications, triangulation par poids en
+attendant M10, consensus collecté par M2.
+
+### Lot 5 CONSTRUIT le 2026-12-21 (contrat 1.3.0, référentiel 1.3.0, migration 074)
+
+Détail : `app/modules/classeur/ARCHITECTURE.md` « Lot 5 ». Gratuit, sans modèle.
+- Bas du classeur : amortissements, rémunération en actions, impôt (taux du résultat avant impôt, montant si ce
+  résultat est négatif), besoin en fonds de roulement ; trésorerie nette, mois de survie, émissions nettes d'actions,
+  nombre d'actions (vide, nommé : M4 ne le relève pas — à ajouter aux comptes ou à M8), dilution, flux de trésorerie
+  disponible ; repères de l'année 1 (prévision, consensus) en tête de la commande.
+- Approximations : six formes au référentiel, dimensions vérifiées à la lecture ; approximation de départ pour une
+  ligne sans aucun chiffre publié à sa maille (NVDA : les six sous-marchés d'Edge ; Hyperscale et ACIE non) ; calage et
+  prévu / réalisé construits et éprouvés, **pas encore nourris** (M8 trouvera les grandeurs observables).
+- Lu sur les vrais dossiers (fixtures) : NVDA impôt 15,1 %, besoin en fonds de roulement 23,2 %, trésorerie nette
+  23,2 Md$ au 2026-07-26, rachats nets 39,4 Md$ ; RVMD 48 mois de survie, impôt en montant.
+- Contrôles : `check_classeur_approximations` 49/0, négatif 34/34 ; `check_classeur` 74/0 (négatif 35/35),
+  `check_classeur_gestes` 75/0 (négatif 44/44) ; écran rendu hors navigateur sur NVDA et RVMD.
+- Reste : la collecte du consensus par M2 (genre neuf) ; le nombre d'actions dans les comptes de M4.

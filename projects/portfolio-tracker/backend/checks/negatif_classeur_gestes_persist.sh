@@ -31,7 +31,7 @@ appliquer() {  # $1 = motif, $2 = remplaçant (vides : intacte) ; "SANS" en $1 :
   psql_adm -d postgres -c "DROP DATABASE IF EXISTS $SCRATCH;" -c "CREATE DATABASE $SCRATCH;" >/dev/null 2>&1 \
     || { echo "ERREUR : base jetable"; return 2; }
   for f in 063_v3_emetteurs_et_chef_de_dossier 064_v3_recueil 065_v3_connaissance_etude 066_v3_comptes 067_v3_filtres \
-           068_v3_carte 069_v3_carte_chat 070_v3_carte_recherches 071_v3_chiffrage; do
+           068_v3_carte 069_v3_carte_chat 070_v3_carte_recherches 073_v3_carte_releves_courrier 071_v3_chiffrage 074_v3_chiffrage_lignes_societe; do
     psql_adm -d "$SCRATCH" < "app/db/migrations/$f.sql" >/dev/null 2>&1 || { echo "ERREUR : $f préalable"; return 2; }
   done
   [ "$1" = "SANS" ] && return 0

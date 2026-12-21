@@ -1,6 +1,6 @@
 # Le classeur — `app/modules/classeur/` (M7)
 
-Contrat **1.2.0**, référentiel **1.1.0**. Dossier d'ouverture, tri, acceptation H1-H13 et arbitrages du 2026-12-19 :
+Contrat **1.3.0**, référentiel **1.3.0** (lot 5, 2026-12-21). Dossier d'ouverture, tri, acceptation H1-H13 et arbitrages du 2026-12-19 :
 `roadmap/V3/M7-modele-entreprise.md`. **État : lots 1 et 2 en production le 2026-12-19** (contrat et cœur purs ; rangement par empreintes, pas du chef de
 dossier, migration 071) ; **lot 3 construit le même jour** (vos gestes rejoués à la lecture, route, écran ; migration 072
 appliquée à la production).
@@ -88,6 +88,38 @@ jugé ; quand une donnée manque, M8 change de méthode pour la ligne (jamais d'
   le chiffre que M4 range `anterieur` sous le MÊME membre que la ligne est repris, marqué « ancien découpage » ; la
   ligne restante tombe par différence (Edge 2026 = 22 201). Les anciens noms de la carte ne sont PAS sommés : sur
   NVDA ils mêlent un secteur (Graphics) et des marchés et oublient OEM (619 M$) — leur somme serait fausse.
+
+## Lot 5 (2026-12-21) : le bas du classeur, les repères, les approximations, le calage, la triangulation
+
+Arbitrages du 2026-12-21 : `roadmap/V3/M7-modele-entreprise.md` §6. Migration **074** (le genre de ligne « societe »).
+
+- **Lignes de la société** (`coeur._couts`, section `couts` du référentiel) : chaque ligne est un ratio des comptes de
+  M4 — `numerateur` (termes, « -x » se soustrait), `denominateur` (défaut : chiffre d'affaires), `instant` (postes de
+  bilan à la clôture de l'exercice), `methode`, `genre`. Ajoutées : amortissements, rémunération en actions, **impôt**
+  (taux du résultat avant impôt ; montant, motivé, quand ce résultat est négatif), **besoin en fonds de roulement**
+  (stocks + créances − fournisseurs, genre `societe`). « Compté zéro » par M4 vaut zéro (`valeur_des_comptes`).
+  `Ligne.montant_de_base` porte le montant du dernier exercice (poids dans la commande).
+- **Situation financière** (`coeur._situation`, genre `societe`, méthodes fixes — un geste ne les change pas) :
+  trésorerie nette au dernier bilan, dans la colonne de sa date ; **mois de survie** si le flux de trésorerie
+  disponible du dernier exercice est négatif ; émissions nettes d'actions ; nombre d'actions (vide, nommé : M4 ne le
+  relève pas) et dilution nette à venir ; flux de trésorerie disponible des comptes ; **repères de l'année 1**
+  (prévision de la direction, consensus des analystes sur `reperes.annees_du_consensus` années), poids 1.
+- **Approximations** : méthodes-produits au référentiel (`produit`, `approximation`) ; `approximation.dimension` et
+  `defauts_des_produits` vérifient à la lecture du référentiel que les dimensions des moteurs (`variables.*.dimension`)
+  se composent jusqu'à celle du chiffre d'affaires. **Approximation de départ** (`coeur.approximer`) : une ligne qui
+  vend sans AUCUN chiffre publié à sa maille prend `methode_de_depart.approximation_de_depart`, sauf kit ; sans la clé,
+  débrayée. Choisir une autre forme = le geste `changer_methode`.
+- **Calage** (`approximation.caler`, exporté `contrat.caler`) : lien implicite colonne par colonne, tendance par
+  moindres carrés, dispersion des résidus → `stable` / `erratique` / `faible` ; fourchette du lien suivant (tendance
+  ± plus grand résidu) ; prédiction de la dernière colonne depuis les autres. Seuils : section `calage`.
+  **Prévu contre réalisé** (`decomposer_ecart`) : parts exactes par moteur (logarithmes). Pas encore appelés par le
+  dossier : M8 les nourrira (grandeurs observables trouvées).
+- **Triangulation** : `Commande.trianguler` si le poids atteint `triangulation.poids_min` (provisoire ; M10 reclassera
+  par sensibilité de la valeur).
+- Écran : section « Lignes de la société », marque « à trianguler » dans la commande, « changer de méthode » masqué sur
+  une méthode fixe.
+- Gardé par `checks/check_classeur_approximations.py` [P1]-[P9], rougi par `checks/negatif_classeur_approximations.sh` ;
+  `check_classeur_persist` [B0] exige la migration 074.
 
 ## Ce qui n'existe PAS encore
 

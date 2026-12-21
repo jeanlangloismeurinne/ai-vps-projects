@@ -17,6 +17,7 @@ set -u
 cd "$(dirname "$0")/.." || exit 1
 CHECK="checks/check_classeur_persist.py"
 SQL="app/db/migrations/071_v3_chiffrage.sql"
+SQL74="app/db/migrations/074_v3_chiffrage_lignes_societe.sql"   # lot 5 : le genre « societe » ; la contrainte des lignes y vit désormais
 SCRATCH="${SCRATCH_DB:-db_071_neg}"
 DB="app/modules/classeur/depot_base.py"
 CO="app/modules/classeur/coeur.py"
@@ -37,25 +38,41 @@ NET="${NET:-coolify}"
 MUTEE=$(mktemp)
 psql_adm() { docker exec -i "$ADM_CONTENEUR" psql -U "$ADM_UTILISATEUR" -v ON_ERROR_STOP=1 -q "$@"; }
 
-appliquer() {  # $1 = motif, $2 = remplaçant (vides : intactes), $3 = la migration mutée (071) ; "SANS" en $1 :
-               # la 071 n'est pas appliquée ; exit ≠ 0 si une migration lève
+appliquer() {  # $1 = motif, $2 = remplaçant (vides : intactes) ; le motif est cherché dans la 074 d'abord, sinon
+               # dans la 071 (l'autre est appliquée intacte, la 074 après la 071) ; "SANS" en $1 : ni 071 ni 074 ;
+               # "SANS74" : la 071 seule ; exit ≠ 0 si une migration lève
   local m out
   psql_adm -d postgres -c "DROP DATABASE IF EXISTS $SCRATCH;" -c "CREATE DATABASE $SCRATCH;" >/dev/null 2>&1 \
     || { echo "ERREUR : base jetable"; return 2; }
   for f in 063_v3_emetteurs_et_chef_de_dossier 064_v3_recueil 065_v3_connaissance_etude 066_v3_comptes 067_v3_filtres \
-           068_v3_carte 069_v3_carte_chat 070_v3_carte_recherches; do
+           068_v3_carte 069_v3_carte_chat 070_v3_carte_recherches 073_v3_carte_releves_courrier; do
     psql_adm -d "$SCRATCH" < "app/db/migrations/$f.sql" >/dev/null 2>&1 || { echo "ERREUR : $f préalable"; return 2; }
   done
   [ "$1" = "SANS" ] && return 0
+  local cible="$SQL" intacte="$SQL74"
+  if [ "$1" = "SANS74" ]; then
+    out=$(psql_adm -d "$SCRATCH" < "$SQL" 2>&1) || { printf '%s\n' "$out"; return 1; }
+    psql_adm -d "$SCRATCH" < app/db/migrations/072_v3_chiffrage_gestes.sql >/dev/null 2>&1 || { echo "ERREUR : 072"; return 2; }
+    return 0
+  fi
+  if [ -n "$1" ] && grep -qF -- "$1" "$SQL74"; then cible="$SQL74"; intacte="$SQL"; fi
   python3 -c "
 import sys, pathlib
 s = pathlib.Path(sys.argv[1]).read_text(encoding='utf-8')
 if sys.argv[2] and sys.argv[2] not in s:
     sys.exit(3)
 sys.stdout.write(s.replace(sys.argv[2], sys.argv[3], 1) if sys.argv[2] else s)
-" "$SQL" "$1" "$2" > "$MUTEE" || { echo "MOTIF INTROUVABLE"; return 3; }
-  out=$(psql_adm -d "$SCRATCH" < "$MUTEE" 2>&1) || { printf '%s\n' "$out"; return 1; }
-  printf '%s\n' "$out"
+" "$cible" "$1" "$2" > "$MUTEE" || { echo "MOTIF INTROUVABLE"; return 3; }
+  if [ "$cible" = "$SQL" ]; then
+    out=$(psql_adm -d "$SCRATCH" < "$MUTEE" 2>&1) || { printf '%s\n' "$out"; return 1; }
+    psql_adm -d "$SCRATCH" < app/db/migrations/072_v3_chiffrage_gestes.sql >/dev/null 2>&1 || { echo "ERREUR : 072"; return 2; }
+    out2=$(psql_adm -d "$SCRATCH" < "$intacte" 2>&1) || { printf '%s\n' "$out2"; return 1; }
+  else
+    out=$(psql_adm -d "$SCRATCH" < "$intacte" 2>&1) || { printf '%s\n' "$out"; return 1; }
+    psql_adm -d "$SCRATCH" < app/db/migrations/072_v3_chiffrage_gestes.sql >/dev/null 2>&1 || { echo "ERREUR : 072"; return 2; }
+    out2=$(psql_adm -d "$SCRATCH" < "$MUTEE" 2>&1) || { printf '%s\n' "$out2"; return 1; }
+  fi
+  printf '%s\n%s\n' "$out" "$out2"
 }
 
 echo "── 1. le code du rangement, muté (base jetable $SCRATCH, 063-071 intactes)"
@@ -139,6 +156,12 @@ if [ "$rc" -ne 0 ] && printf '%s' "$out" | grep -q 'vérifications OK' \
    && printf '%s' "$out" | grep -F 'FAIL' | grep -qF "[B0] migration 071 (et 068-070 de la carte) appliquées sur cette base — tables absentes : chiffrage_classeurs"; then
   echo "  ok   [B0] la migration 071 absente : échec NOMMÉ"; ok=$((ok+1))
 else echo "  FAIL [B0] la migration 071 absente : pas d'échec nommé : $(printf '%s' "$out" | tail -2)"; ko=$((ko+1)); fi
+# [B0] la 071 sans la 074 : l'échec est NOMMÉ (le genre « societe » manque).
+out=$(appliquer SANS74 ""); out=$(lancer_check); rc=$?
+if [ "$rc" -ne 0 ] && printf '%s' "$out" | grep -q 'vérifications OK' \
+   && printf '%s' "$out" | grep -F 'FAIL' | grep -qF "[B0] migration 074 appliquée sur cette base"; then
+  echo "  ok   [B0] la migration 074 absente : échec NOMMÉ"; ok=$((ok+1))
+else echo "  FAIL [B0] la migration 074 absente : pas d'échec nommé : $(printf '%s' "$out" | tail -2)"; ko=$((ko+1)); fi
 
 if out=$(appliquer "" "") && out=$(lancer_check) && printf '%s' "$out" | grep -q ' 0 échec'; then
   echo "  ok   [sat] la 071 non mutée : contrôle vert"; ok=$((ok+1))
@@ -202,9 +225,10 @@ rougit "'\$.classeur.raccords[*] ? (@.statut == \"boucle\" ||" "'\$.classeur.rac
        "[B3] raccord de statut inconnu refusé"
 rougit "'\$.classeur.colonnes[*] ? (@.genre == \"exercice\" ||" "'\$.classeur.colonnes[*] ? (1 == 1 ||" \
        "[B3] colonne de genre inconnu refusée"
-rougit "? ((@.genre == \"revenu\" || @.genre == \"cout\") && @.methodes.type()" "? (@.methodes.type()" \
+rougit "? ((@.genre == \"revenu\" || @.genre == \"cout\" || @.genre == \"societe\")" "? ((1 == 1)" \
        "[B3] ligne de genre inconnu refusée"
-rougit "&& @.methodes.size() > 0" "" "[B3] ligne sans méthode refusée"
+rougit "&& @.methodes.type() == \"array\" && @.methodes.size() > 0)" "&& @.methodes.type() == \"array\")" \
+       "[B3] ligne sans méthode refusée"
 # H9 : une clé ne se range qu'une fois
 rougit "CONSTRAINT chiffrage_classeurs_une_cle UNIQUE (emetteur, cle)," "" "[B3] la même clé rangée deux fois"
 # Sans le trigger, seul le privilège protège : un administrateur (ici, le contrôle) réécrit le registre.

@@ -19,7 +19,8 @@ from typing import Any, Mapping, Protocol, Sequence
 from app.modules.carte import contrat as m6
 from app.modules.comptes import contrat as m4
 
-VERSION_CONTRAT = "1.2.0"   # 1.1.0 (lot 2) : rangement par empreintes ; 1.2.0 (lot 3) : vos gestes, rejoués à la lecture
+VERSION_CONTRAT = "1.3.0"   # 1.1.0 (lot 2) : rangement par empreintes ; 1.2.0 (lot 3) : vos gestes, rejoués à la lecture ;
+                            # 1.3.0 (lot 5) : bas du classeur, repères, approximations, calage, triangulation
 NOM_DU_MODULE = "classeur"
 
 # ── Colonnes ────────────────────────────────────────────────────────────────────────────────────────
@@ -53,6 +54,8 @@ PAS_DE_TOTAL = "pas_de_total"            # aucun total publié pour la colonne
 # ── Genre d'une ligne ───────────────────────────────────────────────────────────────────────────────
 REVENU = "revenu"
 COUT = "cout"
+SOCIETE = "societe"     # lot 5 : besoin en fonds de roulement, situation financière, actions, repères
+GENRES_DE_LIGNE = (REVENU, COUT, SOCIETE)
 
 # ── État du classeur ────────────────────────────────────────────────────────────────────────────────
 ETABLI = "etabli"
@@ -115,6 +118,7 @@ class Ligne:
     methodes: tuple[Methode, ...]
     membre: str = ""                 # le membre publié qui la porte (comptes de M4), s'il y en a un
     rappels: tuple[str, ...] = ()
+    montant_de_base: float | None = None   # lot 5 : une ligne de la société, son montant au dernier exercice (poids)
 
     @property
     def methode(self) -> Methode:
@@ -189,6 +193,7 @@ class Commande:
     poids: float | None
     au_plus: bool
     debats: tuple[str, ...] = ()
+    trianguler: bool = False   # lot 5 : à chiffrer par deux méthodes (poids au moins `triangulation.poids_min`)
 
 
 @dataclass(frozen=True)
@@ -264,6 +269,40 @@ class Sort:
     motif: str = ""
 
 
+# ── Le calage d'une approximation (lot 5, arbitrage du 2026-12-21) ─────────────────────────────────
+STABLE = "stable"          # le lien implicite suit sa tendance : l'approximation tient
+ERRATIQUE = "erratique"    # le lien varie sans relation : la grandeur n'explique rien, approximation rejetée
+FAIBLE = "faible"          # trop peu de colonnes publiées pour juger : dit, jamais présenté comme établi
+STATUTS_DE_CALAGE = (STABLE, ERRATIQUE, FAIBLE)
+
+
+@dataclass(frozen=True)
+class Calage:
+    """*Ce que ferait un vrai fonds* : avant de croire une approximation, l'analyste regarde si la grandeur observable
+    explique les ventes PASSÉES de la ligne. `liens` : (colonne, ventes ÷ grandeur) colonne par colonne ; la tendance
+    du lien et la dispersion autour d'elle (`dispersion` : écart type des résidus ÷ lien moyen) ; la fourchette du lien
+    pour la période suivante (`bas`, `central`, `haut` : tendance prolongée ± plus grand résidu) ; `hors_echantillon` :
+    l'écart relatif entre la dernière colonne et sa prédiction depuis les autres (None : trop peu de colonnes)."""
+    statut: str
+    liens: tuple[tuple[str, float], ...]
+    dispersion: float | None
+    bas: float | None
+    central: float | None
+    haut: float | None
+    hors_echantillon: float | None
+    predit: bool | None          # la dernière colonne est prédite à `ecart_hors_echantillon_max` près
+    motif: str = ""
+
+
+@dataclass(frozen=True)
+class EcartDecompose:
+    """Prévu contre réalisé sur une ligne chiffrée par un produit de moteurs : l'écart total (réalisé ÷ prévu) et, par
+    moteur, son rapport et sa part de l'écart (en logarithme, les parts somment à 1) — quelle grandeur s'est trompée."""
+    total: float
+    moteurs: tuple[tuple[str, float, float], ...]   # (variable, réalisé ÷ prévu, part de l'écart)
+    motif: str = ""
+
+
 class GesteRefuse(ValueError):
     """Un geste refusé avant d'être rangé (motif trop court, qualification absente, sans effet, en conflit, classeur
     refait depuis celui que vous avez vu) : le motif le dit, rien n'est écrit."""
@@ -281,6 +320,27 @@ def etablir(carte: m6.Carte, gestes: Sequence[m6.Geste], comptes: m4.Comptes | N
     M4, la spécialité de l'émetteur (son kit, s'il en existe un). Pure, sans dépense."""
     from . import coeur
     return coeur.etablir(carte, gestes, comptes, specialite=specialite, ref=referentiel_)
+
+
+def dimension(referentiel_: Mapping[str, Any], methode_: str) -> dict[str, int]:
+    """La dimension du produit des moteurs d'une méthode (`produit` au référentiel) : elle doit être celle du chiffre
+    d'affaires de la ligne, sinon le référentiel est refusé à la lecture."""
+    from . import approximation
+    return approximation.dimension(referentiel_, methode_)
+
+
+def caler(ventes: Sequence[tuple[str, float]], observable: Sequence[tuple[str, float]], *,
+          referentiel_: Mapping[str, Any] | None = None) -> Calage:
+    """Le calage d'une approximation sur les colonnes publiées : `ventes` de la ligne et `observable` (la grandeur
+    publiée qui la porte), par colonne. Pure."""
+    from . import approximation
+    return approximation.caler(ventes, observable, ref=referentiel_)
+
+
+def decomposer_ecart(prevu: Mapping[str, float], realise: Mapping[str, float]) -> EcartDecompose:
+    """Prévu contre réalisé, moteur par moteur, pour une ligne chiffrée par un produit de moteurs. Pure."""
+    from . import approximation
+    return approximation.decomposer_ecart(prevu, realise)
 
 
 def empreinte(classeur: Classeur) -> tuple:

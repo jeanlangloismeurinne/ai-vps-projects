@@ -45,12 +45,25 @@ for c in k.contraintes:
     print(f"contrainte {c.colonne}: sous {c.parent or 'total'} Σ {[p[1] or p[0] for p in c.parts]} = {md(c.montant)}")
 for p in k.ponts:
     print(f"pont {p.colonne} ({p.axe}): " + ", ".join(f"{lib} {md(v)}" for _, lib, v in p.montants))
+_EN_PART = ("part_du_chiffre_affaires", "taux_d_impot")
+
+
+def _val(c):
+    if c.variable in _EN_PART:
+        return f"{c.central:.1%}"
+    if c.variable == "mois_de_survie":
+        return f"{c.central:.0f} mois"
+    return md(c.central)
+
+
 for x in k.lignes:
-    if x.genre == K.COUT:
-        print("coût", x.nom, x.methode.id, [f"{c.colonne}:" + (f"{c.central:.1%}" if c.variable.startswith("part") else md(c.central)) for c in k.cases if c.ligne == x.cle and c.central is not None])
+    if x.genre in (K.COUT, K.SOCIETE):
+        vals = [f"{c.variable}@{c.colonne or '—'}:" + _val(c) for c in k.cases if c.ligne == x.cle and c.central is not None]
+        vides = sorted({c.variable for c in k.cases if c.ligne == x.cle and c.central is None})
+        print("coût" if x.genre == K.COUT else "société", x.nom, x.methode.id, vals, ("vides : " + ", ".join(vides)) if vides else "")
 print(f"suivis : {len(k.suivis)} ; cases : {len(k.cases)} ; commande : {len(k.commande)} ; écartés : {len(k.ecartes)}")
-for c in k.commande[:12]:
+for c in k.commande[:int(__import__('os').environ.get('COMMANDE', '12'))]:
     print(f"  M8 ← {c.ligne} {c.variable} poids {'—' if c.poids is None else f'{c.poids:.1%}'}{' au plus' if c.au_plus else ''}"
-          f" débats {len(c.debats)} colonnes {len(c.colonnes)}")
+          f" débats {len(c.debats)} colonnes {len(c.colonnes)}{' — à trianguler' if c.trianguler else ''}")
 for s in k.signaux:
     print("signal :", s)

@@ -303,9 +303,12 @@ async def journal_memoire():
        and jr[g1.rang]["en_vigueur"] is False and jr[g1.rang]["annule_par"] == a.rang
        and "croissance_du_marche" not in {c["variable"] for c in e["classeur"]["commande"] if tuple(c["ligne"]) == HYPER},
        "[J5] l'écran : classeur retenu, journal avec le sort et l'annulation de chaque geste", str(e["journal"]))
-    ck({m["id"] for m in e["referentiel"]["methodes"][K.REVENU]} == {"marche_et_part", "lancement_et_pic",
-                                                                       "accord_a_conclure", "depense_de_plateforme"}
-       and {m["id"] for m in e["referentiel"]["methodes"][K.COUT]} == {"part_du_chiffre_affaires", "montant_annuel"}
+    _rf = K.referentiel()
+    ck({m["id"] for m in e["referentiel"]["methodes"][K.REVENU]}
+       == {k for k in _rf["methodes"] if not k.startswith("_") and k != "somme_des_sous_lignes"}
+       and "somme_des_sous_lignes" not in {m["id"] for m in e["referentiel"]["methodes"][K.REVENU]}
+       and {m["id"] for m in e["referentiel"]["methodes"][K.COUT]} == set(_rf["methodes_des_couts"])
+       and {m["id"] for m in e["referentiel"]["methodes"][K.SOCIETE]} == set(_rf["methodes_des_couts"])
        and e["referentiel"]["motif_min"] == n_min and e["referentiel"]["variables"][VAR]["libelle"],
        "[J5] l'écran reçoit les méthodes (sans la somme des sous-lignes), les variables et la borne du motif",
        str(e["referentiel"]["methodes"]))
