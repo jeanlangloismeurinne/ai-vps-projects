@@ -45,7 +45,7 @@ mutations=(
 # [P3] les rachats s'ajoutent aux émissions.
 "$C¦        n = abs(em[0] if em else 0.0) - abs(ra[0] if ra else 0.0)¦        n = abs(em[0] if em else 0.0) + abs(ra[0] if ra else 0.0)¦[P3] fictif : émissions nettes d'actions"
 # [P3] le nombre d'actions disparaît en silence.
-"$C¦    cases.append(C.Case(cle_a, \"nombre_d_actions\", \"\", C.VIDE,¦    (C.Case(cle_a, \"nombre_d_actions\", \"\", C.VIDE,¦[P3] fictif : le nombre d'actions"
+"$C¦        out.append(C.Case(cle_a, \"nombre_d_actions\", \"\", C.VIDE,¦        (C.Case(cle_a, \"nombre_d_actions\", \"\", C.VIDE,¦[P3] fictif : sans actions dans les comptes"
 # [P3] le flux disponible perd son signe.
 "$C¦            cases.append(C.Case(cle_f, \"flux_de_tresorerie_disponible\", e, C.CALCULE, fl[0], fl[0], fl[0], fl[1],¦            cases.append(C.Case(cle_f, \"flux_de_tresorerie_disponible\", e, C.CALCULE, abs(fl[0]), abs(fl[0]), abs(fl[0]), fl[1],¦[P3] fictif : le flux de trésorerie disponible des comptes"
 # [P4] les repères ne pèsent plus.
@@ -80,6 +80,14 @@ mutations=(
 "$G¦    if genre in (C.COUT, C.SOCIETE):¦    if genre == C.COUT:¦[P8] le besoin en fonds de roulement passe en montant annuel"
 # [P9] le genre « societe » refusé par le contrat.
 "$C¦for x in classeur.lignes if x.genre not in C.GENRES_DE_LIGNE]¦for x in classeur.lignes if x.genre not in (C.REVENU, C.COUT)]¦[P9] fictif : le classeur passe \`defauts\`"
+# Lot 6 — le plus PETIT des deux nombres d'actions (RVMD : 214,9 M au lieu de 216,3 M).
+"$C¦        v, lib, pieces = max(candidats, key=lambda x: x[0])¦        v, lib, pieces = min(candidats, key=lambda x: x[0])¦en circulation (125) plus grand"
+# Lot 6 — un bilan antérieur au dernier trimestre n'est plus écarté.
+"$C¦    if circ and (not dil or circ[0].fin >= fin_dil):¦    if circ:¦bilan ANTÉRIEUR au dernier trimestre"
+# Lot 6 — la dilution passée sur un exercice sur deux (le précédent oublié : rapport à lui-même).
+"$C¦            d = b[0] / a[0] - 1.0¦            d = b[0] / b[0] - 1.0¦dilution passée 100 ÷ 80"
+# Lot 6 — données : le classeur lit les actions de base au lieu des diluées.
+"$J¦  \"actions_diluees\": \"actions_moyennes_diluees\",¦  \"actions_diluees\": \"actions_moyennes_de_base\",¦NVDA réel : 24 186 M dilués"
 )
 source "$(dirname "$0")/_negatif.sh"
 run_mutations

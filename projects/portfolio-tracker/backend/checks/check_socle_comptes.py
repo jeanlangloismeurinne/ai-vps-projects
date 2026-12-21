@@ -18,7 +18,11 @@ attendues ci-dessous ont été relues contre les dépôts — jamais recalculée
   §11 la forme persistée : ce que relit le code (`valeur_du_socle`) et ce que lit l'analyste (le texte,
       tamponné `mesure` — un agrégat déterministe vaut relevé, #110) ;
   §12 gabarit 1.1.0 : le BILAN D'OUVERTURE, le CAPITAL EMPLOYÉ (convention maison) et les
-      PARTICIPATIONS de NVDA reclassées (deux recettes, période par période) — valeurs à la main.
+      PARTICIPATIONS de NVDA reclassées (deux recettes, période par période) — valeurs à la main ;
+  §13 les DÉCOMPTES (nombre d'actions, M7 lot 6, gabarit de M4 2.1.0) : jamais additionnés (douze mois = le
+      trimestre), le dépôt le plus récent fait foi, les divisions CONSTATÉES (jamais une émission, jamais une
+      erreur d'échelle, frontière commune à l'émetteur), refus au chargement ; NVDA et RVMD réels (concepts
+      d'actions copiés de la production le 2026-12-21).
 """
 from __future__ import annotations
 
@@ -323,5 +327,114 @@ fx = dict(faits("RVMD"))
 fx = {c: [p for p in pts if (p.get("end") or "") >= "2021-06-01"] for c, pts in fx.items()}
 b.check(not any(p.nature == "ouverture" for p in reconstituer(fx).periodes),
         "§12 sans exercice antérieur déposé, pas de bilan d'ouverture inventé")
+
+# ── §13 les décomptes ────────────────────────────────────────────────────────────────────────────────
+GAB_M4 = Path(__file__).resolve().parents[1] / "app" / "modules" / "comptes" / "gabarit_generaliste.yaml"
+
+
+def pt(val, end, filed, start=None, concept="S", accn=None):
+    return {"val": val, "end": end, "start": start, "filed": filed, "form": "10-Q", "fp": "Q2", "fy": 2026,
+            "accn": accn or f"a-{filed}-{end}-{start}", "unit": "shares", "concept": concept}
+
+
+try:
+    g4 = charger_gabarit(GAB_M4)
+    dec = sorted(l.id for l in g4.lignes.values() if l.decompte)
+    b.check(dec == ["actions_en_circulation", "actions_moyennes_de_base", "actions_moyennes_diluees"]
+            and not any(l.decompte for l in charger_gabarit().lignes.values()),
+            f"§13 le gabarit de M4 déclare trois décomptes, l'ancien aucun ({dec})")
+except Exception as e:  # noqa: BLE001
+    g4 = None
+    b.check(False, f"§13 le gabarit de M4 se charge — {type(e).__name__}: {e}")
+
+# Douze mois : le trimestre clos à la date, jamais exercice + cumul − cumul comparable (90 + 98 − 85 = 103).
+serie = [pt(90, "2025-12-31", "2026-02-20", "2025-01-01"), pt(85, "2025-06-30", "2025-08-05", "2025-01-01"),
+         pt(98, "2026-06-30", "2026-08-05", "2026-01-01"), pt(100, "2026-06-30", "2026-08-05", "2026-04-01")]
+ttm = sc.Periode("TTM2026-06-30", "douze_mois", "flux", "2026-06-30", "Douze mois")
+lu = sc.lire_decompte({"S": serie}, "S", ttm)
+b.check(lu is not None and lu[0] == 100 and lu[1][0]["start"] == "2026-04-01",
+        f"§13 douze mois d'un décompte = le trimestre clos à la date (100), jamais 90 + 98 − 85 ({lu and lu[0]})")
+fy = sc.Periode("FY2025-12-31", "exercice", "flux", "2025-12-31", "Exercice")
+lu = sc.lire_decompte({"S": serie}, "S", fy)
+b.check(lu is not None and lu[0] == 90, f"§13 exercice d'un décompte = la durée d'un an déposée ({lu and lu[0]})")
+# Le dépôt le plus récent fait foi à période égale (une division refait l'historique).
+deux = [pt(10, "2024-12-31", "2025-02-20", "2024-01-01"), pt(100, "2024-12-31", "2026-02-20", "2024-01-01")]
+lu = sc.lire_decompte({"S": deux}, "S", sc.Periode("FY2024-12-31", "exercice", "flux", "2024-12-31", "E"))
+b.check(lu is not None and lu[0] == 100, f"§13 à période égale, le dépôt le plus RÉCENT fait foi ({lu and lu[0]})")
+b_inst = [pt(50, "2024-12-31", "2025-02-20"), pt(500, "2024-12-31", "2026-02-20")]
+lu = sc.lire_decompte({"S": b_inst}, "S", sc.Periode("B2024-12-31", "exercice", "instant", "2024-12-31", "B"))
+b.check(lu is not None and lu[0] == 500, f"§13 instant : le dépôt le plus récent fait foi ({lu and lu[0]})")
+
+# Les divisions : constatées sur une période déposée deux fois dans un rapport entier.
+dv = sc.divisions_constatees(deux)
+b.check([(d.facteur, d.frontiere) for d in dv] == [(10.0, "2026-02-20")],
+        f"§13 division ×10 constatée, frontière au premier dépôt refait ({dv})")
+emission = [pt(80.6, "2022-12-31", "2023-02-20", "2022-01-01"), pt(113.1, "2022-12-31", "2024-02-20", "2022-01-01")]
+b.check(sc.divisions_constatees(emission) == [], "§13 un rapport non entier (×1,4 : une émission) n'est pas une division")
+echelle = [pt(546_639_000, "2009-07-26", "2009-08-20", "2009-04-27"), pt(546_639, "2009-07-26", "2010-08-30", "2009-04-27")]
+b.check(sc.divisions_constatees(echelle) == [], "§13 un rapport multiple de mille est une erreur d'échelle, pas une division")
+regroupement = [pt(1000, "2024-12-31", "2025-02-20", "2024-01-01"), pt(100, "2024-12-31", "2026-02-20", "2024-01-01")]
+b.check([d.facteur for d in sc.divisions_constatees(regroupement)] == [0.1],
+        "§13 un regroupement d'actions (÷10) est constaté aussi")
+# Frontière commune à l'émetteur : les moyennes sont refaites en août 2024, les actions en circulation au rapport
+# annuel de 2025 ; un point en circulation déposé en décembre 2024 est déjà d'après la division.
+commun = [pt(2495, "2023-07-30", "2023-08-28", "2023-01-30", "A"), pt(24948, "2023-07-30", "2024-08-28", "2023-01-30", "A"),
+          pt(2464, "2024-01-28", "2024-02-21", None, "C"), pt(24643, "2024-01-28", "2025-02-26", None, "C"),
+          pt(24500, "2024-10-27", "2024-12-01", None, "C"), pt(2400, "2023-01-29", "2023-02-24", None, "C")]
+dvc = sc.divisions_constatees(commun)
+apres = sc.ajustement_de_division(dvc, {"filed": "2024-12-01"})
+avant = sc.ajustement_de_division(dvc, {"filed": "2023-02-24"})
+b.check(apres == (1.0, "") and avant[0] == 10.0 and "×10" in avant[1],
+        f"§13 frontière commune : un point déposé après la première période refaite n'est pas multiplié ({apres}, {avant[0]})")
+
+# Refus au chargement.
+if g4 is not None:
+    t4 = GAB_M4.read_text(encoding="utf-8")
+
+    def refuse4(label, ancien, nouveau, motif):
+        if ancien not in t4:
+            b.check(False, f"§13 {label} — le texte à muter a disparu du gabarit")
+            return
+        refuse(f"§13 {label}", t4.replace(ancien, nouveau, 1), motif)
+
+    refuse4("un décompte en somme de deux concepts", "          - [CommonStockSharesOutstanding]",
+            "          - [CommonStockSharesOutstanding, CommonStockSharesIssued]", "un décompte se lit concept par concept")
+    refuse4("un décompte compté zéro", "        decompte: true\n        recettes:\n          - [CommonStockSharesOutstanding]",
+            "        decompte: true\n        absent_vaut_zero: true\n        recettes:\n          - [CommonStockSharesOutstanding]",
+            "un décompte se lit concept par concept")
+    refuse4("un décompte dans un calcul", "        calcul: [+flux_exploitation, -investissements_corporels]",
+            "        calcul: [+flux_exploitation, -investissements_corporels, -actions_moyennes_diluees]",
+            "un décompte ne s'additionne pas")
+    refuse4("un décompte dans une équation", "        composantes: [+resultat_net, +amortissements, +remuneration_en_actions]",
+            "        composantes: [+resultat_net, +amortissements, +remuneration_en_actions, +actions_moyennes_diluees]",
+            "un décompte n'entre dans aucune équation")
+
+# Réel : NVDA (divisions ×4 en 2021, ×10 en 2024) et RVMD (aucune), gabarit de M4.
+if g4 is not None:
+    nv = reconstituer(faits("NVDA"), g4)
+    c22 = cellule(nv, "actions_moyennes_diluees", "FY2022-01-30")
+    b.check(c22.etat == "calcule" and proche(c22.valeur, 25350 * M) and "×10" in (c22.equation or "")
+            and c22.lectures and c22.lectures[0]["val"] == 2535e6,
+            f"§13 NVDA FY2022 dilué : 2 535 M déposés avant la division de 2024, ramenés à 25 350 M ({c22})")
+    c23 = cellule(nv, "actions_moyennes_diluees", "FY2023-01-29")
+    b.check(c23.etat == "depose" and proche(c23.valeur, 25070 * M),
+            f"§13 NVDA FY2023 dilué : 25 070 M, refait par la société, déposé tel quel ({c23.etat}, {c23.valeur})")
+    c24 = cellule(nv, "actions_moyennes_diluees", "FY2024-01-28")
+    b.check(proche(c24.valeur, 24940 * M), f"§13 NVDA FY2024 : 24 940 M (dépôt récent), jamais 2 494 M ({c24.valeur})")
+    tt = cellule(nv, "actions_moyennes_diluees", "TTM2026-07-26")
+    b.check(proche(tt.valeur, 24285 * M) and tt.lectures and tt.lectures[0]["start"] == "2026-04-27",
+            f"§13 NVDA douze mois au 26/07/2026 : le trimestre (24 285 M) ({tt.valeur})")
+    b23 = cellule(nv, "actions_en_circulation", "B2023-01-29")
+    b.check(b23.etat == "calcule" and proche(b23.valeur, 24660 * M),
+            f"§13 NVDA actions en circulation au 29/01/2023 : 2 466 M ×10 ({b23.valeur})")
+    b.check(cellule(nv, "actions_en_circulation", "B2026-07-26").etat == "non_depose",
+            "§13 NVDA : actions en circulation non déposées au trimestre — non déposé, jamais comblé")
+    rv = reconstituer(faits("RVMD"), g4)
+    rcs = [c for (l, _), c in rv.cellules.items() if l.startswith("actions_")]
+    b.check(rcs and not any(c.etat == "calcule" for c in rcs)
+            and proche(cellule(rv, "actions_moyennes_diluees", "TTM2026-06-30").valeur, 210.893604 * M, 1)
+            and proche(cellule(rv, "actions_en_circulation", "B2026-06-30").valeur, 214.242688 * M, 1),
+            "§13 RVMD : aucune division (émissions de 72,8 M à 210,9 M), trimestre au 30/06/2026 210,9 M, "
+            "214,2 M en circulation")
 
 sys.exit(b.summary())

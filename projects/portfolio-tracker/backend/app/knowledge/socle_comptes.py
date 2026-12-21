@@ -60,7 +60,7 @@ from app.knowledge.appariement_feed import (
     points_de_l_unite_retenue,
     serie_du_concept,
 )
-from app.knowledge.edgar_facts import point_pour_periode
+from app.knowledge.edgar_facts import duree_jours, point_pour_periode
 
 GABARIT_YAML = Path(__file__).resolve().parent / "socle_comptes.yaml"
 EMETTEURS_YAML = Path(__file__).resolve().parent / "socle_comptes_emetteurs.yaml"
@@ -101,6 +101,10 @@ class Ligne:
     absent_vaut_zero: bool = False
     calcul: tuple[Terme, ...] = ()
     recettes_par_emetteur: bool = False
+    # Un DÉCOMPTE (nombre d'actions, M7 lot 6) : la valeur déposée pour la période exacte, jamais une somme
+    # ni une différence de cumuls (un nombre moyen ne s'additionne pas) ; à période égale, le dépôt le plus
+    # RÉCENT fait foi (une division d'action refait l'historique). Voir `lire_decompte`.
+    decompte: bool = False
 
 
 @dataclass(frozen=True)
@@ -178,14 +182,21 @@ def charger_gabarit(chemin: Path = GABARIT_YAML) -> Gabarit:
             if par_emetteur and recettes:
                 raise GabaritInvalide(f"ligne « {l['id']} » : une ligne à recettes PAR ÉMETTEUR n'a pas de "
                                       "recette commune — sinon le concept vaudrait pour tous")
+            decompte = bool(l.get("decompte"))
+            if decompte and (any(len(r) != 1 for r in recettes) or l.get("absent_vaut_zero") or par_emetteur
+                             or l.get("calcul") or not recettes):
+                raise GabaritInvalide(f"ligne « {l['id']} » : un décompte se lit concept par concept (recettes à "
+                                      "un seul concept, jamais une somme), sans zéro supposé, sans calcul")
             lignes[l["id"]] = Ligne(l["id"], l["libelle"], e["id"], cadrage, recettes,
-                                    bool(l.get("absent_vaut_zero")), (), par_emetteur)
+                                    bool(l.get("absent_vaut_zero")), (), par_emetteur, decompte)
     connues = set(lignes)
     # Les calculs se lisent en second : ils peuvent nommer une ligne d'un autre état.
     for e in brut.get("etats") or []:
         for l in e.get("lignes") or []:
             if l.get("calcul"):
                 termes = tuple(_terme(t, connues, f"calcul de {l['id']}") for t in l["calcul"])
+                if any(lignes[t.ligne].decompte for t in termes):
+                    raise GabaritInvalide(f"calcul de {l['id']} : un décompte ne s'additionne pas à un montant")
                 lignes[l["id"]] = Ligne(**{**lignes[l["id"]].__dict__, "calcul": termes})
     equations: list[Equation] = []
     restes_vus: dict[str, str] = {}
@@ -204,6 +215,8 @@ def charger_gabarit(chemin: Path = GABARIT_YAML) -> Gabarit:
                     raise GabaritInvalide(f"{ou} : un reste se calcule par différence, il ne se "
                                           f"dépose pas — « {reste.ligne} » porte des recettes")
                 restes_vus[reste.ligne] = q["total"]
+            if any(lignes[t.ligne].decompte for t in (Terme(q["total"], 1),) + comp + ((reste,) if reste else ())):
+                raise GabaritInvalide(f"{ou} : un décompte n'entre dans aucune équation de bouclage")
             cadrages = {lignes[t.ligne].cadrage for t in comp + ((reste,) if reste else ())}
             cadrages.add(lignes[q["total"]].cadrage)
             if len(cadrages) != 1:
@@ -423,7 +436,136 @@ def lire_concept(faits: dict[str, list[dict[str, Any]]], concept: str, periode: 
     return float(p["val"]), [_lecture(concept, p)]
 
 
-def _lire_ligne(faits, ligne: Ligne, periode: Periode) -> Optional[Cellule]:
+# Un trimestre, en jours : ce que lit un décompte pour les douze mois glissants (le dernier trimestre déposé).
+TRIMESTRE_J = (80, 100)
+EXERCICE_J_MIN = 350
+DECOMPTE_DOUZE_MOIS = "décompte : le trimestre clos à cette date, tel que déposé (un nombre moyen ne s'additionne pas)"
+# Une division (ou un regroupement) d'actions se CONSTATE : une même période déposée deux fois, la seconde valeur
+# dans un rapport entier (à cette précision relative près) de la première. Jamais devinée sur une série.
+DIVISION_PRECISION = 0.02
+
+
+@dataclass(frozen=True)
+class Division:
+    frontiere: str        # premier dépôt où une période apparaît refaite : un point déposé AVANT est d'avant
+    facteur: float        # nouvelle valeur ÷ ancienne (10 : division par 10 ; 0,1 : regroupement de 10 en 1)
+    preuve: str
+
+
+# Un rapport multiple de mille est une erreur d'ÉCHELLE du balisage (des milliers déposés en unités), pas une division :
+# NVDA 2009-2011 (546 639 000 puis 546 639). Une division est un acte de la société.
+ECHELLE_DE_BALISAGE = 1000
+
+
+def divisions_constatees(pts: Iterable[dict[str, Any]]) -> list[Division]:
+    """Les divisions d'actions que les dépôts des décomptes MONTRENT. Pur. `pts` : les points de TOUS les décomptes de
+    l'émetteur, chacun avec son `concept` — une division est un fait de la société, pas d'un concept (NVDA : les
+    nombres moyens sont refaits dès le trimestre suivant, les actions en circulation au rapport annuel seulement).
+
+    Pour chaque (concept, période) déposée plusieurs fois, deux valeurs successives (par date de dépôt) dont le
+    rapport est un entier n ≥ 2 (ou 1/n) à `DIVISION_PRECISION` près : une division de facteur n, dont la frontière
+    est le PREMIER dépôt, tous concepts et périodes confondus, qui montre une valeur refaite de ce facteur. Un rapport
+    non entier (une émission, une correction) n'est jamais une division ; un multiple de mille non plus (échelle)."""
+    par_periode: dict[tuple[Any, Any, Any], list[dict[str, Any]]] = {}
+    for p in pts:
+        if p.get("val") is not None and p.get("filed"):
+            par_periode.setdefault((p.get("concept"), p.get("start"), p.get("end")), []).append(p)
+    vus: dict[float, tuple[str, str]] = {}
+    for (_, debut, fin), serie in par_periode.items():
+        serie = sorted(serie, key=lambda p: (str(p["filed"]), str(p.get("accn") or "")))
+        for a, b in zip(serie, serie[1:]):
+            va, vb = float(a["val"]), float(b["val"])
+            if va <= 0 or vb <= 0:
+                continue
+            r = vb / va
+            n = round(r) if r >= 1 else round(1 / r)
+            if n < 2 or abs((r if r >= 1 else 1 / r) - n) > DIVISION_PRECISION * n or n % ECHELLE_DE_BALISAGE == 0:
+                continue
+            facteur = float(n) if r >= 1 else 1.0 / n
+            preuve = (f"période {debut or ''}→{fin} : {va:,.0f} (dépôt du {a['filed']}) puis {vb:,.0f} "
+                      f"(dépôt du {b['filed']})").replace(",", " ")
+            if facteur not in vus or str(b["filed"]) < vus[facteur][0]:
+                vus[facteur] = (str(b["filed"]), preuve)
+    return sorted((Division(f, k, pr) for k, (f, pr) in vus.items()), key=lambda d: d.frontiere)
+
+
+def lire_decompte(faits: dict[str, list[dict[str, Any]]], concept: str, periode: Periode
+                  ) -> Optional[tuple[float, list[dict[str, Any]]]]:
+    """La valeur d'un DÉCOMPTE (un nombre d'actions) pour UNE période, et sa lecture. None si non déposé. Pure.
+
+    Ce que ferait un vrai fonds : il lit le nombre que la société publie pour CETTE période ; il ne l'additionne ni
+    ne le soustrait jamais (un nombre moyen sur neuf mois moins un nombre moyen sur six mois ne dit rien). Le
+    point retenu : instant → sans durée, à la date ; exercice → une durée d'un an, close à la date ; douze mois →
+    le TRIMESTRE clos à la date (nommé tel, `DECOMPTE_DOUZE_MOIS`). À période égale, le dépôt le plus RÉCENT
+    fait foi : après une division d'action, la société refait l'historique (NVDA FY2024 : 2 494 M déposés en
+    2024, 24 940 M refaits ensuite) — l'inverse de la règle des montants, où l'affirmation d'origine fait foi.
+    """
+    bruts = faits.get(concept)
+    if not bruts:
+        return None
+    try:
+        _, pts = points_de_l_unite_retenue(bruts, concept)
+    except AppariementInexecutable:
+        return None
+    fin = _iso(periode.fin)
+    if fin is None:
+        return None
+
+    def garde(p: dict[str, Any]) -> bool:
+        d = duree_jours(p)
+        if periode.cadrage == "instant":
+            return p.get("start") is None
+        if d is None:
+            return False
+        if periode.nature == "douze_mois":
+            return TRIMESTRE_J[0] <= d <= TRIMESTRE_J[1]
+        return d >= EXERCICE_J_MIN
+
+    candidats = [p for p in pts if p.get("val") is not None and garde(p)
+                 and _iso(p.get("end")) is not None and abs((_iso(p["end"]) - fin).days) <= TOLERANCE_ANCRE_J]
+    if not candidats:
+        return None
+    ecart = min(abs((_iso(p["end"]) - fin).days) for p in candidats)
+    p = max((p for p in candidats if abs((_iso(p["end"]) - fin).days) == ecart),
+            key=lambda p: (str(p.get("filed") or ""), str(p.get("accn") or "")))
+    return float(p["val"]), [_lecture(concept, p)]
+
+
+def points_des_decomptes(faits: dict[str, list[dict[str, Any]]], gabarit: "Gabarit") -> list[dict[str, Any]]:
+    """Les points de tous les concepts que lisent les décomptes du gabarit, chacun étiqueté de son concept."""
+    out: list[dict[str, Any]] = []
+    for ligne in gabarit.lignes.values():
+        for (concept,) in (ligne.recettes if ligne.decompte else ()):
+            if faits.get(concept):
+                try:
+                    _, pts = points_de_l_unite_retenue(faits[concept], concept)
+                except AppariementInexecutable:
+                    continue
+                out += [{**p, "concept": concept} for p in pts]
+    return out
+
+
+def ajustement_de_division(divisions: Iterable[Division], lecture: dict[str, Any]) -> tuple[float, str]:
+    """Le facteur qui ramène un point déposé à la base d'actions d'aujourd'hui, et son explication (« » si 1).
+    Un point déposé avant la frontière d'une division constatée en porte le facteur ; les divisions se cumulent."""
+    facteur, motifs = 1.0, []
+    for d in divisions:
+        if str(lecture.get("filed") or "") < d.frontiere:
+            facteur *= d.facteur
+            motifs.append(f"×{d.facteur:g} (division constatée — {d.preuve})")
+    return facteur, ("ajusté des divisions d'actions : " + " ; ".join(motifs)) if motifs else ""
+
+
+def _lire_ligne(faits, ligne: Ligne, periode: Periode, divisions: Iterable[Division] = ()) -> Optional[Cellule]:
+    if ligne.decompte:
+        for (concept,) in ligne.recettes:
+            lu = lire_decompte(faits, concept, periode)
+            if lu is not None:
+                facteur, motif = ajustement_de_division(divisions, lu[1][0])
+                note = " ; ".join(x for x in (DECOMPTE_DOUZE_MOIS if periode.nature == "douze_mois" else "", motif) if x)
+                return Cellule(ligne.id, periode.id, "calcule" if motif else "depose", lu[0] * facteur, lu[1],
+                               note or None)
+        return None
     for recette in ligne.recettes:
         lus = [lire_concept(faits, c, periode) for c in recette]
         if all(l is not None for l in lus):
@@ -510,6 +652,7 @@ def reconstituer(faits: dict[str, list[dict[str, Any]]], gabarit: Optional[Gabar
     periodes, refus = periodes if periodes is not None else periodes_du_socle(faits, gabarit)
     cellules: dict[tuple[str, str], Cellule] = {}
     controles: list[Controle] = []
+    divisions = divisions_constatees(points_des_decomptes(faits, gabarit))
     for periode in periodes:
         locales: dict[str, Cellule] = {}
         for ligne in gabarit.lignes.values():
@@ -520,7 +663,7 @@ def reconstituer(faits: dict[str, list[dict[str, Any]]], gabarit: Optional[Gabar
                 continue
             if ligne.id in propres:
                 ligne = Ligne(**{**ligne.__dict__, "recettes": (propres[ligne.id].concepts,)})
-            c = _lire_ligne(faits, ligne, periode)
+            c = _lire_ligne(faits, ligne, periode, divisions)
             if c is not None:
                 locales[ligne.id] = c
             elif ligne.absent_vaut_zero:

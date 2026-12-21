@@ -36,6 +36,11 @@
 #   · le libellé d'une ligne « solde du bouclage » ne dit jamais « par différence » : c'est un agrégat
 #     déterministe de lignes déposées (#110), il vaut relevé.
 #
+# 2.1.0 (2026-12-21, M7 lot 6) : le NOMBRE D'ACTIONS, en lignes `decompte: true` — la valeur déposée pour la
+# période exacte, jamais une somme ni une différence de cumuls (un nombre moyen ne s'additionne pas) ; à période
+# égale, le dépôt le plus récent (une division d'action refait l'historique) ; douze mois glissants = le trimestre
+# clos à leur date. Un décompte n'entre dans aucune équation ni aucun calcul (refusé au chargement).
+#
 # Conventions de signe : chaque montant est gardé TEL QUE DÉPOSÉ (une charge est positive, un
 # décaissement d'investissement aussi) ; c'est l'équation qui porte le signe.
 #
@@ -43,7 +48,7 @@
 # activité à l'étranger ne dépose pas d'effet de change). La cellule, elle, reste « non déposée » :
 # le zéro est une hypothèse de l'équation, jamais un chiffre publié.
 
-version: 2.0.0
+version: 2.1.0
 
 etats:
 
@@ -389,3 +394,29 @@ etats:
         reste: +autres_flux_financement
       - total: variation_de_tresorerie
         composantes: [+flux_exploitation, +flux_investissement, +flux_financement, +effet_de_change]
+
+  - id: actions_moyennes
+    libelle: Nombre moyen d'actions (en actions)
+    cadrage: flux
+    lignes:
+      - id: actions_moyennes_de_base
+        libelle: Nombre moyen d'actions, de base
+        decompte: true
+        recettes:
+          - [WeightedAverageNumberOfSharesOutstandingBasic]
+      - id: actions_moyennes_diluees
+        libelle: Nombre moyen d'actions, dilué
+        decompte: true
+        recettes:
+          - [WeightedAverageNumberOfDilutedSharesOutstanding]
+          - [WeightedAverageNumberOfShareOutstandingBasicAndDiluted]
+
+  - id: actions_au_bilan
+    libelle: Actions en circulation (en actions)
+    cadrage: instant
+    lignes:
+      - id: actions_en_circulation
+        libelle: Actions en circulation
+        decompte: true
+        recettes:
+          - [CommonStockSharesOutstanding]

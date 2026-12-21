@@ -49,7 +49,8 @@ function detailDe(data, code) {
 
 function valeur(c, unite) {
   if (!c || c.central === null || c.central === undefined) return '—'
-  const f = x => (unite === '$' ? montant(x) : unite === '%' || (Math.abs(x) <= 1 && unite !== 'année') ? `${fr(x * 100, 1)} %` : fr(x, 2))
+  const f = x => (unite === '$' ? montant(x) : unite === 'actions' ? `${fr(x / 1e6, 1)} M actions`
+    : unite === '%' || unite === '%/an' || (Math.abs(x) <= 1 && unite !== 'année') ? `${fr(x * 100, 1)} %` : fr(x, 2))
   return c.bas !== c.central || c.haut !== c.central ? `${f(c.bas)} / ${f(c.central)} / ${f(c.haut)}` : f(c.central)
 }
 

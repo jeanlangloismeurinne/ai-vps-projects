@@ -45,7 +45,7 @@ for c in k.contraintes:
     print(f"contrainte {c.colonne}: sous {c.parent or 'total'} Σ {[p[1] or p[0] for p in c.parts]} = {md(c.montant)}")
 for p in k.ponts:
     print(f"pont {p.colonne} ({p.axe}): " + ", ".join(f"{lib} {md(v)}" for _, lib, v in p.montants))
-_EN_PART = ("part_du_chiffre_affaires", "taux_d_impot")
+_EN_PART = ("part_du_chiffre_affaires", "taux_d_impot", "dilution_nette")
 
 
 def _val(c):

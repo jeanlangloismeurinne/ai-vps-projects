@@ -648,8 +648,7 @@ def _situation(comptes: m4.Comptes, cols: Sequence[C.Colonne], proj: Sequence[C.
                             (em[1] if em else ()) + (ra[1] if ra else ()),
                             formule=f"{sf['emissions']} − {sf['rachats']} (comptes)"
                                     + ("" if em and ra else " ; un des deux non relevé, compté absent")))
-    cases.append(C.Case(cle_a, "nombre_d_actions", "", C.VIDE,
-                        formule="les comptes de M4 ne relèvent pas le nombre d'actions : à relever"))
+    cases += _nombre_d_actions(comptes, exercices, sf, cle_a)
     cases += [C.Case(cle_a, "dilution_nette", col, C.VIDE) for col in detail]
     # Le flux de trésorerie disponible : l'historique des comptes, projeté par la formule (rien à remplir ici).
     cle_f = ("#societe", "flux_disponible")
@@ -677,6 +676,47 @@ def _situation(comptes: m4.Comptes, cols: Sequence[C.Colonne], proj: Sequence[C.
     cases += [C.Case(cle_r, "consensus_des_analystes", c.id, C.VIDE)
               for c in proj[:int(ref["reperes"]["annees_du_consensus"])]]
     return lignes, cases, signaux
+
+
+def _nombre_d_actions(comptes: m4.Comptes, exercices: Sequence[str], sf: Mapping[str, Any],
+                      cle_a: tuple[str, str]) -> list[C.Case]:
+    """Le nombre d'actions (arbitrage du 2026-12-21, M7 lot 6) : le plus grand du dilué moyen du dernier trimestre et des
+    actions en circulation au dernier bilan, si ce bilan est à la même date ou plus récent — une société en perte ne
+    compte pas ses options dans le dilué (RVMD : 214,9 M moyens, 216,3 M en circulation) ; l'autre chiffre est nommé
+    dans la formule, avec la date (grandeur sans période : hors colonne). Puis la dilution PASSÉE, exercice sur exercice, sur le dilué moyen (les divisions d'actions déjà
+    ramenées à la base d'aujourd'hui par M4) : le repère de l'hypothèse « dilution nette » à venir, qui reste à remplir."""
+    out: list[C.Case] = []
+    douze = sorted((p for p in comptes.periodes if p.nature == "douze_mois"), key=lambda p: p.fin)
+    flux = [p.id for p in douze[-1:]] or list(exercices[-1:])
+    dil = next(((per, v) for per in flux if (v := valeur_des_comptes(comptes, sf["actions_diluees"], per))), None)
+    bilans = sorted((p for p in comptes.periodes if p.cadrage == "instant"), key=lambda p: p.fin, reverse=True)
+    circ = next(((p, v) for p in bilans if (v := valeur_des_comptes(comptes, sf["actions_en_circulation"], p.id))), None)
+    fin_de = {p.id: p.fin for p in comptes.periodes}
+    fin_dil = fin_de.get(dil[0], "") if dil else ""
+    candidats = []
+    if dil:
+        candidats.append((dil[1][0], f"nombre moyen d'actions diluées au {fin_dil} ({sf['actions_diluees']})", dil[1][1]))
+    if circ and (not dil or circ[0].fin >= fin_dil):
+        candidats.append((circ[1][0], f"actions en circulation au {circ[0].fin} ({sf['actions_en_circulation']})",
+                          circ[1][1]))
+    if not candidats:
+        out.append(C.Case(cle_a, "nombre_d_actions", "", C.VIDE,
+                          formule="ni nombre moyen d'actions diluées ni actions en circulation dans les comptes"))
+    else:
+        v, lib, pieces = max(candidats, key=lambda x: x[0])
+        autres = [f"{x[1]} : {x[0] / 1e6:,.1f} M".replace(",", " ") for x in candidats if x[1] != lib]
+        ecarte = (f" ; actions en circulation au {circ[0].fin} écartées (bilan antérieur au {fin_dil})"
+                  if circ and dil and circ[0].fin < fin_dil else "")
+        out.append(C.Case(cle_a, "nombre_d_actions", "", C.CALCULE, v, v, v, tuple(pieces),
+                          formule=f"le plus grand : {lib}" + (f" ; l'autre : {'; '.join(autres)}" if autres else "")
+                                  + ecarte))
+    for prec, e in zip(exercices, exercices[1:]):
+        a, b = valeur_des_comptes(comptes, sf["actions_diluees"], prec), valeur_des_comptes(comptes, sf["actions_diluees"], e)
+        if a and b and a[0] > 0:
+            d = b[0] / a[0] - 1.0
+            out.append(C.Case(cle_a, "dilution_nette", e, C.CALCULE, d, d, d, a[1] + b[1],
+                              formule=f"{sf['actions_diluees']} {e} ÷ {prec} − 1 (comptes ; dilution passée)"))
+    return out
 
 
 def methode_de_cout(ref: Mapping[str, Any], mid: str, libelle_ligne: str, origine: str = "gabarit", motif: str = ""

@@ -121,6 +121,18 @@ Arbitrages du 2026-12-21 : `roadmap/V3/M7-modele-entreprise.md` §6. Migration *
 - Gardé par `checks/check_classeur_approximations.py` [P1]-[P9], rougi par `checks/negatif_classeur_approximations.sh` ;
   `check_classeur_persist` [B0] exige la migration 074.
 
+## Lot 6 (2026-12-21) : le nombre d'actions (référentiel 1.4.0)
+
+*Ce que ferait un vrai fonds* : la valeur par action divise par le nombre d'actions dilué le plus récent ; la dilution à
+venir se juge sur la dilution passée. `coeur._nombre_d_actions` lit les comptes de M4 (contrat 2.8.0, lignes
+« décompte ») : **le plus grand** du dilué moyen du dernier trimestre et des actions en circulation au dernier bilan,
+si ce bilan est à la même date ou plus récent (une société en perte ne compte pas ses options dans le dilué) ; l'autre
+chiffre, ou le bilan écarté, est nommé dans la formule ; case hors colonne (grandeur sans période). La **dilution
+passée** (`dilution_nette` aux colonnes d'exercice) : dilué moyen d'un exercice ÷ le précédent − 1 ; à venir, la case
+reste à remplir (commande de M8). Les noms des lignes de M4 sont au référentiel (`situation_financiere`). Réel :
+NVDA 24 186 M (dilution −0,6 %, −1,2 %), RVMD 216,3 M (+48 %, +13 %). Gardé par `check_classeur_approximations`
+[P3] lot 6, rougi par `negatif_classeur_approximations.sh`.
+
 ## Ce qui n'existe PAS encore
 
 Le report des hypothèses d'une ligne scindée ou fondue par la carte (aujourd'hui : conflit nommé, à reprendre à la main) ;

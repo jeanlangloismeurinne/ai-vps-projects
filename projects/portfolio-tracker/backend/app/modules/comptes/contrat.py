@@ -28,6 +28,10 @@ fait plus taire un montant nommé ailleurs).
 (`Comptes.entrees`) ; `a_retablir` les refait aussi quand le recueil en porte d'autres (un rapport arrivé par le
 courrier), même pas fait. 2.7.1 (même jour, NVDA réel) : un rapport récent continue la version la plus récente d'un
 découpage (`perimetre.etablir_regimes`) — le 10-Q de T3 ramenait le T1 d'avant le refait.
+2.8.0 (2026-12-21, M7 lot 6, le nombre d'actions) : gabarit généraliste 2.1.0, lignes « décompte » (nombre moyen
+d'actions de base et dilué, actions en circulation) — la valeur déposée pour la période exacte, jamais additionnée ;
+douze mois = le trimestre clos à leur date ; les divisions d'actions CONSTATÉES dans les dépôts ramènent l'historique à
+la base d'aujourd'hui (case « calculé », facteur et preuve). Méthode changée : les comptes se refont au passage suivant.
 Rien ici ne connaît une société, un pays, un formulaire ni un concept comptable : ce sont des données
 (`referentiel.json`, `gabarit_*.yaml`).
 """
@@ -38,7 +42,7 @@ from dataclasses import dataclass
 from pathlib import Path
 from typing import Any, Mapping, Protocol, Sequence
 
-VERSION_CONTRAT = "2.7.1"
+VERSION_CONTRAT = "2.8.0"
 NOM_DU_MODULE = "comptes"
 
 _REFERENTIEL = Path(__file__).resolve().parent / "referentiel.json"

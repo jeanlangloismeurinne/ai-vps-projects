@@ -396,3 +396,38 @@ Détail : `app/modules/classeur/ARCHITECTURE.md` « Lot 5 ». Gratuit, sans mod�
 - Contrôles : `check_classeur_approximations` 49/0, négatif 34/34 ; `check_classeur` 74/0 (négatif 35/35),
   `check_classeur_gestes` 75/0 (négatif 44/44) ; écran rendu hors navigateur sur NVDA et RVMD.
 - Reste : la collecte du consensus par M2 (genre neuf) ; le nombre d'actions dans les comptes de M4.
+
+## 7. Lot 6 — le nombre d'actions (PROPOSÉ le 2026-12-21, à valider)
+
+*Ce que ferait un vrai fonds* : la valeur par action divise la valeur des fonds propres par le nombre d'actions
+**dilué le plus récent** ; la dilution à venir se juge sur la dilution passée (rachats d'une société rentable,
+augmentations de capital d'une société qui consomme sa trésorerie).
+
+**Mesuré le 2026-12-21 (gratuit, données structurées rangées en production)** — les deux sociétés déposent les trois
+concepts : actions en circulation au bilan, nombre moyen de base, nombre moyen dilué.
+
+| | dernier trimestre, dilué moyen | en circulation au dernier bilan | exercices, dilué moyen |
+|---|---|---|---|
+| NVDA | 24 186 M (T3 au 2026-10-25) | 24 304 M au 2026-01-25 seulement (pas déposé aux trimestres) | 25 070 → 24 940 → 24 804 → 24 514 (rachats) |
+| RVMD | 214,9 M (T3 au 2026-09-30) = de base (perte : les options ne diluent pas) | 216,3 M au 2026-09-30 | 72,8 → 80,6 → 113,1 → 167,7 → 190,1 (augmentations de capital) |
+
+Deux pièges constatés :
+- **un nombre moyen ne s'additionne pas** : la ligne de gabarit ordinaire passerait par « exercice + cumul en cours −
+  cumul comparable » pour les douze mois glissants, et par différence de cumuls pour un trimestre — faux pour un
+  décompte ;
+- **division d'action** : NVDA FY2024 porte 2 494 M (déposé avant la division par 10 de juin 2024) ET 24 940 M
+  (refait après). La version la plus récemment déposée fait foi (même règle que les périodes refaites du lot A de M4).
+
+**Proposé** :
+1. **M4 (comptes)** : un genre de ligne « décompte » au gabarit (données, pas de code par concept) : la valeur
+   DÉPOSÉE pour la période exacte, jamais une somme ni une différence ; à période égale, le dépôt le plus récent
+   (division d'action) ; douze mois glissants = le dernier trimestre déposé, nommé tel. Trois lignes : actions en
+   circulation (instant), nombre moyen de base, nombre moyen dilué. Contrat 2.8.0 → comptes refaits au passage suivant
+   (gratuit).
+2. **M7 (classeur)** : case « nombre d'actions » = **le plus grand** du dilué moyen du dernier trimestre et des actions
+   en circulation au dernier bilan, si celui-ci est à la même date ou plus récent (prudent : une action de plus
+   réduit la valeur par action ; NVDA 24 186 M, RVMD 216,3 M) ; l'autre chiffre montré à côté. Dilution nette
+   **passée** calculée par exercice (dilué moyen d'un exercice ÷ précédent − 1 : NVDA ≈ −1,2 %/an, RVMD +13 % à
+   +48 %/an) et montrée comme repère de l'hypothèse « dilution nette » à venir, qui reste à remplir (M8 ou vous).
+
+**Validé par l'utilisateur le 2026-12-21** : base = le plus grand des deux ; relevé dans M4 (genre « décompte »).

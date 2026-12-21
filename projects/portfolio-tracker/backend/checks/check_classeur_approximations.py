@@ -26,6 +26,7 @@ from __future__ import annotations
 
 import copy
 import json
+from dataclasses import replace
 import os
 import sys
 from pathlib import Path
@@ -225,9 +226,43 @@ check(kf is not None and kf.case(("#societe", "tresorerie"), "mois_de_survie", Q
 en = case_de(k, ("#societe", "actions"), "emissions_nettes_d_actions", FY)
 check(en is not None and abs(en.central - 40e6) < 1, "[P3] fictif : émissions nettes d'actions = 50 − 10", str(en))
 na = case_de(k, ("#societe", "actions"), "nombre_d_actions", "")
-check(na is not None and na.origine == K.VIDE and "ne relèvent pas" in na.formule
+check(na is not None and na.origine == K.VIDE and "ni nombre moyen" in na.formule
       and any(c.ligne == ("#societe", "actions") and c.variable == "nombre_d_actions" for c in k.commande),
-      "[P3] fictif : le nombre d'actions, que M4 ne relève pas, est une case vide nommée de la commande", str(na))
+      "[P3] fictif : sans actions dans les comptes, le nombre d'actions est une case vide nommée de la commande", str(na))
+
+
+# [P3] lot 6 — le nombre d'actions (arbitrage du 2026-12-21) : le plus grand du dilué moyen du dernier trimestre et
+# des actions en circulation au dernier bilan, si ce bilan est à la même date ou plus récent.
+def comptes_actions(dil, circ, date_circ):
+    base = comptes()
+    per = (m4.Periode("FY2024-12-31", "exercice", "flux", "2024-12-31", "E"),
+           m4.Periode(FY, "exercice", "flux", "2025-12-31", "E"),
+           m4.Periode("TTM2026-06-30", "douze_mois", "flux", "2026-06-30", "D"),
+           m4.Periode(f"B{date_circ}", "dernier_bilan", "instant", date_circ, "B"))
+    cs = base.cases + (case("actions_moyennes_diluees", "FY2024-12-31", 80), case("actions_moyennes_diluees", FY, 100),
+                       case("actions_moyennes_diluees", "TTM2026-06-30", dil),
+                       case("actions_en_circulation", f"B{date_circ}", circ))
+    return replace(base, periodes=per, cases=cs)
+
+
+ka, _ = essai(K.etablir, CARTE, (), comptes_actions(120, 125, "2026-06-30"))
+na = ka and case_de(ka, ("#societe", "actions"), "nombre_d_actions", "")
+check(na is not None and na.origine == K.CALCULE and abs(na.central - 125e6) < 1 and "actions en circulation" in na.formule
+      and "120.0 M" in na.formule and not any(c.variable == "nombre_d_actions" for c in ka.commande),
+      "[P3] lot 6 fictif : en circulation (125) plus grand que le dilué moyen (120) à la même date → 125, l'autre nommé",
+      str(na))
+kb, _ = essai(K.etablir, CARTE, (), comptes_actions(120, 130, "2025-12-31"))
+nb = kb and case_de(kb, ("#societe", "actions"), "nombre_d_actions", "")
+check(nb is not None and abs(nb.central - 120e6) < 1 and "écartées" in nb.formule,
+      "[P3] lot 6 fictif : un bilan ANTÉRIEUR au dernier trimestre est écarté, même plus grand (130) → 120", str(nb))
+kc, _ = essai(K.etablir, CARTE, (), comptes_actions(140, 125, "2026-06-30"))
+nc = kc and case_de(kc, ("#societe", "actions"), "nombre_d_actions", "")
+check(nc is not None and abs(nc.central - 140e6) < 1 and "diluées" in nc.formule.split(";")[0],
+      "[P3] lot 6 fictif : le dilué moyen plus grand (140 > 125) est retenu", str(nc))
+dp = ka and case_de(ka, ("#societe", "actions"), "dilution_nette", FY)
+check(dp is not None and dp.origine == K.CALCULE and abs(dp.central - 0.25) < 1e-9
+      and any(c.variable == "dilution_nette" and c.origine == K.VIDE for c in ka.cases),
+      "[P3] lot 6 fictif : dilution passée 100 ÷ 80 − 1 = 25 % ; la dilution à venir reste à remplir", str(dp))
 fl = case_de(k, ("#societe", "flux_disponible"), "flux_de_tresorerie_disponible", FY)
 check(fl is not None and abs(fl.central + 120e6) < 1, "[P3] fictif : le flux de trésorerie disponible des comptes",
       str(fl))
@@ -368,6 +403,30 @@ if n is not None:
     check(_coeur.defauts(n) == [], "[P9] NVDA réel : le classeur passe `defauts`", str(_coeur.defauts(n)[:3]))
 else:
     check(False, "[P2] NVDA réel : le classeur s'établit", repr(en_))
+
+# Lot 6, réel (comptes établis sous M4 2.8.0 depuis la production le 2026-12-21).
+na_n, ena = essai(reel, "NVDA", "comptes_NVDA_actions.json")
+if na_n is not None:
+    c = na_n.case(("#societe", "actions"), "nombre_d_actions", "")
+    check(c is not None and abs(c.central - 24_186e6) < 1 and "écartées" in c.formule,
+          "[P3] lot 6 NVDA réel : 24 186 M dilués au T3 (2026-10-25) ; actions en circulation au 2026-01-25 écartées",
+          str(c))
+    d = [x for x in na_n.cases if x.variable == "dilution_nette" and x.origine == K.CALCULE]
+    check(len(d) >= 2 and all(-0.02 < x.central < 0 for x in d),
+          "[P3] lot 6 NVDA réel : dilution passée négative et petite (rachats), jamais un facteur 10 de division",
+          str([(x.colonne, round(x.central, 4)) for x in d]))
+else:
+    check(False, "[P3] lot 6 NVDA réel : le classeur s'établit", repr(ena))
+na_r, enr = essai(reel, "RVMD", "comptes_RVMD_actions.json")
+if na_r is not None:
+    c = na_r.case(("#societe", "actions"), "nombre_d_actions", "")
+    d = {x.colonne: x.central for x in na_r.cases if x.variable == "dilution_nette" and x.origine == K.CALCULE}
+    check(c is not None and abs(c.central - 216_251_663) < 1 and "214.9 M" in c.formule
+          and abs(d.get("FY2025-12-31", 0) - (190_129_154 / 167_737_672 - 1)) < 1e-9,
+          "[P3] lot 6 RVMD réel : 216,3 M en circulation au 2026-09-30 (> 214,9 M dilués, société en perte) ; "
+          "dilution passée 2025 +13,3 %", f"{c} {d}")
+else:
+    check(False, "[P3] lot 6 RVMD réel : le classeur s'établit", repr(enr))
 
 r_, er = essai(reel, "RVMD")
 if r_ is not None:

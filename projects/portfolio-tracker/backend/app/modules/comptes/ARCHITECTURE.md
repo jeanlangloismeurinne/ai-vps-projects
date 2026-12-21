@@ -1,6 +1,6 @@
 # Comptes et segments — `app/modules/comptes/`
 
-Contrat **2.6.0** (réouverture du 2026-12-20 : périodes refaites, `roadmap/V3/M4-reouverture-refaits.md`). Module M4 du plan `roadmap/V3/07-avant-comite.md` ; tri, questions tranchées et
+Contrat **2.8.0** (2026-12-21 : le nombre d'actions, M7 lot 6 — voir « Les décomptes » ; 2.6.0 : périodes refaites, `roadmap/V3/M4-reouverture-refaits.md`). Module M4 du plan `roadmap/V3/07-avant-comite.md` ; tri, questions tranchées et
 acceptation (C1-C12) : `roadmap/archive/V3-M4-comptes-segments.md`. **État : ACCEPTÉ le 2026-12-05** (C1-C12 tenus, passage réel NVDA, RVMD, SpaceX au contrat 2.5.1 ; relecture humaine laissée débrayée ; option C reportée, `roadmap/V3/07-avant-comite.md`).
 
 *Ce que ferait un vrai fonds* : quelqu'un remet les comptes au gabarit maison, chaque case avec son
@@ -109,6 +109,19 @@ portent l'origine `refait`, et chaque refait est nommé (`Ventilation.refaits` :
 rapports). Le trimestre seul ne devient jamais une période de la série. NVDA réel : T1 FY2027 Hyperscale
 37 869 → 43 051, ACIE 37 377 → 32 195 ; T1 FY2026 Hyperscale 17 599 → 22 260 (le tableau de raccord de la société).
 Gardé par `check_comptes` [RF] et `negatif_comptes.sh`.
+
+## Les décomptes : le nombre d'actions (2.8.0, gabarit 2.1.0, M7 lot 6)
+
+*Ce que ferait un vrai fonds* : il lit le nombre d'actions que la société publie pour chaque période, sans jamais
+l'additionner, et ramène l'historique à la base d'aujourd'hui après une division d'action. Trois lignes `decompte: true`
+au gabarit (nombre moyen de base, dilué ; actions en circulation), lues par `socle_comptes.lire_decompte` (détenteur
+unique, repris derrière le contrat) : la valeur déposée pour la période exacte (douze mois = le trimestre clos à leur
+date) ; à période égale, le dépôt le plus récent. Les divisions se **constatent** (`divisions_constatees`) : une même
+période déposée deux fois dans un rapport entier, frontière = premier dépôt refait, tous décomptes de l'émetteur
+confondus ; un rapport non entier (émission) ou multiple de mille (erreur d'échelle du balisage) n'en est pas une.
+Un point d'avant la frontière est multiplié, la case est « calculé » et dit le facteur et sa preuve (NVDA : ×4 en 2021,
+×10 en 2024 ; FY2022 2 535 → 25 350 M). Un décompte n'entre dans aucune équation ni aucun calcul (refusé au
+chargement). Gardé par `check_socle_comptes` §13, rougi par `negatif_socle_comptes.sh`.
 
 ## Comment c'est construit
 
