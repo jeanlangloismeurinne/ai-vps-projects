@@ -460,4 +460,18 @@ if ck(ECRAN.exists() and PAGE.exists(), f"[J9] écran présent ({ECRAN}) — mon
        "[J9] l'écran montre la commande, les raccords, les axes hors somme, le journal et l'aperçu")
     ck("<ClasseurEmetteur emetteur={emetteur} />" in PAGE.read_text(encoding="utf-8"), "[J9] la page de l'émetteur monte l'écran du classeur")
 
+# ── [J10] aucun composant ne reçoit une prop nommée `ref` ou `key` ─────────────────────────────────
+# React 18 retire `ref` et `key` des props d'un composant fonction : la prop reçue vaut `undefined` et son premier
+# usage fait tomber toute la page (écran noir du classeur, 2026-12-21 : `<Base ref={referentiel} />`). Garde de
+# STRUCTURE (#68) sur tous les écrans V3 : la déstructuration `function X({ …, ref, … })` et le passage `ref={x}` à
+# un composant (majuscule) — un `ref={…}` sur une balise du DOM (minuscule) reste légitime.
+import re as _re
+RESERVEES = _re.compile(r"function\s+[A-Z]\w*\s*\(\s*\{(?:[^}]*,)?\s*(ref|key)\s*[,}=]")  # la CLÉ ; `x: ref` est permis
+PASSAGE = _re.compile(r"<[A-Z]\w*\b[^<>]*\s(ref)=\{")
+fautifs = []
+for f in sorted(Path("/frontend/components/v2").glob("*.js")) + sorted(Path("/frontend/pages/v2").rglob("*.js")):
+    t = f.read_text(encoding="utf-8")
+    fautifs += [f"{f.name}: {m.group(0)[:60]}" for m in list(RESERVEES.finditer(t)) + list(PASSAGE.finditer(t))]
+ck(not fautifs, "[J10] aucun composant ne reçoit une prop réservée (`ref`, `key`)", " ; ".join(fautifs))
+
 sys.exit(b.summary())

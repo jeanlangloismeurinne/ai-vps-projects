@@ -98,6 +98,10 @@ mutations=(
 "FRONT:components/v2/ClasseurEmetteur.js¦poster('/apercu'¦poster('/apercu_'¦[J9] l'écran appelle les quatre routes du classeur"
 # [J9] la page ne monte plus l'écran.
 "FRONT:pages/v2/emetteurs/[emetteur].js¦<ClasseurEmetteur emetteur={emetteur} />¦<span />¦[J9] la page de l'émetteur monte l'écran du classeur"
+# [J10] le référentiel repasse par la prop réservée `ref` (écran noir du 2026-12-21).
+"FRONT:components/v2/ClasseurEmetteur.js¦function Base({ k, nomDe, referentiel: ref })¦function Base({ k, nomDe, ref })¦[J10] aucun composant ne reçoit une prop réservée (\`ref\`, \`key\`)"
+# [J10] le passage seul, côté appelant.
+"FRONT:components/v2/ClasseurEmetteur.js¦<Base k={k} nomDe={nomDe} referentiel={ref} />¦<Base k={k} nomDe={nomDe} ref={ref} />¦[J10] aucun composant ne reçoit une prop réservée (\`ref\`, \`key\`)"
 )
 source "$(dirname "$0")/_negatif.sh"
 run_mutations

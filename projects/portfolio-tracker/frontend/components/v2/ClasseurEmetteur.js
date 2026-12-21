@@ -54,7 +54,7 @@ function valeur(c, unite) {
 }
 
 // ── La base : lignes de revenus × colonnes publiées, raccords et ponts ──────────────────────────
-function Base({ k, nomDe, ref }) {
+function Base({ k, nomDe, referentiel: ref }) {
   const cols = k.colonnes.filter(c => c.genre !== 'projection')
   const lignes = k.lignes.filter(l => l.genre === 'revenu')
   const vb = ref.variable_de_base
@@ -255,7 +255,7 @@ export default function ClasseurEmetteur({ emetteur }) {
         {k && (
           <>
             <Repli niveau={2} ouvert titre="Base calée sur les comptes publiés" resume={`${k.raccords.length} colonne(s)`}>
-              <Base k={k} nomDe={nomDe} ref={ref} />
+              <Base k={k} nomDe={nomDe} referentiel={ref} />
             </Repli>
             <Repli niveau={2} ouvert titre="Lignes et méthodes" resume={`${k.lignes.length}`}>
               <div className="space-y-1">
