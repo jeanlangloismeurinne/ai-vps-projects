@@ -7388,3 +7388,22 @@ l'étude (2026-11-22), les trois vrais dossiers NVDA/RVMD/SpaceX, K13 et le lect
 M1 accepté sur le VPS le 2026-11-16 (reste à l'écran : admettre, révoquer, corriger sur de vraies
 décisions ; puis archiver `M1-fiche-emetteur.md`). Modèles : Sonnet pour les rangements en base, Opus
 pour ce qui demande du jugement (évaluateur, consignes).
+
+
+## 2026-12-21 — M7 lot 5 (bas du classeur, repères, approximations, calage, triangulation)
+
+- Regard de l'utilisateur sur le classeur : manquaient les lignes qu'un fonds estimerait sous le compte de résultat
+  (impôt, BFR — validés le 19-12 mais oubliés au référentiel —, amortissements, actions, trésorerie, flux disponible) et
+  des repères de l'année 1 ; une seule méthode générique de chiffre d'affaires. Seconde réaction : les grandeurs
+  introuvables se reconstruisent depuis des grandeurs observables (approximations).
+- Leçons de la carte transposées (M7 §6) : publié d'abord, le modèle lit / le code décide, identité sans libellé,
+  confrontation au réel (ici chiffrée : le calage), débats → triangulation, axes de suivi → feuilles chiffrées,
+  corrections qualifiées, reconduction, kit = donnée, frontière gratuite.
+- Arbitrages : approximation = méthode de départ quand la grandeur est réputée introuvable ; calage à la façon d'un
+  fonds (lien implicite stable, hors échantillon, prévu / réalisé décomposé) plutôt qu'un seuil d'écart ; triangulation
+  aussi pour ce qui pèse sur la valeur (provisoirement par poids, M10 reclassera) ; consensus collecté par M2.
+- Construit (contrat 1.3.0, référentiel 1.3.0, migration 074 appliquée), déployé commit c47a160 ;
+  `check_classeur_approximations` 49/0 + négatif 34/34 ; suite 8364 (seul rouge connu). Production vérifiée : NVDA
+  impôt 15,1 %, BFR 23,2 %, trésorerie nette 21,1 Md$ au bilan de T3, rachats nets 39,4 Md$ ; RVMD 48 mois de survie.
+- Trouvé en route : les négatifs persist du classeur rougissaient sur code intact depuis le 2026-12-20 (073 absente des
+  bases jetables, listées à la main) — réparés (22 + 47/0, 2 + 20/0).
