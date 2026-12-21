@@ -106,6 +106,18 @@ async def chat(
     timeout: int = TIMEOUT_S,
 ) -> str:
     """Appel texte simple vers DeepInfra."""
+    content, _ = await chat_meta(messages, model, temperature, max_tokens, timeout)
+    return content
+
+
+async def chat_meta(
+    messages: list[dict[str, Any]],
+    model: str,
+    temperature: float = 0.3,
+    max_tokens: Optional[int] = None,
+    timeout: int = TIMEOUT_S,
+) -> tuple[str, str | None]:
+    """Comme `chat`, mais renvoie aussi `finish_reason` (« length » = sortie tronquée)."""
     payload: dict[str, Any] = {
         "model": model,
         "messages": messages,
@@ -137,4 +149,4 @@ async def chat(
             max_tokens, usage.get("completion_tokens", "?"),
         )
 
-    return content
+    return content, choice.get("finish_reason")

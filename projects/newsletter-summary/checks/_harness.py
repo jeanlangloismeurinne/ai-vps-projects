@@ -71,6 +71,10 @@ class Doubles:
         comms_client.get_client = lambda: self.gateway
         digest.datetime = FrozenDatetime
         alias_digest.store_email_summary = fake_kb
+        # Synthèse fusionnée coupée par défaut : elle appellerait le vrai modèle, en arrière-plan, et
+        # ajouterait un 2ᵉ e-mail aux décomptes des autres checks. `check_synthesis` la réactive.
+        from app.config import settings
+        settings.SYNTHESIS_ENABLED = False
         return self
 
 

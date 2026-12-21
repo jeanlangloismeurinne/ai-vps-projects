@@ -23,7 +23,7 @@ import httpx
 from sqlalchemy import func, select, update
 
 from app import aliases as al
-from app import backfill, comms_client, digest, summarizer, urlfetch
+from app import backfill, comms_client, digest, summarizer, synthesis, urlfetch
 from app.config import settings
 from app.database import AsyncSessionLocal
 from app.kb import store_email_summary
@@ -259,6 +259,15 @@ async def _process_group(db, alias: Alias, recipient: tuple[str, ...], mails: li
     stats["sent"] += 1
     await db.commit()
     logger.info("Alias %s : e-mail envoyé à %s (%d mail(s)).", alias.local_part, ", ".join(recipient), len(items))
+
+    # Synthèse fusionnée : APRÈS le digest (qui reste la référence), hors du run borné. Elle exige au moins
+    # 2 résumés (synthesis.MIN_SOURCES) : la cadence `minute` (un mail par e-mail, cf. S1) n'en a jamais.
+    # Données détachées de l'ORM : la tâche survit à la session.
+    sources = [synthesis.Source(sender=it.from_line or it.email.from_addr or "",
+                                subject=it.subject_line or it.email.subject or "",
+                                summary_html=it.email.summary)
+               for it in items if (it.email.summary or "").strip()]
+    synthesis.schedule(alias.local_part, recipient[0] if len(recipient) == 1 else list(recipient), sources, today)
 
 
 async def _run_alias(alias: Alias) -> dict:

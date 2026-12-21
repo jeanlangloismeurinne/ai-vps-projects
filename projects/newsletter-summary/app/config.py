@@ -68,6 +68,9 @@ class Settings(BaseSettings):
     ALIAS_MAX_PER_DAY: int = 40
     # Tentatives par mail avant échec définitif (cadence « chaque minute » uniquement).
     ALIAS_MAX_ATTEMPTS: int = 3
+    # Synthèse fusionnée (2ᵉ e-mail après le digest des alias en envoi groupé) — cf. app/synthesis.py.
+    # Interrupteur : false = le digest seul, comme avant.
+    SYNTHESIS_ENABLED: bool = True
 
     # Sécurité du webhook inbound : si défini, requis en ?token= sur POST /webhook/resend
     WEBHOOK_TOKEN: str = ""

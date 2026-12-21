@@ -77,9 +77,27 @@ Un alias = une adresse de réception + sa politique, configurés dans le Hub (`/
 - Non inclus : repli « `+tag` → alias de base » ; `system` du LLM encore rédigé « newsletter, 600 mots, sans pub » (à rendre par alias
   quand le prompt divergera).
 
+## Synthèse fusionnée (2ᵉ e-mail, expérimental depuis le 2026-12-21)
+
+Pour tout alias en **envoi groupé** (matin/soir), un 2ᵉ e-mail « 🧩 Synthèse <alias>@ » part **après** le digest
+habituel, qui reste inchangé (période de comparaison). But : supprimer les doublons entre newsletters et ranger par
+sujet, **sans réduire le contenu**. Code : `app/synthesis.py` ; interrupteur `SYNTHESIS_ENABLED` (défaut `true`).
+
+- **Partage des rôles** : le code découpe chaque résumé en faits numérotés (une ligne = un fait) ; le modèle range,
+  fusionne et dit quels faits chaque item reprend (JSON, jamais de HTML) ; le code rend l'e-mail et déduit les sources.
+- **Aucune perte silencieuse** : tout fait qu'aucun item ne revendique est recopié **tel quel** dans la section
+  « Non repris par la synthèse ». Aucune exemption (en essai, une case « omis » a servi à écarter 15 vraies infos).
+  En-tête : `faits repris / total · non repris · items fusionnés · % du vocabulaire repris` (contrôle grossier d'un
+  fait déclaré repris mais non écrit — seule limite connue).
+- **N'exige rien du digest** : lancée en tâche de fond, hors du run borné (`RUN_TIMEOUT_S`) ; au moins 2 résumés (la
+  cadence `minute` n'en a jamais) ; un échec (réponse tronquée, JSON invalide…) envoie un e-mail « indisponible » au
+  motif nommé, sans toucher aux statuts ni au digest. Coût : ~1 appel modèle (~25 s) et 1 e-mail par lot.
+- Essais sur lots réels (veille+spatial 19/12, newsletter 18/12) : 60-80 faits par lot, 6 à 9 items fusionnés,
+  taille de la synthèse ≈ celle des résumés réunis. Un passage sur quatre perdait un bloc de faits : d'où la section.
+
 ## Vérification
 
-`checks/run_all.sh` (8 checks, base jetable `db_ns_scratch`, aucune requête réseau) → `BILAN checks : N/N verts`.
+`checks/run_all.sh` (11 checks, base jetable `db_ns_scratch`, aucune requête réseau) → `BILAN checks : N/N verts`.
 `python3 checks/mutations.py` (hôte) mute chaque garde et exige que **le bon check rougisse pour la bonne raison** → `BILAN mutations`.
 Le **test d'or** (`check_golden_newsletter.py`) exige que l'e-mail de la newsletter soit identique octet pour octet à celui de l'ancien
 code (fixtures gelées `checks/golden/`, capturées avant le chantier — ne jamais relancer `golden_capture_legacy.py`).
@@ -119,6 +137,7 @@ Puis configurer le webhook inbound Resend : mails vers `*@oozeenaru.resend.app`
 | `INBOUND_DOMAIN` | Domaine affiché dans le Hub (défaut `oozeenaru.resend.app`) ; le routage ignore le domaine |
 | `ALIAS_MAX_PER_DAY` | Plafond de mails/jour sur les alias à liste blanche (défaut 40) |
 | `ALIAS_MAX_ATTEMPTS` | Tentatives par mail en cadence `minute` (défaut 3) |
+| `SYNTHESIS_ENABLED` | 2ᵉ e-mail « Synthèse » après chaque envoi groupé d'au moins 2 résumés (défaut `true` ; `false` = digest seul) |
 
 ## Endpoints
 

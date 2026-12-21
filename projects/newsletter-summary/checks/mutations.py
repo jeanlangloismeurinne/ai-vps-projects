@@ -74,6 +74,16 @@ MUTATIONS = [
     ("plancher de matière supprimé", "app/summarizer.py", "if len(_words(plain)) < MIN_CONTENT_WORDS:", "if False:", "check_text_html", "T7 (587)"),
     ("plancher de matière trop haut (20) : mail court réel écarté", "app/summarizer.py", "MIN_CONTENT_WORDS = 10", "MIN_CONTENT_WORDS = 20", "check_text_html", "T7 :"),
     ("couverture mesurée dans le mauvais sens", "app/summarizer.py", "return len(h & _words(text)) / len(h) if h else 1.0", "return len(h & _words(text)) / len(_words(text)) if h else 1.0", "check_text_html", "T4 (587)"),
+    # ── synthèse fusionnée (2ᵉ e-mail des envois groupés) ──
+    ("faits non repris jamais calculés", "app/synthesis.py", "lost = [facts[n] for n in sorted(facts) if n not in used]", "lost = []", "check_synthesis", "Y2 : faits non repris attendus"),
+    ("section « Non repris » absente du HTML", "app/synthesis.py", "    if cov.lost:\n        out.append(f'<h2 style=\"font-size:17px;color:#92400e", "    if False:\n        out.append(f'<h2 style=\"font-size:17px;color:#92400e", "check_synthesis", "Y2 : section"),
+    ("section « Non repris » absente du texte", "app/synthesis.py", "    if cov.lost:\n        lines += [", "    if False:\n        lines += [", "check_synthesis", "Y2 : fait non repris absent du texte|IndexError"),
+    ("sources déclarées par le modèle crues", "app/synthesis.py", "sources=sorted({facts[n].source for n in nums}),", "sources=sorted({int(x) - 1 for x in it.get(\"sources\") or []}),", "check_synthesis", "Y3"),
+    ("sortie tronquée acceptée", "app/synthesis.py", 'if finish == "length":', "if False:", "check_synthesis", "Y4 (tronquée)"),
+    ("texte du modèle non échappé", "app/synthesis.py", "{head}{_esc(it.text)}</p>", "{head}{it.text}</p>", "check_synthesis", "Y5"),
+    ("synthèse d'un seul résumé", "app/synthesis.py", "MIN_SOURCES = 2", "MIN_SOURCES = 1", "check_synthesis", "Y6 : synthèse envoyée pour un lot d'un résumé"),
+    ("interrupteur ignoré", "app/synthesis.py", "if not settings.SYNTHESIS_ENABLED or len(sources) < MIN_SOURCES:", "if len(sources) < MIN_SOURCES:", "check_synthesis", "Y6 : interrupteur coupé"),
+    ("synthèse attendue dans le run borné", AD, "    synthesis.schedule(alias.local_part, recipient[0] if len(recipient) == 1 else list(recipient), sources, today)", "    await (synthesis.schedule(alias.local_part, recipient[0] if len(recipient) == 1 else list(recipient), sources, today) or asyncio.sleep(0))", "check_synthesis", "Y7 : le run doit rendre la main"),
     # ── pilotage des règles Gmail ──
     ("adresse mal formée acceptée", GR, "if not _FROM_RE.match(frm):", "if False:", "check_gmail_rules", "G1"),
     ("DENY_FROM ignoré", GR, 'if any(domain == d or domain.endswith("." + d) for d in csv(settings.DENY_FROM)):', "if False:", "check_gmail_rules", "G1"),
