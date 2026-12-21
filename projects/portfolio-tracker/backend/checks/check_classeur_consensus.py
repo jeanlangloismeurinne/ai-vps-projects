@@ -167,6 +167,10 @@ import hashlib  # noqa: E402
 attendue = hashlib.sha256(json.dumps([K.VERSION_CONTRAT, str(ref["version"]), KC.empreinte_de_la_carte(CARTE, ()),
                                       KC.empreinte_des_comptes(COMPTES), ""], ensure_ascii=False).encode()).hexdigest()
 check(c0 == ancienne == attendue, "[K6] sans consensus : la clé d'avant le lot 7, inchangée")
+c3 = K.cle(CARTE, (), COMPTES, consensus=K.ConsensusLu(manque="hors_offre — RVMD hors de l'offre (statut 402)"))
+c4 = K.cle(CARTE, (), COMPTES, consensus=K.ConsensusLu(manque="pas encore collecté"))
+check(c3 not in (c0, c1) and c4 == c0,
+      "[K6] une réponse sans document (hors offre) refait le classeur établi avant elle ; pas encore collecté : la clé d'avant")
 check(k is not None and KC.cle_du(k) == c1 and k.consensus == "c" * 64,
       "[K6] la clé du classeur établi est la clé à venir (le consensus porté par le classeur)")
 

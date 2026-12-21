@@ -58,6 +58,8 @@ mutations=(
 "$ET¦        CLASSEUR.pas_consensus(noms[\"consensus\"], dossier, vue_recueil, envoi, apres=(noms[\"collecte\"],)),¦¦[K9] au parcours : le pas du consensus après la collecte"
 # [K8] le passage ne donne plus le consensus au classeur.
 "$ET¦            \"consensus\": await CLASSEUR.consensus_du_recueil(monde.recueil, dossier),¦¦[K8] au passage : le consensus de la collecte donné au classeur"
+# [K6] la raison du manque n'entre plus dans la clé.
+"$CO¦    return \"\" if not raison or raison == \"pas encore collecté\" else f\"manque:{raison}\"¦    return \"\"¦[K6] une réponse sans document (hors offre) refait le classeur établi avant elle"
 )
 source "$(dirname "$0")/_negatif.sh"
 run_mutations

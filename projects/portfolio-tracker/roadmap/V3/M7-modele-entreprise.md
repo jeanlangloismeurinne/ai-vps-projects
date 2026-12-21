@@ -475,5 +475,10 @@ Détail : `app/modules/recueil/ARCHITECTURE.md` (agrégateur) et `app/modules/cl
   cases vides qui le disent.
 - Contrôles : `check_recueil_agregateur` 24/0 + négatif 19/19 ; `check_classeur_consensus` 31/0 + négatif 23/23 ;
   `check_classeur_persist` (075) ; suite 8461, seul rouge connu.
+- **Déployé le 2026-12-21** (commit 15f13b6, backend et écran) ; vérifié en production au passage de 21:27 UTC :
+  trois demandes répondues, classeur NVDA rang 2480 aux chiffres attendus (2 cases « prévu par les analystes »).
+  Défaut trouvé : les classeurs RVMD et SpaceX établis avant la réponse disaient « pas encore collecté » pour toujours
+  (un manque n'entrait pas dans la clé) → la raison du manque entre dans la clé (`manque:hors_offre`), [K6] et sa
+  mutation ; suite 8462.
 - Reste : **7b** (la presse, pour RVMD et SpaceX) — le web doit savoir le genre, et le chiffre d'un article se relève
   par une lecture (M8) ; d'ici là, RVMD et SpaceX n'ont pas de consensus.

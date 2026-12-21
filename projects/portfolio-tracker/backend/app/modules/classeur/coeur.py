@@ -894,8 +894,15 @@ def empreinte_des_comptes(comptes: m4.Comptes | None) -> str:
 
 
 def empreinte_du_consensus(consensus: C.ConsensusLu | None) -> str:
-    """Le document du consensus lu (lot 7) : son empreinte chez M2 (vide : aucun document)."""
-    return consensus.empreinte if consensus is not None else ""
+    """Ce que le classeur a lu du consensus (lot 7) : l'empreinte du document chez M2 ; sans document, la RAISON du
+    manque nommée par la collecte (« manque:hors_offre ») — sinon un classeur établi avant la réponse dirait « pas
+    encore collecté » pour toujours ; vide tant que rien n'a répondu (la clé d'avant le lot 7)."""
+    if consensus is None:
+        return ""
+    if consensus.empreinte:
+        return consensus.empreinte
+    raison = consensus.manque.split(" — ")[0].strip()
+    return "" if not raison or raison == "pas encore collecté" else f"manque:{raison}"
 
 
 def cle(carte_: str, comptes_: str, specialite: str, version_referentiel: str, version_contrat: str,
