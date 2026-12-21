@@ -332,6 +332,15 @@ async def _verifier_contraintes(conn, etiquette: str, mem_k) -> None:
     await attendu("colonnes qui ne sont pas une liste refusées", _modifier(ligne, ("classeur", "colonnes"), {}), R_)
     # les cases (H6)
     await attendu("case d'origine inconnue refusée", _modifier(ligne, cx(i_pub, "origine"), "devinee"), CA)
+    # lot 7 : la prévision d'un tiers — trois valeurs ordonnées et sa pièce
+    tiers = ligne
+    for champ, v in (("origine", "prevu_par_un_tiers"), ("bas", 70.0), ("central", 76.0), ("haut", 80.0),
+                     ("pieces", [{"document": "e" * 64, "analystes": 40}])):
+        tiers = _modifier(tiers, cx(i_vid, champ), v)
+    await attendu("une prévision d'un tiers bien formée est acceptée", tiers, None)
+    await attendu("prévision d'un tiers à la fourchette inversée refusée", _modifier(tiers, cx(i_vid, "bas"), 77.0), CA)
+    await attendu("prévision d'un tiers sans pièce refusée", _modifier(tiers, cx(i_vid, "pieces"), []), CA)
+    await attendu("prévision d'un tiers sans valeur haute refusée", _modifier(tiers, cx(i_vid, "haut"), None), CA)
     await attendu("case publiée sans pièce refusée", _modifier(ligne, cx(i_pub, "pieces"), []), CA)
     await attendu("case publiée à trois valeurs inégales refusée",
                   _modifier(ligne, cx(i_pub, "haut"), cases[i_pub]["central"] + 1), CA)
@@ -395,6 +404,12 @@ async def _verifier_refus_du_code(etiquette: str, mem_k) -> None:
             f"[B3]{etiquette} code : une case vide qui porte une valeur est refusée")
     b.check(await refuse(avec_case(lambda c: c.origine == K.CALCULE, bas=-1.0)),
             f"[B3]{etiquette} code : un calcul à trois valeurs inégales est refusé")
+    vid = lambda c: c.origine == K.VIDE   # noqa: E731
+    b.check(await refuse(avec_case(vid, origine=K.PREVU_PAR_UN_TIERS, bas=77.0, central=76.0, haut=80.0,
+                                   pieces=({"document": "e" * 64},))),
+            f"[B3]{etiquette} code : une prévision d'un tiers à la fourchette inversée est refusée")
+    b.check(await refuse(avec_case(vid, origine=K.PREVU_PAR_UN_TIERS, bas=70.0, central=76.0, haut=80.0, pieces=())),
+            f"[B3]{etiquette} code : une prévision d'un tiers sans pièce est refusée")
     b.check(await refuse(dataclasses.replace(k, raccords=(dataclasses.replace(k.raccords[0], statut="devine"),))),
             f"[B3]{etiquette} code : un raccord de statut inconnu est refusé")
     b.check(await refuse(dataclasses.replace(k, etat=K.PAS_DE_BASE, raison="")),
@@ -505,6 +520,13 @@ async def main() -> None:
                                    "WHERE conname = 'chiffrage_classeurs_lignes'")
         if not b.check(defn is not None and "migration 074" in defn,
                        f"[B0]{etiquette} migration 074 appliquée sur cette base (genre de ligne « societe »)"):
+            await conn.close()
+            return
+        # Lot 7 : la migration 075 admet la prévision d'un tiers (le consensus) ; sans elle, le classeur est refusé.
+        defn = await conn.fetchval("SELECT obj_description(oid, 'pg_constraint') FROM pg_constraint "
+                                   "WHERE conname = 'chiffrage_classeurs_cases'")
+        if not b.check(defn is not None and "migration 075" in defn,
+                       f"[B0]{etiquette} migration 075 appliquée sur cette base (prévision d'un tiers)"):
             await conn.close()
             return
         avant = [await RS.compte(conn, t) for t in TABLES + TABLES_DU_PASSAGE]

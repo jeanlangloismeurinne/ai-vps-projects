@@ -74,8 +74,11 @@ def referentiel() -> Mapping[str, Any]:
             defauts.append(f"genre « {nom} » : étendue inconnue")
     if set(ref["priorite_des_raisons"]) != set(ref["raisons"]):
         defauts.append("les raisons et leur priorité ne nomment pas les mêmes choses")
-    if set(ref["familles_dans_l_ordre"]) != {A.REGISTRE, A.SITE, A.WEB}:
-        defauts.append("familles de sources : registre, site, web, chacune une fois")
+    familles = ref["familles_dans_l_ordre"]
+    if sorted(familles) != sorted({A.REGISTRE, A.SITE, A.AGREGATEUR, A.WEB}):
+        defauts.append("familles de sources : registre, site, agrégateur, web, chacune une fois")
+    if not set(ref["familles_sans_depense"]) <= set(familles) or A.WEB in ref["familles_sans_depense"]:
+        defauts.append("familles sans dépense : des familles connues, jamais le web (le moteur est payant)")
     if defauts:
         raise ValueError("référentiel de la collecte incohérent : " + " ; ".join(defauts))
     return ref
@@ -351,12 +354,14 @@ async def lire_recueil(depot: Depot, emetteur: str) -> Recueil:
 # ── La tâche de fond ─────────────────────────────────────────────────────────────────────────
 
 class _SeulementLesRegistres:
-    """Les outils d'un passage réduits aux registres officiels (gratuits) : le courrier d'un dossier terminé."""
+    """Les outils d'un passage réduits aux familles sans dépense (registres officiels, agrégateur à clef gratuite —
+    référentiel `familles_sans_depense`) : le courrier d'un dossier terminé."""
 
     def __init__(self, outils: Any) -> None:
         self.transport = outils.transport
         self.moteur = None
-        self.adaptateurs = [a for a in _adaptateurs(outils) if a.famille == A.REGISTRE]
+        gratuites = set(referentiel()["familles_sans_depense"])
+        self.adaptateurs = [a for a in _adaptateurs(outils) if a.famille in gratuites]
 
 
 async def traiter_les_travaux(*, depot: Depot, emetteurs_depot: Any, outils: Any, le: str,

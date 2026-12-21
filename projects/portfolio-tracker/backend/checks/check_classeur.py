@@ -66,9 +66,11 @@ for f in sorted(MODULE.glob("*.py")):
     check(not [i for i in importes if i.split(".")[0] in INTERDITS_T0],
           f"[T0] ni réseau, ni base, ni modèle : {f.name}", str(importes))
     autres = [i for i in importes if i.startswith("app.") and not i.startswith("app.modules.classeur")]
-    check(all(i in ("app.modules.carte.contrat", "app.modules.comptes.contrat", "app.modules.chef_de_dossier.contrat")
+    check(all(i in ("app.modules.carte.contrat", "app.modules.comptes.contrat", "app.modules.chef_de_dossier.contrat",
+                    "app.modules.recueil.contrat")   # lot 7 : le consensus rangé par M2
               for i in autres),
-          f"[T0] il ne lit la carte, les comptes et le chef de dossier que par leur contrat : {f.name}", str(autres))
+          f"[T0] il ne lit la carte, les comptes, la collecte et le chef de dossier que par leur contrat : {f.name}",
+          str(autres))
 
 # ── La société fictive ─────────────────────────────────────────────────────────────────────────────
 X = "x"

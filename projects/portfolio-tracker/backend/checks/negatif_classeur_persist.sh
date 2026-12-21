@@ -17,7 +17,9 @@ set -u
 cd "$(dirname "$0")/.." || exit 1
 CHECK="checks/check_classeur_persist.py"
 SQL="app/db/migrations/071_v3_chiffrage.sql"
+SQL72="app/db/migrations/072_v3_chiffrage_gestes.sql"
 SQL74="app/db/migrations/074_v3_chiffrage_lignes_societe.sql"   # lot 5 : le genre « societe » ; la contrainte des lignes y vit désormais
+SQL75="app/db/migrations/075_v3_chiffrage_prevision_d_un_tiers.sql"   # lot 7 : la prévision d'un tiers ; la contrainte des cases y vit désormais
 SCRATCH="${SCRATCH_DB:-db_071_neg}"
 DB="app/modules/classeur/depot_base.py"
 CO="app/modules/classeur/coeur.py"
@@ -38,10 +40,11 @@ NET="${NET:-coolify}"
 MUTEE=$(mktemp)
 psql_adm() { docker exec -i "$ADM_CONTENEUR" psql -U "$ADM_UTILISATEUR" -v ON_ERROR_STOP=1 -q "$@"; }
 
-appliquer() {  # $1 = motif, $2 = remplaçant (vides : intactes) ; le motif est cherché dans la 074 d'abord, sinon
-               # dans la 071 (l'autre est appliquée intacte, la 074 après la 071) ; "SANS" en $1 : ni 071 ni 074 ;
-               # "SANS74" : la 071 seule ; exit ≠ 0 si une migration lève
-  local m out
+appliquer() {  # $1 = motif, $2 = remplaçant (vides : intactes) ; le motif est cherché dans la migration la plus récente
+               # qui le porte (075, puis 074, puis 071 : la contrainte vit là où elle a été remplacée en dernier) ; les
+               # autres sont appliquées intactes, dans l'ordre 071, 072, 074, 075 ; "SANS" en $1 : aucune du classeur ;
+               # "SANS74" : 071 et 072 seules ; "SANS75" : 071, 072, 074 ; exit ≠ 0 si une migration lève
+  local m out f cible="" tout=""
   psql_adm -d postgres -c "DROP DATABASE IF EXISTS $SCRATCH;" -c "CREATE DATABASE $SCRATCH;" >/dev/null 2>&1 \
     || { echo "ERREUR : base jetable"; return 2; }
   for f in 063_v3_emetteurs_et_chef_de_dossier 064_v3_recueil 065_v3_connaissance_etude 066_v3_comptes 067_v3_filtres \
@@ -49,30 +52,31 @@ appliquer() {  # $1 = motif, $2 = remplaçant (vides : intactes) ; le motif est 
     psql_adm -d "$SCRATCH" < "app/db/migrations/$f.sql" >/dev/null 2>&1 || { echo "ERREUR : $f préalable"; return 2; }
   done
   [ "$1" = "SANS" ] && return 0
-  local cible="$SQL" intacte="$SQL74"
-  if [ "$1" = "SANS74" ]; then
-    out=$(psql_adm -d "$SCRATCH" < "$SQL" 2>&1) || { printf '%s\n' "$out"; return 1; }
-    psql_adm -d "$SCRATCH" < app/db/migrations/072_v3_chiffrage_gestes.sql >/dev/null 2>&1 || { echo "ERREUR : 072"; return 2; }
-    return 0
+  local chaine=("$SQL" "$SQL72" "$SQL74" "$SQL75")
+  [ "$1" = "SANS74" ] && chaine=("$SQL" "$SQL72")
+  [ "$1" = "SANS75" ] && chaine=("$SQL" "$SQL72" "$SQL74")
+  case "$1" in SANS74|SANS75) set -- "" "";; esac
+  if [ -n "$1" ]; then
+    for f in "$SQL75" "$SQL74" "$SQL"; do
+      if grep -qF -- "$1" "$f"; then cible="$f"; break; fi
+    done
+    [ -n "$cible" ] || { echo "MOTIF INTROUVABLE"; return 3; }
   fi
-  if [ -n "$1" ] && grep -qF -- "$1" "$SQL74"; then cible="$SQL74"; intacte="$SQL"; fi
-  python3 -c "
+  for f in "${chaine[@]}"; do
+    if [ "$f" = "$cible" ]; then
+      python3 -c "
 import sys, pathlib
 s = pathlib.Path(sys.argv[1]).read_text(encoding='utf-8')
-if sys.argv[2] and sys.argv[2] not in s:
-    sys.exit(3)
-sys.stdout.write(s.replace(sys.argv[2], sys.argv[3], 1) if sys.argv[2] else s)
-" "$cible" "$1" "$2" > "$MUTEE" || { echo "MOTIF INTROUVABLE"; return 3; }
-  if [ "$cible" = "$SQL" ]; then
-    out=$(psql_adm -d "$SCRATCH" < "$MUTEE" 2>&1) || { printf '%s\n' "$out"; return 1; }
-    psql_adm -d "$SCRATCH" < app/db/migrations/072_v3_chiffrage_gestes.sql >/dev/null 2>&1 || { echo "ERREUR : 072"; return 2; }
-    out2=$(psql_adm -d "$SCRATCH" < "$intacte" 2>&1) || { printf '%s\n' "$out2"; return 1; }
-  else
-    out=$(psql_adm -d "$SCRATCH" < "$intacte" 2>&1) || { printf '%s\n' "$out"; return 1; }
-    psql_adm -d "$SCRATCH" < app/db/migrations/072_v3_chiffrage_gestes.sql >/dev/null 2>&1 || { echo "ERREUR : 072"; return 2; }
-    out2=$(psql_adm -d "$SCRATCH" < "$MUTEE" 2>&1) || { printf '%s\n' "$out2"; return 1; }
-  fi
-  printf '%s\n%s\n' "$out" "$out2"
+sys.stdout.write(s.replace(sys.argv[2], sys.argv[3], 1))
+" "$f" "$1" "$2" > "$MUTEE"
+      out=$(psql_adm -d "$SCRATCH" < "$MUTEE" 2>&1) || { printf '%s\n' "$tout$out"; return 1; }
+    else
+      out=$(psql_adm -d "$SCRATCH" < "$f" 2>&1) || { printf '%s\n' "$tout$out"; return 1; }
+    fi
+    tout="$tout$out
+"
+  done
+  printf '%s\n' "$tout"
 }
 
 echo "── 1. le code du rangement, muté (base jetable $SCRATCH, 063-071 intactes)"
@@ -84,13 +88,13 @@ mutations=(
 # [B4] le JSON n'est plus passé en texte : avec le codec du service, il serait encodé deux fois.
 "$DB¦VALUES (\$1, \$2, \$3, \$4::text::jsonb) \"¦VALUES (\$1, \$2, \$3, \$4::jsonb) \"¦(codec JSON)"
 # [B1] la clé ignore les comptes : des comptes changés ne referaient pas le classeur.
-"$CO¦json.dumps([version_contrat, version_referentiel, carte_, comptes_, specialite], ensure_ascii=False)¦json.dumps([version_contrat, version_referentiel, carte_, '', specialite], ensure_ascii=False)¦[B1] NVDA : des comptes changés : un troisième classeur"
+"$CO¦entrees = [version_contrat, version_referentiel, carte_, comptes_, specialite]¦entrees = [version_contrat, version_referentiel, carte_, '', specialite]¦[B1] NVDA : des comptes changés : un troisième classeur"
 # [B1] la clé ignore la spécialité.
-"$CO¦json.dumps([version_contrat, version_referentiel, carte_, comptes_, specialite], ensure_ascii=False)¦json.dumps([version_contrat, version_referentiel, carte_, comptes_, ''], ensure_ascii=False)¦[B1] NVDA : une autre spécialité : un autre classeur, à côté"
+"$CO¦entrees = [version_contrat, version_referentiel, carte_, comptes_, specialite]¦entrees = [version_contrat, version_referentiel, carte_, comptes_, '']¦[B1] NVDA : une autre spécialité : un autre classeur, à côté"
 # [B1] la clé ignore la version du référentiel (la méthode change, le classeur ne se refait pas).
-"$CO¦json.dumps([version_contrat, version_referentiel, carte_, comptes_, specialite], ensure_ascii=False)¦json.dumps([version_contrat, '', carte_, comptes_, specialite], ensure_ascii=False)¦[B1] NVDA : la clé change avec la carte retenue"
+"$CO¦entrees = [version_contrat, version_referentiel, carte_, comptes_, specialite]¦entrees = [version_contrat, '', carte_, comptes_, specialite]¦[B1] NVDA : la clé change avec la carte retenue"
 # [B1] la clé ignore la carte retenue : votre correction ne referait pas le classeur.
-"$CO¦json.dumps([version_contrat, version_referentiel, carte_, comptes_, specialite], ensure_ascii=False)¦json.dumps([version_contrat, version_referentiel, '', comptes_, specialite], ensure_ascii=False)¦[B1] NVDA : votre correction change la carte retenue"
+"$CO¦entrees = [version_contrat, version_referentiel, carte_, comptes_, specialite]¦entrees = [version_contrat, version_referentiel, '', comptes_, specialite]¦[B1] NVDA : votre correction change la carte retenue"
 # [B1] vos corrections ne sont plus rejouées : la carte retenue serait la carte relevée.
 "$DO¦    gestes = await m6.gestes_retenus(carte_depot, emetteur, rangee.carte) if validation is not None else ()¦    gestes = ()¦[B1] NVDA : votre correction change la carte retenue"
 # [B1] une carte refaite depuis votre validation n'est plus signalée.
@@ -163,6 +167,13 @@ if [ "$rc" -ne 0 ] && printf '%s' "$out" | grep -q 'vérifications OK' \
   echo "  ok   [B0] la migration 074 absente : échec NOMMÉ"; ok=$((ok+1))
 else echo "  FAIL [B0] la migration 074 absente : pas d'échec nommé : $(printf '%s' "$out" | tail -2)"; ko=$((ko+1)); fi
 
+# [B0] sans la 075 : l'échec est NOMMÉ (la prévision d'un tiers manque).
+out=$(appliquer SANS75 ""); out=$(lancer_check); rc=$?
+if [ "$rc" -ne 0 ] && printf '%s' "$out" | grep -q 'vérifications OK' \
+   && printf '%s' "$out" | grep -F 'FAIL' | grep -qF "[B0] migration 075 appliquée sur cette base"; then
+  echo "  ok   [B0] la migration 075 absente : échec NOMMÉ"; ok=$((ok+1))
+else echo "  FAIL [B0] la migration 075 absente : pas d'échec nommé : $(printf '%s' "$out" | tail -2)"; ko=$((ko+1)); fi
+
 if out=$(appliquer "" "") && out=$(lancer_check) && printf '%s' "$out" | grep -q ' 0 échec'; then
   echo "  ok   [sat] la 071 non mutée : contrôle vert"; ok=$((ok+1))
 else echo "  FAIL [sat] la 071 non mutée ne passe pas : $(printf '%s' "$out" | tail -2)"; ko=$((ko+1)); fi
@@ -220,6 +231,17 @@ rougit "&& @.haut == null" "" "[B3] case vide dont le champ « haut » est ABSEN
 rougit "&& @.ligne.type() == \"array\" && @.ligne.size() == 2" "" "[B3] case dont la ligne n'est pas une clé refusée"
 rougit "@.variable.type() == \"string\" && " "" "[B3] case sans variable refusée"
 rougit "jsonb_typeof(contenu -> 'classeur' -> 'cases') = 'array'" "true" "[B3] cases qui ne sont pas une liste refusées"
+# lot 7 (075) : la prévision d'un tiers
+rougit "&& @.bas <= @.central && @.central <= @.haut" "" "[B3] prévision d'un tiers à la fourchette inversée refusée"
+rougit "(@.origine == \"prevu_par_un_tiers\" && @.pieces.size() > 0" "(@.origine == \"prevu_par_un_tiers\"" \
+       "[B3] prévision d'un tiers sans pièce refusée"
+# (les tests de type de la 075 ne se rougissent pas seuls : une comparaison à null est « inconnue » en jsonpath, la
+#  fourchette ordonnée refuse déjà une valeur absente — gardée par la mutation précédente)
+rougit "&& @.haut.type() == \"number\"
+                   && @.bas <= @.central && @.central <= @.haut" "&& @.bas <= @.central" \
+       "[B3] prévision d'un tiers sans valeur haute refusée"
+rougit "|| (@.origine == \"prevu_par_un_tiers\"" "|| (@.origine == \"prevu_par_un_tierz\"" \
+       "[B3] (témoin) une prévision d'un tiers bien formée est acceptée"
 # raccords, colonnes, lignes
 rougit "'\$.classeur.raccords[*] ? (@.statut == \"boucle\" ||" "'\$.classeur.raccords[*] ? (1 == 1 ||" \
        "[B3] raccord de statut inconnu refusé"

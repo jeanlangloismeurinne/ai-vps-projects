@@ -191,7 +191,8 @@ async def _passage_des_etudes():
     from app.db.database import get_db_session
     from app.modules.etude import contrat as T
     from app.modules.recueil import contrat as R
-    outils = R.outils_reels(clef_moteur=settings.EXA_API_KEY) if settings.EXA_API_KEY else None
+    outils = (R.outils_reels(clef_moteur=settings.EXA_API_KEY, clef_agregateur=settings.FMP_API_KEY or "")
+              if settings.EXA_API_KEY else None)
     evaluateur = (R.evaluateur_reel(outils, clef_modele=settings.DEEPINFRA_API_KEY)
                   if outils is not None and settings.DEEPINFRA_API_KEY else None)
     # Le lecteur des filtres (M5) : le même modèle réel ; sans clef, la lecture attend et le passage le dit.

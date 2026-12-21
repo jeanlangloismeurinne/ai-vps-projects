@@ -1,0 +1,29 @@
+{
+  "version": "1.0.0",
+  "_lisez_moi": "Référentiel de l'adaptateur « agrégateur de données de marché » (M7 lot 7, arbitrage du 2026-12-21 : un agrégateur gratuit d'abord pour le consensus, la presse ensuite, jamais une offre payante). Le SEUL endroit où s'écrivent le nom du fournisseur, ses adresses et ses symboles. La clef est donnée par l'appelant ; elle n'est jamais écrite dans l'adresse rangée ni dans un motif.",
+  "fournisseur": "Financial Modeling Prep",
+  "_mesure": "Mesuré le 2026-12-21 avec la clef gratuite : NVDA, MSFT, AMD rendus (consensus annuel, cinq exercices à l'avance, fourchette et nombre d'analystes) ; RVMD, ASML, SAF.PA, MDB, KRYS : statut 402 « Premium » (offre payante).",
+  "genres": {
+    "consensus_des_analystes": {
+      "adresse": "https://financialmodelingprep.com/stable/analyst-estimates?symbol={symbole}&period=annual&limit={nombre}",
+      "nombre": 10,
+      "partie": "estimations_annuelles"
+    }
+  },
+  "parametre_de_la_clef": "apikey",
+  "_statuts": "Ce que le fournisseur répond et ce que cela veut dire : 402 et 403 = la société est hors de l'offre gratuite (raison « hors_offre », rien n'est payé) ; 401 = clef refusée (injoignable) ; une liste vide = aucune estimation (rien_publie).",
+  "statuts_hors_offre": [402, 403],
+  "_places": "Le suffixe du symbole chez le fournisseur selon la place de cotation de la fiche (M1). Une place absente d'ici : l'agrégateur ne s'applique pas, nommé.",
+  "places": {
+    "NASDAQ": "",
+    "NYSE": "",
+    "NYSE American": "",
+    "NYSE Arca": "",
+    "CBOE": "",
+    "Euronext Paris": ".PA",
+    "Euronext Amsterdam": ".AS",
+    "Xetra": ".DE",
+    "London Stock Exchange": ".L",
+    "SIX Swiss Exchange": ".SW"
+  }
+}

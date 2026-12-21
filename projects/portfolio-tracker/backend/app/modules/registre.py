@@ -126,7 +126,8 @@ MODULES: tuple[Module, ...] = (
         # M6 : la carte retenue (et sa règle de noms pour relier un sous-marché à son montant publié) ; M4 : les
         # comptes (cases, ventilation, raccords, manques).
         # Chef de dossier (lot 2) : son pas, après la validation de la carte.
-        lit=("carte", "comptes", "chef_de_dossier"),
+        # M2 (lot 7) : le consensus des analystes rangé par la collecte, et la demande de son pas.
+        lit=("carte", "comptes", "chef_de_dossier", "recueil"),
     ),
 )
 

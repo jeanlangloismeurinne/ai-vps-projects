@@ -14,7 +14,7 @@ mutations=(
 # [T0] le cœur ouvre lui-même une connexion.
 "$C¦import json¦import json\nimport urllib.request¦[T0] ni réseau, ni base, ni modèle : coeur.py"
 # [T0] le cœur lit l'intérieur de la carte.
-"$C¦from . import contrat as C¦from . import contrat as C\nfrom app.modules.carte import coeur as _m6¦[T0] il ne lit la carte, les comptes et le chef de dossier que par leur contrat : coeur.py"
+"$C¦from . import contrat as C¦from . import contrat as C\nfrom app.modules.carte import coeur as _m6¦[T0] il ne lit la carte, les comptes, la collecte et le chef de dossier que par leur contrat : coeur.py"
 # [H2] un trimestre n'est plus décomposé : le second cumul reste une période cumulée.
 "$C¦        avant = precedent.get(deb)¦        avant = None¦[H2] fictif : dernier exercice, puis chaque trimestre publié depuis"
 # [H2] l'horizon n'est plus lu au référentiel.

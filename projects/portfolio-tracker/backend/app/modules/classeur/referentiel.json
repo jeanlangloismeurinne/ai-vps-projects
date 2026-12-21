@@ -1,5 +1,5 @@
 {
-  "version": "1.4.0",
+  "version": "1.5.0",
   "_role": "Référentiel du classeur (M7) : ce que le fonds décide, jamais écrit dans le code. Dossier : roadmap/V3/M7-modele-entreprise.md (arbitrages du 2026-12-19).",
   "horizon": {
     "_role": "Dix ans en deux étages : détaillé ligne par ligne, puis convergence vers un état normatif ; au-delà, la valeur terminale (M10).",
@@ -588,7 +588,18 @@
   },
   "reperes": {
     "_role": "Les repères de l'année 1 (arbitrage du 2026-12-21) : la prévision publiée par la direction et le consensus des analystes (collecté par M2, source gratuite admise ; sinon la case reste vide, nommée). Ils pèsent tout le chiffre d'affaires.",
-    "annees_du_consensus": 2
+    "annees_du_consensus": 2,
+    "_consensus": "Lot 7 (arbitrage du 2026-12-21) : le consensus des analystes est lu par le code dans le document que M2 a rangé, selon les champs de son adaptateur (ci-dessous) ; une année du classeur reçoit l'exercice du consensus dont la clôture tombe à moins de `ecart_de_cloture_jours` de la sienne ; bas = la prévision la plus basse, central = la moyenne, haut = la plus haute ; le nombre d'analystes et le jour du relevé sont dits. Un adaptateur absent d'ici (un article de presse, 7b) : la case reste vide, « chiffre à relever ».",
+    "ecart_de_cloture_jours": 45,
+    "lecture_du_consensus": {
+      "agregateur": {
+        "exercice": "date",
+        "bas": "revenueLow",
+        "central": "revenueAvg",
+        "haut": "revenueHigh",
+        "analystes": "numAnalystsRevenue"
+      }
+    }
   },
   "calage": {
     "_role": "Comment un fonds juge une approximation (arbitrage du 2026-12-21) : le lien implicite (ventes publiées de la ligne ÷ grandeur observable) colonne par colonne ; sa tendance et la dispersion autour d'elle donnent la fourchette ; erratique → rejetée ; prédiction de la dernière colonne depuis les autres (hors échantillon) ; à chaque publication, prévu contre réalisé décomposé par moteur.",

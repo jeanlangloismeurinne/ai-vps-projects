@@ -8,6 +8,7 @@ from __future__ import annotations
 import copy
 import hashlib
 import json
+import math
 import re
 from datetime import date, timedelta
 from functools import lru_cache
@@ -578,8 +579,8 @@ def _methode_fixe(id_: str, libelle: str, moteurs: Sequence[str], formule: str) 
     return C.Methode(id=id_, libelle=libelle, moteurs=tuple(moteurs), formule=formule)
 
 
-def _situation(comptes: m4.Comptes, cols: Sequence[C.Colonne], proj: Sequence[C.Colonne], ref: Mapping[str, Any]
-               ) -> tuple[list[C.Ligne], list[C.Case], list[str]]:
+def _situation(comptes: m4.Comptes, cols: Sequence[C.Colonne], proj: Sequence[C.Colonne], ref: Mapping[str, Any],
+               consensus: C.ConsensusLu | None = None) -> tuple[list[C.Ligne], list[C.Case], list[str]]:
     """La situation financière (arbitrage du 2026-12-21) : trésorerie nette au dernier bilan et, si la société
     consomme sa trésorerie, ses mois de survie ; les actions (émissions nettes passées, nombre d'actions, dilution à
     venir) ; le flux de trésorerie disponible ; les repères de l'année 1 (prévision de la direction, consensus)."""
@@ -673,9 +674,57 @@ def _situation(comptes: m4.Comptes, cols: Sequence[C.Colonne], proj: Sequence[C.
                                                   "repères : la projection de l'année 1 se confronte à la prévision "
                                                   "publiée et au consensus ; l'écart se justifie"),)))
     cases.append(C.Case(cle_r, "prevision_de_la_direction", "", C.VIDE))
-    cases += [C.Case(cle_r, "consensus_des_analystes", c.id, C.VIDE)
-              for c in proj[:int(ref["reperes"]["annees_du_consensus"])]]
+    cases += cases_du_consensus(cle_r, proj[:int(ref["reperes"]["annees_du_consensus"])], consensus, ref)
     return lignes, cases, signaux
+
+
+def cases_du_consensus(cle_r: tuple[str, str], annees: Sequence[C.Colonne], consensus: C.ConsensusLu | None,
+                       ref: Mapping[str, Any]) -> list[C.Case]:
+    """Le consensus des analystes (lot 7, arbitrage du 2026-12-21), lu par le code dans le document de M2 selon les
+    champs de son adaptateur au référentiel. *Ce que ferait un vrai fonds* : il confronte son année 1 au consensus
+    d'un fournisseur, daté, avec le nombre d'analystes et la fourchette. Une année reçoit l'exercice du consensus dont
+    la clôture tombe à moins de `ecart_de_cloture_jours` de la sienne (jamais un exercice voisin pris pour elle) ;
+    bas / central / haut = plus basse / moyenne / plus haute. Sans document, document d'un adaptateur que le référentiel
+    ne sait pas lire, ou exercice absent : la case reste vide et DIT pourquoi."""
+    rp = ref["reperes"]
+    vide = lambda col, pourquoi: C.Case(cle_r, "consensus_des_analystes", col.id, C.VIDE, formule=pourquoi)
+    if consensus is None or not consensus.empreinte:
+        pourquoi = (consensus.manque if consensus is not None and consensus.manque else "consensus pas encore collecté")
+        return [vide(c, f"aucun consensus : {pourquoi}") for c in annees]
+    champs = rp["lecture_du_consensus"].get(consensus.adaptateur)
+    if champs is None:
+        return [vide(c, f"consensus rangé ({consensus.adresse}), chiffre à relever : ce document ne se lit pas par le "
+                        "code") for c in annees]
+    try:
+        donnees = json.loads(consensus.contenu)
+    except ValueError as exc:
+        return [vide(c, f"consensus illisible ({exc})") for c in annees]
+    exercices = []
+    for e in donnees if isinstance(donnees, list) else ():
+        try:
+            fin = _jour(str(e[champs["exercice"]]))
+            valeurs = tuple(float(e[champs[k]]) for k in ("bas", "central", "haut"))
+            n = int(e.get(champs["analystes"]) or 0)
+        except (KeyError, TypeError, ValueError):
+            continue
+        if all(math.isfinite(v) for v in valeurs) and valeurs[0] <= valeurs[1] <= valeurs[2]:
+            exercices.append((fin, valeurs, n))
+    ecart = int(rp["ecart_de_cloture_jours"])
+    out = []
+    for col in annees:
+        fin_col = _jour(col.fin)
+        proches = sorted((abs((fin - fin_col).days), fin, v, n) for fin, v, n in exercices
+                         if abs((fin - fin_col).days) <= ecart)
+        if not proches:
+            out.append(vide(col, "le consensus ne porte pas d'exercice clos vers le " + col.fin))
+            continue
+        _, fin, (bas, central, haut), n = proches[0]
+        piece = {"document": consensus.empreinte, "adresse": consensus.adresse, "releve_le": consensus.collecte_le,
+                 "exercice_clos_le": fin.isoformat(), "analystes": n, "mention": consensus.mention}
+        out.append(C.Case(cle_r, "consensus_des_analystes", col.id, C.PREVU_PAR_UN_TIERS, bas, central, haut, (piece,),
+                          formule=f"moyenne de {n} analyste(s) pour l'exercice clos le {fin.isoformat()} ; bas = la "
+                                  f"prévision la plus basse, haut = la plus haute ; relevé le {consensus.collecte_le}"))
+    return out
 
 
 def _nombre_d_actions(comptes: m4.Comptes, exercices: Sequence[str], sf: Mapping[str, Any],
@@ -788,7 +837,7 @@ def commande(lignes: Sequence[C.Ligne], cases: Sequence[C.Case], cols: Sequence[
 # ── Le classeur ─────────────────────────────────────────────────────────────────────────────────────
 
 def etablir(carte: m6.Carte, gestes: Sequence[m6.Geste], comptes: m4.Comptes | None, *, specialite: str = "",
-            ref: Mapping[str, Any] | None = None) -> C.Classeur:
+            ref: Mapping[str, Any] | None = None, consensus: C.ConsensusLu | None = None) -> C.Classeur:
     if ref is None:
         ref = referentiel()
     else:
@@ -818,7 +867,7 @@ def etablir(carte: m6.Carte, gestes: Sequence[m6.Geste], comptes: m4.Comptes | N
         lignes += lc
         cases += cc
         signaux += s4
-        ls, cs, s6 = _situation(comptes, cols, proj, ref)
+        ls, cs, s6 = _situation(comptes, cols, proj, ref, consensus)
         lignes += ls
         cases += cs
         signaux += s6
@@ -829,7 +878,7 @@ def etablir(carte: m6.Carte, gestes: Sequence[m6.Geste], comptes: m4.Comptes | N
         raccords=tuple(raccords), contraintes=tuple(contraintes), ponts=tuple(ponts), suivis=tuple(suivis),
         commande=tuple(_commande(lignes, cases, cols, carte, ref, raccords)), ecartes=tuple(ecartes), signaux=tuple(signaux),
         raison=raison, carte=empreinte_de_la_carte(carte, gestes), comptes=empreinte_des_comptes(comptes),
-        specialite=specialite, version_referentiel=str(ref["version"]))
+        specialite=specialite, version_referentiel=str(ref["version"]), consensus=empreinte_du_consensus(consensus))
 
 
 # ── Ce qui fait qu'un classeur est le même (lot 2 : la clé de son rangement) ───────────────────────
@@ -844,26 +893,34 @@ def empreinte_des_comptes(comptes: m4.Comptes | None) -> str:
     return _hache(m4.empreinte(comptes)) if comptes is not None else ""
 
 
-def cle(carte_: str, comptes_: str, specialite: str, version_referentiel: str, version_contrat: str) -> str:
+def empreinte_du_consensus(consensus: C.ConsensusLu | None) -> str:
+    """Le document du consensus lu (lot 7) : son empreinte chez M2 (vide : aucun document)."""
+    return consensus.empreinte if consensus is not None else ""
+
+
+def cle(carte_: str, comptes_: str, specialite: str, version_referentiel: str, version_contrat: str,
+        consensus_: str = "") -> str:
     """La clé de rangement d'un classeur (64 hexadécimaux) : l'empreinte de la carte retenue, celle des comptes, la
-    spécialité (son kit de méthodes) et les versions du contrat et du référentiel. Une seule d'entre elles change :
-    c'est un autre classeur ; aucune : c'est le même, il ne se refait pas."""
-    texte = json.dumps([version_contrat, version_referentiel, carte_, comptes_, specialite], ensure_ascii=False)
+    spécialité (son kit de méthodes), les versions du contrat et du référentiel, et le document du consensus lu (lot
+    7 : un consensus relevé de nouveau fait un autre classeur). Une seule d'entre elles change : c'est un autre
+    classeur ; aucune : c'est le même, il ne se refait pas."""
+    entrees = [version_contrat, version_referentiel, carte_, comptes_, specialite] + ([consensus_] if consensus_ else [])
+    texte = json.dumps(entrees, ensure_ascii=False)   # sans consensus : la clé d'avant le lot 7, inchangée
     return hashlib.sha256(texte.encode("utf-8")).hexdigest()
 
 
 def cle_a_venir(carte: m6.Carte, gestes: Sequence[m6.Geste], comptes: m4.Comptes | None, *, specialite: str = "",
-                ref: Mapping[str, Any] | None = None) -> str:
+                ref: Mapping[str, Any] | None = None, consensus: C.ConsensusLu | None = None) -> str:
     """La clé que le classeur de ces entrées aura, SANS l'établir (savoir s'il est à refaire ne coûte pas un
     établissement)."""
     version = str((ref if ref is not None else referentiel())["version"])
     return cle(empreinte_de_la_carte(carte, gestes), empreinte_des_comptes(comptes), specialite, version,
-               C.VERSION_CONTRAT)
+               C.VERSION_CONTRAT, empreinte_du_consensus(consensus))
 
 
 def cle_du(classeur: C.Classeur) -> str:
     return cle(classeur.carte, classeur.comptes, classeur.specialite, classeur.version_referentiel,
-               classeur.version_contrat)
+               classeur.version_contrat, classeur.consensus)
 
 
 def defauts(classeur: C.Classeur) -> list[str]:
@@ -881,6 +938,11 @@ def defauts(classeur: C.Classeur) -> list[str]:
                 out.append(f"saisie sans ses trois valeurs ordonnées {c.ligne} {c.variable}")
             if not c.formule.strip():
                 out.append(f"saisie sans motif {c.ligne} {c.variable}")
+        elif c.origine == C.PREVU_PAR_UN_TIERS:   # lot 7 : trois valeurs ordonnées, la pièce du tiers
+            if None in (c.bas, c.central, c.haut) or not (c.bas <= c.central <= c.haut):
+                out.append(f"prévision d'un tiers sans ses trois valeurs ordonnées {c.ligne} {c.variable}")
+            if not c.pieces:
+                out.append(f"prévision d'un tiers sans pièce {c.ligne} {c.variable}")
         elif c.origine in C.ORIGINES_AVEC_VALEUR:
             if c.central is None or not (c.bas == c.central == c.haut):
                 out.append(f"valeur manquante ou trois valeurs inégales {c.ligne} {c.variable}")

@@ -126,6 +126,9 @@ def parcours(dossier: str, *, fiche: Any, demandes: Sequence[R.Demande], vue_rec
                         vue_recueil=vue_recueil, envoi_recueil=envoi),
         # Le classeur (M7, lot 2) : après la carte, dont votre validation est la lecture humaine ; dépense nulle.
         CLASSEUR.pas_classeur(noms["classeur"], vue_classeur, apres=(noms["carte"],)),
+        # Le consensus des analystes (M7 lot 7) : demandé à la collecte après la fiche ; personne ne l'attend, le
+        # classeur se refait quand il arrive.
+        CLASSEUR.pas_consensus(noms["consensus"], dossier, vue_recueil, envoi, apres=(noms["collecte"],)),
         # Le suivi de l'évaluation des sources inconnues après le DERNIER pas qui demande à la collecte (la carte,
         # M6 lot 3b : le web y rencontre des sources que la collecte initiale n'avait pas vues) ; sinon fait trop
         # tôt, il ne déclarerait jamais ce que l'évaluateur coûte ensuite. Personne n'en dépend : il ne retient rien.
@@ -141,6 +144,7 @@ async def _entrees_du_classeur(monde: Monde, dossier: str) -> dict[str, Any]:
     fiche = await _fiche(monde, dossier)
     lecture = referentiel()["lecture_humaine"]
     return {"specialite": "" if fiche is None else fiche.specialite,
+            "consensus": await CLASSEUR.consensus_du_recueil(monde.recueil, dossier),
             "validation_requise": bool(lecture.get(CD.cle_lecture(CARTE.NOM_DU_MODULE, referentiel()["pas"]["carte"]),
                                                    lecture.get(CARTE.NOM_DU_MODULE, True)))}
 

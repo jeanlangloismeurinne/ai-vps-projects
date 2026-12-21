@@ -133,6 +133,21 @@ reste à remplir (commande de M8). Les noms des lignes de M4 sont au référenti
 NVDA 24 186 M (dilution −0,6 %, −1,2 %), RVMD 216,3 M (+48 %, +13 %). Gardé par `check_classeur_approximations`
 [P3] lot 6, rougi par `negatif_classeur_approximations.sh`.
 
+## Lot 7 (2026-12-21) : le consensus des analystes (contrat 1.4.0, référentiel 1.5.0, migration 075)
+
+*Ce que ferait un vrai fonds* : il confronte son année 1 au consensus d'un fournisseur, daté, avec le nombre
+d'analystes et la fourchette. Arbitrage de l'utilisateur : un agrégateur gratuit d'abord, la presse ensuite, jamais une
+offre payante (`roadmap/V3/M7-modele-entreprise.md` §8). Le pas `consensus` (`dossier.pas_consensus`, après la
+collecte, personne ne l'attend) demande le genre `consensus_des_analystes` à M2 ; `dossier.consensus_du_recueil` lit
+la dernière réponse (document **admis** seulement ; sinon le manque nommé) ; `coeur.cases_du_consensus` lit le document
+par le code selon les champs de son adaptateur au référentiel (`reperes.lecture_du_consensus`) : une année reçoit
+l'exercice dont la clôture tombe à moins de `ecart_de_cloture_jours`, jamais un voisin ; origine
+`prevu_par_un_tiers` (bas ≤ moyenne ≤ haut, pièce : document, adresse, analystes, jour du relevé). L'empreinte du
+document entre dans la clé (`Classeur.consensus`) : un consensus relevé de nouveau (courrier) refait le classeur ;
+sans consensus, la clé d'avant le lot 7 est inchangée. Un article de presse (7b) : case vide, « chiffre à relever ».
+Gardé par `checks/check_classeur_consensus.py` [K1]-[K9], rougi par `checks/negatif_classeur_consensus.sh` ; la
+migration 075 par `check_classeur_persist` [B0] [B3], rougie par `negatif_classeur_persist.sh`.
+
 ## Ce qui n'existe PAS encore
 
 Le report des hypothèses d'une ligne scindée ou fondue par la carte (aujourd'hui : conflit nommé, à reprendre à la main) ;

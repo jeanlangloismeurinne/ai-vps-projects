@@ -1,5 +1,5 @@
 {
-  "version": "1.5.0",
+  "version": "1.6.0",
   "genres": {
     "derniers_comptes_annuels": {
       "libelle": "Les derniers comptes annuels audités publiés par la société.",
@@ -47,6 +47,11 @@
       "etendue": "dernier",
       "sujet": true
     },
+    "consensus_des_analystes": {
+      "libelle": "Le consensus des analystes le plus récent : la moyenne de leurs prévisions par exercice, la plus basse et la plus haute, et leur nombre (M7 lot 7, arbitrage du 2026-12-21 : un agrégateur gratuit d'abord, la presse ensuite, jamais une offre payante).",
+      "nature": "interpretation",
+      "etendue": "dernier"
+    },
     "page_web": {
       "libelle": "Une page précise, à l'adresse donnée par la demande.",
       "nature": "interpretation",
@@ -55,7 +60,7 @@
   },
   "_sujet": "Contrat 1.1.0 (M6 lot 4, 2026-12-12) : un genre marqué « sujet » se cherche aussi sur un sujet donné par la demande (un métier, un nom de produit) — la recherche ciblée : la carte demande les produits d'un métier publié, ou un nom qu'elle n'a pas su couvrir.",
   "sujet_mots_max": 8,
-  "familles_dans_l_ordre": ["registre", "site", "web"],
+  "familles_dans_l_ordre": ["registre", "site", "agregateur", "web"],
   "raisons": {
     "fiche_absente": "Aucune fiche n'est établie pour cet émetteur : la collecte ne sait ni qui il est ni où il publie.",
     "injoignable": "La source a répondu par une erreur, deux fois de suite : le document existe peut-être, il n'a pas pu être lu.",
@@ -64,15 +69,18 @@
     "homonyme": "Le registre connaît plusieurs sociétés pour ce nom : le système ne tranche pas, l'identité attend votre acte.",
     "rien_publie": "La source a été consultée : elle ne contient aucun document de ce genre pour la période demandée.",
     "non_applicable": "Aucune source ne pouvait être consultée pour cette société (ni numéro au registre, ni lieu de publication, ni recherche possible).",
-    "apercu": "Seul un aperçu d'article payant a été trouvé : ni la pièce d'origine ni une reprise sous licence n'ont été reconnues ; un aperçu n'est jamais rangé comme pièce."
+    "apercu": "Seul un aperçu d'article payant a été trouvé : ni la pièce d'origine ni une reprise sous licence n'ont été reconnues ; un aperçu n'est jamais rangé comme pièce.",
+    "hors_offre": "La source tient ce document pour cette société, mais seulement dans son offre payante : rien n'est payé, la recherche continue ailleurs."
   },
   "_priorite_des_raisons": "La raison principale d'une indisponibilité : la plus précise des raisons constatées. Un document trouvé mais illisible en dit plus qu'une source injoignable ; tous les essais restent énumérés.",
-  "priorite_des_raisons": ["fiche_absente", "homonyme", "illisible", "apercu", "trop_volumineux", "injoignable", "rien_publie", "non_applicable"],
+  "priorite_des_raisons": ["fiche_absente", "homonyme", "illisible", "apercu", "trop_volumineux", "injoignable", "hors_offre", "rien_publie", "non_applicable"],
   "taille_max_octets": 60000000,
-  "_courrier": "Le relevé du courrier (M4 rouvert, lot C, arbitrage du 2026-12-20 : relevé AUTOMATIQUE). Ce que ferait un vrai fonds : l'analyste relève son courrier ; quand la société publie un nouveau rapport périodique, il met à jour ses pièces. À chaque passage (hors pause de dépense), chaque registre qui sait un genre `declencheurs` dit son dernier dépôt de ces genres (gratuit) ; s'il n'est pas rangé, les travaux DÉJÀ RÉPONDUS du dossier dont le genre est dans `genres` sont relancés (même clé, marqués de ce dépôt) ; une seule relance par dépôt. Les annonces importantes n'en sont pas : elles relèvent du suivi d'une position.",
+  "_courrier": "Le relevé du courrier (M4 rouvert, lot C, arbitrage du 2026-12-20 : relevé AUTOMATIQUE). Ce que ferait un vrai fonds : l'analyste relève son courrier ; quand la société publie un nouveau rapport périodique, il met à jour ses pièces. À chaque passage (hors pause de dépense), chaque registre qui sait un genre `declencheurs` dit son dernier dépôt de ces genres (gratuit) ; s'il n'est pas rangé, les travaux DÉJÀ RÉPONDUS du dossier dont le genre est dans `genres` sont relancés (même clé, marqués de ce dépôt) ; une seule relance par dépôt. Les annonces importantes n'en sont pas : elles relèvent du suivi d'une position. Le consensus des analystes y est (M7 lot 7) : les analystes révisent après chaque publication de résultats, il se relève de nouveau.",
   "courrier": {
     "declencheurs": ["derniers_comptes_annuels", "comptes_intermediaires"],
-    "genres": ["derniers_comptes_annuels", "comptes_intermediaires", "donnees_comptables_structurees",
-               "donnees_detaillees_du_rapport", "donnees_detaillees_des_rapports_annuels"]
-  }
+    "genres": ["derniers_comptes_annuels", "comptes_intermediaires", "donnees_comptables_structurees", "donnees_detaillees_du_rapport", "donnees_detaillees_des_rapports_annuels", "consensus_des_analystes"]
+  },
+  "_familles": "M7 lot 7 (2026-12-21) : l'agrégateur de données de marché vient après le site de l'émetteur et avant le web ; il ne sait que les genres de son référentiel (le consensus des analystes), les autres genres l'ignorent.",
+  "_familles_sans_depense": "Les familles qui ne coûtent rien (aucun moteur, aucun modèle) : seules consultées par le courrier d'un dossier terminé. L'agrégateur y est (clef gratuite ; hors de l'offre gratuite, il le dit et ne paie rien) : un consensus se relève de nouveau même dossier terminé.",
+  "familles_sans_depense": ["registre", "agregateur"]
 }

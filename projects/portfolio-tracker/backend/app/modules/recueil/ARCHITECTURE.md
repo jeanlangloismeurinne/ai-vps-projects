@@ -105,6 +105,17 @@ réponse qui portait les pièces (`lire_recueil`). `documents_du_courrier` : les
 les compte pas dans sa clé de relevé et les nomme à l'écran). Garde : `checks/check_courrier.py` [C1]-[C7] (société
 fictive), `checks/negatif_courrier.sh` (18 mutations).
 
+**L'agrégateur et le consensus des analystes (M7 lot 7, 2026-12-21 ; référentiel 1.6.0, `agregateur.json` 1.0.0)** :
+*ce que ferait un vrai fonds* — le consensus se prend chez un fournisseur, daté, avec la fourchette et le nombre
+d'analystes. Genre `consensus_des_analystes` (interprétation, le plus récent) ; famille `agregateur` entre le site et
+le web ; `adaptateurs/agregateur.py` (Financial Modeling Prep, clef gratuite donnée par l'appelant — `outils_reels(…,
+clef_agregateur=…)` — jamais écrite dans l'adresse rangée ni dans un motif) : réponse rangée brute, date des faits = jour
+de la collecte (le fournisseur ne date pas) ; hors de l'offre gratuite (402) = raison `hors_offre`, rien de payé ;
+symbole = la cotation qui porte le nom du dossier, à défaut la première de la fiche, suffixe de la place au
+référentiel. Le consensus est au courrier (relevé de nouveau à chaque rapport périodique) ; le courrier d'un dossier
+terminé consulte les `familles_sans_depense` (registre, agrégateur). La presse (7b) n'est pas encore sue du web. Garde :
+`checks/check_recueil_agregateur.py` [G1]-[G8], `checks/negatif_recueil_agregateur.sh` (19 mutations).
+
 ## Invariant → assert garant
 
 Contrôle : `checks/check_recueil.py` (société fictive) ; test négatif : `checks/negatif_recueil.sh`

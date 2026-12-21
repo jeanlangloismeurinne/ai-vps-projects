@@ -15,6 +15,7 @@ from typing import Any
 from app.modules.carte import contrat as m6
 from app.modules.chef_de_dossier import contrat as CD
 from app.modules.comptes import contrat as m4
+from app.modules.recueil import contrat as R
 
 from . import coeur
 from . import contrat as C
@@ -22,7 +23,8 @@ from . import rangement
 
 
 async def _entrees(carte_depot: Any, comptes: m4.Comptes | None, emetteur: str, specialite: str,
-                   validation_requise: bool) -> tuple[Any, tuple, str] | C.VueClasseur:
+                   validation_requise: bool, consensus: C.ConsensusLu | None = None
+                   ) -> tuple[Any, tuple, str] | C.VueClasseur:
     """Ce que le classeur lit à ce passage — la carte en vigueur, les corrections à rejouer, la clé — ou ce qui
     l'attend (une `VueClasseur` qui le dit).
 
@@ -44,24 +46,25 @@ async def _entrees(carte_depot: Any, comptes: m4.Comptes | None, emetteur: str, 
             return C.VueClasseur(emetteur, attente="carte refaite depuis votre validation : à valider de nouveau")
     # lot C quater de M6 : sur une carte relevée depuis la validation, leurs lignes retrouvées d'abord
     gestes = await m6.gestes_retenus(carte_depot, emetteur, rangee.carte) if validation is not None else ()
-    return rangee, gestes, coeur.cle_a_venir(rangee.carte, gestes, comptes, specialite=specialite)
+    return rangee, gestes, coeur.cle_a_venir(rangee.carte, gestes, comptes, specialite=specialite, consensus=consensus)
 
 
 async def etablir_au_dossier(depot: Any, *, carte_depot: Any, comptes: m4.Comptes | None, emetteur: str, le: str,
-                             specialite: str = "", validation_requise: bool = True) -> C.VueClasseur:
+                             specialite: str = "", validation_requise: bool = True,
+                             consensus: C.ConsensusLu | None = None) -> C.VueClasseur:
     """Le classeur d'un émetteur à ce passage. Il attend (dit pourquoi, jamais un classeur « au jugé ») : sans
     comptes de M4 ; sans carte lue ; lecture humaine de la carte allumée, sans votre validation de LA carte en
     vigueur. Sinon : la carte, vos corrections (voir `_entrees`) et les comptes donnent une clé ; déjà rangée, rien
     n'est refait ; sinon il est établi (pur, sans dépense) et rangé. Une panne se nomme (`erreur`)."""
     try:
-        e = await _entrees(carte_depot, comptes, emetteur, specialite, validation_requise)
+        e = await _entrees(carte_depot, comptes, emetteur, specialite, validation_requise, consensus)
         if isinstance(e, C.VueClasseur):
             return e
         rangee, gestes, cle = e
         existant = await rangement.de_cle(depot, emetteur, cle)
         if existant is not None:
             return C.VueClasseur(emetteur, rangee=existant, a_jour=True)
-        classeur = coeur.etablir(rangee.carte, gestes, comptes, specialite=specialite)
+        classeur = coeur.etablir(rangee.carte, gestes, comptes, specialite=specialite, consensus=consensus)
         rangee_k = await rangement.ranger(depot, classeur, le=le, carte_rang=rangee.rang,
                                           carte_empreinte=rangee.empreinte, corrections=len(gestes))
         return C.VueClasseur(emetteur, rangee=rangee_k, a_jour=True, nouveau=True)
@@ -70,11 +73,12 @@ async def etablir_au_dossier(depot: Any, *, carte_depot: Any, comptes: m4.Compte
 
 
 async def vue_au_dossier(depot: Any, *, carte_depot: Any, comptes: m4.Comptes | None, emetteur: str,
-                         specialite: str = "", validation_requise: bool = True) -> C.VueClasseur:
+                         specialite: str = "", validation_requise: bool = True,
+                         consensus: C.ConsensusLu | None = None) -> C.VueClasseur:
     """Le classeur en vigueur, sans rien écrire (l'écran) : mêmes entrées, même clé ; pas encore rangé, il attend le
     passage suivant."""
     try:
-        e = await _entrees(carte_depot, comptes, emetteur, specialite, validation_requise)
+        e = await _entrees(carte_depot, comptes, emetteur, specialite, validation_requise, consensus)
         if isinstance(e, C.VueClasseur):
             return e
         existant = await rangement.de_cle(depot, emetteur, e[2])
@@ -114,3 +118,53 @@ def pas_classeur(nom: str, vue: C.VueClasseur | None, *, apres: tuple[str, ...] 
         return CD.Resultat(CD.FAIT, motif=bilan(vue.rangee))
 
     return CD.Pas(nom=nom, module=C.NOM_DU_MODULE, apres=tuple(apres), executer=avancer, suivre=avancer)
+
+
+# ── Le consensus des analystes (lot 7, arbitrage du 2026-12-21) ─────────────────────────────────────────────────────
+
+GENRE_DU_CONSENSUS = "consensus_des_analystes"
+
+
+async def consensus_du_recueil(recueil_depot: Any, emetteur: str) -> C.ConsensusLu:
+    """Le consensus que M2 a rangé pour l'émetteur (la dernière réponse à la demande), pour le classeur. Sans réponse :
+    « pas encore collecté » ; une indisponibilité : sa raison nommée par M2 ; un document d'une source non admise
+    (révoquée par vous, ou en attente d'évaluation) : pas lu, dit — un fonds ne bâtit pas sur une source qu'il récuse."""
+    recueil = await R.lire_recueil(recueil_depot, emetteur)
+    rep = next((r for r in recueil.reponses if r.demande.genre == GENRE_DU_CONSENSUS), None)
+    if rep is None:
+        return C.ConsensusLu(manque="pas encore collecté")
+    if not rep.documents:
+        i = rep.indisponibilite
+        return C.ConsensusLu(manque=f"{i.raison} — {i.detail}" if i is not None else "rien rendu")
+    d = rep.documents[0]
+    if not d.qualification.admise:
+        return C.ConsensusLu(manque=f"source non admise ({d.qualification.motif}) : {d.provenance.adresse}")
+    return C.ConsensusLu(adaptateur=d.provenance.adaptateur, adresse=d.provenance.adresse, empreinte=d.empreinte,
+                         collecte_le=d.collecte_le, mention=d.provenance.mention,
+                         contenu=await R.lire_contenu(recueil_depot, d.empreinte))
+
+
+def pas_consensus(nom: str, emetteur: str, vue_recueil: Any, envoi: Any, *, apres: tuple[str, ...] = ()) -> CD.Pas:
+    """Le pas du consensus : demande à M2 le consensus des analystes (gratuit par l'agrégateur ; le web en 7b) et suit
+    la demande. Personne ne l'attend (#146) : le classeur s'établit sans lui et se refait quand il arrive (le document
+    entre dans sa clé). Rien trouvé : « indisponible », nommé — une réserve du dossier, jamais un arrêt."""
+    demande = R.Demande(genre=GENRE_DU_CONSENSUS, emetteur=emetteur)
+
+    def avancer(relancer: bool, suivi: bool) -> CD.Resultat:
+        try:
+            s = R.suivre_demandes([demande], vue_recueil, envoi, relancer_echouees=relancer)
+        except R.DemandeRefusee as exc:
+            return CD.Resultat(CD.ECHEC, motif=f"demande refusée par la collecte : {exc}")
+        if s.lancees:
+            return CD.Resultat(CD.EN_COURS, depense=s.depense, nouveau=suivi, motif="consensus des analystes demandé")
+        if s.echouees:
+            return CD.Resultat(CD.ECHEC, depense=s.depense, motif=f"collecte du consensus en échec : {s.echouees[0][1]}")
+        if s.attendues:
+            return CD.Resultat(CD.EN_COURS, depense=s.depense, motif="consensus des analystes en cours de collecte")
+        if s.indisponibles:
+            return CD.Resultat(CD.INDISPONIBLE, depense=s.depense,
+                               motif=f"aucun consensus des analystes : {s.indisponibles[0][1]}")
+        return CD.Resultat(CD.FAIT, depense=s.depense, motif="consensus des analystes rangé")
+
+    return CD.Pas(nom=nom, module=C.NOM_DU_MODULE, apres=tuple(apres),
+                  executer=lambda ctx: avancer(True, False), suivre=lambda ctx: avancer(False, True))

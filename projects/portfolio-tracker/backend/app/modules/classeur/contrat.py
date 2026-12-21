@@ -19,8 +19,9 @@ from typing import Any, Mapping, Protocol, Sequence
 from app.modules.carte import contrat as m6
 from app.modules.comptes import contrat as m4
 
-VERSION_CONTRAT = "1.3.0"   # 1.1.0 (lot 2) : rangement par empreintes ; 1.2.0 (lot 3) : vos gestes, rejoués à la lecture ;
-                            # 1.3.0 (lot 5) : bas du classeur, repères, approximations, calage, triangulation
+VERSION_CONTRAT = "1.4.0"   # 1.1.0 (lot 2) : rangement par empreintes ; 1.2.0 (lot 3) : vos gestes, rejoués à la lecture ;
+                            # 1.3.0 (lot 5) : bas du classeur, repères, approximations, calage, triangulation ;
+                            # 1.4.0 (lot 7) : le consensus des analystes lu (origine « prévu par un tiers », clé)
 NOM_DU_MODULE = "classeur"
 
 # ── Colonnes ────────────────────────────────────────────────────────────────────────────────────────
@@ -42,7 +43,10 @@ PART_A_ESTIMER = "part_a_estimer"        # plusieurs lignes sous un total publi�
 VIDE = "vide"                            # une hypothèse à remplir (M8)
 SAISI = "saisi"                          # lot 3 : une hypothèse saisie par vous (bas ≤ central ≤ haut, motif dit) ;
                                          # n'existe que dans le classeur RETENU (jamais dans le classeur rangé)
-ORIGINES = (PUBLIE, PAR_DIFFERENCE, DIFFERENCE_DE_CUMULS, CALCULE, PAS_ENCORE_VENDU, PART_A_ESTIMER, VIDE, SAISI)
+PREVU_PAR_UN_TIERS = "prevu_par_un_tiers"   # lot 7 : la prévision d'un tiers (consensus des analystes), lue par le
+                                         # code dans une pièce de M2 : bas ≤ central ≤ haut, pièce obligatoire
+ORIGINES = (PUBLIE, PAR_DIFFERENCE, DIFFERENCE_DE_CUMULS, CALCULE, PAS_ENCORE_VENDU, PART_A_ESTIMER, VIDE, SAISI,
+            PREVU_PAR_UN_TIERS)
 ORIGINES_AVEC_VALEUR = (PUBLIE, PAR_DIFFERENCE, DIFFERENCE_DE_CUMULS, CALCULE, PAS_ENCORE_VENDU)
 
 # ── Raccords ────────────────────────────────────────────────────────────────────────────────────────
@@ -197,6 +201,20 @@ class Commande:
 
 
 @dataclass(frozen=True)
+class ConsensusLu:
+    """Ce que le dossier donne au classeur du consensus des analystes (lot 7) : le document que M2 a rangé (son
+    adaptateur, son adresse, son empreinte, son jour de collecte, sa mention, son contenu brut) ; ou, sans document,
+    pourquoi (`manque` : l'indisponibilité nommée par M2, ou « pas encore collecté »)."""
+    adaptateur: str = ""
+    adresse: str = ""
+    empreinte: str = ""
+    collecte_le: str = ""
+    mention: str = ""
+    contenu: bytes = b""
+    manque: str = ""
+
+
+@dataclass(frozen=True)
 class Classeur:
     emetteur: str
     etat: str
@@ -216,6 +234,7 @@ class Classeur:
     specialite: str
     version_referentiel: str
     version_contrat: str = VERSION_CONTRAT
+    consensus: str = ""                         # lot 7 : empreinte du document du consensus lu (vide : aucun)
 
     def case(self, ligne: tuple[str, str], variable: str, colonne: str) -> Case | None:
         for c in self.cases:
@@ -315,11 +334,12 @@ def referentiel() -> dict[str, Any]:
 
 
 def etablir(carte: m6.Carte, gestes: Sequence[m6.Geste], comptes: m4.Comptes | None, *, specialite: str = "",
-            referentiel_: Mapping[str, Any] | None = None) -> Classeur:
+            referentiel_: Mapping[str, Any] | None = None, consensus: ConsensusLu | None = None) -> Classeur:
     """Le classeur d'un émetteur : la carte retenue (la carte relevée et vos corrections, rejouées), les comptes de
-    M4, la spécialité de l'émetteur (son kit, s'il en existe un). Pure, sans dépense."""
+    M4, la spécialité de l'émetteur (son kit, s'il en existe un), le consensus des analystes rangé par M2 (lot 7).
+    Pure, sans dépense."""
     from . import coeur
-    return coeur.etablir(carte, gestes, comptes, specialite=specialite, ref=referentiel_)
+    return coeur.etablir(carte, gestes, comptes, specialite=specialite, ref=referentiel_, consensus=consensus)
 
 
 def dimension(referentiel_: Mapping[str, Any], methode_: str) -> dict[str, int]:
@@ -352,11 +372,12 @@ def empreinte(classeur: Classeur) -> tuple:
 # ── Dans le dossier (lot 2) ─────────────────────────────────────────────────────────────────────────
 
 def cle(carte: m6.Carte, gestes: Sequence[m6.Geste], comptes: m4.Comptes | None, *, specialite: str = "",
-        referentiel_: Mapping[str, Any] | None = None) -> str:
+        referentiel_: Mapping[str, Any] | None = None, consensus: ConsensusLu | None = None) -> str:
     """La clé de rangement du classeur de ces entrées, SANS l'établir : la carte retenue (relevée + corrections),
-    les comptes, la spécialité, les versions du contrat et du référentiel. Même clé : même classeur."""
+    les comptes, la spécialité, les versions du contrat et du référentiel, le document du consensus (lot 7). Même
+    clé : même classeur."""
     from . import coeur
-    return coeur.cle_a_venir(carte, gestes, comptes, specialite=specialite, ref=referentiel_)
+    return coeur.cle_a_venir(carte, gestes, comptes, specialite=specialite, ref=referentiel_, consensus=consensus)
 
 
 class ClasseurRefuse(ValueError):
@@ -446,16 +467,19 @@ def depot_base(connexion: Any) -> Depot:
 
 
 async def etablir_au_dossier(depot: Depot, *, carte_depot: m6.Depot, comptes: m4.Comptes | None, emetteur: str,
-                             le: str, specialite: str = "", validation_requise: bool = True) -> VueClasseur:
+                             le: str, specialite: str = "", validation_requise: bool = True,
+                             consensus: ConsensusLu | None = None) -> VueClasseur:
     """Le classeur d'un émetteur à ce passage : gratuit (aucun modèle). Il attend — sans comptes, sans carte lue,
     sans votre validation de la carte en vigueur — et ne se fait jamais au jugé ; sinon il est établi depuis la
     carte retenue (relevée + corrections de votre validation, lues par le contrat de M6) et les comptes (M4) et rangé
     sous sa clé ; la même clé, rien n'est refait. `carte_depot` : le rangement de la carte (M6). `validation_requise`
     faux : la lecture humaine de la carte est coupée, la carte relevée suffit ; les corrections de votre dernière
-    validation sont rejouées quand même (celles qui ne s'appliquent plus : nommées en réserve, arbitrage du 2026-12-19)."""
+    validation sont rejouées quand même (celles qui ne s'appliquent plus : nommées en réserve, arbitrage du 2026-12-19).
+    `consensus` (lot 7) : le consensus des analystes rangé par M2 (`consensus_du_recueil`), qui entre dans la clé."""
     from . import dossier
     return await dossier.etablir_au_dossier(depot, carte_depot=carte_depot, comptes=comptes, emetteur=emetteur,
-                                            le=le, specialite=specialite, validation_requise=validation_requise)
+                                            le=le, specialite=specialite, validation_requise=validation_requise,
+                                            consensus=consensus)
 
 
 def pas_classeur(nom: str, vue: VueClasseur | None, *, apres: tuple[str, ...] = ()) -> Any:
@@ -464,6 +488,20 @@ def pas_classeur(nom: str, vue: VueClasseur | None, *, apres: tuple[str, ...] = 
     les comptes n'ont pas de base. Rouvert par l'appelant quand une clé neuve est rangée (`VueClasseur.nouveau`)."""
     from . import dossier
     return dossier.pas_classeur(nom, vue, apres=apres)
+
+
+async def consensus_du_recueil(recueil_depot: Any, emetteur: str) -> ConsensusLu:
+    """Le consensus des analystes que M2 a rangé pour l'émetteur, prêt pour le classeur (lot 7) — ou pourquoi il
+    manque (pas encore collecté, indisponibilité nommée, source non admise)."""
+    from . import dossier
+    return await dossier.consensus_du_recueil(recueil_depot, emetteur)
+
+
+def pas_consensus(nom: str, emetteur: str, vue_recueil: Any, envoi: Any, *, apres: tuple[str, ...] = ()) -> Any:
+    """Le pas du consensus (lot 7) : demande le consensus des analystes à M2 et suit la demande ; personne ne l'attend,
+    rien trouvé = indisponible (réserve nommée)."""
+    from . import dossier
+    return dossier.pas_consensus(nom, emetteur, vue_recueil, envoi, apres=apres)
 
 
 async def classeur_en_vigueur(depot: Depot, emetteur: str, *, cle_: str) -> ClasseurRange | None:
@@ -479,12 +517,14 @@ async def classeurs_ranges(depot: Depot, emetteur: str) -> list[ClasseurRange]:
 
 
 async def vue_au_dossier(depot: Depot, *, carte_depot: m6.Depot, comptes: m4.Comptes | None, emetteur: str,
-                         specialite: str = "", validation_requise: bool = True) -> VueClasseur:
+                         specialite: str = "", validation_requise: bool = True,
+                         consensus: ConsensusLu | None = None) -> VueClasseur:
     """Le classeur en vigueur d'un émetteur, SANS rien écrire (lecture de l'écran) : mêmes entrées et même clé que
     `etablir_au_dossier` ; pas encore rangé sous cette clé : il attend le passage suivant, et le dit."""
     from . import dossier
     return await dossier.vue_au_dossier(depot, carte_depot=carte_depot, comptes=comptes, emetteur=emetteur,
-                                        specialite=specialite, validation_requise=validation_requise)
+                                        specialite=specialite, validation_requise=validation_requise,
+                                        consensus=consensus)
 
 
 # ── Vos gestes (lot 3 : H9 seconde moitié, H10) ─────────────────────────────────────────────────────

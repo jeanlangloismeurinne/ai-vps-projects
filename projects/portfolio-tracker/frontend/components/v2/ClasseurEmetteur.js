@@ -23,6 +23,7 @@ const ORIGINES = {
   part_a_estimer: { libelle: 'part à estimer', classe: 'text-amber-300' },
   vide: { libelle: 'à remplir', classe: 'text-amber-300' },
   saisi: { libelle: 'saisi par vous', classe: 'text-violet-300' },
+  prevu_par_un_tiers: { libelle: 'prévu par les analystes', classe: 'text-cyan-300' },
 }
 const RACCORDS = {
   boucle: { libelle: 'boucle', variant: 'emerald' }, ecart: { libelle: 'écart', variant: 'amber' },
@@ -75,12 +76,16 @@ function Societe({ k, referentiel: ref }) {
               <p className="text-gray-400">
                 {calc.map((c, i) => (
                   <span key={i} className="mr-3" title={c.formule}>
-                    {libVar(c.variable)}{c.colonne ? ` ${colLib(c.colonne)}` : ''} : <span className="text-sky-300">{valeur(c, unite(c.variable))}</span>
+                    {libVar(c.variable)}{c.colonne ? ` ${colLib(c.colonne)}` : ''} : <span className={c.origine === 'prevu_par_un_tiers' ? 'text-cyan-300' : 'text-sky-300'}>{valeur(c, unite(c.variable))}</span>
+                    {c.origine === 'prevu_par_un_tiers' && <span className="text-gray-500"> ({c.formule})</span>}
                   </span>
                 ))}
               </p>
             )}
             {vides.length > 0 && <p className="text-amber-300/80">à remplir : {vides.map(libVar).join(', ')}</p>}
+            {l.cle[1] === 'reperes' && k.cases.filter(c => c.ligne[1] === 'reperes' && c.origine === 'vide' && c.formule).slice(0, 1).map((c, i) => (
+              <p key={i} className="text-gray-500">{libVar(c.variable)} : {c.formule}</p>
+            ))}
           </div>
         )
       })}

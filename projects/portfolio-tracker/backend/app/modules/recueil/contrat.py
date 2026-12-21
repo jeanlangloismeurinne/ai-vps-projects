@@ -446,15 +446,18 @@ def pas_evaluation(nom: str, emetteur: str, vue: VueTravaux, envoi: Envoi, *, ap
 class OutilsReels:
     transport: Any
     moteur: Any
+    adaptateurs: tuple = ()   # vide : les adaptateurs construits sans clef (`adaptateurs.tous()`)
 
 
-def outils_reels(*, clef_moteur: str) -> OutilsReels:
-    """Le réseau réel et le moteur de recherche réel. Les clefs viennent de l'appelant (la
-    configuration du service) : le module n'en lit aucune."""
+def outils_reels(*, clef_moteur: str, clef_agregateur: str = "") -> OutilsReels:
+    """Le réseau réel, le moteur de recherche réel et les adaptateurs (celui de l'agrégateur avec sa clef, M7 lot 7).
+    Les clefs viennent de l'appelant (la configuration du service) : le module n'en lit aucune."""
+    from .adaptateurs import tous
     from .adaptateurs.exa import MoteurExa
     from .adaptateurs.transport import TransportReel
     transport = TransportReel()
-    return OutilsReels(transport=transport, moteur=MoteurExa(transport, clef_moteur))
+    return OutilsReels(transport=transport, moteur=MoteurExa(transport, clef_moteur),
+                       adaptateurs=tuple(tous(clef_agregateur=clef_agregateur)))
 
 
 def evaluateur_reel(outils: OutilsReels, *, clef_modele: str) -> Evaluateur:

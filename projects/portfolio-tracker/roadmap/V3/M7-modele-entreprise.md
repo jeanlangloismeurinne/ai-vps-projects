@@ -431,3 +431,49 @@ Deux pièges constatés :
    +48 %/an) et montrée comme repère de l'hypothèse « dilution nette » à venir, qui reste à remplir (M8 ou vous).
 
 **Validé par l'utilisateur le 2026-12-21** : base = le plus grand des deux ; relevé dans M4 (genre « décompte »).
+
+## 8. Lot 7 — le consensus des analystes (arbitré le 2026-12-21)
+
+*Ce que ferait un vrai fonds* : il prend le consensus d'un fournisseur (Bloomberg, FactSet), **daté**, avec le nombre
+d'analystes et la fourchette (plus basse, plus haute) ; il le relève de nouveau après chaque publication de résultats
+(les analystes révisent) et confronte sa propre année 1 à ce chiffre ; l'écart se justifie.
+
+**Mesuré le 2026-12-21 (gratuit)** : l'agrégateur dont on a la clé gratuite (Financial Modeling Prep) rend le consensus
+annuel de quelques très grandes sociétés : NVDA 43 analystes, exercice clos le 2027-01-25 : 423,6 Md$ (406,9 – 433,3),
+cinq exercices à l'avance ; MSFT et AMD aussi ; RVMD, ASML, Safran, MongoDB, Krystal : « offre payante » (402).
+Yahoo écarté : sa bibliothèque se présente comme un navigateur (exclu). La presse (Reuters…) cite le consensus LSEG /
+FactSet avant chaque publication, pour toute société suivie, mais surtout le prochain trimestre ou l'exercice en
+cours, et il faut une lecture payante.
+
+**Arbitrage de l'utilisateur (2026-12-21, « Les deux »)** : l'agrégateur d'abord quand il couvre la société ; sinon un
+article de presse citant LSEG / FactSet ; sinon case vide et nommée. Pas d'offre payante.
+
+**Découpage** :
+- **7a (gratuit, sans modèle)** : M2 — genre `consensus_des_analystes` (nature « interprétation », le plus récent),
+  famille « agrégateur » entre le site et le web, adaptateur de l'agrégateur (la clé ne s'écrit jamais dans l'adresse
+  rangée ; « hors de l'offre gratuite » est une raison nommée), relevé de nouveau au courrier (chaque nouveau rapport
+  périodique) ; la source admise pour la nature « interprétation » (choix de l'utilisateur). Un pas `consensus` au
+  parcours (le dossier n'attend pas : un repère manquant est une réserve). M7 — le classeur lit le document par le
+  code (champs de l'agrégateur au référentiel), une case « prévue par un tiers » (bas ≤ moyenne ≤ haut, pièce
+  obligatoire) par année du consensus ; le document entre dans la clé (nouveau consensus → classeur refait).
+- **7b (la presse)** : le web sait le genre (requêtes au référentiel, domaines de presse admis) ; le chiffre d'un
+  article est relevé par une lecture (M8, avec les autres feuilles à trouver) — d'ici là, la case dit « article rangé,
+  chiffre à relever ».
+
+### Lot 7a CONSTRUIT le 2026-12-21 (M2 référentiel 1.6.0 ; classeur contrat 1.4.0, référentiel 1.5.0 ; migration 075)
+
+Détail : `app/modules/recueil/ARCHITECTURE.md` (agrégateur) et `app/modules/classeur/ARCHITECTURE.md` « Lot 7 ».
+- M2 : genre `consensus_des_analystes`, famille `agregateur` (après le site, avant le web), adaptateur
+  `agregateur.py` (clef donnée par le service, jamais rangée ; `hors_offre` nommé) ; consensus au courrier, et le
+  courrier d'un dossier terminé consulte les familles sans dépense (registre, agrégateur).
+- M1 : `financialmodelingprep.com` admise pour l'interprétation, niveau B, signée par l'utilisateur (rang 56 du journal,
+  `app/db/seeds/emetteurs_agregateur_2026-12-21.json`).
+- Classeur : pas `consensus` (après la collecte, personne ne l'attend) ; cases « prévu par les analystes » (bas ≤
+  moyenne ≤ haut, pièce : document, analystes, jour du relevé) ; le document entre dans la clé.
+- Mesure réelle gratuite (en mémoire, rien rangé) : NVDA année 1 (clôture 2027-01-25) 406,9 / 423,6 / 433,3 Md$,
+  43 analystes ; année 2 661,5 / 727,2 / 769,6 Md$, 44 analystes ; RVMD et SpaceX « hors de l'offre gratuite »,
+  cases vides qui le disent.
+- Contrôles : `check_recueil_agregateur` 24/0 + négatif 19/19 ; `check_classeur_consensus` 31/0 + négatif 23/23 ;
+  `check_classeur_persist` (075) ; suite 8461, seul rouge connu.
+- Reste : **7b** (la presse, pour RVMD et SpaceX) — le web doit savoir le genre, et le chiffre d'un article se relève
+  par une lecture (M8) ; d'ici là, RVMD et SpaceX n'ont pas de consensus.
