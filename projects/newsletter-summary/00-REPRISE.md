@@ -1,6 +1,6 @@
 ---
 project: newsletter-summary
-updated: 2026-12-05
+updated: 2026-12-21
 role: >
   Prompt de reprise du moteur de résumé de mails. État : en production ; la newsletter (8h) et les alias
   à la demande (`summary@…`) passent par un moteur unique. Aucun chantier en cours — un 360° est proposé.
@@ -44,6 +44,14 @@ Spec et docs : `docs/gmail-forward/` (`SPEC.md`, `TUTORIEL.md`, `CONSTATS.md`, `
   (chemin `portfolio-tracker/roadmap/provenance-cards/00-REPRISE.md` disparu depuis la réorganisation du 2026-09-13).
 
 ## Reste à faire / dettes ouvertes
+
+- **2026-12-21 — synthèse fusionnée (livrée, déployée, commit 7b4c43c)** : 2ᵉ e-mail « 🧩 Synthèse <alias>@ » après
+  chaque envoi groupé (détail : `README.md` § Synthèse fusionnée). **À vérifier le 2026-12-22 après 8h** : deux
+  synthèses (newsletter@, veille+spatial@) reçues après leur digest, en-tête `faits repris/total`, section « Non repris »
+  si besoin ; logs `docker logs newsletter-summary | grep Synthèse`. Puis période de comparaison avec l'utilisateur :
+  décider s'il garde les deux e-mails, la synthèse seule, ou ajuste la consigne (thèmes d'un seul item encore
+  fréquents malgré la consigne ; structure qui varie d'un jour à l'autre). Piste ensuite : consigne éditable par
+  alias dans le Hub. Jamais exécuté en réel : le chemin d'envoi par le gateway (validé seulement par doublure).
 
 - **2026-12-05 — version texte tronquée + plancher de matière (livré, déployé, commit 95844a9)** : general@payloadspace
   envoie un text/plain réduit à « * ARTICLES * Unsubscribe » ; la concordance texte→HTML du 21/11 le laissait passer
