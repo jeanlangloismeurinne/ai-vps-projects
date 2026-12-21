@@ -90,6 +90,13 @@ function V2Nav() {
   )
 }
 
+// Garde la dernière erreur du navigateur pour que la page d'erreur (`_error.js`) puisse la montrer.
+if (typeof window !== 'undefined' && !window.__gardeErreurs) {
+  window.__gardeErreurs = true
+  window.addEventListener('error', e => { if (e && e.error) window.__derniereErreur = e.error })
+  window.addEventListener('unhandledrejection', e => { if (e && e.reason) window.__derniereErreur = e.reason })
+}
+
 export default function App({ Component, pageProps }) {
   const router = useRouter()
   const isLanding = router.pathname === '/'
