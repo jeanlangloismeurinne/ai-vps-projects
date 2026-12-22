@@ -1,6 +1,6 @@
 ---
 id: m8-recherche-ciblee
-status: OUVERT le 2026-12-22 — tri, mesure gratuite et acceptation écrits AVANT la construction ; questions §4 en attente de l'utilisateur
+status: OUVERT le 2026-12-22 — tri, mesure gratuite et acceptation écrits AVANT la construction ; questions §4 tranchées le 2026-12-22 (1, 3, 4 validées, 1 élargie ; 2 corrigée : pilotage senior — forme proposée à confirmer)
 created: 2026-12-22
 project: portfolio-tracker
 role: >
@@ -136,6 +136,39 @@ troisième cas.
      chiffre du cabinet repris avec sa source et sa date) ; à défaut **estimation par la méthode**, marquée. Jamais
      une étude payante.
    - (b) les mêmes, mais le chiffre d'un cabinet seulement en recoupement, jamais comme valeur centrale.
+
+### Arbitrages du 2026-12-22
+
+1. **VALIDÉE et élargie** : par poids jusqu'à 90 % du chiffre d'affaires, plus les cases touchées par un débat ;
+   « **ne pas oublier les coûts et les paramètres de valorisation** » (utilisateur). Donc, toujours dans le
+   périmètre quel que soit leur poids : les lignes de coûts de la société (coût des ventes, R&D, frais commerciaux,
+   rémunération en actions) et ce que la valorisation lira du classeur (impôt, besoin en fonds de roulement,
+   investissements, amortissements, dilution nette, croissance et marge de long terme, repères de l'année 1).
+   Le taux exigé reste une décision du fonds au référentiel (#137), pas une recherche. Plafond 1 $ par société et
+   par passage ; le reste reçoit la tendance passée publiée, marquée comme telle.
+2. **CORRIGÉE par l'utilisateur** : « beaucoup trop d'hypothèses à valider ; je veux rester à un niveau de
+   pilotage senior, pas micro ». *Ce que ferait un vrai fonds* : le directeur de la recherche ne revoit pas chaque
+   case du modèle de son analyste ; il revoit **les quelques moteurs qui font la valeur, le pont avec le consensus
+   et les exceptions**, signe le modèle, et la qualité est tenue par **des contrôles par sondage**.
+   *Forme proposée (à confirmer)* :
+   - une valeur dont la pièce est vérifiée et que le code ne signale pas **entre seule** au classeur, marquée
+     « proposée par la recherche » (le geste typé de M7 est joué par le système, journalisé, annulable) ;
+   - **une seule validation par société**, sur une page de synthèse : l'année 1 face au consensus et à la
+     prévision de la direction, les **cinq moteurs les plus lourds** avec leurs trois valeurs et leur source, et
+     **les exceptions seulement** (hors fourchette du consensus, calage qui échoue, deux méthodes qui divergent,
+     estimation sans source directe, méthode de rechange proposée) ;
+   - **un sondage** : à chaque passage, trois hypothèses tirées au hasard hors des cinq moteurs, montrées avec leur
+     pièce ; vos verdicts mesurent le taux d'erreur de M8 (la mesure de l'autonomie, comme le journal de la carte).
+3. **VALIDÉE** : première passe légère sur les ventes au pic des lignes en développement → poids provisoire →
+   commande retriée.
+4. **VALIDÉE** : la société ; concurrents et clients publiés ; presse ou dépôt citant un cabinet (source et date) ;
+   à défaut estimation par la méthode, marquée. Jamais d'étude payante.
+
+Acceptation ajustée : **I8** devient « le modèle n'écrit jamais en dehors des gestes typés de M7 ; une valeur
+vérifiée sans signal entre seule, marquée et annulable ; une valeur signalée attend votre validation » ; **I13**
+devient « la page de synthèse d'une société : année 1 face au consensus, cinq moteurs, exceptions, sondage » ;
+**I14 (neuve)** « le sondage tire ses hypothèses au hasard hors des moteurs montrés, et vos verdicts donnent un taux
+d'erreur publié par passage ».
 
 ## 5. Construction, lot par lot (proposé, à ajuster après les réponses)
 
