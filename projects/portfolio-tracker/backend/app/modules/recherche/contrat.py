@@ -20,7 +20,8 @@ from typing import Any, Mapping, Sequence
 from app.modules.classeur import contrat as m7
 from app.modules.recueil import contrat as m2
 
-VERSION_CONTRAT = "1.3.0"   # 1.2.0 : pente des coûts, calendrier propre, écart d'un chiffre seul ; 1.3.0 (lot 3) : le dehors
+VERSION_CONTRAT = "1.4.0"   # 1.2.0 : pente des coûts, calendrier propre, écart d'un chiffre seul ; 1.3.0 (lot 3) : le dehors ;
+#                             1.4.0 (lot 4) : modélisation, classe de référence, clé de répartition, consensus reconstitué, rechange
 NOM_DU_MODULE = "recherche"
 
 # ── Le sort d'une fiche ─────────────────────────────────────────────────────────────────────────────
@@ -93,6 +94,7 @@ class Fiche:
     motif: str = ""
     autres_methodes: tuple[tuple[str, float], ...] = ()   # triangulation : (méthode, central de l'année 1)
     sujet_au_dehors: str = ""   # lot 3 : les mots de recherche au dehors proposés par la lecture du dossier (non vérifiés)
+    modelisation: Any = None    # lot 4 : la `Modelisation` qui a produit (ou tenté) la valeur, avec ses ingrédients
 
     def valeur(self, colonne: str) -> Valeur | None:
         for v in self.valeurs:
@@ -339,3 +341,181 @@ def fiches_du_passage(lecture: LectureDuDossier, dehors_: LectureDuDehors | None
         return lecture.fiches
     remplacees = {(f.ligne, f.variable): f for f in dehors_.fiches}
     return tuple(remplacees.get((f.ligne, f.variable), f) for f in lecture.fiches)
+
+
+# ── Lot 4 : approcher ce qu'on ne trouve pas (arbitrages du 2026-12-22 après le lot 3) ────────────────
+# *Ce que ferait un vrai fonds* : une grandeur introuvable se reconstruit à partir de grandeurs que quelqu'un publie
+# (un produit d'ingrédients dont les unités se composent) ; chaque ingrédient introuvable peut à son tour être
+# reconstruit, jusqu'à une profondeur bornée ; au-delà, il est estimé sur une classe de cas comparables. Un chiffre
+# publié pour plusieurs lignes réunies se découpe par une clé sourcée. Sans consensus publié, le fonds reconstitue le
+# sien à partir des prévisions de courtiers nommés. Une ligne dont la méthode demande ce que personne ne publie prend
+# une autre méthode du catalogue. Le modèle propose ; le code vérifie et calcule ; rien n'est générique à une société.
+MODELISEE = "modelisee"          # sort d'un ingrédient : sa valeur vient de sa propre modélisation
+SORTS_D_INGREDIENT = (TROUVEE, ESTIMEE, INTROUVABLE, MODELISEE)
+METHODE_MODELISATION = "modelisation"
+METHODE_CLASSE = "classe_de_reference"
+METHODE_CLE = "cle_de_repartition"
+METHODE_CONSENSUS = "consensus_reconstitue"
+
+
+@dataclass(frozen=True)
+class Ingredient:
+    """Une grandeur observable d'une modélisation : son nom (ce qu'on irait chercher), son unité (liste fermée du
+    référentiel, `modelisation.unites`), son sort, ses valeurs par colonne (colonne vide : la même pour toutes) et
+    ses pièces ; estimée, la méthode ; modélisée, sa propre `Modelisation` ; introuvable, les recherches nommées."""
+    nom: str
+    unite: str
+    sort: str
+    valeurs: tuple[Valeur, ...] = ()
+    pieces: tuple[Piece, ...] = ()
+    methode: str = ""
+    recherches: tuple[RechercheFaite, ...] = ()
+    modelisation: "Modelisation | None" = None
+    motif: str = ""
+
+    def valeur(self, colonne: str) -> Valeur | None:
+        exacte = next((v for v in self.valeurs if v.colonne == colonne), None)
+        return exacte or next((v for v in self.valeurs if v.colonne == ""), None)
+
+
+@dataclass(frozen=True)
+class Modelisation:
+    """Une grandeur approchée par le produit de ses ingrédients (les facteurs d'unité appliqués par le code). `cible` :
+    ce qu'elle approche, nommé ; `motif` : pourquoi (ce qui manquait)."""
+    cible: str
+    ingredients: tuple[Ingredient, ...]
+    motif: str
+
+
+@dataclass(frozen=True)
+class Evaluation:
+    """Ce que le code tire d'une modélisation : les valeurs par colonne (bas = produit des bas, haut = produit des
+    hauts), les pièces de toutes les feuilles, les signaux (dimension, profondeur, pièce…) et les manques (une colonne
+    qu'un ingrédient ne couvre pas, un ingrédient introuvable) ; une modélisation avec un manque ne rend aucune
+    valeur."""
+    valeurs: tuple[Valeur, ...]
+    pieces: tuple[Piece, ...]
+    recherches: tuple[RechercheFaite, ...]
+    signaux: tuple[str, ...]
+    manques: tuple[str, ...]
+    profondeur: int
+
+
+@dataclass(frozen=True)
+class Observation:
+    """Un cas comparable d'une classe de référence : qui il est, sa valeur, sa pièce."""
+    nom: str
+    valeur: float
+    piece: Piece
+
+
+@dataclass(frozen=True)
+class ChiffreReuni:
+    """Un chiffre publié pour plusieurs lignes réunies (même variable) : les lignes qu'il couvre, ses valeurs, ses
+    pièces."""
+    variable: str
+    lignes: tuple[tuple[str, str], ...]
+    valeurs: tuple[Valeur, ...]
+    pieces: tuple[Piece, ...]
+
+
+@dataclass(frozen=True)
+class PartDeCle:
+    """Les facteurs de la clé pour une ligne, par rôle (`modelisation.repartition.roles` : l'assiette — combien
+    d'unités, de patients, de clients — puis l'intensité — combien chacun consomme, durée d'usage)."""
+    ligne: tuple[str, str]
+    facteurs: tuple[tuple[str, Ingredient], ...]
+
+    def facteur(self, role: str) -> Ingredient | None:
+        return next((i for r, i in self.facteurs if r == role), None)
+
+
+@dataclass(frozen=True)
+class Repartition:
+    """Le découpage d'un chiffre réuni : la part de chaque ligne (somme 1), les rôles retenus, une fiche estimée par
+    ligne ; incomplète, aucune fiche et le chiffre réuni reste un repère sur la somme des lignes (`repere`), nommé."""
+    reuni: ChiffreReuni
+    roles: tuple[str, ...]
+    cle: tuple[tuple[tuple[str, str], float], ...]
+    fiches: tuple[Fiche, ...]
+    signaux: tuple[str, ...]
+    repere: bool
+
+
+@dataclass(frozen=True)
+class PrevisionNommee:
+    """La prévision d'un courtier nommé pour une colonne (un exercice), datée, avec sa pièce."""
+    courtier: str
+    colonne: str
+    valeur: float
+    date: str
+    piece: Piece
+
+
+@dataclass(frozen=True)
+class ConsensusReconstitue:
+    """Le consensus que le fonds reconstitue : par colonne, bas / moyenne / haut des prévisions retenues (au moins
+    `courtiers_min` courtiers distincts, la plus récente de chacun, de moins de `mois_max` mois) ; les colonnes sous
+    le minimum gardent leurs prévisions comme repères nommés ; chaque prévision écartée dit pourquoi."""
+    fiche: Fiche | None
+    effectifs: tuple[tuple[str, int], ...]
+    reperes_seuls: tuple[PrevisionNommee, ...]
+    ecartees: tuple[tuple[PrevisionNommee, str], ...]
+
+
+@dataclass(frozen=True)
+class Rechange:
+    """Une autre méthode proposée pour une ligne dont la méthode demande ce que personne ne publie : le geste de M7
+    (« changer de méthode », à confirmer par vous dans l'aperçu), les hypothèses nouvelles qu'il commande, les
+    signaux ; refusée, le motif."""
+    ligne: tuple[str, str]
+    methode: str
+    motif: str
+    geste: m7.Geste | None
+    nouvelles: tuple[m7.Commande, ...]
+    signaux: tuple[str, ...]
+    refus: str = ""
+
+
+def evaluer(modelisation: Modelisation, *, variable: str, colonnes: Sequence[str],
+            referentiel_: Mapping[str, Any] | None = None) -> Evaluation:
+    """Le code vérifie une modélisation de `variable` (dimensions composées, profondeur, pièces, fourchettes) et en
+    calcule les valeurs pour les colonnes demandées (vide : une hypothèse sans période)."""
+    from app.modules.recherche import modelisation as M
+    return M.evaluer(modelisation, variable=variable, colonnes=colonnes, ref=referentiel_)
+
+
+def modeliser(fiche: Fiche, modelisation: Modelisation, classeur: m7.Classeur, *,
+              referentiel_: Mapping[str, Any] | None = None) -> Fiche:
+    """Une fiche introuvable approchée par une modélisation : estimée (méthode « modelisation ») si rien ne manque,
+    sinon toujours introuvable, la modélisation et ses manques portés."""
+    from app.modules.recherche import modelisation as M
+    return M.modeliser(fiche, modelisation, classeur, ref=referentiel_)
+
+
+def classe_de_reference(nom: str, unite: str, observations: Sequence[Observation], *,
+                        referentiel_: Mapping[str, Any] | None = None) -> Ingredient:
+    """Un ingrédient estimé sur des cas comparables (quantiles du référentiel) ; trop peu de cas : introuvable, nommé."""
+    from app.modules.recherche import modelisation as M
+    return M.classe_de_reference(nom, unite, observations, ref=referentiel_)
+
+
+def repartir(reuni: ChiffreReuni, parts: Sequence[PartDeCle], classeur: m7.Classeur, *,
+             referentiel_: Mapping[str, Any] | None = None) -> Repartition:
+    """Découpe un chiffre réuni entre ses lignes par une clé dont chaque rôle vient d'une seule source."""
+    from app.modules.recherche import modelisation as M
+    return M.repartir(reuni, parts, classeur, ref=referentiel_)
+
+
+def consensus_reconstitue(previsions: Sequence[PrevisionNommee], *, le: str,
+                          referentiel_: Mapping[str, Any] | None = None) -> ConsensusReconstitue:
+    """Reconstitue le consensus à partir de prévisions de courtiers nommés (arbitrage du 2026-12-22)."""
+    from app.modules.recherche import modelisation as M
+    return M.consensus_reconstitue(previsions, le=le, ref=referentiel_)
+
+
+def rechange(classeur: m7.Classeur, ligne: tuple[str, str], methode: str, motif: str, fiches: Sequence[Fiche], *,
+             referentiel_: Mapping[str, Any] | None = None) -> Rechange:
+    """Vérifie une autre méthode proposée pour une ligne (motivée par ses introuvables) par le rejeu de M7."""
+    from app.modules.recherche import modelisation as M
+    return M.rechange(classeur, ligne, methode, motif, fiches, ref=referentiel_)

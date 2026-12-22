@@ -82,6 +82,37 @@ responsabilité — jamais l'estimation d'un journaliste.
   la lecture a regardé ; rien rapporté → introuvable sans appel au modèle. `fiches_du_passage` : celles du dehors
   remplacent celles du dossier.
 
+## Lot 4a : approcher ce qu'on ne trouve pas (`modelisation.py`, contrat 1.4.0, référentiel 1.4.0 ; 2026-12-22 ; pur)
+
+*Ce que ferait un vrai fonds* : une grandeur introuvable se reconstruit à partir de grandeurs que quelqu'un publie ;
+chaque ingrédient introuvable peut l'être à son tour ; au-delà d'une profondeur, il s'estime sur des cas comparables.
+Un chiffre publié pour plusieurs lignes réunies se découpe par une clé sourcée ; sans consensus publié, le fonds
+reconstitue le sien ; une méthode qui demande ce que personne ne publie se change. Rien n'est propre à une société :
+unités, profondeur, rôles de la clé, seuils sont au référentiel.
+
+- **La modélisation** (`evaluer`, `modeliser`) : une `Modelisation` = un produit d'`Ingredient` (nom observable, unité
+  de la liste fermée `modelisation.unites`, sort trouvé / estimé / introuvable / modélisé). Le code compose les
+  dimensions jusqu'à celle de la variable (M7, à défaut `dimension_des_variables` ; une variable sans dimension — une
+  année, une croissance — ne se modélise pas), applique les facteurs (un mois = 1/12 an), calcule colonne par colonne
+  (bas × bas, haut × haut). Chaque ingrédient peut être modélisé à son tour jusqu'à `profondeur_max` étages (2) ;
+  au-delà, signalé. Un introuvable est un manque : « à modéliser » avant la profondeur maximale, « classe de référence
+  attendue » à la profondeur maximale ; une classe de référence avant est signalée. Un manque → la fiche reste
+  introuvable, la modélisation portée ; sinon estimée (méthode `modelisation`), pièces de toutes les feuilles.
+  `verifier` rejoue toute modélisation portée (unités, profondeur, valeurs recalculées).
+- **La classe de référence** (`classe_de_reference`) : quartiles des cas sourcés (un cas par nom), au moins `cas_min`.
+- **La clé de répartition** (`repartir`) : part d'une ligne = produit de ses facteurs ÷ somme ; le premier rôle
+  (assiette) est la règle simple, les suivants (intensité) un raffinement débrayable, pris seulement s'il est complet
+  et d'une seule source ; une assiette incomplète ou de deux sources → pas de découpage, le chiffre réuni reste un
+  repère (nommé). Somme des parts = chiffre réuni.
+- **Le consensus reconstitué** (`consensus_reconstitue`) : par colonne, bas / moyenne / haut des prévisions de
+  courtiers nommés (la plus récente de chacun, moins de `mois_max` mois, pas après le jour) dès `courtiers_min` ;
+  en dessous, repères nommés ; chaque écartée dit pourquoi.
+- **La méthode de rechange** (`rechange`) : motivée par un introuvable de la ligne, rejouée par `m7.retenir` (le geste
+  « changer de méthode » de M7, détenteur unique), refusée si tous ses moteurs sont déjà introuvables ; rend les
+  hypothèses nouvelles qu'elle commande.
+- **À venir (lot 4b)** : la proposition par le modèle (méthode, ingrédients, mots de recherche, clé, chiffre réuni
+  déclaré par la lecture), la recherche des ingrédients par les lots 2-3, le passage réel NVDA / RVMD.
+
 ## Invariant → assert garant
 
 Contrôle : `checks/check_recherche.py` (hors ligne). Preuve qu'il rougit : `checks/negatif_recherche.sh`.
@@ -98,6 +129,7 @@ Contrôle : `checks/check_recherche.py` (hors ligne). Preuve qu'il rougit : `che
 | L8 | Le réel (classeurs NVDA 2480, RVMD 2595 copiés de la production) | `[L8] …` |
 | L10 | Lot 2 bis : pente des coûts (année 1 → long terme, années publiées gardées, pièces), calendrier propre (débat, cassure) en exception, écart d'un chiffre seul (consensus, rang asymétrique), débrayable | `[L10] …` |
 | L11 | Lot 3 : I6 (seules les « pas au dossier », grandeurs publiables), mots proposés puis ceux du code (interrupteur), demandes acceptées par M2, chemise (ordre, non admis, déjà au dossier I7, non lu), documents en tête, rang par le code (société, tiers publié, cabinet nommé dans la phrase), I5 (dossier puis dehors nommés, rien rapporté sans lecture), fusion du passage | `[L11] …` |
+| L12 | Lot 4a : modélisation (unités composées, facteurs, profondeur bornée, manques, classe de référence à la profondeur maximale, variable sans dimension, rejouée par `verifier`), classe de référence, clé de répartition (somme, raffinement complet et d'une source, repère), consensus reconstitué, rechange par M7 | `[L12] …` |
 | L9 | Lot 2 : chemise (ordre, entiers, omis nommés, même début), une lecture par ligne, chaque chiffre vérifié (période, échelle, écrit, mot pour mot), fourchettes, refus nommés, échec compté, plafond | `[L9] …` |
 
 ## Limites (ce que la garde ne voit pas)

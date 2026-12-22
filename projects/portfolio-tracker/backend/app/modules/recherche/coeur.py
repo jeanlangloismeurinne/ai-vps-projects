@@ -97,6 +97,32 @@ def valider(r: Mapping[str, Any]) -> None:
     exige(int(dh["anciennete_mois"]) > 0 and int(dh["caracteres_max"]) > 0, "dehors : ancienneté ou plafond ≤ 0")
     exige(str(dh.get("systeme", "")).strip() != "" and str(dh.get("consigne", "")).strip() != "",
           "dehors : message système ou consigne absents")
+    # Lot 4 : la modélisation, la classe de référence, la clé, le consensus reconstitué.
+    for k in ("modelisation", "consensus_reconstitue"):
+        exige(k in r, f"section absente : {k}")
+    mo = r["modelisation"]
+    exige(int(mo["profondeur_max"]) >= 1, "modelisation.profondeur_max < 1")
+    exige(int(mo["ingredients_min"]) >= 1, "modelisation.ingredients_min < 1")
+    exige(len(mo.get("unites") or {}) > 0, "modelisation.unites vide")
+    for u, x in mo["unites"].items():
+        exige(isinstance(x.get("dimension"), Mapping) and all(isinstance(e, int) for e in x["dimension"].values())
+              and float(x.get("facteur", 0)) > 0, f"modelisation.unites : {u} — dimension entière et facteur > 0")
+    for v, dim in (mo.get("dimension_des_variables") or {}).items():
+        exige(v in variables, f"modelisation.dimension_des_variables : variable inconnue du classeur : {v}")
+        exige(variables[v].get("dimension") is None,
+              f"modelisation.dimension_des_variables : {v} a déjà sa dimension chez M7 (détenteur unique)")
+        exige(isinstance(dim, Mapping), f"modelisation.dimension_des_variables : {v} — dimension attendue")
+    cr = mo["classe_de_reference"]
+    q = [float(x) for x in cr["quantiles"]]
+    exige(int(cr["cas_min"]) >= 2 and len(q) == 3 and 0 <= q[0] <= q[1] <= q[2] <= 1,
+          "modelisation.classe_de_reference : cas_min ≥ 2, trois quantiles croissants dans [0, 1]")
+    rp = mo["repartition"]
+    exige(len(rp.get("roles") or []) >= 1 and len(set(rp["roles"])) == len(rp["roles"]),
+          "modelisation.repartition.roles : vide ou en double")
+    exige(isinstance(rp.get("raffinement"), bool), "modelisation.repartition.raffinement : vrai ou faux")
+    cs = r["consensus_reconstitue"]
+    exige(int(cs["courtiers_min"]) >= 2 and float(cs["mois_max"]) > 0,
+          "consensus_reconstitue : courtiers_min ≥ 2 et mois_max > 0")
 
 
 def _charge() -> dict[str, Any]:
@@ -304,6 +330,10 @@ def verifier(fiche: C.Fiche, classeur: m7.Classeur, *, ref: Mapping[str, Any] | 
             s.append("chiffre d'un cabinet sans le cabinet ou sans la date")
     if fiche.sort == C.DEJA_AU_DOSSIER and not fiche.pieces:
         s.append("déjà au dossier sans la pièce qui y était")
+    # Lot 4 : une modélisation portée est rejouée par le code, jamais crue.
+    if fiche.modelisation is not None:
+        from app.modules.recherche import modelisation as M
+        s += list(M.signaux_de_modelisation(fiche, classeur, r))
     return tuple(dict.fromkeys(s))
 
 

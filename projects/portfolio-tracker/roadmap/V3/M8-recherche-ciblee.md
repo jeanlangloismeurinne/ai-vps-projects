@@ -390,3 +390,25 @@ Lu sur les sorties du lot 3 (gratuit), les introuvables tombent en trois cas :
 - **Clé de répartition, ordre 0** : le nombre de patients (ou d'unités) de chaque ligne ; **raffinement débrayable** :
   × durée de traitement (une 2ᵉ ligne se traite moins longtemps qu'une 1ʳᵉ). Clé incomplète → pas de découpage, le
   chiffre réuni reste un repère sur la somme des lignes, nommé.
+
+**Validé par l'utilisateur le 2026-12-22** : profondeur 2, puis classe de référence ; rester générique quelle que soit
+l'entreprise.
+
+### Lot 4a CONSTRUIT le 2026-12-22 (contrat 1.4.0, référentiel 1.4.0 ; pur, gratuit, rien de branché)
+
+Détail : `app/modules/recherche/ARCHITECTURE.md` § « Lot 4a ». Le code vérifie et calcule ; la proposition par le
+modèle est le lot 4b.
+
+- **Construit** (`modelisation.py`) : modélisation récursive (produit d'ingrédients, unités d'une liste fermée
+  composées jusqu'à la grandeur, facteurs d'unité, colonne par colonne, profondeur 2 au référentiel, manques nommés,
+  rejouée par `verifier`) ; classe de référence (quartiles, au moins 3 cas) ; clé de répartition (assiette, puis
+  intensité débrayable, une source par rôle, repère sinon) ; consensus reconstitué ; méthode de rechange rejouée par
+  le geste de M7.
+- **Contrôles** : `check_recherche` 181/0 ([L12] : 40 nouvelles vérifications), négatif : voir le commit.
+- **Mesure gratuite sur les classeurs réels** : NVDA Hyperscale → `depense_des_clients_et_part` accepté par le rejeu
+  de M7, il commande `depense_des_clients` et `part_consacree` (A1-A2 détaillées) — la dépense des hyperscalers
+  publiée par les banques devient un ingrédient. **Constat pour le lot 4b** : chez RVMD, la 2ᵉ ligne du pancréas est
+  vendue (marché × part) quand la 1ʳᵉ est en développement (ventes au pic) ; un chiffre réuni « ventes au pic 1L +
+  2L » couvre donc deux lignes qui ne commandent pas la même variable. La clé découpe aujourd'hui une variable
+  commandée par toutes ses lignes (refus nommé sinon) ; à trancher au lot 4b : la part d'une ligne vendue devient un
+  repère sur son niveau de pic (marché × part à maturité), pas une hypothèse.

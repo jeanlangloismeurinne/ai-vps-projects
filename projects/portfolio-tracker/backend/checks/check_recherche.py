@@ -31,6 +31,15 @@ Hors ligne : aucune base, aucun réseau, aucune dépense ; `negatif_recherche.sh
        l'échelle par le code ; plus ou moins publié, fourchette seule (milieu), chiffre seul (écart du référentiel,
        nommé) ; refus nommés (chiffre non écrit, échelle contraire à l'unité, paraphrase, document non montré,
        hypothèse inconnue, « pas au dossier » sans recherche) ; lecture en échec comptée ; plafond de dépense
+  [L12] lot 4 (approcher ce qu'on ne trouve pas) : une grandeur introuvable approchée par un produit d'ingrédients
+       dont les unités se composent (facteurs d'unité, bas × bas, colonne par colonne) ; chaque ingrédient peut être
+       modélisé à son tour jusqu'à la profondeur du référentiel, au-delà signalé ; un ingrédient introuvable est un
+       manque (à modéliser, ou classe de référence à la profondeur maximale) ; une classe de référence avant la
+       profondeur maximale est signalée ; une variable sans dimension ne se modélise pas ; valeurs rejouées par le
+       code ; classe de référence par quantiles, trop petite = introuvable ; clé de répartition (somme = chiffre
+       réuni, raffinement pris s'il est complet et d'une seule source, sinon règle simple ; clé simple incomplète =
+       repère, pas de découpage) ; consensus reconstitué (≥ 3 courtiers distincts, le plus récent de chacun, moins
+       de 3 mois) ; méthode de rechange d'une ligne par le rejeu de M7, motivée par un introuvable
 """
 from __future__ import annotations
 
@@ -197,7 +206,7 @@ def perim(*a_, **k_):
 
 
 # ── [L1] référentiel ────────────────────────────────────────────────────────────────────────────────
-chk(lambda: REF["version"] == "1.3.0", "[L1] le référentiel se charge et se valide")
+chk(lambda: REF["version"] == "1.4.0", "[L1] le référentiel se charge et se valide")
 for chemin, valeur, quoi in ((("perimetre", "couverture"), 0, "couverture nulle"),
                              (("rupture", "facteur"), 1, "facteur de rupture ≤ 1"),
                              (("passe_legere", "par_methode"), {"inconnue": ["ventes_au_pic"]}, "méthode inconnue"),
@@ -988,6 +997,254 @@ for quoi, chg in (("dehors : genre sans sujet obligatoire",
                       "genre": "chiffres_de_marche", "termes": "x"})),
                   ("dehors : termes trop longs", lambda r: r["dehors"]["variables"]["taille_du_marche"].__setitem__(
                       "termes", "un deux trois quatre cinq six sept huit"))):
+    r_x = copy.deepcopy(REF)
+    chg(r_x)
+    chk(lambda: _refuse(r_x), f"[L1] refusé : {quoi}")
+
+
+# ── [L12] lot 4 : approcher ce qu'on ne trouve pas (société fictive, pur) ───────────────────────────
+DOC_A, DOC_B = "sha:epidemio", "sha:prix"
+
+
+def pc(doc=DOC_A, ext="cited figure"):
+    return R.Piece(document=doc, extrait=ext, rang=R.TIERS_PUBLIE, date="2026-10-01")
+
+
+def ing(nom, unite, b, c, h, sort=R.TROUVEE, col="", doc=DOC_A, **kw):
+    kw.setdefault("pieces", (pc(doc),) if sort in (R.TROUVEE, R.ESTIMEE) else ())
+    if sort == R.INTROUVABLE:
+        kw.setdefault("recherches", (DEH,))
+    vals_ = () if sort in (R.INTROUVABLE, R.MODELISEE) else (
+        tuple(R.Valeur(x, b, c, h) for x in col) if isinstance(col, tuple) else (R.Valeur(col, b, c, h),))
+    return R.Ingredient(nom=nom, unite=unite, sort=sort, valeurs=vals_, **kw)
+
+
+def modele(cible, *ings, motif="ventes au pic introuvables au dossier et au dehors"):
+    return R.Modelisation(cible=cible, ingredients=tuple(ings), motif=motif)
+
+
+PATIENTS = ing("patients éligibles", "unités", 8000, 10000, 12000)
+TRAITES = ing("part traitée", "(0-1)", 0.2, 0.3, 0.4)
+PRIX_M = ing("prix mensuel", "$/unité/mois", 8000, 10000, 12000, doc=DOC_B)
+INTRO_G = fiche(GAMMA, "ventes_au_pic", sort=R.INTROUVABLE, cols=("",), recherches=(DOS, DEH))
+
+
+def modeliser_(m, f=INTRO_G, k=KF, ref=None):
+    try:
+        return R.modeliser(f, m, k, referentiel_=ref)
+    except Exception as exc:  # noqa: BLE001
+        print(f"    (modéliser levé : {type(exc).__name__} {exc})")
+        return None
+
+
+def evaluer_(m, var="ventes_au_pic", cols=("",), ref=None):
+    try:
+        return R.evaluer(m, variable=var, colonnes=cols, referentiel_=ref)
+    except Exception as exc:  # noqa: BLE001
+        print(f"    (évaluer levé : {type(exc).__name__} {exc})")
+        return None
+
+
+m1 = modele("gamma × ventes au pic", PATIENTS, TRAITES, PRIX_M)
+f1 = modeliser_(m1)
+v1 = f1.valeur("") if f1 else None
+chk(lambda: f1.sort == R.ESTIMEE and f1.methode == R.METHODE_MODELISATION and abs(v1.central - 3.6e8) < 1
+        and abs(v1.bas - 8000 * 0.2 * 8000 * 12) < 1 and abs(v1.haut - 12000 * 0.4 * 12000 * 12) < 1,
+        "[L12] une grandeur introuvable approchée par le produit de ses ingrédients (mois → an, bas × bas, haut × haut)")
+chk(lambda: {p.document for p in f1.pieces} == {DOC_A, DOC_B} and f1.recherches[:2] == (DOS, DEH)
+        and f1.modelisation is m1, "[L12] la fiche porte les pièces de toutes les feuilles, ses recherches et sa modélisation")
+chk(lambda: not any("modélis" in x or "unités" in x or "calcule" in x for x in sig(f1)),
+        "[L12] une modélisation juste ne porte aucun signal du code")
+f_mal = modeliser_(modele("gamma", PATIENTS, TRAITES))
+chk(lambda: f_mal.sort == R.INTROUVABLE and "ne se composent pas" in f_mal.motif and not f_mal.valeurs,
+        "[L12] des unités qui ne se composent pas jusqu'à la grandeur : aucune valeur, motif nommé")
+chk(lambda: f_mal is not None and a(R.verifier(R.Fiche(ligne=GAMMA, variable="ventes_au_pic", sort=R.ESTIMEE,
+        valeurs=(R.Valeur("", 1, 2, 3),), pieces=(PIECE,), recherches=(DOS,), methode="modelisation",
+        modelisation=f_mal.modelisation), KF), "ne se composent pas"),
+        "[L12] verifier rejoue une modélisation portée (unités) au lieu de la croire")
+f_faux = R.Fiche(ligne=GAMMA, variable="ventes_au_pic", sort=R.ESTIMEE, valeurs=(R.Valeur("", 1, 2, 3),),
+                 pieces=f1.pieces if f1 else (), recherches=(DOS,), methode="modelisation", modelisation=m1)
+chk(lambda: a(sig(f_faux), "valeurs différentes"), "[L12] des valeurs autres que celles du code sont signalées")
+
+# Profondeur : un ingrédient modélisé à son tour (étage 2), puis un étage de trop.
+traites_mod = ing("part traitée", "(0-1)", 0, 0, 0, sort=R.MODELISEE, modelisation=modele(
+    "part traitée", ing("part des patients diagnostiqués", "(0-1)", 0.5, 0.6, 0.7, doc="sha:diag"),
+    ing("part prise aux traitements existants", "(0-1)", 0.4, 0.5, 0.6), motif="part traitée introuvable"))
+f2 = modeliser_(modele("gamma", PATIENTS, traites_mod, PRIX_M))
+chk(lambda: f2.sort == R.ESTIMEE and abs(f2.valeur("").central - 10000 * 0.3 * 10000 * 12) < 1,
+        "[L12] un ingrédient introuvable modélisé à son tour (étage 2) : sa valeur entre dans le produit")
+chk(lambda: "sha:diag" in {p.document for p in f2.pieces},
+        "[L12] la fiche porte les pièces des feuilles de l'étage 2")
+trop = ing("part des patients diagnostiqués", "(0-1)", 0, 0, 0, sort=R.MODELISEE, modelisation=modele(
+    "diagnostic", ing("a", "(0-1)", 0.5, 0.6, 0.7), ing("b", "(0-1)", 0.9, 1, 1), motif="introuvable"))
+traites_3 = ing("part traitée", "(0-1)", 0, 0, 0, sort=R.MODELISEE, modelisation=modele(
+    "part traitée", trop, ing("part prise", "(0-1)", 0.4, 0.5, 0.6), motif="introuvable"))
+e3 = evaluer_(modele("gamma", PATIENTS, traites_3, PRIX_M))
+chk(lambda: a(e3.signaux, "au-delà de la profondeur 2") and not e3.valeurs,
+        "[L12] un troisième étage dépasse la profondeur du référentiel : signalé, aucune valeur")
+r_p = copy.deepcopy(REF)
+r_p["modelisation"]["profondeur_max"] = 1
+e_p = evaluer_(modele("gamma", PATIENTS, traites_mod, PRIX_M), ref=r_p)
+chk(lambda: a(e_p.signaux, "au-delà de la profondeur 1"), "[L12] la profondeur se lit au référentiel (1 : l'étage 2 est de trop)")
+e_i1 = evaluer_(modele("gamma", PATIENTS, ing("part traitée", "(0-1)", 0, 0, 0, sort=R.INTROUVABLE), PRIX_M))
+chk(lambda: a(e_i1.manques, "à modéliser") and not e_i1.valeurs,
+        "[L12] un ingrédient introuvable avant la profondeur maximale : manque « à modéliser »")
+traites_i2 = ing("part traitée", "(0-1)", 0, 0, 0, sort=R.MODELISEE, modelisation=modele(
+    "part traitée", ing("diagnostic", "(0-1)", 0, 0, 0, sort=R.INTROUVABLE), ing("part prise", "(0-1)", 0.4, 0.5, 0.6),
+    motif="introuvable"))
+e_i2 = evaluer_(modele("gamma", PATIENTS, traites_i2, PRIX_M))
+chk(lambda: a(e_i2.manques, "classe de référence attendue"),
+        "[L12] introuvable à la profondeur maximale : une estimation sur une classe de référence est attendue")
+classe_tot = ing("part traitée", "(0-1)", 0.2, 0.3, 0.4, sort=R.ESTIMEE, methode=R.METHODE_CLASSE)
+chk(lambda: a(evaluer_(modele("gamma", PATIENTS, classe_tot, PRIX_M)).signaux, "avant la profondeur maximale"),
+        "[L12] une classe de référence avant la profondeur maximale est signalée (pouvait être modélisée)")
+traites_c2 = ing("part traitée", "(0-1)", 0, 0, 0, sort=R.MODELISEE, modelisation=modele(
+    "part traitée", ing("diagnostic", "(0-1)", 0.5, 0.6, 0.7, sort=R.ESTIMEE, methode=R.METHODE_CLASSE),
+    ing("part prise", "(0-1)", 0.4, 0.5, 0.6), motif="introuvable"))
+e_c2 = evaluer_(modele("gamma", PATIENTS, traites_c2, PRIX_M))
+chk(lambda: not e_c2.signaux and not e_c2.manques and e_c2.valeurs,
+        "[L12] une classe de référence à la profondeur maximale passe sans signal")
+e_nd = evaluer_(modele("x", PATIENTS, TRAITES), var="croissance_de_long_terme")
+chk(lambda: a(e_nd.signaux, "n'a pas de dimension") and not e_nd.valeurs,
+        "[L12] une variable sans dimension (une croissance) ne se modélise pas par un produit")
+chk(lambda: a(evaluer_(modele("x", PATIENTS)).signaux, "au moins 2 ingrédients"),
+        "[L12] une modélisation décompose (au moins deux ingrédients)")
+e_u = evaluer_(modele("x", PATIENTS, ing("prix", "€/boîte", 1, 1, 1)))
+chk(lambda: a(e_u.signaux, "unité inconnue") and a(e_u.manques, "unité inconnue empêche le calcul") and not e_u.valeurs, "[L12] une unité hors de la liste fermée : aucune valeur")
+e_s = evaluer_(modele("x", PATIENTS, ing("part", "(0-1)", 0.3, 0.3, 0.3, pieces=()), PRIX_M))
+chk(lambda: a(e_s.signaux, "valeur sans pièce"), "[L12] un ingrédient trouvé sans pièce est signalé")
+# Colonne par colonne (marché d'une ligne vendue, années A1-A5).
+marche = modele("grand × marché", ing("clients", "clients", 90, 100, 110, col=A15),
+                ing("dépense par client", "$/client/an", 2.0, 2.0, 2.0))
+e_col = evaluer_(marche, var="taille_du_marche", cols=A15)
+chk(lambda: [v.colonne for v in e_col.valeurs] == list(A15) and abs(e_col.valeurs[0].central - 200) < 1e-9,
+        "[L12] colonne par colonne : un ingrédient par année et un ingrédient constant")
+e_col2 = evaluer_(modele("x", ing("clients", "clients", 90, 100, 110, col=("A1", "A2")),
+                        ing("dépense par client", "$/client/an", 2, 2, 2)), var="taille_du_marche", cols=A15)
+chk(lambda: a(e_col2.manques, "pas de valeur pour A3") and not e_col2.valeurs,
+        "[L12] une colonne qu'un ingrédient ne couvre pas est un manque nommé")
+
+# Classe de référence.
+def obs(n, v, doc="sha:cas"):
+    return R.Observation(nom=n, valeur=v, piece=pc(doc + n))
+
+
+cl = R.classe_de_reference("délai phase 3 → lancement", "an",
+                           [obs("A", 1.0), obs("B", 2.0), obs("C", 3.0), obs("D", 4.0), obs("a", 9.0)])
+vc = cl.valeur("")
+chk(lambda: cl.sort == R.ESTIMEE and cl.methode == R.METHODE_CLASSE and (vc.bas, vc.central, vc.haut) == (1.75, 2.5, 3.25)
+        and len(cl.pieces) == 4, "[L12] classe de référence : quartiles des cas, un cas par nom (A = a)")
+cl2 = R.classe_de_reference("x", "an", [obs("A", 1.0), obs("B", 2.0)])
+chk(lambda: cl2.sort == R.INTROUVABLE and "trop petite" in cl2.motif, "[L12] une classe de référence trop petite est introuvable, nommée")
+
+# Clé de répartition : un chiffre publié pour GRAND et PETIT réunis.
+REUNI = R.ChiffreReuni(variable="taille_du_marche", lignes=(GRAND, PETIT), valeurs=vals(900.0, 1000.0, 1100.0),
+                       pieces=(pc("sha:reuni"),))
+
+
+def part(cle_, assiette, intensite=None, doc_a="sha:base", doc_i="sha:duree"):
+    fs = [("assiette", ing("unités servies", "unités", assiette, assiette, assiette, doc=doc_a))]
+    if intensite is not None:
+        fs.append(("intensite", ing("durée d'usage", "mois", intensite, intensite, intensite, doc=doc_i)))
+    return R.PartDeCle(ligne=cle_, facteurs=tuple(fs))
+
+
+def repartir_(parts, reuni=REUNI, ref=None):
+    try:
+        return R.repartir(reuni, parts, KF, referentiel_=ref)
+    except Exception as exc:  # noqa: BLE001
+        print(f"    (répartir levé : {type(exc).__name__} {exc})")
+        return None
+
+
+rp = repartir_([part(GRAND, 300, 2), part(PETIT, 100, 1)])
+fg = {tuple(f.ligne): f for f in (rp.fiches if rp else ())}
+chk(lambda: rp.roles == ("assiette", "intensite") and abs(fg[GRAND].valeur("A1").central - 1000 * 6 / 7) < 1e-6
+        and abs(sum(f.valeur("A3").central for f in fg.values()) - 1000) < 1e-6 and not rp.repere,
+        "[L12] clé : assiette × intensité, part de chaque ligne, la somme des parts égale le chiffre réuni")
+chk(lambda: all(f.sort == R.ESTIMEE and f.methode == R.METHODE_CLE and f.pieces[0].document == "sha:reuni"
+                and not a(sig(f), "colonnes rendues") for f in fg.values()),
+        "[L12] clé : une fiche estimée par ligne, pièce du chiffre réuni puis de la clé, colonnes commandées")
+r_s = copy.deepcopy(REF)
+r_s["modelisation"]["repartition"]["raffinement"] = False
+rp_s = repartir_([part(GRAND, 300, 2), part(PETIT, 100, 1)], ref=r_s)
+chk(lambda: rp_s.roles == ("assiette",) and abs(rp_s.fiches[0].valeur("A1").central - 750) < 1e-6,
+        "[L12] raffinement débrayé : la clé par l'assiette seule (règle simple)")
+rp_d = repartir_([part(GRAND, 300, 2), part(PETIT, 100, 1, doc_i="sha:autre")])
+chk(lambda: rp_d.roles == ("assiette",) and a(rp_d.signaux, "raffinement « intensite » non pris"),
+        "[L12] un raffinement de deux sources différentes n'est pas pris : règle simple, nommé")
+rp_m = repartir_([part(GRAND, 300, 2), R.PartDeCle(ligne=PETIT, facteurs=())])
+chk(lambda: rp_m.repere and not rp_m.fiches and a(rp_m.signaux, "repère"),
+        "[L12] clé simple incomplète : pas de découpage, le chiffre réuni reste un repère")
+rp_ds = repartir_([part(GRAND, 300), part(PETIT, 100, doc_a="sha:autre")])
+chk(lambda: rp_ds.repere and a(rp_ds.signaux, "sources différentes"),
+        "[L12] une assiette lue chez deux sources différentes n'est pas une clé")
+rp_hc = repartir_([part(GRAND, 300), part(GAMMA, 100)],
+                  reuni=R.ChiffreReuni("taille_du_marche", (GRAND, GAMMA), vals(1, 1, 1), (pc(),)))
+chk(lambda: rp_hc.repere and a(rp_hc.signaux, "n'est pas demandée"), "[L12] une ligne qui ne commande pas la variable : refus nommé")
+
+# Consensus reconstitué.
+def prev(courtier, col, v, d):
+    return R.PrevisionNommee(courtier=courtier, colonne=col, valeur=v, date=d, piece=pc("sha:" + courtier + d))
+
+
+PREV = [prev("Truist", "A1", 900.0, "2026-10-01"), prev("Truist", "A1", 989.0, "2026-11-01"),
+        prev("Evercore", "A1", 2800.0, "2026-12-01"), prev("Leerink", "A1", 1500.0, "2026-10-15"),
+        prev("Ancien", "A1", 2000.0, "2026-06-01"), prev("", "A1", 1.0, "2026-12-01"),
+        prev("Futur", "A1", 1.0, "2027-01-15"), prev("Truist", "A2", 1200.0, "2026-11-01")]
+
+
+def cons_(ps, ref=None):
+    try:
+        return R.consensus_reconstitue(ps, le="2026-12-22", referentiel_=ref)
+    except Exception as exc:  # noqa: BLE001
+        print(f"    (consensus levé : {type(exc).__name__} {exc})")
+        return None
+
+
+cr = cons_(PREV)
+va1 = cr.fiche.valeur("A1") if cr and cr.fiche else None
+chk(lambda: (va1.bas, va1.haut) == (989.0, 2800.0) and abs(va1.central - (989 + 2800 + 1500) / 3) < 1e-9
+        and cr.fiche.methode == R.METHODE_CONSENSUS and "3 courtiers" in cr.fiche.motif,
+        "[L12] consensus reconstitué : bas, moyenne, haut des trois courtiers nommés (le plus récent de chacun)")
+motifs = {(p.courtier, p.date): m for p, m in (cr.ecartees if cr else ())}
+chk(lambda: "plus récente" in motifs.get(("Truist", "2026-10-01"), "") and "3 mois" in motifs.get(("Ancien", "2026-06-01"), "")
+        and "non nommé" in motifs.get(("", "2026-12-01"), "") and "après" in motifs.get(("Futur", "2027-01-15"), ""),
+        "[L12] écartées et nommées : ancienne du même courtier, plus de 3 mois, courtier non nommé, datée après le jour")
+chk(lambda: cr.fiche.valeur("A2") is None and [p.courtier for p in cr.reperes_seuls] == ["Truist"],
+        "[L12] sous trois courtiers, une colonne garde ses prévisions comme repères nommés")
+r_c = copy.deepcopy(REF)
+r_c["consensus_reconstitue"]["courtiers_min"] = 4
+chk(lambda: cons_(PREV, ref=r_c).fiche is None, "[L12] le minimum de courtiers se lit au référentiel")
+
+# Méthode de rechange d'une ligne (rejeu de M7).
+INTRO_T = fiche(GRAND, "taille_du_marche", sort=R.INTROUVABLE, recherches=(DOS, DEH))
+
+
+def rech(methode_, fiches_, motif="la taille du marché n'est publiée nulle part, la dépense des clients l'est"):
+    try:
+        return R.rechange(KF, GRAND, methode_, motif, fiches_)
+    except Exception as exc:  # noqa: BLE001
+        print(f"    (rechange levée : {type(exc).__name__} {exc})")
+        return None
+
+
+rc = rech("depense_des_clients_et_part", [INTRO_T])
+chk(lambda: not rc.refus and rc.geste.genre == K.CHANGER_METHODE and {"depense_des_clients", "part_consacree"} <= {
+        c.variable for c in rc.nouvelles}, "[L12] rechange : le geste de M7 rejoué, les hypothèses nouvelles commandées")
+chk(lambda: "rien ne motive" in rech("depense_des_clients_et_part", []).refus,
+        "[L12] rechange sans hypothèse introuvable sur la ligne : refusée")
+chk(lambda: rech("inventee", [INTRO_T]).refus != "", "[L12] rechange vers une méthode inconnue : refusée par M7")
+chk(lambda: "trop court" in rech("depense_des_clients_et_part", [INTRO_T], motif="x").refus,
+        "[L12] rechange sans motif suffisant : refusée")
+vp = [fiche(GRAND, v, sort=R.INTROUVABLE, recherches=(DOS, DEH)) for v in ("volumes", "prix_unitaire")]
+chk(lambda: "déjà introuvables" in rech("volumes_et_prix", vp).refus,
+        "[L12] rechange vers une méthode dont tous les moteurs sont déjà introuvables : refusée")
+for quoi, chg in (("modelisation.profondeur_max < 1", lambda r: r["modelisation"].__setitem__("profondeur_max", 0)),
+                  ("modelisation : dimension en double avec M7",
+                   lambda r: r["modelisation"]["dimension_des_variables"].__setitem__("taille_du_marche", {"$": 1})),
+                  ("modelisation : facteur nul", lambda r: r["modelisation"]["unites"]["mois"].__setitem__("facteur", 0)),
+                  ("consensus : un seul courtier", lambda r: r["consensus_reconstitue"].__setitem__("courtiers_min", 1))):
     r_x = copy.deepcopy(REF)
     chg(r_x)
     chk(lambda: _refuse(r_x), f"[L1] refusé : {quoi}")
