@@ -612,3 +612,18 @@ DeepSeek V4.1-Flash-1017 (1214 : même prix au catalogue ; banc éventuel entre 
     des ordres de grandeur au lot 4b-4 la remplace en partie.
   - Q5 — la durée ajoutée par le code ne compte pas dans le plafond (le plafond borne ce que le modèle propose), ou
     plafond porté à 6.
+
+### Lot 4b-3ter CONSTRUIT et mesuré le 2026-12-22 (contrat 1.9.0, référentiel 1.9.0 ; aucune migration, rien de branché)
+
+**Arbitrages Q4, Q5 (utilisateur, 2026-12-22)** : un seul compte (`client` fondu dans `unite`, libellés gardés) ; la
+durée ajoutée par le code hors plafond (une seule par fiche). `check_recherche` [L17] 258/0, négatif 244/244, suite
+8735 (seul rouge connu).
+- **Mesure réelle** (`mesures/2026-12-22-m8-lot4b3ter/`, ≈ 0,035 $) : RVMD **3 et 4 gardées sur 6** (contre 2 et 0),
+  **la durée ajoutée par le code 4 fois sur 7** ; NVDA 1 et 3 sur 3. Stabilité (gardée aux deux passages) : RVMD 2/6,
+  NVDA 1/3. **Plus aucun refus d'unités par le compte ni par la durée** ; il en reste un, « $/mois » (unité hors liste).
+- **Cause restante, dominante : la phrase de recherche trop longue** — 7 refus sur 8 (RVMD et NVDA) pour 9 ou 10 mots,
+  la collecte en admettant 8 (la limite est dans la question). Chaque fois, une seule grandeur fait tomber toute la
+  décomposition.
+- **Question pour l'utilisateur (Q6)** : une phrase de recherche trop longue ne refuse plus la décomposition ; la
+  grandeur garde sa phrase, signalée, et la recherche (4b-4) la reformule — comme les mots de la durée ajoutée. Sans
+  ces refus, RVMD et NVDA auraient gardé presque toutes leurs décompositions aux deux passages.

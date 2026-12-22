@@ -206,7 +206,7 @@ def perim(*a_, **k_):
 
 
 # ── [L1] référentiel ────────────────────────────────────────────────────────────────────────────────
-chk(lambda: REF["version"] == "1.8.0", "[L1] le référentiel se charge et se valide")
+chk(lambda: REF["version"] == "1.9.0", "[L1] le référentiel se charge et se valide")
 for chemin, valeur, quoi in ((("perimetre", "couverture"), 0, "couverture nulle"),
                              (("rupture", "facteur"), 1, "facteur de rupture ≤ 1"),
                              (("passe_legere", "par_methode"), {"inconnue": ["ventes_au_pic"]}, "méthode inconnue"),
@@ -1623,20 +1623,21 @@ m16c, s16c = prop15(CG, [i13("nouveaux clients par an", "clients/an"), i13("part
                          i13("prix par achat", "$/client")])
 chk(lambda: not s16c and not any(i.complete_par_le_code for i in m16c.ingredients),
         "[L16] un flux × un prix par achat se compose sans durée : rien n'est ajouté")
-_, s16d = prop15(CG, [i13("nouveaux patients par an", "unités/an"), i13("prix annuel", "$/client/an")])
-chk(lambda: any("ne se composent pas" in x for x in s16d),
-        "[L16] un compte d'unités × un prix par client reste refusé (les deux comptes ne fusionnent pas)")
-_, s16e = prop15(CG, [i13("nouveaux patients par an", "unités/an"), i13("part a", "(0-1)"), i13("part b", "(0-1)"),
+m16d, s16d = prop15(CG, [i13("nouveaux patients par an", "unités/an"), i13("prix annuel", "$/client/an")])
+chk(lambda: not s16d and sum(i.complete_par_le_code for i in m16d.ingredients) == 1
+        and all("client" not in u["dimension"] for u in REF["modelisation"]["unites"].values()),
+        "[L17] un patient compté en unités × un prix par client : un seul compte, la durée complétée, gardé")
+m16e, s16e = prop15(CG, [i13("nouveaux patients par an", "unités/an"), i13("part a", "(0-1)"), i13("part b", "(0-1)"),
                       i13("part c", "(0-1)"), i13("prix annuel net", "$/unité/an")])
-chk(lambda: any("ne se composent pas" in x for x in s16e),
-        "[L16] au plafond d'ingrédients, la durée n'est pas ajoutée : refusé par les unités")
-chk(lambda: any("[unités/an × (0-1) × (0-1) × (0-1) × $/unité/an]" in x for x in s16e),
+chk(lambda: not s16e and len(m16e.ingredients) == 6 and m16e.ingredients[1].complete_par_le_code,
+        "[L17] au plafond d'ingrédients, la durée s'ajoute hors plafond : gardé")
+chk(lambda: any("[unités/an × (0-1) × an × $/unité/an × unités]" in x for x in s15k),
         "[L16] un refus d'unités montre les unités proposées (trace de la proposition)")
 _, s16f = prop15(CG, [dict(i13("nouveaux patients par an", "unités/an"), perimetre=""), i13("prix annuel", "$/unité/an")])
 chk(lambda: any("ne se composent pas" in x for x in s16f),
         "[L16] une proposition déjà refusée (champ vide) n'est pas complétée")
 deux = RM.completer_duree([R.Ingredient("a", "unités/an", R.A_CHERCHER), R.Ingredient("b", "clients/an", R.A_CHERCHER)],
-                          {"unite": 1, "client": 1, "an": -1}, REF)
+                          {"unite": 2, "an": -1}, REF)
 chk(lambda: len(deux) == 2, "[L16] deux flux : aucune durée ajoutée (on ne saurait duquel)")
 nonpop = RM.completer_duree([R.Ingredient("a", "/an", R.A_CHERCHER), R.Ingredient("b", "$", R.A_CHERCHER)],
                             {"$": 1}, REF)
@@ -1654,6 +1655,18 @@ f16 = R.Fiche(ligne=GAMMA, variable="ventes_au_pic", sort=R.INTROUVABLE, valeurs
               recherches=(DOS,), motif="à chercher", modelisation=m16)
 chk(lambda: not a(sig(f16), "sans mots") and not a(sig(f16), "complétée par le code"),
         "[L16] la relecture (verifier) rejoue une fiche portant la durée ajoutée sans la refuser")
+deja = RM.completer_duree(m16.ingredients if m16 else (), {"$": 1, "an": -1}, REF) if m16 else ()
+chk(lambda: deja == m16.ingredients, "[L17] une décomposition qui porte déjà la durée ajoutée n'en reçoit pas une seconde")
+e17 = evaluer_(R.Modelisation("x", (R.Ingredient("a", "unités/an", R.A_CHERCHER, au_dehors="w x"),
+                                    R.Ingredient("d", "an", R.A_CHERCHER, complete_par_le_code=True),
+                                    R.Ingredient("d2", "an", R.A_CHERCHER, complete_par_le_code=True),
+                                    R.Ingredient("p", "$/unité/an", R.A_CHERCHER, au_dehors="w x"),
+                                    R.Ingredient("q", "/an", R.A_CHERCHER, au_dehors="w x")), "m"))
+chk(lambda: a(e17.signaux, "une seule durée s'ajoute par le code (2 portées)"),
+        "[L17] deux durées « ajoutées par le code » sur une fiche : signalé (l'exemption du plafond ne se cumule pas)")
+f17 = R.Fiche(ligne=GAMMA, variable="ventes_au_pic", sort=R.INTROUVABLE, valeurs=(), pieces=(), methode="",
+              recherches=(DOS,), motif="à chercher", modelisation=m16e)
+chk(lambda: not a(sig(f17), "au plus 5"), "[L17] la relecture (verifier) ne compte pas la durée ajoutée dans le plafond")
 chk(lambda: set(R.GARDEE_AUX_DEUX) == {R.MEME_FORME, R.AUTRE_FORME},
         "[L16] la stabilité compte une hypothèse gardée aux deux passages, quelle que soit sa forme")
 for quoi, chg in (("modelisation.populations vide", lambda r: r["modelisation"].__setitem__("populations", [])),

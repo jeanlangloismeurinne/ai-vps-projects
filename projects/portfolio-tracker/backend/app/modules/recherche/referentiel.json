@@ -1,5 +1,5 @@
 {
-  "version": "1.8.0",
+  "version": "1.9.0",
   "_role": "Le référentiel de la recherche ciblée (M8) : ce que le code tient pour vrai sans modèle. Arbitrages du 2026-12-22 (`roadmap/V3/M8-recherche-ciblee.md` §4). Changer un seuil ici ne touche aucun fichier de code.",
   "perimetre": {
     "_role": "Arbitrage n° 1 : par poids jusqu'à couvrir `couverture` du chiffre d'affaires (une part non publiée compte par son parent, une seule fois), plus les hypothèses touchées par un débat ; toujours, quel que soit leur poids, les lignes de coûts et de la société et les lignes de dépense (plateformes, `statuts_toujours`) (ce que la valorisation lira du classeur). Le reste reçoit la tendance passée publiée, marquée comme telle.",
@@ -233,7 +233,7 @@
     "profondeur_max": 2,
     "ingredients_min": 2,
     "ingredients_max": 5,
-    "_ingredients_max": "Lot 4b-3 : au-delà de cinq grandeurs, une décomposition multiplie les incertitudes plus qu'elle ne les réduit ; refusée, nommée (rejouée par `verifier`).",
+    "_ingredients_max": "Lot 4b-3 : au-delà de cinq grandeurs, une décomposition multiplie les incertitudes plus qu'elle ne les réduit ; refusée, nommée (rejouée par `verifier`). Lot 4b-3ter (Q5) : le plafond borne ce que la proposition apporte ; la durée ajoutée par le code (une au plus) n'y compte pas.",
     "unites": {
       "$": {
         "dimension": {
@@ -274,23 +274,23 @@
       "$/client/an": {
         "dimension": {
           "$": 1,
-          "client": -1,
-          "an": -1
+          "an": -1,
+          "unite": -1
         },
         "facteur": 1
       },
       "$/client/mois": {
         "dimension": {
           "$": 1,
-          "client": -1,
-          "an": -1
+          "an": -1,
+          "unite": -1
         },
         "facteur": 12
       },
       "$/client": {
         "dimension": {
           "$": 1,
-          "client": -1
+          "unite": -1
         },
         "facteur": 1
       },
@@ -309,14 +309,14 @@
       },
       "clients": {
         "dimension": {
-          "client": 1
+          "unite": 1
         },
         "facteur": 1
       },
       "clients/an": {
         "dimension": {
-          "client": 1,
-          "an": -1
+          "an": -1,
+          "unite": 1
         },
         "facteur": 1
       },
@@ -378,13 +378,12 @@
       ],
       "raffinement": true
     },
-    "_unites_symetriques": "Lot 4b-3bis (arbitrage du 2026-12-22, Q2) : chaque compte de personnes ou de choses (« unités », « clients ») a son stock, son flux par an et ses prix par chose, par an et par mois. Mesuré sur RVMD : sans « clients/an » ni « $/client/mois », un flux de patients était forcé en « unités/an » et son prix annuel en « $/client/an » — le résidu client⁻¹ venait de la liste, pas du modèle. Les deux comptes restent distincts : « clients × prix par unité » reste refusé.",
+    "_unites_symetriques": "Lot 4b-3bis (Q2) puis lot 4b-3ter (arbitrage du 2026-12-22, Q4) : un seul compte, `unite` — une personne, un appareil, une entreprise. Les libellés « clients », « $/client/an »… restent pour que la proposition nomme naturellement ce qu'elle compte, mais ils ont la dimension des « unités ». Mesuré sur RVMD : avec deux comptes, 7 refus sur 8 comptaient le patient en « unités/an » et son prix « par client » — la distinction n'était pas tenue d'un ingrédient à l'autre. Perdue : la garde « nombre de clients × prix par appareil » (il manque le nombre d'appareils par client) ; elle n'avait attrapé aucune erreur avérée, l'erreur qu'elle visait est d'un ordre de grandeur et se voit au contrôle des valeurs (lot 4b-4).",
     "populations": [
-      "unite",
-      "client"
+      "unite"
     ],
     "duree_completee": {
-      "_role": "Lot 4b-3bis (arbitrage du 2026-12-22, Q3) : *ce que ferait un vrai fonds* — les présents = les arrivées par an × la durée pendant laquelle chacun reste (vrai pour des patients, des abonnés, des locataires). Une décomposition qui multiplie un flux (un compte de `populations` par an) par un prix par période laisse exactement une durée manquante : le code l'ajoute, nommée, à chercher (ses mots se formulent à la recherche, lot 4b-4). Seulement si : toutes les unités sont connues, il manque exactement « an », un seul ingrédient est un flux, aucun n'est déjà une durée, et le plafond d'ingrédients le permet. Mesuré sur RVMD : 20 refus d'unités sur 22 laissaient un an⁻², ni la consigne ni l'indice du renvoi ne l'ont corrigé.",
+      "_role": "Lot 4b-3bis (arbitrage du 2026-12-22, Q3) : *ce que ferait un vrai fonds* — les présents = les arrivées par an × la durée pendant laquelle chacun reste (vrai pour des patients, des abonnés, des locataires). Une décomposition qui multiplie un flux (un compte de `populations` par an) par un prix par période laisse exactement une durée manquante : le code l'ajoute, nommée, à chercher (ses mots se formulent à la recherche, lot 4b-4). Seulement si : toutes les unités sont connues, il manque exactement « an », un seul ingrédient est un flux, aucun n'est déjà une durée. Mesuré sur RVMD : 20 refus d'unités sur 22 laissaient un an⁻², ni la consigne ni l'indice du renvoi ne l'ont corrigé.",
       "unite": "an",
       "nom": "Durée moyenne pendant laquelle chacun des « {flux} » reste payant"
     }

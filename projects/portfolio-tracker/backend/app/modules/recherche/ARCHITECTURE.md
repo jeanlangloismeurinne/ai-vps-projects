@@ -200,6 +200,11 @@ Arbitrages Q1-Q3 du 2026-12-22 (M8 § « Lot 4b-3bis »).
 - **Q1 — stabilité** : `GARDEE_AUX_DEUX` (même forme ou autre forme) ; la forme reste un repère de lecture.
 - **Trace** : un refus d'unités liste les unités proposées (`[a × b × c]`) — la cause se lit au lieu de se déduire.
 
+- **Lot 4b-3ter (Q4, Q5 ; contrat et référentiel 1.9.0)** : `client` fondu dans `unite` (les libellés « clients »,
+  « $/client/an »… restent, même dimension) ; le plafond compte les grandeurs PROPOSÉES, la durée ajoutée n'y entre
+  pas (une seule par fiche, sinon signal). Perdue : la garde « clients × prix par appareil » (aucune erreur avérée
+  attrapée ; l'ordre de grandeur se contrôle au lot 4b-4).
+
 ## Invariant → assert garant
 
 Contrôle : `checks/check_recherche.py` (hors ligne). Preuve qu'il rougit : `checks/negatif_recherche.sh`.
@@ -221,6 +226,7 @@ Contrôle : `checks/check_recherche.py` (hors ligne). Preuve qu'il rougit : `che
 | L14 | Lot 4b-2 : la carte de publiabilité — seules les grandeurs à décomposer partent chez le modèle ; historique, comparables, repère, hors recherche lus au référentiel ; absente = décomposer ; sans dimension = comparables nommé ; suites rendues avec la proposition ; consigne sans rechange ; dépense des clients au dehors ; carte invalide refusée | `[L14] …`, `[L1] refusé : publiabilite…` |
 | L15 | Lot 4b-3 : champs fixes remplis (périmètre, publieur, genre, correspondance), genre et correspondance dans leurs listes fermées, circularité (classée sur une hypothèse de la ligne, libellé d'une hypothèse, genre circulaire ; pénétration admise pour des ventes au pic), flux × prix annuel sans durée refusé par les unités, plafond de 5 rejoué par `verifier`, part chiffrée dans [0, 1], question (hypothèses de la ligne, genres admis, bornes), consigne générique sans exemple, concordance de deux passages | `[L15] …`, `[L1] refusé : ingredients_max…`, `[L1] refusé : approche.publieurs…` |
 | L16 | Lot 4b-3bis : unités symétriques (`clients/an`, `$/client`, `$/client/mois`) sans fusion des deux comptes ; la durée complétée par le code dans le seul cas strict (manque exactement an¹, un seul flux d'un compte de `populations`, aucune durée déjà là, place sous le plafond, proposition sans autre refus), insérée après le flux, nommée d'après lui ; exemption de mots réservée à une durée (pas de porte dérobée), rejouée par `verifier` ; un refus d'unités montre les unités proposées ; stabilité = gardée aux deux passages (`GARDEE_AUX_DEUX`) | `[L16] …`, `[L1] refusé : modelisation.populations…`, `[L1] refusé : duree_completee…` |
+| L17 | Lot 4b-3ter : un seul compte (`client` fondu dans `unite`, libellés gardés) — un patient en unités × un prix par client se compose, la durée complétée ; la durée ajoutée hors plafond (le plafond compte les grandeurs proposées), une seule par fiche, rejouée par `verifier` | `[L17] …` |
 | L9 | Lot 2 : chemise (ordre, entiers, omis nommés, même début), une lecture par ligne, chaque chiffre vérifié (période, échelle, écrit, mot pour mot), fourchettes, refus nommés, échec compté, plafond | `[L9] …` |
 
 ## Limites (ce que la garde ne voit pas)

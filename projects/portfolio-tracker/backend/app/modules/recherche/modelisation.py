@@ -56,12 +56,13 @@ def completer_duree(ingredients: Sequence[C.Ingredient], cible: Mapping[str, int
     """Lot 4b-3bis — les présents = les arrivées par an × la durée de présence : une décomposition qui multiplie un
     flux (un compte de `populations` par an) par un prix par période laisse exactement une durée manquante ; le code
     l'ajoute, nommée d'après le flux, « à chercher » (ses mots se formulent à la recherche). Seulement dans ce cas
-    strict (toutes unités connues, manque exactement an¹, un seul flux, aucune durée déjà là, place sous le plafond) ;
+    strict (toutes unités connues, manque exactement an¹, un seul flux, aucune durée déjà là — celle ajoutée comprise ; la durée
+    ajoutée ne compte pas dans le plafond) ;
     sinon la décomposition est rendue telle quelle et les unités la refusent."""
     mr = r["modelisation"]
     dc = mr["duree_completee"]
     us = [_unite(i.unite, r) for i in ingredients]
-    if any(u is None for u in us) or len(ingredients) >= int(mr["ingredients_max"]):
+    if any(u is None for u in us):
         return tuple(ingredients)
     dims = [u[0] for u in us]
     if _somme([cible, {k: -e for k, e in _somme(dims).items()}]) != {"an": 1} or any(d == {"an": 1} for d in dims):
@@ -111,10 +112,14 @@ def _evaluer(m: C.Modelisation, cible: dict[str, int], colonnes: Sequence[str], 
         signaux.append(f"{ou} : modélisation sans motif")
     if len(m.ingredients) < int(mr["ingredients_min"]):
         signaux.append(f"{ou} : une modélisation décompose en au moins {mr['ingredients_min']} ingrédients")
-    if len(m.ingredients) > int(mr["ingredients_max"]):
-        # Lot 4b-3 : au-delà, la décomposition multiplie les incertitudes plus qu'elle ne les réduit.
+    proposes = [i for i in m.ingredients if not i.complete_par_le_code]
+    if len(proposes) > int(mr["ingredients_max"]):
+        # Lot 4b-3 : au-delà, la décomposition multiplie les incertitudes plus qu'elle ne les réduit. Lot 4b-3ter : le
+        # plafond borne ce que la proposition apporte ; la durée ajoutée par le code n'y compte pas.
         signaux.append(f"{ou} : une modélisation décompose en au plus {mr['ingredients_max']} ingrédients "
-                       f"({len(m.ingredients)} proposés)")
+                       f"({len(proposes)} proposés)")
+    if len(m.ingredients) - len(proposes) > 1:
+        signaux.append(f"{ou} : une seule durée s'ajoute par le code ({len(m.ingredients) - len(proposes)} portées)")
     noms = [_plat(i.nom) for i in m.ingredients]
     if len(set(noms)) != len(noms):
         signaux.append(f"{ou} : ingrédient en double")
