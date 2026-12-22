@@ -1,0 +1,51 @@
+# NVDA — classeur rang 2480 ; périmètre 28 hypothèses, couverture 92.9 % ; les 15 premières
+
+- #societe × reperes · prevision_de_la_direction · poids 100.0 % · GRANDEUR : 50 ligne(s) pour « outlook »
+    [comptes_intermediaires 2026-12-09 l.1012] The price of our common stock has been volatile and could continue to fluctuate significantly in response to various factors, including those discussed in this Quarterly Report on Form 10-Q, some of which are beyond our 
+    [annonces_importantes 2026-11-17 l.90] Outlook
+
+- data center × hyperscale · chiffre_affaires_de_la_ligne · poids 51.9 % · GRANDEUR : 17 ligne(s) pour « hyperscale revenue »
+    [annonces_importantes 2026-08-26 l.35] Data Center revenue for the second quarter was a record $89.0 billion, up 117% from a year ago and up 18% sequentially, driven by the ramp of our Blackwell Ultra infrastructure. Hyperscale revenue more than doubled from 
+    [comptes_intermediaires 2026-08-26 l.759] Data Center revenue was $89.0 billion, up 117% from a year ago and up 18% sequentially, driven by the ramp of our Blackwell Ultra infrastructure. Hyperscale revenue more than doubled from a year ago and increased 13% seq
+
+- data center × hyperscale · croissance_de_long_terme · poids 51.9 % · rien sur la grandeur (hyperscale long-term growth, hyperscale long term) ; le nom seul « hyperscale » : 35 ligne(s)
+
+- data center × hyperscale · croissance_du_marche · poids 51.9 % · GRANDEUR : 3 ligne(s) pour « hyperscale market grow »
+    [annonces_importantes 2026-05-20 l.10] NVIDIA is transitioning to a new reporting framework that better reflects its current and future growth drivers. NVIDIA will have two market platforms — Data Center and Edge Computing. Within Data Center, NVIDIA will rep
+    [annonces_importantes 2026-05-20 l.34] Within Data Center, we will report two sub-markets, Hyperscale and ACIE which incorporates AI Clouds, Industrial, and Enterprise. Hyperscale will include revenue from the public clouds and the world’s largest consumer in
+
+- data center × hyperscale · part_de_marche · poids 51.9 % · rien sur la grandeur (hyperscale market share) ; le nom seul « hyperscale » : 35 ligne(s)
+
+- data center × hyperscale · taille_du_marche · poids 51.9 % · GRANDEUR : 2 ligne(s) pour « hyperscale market opportunity »
+    [annonces_importantes 2026-05-20 l.10] NVIDIA is transitioning to a new reporting framework that better reflects its current and future growth drivers. NVIDIA will have two market platforms — Data Center and Edge Computing. Within Data Center, NVIDIA will rep
+    [annonces_importantes 2026-05-20 l.34] Within Data Center, we will report two sub-markets, Hyperscale and ACIE which incorporates AI Clouds, Industrial, and Enterprise. Hyperscale will include revenue from the public clouds and the world’s largest consumer in
+
+- data center × acie · chiffre_affaires_de_la_ligne · poids 41.0 % · GRANDEUR : 10 ligne(s) pour « acie revenue »
+    [annonces_importantes 2026-08-26 l.35] Data Center revenue for the second quarter was a record $89.0 billion, up 117% from a year ago and up 18% sequentially, driven by the ramp of our Blackwell Ultra infrastructure. Hyperscale revenue more than doubled from 
+    [comptes_intermediaires 2026-08-26 l.759] Data Center revenue was $89.0 billion, up 117% from a year ago and up 18% sequentially, driven by the ramp of our Blackwell Ultra infrastructure. Hyperscale revenue more than doubled from a year ago and increased 13% seq
+
+- data center × acie · croissance_de_long_terme · poids 41.0 % · rien sur la grandeur (acie long-term growth, acie long term) ; le nom seul « acie » : 12 ligne(s)
+
+- data center × acie · croissance_du_marche · poids 41.0 % · GRANDEUR : 2 ligne(s) pour « acie market grow »
+    [annonces_importantes 2026-05-20 l.10] NVIDIA is transitioning to a new reporting framework that better reflects its current and future growth drivers. NVIDIA will have two market platforms — Data Center and Edge Computing. Within Data Center, NVIDIA will rep
+    [annonces_importantes 2026-05-20 l.34] Within Data Center, we will report two sub-markets, Hyperscale and ACIE which incorporates AI Clouds, Industrial, and Enterprise. Hyperscale will include revenue from the public clouds and the world’s largest consumer in
+
+- data center × acie · part_de_marche · poids 41.0 % · rien sur la grandeur (acie market share) ; le nom seul « acie » : 12 ligne(s)
+
+- data center × acie · taille_du_marche · poids 41.0 % · GRANDEUR : 2 ligne(s) pour « acie market opportunity »
+    [annonces_importantes 2026-05-20 l.10] NVIDIA is transitioning to a new reporting framework that better reflects its current and future growth drivers. NVIDIA will have two market platforms — Data Center and Edge Computing. Within Data Center, NVIDIA will rep
+    [annonces_importantes 2026-05-20 l.34] Within Data Center, we will report two sub-markets, Hyperscale and ACIE which incorporates AI Clouds, Industrial, and Enterprise. Hyperscale will include revenue from the public clouds and the world’s largest consumer in
+
+- #couts × cout_des_ventes · part_du_chiffre_affaires · poids 28.9 % · GRANDEUR : 50 ligne(s) pour « gross margin »
+    [comptes_intermediaires 2026-12-09 l.824] Gross margin increased from a year ago on improved mix from Blackwell Ultra. Gross margin decreased slightly sequentially, reflecting the initial Rubin ramp.
+    [comptes_intermediaires 2026-12-09 l.875] Gross margin increased to 74.8% for the third quarter of fiscal year 2027 compared to 73.4% for the third quarter of fiscal year 2026, and 74.9% for the first nine months of fiscal year 2027 compared to 69.3% for the fir
+
+- #couts × cout_des_ventes · part_normative · poids 28.9 % · rien sur la grandeur ()
+
+- #couts × besoin_en_fonds_de_roulement · part_du_chiffre_affaires · poids 23.2 % · GRANDEUR : 2 ligne(s) pour « working capital »
+    [annonces_importantes 2026-08-26 l.80] Cash flow from operating activities was $24.1 billion, up from $15.4 billion a year ago and down from $50.3 billion a quarter ago. The year-on-year increase reflects growth in revenue, while the sequential decrease was d
+    [derniers_comptes_annuels 2026-02-25 l.759] We are exposed to interest rate risk related to our fixed-rate investment portfolio and outstanding debt. The investment portfolio is managed consistent with our overall liquidity strategy in support of both working capi
+
+- #couts × besoin_en_fonds_de_roulement · part_normative · poids 23.2 % · rien sur la grandeur ()
+
+NVDA : 9/15 hypothèses ont une ligne qui nomme la grandeur (piste à lire, pas une valeur) ; 4/15 seulement le nom de la ligne ; 2/15 rien

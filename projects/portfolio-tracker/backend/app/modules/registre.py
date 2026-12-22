@@ -129,6 +129,17 @@ MODULES: tuple[Module, ...] = (
         # M2 (lot 7) : le consensus des analystes rangé par la collecte, et la demande de son pas.
         lit=("carte", "comptes", "chef_de_dossier", "recueil"),
     ),
+    Module(
+        nom="recherche",
+        rend="La recherche ciblée d'un émetteur (M8) : pour chaque hypothèse commandée par le classeur, trois valeurs "
+             "avec leur pièce, ou la méthode qui les a produites, ou les recherches faites et une méthode de rechange ; "
+             "les vérifications du code, l'année 1 face au consensus, et la synthèse d'une société (moteurs, "
+             "exceptions, sondage).",
+        # `recherche_` écarté (2026-12-22) : 15 chaînes de l'ancien code le portent ; `enquete_` : 0.
+        prefixe_tables="enquete_",
+        # M7 (lot 1) : la commande, les lignes, les cases publiées et le consensus du classeur.
+        lit=("classeur",),
+    ),
 )
 
 

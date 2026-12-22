@@ -2,7 +2,7 @@
 id: reprise-cartes-provenance
 status: prompt-de-reprise
 created: 2026-08-19
-updated: 2026-12-22 (M8 ouvert, M7 clos sous réserve H12) — historique des mises à jour : `git log` de ce fichier
+updated: 2026-12-22 (M8 lot 1 construit, M7 clos sous réserve H12) — historique des mises à jour : `git log` de ce fichier
 project: portfolio-tracker
 role: >
   Prompt de reprise du chantier V3. Ne porte que l'ÉTAT, le PROCHAIN PAS et les pointeurs. Récit →
@@ -19,11 +19,13 @@ role: >
 ## ➜ Prochain pas
 
 **2026-12-22 — M7 CLOS sous réserve de H12, M8 « Recherche ciblée » OUVERT** (`roadmap/V3/M8-recherche-ciblee.md`) :
-tri de `agents/v2` fait, commande mesurée en production (NVDA 2480 : 69 hypothèses, 255 cases ; RVMD 2595 : 49 dont
-27 sans poids ; SpaceX 2596 : 9, pas de base), acceptation I1-I13 écrite avant la construction ; 7b et Hyperscale/ACIE
-FY2026 repris dans M8. **Questions §4 tranchées le 2026-12-22** (90 % du CA + coûts et paramètres de valorisation ; pilotage
-SENIOR : forme proposée — entrée seule si vérifiée, une validation par société sur synthèse, sondage — **à confirmer**) ;
-puis lot 1 (gratuit). Réserve M7 : votre regard sur l'écran du classeur (H12), puis archivage.
+questions §4 tranchées (90 % du CA + coûts et paramètres de valorisation ; pilotage SENIOR confirmé — valeur vérifiée
+entrée seule, une validation par société sur synthèse, sondage de trois ; passe ventes au pic ; cabinet cité admis).
+**Lot 1 CONSTRUIT le 2026-12-22, non déployé (pur, rien de branché)** : module `recherche` (tables `enquete_`),
+`check_recherche` 70/0, négatif 59/59, suite 8541 (seul rouge connu). Périmètre réel : NVDA 28 hypothèses (au lieu de
+69), RVMD 29 + 4 ventes au pic. Mesure gratuite : la recherche par mots ne mesure pas I7 (bruit) ; aucun chiffre de
+marché au dossier pour Hyperscale, ACIE, PDAC 2L+ → **lot 3 (dehors) sur le chemin critique**. **Prochain : lot 2**
+(lecture du dossier, payante, plafond 1 $ par société). Réserve M7 : votre regard sur l'écran du classeur (H12), puis archivage.
 
 **M6 « Carte des sources de profit » OUVERT le 2026-12-12** (`roadmap/V3/M6-carte-sources-profit.md` ; détail du
 construit : `app/modules/carte/ARCHITECTURE.md` ; récit des lots 1 à 4 : archive, « 2026-12-12 — M6 lots 1 à 4 »).

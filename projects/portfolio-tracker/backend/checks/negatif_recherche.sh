@@ -1,0 +1,133 @@
+#!/usr/bin/env bash
+# TEST NÉGATIF de `check_recherche.py` — la recherche ciblée, contrat et cœur purs (M8 lot 1,
+# `roadmap/V3/M8-recherche-ciblee.md`), au moins une mutation par garde, chacune exigeant exit≠0 + FAIL sur l'assert
+# NOMMÉ + bilan atteint (harnais `_negatif.sh`).
+#   bash checks/negatif_recherche.sh
+set -u
+cd "$(dirname "$0")/.." || exit 1
+CHECK="checks/check_recherche.py"
+CO="app/modules/recherche/coeur.py"
+RF="app/modules/recherche/referentiel.json"
+
+mutations=(
+# [L1] la couverture n'est plus vérifiée.
+"$CO¦    exige(0 < float(p[\"couverture\"]) <= 1, \"perimetre.couverture hors de ]0, 1]\")¦    pass¦[L1] refusé : couverture nulle"
+# [L1] le facteur de rupture n'est plus vérifié.
+"$CO¦    exige(float(r[\"rupture\"][\"facteur\"]) > 1, \"rupture.facteur ≤ 1\")¦    pass¦[L1] refusé : facteur de rupture ≤ 1"
+# [L1] une méthode inconnue passe.
+"$CO¦        exige(mid in methodes, f\"passe_legere : méthode inconnue du classeur : {mid}\")¦        continue¦[L1] refusé : méthode inconnue"
+# [L1] une unité sans bornes passe.
+"$CO¦        exige(u in r[\"bornes\"][\"par_unite\"], f\"unité du classeur sans bornes : {u}\")¦        pass¦[L1] refusé : une unité du classeur sans bornes"
+# [L2] le seuil de couverture lu à 50 %.
+"$RF¦    \"couverture\": 0.9,¦    \"couverture\": 0.5,¦[L2] les lignes les plus lourdes d'abord (50 %, 25 %)"
+# [L2] une part non publiée retenue sans ses sœurs.
+"$CO¦    retenues = {cle for cle in lignes_revenu if groupe(cle) in groupes}¦    retenues = {cle for cle in lignes_revenu if cle in groupes or groupe(cle) == cle and groupe(cle) in groupes}¦[L2] une part non publiée vient avec ses sœurs"
+# [L2] chaque part non publiée compte son parent (double compte).
+"$CO¦        if groupe(cle) not in groupes:¦        if True:¦[L2] couverture : le parent d'une part non publiée compté une fois (93 %)"
+# [L2] un débat ne fait plus entrer sa ligne.
+"$CO¦        elif c.debats:¦        elif False:¦[L2] une hypothèse touchée par un débat entre quel que soit son poids"
+# [L2] les coûts ne sont plus toujours dedans.
+"$RF¦      \"cout\",¦      \"revenu\",¦[L2] coûts et société toujours dans le périmètre"
+# [L2] les plateformes ne sont plus toujours dedans.
+"$CO¦        elif lg is not None and lg.statut in statuts_toujours:¦        elif False:¦[L2] une plateforme (dépense) toujours dans le périmètre"
+# [L2] le tri par poids perdu.
+"$CO¦    dans.sort(key=rang)¦    pass¦[L2] le périmètre est trié par poids décroissant"
+# [L3] la passe légère ignore la méthode.
+"$CO¦            (legere if c.variable in legeres.get(lg.methode.id, ()) else attente).append(c)¦            legere.append(c)¦[L3] développement : les ventes au pic d'abord, le reste attend son poids"
+# [L3] la passe légère d'un accord oubliée.
+"$CO¦            (legere if c.variable in legeres.get(lg.methode.id, ()) else attente).append(c)¦            (legere if c.variable in legeres.get(\"lancement_et_pic\", ()) else attente).append(c)¦[L3] accord à conclure : marché et part visés d'abord, selon sa méthode"
+# [L3] le poids provisoire n'est plus lu.
+"$CO¦        elif c.poids is None and cle in prov:¦        elif False:¦[L3] relevée (300 pour un CA annuel de 1 040) : poids provisoire, la ligne entre au périmètre"
+# [L3] le seuil du poids provisoire n'est plus appliqué.
+"$CO¦            if prov[cle] >= part_min:¦            if True:¦[L3] sous le seuil (50 pour 1 040) : hors du périmètre"
+# [L3] le poids provisoire ne range plus la ligne.
+"$CO¦        return -(c.poids if c.poids is not None else prov.get(_cle(c.ligne), 0.0))¦        return -(c.poids if c.poids is not None else 0.0)¦[L3] le poids provisoire range la ligne parmi les autres"
+# [L4] la fourchette n'est plus vérifiée.
+"$CO¦            if not v.bas <= v.central <= v.haut:¦            if False:¦[L4] fourchette inversée"
+# [L4] la borne haute n'est plus lue.
+"$CO¦            if (lo is not None and v.bas < lo) or (hi is not None and v.haut > hi):¦            if (lo is not None and v.bas < lo):¦[L4] une part au-delà de 100 %"
+# [L4] la borne basse n'est plus lue.
+"$CO¦            if (lo is not None and v.bas < lo) or (hi is not None and v.haut > hi):¦            if (hi is not None and v.haut > hi):¦[L4] un marché négatif"
+# [L4] les colonnes ne sont plus confrontées à la commande.
+"$CO¦        if set(rendues) != attendues or len(rendues) != len(set(rendues)):¦        if False:¦[L4] des colonnes commandées manquent"
+# [L4] une valeur sans pièce passe.
+"$CO¦        if not fiche.pieces:¦        if False:¦[L4] une valeur sans pièce"
+# [L4] l'extrait n'est plus exigé.
+"$CO¦        if not p.document.strip() or not p.extrait.strip():¦        if not p.document.strip():¦[L4] une pièce sans extrait cité"
+# [L4] le cabinet n'est plus exigé.
+"$CO¦        if p.rang == C.CABINET_CITE and (not p.cabinet.strip() or not p.date.strip()):¦        if p.rang == C.CABINET_CITE and not p.date.strip():¦[L4] le chiffre d'un cabinet sans le cabinet nommé"
+# [L4] le cabinet cité refusé d'office.
+"$CO¦        if p.rang not in C.RANGS_DE_SOURCE:¦        if p.rang not in C.RANGS_DE_SOURCE or p.rang == C.CABINET_CITE:¦[L4] le chiffre d'un cabinet cité, nommé et daté, est admis (arbitrage n° 4)"
+# [L4] la méthode d'une estimation n'est plus exigée.
+"$CO¦        if fiche.sort == C.ESTIMEE and not fiche.methode.strip():¦        if False:¦[L4] une estimation sans méthode nommée"
+# [L4] les recherches ne sont plus exigées.
+"$CO¦    if not fiche.recherches:¦    if False:¦[L4] introuvable sans recherche nommée (I5)"
+# [L4] le dehors sans le dossier passe.
+"$CO¦    if C.DEHORS in lieux and (C.DOSSIER not in lieux or lieux.index(C.DOSSIER) > lieux.index(C.DEHORS)):¦    if C.DEHORS in lieux and C.DOSSIER in lieux and lieux.index(C.DOSSIER) > lieux.index(C.DEHORS):¦[L4] cherché au dehors sans le dossier (I6)"
+# [L4] l'ordre dossier / dehors n'est plus vérifié.
+"$CO¦    if C.DEHORS in lieux and (C.DOSSIER not in lieux or lieux.index(C.DOSSIER) > lieux.index(C.DEHORS)):¦    if C.DEHORS in lieux and C.DOSSIER not in lieux:¦[L4] cherché au dehors avant le dossier (I6)"
+# [L4] l'ordre exigé à l'envers (faux rouge : le bon ordre refusé).
+"$CO¦    if C.DEHORS in lieux and (C.DOSSIER not in lieux or lieux.index(C.DOSSIER) > lieux.index(C.DEHORS)):¦    if C.DEHORS in lieux:¦[L4] le dossier puis le dehors : admis"
+# [L4] une hypothèse non commandée passe.
+"$CO¦    if cmd is None:¦    if False:¦[L4] une hypothèse non commandée"
+# [L4] déjà au dossier sans pièce passe.
+"$CO¦    if fiche.sort == C.DEJA_AU_DOSSIER and not fiche.pieces:¦    if False:¦[L4] déjà au dossier sans la pièce qui y était"
+# [L5] la rupture n'est plus vérifiée sur la fiche directe.
+"$CO¦                s += _rupture(classeur, fiche.ligne, v.central, r)¦                pass¦[L5] un chiffre d'affaires × 10 : rupture avec le publié signalée"
+# [L5] la rupture à la baisse n'est plus vue.
+"$CO¦    if central > f * max(passe) or central < min(passe) / f:¦    if central > f * max(passe):¦[L5] un chiffre d'affaires ÷ 10 : rupture avec le publié signalée"
+# [L5] le facteur de rupture desserré.
+"$RF¦    \"facteur\": 3.0,¦    \"facteur\": 30.0,¦[L5] un chiffre d'affaires × 10 : rupture avec le publié signalée"
+# [L5] le facteur de rupture trop serré (faux rouge).
+"$RF¦    \"facteur\": 3.0,¦    \"facteur\": 1.05,¦[L5] un chiffre d'affaires plausible : aucun signal"
+# [L5] la divergence de deux méthodes n'est plus vue.
+"$CO¦                if max(abs(v1), abs(autre)) / min(abs(v1), abs(autre)) - 1 > ecart_max:¦                if False:¦[L5] deux méthodes qui divergent de plus de 25 %"
+# [L5] l'écart de triangulation trop serré (faux rouge).
+"$RF¦    \"ecart_max\": 0.25¦    \"ecart_max\": 0.01¦[L5] deux méthodes proches : aucun signal"
+# [L5] la rupture d'un produit n'est plus portée sur ses moteurs.
+"$CO¦                signaux[(cle, m)] += [x for x in rup if x not in signaux[(cle, m)]]¦                pass¦[L5] une feuille × 10 : la rupture signalée sur chaque moteur du produit"
+# [L6] le produit des moteurs n'est plus calculé.
+"$CO¦        if produit and len(trios) == len(produit):¦        if False:¦[L6] année 1 = 700 + 300 + 50 + 50 + 50 = 1 150, dans la fourchette du consensus 1 000 – 1 200"
+# [L6] la fourchette du consensus n'est plus confrontée.
+"$CO¦        if lo <= total[1] <= hi:¦        if True:¦[L6] année 1 hors de la fourchette : écart à justifier"
+# [L6] la couverture minimale n'est plus exigée.
+"$CO¦    elif not calc or couverture < float(r[\"repere\"][\"couverture_min\"]) - 1e-12:¦    elif not calc:¦[L6] lignes calculées sous 90 % du CA : partiel, les lignes manquantes nommées, jamais tranché"
+# [L6] une part non publiée comptée sans ses sœurs.
+"$CO¦            if all(s in calc for s in soeurs):¦            if True:¦[L6] lignes calculées sous 90 % du CA : partiel, les lignes manquantes nommées, jamais tranché"
+# [L6] sans repère pris pour partiel.
+"$CO¦    if consensus is None and prevision is None:¦    if False:¦[L6] ni consensus ni prévision : sans repère, dit"
+# [L6] la prévision rendue par la recherche ignorée.
+"$CO¦    f = fiches.get((ligne, variable))¦    f = None¦[L6] sans consensus : la prévision de la direction rendue par la recherche sert de repère"
+# [L7] tout entre seul (plus d'exception).
+"$CO¦        traitements.append(C.Traitement(fiche=f, issue=C.EXCEPTION if sig else C.ENTREE_SEULE,¦        traitements.append(C.Traitement(fiche=f, issue=C.ENTREE_SEULE,¦[L7] une estimation : exception"
+# [L7] une estimation entre seule.
+"$CO¦            sig.append(f\"estimation par la méthode « {f.methode} », sans source directe\")¦            pass¦[L7] une estimation : exception"
+# [L7] introuvable sans sa méthode de rechange dite.
+"$CO¦            sig.append(\"introuvable\" + (f\" : méthode de rechange proposée « {f.methode_proposee} »\"¦            sig.append(\"introuvable\" + (f\"\"¦[L7] introuvable : exception, la méthode de rechange dite"
+# [L7] déjà au dossier entre seul.
+"$CO¦            sig.append(\"la pièce était déjà au dossier : défaut de rangement renvoyé à M3\")¦            pass¦[L7] déjà au dossier : exception, défaut de rangement renvoyé à M3"
+# [L7] le hors commande n'est plus refusé.
+"$CO¦        if sig and sig[0].startswith((\"hors commande\", \"sort inconnu\")):¦        if False:¦[L7] refusée : hors commande"
+# [L7] le périmètre n'est plus tenu.
+"$CO¦        elif k not in autorisees:¦        elif False:¦[L7] refusée : hors du périmètre du passage (le plafond tient)"
+# [L7] une seconde fiche remplace la première.
+"$CO¦        elif k in retenues:¦        elif False:¦[L7] refusée : une seconde fiche pour la même hypothèse"
+# [L7] les repères parmi les moteurs.
+"$CO¦    candidats = [t for t in traitements if t.fiche.ligne != repere_ligne]¦    candidats = list(traitements)¦[L7] les cinq moteurs les plus lourds, sans les repères"
+# [L7] les moteurs non triés par poids.
+"$CO¦    candidats.sort(key=lambda t: (-(t.poids or 0.0), ordre.get((t.fiche.ligne, t.fiche.variable), 0)))¦    candidats.sort(key=lambda t: ordre.get((t.fiche.ligne, t.fiche.variable), 0), reverse=True)¦[L7] les cinq moteurs les plus lourds, sans les repères"
+# [L7] le sondage pris parmi les moteurs.
+"$CO¦    pool = sorted((t for t in entrees if (t.fiche.ligne, t.fiche.variable) not in ids_moteurs),¦    pool = sorted((t for t in entrees),¦[L7] sondage : trois entrées seules, hors des moteurs"
+# [L7] le sondage pris parmi les exceptions aussi.
+"$CO¦    pool = sorted((t for t in entrees if (t.fiche.ligne, t.fiche.variable) not in ids_moteurs),¦    pool = sorted((t for t in traitements if (t.fiche.ligne, t.fiche.variable) not in ids_moteurs),¦[L7] sondage : trois entrées seules, hors des moteurs"
+# [L7] le sondage suit l'ordre des fiches.
+"$CO¦                  key=lambda t: _tirage(graine, t.fiche))¦                  key=lambda t: 0)¦[L7] le sondage ne dépend pas de l'ordre des fiches"
+# [L7] le sondage ignore la graine.
+"$CO¦    return hashlib.sha256(f\"{graine}|{f.ligne[0]}|{f.ligne[1]}|{f.variable}\".encode()).hexdigest()¦    return hashlib.sha256(f\"{f.ligne[0]}|{f.ligne[1]}|{f.variable}\".encode()).hexdigest()¦[L7] le sondage change avec la graine du passage (tiré, pas choisi)"
+# [L7] ce qui reste sans réponse n'est plus listé.
+"$CO¦    sans = tuple(c for c in (*per.dans, *per.passe_legere) if (_cle(c.ligne), c.variable) not in repondues)¦    sans = tuple(c for c in per.dans if (_cle(c.ligne), c.variable) not in repondues)¦[L7] la passe légère sans réponse est listée"
+# [L8] le consensus du classeur n'est plus lu.
+"$CO¦        cs = classeur.case(ligne, variable, c)¦        cs = None¦[L8] NVDA : le consensus de l'année 1 lu comme repère (406,9 / 423,6 / 433,3 Md\$)"
+)
+source "$(dirname "$0")/_negatif.sh"
+run_mutations

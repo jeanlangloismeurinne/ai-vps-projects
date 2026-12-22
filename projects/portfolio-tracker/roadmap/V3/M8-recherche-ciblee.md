@@ -1,6 +1,6 @@
 ---
 id: m8-recherche-ciblee
-status: OUVERT le 2026-12-22 — tri, mesure gratuite et acceptation écrits AVANT la construction ; questions §4 tranchées le 2026-12-22 (1, 3, 4 validées, 1 élargie ; 2 corrigée : pilotage senior — forme proposée à confirmer)
+status: OUVERT le 2026-12-22 ; lot 1 CONSTRUIT le même jour (forme de validation confirmée : « Ok ») — tri, mesure gratuite et acceptation écrits AVANT la construction ; questions §4 tranchées le 2026-12-22 (1, 3, 4 validées, 1 élargie ; 2 corrigée : pilotage senior — forme proposée à confirmer)
 created: 2026-12-22
 project: portfolio-tracker
 role: >
@@ -150,7 +150,7 @@ troisième cas.
    pilotage senior, pas micro ». *Ce que ferait un vrai fonds* : le directeur de la recherche ne revoit pas chaque
    case du modèle de son analyste ; il revoit **les quelques moteurs qui font la valeur, le pont avec le consensus
    et les exceptions**, signe le modèle, et la qualité est tenue par **des contrôles par sondage**.
-   *Forme proposée (à confirmer)* :
+   *Forme CONFIRMÉE par l'utilisateur le 2026-12-22 (« Ok »)* :
    - une valeur dont la pièce est vérifiée et que le code ne signale pas **entre seule** au classeur, marquée
      « proposée par la recherche » (le geste typé de M7 est joué par le système, journalisé, annulable) ;
    - **une seule validation par société**, sur une page de synthèse : l'année 1 face au consensus et à la
@@ -181,3 +181,29 @@ d'erreur publié par passage ».
 4. **Lot 4 — la méthode de rechange** : proposition motivée par l'introuvable, via le geste de M7.
 5. **Lot 5 — l'écran et vos gestes** (valider, corriger, refuser), aperçu, journal.
 6. **Lot 6 — passage réel** NVDA et RVMD, mesures I7, I10, I11 publiées ; tri soldé.
+
+### Lot 1 CONSTRUIT le 2026-12-22 (contrat 1.0.0, référentiel 1.0.0 ; aucune migration, aucune dépense)
+
+Module `app/modules/recherche/` (tables futures au préfixe `enquete_` : `recherche_` percutait 15 chaînes de l'ancien
+code), détail : son `ARCHITECTURE.md`. Pur : périmètre d'un passage, passe légère, vérifications d'une fiche,
+repère extérieur, synthèse de pilotage (cinq moteurs, exceptions, sondage de trois tiré par empreinte).
+- Corrigé en route sur le réel : une **plateforme** (dépense, RVMD « ras on inhibitors ») est toujours chiffrée comme
+  les coûts ; la **passe légère dépend de la méthode** (Hugging Face, accord à conclure, n'a pas de ventes au pic :
+  son marché et sa part visés) ; une part non publiée est retenue **avec ses sœurs**.
+- Périmètre réel (classeurs rangés) : **NVDA 28 hypothèses** (Hyperscale + ACIE = 92,9 %, coûts et société, Hugging
+  Face en passe légère ; Edge hors) au lieu de 69 ; **RVMD 29** (daraxonrasib × PDAC 2L+, zoldonrasib × CRC 1L par son
+  débat, la plateforme, coûts) + 4 ventes au pic en passe légère ; **SpaceX 2** (débats) + 7 en attente (pas de base).
+- Contrôles : `check_recherche` 70/0 (société fictive + classeurs NVDA 2480 et RVMD 2595 copiés de la production),
+  `negatif_recherche.sh` 59/59 (vert vérifié sur le code intact avant les mutations) ; charte et architecture vertes ;
+  suite 8541, seul rouge connu.
+- **Mesure gratuite** (`tools/mesurer_dossier_m8.sh`, recherche par mots de M3, lecture seule ; sorties :
+  `mesures/2026-12-22-m8-lot1/`) : la recherche par mots **ne sait pas dire** si une pièce est au dossier. Les
+  « pistes » sont surtout du bruit (« hyperscale market opportunity » → la description du nouveau découpage ;
+  « analysts » → un facteur de risque ; « expected to be » → la sécurité informatique) ; le compte (NVDA 9/15, RVMD
+  13/15) n'est **pas** une mesure de I7. Constats utiles : (1) **aucune ligne du dossier ne chiffre le marché**
+  d'Hyperscale, d'ACIE ou du PDAC 2L+ — les hypothèses les plus lourdes viendront du dehors (lot 3) ou d'une
+  estimation : le lot 3 est sur le chemin critique ; (2) la **prévision de la direction** de NVDA est probablement
+  au dossier (section « Outlook » du communiqué du 2026-11-17) : premier candidat « déjà au dossier » ; (3) les coûts
+  ont leur historique chez M4 : leur tendance passée est un point de départ gratuit.
+- **Suite** : lot 2 (la lecture du dossier, payante et plafonnée) — c'est elle, et non la recherche par mots, qui
+  mesurera I7.

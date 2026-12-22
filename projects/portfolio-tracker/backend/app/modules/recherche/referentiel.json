@@ -1,0 +1,125 @@
+{
+  "version": "1.0.0",
+  "_role": "Le référentiel de la recherche ciblée (M8) : ce que le code tient pour vrai sans modèle. Arbitrages du 2026-12-22 (`roadmap/V3/M8-recherche-ciblee.md` §4). Changer un seuil ici ne touche aucun fichier de code.",
+  "perimetre": {
+    "_role": "Arbitrage n° 1 : par poids jusqu'à couvrir `couverture` du chiffre d'affaires (une part non publiée compte par son parent, une seule fois), plus les hypothèses touchées par un débat ; toujours, quel que soit leur poids, les lignes de coûts et de la société et les lignes de dépense (plateformes, `statuts_toujours`) (ce que la valorisation lira du classeur). Le reste reçoit la tendance passée publiée, marquée comme telle.",
+    "couverture": 0.9,
+    "genres_toujours": [
+      "cout",
+      "societe"
+    ],
+    "plafond_dollars_par_passage": 1.0,
+    "statuts_toujours": [
+      "plateforme"
+    ]
+  },
+  "passe_legere": {
+    "_role": "Arbitrage n° 3 : une ligne qui ne vend pas encore n'a pas de poids ; une première passe ne cherche que la grandeur de sa taille, selon sa méthode (`par_methode` : les ventes au pic d'un produit en développement ; le marché et la part visés d'un accord à conclure). Relevée (chiffre d'affaires annuel visé, `pics`), elle lui donne un poids provisoire (÷ la plus grande de : chiffre d'affaires annuel de base, plus grosses tailles relevées) ; au-dessus de `part_min`, la ligne entre au périmètre détaillé. Une ligne qui vend sans poids (pas de base publiée) attend, nommée.",
+    "par_methode": {
+      "lancement_et_pic": [
+        "ventes_au_pic"
+      ],
+      "accord_a_conclure": [
+        "taille_du_marche",
+        "part_de_marche"
+      ]
+    },
+    "part_min": 0.1
+  },
+  "bornes": {
+    "_role": "Ce qu'une valeur peut être, par unité du référentiel de M7 (les parts en fraction, comme les poids) ; `par_variable` l'emporte sur l'unité.",
+    "par_unite": {
+      "(0-1)": [
+        0.0,
+        1.0
+      ],
+      "%": [
+        0.0,
+        1.5
+      ],
+      "%/an": [
+        -0.95,
+        3.0
+      ],
+      "/an": [
+        0.0,
+        10.0
+      ],
+      "année": [
+        1990,
+        2100
+      ],
+      "$": [
+        0.0,
+        null
+      ],
+      "$/an": [
+        0.0,
+        null
+      ],
+      "$/unité": [
+        0.0,
+        null
+      ],
+      "$/client/an": [
+        0.0,
+        null
+      ],
+      "unités/an": [
+        0.0,
+        null
+      ],
+      "unités": [
+        0.0,
+        null
+      ],
+      "clients": [
+        0.0,
+        null
+      ],
+      "actions": [
+        0.0,
+        null
+      ],
+      "mois": [
+        0.0,
+        null
+      ]
+    },
+    "par_variable": {
+      "part_de_marche": [
+        0.0,
+        1.0
+      ],
+      "dilution_nette": [
+        -0.5,
+        1.0
+      ]
+    }
+  },
+  "rupture": {
+    "_role": "Le chiffre d'affaires d'une ligne en année 1 face à son passé publié annualisé (le dernier exercice, et le dernier trimestre × 4) : au-delà de `facteur` fois le plus haut, ou sous le plus bas divisé par `facteur`, le code le signale (une feuille × 10 ne passe pas). Jamais corrigé.",
+    "facteur": 3.0,
+    "variable_de_base": "chiffre_affaires_de_la_ligne"
+  },
+  "triangulation": {
+    "_role": "Deux méthodes qui divergent de plus de `ecart_max` (rapport au plus petit central) : exception.",
+    "ecart_max": 0.25
+  },
+  "repere": {
+    "_role": "I9 : l'année 1 issue des hypothèses face au consensus (et à la prévision de la direction). Comparée seulement si les lignes calculées couvrent `couverture_min` du chiffre d'affaires de base ; sinon dite partielle.",
+    "colonne": "A1",
+    "couverture_min": 0.9,
+    "ligne": [
+      "#societe",
+      "reperes"
+    ],
+    "consensus": "consensus_des_analystes",
+    "prevision": "prevision_de_la_direction"
+  },
+  "synthese": {
+    "_role": "Arbitrage n° 2 (pilotage senior) : les `moteurs` hypothèses les plus lourdes montrées avec leurs trois valeurs et leur source ; `sondage` hypothèses entrées seules tirées au hasard hors des moteurs, dont vos verdicts donnent le taux d'erreur.",
+    "moteurs": 5,
+    "sondage": 3
+  }
+}
