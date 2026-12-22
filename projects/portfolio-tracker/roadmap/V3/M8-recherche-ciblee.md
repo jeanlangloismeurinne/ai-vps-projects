@@ -360,7 +360,8 @@ journaliste. Détail du construit : `app/modules/recherche/ARCHITECTURE.md` § �
    (a) **une recherche par produit et grandeur, pas par ligne** (RVMD : 4 recherches « ventes au pic » quasi
    identiques pour daraxonrasib → 1) ; (b) **le dehors ne repart pas à chaque passage** : seulement pour une case
    nouvelle ou dont la valeur a passé sa fraîcheur ; (c) l'évaluation d'une source n'est demandée que pour un
-   document que la lecture montrerait.
+   document que la lecture montrerait. **Révisé par l'utilisateur le 2026-12-22 : aucun levier de coût pour
+   l'instant, on avisera plus tard** (les trois leviers restent notés ici, non construits).
 
 
 ### Lot 4 — proposé le 2026-12-22 (à valider avant construction)
@@ -378,8 +379,12 @@ Lu sur les sorties du lot 3 (gratuit), les introuvables tombent en trois cas :
 | Un **moteur** est introuvable, la méthode est juste | RVMD ventes au pic de chaque indication | approcher le moteur par un produit de grandeurs observables (patients × part traitée × prix annuel × durée), dimensions vérifiées par le code (`approximation.py` de M7, étendu au moteur) |
 | Un chiffre **réuni** couvre plusieurs lignes | Leerink 7,6 Md$ pour PDAC 1L + 2L | part de chaque ligne = chiffre réuni × clé ; clé = une grandeur par ligne prise **à la même source** ; la somme des parts égale le chiffre réuni |
 
-- Les ingrédients d'une méthode ou d'une clé deviennent de nouvelles cases de la commande (dossier, puis dehors),
-  **un seul étage** : un ingrédient introuvable n'ouvre pas une nouvelle méthode, il est nommé.
+- Les ingrédients d'une méthode ou d'une clé deviennent de nouvelles cases de la commande (dossier, puis dehors).
+  **Révisé par l'utilisateur le 2026-12-22** : une ligne est approchée par une méthode, et **chacune de ses grandeurs,
+  quelle qu'elle soit et autant qu'il en manque, peut à son tour être modélisée** si elle est introuvable — on ne sait
+  pas d'avance ce qu'on trouvera. Arrêt (proposé) : une profondeur maximale au référentiel (départ : 2 étages sous la
+  ligne) et le plafond par société ; au-delà, la grandeur reçoit une estimation par classe de référence (catalogue
+  « estimée » de M8), marquée comme telle.
 - Le modèle propose (méthode, ingrédients, mots de recherche, motif tiré de ce qui manque) ; le code vérifie
   (dimensions, catalogue, clé à somme 1, même source) et calcule ; vous validez par l'aperçu de M7.
 - **Clé de répartition, ordre 0** : le nombre de patients (ou d'unités) de chaque ligne ; **raffinement débrayable** :
