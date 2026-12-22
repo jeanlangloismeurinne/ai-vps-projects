@@ -1,0 +1,245 @@
+# RVMD — classeur rang 2595 ; périmètre 29 hypothèses + 4 en passe légère (couverture 100.0 %) ; lu ici : 33
+
+## Chemise : 23 documents, 1,453,954 caractères (≈ 363,488 jetons)
+  D1 presentation_aux_investisseurs  — 38 lignes, 884 car. — https://www.revmed.com/publications/
+  D2 annonces_importantes 2026-12-07 — 36 lignes, 3,652 car. — https://www.sec.gov/Archives/edgar/data/1628171/000119312526489708/0001193125-26-489708.txt
+  D3 comptes_intermediaires 2026-11-04 — 2033 lignes, 505,588 car. — https://www.sec.gov/Archives/edgar/data/1628171/000119312526447253/rvmd-20260930.htm
+  D4 derniers_comptes_annuels 2026-02-25 — 2444 lignes, 601,172 car. — https://www.sec.gov/Archives/edgar/data/1628171/000119312526071563/rvmd-20251231.htm
+  D5 liste_des_programmes_ou_produits  — 42 lignes, 1,000 car. — https://www.revmed.com/pipeline/
+  D6 document_de_convocation 2026-04-27 — 960 lignes, 182,779 car. — https://www.sec.gov/Archives/edgar/data/1628171/000119312526182453/d111313ddef14a.htm
+  D7 presentation_aux_investisseurs  — 83 lignes, 3,632 car. — https://ir.revmed.com/events-and-presentations
+  D8 annonces_importantes 2026-11-04 — 39 lignes, 3,760 car. — https://www.sec.gov/Archives/edgar/data/1628171/000119312526447193/0001193125-26-447193.txt
+  D9 annonces_importantes 2026-11-04 — 136 lignes, 27,489 car. — https://www.sec.gov/Archives/edgar/data/1628171/000119312526447193/0001193125-26-447193.txt
+  D10 annonces_importantes 2026-10-13 — 44 lignes, 6,631 car. — https://www.sec.gov/Archives/edgar/data/1628171/000162817126000004/0001628171-26-000004.txt
+  D11 annonces_importantes 2026-09-01 — 44 lignes, 7,599 car. — https://www.sec.gov/Archives/edgar/data/1628171/000119312526377362/0001193125-26-377362.txt
+  D12 annonces_importantes 2026-08-26 — 36 lignes, 3,474 car. — https://www.sec.gov/Archives/edgar/data/1628171/000119312526366931/0001193125-26-366931.txt
+  D13 annonces_importantes 2026-08-05 — 39 lignes, 3,737 car. — https://www.sec.gov/Archives/edgar/data/1628171/000119312526335039/0001193125-26-335039.txt
+  D14 annonces_importantes 2026-08-05 — 114 lignes, 21,772 car. — https://www.sec.gov/Archives/edgar/data/1628171/000119312526335039/0001193125-26-335039.txt
+  D15 annonces_importantes 2026-06-22 — 55 lignes, 7,491 car. — https://www.sec.gov/Archives/edgar/data/1628171/000119312526276718/0001193125-26-276718.txt
+  D16 annonces_importantes 2026-05-06 — 39 lignes, 3,726 car. — https://www.sec.gov/Archives/edgar/data/1628171/000119312526208918/0001193125-26-208918.txt
+  D17 annonces_importantes 2026-05-06 — 119 lignes, 19,586 car. — https://www.sec.gov/Archives/edgar/data/1628171/000119312526208918/0001193125-26-208918.txt
+  D18 annonces_importantes 2026-04-17 — 59 lignes, 12,892 car. — https://www.sec.gov/Archives/edgar/data/1628171/000119312526161800/0001193125-26-161800.txt
+  D19 annonces_importantes 2026-04-16 — 52 lignes, 7,310 car. — https://www.sec.gov/Archives/edgar/data/1628171/000119312526159289/0001193125-26-159289.txt
+  D20 annonces_importantes 2026-04-13 — 37 lignes, 6,258 car. — https://www.sec.gov/Archives/edgar/data/1628171/000119312526152039/0001193125-26-152039.txt
+  D21 annonces_importantes 2026-02-25 — 39 lignes, 3,749 car. — https://www.sec.gov/Archives/edgar/data/1628171/000119312526071517/0001193125-26-071517.txt
+  D22 annonces_importantes 2026-02-25 — 133 lignes, 18,719 car. — https://www.sec.gov/Archives/edgar/data/1628171/000119312526071517/0001193125-26-071517.txt
+  D23 liste_des_programmes_ou_produits  — 42 lignes, 1,001 car. — https://www.revmed.com/pipeline/
+  OMIS https://www.sec.gov/Archives/edgar/data/1628171/000119312526335104/rvmd-20260630.htm — plafond de 1600000 caractères atteint par des documents prioritaires
+  OMIS https://www.sec.gov/Archives/edgar/data/1628171/000119312526208969/rvmd-20260331.htm — plafond de 1600000 caractères atteint par des documents prioritaires
+
+## Lectures prévues : 17
+  #societe × reperes : consensus_des_analystes, prevision_de_la_direction
+  daraxonrasib × pdac 2l : croissance_de_long_terme, croissance_du_marche, part_de_marche, taille_du_marche
+  #couts × recherche_developpement : croissance_de_long_terme, montant_annuel
+  #couts × frais_commerciaux_administratifs : croissance_de_long_terme, montant_annuel
+  #couts × remuneration_en_actions : croissance_de_long_terme, montant_annuel
+  #couts × besoin_en_fonds_de_roulement : croissance_de_long_terme, montant_annuel
+  #couts × investissements_corporels : croissance_de_long_terme, montant_annuel
+  #couts × amortissements : croissance_de_long_terme, montant_annuel
+  #couts × cout_des_ventes : croissance_de_long_terme, montant_annuel
+  #couts × impot : croissance_de_long_terme, montant_annuel
+  zoldonrasib × crc 1l : annee_de_lancement, annee_du_pic, fin_d_exclusivite, probabilite_de_succes, ventes_au_pic
+  #societe × actions : dilution_nette
+  ras on inhibitors × #plateformes : depense_de_developpement
+  daraxonrasib × nsclc 2l : ventes_au_pic
+  daraxonrasib × pdac 1l : ventes_au_pic
+  daraxonrasib × pdac adjuvant : ventes_au_pic
+  zoldonrasib × pdac 1l : ventes_au_pic
+
+## Suites sans le modèle (27)
+  - #societe × reperes · consensus_des_analystes : repere — repère : ce qu'un tiers publie se lit, il ne se reconstruit pas
+  - #societe × reperes · prevision_de_la_direction : repere — repère : ce qu'un tiers publie se lit, il ne se reconstruit pas
+  - daraxonrasib × pdac 2l · croissance_de_long_terme : comparables — s'ancre sur des cas comparables (étape 4)
+  - daraxonrasib × pdac 2l · croissance_du_marche : comparables — s'ancre sur des cas comparables (étape 4)
+  - daraxonrasib × pdac 2l · part_de_marche : historique — se tire des derniers mois publiés (étape 2)
+  - #couts × recherche_developpement · croissance_de_long_terme : comparables — s'ancre sur des cas comparables (étape 4)
+  - #couts × recherche_developpement · montant_annuel : historique — se tire des derniers mois publiés (étape 2)
+  - #couts × frais_commerciaux_administratifs · croissance_de_long_terme : comparables — s'ancre sur des cas comparables (étape 4)
+  - #couts × frais_commerciaux_administratifs · montant_annuel : historique — se tire des derniers mois publiés (étape 2)
+  - #couts × remuneration_en_actions · croissance_de_long_terme : comparables — s'ancre sur des cas comparables (étape 4)
+  - #couts × remuneration_en_actions · montant_annuel : historique — se tire des derniers mois publiés (étape 2)
+  - #couts × besoin_en_fonds_de_roulement · croissance_de_long_terme : comparables — s'ancre sur des cas comparables (étape 4)
+  - #couts × besoin_en_fonds_de_roulement · montant_annuel : historique — se tire des derniers mois publiés (étape 2)
+  - #couts × investissements_corporels · croissance_de_long_terme : comparables — s'ancre sur des cas comparables (étape 4)
+  - #couts × investissements_corporels · montant_annuel : historique — se tire des derniers mois publiés (étape 2)
+  - #couts × amortissements · croissance_de_long_terme : comparables — s'ancre sur des cas comparables (étape 4)
+  - #couts × amortissements · montant_annuel : historique — se tire des derniers mois publiés (étape 2)
+  - #couts × cout_des_ventes · croissance_de_long_terme : comparables — s'ancre sur des cas comparables (étape 4)
+  - #couts × cout_des_ventes · montant_annuel : historique — se tire des derniers mois publiés (étape 2)
+  - #couts × impot · croissance_de_long_terme : comparables — s'ancre sur des cas comparables (étape 4)
+  - #couts × impot · montant_annuel : historique — se tire des derniers mois publiés (étape 2)
+  - zoldonrasib × crc 1l · annee_de_lancement : comparables — s'ancre sur des cas comparables (étape 4)
+  - zoldonrasib × crc 1l · annee_du_pic : comparables — s'ancre sur des cas comparables (étape 4)
+  - zoldonrasib × crc 1l · fin_d_exclusivite : comparables — s'ancre sur des cas comparables (étape 4)
+  - zoldonrasib × crc 1l · probabilite_de_succes : comparables — s'ancre sur des cas comparables (étape 4)
+  - #societe × actions · dilution_nette : historique — se tire des derniers mois publiés (étape 2)
+  - ras on inhibitors × #plateformes · depense_de_developpement : historique — se tire des derniers mois publiés (étape 2)
+
+## Lignes à décomposer (6, plafond restant 0.3000 $)
+  daraxonrasib × pdac 2l : ['taille_du_marche']
+  zoldonrasib × crc 1l : ['ventes_au_pic']
+  daraxonrasib × nsclc 2l : ['ventes_au_pic']
+  daraxonrasib × pdac 1l : ['ventes_au_pic']
+  daraxonrasib × pdac adjuvant : ['ventes_au_pic']
+  zoldonrasib × pdac 1l : ['ventes_au_pic']
+  [lecture #1] 1455559 car. — 0.02412 $ (cumul 0.0241 $) — 14 s
+  [lecture #2] 1458933 car. — 0.00098 $ (cumul 0.0251 $) — 21 s
+  [lecture #3] 1455644 car. — 0.00096 $ (cumul 0.0261 $) — 10 s
+  [lecture #4] 1459386 car. — 0.00099 $ (cumul 0.0270 $) — 8 s
+  [lecture #5] 1455659 car. — 0.00098 $ (cumul 0.0280 $) — 22 s
+  [lecture #6] 1459338 car. — 0.00098 $ (cumul 0.0290 $) — 9 s
+  [lecture #7] 1455634 car. — 0.00098 $ (cumul 0.0300 $) — 11 s
+  [lecture #8] 1459328 car. — 0.00099 $ (cumul 0.0310 $) — 16 s
+  [lecture #9] 1455640 car. — 0.00095 $ (cumul 0.0319 $) — 11 s
+  [lecture #10] 1458758 car. — 0.00097 $ (cumul 0.0329 $) — 8 s
+  [lecture #11] 1455633 car. — 0.00096 $ (cumul 0.0339 $) — 21 s
+  [lecture #12] 1459026 car. — 0.00097 $ (cumul 0.0348 $) — 8 s
+
+## Modélisations gardées (5)
+- daraxonrasib × pdac 2l · taille_du_marche = Nouveaux cas de cancer du pancréas diagnostiqués par an aux États-Unis [unités/an] × Part des cas de cancer du pancréas diagnostiqués au stade métastatique [(0-1)] × Part des patients métastatiques recevant au moins une deuxième ligne de traitement systémique [(0-1)] × Durée moyenne de traitement en 2L+ PDAC [mois] × Prix catalogue mensuel (WAC) d'un traitement oral ciblé en oncologie pancréatique [$/unité/mois]
+    motif : La dépense annuelle adressable en 2L+ PDAC aux États-Unis se décompose en un volume de patients éligibles (incidence PDAC × part métastatique × part recevant une 2L) multiplié par la durée de traitement et par un prix de traitement mensuel ; incidence et répartition par stade se publient via les registres du cancer (SEER/NCI, ACS), la part traitée en 2L et la durée de traitement via des études de marché et publications réelles, le prix catalogue via le WAC publié.
+    · Nouveaux cas de cancer du pancréas diagnostiqués par an aux États-Unis — États-Unis, cancer du pancréas (tous stades), année de la période — registre ou autorité (registre ou autorité) — cherché par « SEER pancreas cancer new cases per year »
+    · Part des cas de cancer du pancréas diagnostiqués au stade métastatique — États-Unis, adénocarcinome pancréatique, stade métastatique au diagnostic — registre ou autorité (registre ou autorité) — cherché par « SEER pancreatic cancer distant stage percent »
+    · Part des patients métastatiques recevant au moins une deuxième ligne de traitement systémique — États-Unis, PDAC métastatique, patients traités en 2L et au-delà — étude de marché (étude de marché) — cherché par « metastatic pancreatic cancer second line treatment rate »
+    · Durée moyenne de traitement en 2L+ PDAC — États-Unis, PDAC métastatique précédemment traité, durée de traitement sous thérapie ciblée ou chimiothérapie — étude de marché (étude de marché) — cherché par « pancreatic cancer second line duration of therapy months »
+    · Prix catalogue mensuel (WAC) d'un traitement oral ciblé en oncologie pancréatique — États-Unis, prix catalogue d'un approvisionnement de 30 jours d'un traitement oral ciblé en PDAC — prix publié (prix publié) — cherché par « daraxonrasib wholesale acquisition cost 30-day supply »
+    SIGNAUX DU CODE : aucune recherche nommée
+- daraxonrasib × nsclc 2l · ventes_au_pic = Nouveaux cas annuels de cancer du poumon non à petites cellules aux États-Unis [unités/an] × Part des NSCLC porteurs d'une mutation RAS (G12, G13, Q61) [(0-1)] × Part des patients RAS-mutant NSCLC traités en 2L+ (éligibles après immunothérapie et chimiothérapie) [(0-1)] × Durée moyenne de traitement au pic [mois] × Prix net mensuel encaissé par le fabricant (après remises et rétrocessions) [$/unité/mois]
+    motif : Les ventes au pic d'un médicament en 2L+ NSCLC RAS-mutant se décomposent en population de patients éligibles (incidence NSCLC × part RAS-mutant × part traitée en 2L+) × part captée par la classe × durée de traitement × prix net encaissé. Chaque facteur se publie hors de la société : incidence par les registres et statistiques publiques, parts mutationnelles et de traitement par la littérature épidémiologique et les études de marché, prix par les prix publiés et les remises publiées par les autorités.
+    · Nouveaux cas annuels de cancer du poumon non à petites cellules aux États-Unis — États-Unis, tous stades, adultes, année de référence du pic — statistique publique (statistique publique) — cherché par « US NSCLC new cases per year »
+    · Part des NSCLC porteurs d'une mutation RAS (G12, G13, Q61) — NSCLC États-Unis, tous stades, tests moléculaires — étude de marché (étude de marché) — cherché par « KRAS mutation prevalence NSCLC »
+    · Part des patients RAS-mutant NSCLC traités en 2L+ (éligibles après immunothérapie et chimiothérapie) — NSCLC métastatique RAS-mutant États-Unis, lignes de traitement après 1L — étude de marché (étude de marché) — cherché par « second line treatment rate metastatic NSCLC »
+    · Durée moyenne de traitement au pic — NSCLC métastatique 2L+ sous inhibiteur ciblé oral, États-Unis — étude de marché (étude de marché) — cherché par « median duration therapy second line NSCLC »
+    · Prix net mensuel encaissé par le fabricant (après remises et rétrocessions) — Médicament anticancéreux oral, 2L NSCLC, États-Unis, prix net au pic — prix publié (prix publié) — cherché par « oral oncology drug net price month US »
+    SIGNAUX DU CODE : aucune recherche nommée
+- daraxonrasib × pdac 1l · ventes_au_pic = Nouveaux cas de cancer du pancréas diagnostiqués par an aux États-Unis [unités/an] × Part des cas de cancer du pancréas diagnostiqués au stade métastatique [(0-1)] × Part de marché de la classe RAS(ON) multi-sélective en 1L PDAC métastatique [(0-1)] × Durée moyenne de traitement en 1L PDAC métastatique [mois] × Prix net mensuel encaissé par le vendeur pour un inhibiteur RAS oral en oncologie [$/unité/mois]
+    motif : Les ventes au pic d'un médicament en 1L PDAC se décomposent en population de patients éligibles (incidence PDAC métastatique 1L aux États-Unis, publiée par les registres du cancer), part traitée par la classe thérapeutique, part de marché de la ligne, durée de traitement et prix net encaissé par le vendeur ; chaque facteur est publié par un tiers (registre, étude de marché, prix publié), aucun ne mesure la société étudiée.
+    · Nouveaux cas de cancer du pancréas diagnostiqués par an aux États-Unis — États-Unis, adénocarcinome pancréatique, tous stades, année de référence — registre ou autorité (registre ou autorité) — cherché par « pancreatic cancer incidence United States SEER new cases »
+    · Part des cas de cancer du pancréas diagnostiqués au stade métastatique — États-Unis, adénocarcinome pancréatique, stade IV au diagnostic — registre ou autorité (registre ou autorité) — cherché par « pancreatic cancer stage distribution metastatic SEER »
+    · Part de marché de la classe RAS(ON) multi-sélective en 1L PDAC métastatique — États-Unis, PDAC métastatique première ligne, part des prescriptions captée par la classe — étude de marché (étude de marché) — cherché par « RAS inhibitor first-line pancreatic cancer market share »
+    · Durée moyenne de traitement en 1L PDAC métastatique — États-Unis, PDAC métastatique première ligne, durée de traitement jusqu'à progression ou arrêt — société comparable ou concurrente (société comparable ou concurrente) — cherché par « pancreatic cancer first-line median duration of therapy »
+    · Prix net mensuel encaissé par le vendeur pour un inhibiteur RAS oral en oncologie — États-Unis, médicament anticancéreux oral, prix net après remises et rétrocessions — prix publié (prix publié) — cherché par « oral oncology drug net monthly price United States »
+    SIGNAUX DU CODE : aucune recherche nommée
+- daraxonrasib × pdac adjuvant · ventes_au_pic = Nouveaux cas annuels de cancer du pancréas diagnostiqués aux États-Unis [unités/an] × Part des cancers du pancréas réséqués (éligibles à un traitement adjuvant après chirurgie) [(0-1)] × Taux de pénétration au pic du marché adjuvant (part des patients éligibles traités par la classe) [(0-1)] × Durée moyenne de traitement adjuvant [mois] × Prix net mensuel par patient (après remises et ristournes) [$/unité/mois]
+    motif : Les ventes au pic d'un médicament en adjuvant se décomposent en population annuelle de patients éligibles (incidence de la maladie et part opérable/éligible au traitement adjuvant, publiées par les registres du cancer et les sociétés savantes) × taux de pénétration et de traitement (part de marché captée, publiée par des études de marché ou des comparables) × durée de traitement × prix net par unité (prix public et remises publiées). Aucune de ces grandeurs n'est propre à la société : l'incidence, la part opérable, la pénétration et le prix de référence se publient indépendamment.
+    · Nouveaux cas annuels de cancer du pancréas diagnostiqués aux États-Unis — États-Unis, cancer du pancréas (tous stades), année de référence — registre ou autorité (registre ou autorité) — cherché par « pancreatic cancer incidence United States annual new cases »
+    · Part des cancers du pancréas réséqués (éligibles à un traitement adjuvant après chirurgie) — États-Unis, adénocarcinome pancréatique, patients opérés puis traités en adjuvant — statistique publique (statistique publique) — cherché par « pancreatic cancer resection rate adjuvant eligible proportion »
+    · Taux de pénétration au pic du marché adjuvant (part des patients éligibles traités par la classe) — États-Unis, PDAC adjuvant, classe des inhibiteurs RAS(ON), année du pic — étude de marché (étude de marché) — cherché par « adjuvant pancreatic cancer RAS inhibitor peak market share »
+    · Durée moyenne de traitement adjuvant — États-Unis, PDAC adjuvant, schéma posologique approuvé/étudié — registre ou autorité (registre ou autorité) — cherché par « adjuvant pancreatic cancer treatment duration months regimen »
+    · Prix net mensuel par patient (après remises et ristournes) — États-Unis, médicament oral oncologique en adjuvant, prix de référence publié — prix publié (prix publié) — cherché par « oral oncology drug monthly net price WAC gross-to-net »
+    SIGNAUX DU CODE : aucune recherche nommée
+- zoldonrasib × pdac 1l · ventes_au_pic = Nouveaux cas de PDAC par an dans la zone visée [unités/an] × Part des PDAC porteurs d'une mutation RAS G12D [(0-1)] × Part de marché attendue de la classe RAS(ON) G12D dans ce segment [(0-1)] × Durée moyenne de traitement au pic [mois] × Prix net mensuel encaissé par le vendeur (après remises et intermédiaires) [$/unité/mois]
+    motif : Les ventes au pic d'une ligne se décomposent en population de patients éligibles au périmètre (PDAC 1L, mutation RAS G12D, zone visée) × part de cette population effectivement traitée par la classe × part de la molécule dans la classe × durée de traitement × prix net encaissé par le vendeur. Chaque facteur se publie hors de la société : incidence et typage moléculaire par registres, taille et pénétration de marché par cabinets, durée et prix par publications de tiers et listes publiques.
+    · Nouveaux cas de PDAC par an dans la zone visée — PDAC incident, 1L métastatique, zone géographique de la ligne — registre ou autorité (registre ou autorité) — cherché par « pancreatic cancer incidence annual new cases »
+    · Part des PDAC porteurs d'une mutation RAS G12D — PDAC, typage moléculaire RAS G12D — statistique publique (statistique publique) — cherché par « KRAS G12D prevalence pancreatic cancer »
+    · Part de marché attendue de la classe RAS(ON) G12D dans ce segment — PDAC 1L RAS G12D, classe d'inhibiteurs ciblés — étude de marché (étude de marché) — cherché par « KRAS G12D inhibitor market share forecast »
+    · Durée moyenne de traitement au pic — PDAC 1L, traitement continu jusqu'à progression — société comparable ou concurrente (société comparable ou concurrente) — cherché par « pancreatic cancer targeted therapy treatment duration »
+    · Prix net mensuel encaissé par le vendeur (après remises et intermédiaires) — PDAC 1L, prix de vente net au laboratoire dans la zone visée — prix publié (prix publié) — cherché par « oncology drug net price month rebates »
+    SIGNAUX DU CODE : aucune recherche nommée
+
+## Sans voie (0)
+
+## Refus (1)
+  - (renvoi) zoldonrasib × CRC · 1L [KRAS G12D] · ventes_au_pic : modélisation refusée — « zoldonrasib × CRC · 1L [KRAS G12D] · ventes au pic » : les unités ne se composent pas — {'unite': 1, 'an': -2, '$': 1, 'client': -1} ≠ {'$': 1, 'an': -1}
+
+## Bilan de la proposition : 5 modélisations gardées, 27 suites sans le modèle, 1 refus, 0 sans voie ; 6 appels, 0.0348 $
+
+# Second passage de la proposition (mêmes fiches)
+
+## Suites sans le modèle (27)
+  - #societe × reperes · consensus_des_analystes : repere — repère : ce qu'un tiers publie se lit, il ne se reconstruit pas
+  - #societe × reperes · prevision_de_la_direction : repere — repère : ce qu'un tiers publie se lit, il ne se reconstruit pas
+  - daraxonrasib × pdac 2l · croissance_de_long_terme : comparables — s'ancre sur des cas comparables (étape 4)
+  - daraxonrasib × pdac 2l · croissance_du_marche : comparables — s'ancre sur des cas comparables (étape 4)
+  - daraxonrasib × pdac 2l · part_de_marche : historique — se tire des derniers mois publiés (étape 2)
+  - #couts × recherche_developpement · croissance_de_long_terme : comparables — s'ancre sur des cas comparables (étape 4)
+  - #couts × recherche_developpement · montant_annuel : historique — se tire des derniers mois publiés (étape 2)
+  - #couts × frais_commerciaux_administratifs · croissance_de_long_terme : comparables — s'ancre sur des cas comparables (étape 4)
+  - #couts × frais_commerciaux_administratifs · montant_annuel : historique — se tire des derniers mois publiés (étape 2)
+  - #couts × remuneration_en_actions · croissance_de_long_terme : comparables — s'ancre sur des cas comparables (étape 4)
+  - #couts × remuneration_en_actions · montant_annuel : historique — se tire des derniers mois publiés (étape 2)
+  - #couts × besoin_en_fonds_de_roulement · croissance_de_long_terme : comparables — s'ancre sur des cas comparables (étape 4)
+  - #couts × besoin_en_fonds_de_roulement · montant_annuel : historique — se tire des derniers mois publiés (étape 2)
+  - #couts × investissements_corporels · croissance_de_long_terme : comparables — s'ancre sur des cas comparables (étape 4)
+  - #couts × investissements_corporels · montant_annuel : historique — se tire des derniers mois publiés (étape 2)
+  - #couts × amortissements · croissance_de_long_terme : comparables — s'ancre sur des cas comparables (étape 4)
+  - #couts × amortissements · montant_annuel : historique — se tire des derniers mois publiés (étape 2)
+  - #couts × cout_des_ventes · croissance_de_long_terme : comparables — s'ancre sur des cas comparables (étape 4)
+  - #couts × cout_des_ventes · montant_annuel : historique — se tire des derniers mois publiés (étape 2)
+  - #couts × impot · croissance_de_long_terme : comparables — s'ancre sur des cas comparables (étape 4)
+  - #couts × impot · montant_annuel : historique — se tire des derniers mois publiés (étape 2)
+  - zoldonrasib × crc 1l · annee_de_lancement : comparables — s'ancre sur des cas comparables (étape 4)
+  - zoldonrasib × crc 1l · annee_du_pic : comparables — s'ancre sur des cas comparables (étape 4)
+  - zoldonrasib × crc 1l · fin_d_exclusivite : comparables — s'ancre sur des cas comparables (étape 4)
+  - zoldonrasib × crc 1l · probabilite_de_succes : comparables — s'ancre sur des cas comparables (étape 4)
+  - #societe × actions · dilution_nette : historique — se tire des derniers mois publiés (étape 2)
+  - ras on inhibitors × #plateformes · depense_de_developpement : historique — se tire des derniers mois publiés (étape 2)
+
+## Lignes à décomposer (6, plafond restant 0.2652 $)
+  daraxonrasib × pdac 2l : ['taille_du_marche']
+  zoldonrasib × crc 1l : ['ventes_au_pic']
+  daraxonrasib × nsclc 2l : ['ventes_au_pic']
+  daraxonrasib × pdac 1l : ['ventes_au_pic']
+  daraxonrasib × pdac adjuvant : ['ventes_au_pic']
+  zoldonrasib × pdac 1l : ['ventes_au_pic']
+  [lecture #13] 1455559 car. — 0.00089 $ (cumul 0.0357 $) — 10 s
+  [lecture #14] 1458792 car. — 0.00097 $ (cumul 0.0367 $) — 17 s
+  [lecture #15] 1455644 car. — 0.00088 $ (cumul 0.0376 $) — 8 s
+  [lecture #16] 1458618 car. — 0.00096 $ (cumul 0.0385 $) — 7 s
+  [lecture #17] 1455659 car. — 0.00092 $ (cumul 0.0394 $) — 19 s
+  [lecture #18] 1459408 car. — 0.00098 $ (cumul 0.0404 $) — 7 s
+  [lecture #19] 1455634 car. — 0.00093 $ (cumul 0.0414 $) — 12 s
+  [lecture #20] 1459335 car. — 0.00098 $ (cumul 0.0423 $) — 23 s
+  [lecture #21] 1455640 car. — 0.00086 $ (cumul 0.0432 $) — 11 s
+  [lecture #22] 1457978 car. — 0.00090 $ (cumul 0.0441 $) — 9 s
+  [lecture #23] 1455633 car. — 0.00096 $ (cumul 0.0451 $) — 27 s
+  [lecture #24] 1460098 car. — 0.00100 $ (cumul 0.0461 $) — 9 s
+
+## Modélisations gardées (2)
+- daraxonrasib × pdac 1l · ventes_au_pic = Nouveaux cas annuels de cancer du pancréas aux États-Unis [unités/an] × Part des cas de cancer du pancréas diagnostiqués au stade métastatique [(0-1)] × Part de marché attendue de la molécule en première ligne métastatique [(0-1)] × Durée moyenne de traitement par patient [mois] × Prix net mensuel encaissé par le vendeur après remises [$/unité/mois]
+    motif : Les ventes au pic d'une ligne se décomposent en population de patients éligibles (épidémiologie publiée par les registres du cancer), part traitée en première ligne, part de marché attendue de la molécule (études de marché), durée de traitement et prix net mensuel encaissé par le vendeur (prix publié, remises publiques). Aucune de ces grandeurs n'est une hypothèse de la ligne ni une mesure de la société étudiée.
+    · Nouveaux cas annuels de cancer du pancréas aux États-Unis — États-Unis, cancer du pancréas, incidence annuelle — registre ou autorité (registre ou autorité) — cherché par « pancreatic cancer incidence United States annual new cases »
+    · Part des cas de cancer du pancréas diagnostiqués au stade métastatique — États-Unis, cancer du pancréas, répartition par stade au diagnostic — registre ou autorité (registre ou autorité) — cherché par « pancreatic cancer stage distribution metastatic at diagnosis »
+    · Part de marché attendue de la molécule en première ligne métastatique — États-Unis, PDAC métastatique 1L, part de prescriptions attendue au pic — étude de marché (étude de marché) — cherché par « daraxonrasib pancreatic cancer peak market share forecast »
+    · Durée moyenne de traitement par patient — PDAC métastatique 1L, durée de traitement sous inhibiteur RAS(ON) — société comparable ou concurrente (société comparable ou concurrente) — cherché par « daraxonrasib duration of therapy pancreatic cancer months »
+    · Prix net mensuel encaissé par le vendeur après remises — États-Unis, prix de vente net mensuel du daraxonrasib — prix publié (prix publié) — cherché par « daraxonrasib monthly net price after rebates »
+    SIGNAUX DU CODE : aucune recherche nommée
+- zoldonrasib × pdac 1l · ventes_au_pic = nouveaux cas de cancer du pancréas diagnostiqués par an aux États-Unis [unités/an] × part des cas de cancer du pancréas diagnostiqués au stade métastatique [(0-1)] × part des patients métastatiques traités en première ligne par un inhibiteur RAS(ON) [(0-1)] × durée moyenne de traitement en première ligne [mois] × prix net mensuel encaissé par le vendeur après remises et rétrocessions [$/unité/mois]
+    motif : Les ventes au pic d'une ligne se décomposent en population de patients éligibles (épidémiologie publiée par les registres du cancer) × part traitée en première ligne × part de la classe RAS(ON) × durée de traitement × prix net encaissé ; chaque facteur se publie hors de la société (incidence, distribution par stade, taux de traitement, prix de référence).
+    · nouveaux cas de cancer du pancréas diagnostiqués par an aux États-Unis — États-Unis, adénocarcinome pancréatique, tous stades, année du pic — registre ou autorité (registre ou autorité) — cherché par « pancreatic cancer incidence United States annual new cases »
+    · part des cas de cancer du pancréas diagnostiqués au stade métastatique — États-Unis, adénocarcinome pancréatique, année du pic — registre ou autorité (registre ou autorité) — cherché par « pancreatic cancer stage distribution metastatic percentage »
+    · part des patients métastatiques traités en première ligne par un inhibiteur RAS(ON) — États-Unis, adénocarcinome pancréatique métastatique, première ligne, année du pic — étude de marché (étude de marché) — cherché par « RAS inhibitor first line pancreatic cancer market share »
+    · durée moyenne de traitement en première ligne — États-Unis, adénocarcinome pancréatique métastatique, première ligne, année du pic — société comparable ou concurrente (société comparable ou concurrente) — cherché par « median duration first line metastatic pancreatic cancer therapy »
+    · prix net mensuel encaissé par le vendeur après remises et rétrocessions — États-Unis, médicament anticancéreux oral, première ligne du cancer du pancréas métastatique, année du pic — prix publié (prix publié) — cherché par « net monthly price oral oncology drug United States »
+    SIGNAUX DU CODE : aucune recherche nommée
+
+## Sans voie (0)
+
+## Refus (4)
+  - (renvoi) daraxonrasib × PDAC · 2L+ · taille_du_marche : modélisation refusée — « daraxonrasib × PDAC · 2L+ · taille du marché » : les unités ne se composent pas — {'unite': 1, 'an': -2, '$': 1, 'client': -1} ≠ {'$': 1, 'an': -1}
+  - (renvoi) zoldonrasib × CRC · 1L [KRAS G12D] · ventes_au_pic : modélisation refusée — « zoldonrasib × CRC · 1L [KRAS G12D] · ventes au pic » : les unités ne se composent pas — {'unite': 1, 'an': -2, '$': 1, 'client': -1} ≠ {'$': 1, 'an': -1}
+  - (renvoi) daraxonrasib × NSCLC · 2L+ [RAS G12 / RAS mutant] · ventes_au_pic : modélisation refusée — « daraxonrasib × NSCLC · 2L+ [RAS G12 / RAS mutant] · ventes au pic » : les unités ne se composent pas — {'an': -2, '$': 1} ≠ {'$': 1, 'an': -1}
+  - (renvoi) daraxonrasib × PDAC · adjuvant · ventes_au_pic : modélisation refusée — « daraxonrasib × PDAC · adjuvant · ventes au pic » : les unités ne se composent pas — {'unite': 1, 'an': -2, '$': 1, 'client': -1} ≠ {'$': 1, 'an': -1}
+
+## Bilan de la proposition : 2 modélisations gardées, 27 suites sans le modèle, 4 refus, 0 sans voie ; 6 appels, 0.0112 $
+
+## Concordance des deux passages (5 hypothèses)
+  - daraxonrasib × pdac 2l · taille_du_marche : gardée une seule fois
+      1 : Nouveaux cas de cancer du pancréas diagnostiqués par an aux États-Unis × Part des cas de cancer du pancréas diagnostiqués au stade métastatique × Part des patients métastatiques recevant au moins une deuxième ligne de traitement systémique × Durée moyenne de traitement en 2L+ PDAC × Prix catalogue mensuel (WAC) d'un traitement oral ciblé en oncologie pancréatique  [$/unité/mois, (0-1), (0-1), mois, unités/an]
+      2 : —  []
+  - daraxonrasib × nsclc 2l · ventes_au_pic : gardée une seule fois
+      1 : Nouveaux cas annuels de cancer du poumon non à petites cellules aux États-Unis × Part des NSCLC porteurs d'une mutation RAS (G12, G13, Q61) × Part des patients RAS-mutant NSCLC traités en 2L+ (éligibles après immunothérapie et chimiothérapie) × Durée moyenne de traitement au pic × Prix net mensuel encaissé par le fabricant (après remises et rétrocessions)  [$/unité/mois, (0-1), (0-1), mois, unités/an]
+      2 : —  []
+  - daraxonrasib × pdac 1l · ventes_au_pic : même forme
+      1 : Nouveaux cas de cancer du pancréas diagnostiqués par an aux États-Unis × Part des cas de cancer du pancréas diagnostiqués au stade métastatique × Part de marché de la classe RAS(ON) multi-sélective en 1L PDAC métastatique × Durée moyenne de traitement en 1L PDAC métastatique × Prix net mensuel encaissé par le vendeur pour un inhibiteur RAS oral en oncologie  [$/unité/mois, (0-1), (0-1), mois, unités/an]
+      2 : Nouveaux cas annuels de cancer du pancréas aux États-Unis × Part des cas de cancer du pancréas diagnostiqués au stade métastatique × Part de marché attendue de la molécule en première ligne métastatique × Durée moyenne de traitement par patient × Prix net mensuel encaissé par le vendeur après remises  [$/unité/mois, (0-1), (0-1), mois, unités/an]
+  - daraxonrasib × pdac adjuvant · ventes_au_pic : gardée une seule fois
+      1 : Nouveaux cas annuels de cancer du pancréas diagnostiqués aux États-Unis × Part des cancers du pancréas réséqués (éligibles à un traitement adjuvant après chirurgie) × Taux de pénétration au pic du marché adjuvant (part des patients éligibles traités par la classe) × Durée moyenne de traitement adjuvant × Prix net mensuel par patient (après remises et ristournes)  [$/unité/mois, (0-1), (0-1), mois, unités/an]
+      2 : —  []
+  - zoldonrasib × pdac 1l · ventes_au_pic : même forme
+      1 : Nouveaux cas de PDAC par an dans la zone visée × Part des PDAC porteurs d'une mutation RAS G12D × Part de marché attendue de la classe RAS(ON) G12D dans ce segment × Durée moyenne de traitement au pic × Prix net mensuel encaissé par le vendeur (après remises et intermédiaires)  [$/unité/mois, (0-1), (0-1), mois, unités/an]
+      2 : nouveaux cas de cancer du pancréas diagnostiqués par an aux États-Unis × part des cas de cancer du pancréas diagnostiqués au stade métastatique × part des patients métastatiques traités en première ligne par un inhibiteur RAS(ON) × durée moyenne de traitement en première ligne × prix net mensuel encaissé par le vendeur après remises et rétrocessions  [$/unité/mois, (0-1), (0-1), mois, unités/an]
+
+## Bilan de la concordance : {'gardée une seule fois': 3, 'même forme': 2} ; même forme 2/5 hypothèses gardées au moins une fois
+
+(transaction annulée : rien n'est rangé)

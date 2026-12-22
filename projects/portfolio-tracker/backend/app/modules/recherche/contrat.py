@@ -20,7 +20,7 @@ from typing import Any, Mapping, Sequence
 from app.modules.classeur import contrat as m7
 from app.modules.recueil import contrat as m2
 
-VERSION_CONTRAT = "1.6.0"   # 1.6.0 (lot 4b-2) : étape 0, la suite d'un introuvable par la carte de publiabilité, rechange retirée de la proposition ; 1.2.0 : pente des coûts, calendrier propre, écart d'un chiffre seul ; 1.3.0 (lot 3) : le dehors ;
+VERSION_CONTRAT = "1.7.0"   # 1.7.0 (lot 4b-3) : étape 3 en champs fixes (périmètre, publieur et son genre), circularité et plafond d'ingrédients par le code, concordance de deux passages ; 1.6.0 (lot 4b-2) : étape 0, la suite d'un introuvable par la carte de publiabilité, rechange retirée de la proposition ; 1.2.0 : pente des coûts, calendrier propre, écart d'un chiffre seul ; 1.3.0 (lot 3) : le dehors ;
 #                             1.4.0 (lot 4) : modélisation, classe de référence, clé de répartition, consensus reconstitué, rechange ;
 #                             1.5.0 (lot 4b-1) : la proposition par le modèle (méthode de rechange, ingrédients à chercher)
 NOM_DU_MODULE = "recherche"
@@ -382,7 +382,10 @@ class Ingredient:
     recherches: tuple[RechercheFaite, ...] = ()
     modelisation: "Modelisation | None" = None
     motif: str = ""
-    definition: str = ""     # lot 4b : ce que la grandeur couvre (périmètre, zone, période), dit par la proposition
+    perimetre: str = ""      # lot 4b-3 : ce que la grandeur couvre (zone, clientèle, produit, période), dit par la proposition
+    publieur: str = ""       # lot 4b-3 : qui la publie probablement, nommé (non vérifié avant la recherche)
+    genre_du_publieur: str = ""   # lot 4b-3 : genre du publieur, liste fermée `approche.publieurs`
+    correspond_a: str = ""   # lot 4b-3 : la variable du classeur que la grandeur mesure (liste fermée de M7) ou « aucune »
     au_dehors: str = ""      # lot 4b : les mots d'une recherche qui trouverait sa publication (non vérifiés)
 
     def valeur(self, colonne: str) -> Valeur | None:
@@ -574,6 +577,32 @@ class Approche:
     depense_usd: float
     version_referentiel: str
     version_contrat: str = VERSION_CONTRAT
+
+
+MEME_FORME, AUTRE_FORME, UNE_FOIS, SANS_VOIE_DEUX_FOIS = (
+    "même forme", "autre forme", "gardée une seule fois", "sans voie deux fois")
+ISSUES_DE_CONCORDANCE = (MEME_FORME, AUTRE_FORME, UNE_FOIS, SANS_VOIE_DEUX_FOIS)
+
+
+@dataclass(frozen=True)
+class Concordance:
+    """Lot 4b-3 : une hypothèse proposée à deux passages. La FORME d'une décomposition = ses unités, triées (ce que
+    le code vérifie ; les noms, libres, sont montrés pour la lecture, jamais comparés). `issue` parmi
+    `ISSUES_DE_CONCORDANCE` ; une hypothèse refusée aux deux passages n'y figure pas (ses refus sont nommés dans
+    chaque `Approche`)."""
+    ligne: tuple[str, str]
+    variable: str
+    issue: str
+    forme_1: tuple[str, ...]
+    forme_2: tuple[str, ...]
+    noms_1: tuple[str, ...]
+    noms_2: tuple[str, ...]
+
+
+def concordance(premier: "Approche", second: "Approche") -> tuple[Concordance, ...]:
+    """Lot 4b-3 (gratuit) : deux passages de la proposition comparés hypothèse par hypothèse."""
+    from app.modules.recherche import approche
+    return approche.concordance(premier, second)
 
 
 def suites(classeur: m7.Classeur, fiches: Sequence[Fiche], *,

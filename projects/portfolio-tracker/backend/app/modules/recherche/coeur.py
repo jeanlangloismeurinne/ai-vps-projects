@@ -103,6 +103,8 @@ def valider(r: Mapping[str, Any]) -> None:
     mo = r["modelisation"]
     exige(int(mo["profondeur_max"]) >= 1, "modelisation.profondeur_max < 1")
     exige(int(mo["ingredients_min"]) >= 1, "modelisation.ingredients_min < 1")
+    exige(int(mo.get("ingredients_max", 0)) >= int(mo["ingredients_min"]),
+          "modelisation.ingredients_max absent ou inférieur à ingredients_min")
     exige(len(mo.get("unites") or {}) > 0, "modelisation.unites vide")
     for u, x in mo["unites"].items():
         exige(isinstance(x.get("dimension"), Mapping) and all(isinstance(e, int) for e in x["dimension"].values())
@@ -139,6 +141,11 @@ def valider(r: Mapping[str, Any]) -> None:
     exige(int(ap.get("max_jetons", 0)) > 0 and 0 <= float(ap.get("temperature", -1)) <= 2,
           "approche : max_jetons > 0, température dans [0, 2]")
     exige(isinstance(ap.get("renvoi"), bool), "approche.renvoi : vrai ou faux")
+    # Lot 4b-3 : le genre du publieur (liste fermée ; vrai = circulaire).
+    pu = ap.get("publieurs")
+    exige(isinstance(pu, Mapping) and len(pu) > 0 and all(isinstance(v, bool) for v in pu.values())
+          and any(not v for v in pu.values()),
+          "approche.publieurs : genres → vrai (circulaire) ou faux, au moins un genre admis")
 
 
 def _charge() -> dict[str, Any]:

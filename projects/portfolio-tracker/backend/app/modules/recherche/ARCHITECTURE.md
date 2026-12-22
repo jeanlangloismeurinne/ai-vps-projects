@@ -156,6 +156,36 @@ manque ; seule une grandeur qu'on peut reconstruire part en décomposition. La m
 - **Mesure gratuite** : `tools/mesurer_recherche.sh suites TICKER` (toute hypothèse du périmètre tenue pour
   introuvable ; trajectoire et historique transmis par ligne ; suite de chaque hypothèse).
 
+## Lot 4b-3 : l'étape 3 réécrite (`approche.py`, contrat 1.7.0, référentiel 1.7.0 ; 2026-12-22)
+
+*Ce que ferait un vrai fonds* : une case à reconstruire se décompose en grandeurs qu'un AUTRE publie sous sa
+responsabilité, en partant large (une population, une dépense mesurée) puis en filtrant jusqu'au périmètre de la
+ligne ; on note pour chacune qui la publie. Le modélisateur refuse ce qui tourne en rond. Guide : M8 § « Arbitrages
+… (après le lot 4b-1) », étape 3.
+
+- **Champs fixes** : chaque grandeur proposée porte `nom`, `unite` (liste fermée), `perimetre`, `publieur`,
+  `genre_du_publieur` (liste fermée `approche.publieurs`), `correspond_a` (la variable du classeur qu'elle mesure,
+  liste fermée de M7, ou « aucune »), `au_dehors` ; un champ vide : refusée, nommée. `Ingredient.definition`
+  devient `perimetre` (+ `publieur`, `genre_du_publieur`, `correspond_a`) : rien n'était rangé.
+- **Lignes directrices génériques** dans la consigne, sans exemple sectoriel : partir large puis filtrer ; même
+  périmètre ; publieur nommé ; flux annuel × prix annuel exige une durée ; valeur encaissée nette ; se classer dans
+  le vocabulaire du classeur (la part que prend la ligne = `part_de_marche`, la part qui adopte l'offre =
+  `taux_de_penetration`) ; pas de circularité ; nombre de grandeurs. Le code n'en vérifie que le structurel.
+- **Circularité (code, par la forme)** : une grandeur classée par `correspond_a` sur une hypothèse commandée pour la
+  ligne (ou sur la grandeur visée), ou dont le nom est le libellé d'une telle hypothèse
+  (`_hypotheses_de_la_ligne`, aussi transmis dans la question) ; un genre de publieur marqué circulaire au
+  référentiel (« société étudiée »). Une pénétration pour des ventes au pic reste admise (ce n'est pas une
+  hypothèse de la ligne ; elle s'ancrera sur des comparables). Écarté à la mesure : un booléen
+  « propre à la société » déclaré par le modèle (0 refus sur trois parts de la ligne déguisées — un modèle ne
+  s'accuse pas ; se classer dans une liste fermée, si). Le code boursier n'est pas cherché dans les noms (« A »,
+  « ON » feraient de faux refus).
+- **Plafond** : `modelisation.ingredients_max` (5) dans `_evaluer`, donc rejoué par `verifier` ; une part chiffrée
+  (unité sans dimension) hors de [0, 1] est signalée (sert au lot 4b-4).
+- **Stabilité** : `concordance(premier, second)` (contrat, pur) compare deux passages hypothèse par hypothèse ; la
+  forme = les unités triées (ce que le code vérifie), les noms libres seulement montrés. Mesure, pas garde.
+- **Mesure** : `tools/mesurer_recherche.sh approcher TICKER --sans-lecture [--deux] [--a-sec]` — toute hypothèse du
+  périmètre tenue pour introuvable, sans lecture du dossier ; `--a-sec` imprime la question, 0 $.
+
 ## Invariant → assert garant
 
 Contrôle : `checks/check_recherche.py` (hors ligne). Preuve qu'il rougit : `checks/negatif_recherche.sh`.
@@ -175,6 +205,7 @@ Contrôle : `checks/check_recherche.py` (hors ligne). Preuve qu'il rougit : `che
 | L12 | Lot 4a : modélisation (unités composées, facteurs, profondeur bornée, manques, classe de référence à la profondeur maximale, variable sans dimension, rejouée par `verifier`), classe de référence, clé de répartition (somme, raffinement complet et d'une source, repère), consensus reconstitué, rechange par M7 | `[L12] …` |
 | L13 | Lot 4b-1 (carte coupée) : lignes à approcher (introuvables qui ont une dimension ; sans dimension : suite « comparables »), unité visée de la liste fermée, une proposition par ligne chemise en tête, historique publié dans la question (le plus récent d'abord, détenteur unique), modélisation gardée introuvable à ingrédients « à chercher », refus nommés (unités, grandeur visée, mots refusés par la collecte, hypothèse inventée, méthode de rechange proposée), repère jamais reconstruit, sans voie, échec compté, plafond | `[L13] …` |
 | L14 | Lot 4b-2 : la carte de publiabilité — seules les grandeurs à décomposer partent chez le modèle ; historique, comparables, repère, hors recherche lus au référentiel ; absente = décomposer ; sans dimension = comparables nommé ; suites rendues avec la proposition ; consigne sans rechange ; dépense des clients au dehors ; carte invalide refusée | `[L14] …`, `[L1] refusé : publiabilite…` |
+| L15 | Lot 4b-3 : champs fixes remplis (périmètre, publieur, genre, correspondance), genre et correspondance dans leurs listes fermées, circularité (classée sur une hypothèse de la ligne, libellé d'une hypothèse, genre circulaire ; pénétration admise pour des ventes au pic), flux × prix annuel sans durée refusé par les unités, plafond de 5 rejoué par `verifier`, part chiffrée dans [0, 1], question (hypothèses de la ligne, genres admis, bornes), consigne générique sans exemple, concordance de deux passages | `[L15] …`, `[L1] refusé : ingredients_max…`, `[L1] refusé : approche.publieurs…` |
 | L9 | Lot 2 : chemise (ordre, entiers, omis nommés, même début), une lecture par ligne, chaque chiffre vérifié (période, échelle, écrit, mot pour mot), fourchettes, refus nommés, échec compté, plafond | `[L9] …` |
 
 ## Limites (ce que la garde ne voit pas)

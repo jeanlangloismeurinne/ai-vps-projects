@@ -37,6 +37,20 @@ def _somme(dims: Sequence[Mapping[str, int]]) -> dict[str, int]:
     return {k: e for k, e in out.items() if e}
 
 
+def _ecart(obtenue: Mapping[str, int], cible: Mapping[str, int], r: Mapping[str, Any]) -> str:
+    """Lot 4b-3 : le facteur qui manque, nommé dans la liste fermée des unités (le renvoi devient actionnable : un flux
+    par an × un prix par an laisse « an » manquant — une durée)."""
+    manque = _somme([cible, {k: -e for k, e in obtenue.items()}])
+    unites = r["modelisation"]["unites"]
+    def noms(dim: Mapping[str, int]) -> list[str]:
+        return [f"« {u} »" for u, x in unites.items() if _somme([x["dimension"]]) == dict(dim)]
+    if not manque:
+        return ""
+    # Seulement ce qui manque, et seulement quand une unité le comble : « de trop » suggérait de retirer le flux
+    # de la population (mesuré sur RVMD), un indice faux est pire que pas d'indice.
+    return " ; il manque un facteur en " + " ou ".join(noms(manque)) if noms(manque) else ""
+
+
 def dimension_de_variable(variable: str, r: Mapping[str, Any]) -> dict[str, int] | None:
     """La dimension d'une variable du classeur : celle de M7, sinon celle que M8 lui donne ; aucune → elle ne se
     modélise pas par un produit (une année, une croissance : elle s'estime)."""
@@ -70,6 +84,10 @@ def _evaluer(m: C.Modelisation, cible: dict[str, int], colonnes: Sequence[str], 
         signaux.append(f"{ou} : modélisation sans motif")
     if len(m.ingredients) < int(mr["ingredients_min"]):
         signaux.append(f"{ou} : une modélisation décompose en au moins {mr['ingredients_min']} ingrédients")
+    if len(m.ingredients) > int(mr["ingredients_max"]):
+        # Lot 4b-3 : au-delà, la décomposition multiplie les incertitudes plus qu'elle ne les réduit.
+        signaux.append(f"{ou} : une modélisation décompose en au plus {mr['ingredients_max']} ingrédients "
+                       f"({len(m.ingredients)} proposés)")
     noms = [_plat(i.nom) for i in m.ingredients]
     if len(set(noms)) != len(noms):
         signaux.append(f"{ou} : ingrédient en double")
@@ -141,6 +159,9 @@ def _evaluer(m: C.Modelisation, cible: dict[str, int], colonnes: Sequence[str], 
                 continue
             if not v.bas <= v.central <= v.haut:
                 signaux.append(f"{oi} : fourchette inversée ({v.colonne or 'sans période'})")
+            if not u[0] and not (0 <= v.bas and v.haut <= 1):
+                # Lot 4b-3 : une grandeur sans dimension est une part ; hors de [0, 1], elle est fausse.
+                signaux.append(f"{oi} : part hors de [0, 1] ({v.colonne or 'sans période'})")
             vals[v.colonne] = v
         if not vals:
             manques.append(f"{oi} : aucune valeur")
@@ -152,7 +173,7 @@ def _evaluer(m: C.Modelisation, cible: dict[str, int], colonnes: Sequence[str], 
         manques.append(f"{ou} : une unité inconnue empêche le calcul")
     elif _somme(dims) != cible:
         signaux.append(f"{ou} : les unités ne se composent pas — {_somme(dims) or 'sans dimension'} ≠ "
-                       f"{cible or 'sans dimension'}")
+                       f"{cible or 'sans dimension'}" + _ecart(_somme(dims), cible, r))
         manques.append(f"{ou} : unités incompatibles, aucune valeur calculée")
     valeurs: list[C.Valeur] = []
     if not manques and all(x is not None for x in par_ingredient) and len(facteurs) == len(m.ingredients):

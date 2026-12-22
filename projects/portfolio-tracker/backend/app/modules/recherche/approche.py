@@ -1,4 +1,4 @@
-"""M8 lots 4b-1 et 4b-2 — la proposition par le modèle : comment approcher ce que ni le dossier ni le dehors ne
+"""M8 lots 4b-1, 4b-2 et 4b-3 — la proposition par le modèle : comment approcher ce que ni le dossier ni le dehors ne
 rendent.
 
 *Ce que ferait un vrai fonds* : devant une case vide au bout de la recherche, l'analyste sait d'abord ce qu'il en
@@ -20,6 +20,10 @@ ligne est fixée par le code selon son stade (M7) : la proposition ne la change 
   les autres sont gardées (#128) ; une méthode de rechange proposée est refusée. Aucun chiffre n'est demandé au
   modèle. La question porte ce que les comptes publiés disent déjà de la ligne (`dossier.deja_publie`, le même
   détenteur que la lecture du dossier).
+
+- **Lot 4b-3** : champs fixes (périmètre, publieur et son genre), lignes directrices génériques dans la consigne,
+  circularité (une hypothèse de la ligne, un publieur de genre circulaire) et plafond de grandeurs par le code ;
+  `concordance` de deux passages (la forme = les unités).
 
 Rien n'est propre à une société : la consigne, le modèle et les unités sont au référentiel. Aucun réseau ici.
 """
@@ -109,6 +113,19 @@ def _nom(classeur: m7.Classeur, cle: Cle) -> str:
     return lg.nom if lg is not None else " × ".join(x for x in cle if x)
 
 
+def _hypotheses_de_la_ligne(classeur: m7.Classeur, cle: Cle) -> list[str]:
+    """Les libellés de toutes les hypothèses commandées pour la ligne (détenteur unique de la circularité) : une
+    grandeur proposée qui en est une ferait dépendre la ligne d'elle-même."""
+    variables = m7.referentiel()["variables"]
+    out: list[str] = []
+    for c in classeur.commande:
+        if tuple(c.ligne) == tuple(cle):
+            lib = variables.get(c.variable, {}).get("libelle", c.variable)
+            if lib not in out:
+                out.append(lib)
+    return out
+
+
 def question(classeur: m7.Classeur, a: C.LigneAApprocher, fiches: Sequence[C.Fiche],
              r: Mapping[str, Any]) -> tuple[dict[str, Any], dict[str, m7.Commande]]:
     """Ce que la proposition reçoit pour une ligne, et les identifiants de ses hypothèses (H1, H2…)."""
@@ -137,36 +154,77 @@ def question(classeur: m7.Classeur, a: C.LigneAApprocher, fiches: Sequence[C.Fic
             "periodes": list(c.colonnes),
             "deja_cherche": cherche.get(c.variable, []),
         } for hid, c in hyps.items()],
+        "hypotheses_de_la_ligne": _hypotheses_de_la_ligne(classeur, a.ligne),
+        "variables_du_classeur": {v: x.get("libelle", v) for v, x in variables.items()},
         "unites": list(r["modelisation"]["unites"]),
+        "publieurs": [g for g, circ in r["approche"]["publieurs"].items() if not circ],
+        "ingredients_au_moins": int(r["modelisation"]["ingredients_min"]),
+        "ingredients_au_plus": int(r["modelisation"]["ingredients_max"]),
         "mots_de_recherche_au_plus": m2.sujet_mots_max(),
     }
     return q, hyps
 
 
 # ── La vérification d'une proposition ───────────────────────────────────────────────────────────────
-def modelisation_proposee(h: Mapping[str, Any], c: m7.Commande, nom_ligne: str, r: Mapping[str, Any]
-                          ) -> tuple[C.Modelisation | None, list[str]]:
-    """Une modélisation proposée → (Modelisation à ingrédients « à chercher », signaux) ; signaux non vides = refus."""
+_CHAMPS = ("nom", "unite", "perimetre", "publieur", "genre_du_publieur", "correspond_a", "au_dehors")
+AUCUNE = "aucune"
+
+
+def modelisation_proposee(h: Mapping[str, Any], c: m7.Commande, nom_ligne: str, r: Mapping[str, Any], *,
+                          classeur: m7.Classeur | None = None) -> tuple[C.Modelisation | None, list[str]]:
+    """Une modélisation proposée → (Modelisation à ingrédients « à chercher », signaux) ; signaux non vides = refus.
+
+    Lot 4b-3 — le code tient le structurel : les champs fixes tous remplis ; le genre du publieur dans la liste fermée ;
+    la circularité (une grandeur qui se classe sur une hypothèse commandée pour la ligne — `correspond_a`, liste
+    fermée des variables du classeur —, ou dont le nom en est le libellé, un publieur de genre circulaire — la société
+    étudiée ; le code d'une société n'est pas cherché dans les noms : « A », « ON » feraient de faux refus) ; le nombre de grandeurs et leurs unités (`modelisation.evaluer`)."""
     variables = m7.referentiel()["variables"]
     libelle = variables.get(c.variable, {}).get("libelle", c.variable)
+    publieurs = r["approche"]["publieurs"]
+    visee = {M._plat(libelle), M._plat(c.variable.replace("_", " "))}
+    commandees = {x.variable for x in (classeur.commande if classeur is not None else ())
+                  if tuple(x.ligne) == tuple(c.ligne)}
+    propres = {M._plat(x) for x in (_hypotheses_de_la_ligne(classeur, tuple(c.ligne)) if classeur is not None else ())}
     ings = []
     signaux: list[str] = []
     for x in h.get("ingredients") or ():
         if not isinstance(x, Mapping):
             signaux.append("ingrédient mal formé")
             continue
-        nom = " ".join(str(x.get("nom") or "").split())
+        champs = {k: " ".join(str(x.get(k) or "").split()) for k in _CHAMPS}
+        nom = champs["nom"]
         if not nom:
             signaux.append("ingrédient sans nom")
             continue
-        if M._plat(nom) in {M._plat(libelle), M._plat(c.variable.replace("_", " "))}:
+        vides = [k for k in _CHAMPS if not champs[k]]
+        if vides:
+            signaux.append(f"« {nom} » : champ{'s' if len(vides) > 1 else ''} vide{'s' if len(vides) > 1 else ''} : "
+                           + ", ".join(vides))
+        corr = champs["correspond_a"]
+        if corr and corr != AUCUNE and corr not in variables:
+            signaux.append(f"« {nom} » : « correspond_a » inconnu « {corr} » (une variable du classeur ou « aucune »)")
+        elif corr == c.variable:
+            signaux.append(f"« {nom} » : l'ingrédient est la grandeur visée elle-même ({corr})")
+        elif corr in commandees:
+            # La forme porte la garde : la grandeur se classe elle-même dans le vocabulaire du classeur ; une
+            # hypothèse commandée pour la ligne (sa part prise, son chiffre d'affaires) ferait tourner la ligne en rond.
+            signaux.append(f"« {nom} » : circulaire — correspond à « {corr} », une hypothèse de la ligne")
+        if M._plat(nom) in visee:
             signaux.append(f"« {nom} » : l'ingrédient est la grandeur visée elle-même")
-        mots = " ".join(str(x.get("au_dehors") or "").split())
+        elif M._plat(nom) in propres:
+            signaux.append(f"« {nom} » : circulaire — l'ingrédient est une hypothèse de la ligne")
+        genre = champs["genre_du_publieur"]
+        if genre and genre not in publieurs:
+            signaux.append(f"« {nom} » : genre de publieur inconnu « {genre} »")
+        elif genre and publieurs[genre]:
+            signaux.append(f"« {nom} » : circulaire — publiée par {genre}, ce n'est pas un sous-jacent")
+        mots = champs["au_dehors"]
         pq = motif_sujet(mots, m2.sujet_mots_max())
         if pq:
             signaux.append(f"« {nom} » : mots de recherche refusés par la collecte ({pq})")
-        ings.append(C.Ingredient(nom=nom, unite=str(x.get("unite") or ""), sort=C.A_CHERCHER,
-                                 definition=" ".join(str(x.get("definition") or "").split()), au_dehors=mots))
+        ings.append(C.Ingredient(nom=nom, unite=champs["unite"], sort=C.A_CHERCHER, perimetre=champs["perimetre"],
+                                 publieur=champs["publieur"], genre_du_publieur=genre, au_dehors=mots,
+                                 correspond_a=corr))
     m = C.Modelisation(cible=f"{nom_ligne} · {libelle}", ingredients=tuple(ings),
                        motif=" ".join(str(h.get("motif") or "").split()))
     ev = M.evaluer(m, variable=c.variable, colonnes=c.colonnes, ref=r)
@@ -211,7 +269,7 @@ def _verifier(classeur: m7.Classeur, a: C.LigneAApprocher, objet: Any, hyps: Map
             refus.append(f"{nom} · {c.variable} : voie inconnue {voie!r}")
             refusees.add(hid)
             continue
-        m, signaux = modelisation_proposee(h, c, nom, r)
+        m, signaux = modelisation_proposee(h, c, nom, r, classeur=classeur)
         if signaux:
             refus.append(f"{nom} · {c.variable} : modélisation refusée — " + " | ".join(signaux))
             refusees.add(hid)
@@ -313,3 +371,39 @@ async def approcher(classeur: m7.Classeur, fiches: Sequence[C.Fiche], *, modele:
     return C.Approche(emetteur=classeur.emetteur, fiches=tuple(gardees), suites=suites(classeur, fiches, ref=r),
                       sans_voie=tuple(sans_voie), refus=tuple(refus), non_lues=tuple(non_lues), appels=tuple(appels),
                       depense_usd=depense, version_referentiel=str(r["version"]))
+
+
+# ── La stabilité : deux passages comparés (lot 4b-3, gratuit) ─────────────────────────────────────────
+def _formes(ap: C.Approche) -> dict[Cle, tuple[tuple[str, ...], tuple[str, ...]]]:
+    out = {}
+    for f in ap.fiches:
+        if f.modelisation is not None:
+            ings = f.modelisation.ingredients
+            out[(tuple(f.ligne), f.variable)] = (tuple(sorted(i.unite for i in ings)), tuple(i.nom for i in ings))
+    return out
+
+
+def concordance(premier: C.Approche, second: C.Approche) -> tuple[C.Concordance, ...]:
+    """Chaque hypothèse proposée à l'un des deux passages : même forme (mêmes unités), autre forme, gardée une fois,
+    sans voie aux deux ; ailleurs, une seule fois. Un repère de stabilité, pas une garde : il mesure, il ne refuse rien."""
+    f1, f2 = _formes(premier), _formes(second)
+    sv1 = {(tuple(l), v) for l, v, _ in premier.sans_voie}
+    sv2 = {(tuple(l), v) for l, v, _ in second.sans_voie}
+    cles: list[Cle] = []
+    for k in list(f1) + list(f2) + sorted(sv1 | sv2):
+        if k not in cles:
+            cles.append(k)
+    out = []
+    for ligne, variable in cles:
+        k = (ligne, variable)
+        a, b = f1.get(k), f2.get(k)
+        if a and b:
+            issue = C.MEME_FORME if a[0] == b[0] else C.AUTRE_FORME
+        elif k in sv1 and k in sv2:
+            issue = C.SANS_VOIE_DEUX_FOIS
+        else:   # gardée à un seul passage, ou sans voie à un seul (l'autre l'a gardée ou refusée)
+            issue = C.UNE_FOIS
+        out.append(C.Concordance(ligne=ligne, variable=variable, issue=issue,
+                                 forme_1=a[0] if a else (), forme_2=b[0] if b else (),
+                                 noms_1=a[1] if a else (), noms_2=b[1] if b else ()))
+    return tuple(out)

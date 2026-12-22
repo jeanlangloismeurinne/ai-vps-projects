@@ -536,3 +536,48 @@ Détail : `app/modules/recherche/ARCHITECTURE.md` § « Lot 4b-2 ».
 - **Limites vues** : pour les coûts, le classeur ne porte que les exercices complets (pas les 9 mois de l'exercice
   en cours de NVDA) ; la part de marché actuelle de Hyperscale est « historique » mais aucun marché publié ne la
   calcule encore (concurrents : lot 4b-4).
+
+### Lot 4b-3 CONSTRUIT et mesuré le 2026-12-22 (contrat 1.7.0, référentiel 1.7.0 ; aucune migration, rien de branché)
+
+Détail : `app/modules/recherche/ARCHITECTURE.md` § « Lot 4b-3 ». Étape 3 réécrite : la proposition décompose une
+case vide en grandeurs qu'un AUTRE publie ; le code tient le structurel.
+- **Construit** : champs fixes par grandeur (nom, unité, périmètre, publieur, genre du publieur — liste fermée —,
+  `correspond_a` — la variable du classeur qu'elle mesure, liste fermée de M7 ou « aucune » —, mots) ; lignes
+  directrices génériques dans la consigne, sans exemple sectoriel ; **circularité par le code** : refusée, une grandeur
+  classée sur une hypothèse commandée pour la ligne (ou sur la grandeur visée), dont le nom en est le libellé, ou d'un
+  publieur de genre circulaire (« société étudiée ») ; **plafond de 5 grandeurs** au référentiel, rejoué par
+  `verifier` ; part chiffrée hors de [0, 1] signalée (pour 4b-4) ; refus d'unités qui nomme le facteur manquant
+  (« il manque un facteur en « an » ou « mois » ») ; `concordance` de deux passages (forme = unités triées).
+- **Contrôles** : `check_recherche` [L15] (240/0), négatif 225/225 ; suite 8717 (seul rouge connu).
+- **Mesure réelle** (`tools/mesurer_recherche.sh approcher TICKER --sans-lecture --deux`, toute hypothèse du périmètre
+  tenue pour introuvable, transaction annulée ; ≈ 0,035 $ le premier passage, 0,005 à 0,035 $ le second ; ≈ 0,27 $
+  pour les quatre essais ; sorties : `mesures/2026-12-22-m8-lot4b3/`, essais intermédiaires en sous-dossiers) :
+  - **Circularité tenue sur NVDA** : avant `correspond_a`, 3 grandeurs sur ≈ 10 étaient la part de la ligne sous un
+    autre nom (« part captée par l'architecture de la ligne », « part de l'accélérateur retenu ») ; après, 0 — les
+    parts se classent `part_consacree` (7), `taux_de_penetration` (2), les populations `population_observable`.
+    **Écarté** : un booléen « propre à la société » déclaré par le modèle (0 refus sur 3 cas : un modèle ne s'accuse
+    pas ; se classer dans une liste fermée, si).
+  - **Aucune décomposition sans durée gardée** (le code la refuse par les unités, toujours).
+  - **Concordance NON atteinte** (acceptation : mêmes grandeurs pour la majorité des moteurs) : NVDA 1/3 même forme
+    (Hyperscale stable : capex des hyperscalers × part serveurs accélérés × part du contenu accéléré ; ACIE et
+    Hugging Face changent de forme d'un passage à l'autre, toutes deux justes) ; RVMD 0 à 2 sur 5, gardées 0 à 5 par
+    passage.
+- **Constats (causes)** :
+  1. **RVMD : la durée oubliée reste la cause dominante** des refus (unités en an⁻² : flux annuel de patients × prix
+     annuel), malgré la ligne directrice et le renvoi ; l'indice « il manque un facteur en an » n'a pas changé le
+     résultat sur un passage (bruit).
+  2. **Patient = « unités » ou « clients » selon le passage** : la liste d'unités porte deux dimensions de population
+     (`unite`, `client`) ; un patient compté en unités × un prix par client laisse `client⁻¹` (3 refus sur 11).
+  3. **Le mot de trop** : 3 refus pour 9 mots de recherche quand la collecte en admet 8.
+  4. **Deux décompositions justes mais différentes ne sont pas une instabilité de jugement** (ACIE : capex × parts,
+     ou capacité installée × dépense par unité de capacité) : la forme diverge parce que plusieurs chemins existent.
+- **Questions pour l'utilisateur** (avant 4b-4) :
+  - Q1 — la concordance par la forme : (a) garder « mêmes unités » comme critère et chercher la stabilité (consigne
+    qui impose de partir de la population ou de la dépense la plus large, une décomposition par ligne retenue à la
+    bibliothèque dès la première validée) ; (b) accepter plusieurs chemins justes et les faire trianguler (M7 sait
+    trianguler) — la concordance mesure alors « au moins une décomposition gardée aux deux passages ».
+  - Q2 — population : fusionner les dimensions `client` et `unite` (un client est une unité comptée ; perd la garde
+    « clients × prix par appareil ») ou garder les deux et dire dans la consigne qu'une personne se compte en
+    « clients ».
+  - Q3 — durée : ajouter au référentiel une unité de prix « par traitement » (`$/unité`) mise en avant pour un flux
+    annuel (flux × prix par traitement, sans durée) — générique, change la forme plutôt que d'exhorter.

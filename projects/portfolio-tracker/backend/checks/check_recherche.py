@@ -206,7 +206,7 @@ def perim(*a_, **k_):
 
 
 # ── [L1] référentiel ────────────────────────────────────────────────────────────────────────────────
-chk(lambda: REF["version"] == "1.6.0", "[L1] le référentiel se charge et se valide")
+chk(lambda: REF["version"] == "1.7.0", "[L1] le référentiel se charge et se valide")
 for chemin, valeur, quoi in ((("perimetre", "couverture"), 0, "couverture nulle"),
                              (("rupture", "facteur"), 1, "facteur de rupture ≤ 1"),
                              (("passe_legere", "par_methode"), {"inconnue": ["ventes_au_pic"]}, "méthode inconnue"),
@@ -1270,8 +1270,9 @@ I13 = [fiche(GRAND, "taille_du_marche", sort=R.INTROUVABLE, recherches=(DOS, DEH
        fiche(REP, "prevision_de_la_direction", sort=R.INTROUVABLE, cols=("",), recherches=(DOS, DEH))]
 
 
-def i13(nom, unite, mots="public statistics figure 2026"):
-    return {"nom": nom, "unite": unite, "definition": "monde, par an", "au_dehors": mots}
+def i13(nom, unite, mots="public statistics figure 2026", genre="statistique publique"):
+    return {"nom": nom, "unite": unite, "perimetre": "monde, par an", "publieur": "un organisme nommé",
+            "genre_du_publieur": genre, "correspond_a": "aucune", "au_dehors": mots}
 
 
 class Simule13:
@@ -1459,6 +1460,148 @@ for quoi, chg in (("publiabilite absente", lambda r: r.pop("publiabilite")),
                   ("une suite inconnue", lambda r: r["publiabilite"]["a_defaut"].__setitem__("taille_du_marche", "deviner")),
                   ("une variable inconnue de M7", lambda r: r["publiabilite"]["a_defaut"].__setitem__("inventee", "historique")),
                   ("concurrents : variable inconnue", lambda r: r["publiabilite"]["concurrents_et_clients"].append("inventee"))):
+    r_x = copy.deepcopy(REF)
+    chg(r_x)
+    chk(lambda: _refuse(r_x), f"[L1] refusé : {quoi}")
+
+# ── [L15] lot 4b-3 : l'étape 3 réécrite — champs fixes, circularité, plafond, concordance (modèle simulé) ──
+CG = next(c for c in KF.commande if tuple(c.ligne) == GAMMA and c.variable == "ventes_au_pic")
+CT = next(c for c in KF.commande if tuple(c.ligne) == GRAND and c.variable == "taille_du_marche")
+
+
+def prop15(c, ings, nom="ligne"):
+    try:
+        return RA.modelisation_proposee({"voie": "modelisation", "motif": "m", "ingredients": ings}, c, nom, REF,
+                                        classeur=KF)
+    except Exception as exc:  # noqa: BLE001
+        print(f"    (modelisation_proposee levé : {type(exc).__name__} {exc})")
+        return None, ["levé"]
+
+
+BON = [i13("nouveaux patients par an", "unités/an"), i13("part traitée", "(0-1)"),
+       i13("durée de traitement", "an"), i13("prix annuel net", "$/unité/an")]
+m15, s15 = prop15(CG, BON)
+chk(lambda: not s15 and [(i.perimetre, i.publieur, i.genre_du_publieur) for i in m15.ingredients][0]
+        == ("monde, par an", "un organisme nommé", "statistique publique"),
+        "[L15] une décomposition en champs fixes tous remplis est gardée ; périmètre, publieur et genre portés")
+_, s15a = prop15(CG, [dict(i13("nouveaux patients par an", "unités/an"), perimetre="", publieur=" "),
+                      i13("prix", "$/unité")])
+chk(lambda: any("champs vides : perimetre, publieur" in x for x in s15a), "[L15] un champ fixe vide : refusé, nommé")
+_, s15b = prop15(CG, [i13("patients", "unités", genre="intuition"), i13("prix", "$/unité/an")])
+chk(lambda: any("genre de publieur inconnu « intuition »" in x for x in s15b),
+        "[L15] un genre de publieur hors de la liste fermée : refusé")
+_, s15c = prop15(CG, [i13("patients", "unités", genre="société étudiée"), i13("prix", "$/unité/an")])
+chk(lambda: any("circulaire — publiée par société étudiée" in x for x in s15c),
+        "[L15] circularité : une grandeur publiée par la société étudiée n'est pas un sous-jacent")
+_, s15g = prop15(CT, [i13("dépense annuelle des clients", "$/an"),
+                      dict(i13("part captée par les plateformes de la ligne", "(0-1)", genre="étude de marché"),
+                           correspond_a="part_de_marche")], nom="grand")
+chk(lambda: any("circulaire — correspond à « part_de_marche », une hypothèse de la ligne" in x for x in s15g),
+        "[L15] circularité : une grandeur classée sur une hypothèse commandée de la ligne (sa part, sous un autre nom)")
+_, s15h = prop15(CG, [dict(i13("patients", "unités"), correspond_a="intuition"), i13("prix", "$/unité/an")])
+chk(lambda: any("« correspond_a » inconnu « intuition »" in x for x in s15h),
+        "[L15] « correspond_a » hors du vocabulaire du classeur : refusé")
+_, s15i = prop15(CG, [i13("nouveaux patients par an", "unités/an"),
+                      dict(i13("part qui adopte", "(0-1)"), correspond_a="taux_de_penetration"),
+                      i13("durée", "an"), i13("prix annuel net", "$/unité/an")])
+_, s15j = prop15(CG, [dict(i13("chiffre visé", "$/an"), correspond_a="ventes_au_pic"), i13("part", "(0-1)")])
+chk(lambda: not s15i and any("grandeur visée elle-même (ventes_au_pic)" in x for x in s15j),
+        "[L15] une pénétration pour des ventes au pic est gardée (pas une hypothèse de la ligne) ; la grandeur visée, non")
+_, s15d = prop15(CT, [i13("dépense annuelle des clients", "$/an"), i13("Part  prise", "(0-1)")], nom="grand")
+chk(lambda: any("circulaire — l'ingrédient est une hypothèse de la ligne" in x for x in s15d),
+        "[L15] circularité : une grandeur qui est une autre hypothèse de la ligne (la part prise) est refusée")
+_, s15e = prop15(CG, [i13("nouveaux patients par an", "unités/an"), i13("part traitée", "(0-1)"),
+                      i13("prix annuel net", "$/unité/an")])
+chk(lambda: any("ne se composent pas" in x and "il manque un facteur en « an » ou « mois »" in x for x in s15e),
+        "[L15] un flux annuel × un prix annuel sans durée : refusé par les unités, la durée manquante nommée")
+_, s15k = prop15(CG, [i13("nouveaux patients par an", "unités/an"), i13("part traitée", "(0-1)"),
+                      i13("durée", "an"), i13("prix", "$/unité/an"), i13("sites", "unités")])
+chk(lambda: any("ne se composent pas" in x for x in s15k) and not any("il manque" in x or "de trop" in x for x in s15k),
+        "[L15] sans unité qui comble l'écart, aucun indice (jamais un indice faux)")
+SIX = BON + [i13("part remboursée", "(0-1)"), i13("part observante", "(0-1)")]
+_, s15f = prop15(CG, SIX)
+chk(lambda: any("au plus 5 ingrédients (6 proposés)" in x for x in s15f), "[L15] plus de cinq grandeurs : refusé, nommé")
+f15 = R.Fiche(ligne=GAMMA, variable="ventes_au_pic", sort=R.INTROUVABLE, valeurs=(), pieces=(), methode="",
+              recherches=(DOS,), motif="à chercher", modelisation=m15 and R.Modelisation(
+                  "x", tuple(R.Ingredient(i["nom"], i["unite"], R.A_CHERCHER, au_dehors="w x") for i in SIX), "m"))
+chk(lambda: a(sig(f15), "au plus 5 ingrédients"), "[L15] le plafond est rejoué par `verifier` sur une fiche portée")
+e15 = evaluer_(R.Modelisation("x", (R.Ingredient("a", "unités", R.TROUVEE, valeurs=(R.Valeur("", 10, 10, 10),),
+                                                 pieces=(P15 := R.Piece("D1", "a 10", "societe"),)),
+                                    R.Ingredient("b", "(0-1)", R.TROUVEE, valeurs=(R.Valeur("", 0.5, 0.9, 1.4),),
+                                                 pieces=(P15,)),
+                                    R.Ingredient("c", "$/unité/an", R.TROUVEE, valeurs=(R.Valeur("", 1, 1, 1),),
+                                                 pieces=(P15,))), "m"))
+chk(lambda: a(e15.signaux, "part hors de [0, 1]"), "[L15] une part chiffrée hors de [0, 1] : signalée")
+class Simule15:
+    """Rend pour chaque hypothèse une décomposition juste, selon son unité visée."""
+
+    def __init__(self):
+        self.messages = []
+
+    async def completer(self, *, modele, consigne, message, temperature, max_jetons):
+        self.messages.append(message)
+        q, _ = json.JSONDecoder().raw_decode(message.split("LIGNE À APPROCHER\n", 1)[1])
+        par_unite = {"$/an": [i13("dépense annuelle des clients", "$/an"), i13("part consacrée", "(0-1)")]}
+        return {"hypotheses": [{"id": h["id"], "voie": "modelisation", "motif": "m",
+                                "ingredients": par_unite.get(h["unite_visee"], BON)}
+                               for h in q["hypotheses"]]}, Depense(modeles_usd=0.001)
+
+
+async def _l15():
+    m = Simule15()
+    return await R.approcher(KF, I13, modele=m, chemise_=CH13, referentiel_=REF), m
+
+
+L15 = run(_l15())
+q15 = {}
+try:
+    q15 = json.JSONDecoder().raw_decode(L15[1].messages[0].split("LIGNE À APPROCHER\n", 1)[1])[0]
+except Exception as exc:  # noqa: BLE001
+    print(f"    (question illisible : {type(exc).__name__} {exc})")
+chk(lambda: q15["ligne"] == "grand" and q15["hypotheses_de_la_ligne"][:2] == ["taille du marché", "part prise"]
+        and "société étudiée" not in q15["publieurs"] and "étude de marché" in q15["publieurs"]
+        and (q15["ingredients_au_moins"], q15["ingredients_au_plus"]) == (2, 5),
+        "[L15] la question porte les hypothèses de la ligne, les genres admis (sans le circulaire) et le nombre de grandeurs")
+fa15 = {(tuple(f.ligne), f.variable): f for f in (L15[0].fiches if L15 else ())}
+chk(lambda: fa15[(GRAND, "taille_du_marche")].modelisation.ingredients[0].publieur == "un organisme nommé",
+        "[L15] la proposition gardée porte les champs fixes de ses grandeurs")
+cs = REF["approche"]["consigne"]
+chk(lambda: all(x in cs for x in ("Partez large", "périmètre de la ligne", "publieur", "exige une durée",
+                                  "nette des remises", "circulaire", "ingredients_au_plus",
+                                  "variables_du_classeur"))
+        and "par exemple" not in cs.lower(),
+        "[L15] la consigne porte les lignes directrices génériques, sans exemple")
+
+
+def ap15(fiches, sans_voie=()):
+    return R.Approche(emetteur="X", fiches=tuple(fiches), suites=(), sans_voie=tuple(sans_voie), refus=(), non_lues=(),
+                      appels=(), depense_usd=0.0, version_referentiel="t")
+
+
+def fm(cle, var, unites, n="n"):
+    return R.Fiche(ligne=cle, variable=var, sort=R.INTROUVABLE, valeurs=(), pieces=(), methode="", recherches=(),
+                   motif="", modelisation=R.Modelisation("x", tuple(R.Ingredient(f"{n}{i}", u, R.A_CHERCHER)
+                                                                    for i, u in enumerate(unites)), "m"))
+
+
+c15 = {}
+try:
+    c15 = {(x.ligne, x.variable): x.issue for x in R.concordance(
+        ap15([fm(GRAND, "taille_du_marche", ["$/an", "(0-1)"]), fm(GAMMA, "ventes_au_pic", ["unités", "$/unité/an"]),
+              fm(DELTA, "taille_du_marche", ["$/an", "(0-1)"])], [(EPS, "taille_du_marche", "rien")]),
+        ap15([fm(GRAND, "taille_du_marche", ["(0-1)", "$/an"], n="autre nom "), fm(GAMMA, "ventes_au_pic", ["unités/an", "an",
+                                                                                         "$/unité/an"])],
+             [(EPS, "taille_du_marche", "rien"), (DELTA, "taille_du_marche", "rien")]))}
+except Exception as exc:  # noqa: BLE001
+    print(f"    (concordance levée : {type(exc).__name__} {exc})")
+chk(lambda: c15 == {(GRAND, "taille_du_marche"): R.MEME_FORME, (GAMMA, "ventes_au_pic"): R.AUTRE_FORME,
+                    (DELTA, "taille_du_marche"): R.UNE_FOIS, (EPS, "taille_du_marche"): R.SANS_VOIE_DEUX_FOIS},
+        "[L15] concordance de deux passages : même forme (unités, ordre et noms indifférents), autre forme, une seule fois, "
+        "sans voie aux deux")
+for quoi, chg in (("ingredients_max < ingredients_min", lambda r: r["modelisation"].__setitem__("ingredients_max", 1)),
+                  ("approche.publieurs absent", lambda r: r["approche"].pop("publieurs")),
+                  ("approche.publieurs tous circulaires",
+                   lambda r: r["approche"].__setitem__("publieurs", {"société étudiée": True}))):
     r_x = copy.deepcopy(REF)
     chg(r_x)
     chk(lambda: _refuse(r_x), f"[L1] refusé : {quoi}")

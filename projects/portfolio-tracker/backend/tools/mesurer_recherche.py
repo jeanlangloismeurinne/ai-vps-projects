@@ -14,13 +14,18 @@ disparaissent avec elle) ; la dépense n'est imprimée qu'ici.
                                                         (collecte réelle par M2, moteur payant), la lecture de M3, la
                                                         lecture du dehors ; --evaluer : les sources inconnues
                                                         rencontrées passent d'abord à l'évaluateur (payant)
-    bash tools/mesurer_recherche.sh approcher TICKER [--plafond=1.0] [--lignes=N] [--dehors] [--evaluer]
+    bash tools/mesurer_recherche.sh approcher TICKER [--plafond=1.0] [--lignes=N] [--dehors] [--evaluer] [--deux]
                                                         lot 4b-1 : la lecture du dossier (et du dehors avec --dehors),
                                                         puis les suites des introuvables (étape 0) et une proposition
                                                         par ligne qui se décompose : modélisations vérifiées
                                                         (ingrédients « à chercher »), refus nommés. Sans --dehors, les « pas au
                                                         dossier » tiennent lieu d'introuvables (le lot 3 n'a rien
-                                                        trouvé au dehors sur NVDA et RVMD : mesure moins chère)
+                                                        trouvé au dehors sur NVDA et RVMD : mesure moins chère) ;
+                                                        --deux (lot 4b-3) : la proposition jouée deux fois sur les
+                                                        mêmes fiches, puis leur concordance (forme = unités) ;
+                                                        --sans-lecture : aucune lecture du dossier, toute hypothèse
+                                                        tenue pour introuvable (comme « suites ») ; --a-sec (avec
+                                                        --sans-lecture) : modèle factice, la question imprimée, 0 $
     bash tools/mesurer_recherche.sh suites TICKER     lot 4b-2, gratuit : toute hypothèse du périmètre tenue pour
                                                         introuvable ; par ligne, son stade et sa méthode (fixée par le
                                                         code), puis la suite de chaque hypothèse à la carte de
@@ -55,6 +60,21 @@ from app.modules.recueil.adaptateurs.deepinfra import ModeleEnEchec  # noqa: E40
 
 class _Annule(Exception):
     pass
+
+
+class _ASec:
+    """Lot 4b-3 : le modèle factice de --a-sec — imprime la question de la première ligne, ne répond rien, 0 $."""
+    total = 0.0
+
+    def __init__(self) -> None:
+        self.vu = False
+
+    async def completer(self, *, modele: str, consigne: str, message: str, temperature: float,
+                        max_jetons: int) -> Any:
+        if not self.vu:
+            self.vu = True
+            print("\n## Question de la première ligne (à sec)\n" + message.split("LIGNE À APPROCHER\n", 1)[1])
+        return {"hypotheses": []}, Depense(modeles_usd=0.0)
 
 
 def _le() -> str:
@@ -115,13 +135,15 @@ async def _classeur(conn: Any, emetteur: str) -> tuple[CLASSEUR.Classeur, int] |
 
 
 async def main(mode: str, emetteur: str, plafond: float, n_lignes: int | None, evaluer: bool = False,
-               dehors_aussi: bool = False) -> None:
+               dehors_aussi: bool = False, deux: bool = False, sans_lecture: bool = False,
+               a_sec: bool = False) -> None:
     await init_pool(os.environ["DATABASE_URL"].replace("postgresql+asyncpg://", "postgresql://"))
     try:
         async with get_db_session() as conn:
             try:
                 async with conn.transaction():
-                    await _passage(conn, mode, emetteur, plafond, n_lignes, evaluer, dehors_aussi)
+                    await _passage(conn, mode, emetteur, plafond, n_lignes, evaluer, dehors_aussi, deux,
+                                   sans_lecture, a_sec)
                     raise _Annule
             except _Annule:
                 print("\n(transaction annulée : rien n'est rangé)")
@@ -130,7 +152,8 @@ async def main(mode: str, emetteur: str, plafond: float, n_lignes: int | None, e
 
 
 async def _passage(conn: Any, mode: str, emetteur: str, plafond: float, n_lignes: int | None,
-                   evaluer: bool = False, dehors_aussi: bool = False) -> None:
+                   evaluer: bool = False, dehors_aussi: bool = False, deux: bool = False,
+                   sans_lecture: bool = False, a_sec: bool = False) -> None:
     lu = await _classeur(conn, emetteur)
     if lu is None:
         print(f"{emetteur} : aucun classeur rangé")
@@ -164,6 +187,18 @@ async def _passage(conn: Any, mode: str, emetteur: str, plafond: float, n_lignes
     if mode == "suites":
         _suites(k, commandes)
         return
+    if mode == "approcher" and sans_lecture:
+        # Lot 4b-3 : toute hypothèse du périmètre tenue pour introuvable (comme « suites »), aucune lecture du
+        # dossier ; --a-sec : un modèle factice qui imprime la question de la première ligne et ne coûte rien.
+        fiches = [M8.Fiche(ligne=c.ligne, variable=c.variable, sort=M8.INTROUVABLE) for c in commandes]
+        modele = _ASec() if a_sec else _Plafonne(R.modele_reel(R.outils_reels(clef_moteur=""),
+                                                               clef_modele=os.environ["DEEPINFRA_API_KEY"]), plafond)
+        a1 = await _approcher(k, fiches, ch, modele, plafond)
+        if deux and not a_sec:
+            print("\n# Second passage de la proposition (mêmes fiches)")
+            a2 = await _approcher(k, fiches, ch, modele, plafond - modele.total)
+            _concordance(a1, a2)
+        return
     modele = _Plafonne(R.modele_reel(R.outils_reels(clef_moteur=""), clef_modele=os.environ["DEEPINFRA_API_KEY"]),
                        plafond)
     print("\n## Lecture")
@@ -189,7 +224,11 @@ async def _passage(conn: Any, mode: str, emetteur: str, plafond: float, n_lignes
     if mode == "dehors" or (mode == "approcher" and dehors_aussi):
         fiches = await _dehors(conn, k, res, fiche, emetteur, modele, plafond - res.depense_usd, evaluer)
     if mode == "approcher":
-        await _approcher(k, fiches, ch, modele, plafond - modele.total)
+        a1 = await _approcher(k, fiches, ch, modele, plafond - modele.total)
+        if deux:
+            print("\n# Second passage de la proposition (mêmes fiches)")
+            a2 = await _approcher(k, fiches, ch, modele, plafond - modele.total)
+            _concordance(a1, a2)
         return
     pics = {tuple(f.ligne): f.valeurs[0].central for f in fiches
             if f.variable == "ventes_au_pic" and f.sort == M8.TROUVEE and f.valeurs}
@@ -319,7 +358,8 @@ async def _approcher(k: CLASSEUR.Classeur, fiches: Any, ch: M8.Chemise, modele: 
               + " × ".join(f"{i.nom} [{i.unite}]" for i in m.ingredients))
         print(f"    motif : {m.motif}")
         for i in m.ingredients:
-            print(f"    · {i.nom} — {i.definition[:160]} — cherché par « {i.au_dehors} »")
+            print(f"    · {i.nom} [= {i.correspond_a}] — {i.perimetre[:140]} — {i.publieur} ({i.genre_du_publieur}) — cherché par "
+                  f"« {i.au_dehors} »")
         sig = M8.verifier(f, k)
         if sig:
             print(f"    SIGNAUX DU CODE : {' | '.join(sig)}")
@@ -334,6 +374,23 @@ async def _approcher(k: CLASSEUR.Classeur, fiches: Any, ch: M8.Chemise, modele: 
     print(f"\n## Bilan de la proposition : {len(ap.fiches)} modélisations gardées, {len(ap.suites)} suites sans le "
           f"modèle, {len(ap.refus)} refus, {len(ap.sans_voie)} sans voie ; {len(ap.appels)} appels, "
           f"{ap.depense_usd:.4f} $")
+    return ap
+
+
+def _concordance(a1: Any, a2: Any) -> None:
+    cs = M8.concordance(a1, a2)
+    print(f"\n## Concordance des deux passages ({len(cs)} hypothèses)")
+    for x in cs:
+        print(f"  - {' × '.join(y for y in x.ligne if y)} · {x.variable} : {x.issue}")
+        if x.forme_1 or x.forme_2:
+            print(f"      1 : {' × '.join(x.noms_1) or '—'}  [{', '.join(x.forme_1)}]")
+            print(f"      2 : {' × '.join(x.noms_2) or '—'}  [{', '.join(x.forme_2)}]")
+    compte: dict[str, int] = {}
+    for x in cs:
+        compte[x.issue] = compte.get(x.issue, 0) + 1
+    gardees = sum(v for k, v in compte.items() if k != M8.SANS_VOIE_DEUX_FOIS)
+    print(f"\n## Bilan de la concordance : {compte} ; même forme {compte.get(M8.MEME_FORME, 0)}/{gardees} "
+          f"hypothèses gardées au moins une fois")
 
 
 if __name__ == "__main__":
@@ -344,4 +401,5 @@ if __name__ == "__main__":
         sys.exit(2)
     asyncio.run(main(args[0], args[1], float(opts.get("plafond", "1.0")),
                      int(opts["lignes"]) if "lignes" in opts else None, "--evaluer" in sys.argv[1:],
-                     "--dehors" in sys.argv[1:]))
+                     "--dehors" in sys.argv[1:], "--deux" in sys.argv[1:], "--sans-lecture" in sys.argv[1:],
+                     "--a-sec" in sys.argv[1:]))
