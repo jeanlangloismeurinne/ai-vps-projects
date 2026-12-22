@@ -234,9 +234,11 @@ def _page_form(request: Request, rule: dict, addrs: list, *, error: str = "", wa
   <label style="margin-top:.8rem">L'objet contient (facultatif)</label><input type="text" name="subject_contains" value="{v('subject_contains')}">
   <div class="hint">Sans expéditeur, 6 caractères au moins sont exigés et une confirmation sera demandée.</div>
   <label style="margin-top:.8rem">Sans le mot (facultatif)</label><input type="text" name="exclude_words" value="{v('exclude_words')}">
-  <label style="margin-top:.8rem">Transférer à</label>
+  <label style="margin-top:.8rem">Résumer dans l'alias</label>
   <select name="destination" required>{options}</select>
-  <div class="hint">Seules les adresses déjà validées par Gmail sont proposées. Le choix de l'adresse décide du rythme du résumé (matin, soir, ou chaque mail).</div>
+  <div class="hint">L'alias choisi décide du rythme du résumé (matin, soir, ou chaque mail). Si une adresse de transfert unique est configurée
+  côté moteur, tous les filtres y transfèrent et le moteur range chaque mail dans l'alias de sa règle : seule cette adresse doit être validée dans Gmail.
+  Sinon, chaque adresse d'alias doit être validée dans Gmail (Paramètres → Transfert et POP/IMAP) avant d'apparaître ici.</div>
   <label class="check" style="margin-top:.8rem"><input type="checkbox" name="skip_inbox" value="1"{' checked' if rule.get('skip_inbox') else ''}> Retirer de la boîte de réception (archiver)</label>
   {confirm}
   {prev}
