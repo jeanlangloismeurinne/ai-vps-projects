@@ -25,6 +25,22 @@ changer un seuil ne touche aucun fichier de code). Tables (à venir) : préfixe 
   plus lourds hors repères ; sondage de trois entrées seules hors moteurs, tiré par empreinte (graine du passage,
   indépendant de l'ordre).
 
+## Lot 2 : la lecture du dossier (`dossier.py`, contrat 1.1.0, référentiel 1.1.0 ; 2026-12-22)
+
+- **La chemise** (`chemise`, gratuite) : les documents lus par M3 (`documents_en_entier`, sans plafond par document),
+  d'une source admise par la fiche (M1), ordonnés — le plus récent de chaque genre d'abord, puis les autres —, montrés
+  ENTIERS, lignes numérotées (`L12: …`), sous `dossier.caracteres_max` ; un document qui ne tient pas est omis, nommé.
+- **Une lecture par ligne du classeur** (`lire`), toutes avec le même début de message (la chemise) : le fournisseur
+  le sert depuis son cache (mesuré : 0,029 $ la première lecture de NVDA, 0,001 $ les suivantes). Plafond : avant
+  chaque lecture, dépense faite + dernière lecture ≤ plafond, sinon les hypothèses restantes sont « non lues », nommées.
+- **Le code vérifie chaque chiffre** : document montré ; période (fin, durée en mois) accordée à la colonne
+  (`periode_accordee`) ; échelle de la liste fermée et accordée à l'unité ; chiffre écrit dans la phrase ; phrase
+  citée mot pour mot par M3 (`citer`, détenteur unique — elle RANGE une pièce : un outil de mesure lit dans une
+  transaction annulée) ; valeur = chiffre × échelle, calculée par le code. Fourchette publiée reprise ; fourchette
+  seule → milieu ; « plus ou moins » publié appliqué ; chiffre seul → écart du référentiel selon le rang, nommé.
+- Sorts du lot 2 : `trouvee`, ou `introuvable` AU DOSSIER avec les recherches nommées (lieu `dossier`) ; le dehors
+  (lot 3) et « déjà au dossier » (I7) viennent ensuite.
+
 ## Invariant → assert garant
 
 Contrôle : `checks/check_recherche.py` (hors ligne). Preuve qu'il rougit : `checks/negatif_recherche.sh`.
@@ -39,11 +55,15 @@ Contrôle : `checks/check_recherche.py` (hors ligne). Preuve qu'il rougit : `che
 | L6 | Repère extérieur (I9) | `[L6] …` |
 | L7 | Synthèse : entrées seules, exceptions, refus, moteurs, sondage | `[L7] …` |
 | L8 | Le réel (classeurs NVDA 2480, RVMD 2595 copiés de la production) | `[L8] …` |
+| L9 | Lot 2 : chemise (ordre, entiers, omis nommés, même début), une lecture par ligne, chaque chiffre vérifié (période, échelle, écrit, mot pour mot), fourchettes, refus nommés, échec compté, plafond | `[L9] …` |
 
 ## Limites (ce que la garde ne voit pas)
 
-- **La citation mot pour mot** n'est pas vérifiée ici (lot 2) : `verifier` exige un extrait non vide ; la vérification
-  contre le document est celle de M3, détenteur unique.
+- **La citation mot pour mot** n'est pas vérifiée par `verifier` (qui exige un extrait non vide) : elle l'est à la
+  lecture (lot 2) par M3, détenteur unique.
+- **La période déclarée par le modèle** (fin, durée) est confrontée à la colonne, mais c'est une déclaration : mesuré
+  le 2026-12-22, « 2026 (remaining three months) » rendu « 12 mois » (RVMD). La garde attrape un trimestre déclaré
+  comme tel, pas un trimestre déclaré annuel.
 - **Le sens** : une pièce peut citer un autre marché que celui de la ligne ; seule la forme est gardée. La rupture et
   le repère attrapent l'ordre de grandeur, pas une erreur de 20 %.
 - **Le produit des bornes** (bas × bas) élargit la fourchette d'une ligne calculée ; dit dans le repère.

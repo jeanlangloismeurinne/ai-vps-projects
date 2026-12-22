@@ -207,3 +207,48 @@ repère extérieur, synthèse de pilotage (cinq moteurs, exceptions, sondage de 
   ont leur historique chez M4 : leur tendance passée est un point de départ gratuit.
 - **Suite** : lot 2 (la lecture du dossier, payante et plafonnée) — c'est elle, et non la recherche par mots, qui
   mesurera I7.
+
+### Lot 2 CONSTRUIT et mesuré le 2026-12-22 (contrat 1.1.0, référentiel 1.1.0 ; aucune migration ; rien de branché)
+
+*Ce que ferait un vrai fonds* : l'analyste ouvre le dossier une fois — le dernier document de chaque genre d'abord —,
+la liste des cases en main ; pour chaque case il note le chiffre et la ligne, ou « pas dans le dossier » et où il a
+regardé ; le modélisateur ne reprend un chiffre que s'il le retrouve écrit, pour la bonne période, et fait lui-même
+la conversion d'échelle. Détail du construit : `app/modules/recherche/ARCHITECTURE.md` § « Lot 2 ».
+
+- **Contrôles** : `check_recherche` 96/0 ([L9] : société fictive, dossier en mémoire, modèle simulé), négatif 80/80
+  (vert vérifié sur le code intact) ; charte et architecture vertes ; suite 8566, seul rouge connu.
+- **Mesure réelle** (`tools/mesurer_recherche.sh lire TICKER`, transaction annulée, rien rangé ; sorties :
+  `mesures/2026-12-22-m8-lot2/`, trois passages par société après deux corrections de consigne) :
+
+| | NVDA | RVMD |
+|---|---|---|
+| Chemise | 40 documents entiers, 1,58 M car. (≈ 395 000 jetons) ; 1 page produit omise | 23 documents, 1,45 M car. ; 2 rapports trimestriels anciens omis |
+| Lectures / coût | 13 / **0,043 $** (1ʳᵉ 0,029 $, puis ≈ 0,001 $ : cache) | 17 / **0,039 $** |
+| Trouvées au dossier | 1 / 30 — prévision T4 : 130 Md$ ± 3 % | 2 / 33 — rémunération en actions 2026 : 270-290 M$ ; amortissements (douteux, ci-dessous) |
+| Refus du code | 0 | 0 |
+
+- **Corrigé en route (causes, pas exemples)** : (1) la consigne laissait un « plus ou moins » écrit de côté → règle
+  explicite ; (2) **tout-ou-rien** : une hypothèse demandée sur cinq ans était écartée faute des années 2 à 5 (NVDA
+  impôt 2027 16-18 %, RVMD rémunération en actions 2026) → réponse partielle attendue ; (3) **période** rendue en
+  texte libre, un trimestre passé pris pour l'année 1 (RVMD coût des ventes 327 k$) → chaque valeur porte la fin et la
+  durée de sa période, confrontées par le code à la colonne ; la question nomme un exercice par l'année où il finit.
+- **Limites constatées** : la durée est **déclarée** par le modèle — « 2026 (remaining three months) » déclaré
+  12 mois (RVMD), et un échéancier d'amortissement des seuls actifs incorporels pris pour les amortissements totaux
+  (le sens échappe à la garde). NVDA impôt 2027 (16-18 %) toujours manqué au 3ᵉ passage alors que la lecture le cite
+  dans ses recherches : la stabilité (I11) reste à mesurer.
+- **Constat principal** : le dossier d'une société ne contient presque rien de ce que la commande demande, parce que
+  la commande demande **des années futures** (A1-A5) et des niveaux de long terme, que la société ne publie pas, sauf
+  la prévision de l'année en cours. Les « pas au dossier » sont honnêtes (documents et lignes nommés) : ce n'est pas un
+  défaut de lecture. Les coûts relèvent de la **tendance publiée** (M4) et de la prévision de la direction ; les marchés
+  du **dehors** (lot 3) ou de l'estimation (lot 4).
+- **Premier « déjà au dossier » réel (I7)** : le chiffre d'affaires **Hyperscale par trimestre** de l'exercice 2027
+  (37,9 / 48,7 / 60,1 Md$) est écrit dans les commentaires du directeur financier, alors que le classeur ne l'a pas
+  (il n'est pas dans les comptes structurés) : défaut de rangement à renvoyer à M4 / M7.
+
+**Question pour l'utilisateur (à poser avant le lot 3)** — *Ce que ferait un vrai fonds* : pour les coûts, l'analyste
+ne cherche pas cinq années de chiffres ; il prend l'année 1 dans la prévision de la direction (ou la tendance récente),
+fixe un niveau de long terme (« marge normative »), et le modèle fait la transition. Faut-il (a, recommandé) ne
+commander à la recherche que l'année 1 et le niveau de long terme des coûts, les années intermédiaires étant calculées
+par la convergence du classeur ; ou (b) garder la commande année par année (la recherche les laissera presque toutes
+« pas au dossier », puis à l'estimation) ? Et : l'écart posé autour d'un chiffre seul (± 10 % société, ± 25 % cabinet)
+vous convient-il comme valeur de départ ?

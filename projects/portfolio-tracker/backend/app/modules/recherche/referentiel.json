@@ -1,5 +1,5 @@
 {
-  "version": "1.0.0",
+  "version": "1.1.0",
   "_role": "Le référentiel de la recherche ciblée (M8) : ce que le code tient pour vrai sans modèle. Arbitrages du 2026-12-22 (`roadmap/V3/M8-recherche-ciblee.md` §4). Changer un seuil ici ne touche aucun fichier de code.",
   "perimetre": {
     "_role": "Arbitrage n° 1 : par poids jusqu'à couvrir `couverture` du chiffre d'affaires (une part non publiée compte par son parent, une seule fois), plus les hypothèses touchées par un débat ; toujours, quel que soit leur poids, les lignes de coûts et de la société et les lignes de dépense (plateformes, `statuts_toujours`) (ce que la valorisation lira du classeur). Le reste reçoit la tendance passée publiée, marquée comme telle.",
@@ -121,5 +121,50 @@
     "_role": "Arbitrage n° 2 (pilotage senior) : les `moteurs` hypothèses les plus lourdes montrées avec leurs trois valeurs et leur source ; `sondage` hypothèses entrées seules tirées au hasard hors des moteurs, dont vos verdicts donnent le taux d'erreur.",
     "moteurs": 5,
     "sondage": 3
+  },
+  "dossier": {
+    "_role": "Lot 2 (la lecture du dossier). *Ce que ferait un vrai fonds* : l'analyste ouvre le dossier une fois — les derniers documents de chaque genre d'abord, puis les plus anciens — la liste des cases en main, et pour chaque case note le chiffre et la ligne qui le porte, ou « pas dans le dossier » et où il a regardé. La chemise est la même pour toutes les lectures d'un passage (une lecture par ligne du classeur) : seul le bas du message change, ce que le fournisseur sert depuis son cache. Un document n'est jamais coupé : il est montré en entier ou omis, nommé. Le modèle recopie le chiffre tel qu'écrit et son échelle ; le code calcule la valeur.",
+    "genres": [
+      "presentation_aux_investisseurs",
+      "annonces_importantes",
+      "comptes_intermediaires",
+      "derniers_comptes_annuels",
+      "liste_des_programmes_ou_produits",
+      "document_de_convocation"
+    ],
+    "_genres": "L'ordre de priorité sous le plafond : d'abord le document le plus récent de chaque genre, dans cet ordre ; puis les autres, genre par genre, du plus récent au plus ancien.",
+    "caracteres_max": 1600000,
+    "_caracteres_max": "≈ 400 000 jetons ; mesuré le 2026-12-22 : NVDA 1,52 M caractères en tout, RVMD 2,26 M (trois rapports trimestriels de 450 000 caractères) ; le modèle lit jusqu'à 1 M de jetons.",
+    "modele": "deepseek-ai/DeepSeek-V4.1-Flash-1017",
+    "temperature": 0,
+    "max_jetons": 8000,
+    "echelles": {
+      "unite": 1,
+      "millier": 1000.0,
+      "million": 1000000.0,
+      "milliard": 1000000000.0,
+      "pourcent": 0.01
+    },
+    "unites_en_pourcent": [
+      "%",
+      "%/an",
+      "(0-1)"
+    ],
+    "ecart_d_un_chiffre_seul": {
+      "societe": 0.1,
+      "tiers_publie": 0.15,
+      "cabinet_cite": 0.25
+    },
+    "_ecart_d_un_chiffre_seul": "Quand la source ne donne qu'un chiffre (ni bas et haut, ni « plus ou moins »), le code pose bas et haut à ± cet écart selon le rang de la source et nomme la méthode dans la fiche (« écart du référentiel »). Valeur de départ, à confirmer par l'utilisateur.",
+    "consigne": "Vous êtes analyste financier. On vous montre le dossier d'une société cotée : ses documents (D1, D2…), lignes numérotées (L1, L2…), datés. Puis une liste d'HYPOTHÈSES de son modèle de prévision (H1, H2…), chacune avec sa définition, son unité et les périodes demandées. Pour chaque hypothèse, cherchez dans le dossier SEULEMENT le chiffre que la société (ou un cabinet d'études qu'elle cite) écrit pour cette grandeur, à cette période. Ne calculez rien, n'estimez rien, ne déduisez rien d'autres chiffres : un chiffre se recopie tel qu'il est écrit. Rendez CHAQUE période pour laquelle le chiffre est écrit, même si les autres périodes demandées manquent : une réponse partielle est attendue (souvent seule la première année figure, dans les prévisions de la société) ; « pas_au_dossier » seulement si aucune période n'est trouvée. Une période correspond quand ses dates correspondent : un exercice clos le 31 décembre est l'année civile. Si plusieurs documents donnent le chiffre pour la même période, citez le plus récent. Si la source donne une fourchette, citez-la : « entre A et B » se rend dans bas et haut (central null si la source n'écrit pas de chiffre central) ; un « plus ou moins X % » écrit avec le chiffre se rend dans plus_ou_moins (la même phrase, ecrit X, echelle pourcent). Ne laissez jamais de côté une fourchette ou un « plus ou moins » écrit. Pour chaque chiffre : le document, la ligne, la phrase recopiée mot pour mot depuis cette ligne, le chiffre tel qu'écrit dans la phrase (« ecrit », sans l'unité monétaire) et son échelle parmi unite, millier, million, milliard, pourcent (l'échelle peut être dite ailleurs, par exemple « in millions » en tête d'un tableau). Pour chaque valeur, indiquez la période que la source attribue au chiffre : « fin » (date de fin, AAAA-MM-JJ), « mois » (sa durée en mois : 12 pour un exercice, 3 pour un trimestre) et « periode » (ses mots, par exemple « fiscal 2027 »). Un chiffre ne vaut que pour la période dont il parle : le chiffre d'un trimestre n'est pas celui d'un exercice, un chiffre passé n'est pas une prévision. rang : « societe » si la société l'affirme elle-même ; « cabinet_cite » si la phrase reprend le chiffre d'un cabinet d'études (alors son nom et sa date). Si le dossier ne contient pas ce chiffre : sort « pas_au_dossier », et dites où vous avez regardé (documents et sections) et ce que vous y avez trouvé à la place. Répondez en JSON : {\"hypotheses\": [{\"id\": \"H1\", \"sort\": \"trouvee|pas_au_dossier\", \"rang\": \"societe|cabinet_cite\", \"cabinet\": \"\", \"date_du_cabinet\": \"\", \"valeurs\": [{\"colonne\": \"A1\", \"fin\": \"2027-01-31\", \"mois\": 12, \"periode\": \"fiscal 2027\", \"central\": {\"document\": \"D1\", \"ligne\": 12, \"phrase\": \"...\", \"ecrit\": \"65.0\", \"echelle\": \"milliard\"}, \"bas\": null, \"haut\": null, \"plus_ou_moins\": null}], \"recherches\": [{\"ou\": \"D2, section Outlook\", \"cherche\": \"...\", \"trouve\": \"...\"}]}]} — « plus_ou_moins », s'il est écrit, est un chiffre cité comme les autres, en pourcent. Une hypothèse sans période demandée prend la colonne \"\".",
+    "periode": {
+      "_role": "La période qu'une source attribue à un chiffre est rendue en dates (fin de la période, durée en mois) et confrontée par le code à la colonne commandée : la fin à moins de `jours_d_ecart` jours de celle de la colonne, la durée égale à celle du genre de la colonne (`mois_par_genre`). Constat du 2026-12-22 : un trimestre passé rendu comme valeur de l'année 1 (RVMD, coût des ventes).",
+      "jours_d_ecart": 45,
+      "mois_par_genre": {
+        "exercice": 12,
+        "projection": 12,
+        "trimestre": 3
+      }
+    }
   }
 }

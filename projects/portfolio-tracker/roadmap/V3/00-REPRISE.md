@@ -2,7 +2,7 @@
 id: reprise-cartes-provenance
 status: prompt-de-reprise
 created: 2026-08-19
-updated: 2026-12-22 (M8 lot 1 construit, M7 clos sous réserve H12) — historique des mises à jour : `git log` de ce fichier
+updated: 2026-12-22 (M8 lots 1 et 2 construits, M7 clos sous réserve H12) — historique des mises à jour : `git log` de ce fichier
 project: portfolio-tracker
 role: >
   Prompt de reprise du chantier V3. Ne porte que l'ÉTAT, le PROCHAIN PAS et les pointeurs. Récit →
@@ -18,14 +18,15 @@ role: >
 
 ## ➜ Prochain pas
 
-**2026-12-22 — M7 CLOS sous réserve de H12, M8 « Recherche ciblée » OUVERT** (`roadmap/V3/M8-recherche-ciblee.md`) :
-questions §4 tranchées (90 % du CA + coûts et paramètres de valorisation ; pilotage SENIOR confirmé — valeur vérifiée
-entrée seule, une validation par société sur synthèse, sondage de trois ; passe ventes au pic ; cabinet cité admis).
-**Lot 1 CONSTRUIT le 2026-12-22, non déployé (pur, rien de branché)** : module `recherche` (tables `enquete_`),
-`check_recherche` 70/0, négatif 59/59, suite 8541 (seul rouge connu). Périmètre réel : NVDA 28 hypothèses (au lieu de
-69), RVMD 29 + 4 ventes au pic. Mesure gratuite : la recherche par mots ne mesure pas I7 (bruit) ; aucun chiffre de
-marché au dossier pour Hyperscale, ACIE, PDAC 2L+ → **lot 3 (dehors) sur le chemin critique**. **Prochain : lot 2**
-(lecture du dossier, payante, plafond 1 $ par société). Réserve M7 : votre regard sur l'écran du classeur (H12), puis archivage.
+**2026-12-22 — M8 « Recherche ciblée » : lots 1 et 2 CONSTRUITS, non déployés (purs + outil de mesure, rien de
+branché)** (`roadmap/V3/M8-recherche-ciblee.md` §5). Lot 2 = la lecture du dossier : chemise de documents entiers (même
+début de message → cache : **≈ 0,04 $ par société et par passage**), une lecture par ligne, chaque chiffre vérifié par
+le code (période datée, échelle, écrit dans la phrase, mot pour mot par M3). `check_recherche` 96/0, négatif 80/80,
+suite 8566 (seul rouge connu). Mesure réelle (`tools/mesurer_recherche.sh lire TICKER`, transaction annulée) : NVDA 1/30
+trouvées, RVMD 2/33, 0 refus — la commande demande des années futures que la société ne publie pas ; premier « déjà au
+dossier » réel : Hyperscale par trimestre (commentaires du CFO) absent du classeur → M4/M7. **Prochain : la question du
+§5 lot 2 à l'utilisateur** (coûts : année 1 + niveau de long terme seulement, la transition calculée ? écart d'un
+chiffre seul ±10/±25 % ?), puis lot 3 (le dehors). Réserve M7 : votre regard sur l'écran du classeur (H12), puis archivage.
 
 **M6 « Carte des sources de profit » OUVERT le 2026-12-12** (`roadmap/V3/M6-carte-sources-profit.md` ; détail du
 construit : `app/modules/carte/ARCHITECTURE.md` ; récit des lots 1 à 4 : archive, « 2026-12-12 — M6 lots 1 à 4 »).

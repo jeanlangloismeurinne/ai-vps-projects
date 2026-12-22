@@ -20,6 +20,12 @@ Hors ligne : aucune base, aucun réseau, aucune dépense ; `negatif_recherche.sh
        (92,9 %), Edge hors, coûts tous dedans, Hugging Face en passe légère ; RVMD — daraxonrasib × PDAC 2L+ (100 %),
        zoldonrasib × CRC 1L par son débat, la plateforme dedans, quatre ventes au pic en passe légère ; NVDA consensus
        A1 lu comme repère
+  [L9] la lecture du dossier (lot 2, modèle simulé, dossier en mémoire) : la chemise montre le dernier document de
+       chaque genre d'abord, entier, lignes numérotées, et nomme chaque omis (plafond) ; toutes les lectures commencent
+       par la même chemise ; une lecture par ligne ; chaque chiffre cité mot pour mot, écrit dans sa phrase, mis à
+       l'échelle par le code ; plus ou moins publié, fourchette seule (milieu), chiffre seul (écart du référentiel,
+       nommé) ; refus nommés (chiffre non écrit, échelle contraire à l'unité, paraphrase, document non montré,
+       hypothèse inconnue, « pas au dossier » sans recherche) ; lecture en échec comptée ; plafond de dépense
 """
 from __future__ import annotations
 
@@ -186,7 +192,7 @@ def perim(*a_, **k_):
 
 
 # ── [L1] référentiel ────────────────────────────────────────────────────────────────────────────────
-chk(lambda: REF["version"] == "1.0.0", "[L1] le référentiel se charge et se valide")
+chk(lambda: REF["version"] == "1.1.0", "[L1] le référentiel se charge et se valide")
 for chemin, valeur, quoi in ((("perimetre", "couverture"), 0, "couverture nulle"),
                              (("rupture", "facteur"), 1, "facteur de rupture ≤ 1"),
                              (("passe_legere", "par_methode"), {"inconnue": ["ventes_au_pic"]}, "méthode inconnue"),
@@ -388,5 +394,232 @@ chk(lambda: "débat" in lr.get(("zoldonrasib", "crc 1l"), ""), "[L8] RVMD : zold
 chk(lambda: "plateforme" in lr.get(("ras on inhibitors", "#plateformes"), ""), "[L8] RVMD : la plateforme (dépense) dedans")
 chk(lambda: len(pr.passe_legere) == 4 and {c.variable for c in (pr.passe_legere if pr else ())} == {"ventes_au_pic"},
         "[L8] RVMD : quatre ventes au pic en passe légère")
+
+# ── [L9] la lecture du dossier (lot 2) ──────────────────────────────────────────────────────────────
+import asyncio  # noqa: E402
+
+from app.modules.chef_de_dossier.contrat import Depense  # noqa: E402
+from app.modules.connaissance import contrat as M3  # noqa: E402
+from app.modules.recherche import dossier as RD  # noqa: E402
+
+LECTEUR = json.loads((BACKEND / "app/modules/connaissance/referentiel.json").read_text())["lecteur"]["version"]
+DOC_A = ["Quarterly Report", "Revenue for the quarter was $260.0 million.", "Outlook",
+         "Revenue for the second quarter is expected to be $280.0 million, plus or minus 2%.",
+         "According to Gartner, the alpha grand market was $3.2 billion in 2026 and is expected to reach $4.0 billion "
+         "in 2027.",
+         "Our cost of revenue was 41.5% of revenue.",
+         "The beta x market was between $100 million and $120 million in 2026."]
+DOC_B = ["Older quarter", "Revenue for the older quarter was $240.0 million."]
+DOC_C = ["Press release", "Peak sales of gamma could reach $1.5 billion.", "We expect strong demand."]
+DOC_D = ["Annual report"] + [f"Item {i}. Long section about the business of Fictive Corp." for i in range(40)]
+
+
+def lecture_m3(emp, genre, publie, lignes):
+    return ({"empreinte": emp, "emetteur": "Fictive", "genre": genre, "lecteur": LECTEUR, "statut": "lue",
+             "nb_lignes": len(lignes), "raison": "", "detail": "", "adresse": f"https://ex.test/{emp}",
+             "publie_le": publie, "faits_au": publie, "lue_le": "2026-12-22"}, lignes)
+
+
+async def depot_l9():
+    d = M3.DepotMemoire()
+    for x in (lecture_m3("doc-a", "comptes_intermediaires", "2026-11-05", DOC_A),
+              lecture_m3("doc-b", "comptes_intermediaires", "2026-08-05", DOC_B),
+              lecture_m3("doc-c", "annonces_importantes", "2026-10-01", DOC_C),
+              lecture_m3("doc-d", "derniers_comptes_annuels", "2026-02-25", DOC_D),
+              lecture_m3("doc-x", "page_inconnue", "2026-12-01", ["Not a genre of the chemise."])):
+        await d.ranger_lecture(*x)
+    return d
+
+
+def run(co):
+    try:
+        return asyncio.run(co)
+    except Exception as exc:  # noqa: BLE001
+        print(f"    (levée : {type(exc).__name__} {exc})")
+        return None
+
+
+FINS = {"A1": "2026-12-31", "A2": "2027-12-31", "A3": "2028-12-31", "A4": "2029-12-31", "A5": "2030-12-31",
+        "A9": "2034-12-31"}
+
+
+def per(col, mois=12, fin=None):
+    return {"colonne": col, "fin": fin or FINS[col], "mois": mois}
+
+
+def cit(doc, ligne, phrase, ecrit, echelle):
+    return {"document": doc, "ligne": ligne, "phrase": phrase, "ecrit": ecrit, "echelle": echelle}
+
+
+class Simule:
+    """Le modèle simulé : il lit le message (la chemise, puis les hypothèses en JSON) et répond selon la ligne."""
+
+    def __init__(self, cout=0.01, echoue=()):
+        self.messages, self.cout, self.echoue = [], cout, echoue
+
+    async def completer(self, *, modele, consigne, message, temperature, max_jetons):
+        self.messages.append(message)
+        qs = json.loads(message.split("HYPOTHÈSES À CHERCHER\n", 1)[1])
+        docs = dict(re.findall(r"^=== (D\d+) · \S+ · publié le \S+ · https://ex.test/(\S+) ===$", message, re.M))
+        par = {v: k for k, v in docs.items()}        # empreinte → D…
+        A, C_ = par.get("doc-a", "D?"), par.get("doc-c", "D?")
+        if qs and qs[0]["ligne"] in self.echoue:
+            raise _Echec("délai dépassé", Depense(modeles_usd=self.cout))
+        out = []
+        for q in qs:
+            g = (q["ligne"], q["grandeur"])
+            h = {"id": q["id"]}
+            if g == ("reperes", "prévision de la direction"):
+                h.update(sort="trouvee", rang="societe", periode="second quarter", valeurs=[{
+                    "colonne": "", "central": cit(A, 4, DOC_A[3], "280.0", "million"),
+                    "plus_ou_moins": cit(A, 4, DOC_A[3], "2", "pourcent")}])
+            elif g == ("grand", "taille du marché"):
+                h.update(sort="trouvee", rang="cabinet_cite", cabinet="Gartner", date_du_cabinet="2026", valeurs=[
+                    {**per("A1"), "central": cit(A, 5, DOC_A[4], "3.2", "milliard")},
+                    {**per("A2"), "central": cit(A, 5, DOC_A[4], "4.0", "milliard")},
+                    {**per("A3"), "central": cit(A, 5, DOC_A[4], "5.0", "milliard")},
+                    {**per("A4", mois=3), "central": cit(A, 5, DOC_A[4], "3.2", "milliard")},
+                    {**per("A5", fin="2026-12-31"), "central": cit(A, 5, DOC_A[4], "3.2", "milliard")},
+                    {**per("A9"), "central": cit(A, 5, DOC_A[4], "4.0", "milliard")}])
+            elif g == ("grand", "part prise"):
+                h.update(sort="pas_au_dossier", recherches=[{"ou": f"{A}, Outlook", "cherche": "part de marché",
+                                                             "trouve": "la taille du marché seulement"}])
+            elif g == ("grand", "chiffre d'affaires de la ligne"):
+                h.update(sort="pas_au_dossier", recherches=[])
+            elif g == ("petit", "taille du marché"):
+                h.update(sort="trouvee", rang="societe", valeurs=[
+                    {**per("A1"), "central": cit(A, 5, "The petit market was $3.2 billion in 2026.", "3.2",
+                                                     "milliard")}])
+            elif g == ("petit", "part prise"):
+                h.update(sort="trouvee", rang="societe", valeurs=[
+                    {**per("A1"), "central": cit("D9", 5, DOC_A[4], "3.2", "pourcent")}])
+            elif g == ("cout_des_ventes", "part du chiffre d'affaires"):
+                h.update(sort="trouvee", rang="societe", valeurs=[
+                    {**per("A1"), "central": cit(A, 6, DOC_A[5], "41.5", "million")}])
+            elif g == ("x", "taille du marché"):
+                h.update(sort="trouvee", rang="societe", valeurs=[
+                    {**per("A1"), "central": None, "bas": cit(A, 7, DOC_A[6], "100", "million"),
+                     "haut": cit(A, 7, DOC_A[6], "120", "million")}])
+            elif g == ("gamma", "ventes au pic"):
+                h.update(sort="trouvee", rang="societe", valeurs=[
+                    {"colonne": "", "central": cit(C_, 2, DOC_C[1], "1.5", "milliard")}])
+            else:
+                h.update(sort="pas_au_dossier", recherches=[{"ou": "tout le dossier", "cherche": q["grandeur"],
+                                                             "trouve": "rien"}])
+            out.append(h)
+        if qs and qs[0]["ligne"] == "grand":
+            out.append({"id": "H99", "sort": "pas_au_dossier"})
+        return {"hypotheses": out}, Depense(modeles_usd=self.cout)
+
+
+class _Echec(RuntimeError):
+    def __init__(self, motif, depense):
+        super().__init__(motif)
+        self.depense = depense
+
+
+import re  # noqa: E402
+
+LIRE = [c for c in KF.commande if tuple(c.ligne) in {REP, GRAND, PETIT, CV, BX, GAMMA, EPS}
+        and c.variable != "probabilite_de_succes"]
+
+
+async def _l9(cout=0.01, plafond=None, echoue=("epsilon",), ref=None):
+    d = await depot_l9()
+    m = Simule(cout=cout, echoue=echoue)
+    lu = await R.lire_le_dossier(d, KF, LIRE, modele=m, le="2026-12-22", auteur="m8-lot2", plafond_usd=plafond,
+                                 referentiel_=ref)
+    return lu, m
+
+
+L9 = run(_l9())
+lu9, m9 = L9 if L9 else (None, None)
+ch9 = lu9.chemise if lu9 else None
+fi9 = {(tuple(f.ligne), f.variable): f for f in (lu9.fiches if lu9 else ())}
+ref9 = " | ".join(lu9.refus) if lu9 else ""
+
+
+def f9(cle, var):
+    return fi9.get((cle, var))
+
+
+chk(lambda: [x.empreinte for x in ch9.documents] == ["doc-c", "doc-a", "doc-d", "doc-b"],
+    "[L9] chemise : le dernier document de chaque genre d'abord (ordre des genres), puis les plus anciens ; un genre "
+    "hors liste n'est pas lu")
+chk(lambda: "L4: Revenue for the second quarter is expected" in ch9.texte and "=== D2 · comptes_intermediaires" in ch9.texte,
+    "[L9] chemise : documents entiers, lignes numérotées")
+chk(lambda: len(m9.messages) == 7 and all(x.startswith(ch9.texte + "\n\nHYPOTHÈSES") for x in m9.messages),
+    "[L9] une lecture par ligne ; toutes commencent par la même chemise (cache)")
+pv = f9(REP, "prevision_de_la_direction")
+chk(lambda: pv.sort == R.TROUVEE and pv.valeurs[0].central == 280e6 and abs(pv.valeurs[0].bas - 274.4e6) < 1
+    and abs(pv.valeurs[0].haut - 285.6e6) < 1 and "plus ou moins publié" in pv.motif
+    and pv.pieces[0].periode == "second quarter" and pv.pieces[0].extrait == DOC_A[3],
+    "[L9] prévision : 280,0 M$ ± 2 % publiés → 274,4 / 280 / 285,6 M$, pièce mot pour mot, période dite")
+chk(lambda: R.verifier(pv, KF) == (), "[L9] une fiche lue juste ne porte aucun signal du code")
+tm = f9(GRAND, "taille_du_marche")
+chk(lambda: [v.colonne for v in tm.valeurs] == ["A1", "A2"] and tm.valeurs[0].central == 3.2e9
+    and tm.pieces[0].cabinet == "Gartner" and tm.pieces[0].date == "2026" and tm.pieces[0].rang == R.CABINET_CITE
+    and abs(tm.valeurs[0].bas - 3.2e9 * 0.75) < 1 and "± 25 %" in tm.motif,
+    "[L9] cabinet cité : nommé, daté ; chiffre seul → écart du référentiel selon le rang (± 25 %), nommé")
+chk(lambda: "A3 : central — le chiffre '5.0' n'est pas écrit dans la phrase citée" in ref9,
+    "[L9] un chiffre absent de la phrase citée est refusé, nommé", )
+chk(lambda: "colonne 'A9' non commandée" in ref9, "[L9] une colonne non commandée est refusée")
+chk(lambda: "A4 : période du chiffre de 3 mois, la colonne A4 en compte 12" in ref9,
+    "[L9] le chiffre d'un trimestre n'est pas celui d'une année : refusé")
+chk(lambda: "A5 : période du chiffre close le 2026-12-31, la colonne A5 le 2030-12-31" in ref9,
+    "[L9] le chiffre d'une autre année : refusé")
+chk(lambda: "fin 2026-12-31, 12 mois" in tm.pieces[0].periode, "[L9] la pièce garde la période datée par la source")
+chk(lambda: "l'exercice qui se termine en 2026 (fin le 2026-12-31, 12 mois)" in m9.messages[1],
+    "[L9] la question nomme un exercice par l'année où il se termine, et le date")
+chk(lambda: a(R.verifier(tm, KF), "colonnes rendues"),
+    "[L9] des colonnes manquantes restent signalées par le code (exception)")
+pm = f9(GRAND, "part_de_marche")
+chk(lambda: pm.sort == R.INTROUVABLE and pm.recherches[0].lieu == R.DOSSIER and "Outlook" in pm.recherches[0].requete,
+    "[L9] pas au dossier : introuvable AU DOSSIER, recherches nommées")
+chk(lambda: f9(GRAND, BASE) is None and "« pas au dossier » sans dire où" in ref9,
+    "[L9] « pas au dossier » sans recherche nommée : refusé")
+chk(lambda: f9(PETIT, "taille_du_marche") is None and "citation refusée par la base de connaissance" in ref9,
+    "[L9] une paraphrase est refusée par M3 (mot pour mot)")
+chk(lambda: f9(PETIT, "part_de_marche") is None and "document non montré 'D9'" in ref9,
+    "[L9] un document non montré est refusé")
+chk(lambda: f9(CV, "part_du_chiffre_affaires") is None and "échelle 'million' incompatible avec l'unité '%'" in ref9,
+    "[L9] une échelle contraire à l'unité est refusée")
+bx = f9(BX, "taille_du_marche")
+chk(lambda: bx.valeurs[0].bas == 100e6 and bx.valeurs[0].haut == 120e6 and bx.valeurs[0].central == 110e6
+    and "milieu de la fourchette publiée" in bx.motif, "[L9] fourchette seule : bas et haut cités, le milieu par le code")
+gp = f9(GAMMA, "ventes_au_pic")
+chk(lambda: gp.valeurs[0].central == 1.5e9 and abs(gp.valeurs[0].haut - 1.65e9) < 1 and "± 10 %" in gp.motif,
+    "[L9] chiffre seul de la société : ± 10 %, nommé")
+chk(lambda: "hypothèse inconnue 'H99'" in ref9, "[L9] une hypothèse inconnue de la réponse est refusée")
+chk(lambda: any("lecture en échec" in m for c, m in lu9.non_lues if tuple(c.ligne) == EPS)
+    and abs(lu9.depense_usd - 0.07) < 1e-9, "[L9] une lecture en échec : hypothèses nommées non lues, dépense comptée")
+L9b = run(_l9(cout=0.6, plafond=1.0, echoue=()))
+lub = L9b[0] if L9b else None
+chk(lambda: len(lub.appels) == 1 and len(lub.non_lues) == len(LIRE) - 1 and all("plafond" in m for _, m in lub.non_lues),
+    "[L9] plafond : la lecture suivante n'est pas faite si la dépense faite plus la dernière le dépasse")
+r_pl = copy.deepcopy(REF)
+r_pl["dossier"]["caracteres_max"] = len("\n".join(["=== D1 · annonces_importantes · publié le 2026-10-01 · "
+                                                   "https://ex.test/doc-c ==="] + [f"L{i}: {x}" for i, x in
+                                                                                   enumerate(DOC_C, 1)])) + 1
+L9c = run(_l9(ref=r_pl, echoue=()))
+chc = L9c[0].chemise if L9c else None
+chk(lambda: [x.empreinte for x in chc.documents] == ["doc-c"] and {e for e, _, _ in chc.omis} >= {"doc-a", "doc-b", "doc-d"}
+    and all("plafond" in m for _, _, m in chc.omis), "[L9] plafond de la chemise : jamais un document coupé, chaque omis nommé")
+r_bad = copy.deepcopy(REF)
+r_bad["dossier"]["ecart_d_un_chiffre_seul"].pop("cabinet_cite")
+
+
+def _refuse(r):
+    try:
+        RC.valider(r)
+        return False
+    except R.ReferentielInvalide:
+        return True
+
+
+chk(lambda: _refuse(r_bad), "[L1] refusé : dossier — un écart manquant pour un rang de source")
+r_bad2 = copy.deepcopy(REF)
+r_bad2["dossier"]["echelles"].pop("pourcent")
+chk(lambda: _refuse(r_bad2), "[L1] refusé : dossier — échelles sans « pourcent »")
 
 sys.exit(B.summary())

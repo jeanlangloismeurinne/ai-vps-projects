@@ -8,6 +8,7 @@ cd "$(dirname "$0")/.." || exit 1
 CHECK="checks/check_recherche.py"
 CO="app/modules/recherche/coeur.py"
 RF="app/modules/recherche/referentiel.json"
+DO="app/modules/recherche/dossier.py"
 
 mutations=(
 # [L1] la couverture n'est plus vérifiée.
@@ -128,6 +129,48 @@ mutations=(
 "$CO¦    sans = tuple(c for c in (*per.dans, *per.passe_legere) if (_cle(c.ligne), c.variable) not in repondues)¦    sans = tuple(c for c in per.dans if (_cle(c.ligne), c.variable) not in repondues)¦[L7] la passe légère sans réponse est listée"
 # [L8] le consensus du classeur n'est plus lu.
 "$CO¦        cs = classeur.case(ligne, variable, c)¦        cs = None¦[L8] NVDA : le consensus de l'année 1 lu comme repère (406,9 / 423,6 / 433,3 Md\$)"
+# [L9] lot 2 — la chemise ne met plus le dernier de chaque genre d'abord.
+"$DO¦    return premiers + [x for x in tries if x not in premiers]¦    return tries¦[L9] chemise : le dernier document de chaque genre d'abord"
+# [L9] lignes non numérotées.
+"$DO¦[f\"L{n}: {l}\" for n, l in enumerate(lignes, 1)]¦list(lignes)¦[L9] chemise : documents entiers, lignes numérotées"
+# [L9] un document trop long est coupé au lieu d'être omis.
+"$DO¦        if total + len(bloc) > plafond:¦        if False:¦[L9] plafond de la chemise : jamais un document coupé, chaque omis nommé"
+# [L9] le chiffre n'est plus cherché dans la phrase.
+"$DO¦    return n[0] if n[0] in _nombres(phrase) else None¦    return n[0]¦[L9] un chiffre absent de la phrase citée est refusé"
+# [L9] l'échelle n'est plus confrontée à l'unité.
+"$DO¦    if en_pourcent != (echelle == \"pourcent\"):¦    if False:¦[L9] une échelle contraire à l'unité est refusée"
+# [L9] une citation refusée par M3 passe quand même (la phrase proposée gardée).
+"$DO¦        return f\"citation refusée par la base de connaissance ({doc.id}) — {exc}\"¦        return n, C.Piece(document=doc.empreinte, extrait=phrase, rang=rang)¦[L9] une paraphrase est refusée par M3"
+# [L9] le document montré n'est plus exigé.
+"$DO¦    if doc is None:¦    if doc is None and False:¦[L9] un document non montré est refusé"
+# [L9] un « pas au dossier » sans recherche accepté.
+"$DO¦        if not rf:¦        if False:¦[L9] « pas au dossier » sans recherche nommée : refusé"
+# [L9] le plus ou moins publié ignoré (écart du référentiel à la place).
+"$DO¦        elif isinstance(v.get(\"plus_ou_moins\"), Mapping):¦        elif False:¦[L9] prévision : 280,0 M\$ ± 2 % publiés"
+# [L9] l'écart d'un chiffre seul pris au rang « société » pour tous.
+"$DO¦    ecart = float(r[\"dossier\"][\"ecart_d_un_chiffre_seul\"][rang])¦    ecart = float(r[\"dossier\"][\"ecart_d_un_chiffre_seul\"][\"societe\"])¦[L9] cabinet cité : nommé, daté"
+# [L9] la fourchette seule prend le bas pour central.
+"$DO¦                central, p_c, extra, methode = (bas + haut) / 2, p_b, [p_h], \"milieu de la fourchette publiée\"¦                central, p_c, extra, methode = bas, p_b, [p_h], \"milieu de la fourchette publiée\"¦[L9] fourchette seule : bas et haut cités, le milieu par le code"
+# [L9] une colonne non commandée acceptée.
+"$DO¦        if col not in c.colonnes:¦        if False:¦[L9] une colonne non commandée est refusée"
+# [L9] une hypothèse inconnue avale la réponse.
+"$DO¦                refus.append(f\"{nom} : hypothèse inconnue {hid!r} dans la réponse\")¦                pass¦[L9] une hypothèse inconnue de la réponse est refusée"
+# [L9] la dépense d'un échec n'est plus comptée.
+"$DO¦            depense += cout¦            pass¦[L9] une lecture en échec"
+# [L9] le plafond ne coupe plus.
+"$DO¦        if appels and depense + derniere > plafond:¦        if False:¦[L9] plafond : la lecture suivante n'est pas faite"
+# [L9] une lecture pour tout (plus de groupe par ligne).
+"$DO¦        par.setdefault(c.ligne, []).append(c)¦        par.setdefault((\"tout\", \"\"), []).append(c)¦[L9] une lecture par ligne"
+# [L1] l'écart par rang n'est plus validé.
+"$CO¦    exige(set(e1) == set(C.RANGS_DE_SOURCE) and all(0 < float(x) < 1 for x in e1.values()),¦    exige(True or set(e1) == set(C.RANGS_DE_SOURCE),¦[L1] refusé : dossier — un écart manquant"
+# [L9] la durée de la période n'est plus confrontée.
+"$DO¦    if duree != int(attendus):¦    if False:¦[L9] le chiffre d'un trimestre n'est pas celui d'une année"
+# [L9] la fin de la période n'est plus confrontée.
+"$DO¦    if ecart > int(regle[\"jours_d_ecart\"]):¦    if False:¦[L9] le chiffre d'une autre année"
+# [L9] la période n'est plus vérifiée du tout.
+"$DO¦        if hors:¦        if False:¦[L9] le chiffre d'un trimestre n'est pas celui d'une année"
+# [L9] la question ne date plus l'exercice.
+"$DO¦    if col.genre in (m7.EXERCICE, m7.PROJECTION) and col.fin:¦    if False:¦[L9] la question nomme un exercice par l'année où il se termine"
 )
 source "$(dirname "$0")/_negatif.sh"
 run_mutations

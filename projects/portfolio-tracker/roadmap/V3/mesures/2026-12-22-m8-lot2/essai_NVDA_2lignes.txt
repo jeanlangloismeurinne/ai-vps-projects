@@ -1,0 +1,98 @@
+# NVDA — classeur rang 2480 ; périmètre 28 hypothèses + 2 en passe légère (couverture 92.9 %) ; lu ici : 6
+
+## Chemise : 40 documents, 1,580,853 caractères (≈ 395,213 jetons)
+  D1 presentation_aux_investisseurs  — 16 lignes, 893 car. — https://investor.nvidia.com/events-and-presentations/presentations/default.aspx
+  D2 annonces_importantes 2026-12-09 — 51 lignes, 5,550 car. — https://www.sec.gov/Archives/edgar/data/1045810/000104581026000100/0001045810-26-000100.txt
+  D3 comptes_intermediaires 2026-12-09 — 1202 lignes, 241,410 car. — https://www.sec.gov/Archives/edgar/data/1045810/000104581026000101/nvda-20261025.htm
+  D4 derniers_comptes_annuels 2026-02-25 — 1852 lignes, 351,084 car. — https://www.sec.gov/Archives/edgar/data/1045810/000104581026000021/nvda-20260125.htm
+  D5 liste_des_programmes_ou_produits  — 288 lignes, 18,775 car. — https://www.nvidia.com/en-us/networking/
+  D6 document_de_convocation 2026-05-12 — 1416 lignes, 263,237 car. — https://www.sec.gov/Archives/edgar/data/1045810/000104581026000036/nvda-20260512.htm
+  D7 presentation_aux_investisseurs  — 185 lignes, 10,920 car. — https://s201.q4cdn.com/141608511/files/doc_financials/2027/Q327/NVDA-F3Q27-Quarterly-Presentation.pdf
+  D8 presentation_aux_investisseurs  — 10 lignes, 777 car. — https://investor.nvidia.com/events-and-presentations/presentations/presentation-details/2026/Company-Overview-July/default.aspx
+  D9 annonces_importantes 2026-11-23 — 17 lignes, 3,521 car. — https://www.sec.gov/Archives/edgar/data/1045810/000104581026000090/0001045810-26-000090.txt
+  D10 annonces_importantes 2026-11-23 — 45 lignes, 3,537 car. — https://www.sec.gov/Archives/edgar/data/1045810/000104581026000090/0001045810-26-000090.txt
+  D11 annonces_importantes 2026-11-17 — 194 lignes, 13,158 car. — https://www.sec.gov/Archives/edgar/data/1045810/000104581026000088/0001045810-26-000088.txt
+  D12 annonces_importantes 2026-11-17 — 252 lignes, 26,701 car. — https://www.sec.gov/Archives/edgar/data/1045810/000104581026000088/0001045810-26-000088.txt
+  D13 annonces_importantes 2026-11-17 — 165 lignes, 21,877 car. — https://www.sec.gov/Archives/edgar/data/1045810/000104581026000088/0001045810-26-000088.txt
+  D14 annonces_importantes 2026-11-17 — 49 lignes, 4,721 car. — https://www.sec.gov/Archives/edgar/data/1045810/000104581026000088/0001045810-26-000088.txt
+  D15 annonces_importantes 2026-11-12 — 19 lignes, 3,631 car. — https://www.sec.gov/Archives/edgar/data/1045810/000104581026000082/0001045810-26-000082.txt
+  D16 annonces_importantes 2026-11-12 — 46 lignes, 4,231 car. — https://www.sec.gov/Archives/edgar/data/1045810/000104581026000082/0001045810-26-000082.txt
+  D17 annonces_importantes 2026-09-03 — 56 lignes, 8,428 car. — https://www.sec.gov/Archives/edgar/data/1045810/000104581026000078/0001045810-26-000078.txt
+  D18 annonces_importantes 2026-08-26 — 245 lignes, 23,619 car. — https://www.sec.gov/Archives/edgar/data/1045810/000104581026000073/0001045810-26-000073.txt
+  D19 annonces_importantes 2026-08-26 — 46 lignes, 4,288 car. — https://www.sec.gov/Archives/edgar/data/1045810/000104581026000073/0001045810-26-000073.txt
+  D20 annonces_importantes 2026-08-26 — 158 lignes, 20,479 car. — https://www.sec.gov/Archives/edgar/data/1045810/000104581026000073/0001045810-26-000073.txt
+  D21 annonces_importantes 2026-08-17 — 41 lignes, 10,142 car. — https://www.sec.gov/Archives/edgar/data/1045810/000104581026000069/0001045810-26-000069.txt
+  D22 annonces_importantes 2026-08-17 — 57 lignes, 9,849 car. — https://www.sec.gov/Archives/edgar/data/1045810/000104581026000069/0001045810-26-000069.txt
+  D23 annonces_importantes 2026-07-02 — 44 lignes, 5,649 car. — https://www.sec.gov/Archives/edgar/data/1045810/000104581026000060/0001045810-26-000060.txt
+  D24 annonces_importantes 2026-06-30 — 119 lignes, 7,604 car. — https://www.sec.gov/Archives/edgar/data/1045810/000104581026000056/0001045810-26-000056.txt
+  D25 annonces_importantes 2026-06-18 — 61 lignes, 7,115 car. — https://www.sec.gov/Archives/edgar/data/1045810/000119312526275783/0001193125-26-275783.txt
+  D26 annonces_importantes 2026-05-20 — 236 lignes, 22,071 car. — https://www.sec.gov/Archives/edgar/data/1045810/000104581026000051/0001045810-26-000051.txt
+  D27 annonces_importantes 2026-05-20 — 46 lignes, 4,276 car. — https://www.sec.gov/Archives/edgar/data/1045810/000104581026000051/0001045810-26-000051.txt
+  D28 annonces_importantes 2026-05-20 — 131 lignes, 16,302 car. — https://www.sec.gov/Archives/edgar/data/1045810/000104581026000051/0001045810-26-000051.txt
+  D29 annonces_importantes 2026-05-08 — 41 lignes, 4,166 car. — https://www.sec.gov/Archives/edgar/data/1045810/000104581026000028/0001045810-26-000028.txt
+  D30 annonces_importantes 2026-04-27 — 45 lignes, 5,304 car. — https://www.sec.gov/Archives/edgar/data/1045810/000104581026000026/0001045810-26-000026.txt
+  D31 annonces_importantes 2026-03-06 — 54 lignes, 5,228 car. — https://www.sec.gov/Archives/edgar/data/1045810/000104581026000024/0001045810-26-000024.txt
+  D32 annonces_importantes 2026-02-25 — 178 lignes, 19,387 car. — https://www.sec.gov/Archives/edgar/data/1045810/000104581026000019/0001045810-26-000019.txt
+  D33 annonces_importantes 2026-02-25 — 285 lignes, 27,559 car. — https://www.sec.gov/Archives/edgar/data/1045810/000104581026000019/0001045810-26-000019.txt
+  D34 annonces_importantes 2026-02-25 — 46 lignes, 4,310 car. — https://www.sec.gov/Archives/edgar/data/1045810/000104581026000019/0001045810-26-000019.txt
+  D35 comptes_intermediaires 2026-08-26 — 1037 lignes, 153,416 car. — https://www.sec.gov/Archives/edgar/data/1045810/000104581026000075/nvda-20260726.htm
+  D36 comptes_intermediaires 2026-05-20 — 973 lignes, 141,426 car. — https://www.sec.gov/Archives/edgar/data/1045810/000104581026000052/nvda-20260426.htm
+  D37 liste_des_programmes_ou_produits  — 372 lignes, 22,237 car. — https://www.nvidia.com/en-eu/data-center/dgx-cloud/
+  D38 liste_des_programmes_ou_produits  — 885 lignes, 48,515 car. — https://www.nvidia.com/en-eu/edge-computing/products/igx/
+  D39 liste_des_programmes_ou_produits  — 256 lignes, 15,617 car. — https://www.nvidia.com/en-eu/data-center/products/dsx/
+  D40 liste_des_programmes_ou_produits  — 358 lignes, 19,756 car. — https://www.nvidia.com/en-us/data-center/products/
+  OMIS https://www.nvidia.com/fi-fi/geforce/graphics-cards/ — plafond de 1600000 caractères atteint par des documents prioritaires
+
+## Lectures prévues : 2
+  #societe × reperes : prevision_de_la_direction
+  data center × hyperscale : chiffre_affaires_de_la_ligne, croissance_de_long_terme, croissance_du_marche, part_de_marche, taille_du_marche
+
+## Lecture
+  [lecture #1] 1581369 car. — 0.02924 $ (cumul 0.0292 $) — 19 s
+  [lecture #2] 1585868 car. — 0.00136 $ (cumul 0.0306 $) — 10 s
+
+## Fiches (6)
+- #societe × reperes · prevision_de_la_direction · trouvee
+    sans période : 117.000 Md / 130.000 Md / 143.000 Md
+    méthode : sans période : chiffre seul : ± 10 % (écart du référentiel, source societe)
+    pièce [societe 2026-11-17 · Q4 FY27 (quatrième trimestre de l'exercice 2027)] « •Revenue is expected to be $130.0 billion, plus or minus 3%. NVIDIA is not assuming any Data Center compute revenue from China in its outlook. »
+    cherché (dossier) : lecture du dossier (40 documents montrés en entier) → cité : sans période ← •Revenue is expected to be $130.0 billion, plus or minus 3%. NVIDIA is not assum
+- data center × hyperscale · chiffre_affaires_de_la_ligne · introuvable
+    méthode : pas au dossier (lecture du lot 2) ; le dehors reste à chercher
+    cherché (dossier) : D4 (10-K FY2026), Note 16 Segment Information, tableau Revenue by End Market (L1678-L1689) — chiffre d'affaires Hyperscale pour l'exercice clos le 2026-01-25 → Pas de ligne Hyperscale : le tableau donne Data Center 193,737 (dont Compute 162,361 et Networking 31,376), Gaming 16,042, Professional Visualization 3,191, Automotive 2,349, OEM and Other 619. La ven
+    cherché (dossier) : D6 (proxy 2026), Fiscal 2026 Market Platforms (L157-L161) — chiffre d'affaires Hyperscale FY2026 → Data Center 193.7 milliards, Gaming 16.0, Professional Visualization 3.2, Automotive 2.3 — pas de sous-ligne Hyperscale.
+    cherché (dossier) : D32/D33 (CFO commentary et communiqué T4/FY2026), Revenue by Market Platform — Hyperscale FY2026 → Ventilation par Data Center Compute/Networking, Gaming, ProViz, Automotive, OEM — pas de ligne Hyperscale.
+    cherché (dossier) : D28 (CFO commentary T1 FY2027), D20 (T2 FY2027), D13 (T3 FY2027) — Hyperscale annuel FY2026 → Seulement des trimestres FY2027 (37,869 / 48,710 / 60,136) et T1 FY2026 17,599 ; aucun total annuel FY2026 publié pour Hyperscale.
+- data center × hyperscale · croissance_de_long_terme · introuvable
+    méthode : pas au dossier (lecture du lot 2) ; le dehors reste à chercher
+    cherché (dossier) : D7 (présentation T3 FY27), D8 (Company Overview), D1 (page présentations) — taux de croissance à l'horizon / convergence de la ligne Hyperscale → Aucun taux de croissance pluriannuel ni hypothèse de convergence ; D7 ne contient que des résultats trimestriels et l'outlook T4 FY27 (revenu 130,0 Md$ ±3%).
+    cherché (dossier) : D4 (10-K FY2026) MD&A et Risk Factors ; D3 (10-Q T3 FY27) MD&A — prévision de croissance de Hyperscale → Aucune prévision chiffrée de croissance par ligne ; uniquement des commentaires qualitatifs sur la demande.
+- data center × hyperscale · croissance_du_marche · introuvable
+    méthode : pas au dossier (lecture du lot 2) ; le dehors reste à chercher
+    cherché (dossier) : D7, D8, D1 (présentations investisseurs) — taille de marché Hyperscale et croissance annuelle FY2027-FY2031 → Aucune taille de marché adressable ni taux de croissance de marché ; D7 donne uniquement résultats et outlook trimestriel.
+    cherché (dossier) : D4 (10-K FY2026) Item 1 Business et MD&A — taille du marché / croissance du marché data center → Descriptions qualitatives des marchés (Data Center, Gaming, ProViz, Automotive) sans chiffres de taille de marché ni TCAC.
+    cherché (dossier) : D6 (proxy 2026) — taille de marché → Aucune donnée de taille de marché.
+- data center × hyperscale · part_de_marche · introuvable
+    méthode : pas au dossier (lecture du lot 2) ; le dehors reste à chercher
+    cherché (dossier) : ensemble du dossier — part de marché Hyperscale (revenus de la ligne / taille du marché) pour FY2027-FY2031 → Impossible : ni la taille du marché (H5) ni les revenus futurs de la ligne ne figurent au dossier ; aucune part de marché n'est déclarée.
+- data center × hyperscale · taille_du_marche · introuvable
+    méthode : pas au dossier (lecture du lot 2) ; le dehors reste à chercher
+    cherché (dossier) : D7 (présentation T3 FY27) — taille du marché adressable Hyperscale FY2027-FY2031 → Aucune taille de marché ; seulement revenus trimestriels, marges, EPS, free cash flow et outlook T4 FY27.
+    cherché (dossier) : D4 (10-K FY2026), D3 (10-Q T3 FY27), D6 (proxy) — dépense annuelle des clients Hyperscale / TAM → Aucun chiffre de marché adressable ; mentions qualitatives de la demande et des engagements (supply commitments 390 Md$, etc.) qui ne sont pas des tailles de marché.
+
+## Refus (0)
+
+## Non lues (0)
+
+## Bilan : 1 trouvées au dossier, 5 pas au dossier, 0 refus, 0 non lues, sur 6 hypothèses ; 2 lectures, 0.0306 $
+
+## Synthèse — repère : partiel (lignes calculées : 0 % du chiffre d'affaires de base (seuil 90 %) ; comparaison non tranchée)
+  moteurs : [('data center × hyperscale', 'chiffre_affaires_de_la_ligne'), ('data center × hyperscale', 'croissance_de_long_terme'), ('data center × hyperscale', 'croissance_du_marche'), ('data center × hyperscale', 'part_de_marche'), ('data center × hyperscale', 'taille_du_marche')]
+  exceptions : 5 ; entrées seules : 1 ; sondage : [('#societe × reperes', 'prevision_de_la_direction')]
+    exception · data center × hyperscale · chiffre_affaires_de_la_ligne : introuvable : aucune méthode de rechange proposée
+    exception · data center × hyperscale · croissance_de_long_terme : introuvable : aucune méthode de rechange proposée
+    exception · data center × hyperscale · croissance_du_marche : introuvable : aucune méthode de rechange proposée
+    exception · data center × hyperscale · part_de_marche : introuvable : aucune méthode de rechange proposée
+    exception · data center × hyperscale · taille_du_marche : introuvable : aucune méthode de rechange proposée
+
+(transaction annulée : rien n'est rangé)

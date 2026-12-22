@@ -48,6 +48,22 @@ def valider(r: Mapping[str, Any]) -> None:
         exige(v in variables, f"variable inconnue du classeur : {v}")
     for u in {str(x.get("unite", "")) for x in variables.values()}:
         exige(u in r["bornes"]["par_unite"], f"unité du classeur sans bornes : {u}")
+    # Lot 2 : la lecture du dossier.
+    exige("dossier" in r, "section absente : dossier")
+    d = r["dossier"]
+    exige(len(d.get("genres") or []) > 0 and len(set(d["genres"])) == len(d["genres"]), "dossier.genres : vide ou en double")
+    exige(int(d["caracteres_max"]) > 0 and int(d["max_jetons"]) > 0, "dossier : plafonds ≤ 0")
+    exige(str(d.get("modele", "")).strip() != "" and str(d.get("consigne", "")).strip() != "", "dossier : modèle ou consigne absents")
+    ech = d.get("echelles") or {}
+    exige("pourcent" in ech and "unite" in ech and all(float(x) > 0 for x in ech.values()), "dossier.echelles : unite, pourcent, > 0")
+    exige(set(d.get("unites_en_pourcent") or ()) <= set(r["bornes"]["par_unite"]), "dossier.unites_en_pourcent : unité inconnue")
+    pe = d.get("periode") or {}
+    exige(int(pe.get("jours_d_ecart", -1)) >= 0 and set(pe.get("mois_par_genre") or {}) <= set(m7.GENRES_DE_COLONNE)
+          and all(int(x) > 0 for x in (pe.get("mois_par_genre") or {}).values()) and pe.get("mois_par_genre"),
+          "dossier.periode : jours_d_ecart ≥ 0, mois_par_genre par genre de colonne")
+    e1 = d.get("ecart_d_un_chiffre_seul") or {}
+    exige(set(e1) == set(C.RANGS_DE_SOURCE) and all(0 < float(x) < 1 for x in e1.values()),
+          "dossier.ecart_d_un_chiffre_seul : un écart dans ]0, 1[ par rang de source")
 
 
 def _charge() -> dict[str, Any]:

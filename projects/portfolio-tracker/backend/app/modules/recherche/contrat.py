@@ -19,7 +19,7 @@ from typing import Any, Mapping, Sequence
 
 from app.modules.classeur import contrat as m7
 
-VERSION_CONTRAT = "1.0.0"
+VERSION_CONTRAT = "1.1.0"   # lot 2 : la lecture du dossier (chemise, lecture, période d'une pièce)
 NOM_DU_MODULE = "recherche"
 
 # ── Le sort d'une fiche ─────────────────────────────────────────────────────────────────────────────
@@ -56,6 +56,7 @@ class Piece:
     rang: str
     date: str = ""
     cabinet: str = ""
+    periode: str = ""        # lot 2 : la période que la source attribue au chiffre (dite par elle, jamais devinée)
 
 
 @dataclass(frozen=True)
@@ -166,6 +167,55 @@ class ReferentielInvalide(Exception):
     pass
 
 
+# ── Lot 2 : la lecture du dossier ───────────────────────────────────────────────────────────────────
+@dataclass(frozen=True)
+class DocumentMontre:
+    """Un document de la chemise : son identifiant dans le message (D1…), sa lecture par M3, sa taille."""
+    id: str
+    empreinte: str
+    lecteur: str
+    genre: str
+    publie_le: str
+    adresse: str
+    lignes: int
+    caracteres: int
+
+
+@dataclass(frozen=True)
+class Chemise:
+    """Ce que la lecture montre au modèle : des documents ENTIERS (jamais coupés), les derniers de chaque genre
+    d'abord ; chaque document omis est nommé avec son motif (plafond, source non admise). `texte` : le début du
+    message, le même pour toutes les lectures d'un passage."""
+    documents: tuple[DocumentMontre, ...]
+    omis: tuple[tuple[str, str, str], ...]      # (empreinte, adresse, motif)
+    texte: str
+
+
+@dataclass(frozen=True)
+class Appel:
+    """Une lecture du dossier : le groupe d'hypothèses (une ligne du classeur), ce qu'elle a coûté, son issue."""
+    groupe: str
+    hypotheses: int
+    depense_usd: float
+    issue: str
+
+
+@dataclass(frozen=True)
+class LectureDuDossier:
+    """Ce que la lecture du dossier rend pour un passage : une fiche par hypothèse lue (trouvée, ou introuvable AU
+    DOSSIER avec ses recherches nommées), les propositions refusées par le code (nommées), les hypothèses non lues
+    (plafond atteint, lecture en échec), la chemise, la dépense."""
+    emetteur: str
+    chemise: Chemise
+    fiches: tuple[Fiche, ...]
+    refus: tuple[str, ...]
+    non_lues: tuple[tuple[m7.Commande, str], ...]
+    appels: tuple[Appel, ...]
+    depense_usd: float
+    version_referentiel: str
+    version_contrat: str = VERSION_CONTRAT
+
+
 def referentiel() -> dict[str, Any]:
     from app.modules.recherche import coeur
     return coeur.referentiel()
@@ -192,3 +242,26 @@ def synthese(classeur: m7.Classeur, fiches: Sequence[Fiche], *, graine: str,
     sondage reproductible (l'empreinte du passage) ; le tirage ne dépend jamais de l'ordre des fiches."""
     from app.modules.recherche import coeur
     return coeur.synthese(classeur, fiches, graine=graine, pics=pics, ref=referentiel_)
+
+
+async def chemise(depot_connaissance: Any, *, emetteur: str, fiche_emetteur: Any = None,
+                  referentiel_: Mapping[str, Any] | None = None) -> Chemise:
+    """La chemise d'un passage (gratuite) : les documents lus par M3, d'une source admise par la fiche de l'émetteur,
+    en entier, sous le plafond du référentiel."""
+    from app.modules.recherche import dossier
+    return await dossier.chemise(depot_connaissance, emetteur=emetteur, fiche_emetteur=fiche_emetteur,
+                                 ref=referentiel_)
+
+
+async def lire_le_dossier(depot_connaissance: Any, classeur: m7.Classeur, commandes: Sequence[m7.Commande], *,
+                          modele: Any, le: str, auteur: str, chemise_: Chemise | None = None,
+                          fiche_emetteur: Any = None, plafond_usd: float | None = None,
+                          referentiel_: Mapping[str, Any] | None = None) -> LectureDuDossier:
+    """Lot 2 : lit le dossier pour les hypothèses données (dans l'ordre : la plus lourde d'abord), une lecture par
+    ligne du classeur, sous le plafond de dépense (celui du référentiel par défaut). Chaque chiffre est cité par M3
+    (mot pour mot), écrit dans la phrase citée, mis à l'échelle par le code. `modele` : même forme que le modèle
+    réel de M2 (`completer`)."""
+    from app.modules.recherche import dossier
+    return await dossier.lire(depot_connaissance, classeur, commandes, modele=modele, le=le, auteur=auteur,
+                              chemise_=chemise_, fiche_emetteur=fiche_emetteur, plafond_usd=plafond_usd,
+                              ref=referentiel_)

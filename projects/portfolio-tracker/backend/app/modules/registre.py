@@ -137,8 +137,9 @@ MODULES: tuple[Module, ...] = (
              "exceptions, sondage).",
         # `recherche_` écarté (2026-12-22) : 15 chaînes de l'ancien code le portent ; `enquete_` : 0.
         prefixe_tables="enquete_",
-        # M7 (lot 1) : la commande, les lignes, les cases publiées et le consensus du classeur.
-        lit=("classeur",),
+        # M7 (lot 1) : la commande, les lignes, les cases publiées et le consensus du classeur. M3 (lot 2) : les
+        # documents lus (en entier) et la citation vérifiée mot pour mot.
+        lit=("classeur", "connaissance"),
     ),
 )
 
