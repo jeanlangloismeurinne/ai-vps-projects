@@ -111,7 +111,7 @@ unités, profondeur, rôles de la clé, seuils sont au référentiel.
   « changer de méthode » de M7, détenteur unique), refusée si tous ses moteurs sont déjà introuvables ; rend les
   hypothèses nouvelles qu'elle commande.
 
-## Lot 4b-1 : la proposition par le modèle (`approche.py`, contrat 1.5.0, référentiel 1.5.0 ; 2026-12-22)
+## Lot 4b-1 : la proposition par le modèle (`approche.py`, contrat 1.5.0, référentiel 1.5.0 ; 2026-12-22) — rechange retirée au lot 4b-2
 
 *Ce que ferait un vrai fonds* : devant une case vide au bout de la recherche, l'analyste se demande comment quelqu'un
 d'autre l'aurait chiffrée — une autre méthode dont les moteurs se publient, ou un produit de grandeurs publiées. Il
@@ -134,6 +134,28 @@ propose ; le modélisateur vérifie ; les chiffres viennent ensuite.
   introuvable, profondeur 2) ; lot 4b-3 — classe de référence (cas comparables cherchés), chiffre réuni déclaré par
   la lecture et sa clé ; passage réel NVDA / RVMD.
 
+## Lot 4b-2 : l'étape 0 et la méthode fixée (`approche.py`, contrat 1.6.0, référentiel 1.6.0 ; 2026-12-22 ; gratuit)
+
+*Ce que ferait un vrai fonds* : avant de chercher, l'analyste sait ce qu'il fera d'une case vide — une part de coût
+part des derniers mois publiés, une probabilité de succès s'ancre sur des cas comparables, un consensus se lit ou
+manque ; seule une grandeur qu'on peut reconstruire part en décomposition. La méthode de la ligne suit son stade
+(M7) : la proposition ne la change pas. Guide : M8 § « Arbitrages … (après le lot 4b-1) » et « (suite) ».
+
+- **Carte de publiabilité** (`publiabilite` au référentiel, validée à la lecture) : `a_defaut` donne la suite d'un
+  introuvable parmi `SORTS_A_DEFAUT` (historique, comparables, decomposer, repere, hors_recherche) ; une grandeur
+  absente se décompose ; sans dimension, elle s'estime sur des comparables (motif nommé) ; un repère reste un repère,
+  carte coupée comprise ; `actif` false : règle simple (tout se décompose). `concurrents_et_clients` : déclaré, lu au
+  lot 4b-4. Dehors : la dépense des clients rejoint `dehors.variables`.
+- **`suites`** (contrat, gratuit) : chaque introuvable qui ne se décompose pas, sa suite et son motif ; rendues aussi
+  dans `Approche.suites`. **`a_approcher`** ne garde que les hypothèses à décomposer.
+- **Méthode fixée** : la consigne ne propose plus de rechange ; une rechange rendue est refusée, nommée (le geste
+  pur `modelisation.rechange` reste pour le lot 4b-5 : ligne vendue seulement, après l'échec de la décomposition).
+- **Historique transmis** : `dossier.deja_publie` (détenteur unique, lecture du dossier ET proposition), colonnes
+  les plus récentes d'abord — l'ancienne liste gardait les 12 premières cases dans l'ordre du classeur, donc les plus
+  anciennes. La question de la proposition porte `deja_publie_pour_la_ligne` et `deja_trouve_pendant_ce_passage`.
+- **Mesure gratuite** : `tools/mesurer_recherche.sh suites TICKER` (toute hypothèse du périmètre tenue pour
+  introuvable ; trajectoire et historique transmis par ligne ; suite de chaque hypothèse).
+
 ## Invariant → assert garant
 
 Contrôle : `checks/check_recherche.py` (hors ligne). Preuve qu'il rougit : `checks/negatif_recherche.sh`.
@@ -151,7 +173,8 @@ Contrôle : `checks/check_recherche.py` (hors ligne). Preuve qu'il rougit : `che
 | L10 | Lot 2 bis : pente des coûts (année 1 → long terme, années publiées gardées, pièces), calendrier propre (débat, cassure) en exception, écart d'un chiffre seul (consensus, rang asymétrique), débrayable | `[L10] …` |
 | L11 | Lot 3 : I6 (seules les « pas au dossier », grandeurs publiables), mots proposés puis ceux du code (interrupteur), demandes acceptées par M2, chemise (ordre, non admis, déjà au dossier I7, non lu), documents en tête, rang par le code (société, tiers publié, cabinet nommé dans la phrase), I5 (dossier puis dehors nommés, rien rapporté sans lecture), fusion du passage | `[L11] …` |
 | L12 | Lot 4a : modélisation (unités composées, facteurs, profondeur bornée, manques, classe de référence à la profondeur maximale, variable sans dimension, rejouée par `verifier`), classe de référence, clé de répartition (somme, raffinement complet et d'une source, repère), consensus reconstitué, rechange par M7 | `[L12] …` |
-| L13 | Lot 4b-1 : lignes à approcher (introuvables seules, sans dimension à estimer, rechange motivée par un moteur et admise par M7), unité visée de la liste fermée, une proposition par ligne chemise en tête, modélisation gardée introuvable à ingrédients « à chercher », refus nommés (unités, grandeur visée, mots refusés par la collecte, hypothèse inventée, rechange d'une méthode fixe), rechange rejouée par M7, sans voie, échec compté, plafond | `[L13] …` |
+| L13 | Lot 4b-1 (carte coupée) : lignes à approcher (introuvables qui ont une dimension ; sans dimension : suite « comparables »), unité visée de la liste fermée, une proposition par ligne chemise en tête, historique publié dans la question (le plus récent d'abord, détenteur unique), modélisation gardée introuvable à ingrédients « à chercher », refus nommés (unités, grandeur visée, mots refusés par la collecte, hypothèse inventée, méthode de rechange proposée), repère jamais reconstruit, sans voie, échec compté, plafond | `[L13] …` |
+| L14 | Lot 4b-2 : la carte de publiabilité — seules les grandeurs à décomposer partent chez le modèle ; historique, comparables, repère, hors recherche lus au référentiel ; absente = décomposer ; sans dimension = comparables nommé ; suites rendues avec la proposition ; consigne sans rechange ; dépense des clients au dehors ; carte invalide refusée | `[L14] …`, `[L1] refusé : publiabilite…` |
 | L9 | Lot 2 : chemise (ordre, entiers, omis nommés, même début), une lecture par ligne, chaque chiffre vérifié (période, échelle, écrit, mot pour mot), fourchettes, refus nommés, échec compté, plafond | `[L9] …` |
 
 ## Limites (ce que la garde ne voit pas)

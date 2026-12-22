@@ -137,17 +137,24 @@ def periode_accordee(classeur: m7.Classeur, colonne: str, fin: Any, mois: Any, r
     return ""
 
 
+def deja_publie(classeur: m7.Classeur, ligne: tuple[str, str], n: int = 12) -> list[str]:
+    """Ce que les comptes publiés disent déjà d'une ligne (détenteur unique : la lecture du dossier et la proposition
+    le reçoivent tous deux), les colonnes les plus récentes d'abord — l'analyste part des derniers chiffres publiés."""
+    publiees = {c.id: c for c in classeur.colonnes_publiees()}
+    cases = [x for x in classeur.cases if x.ligne == ligne and x.colonne in publiees and x.central is not None]
+    cases.sort(key=lambda x: (publiees[x.colonne].fin or "", publiees[x.colonne].debut or ""), reverse=True)
+    return [f"{x.variable} · {_periode(classeur, x.colonne)} : {x.central:,.6g}" for x in cases[:n]]
+
+
 def questions(classeur: m7.Classeur, hyps: Mapping[str, m7.Commande]) -> list[dict[str, Any]]:
     """Ce que la lecture demande pour chaque hypothèse : la ligne (et la ligne qui la contient), la grandeur, sa
     définition et son unité, les périodes, et ce que les comptes publiés disent déjà de la ligne."""
     variables = m7.referentiel()["variables"]
-    publiees = {c.id for c in classeur.colonnes_publiees()}
     out = []
     for hid, c in hyps.items():
         v = variables.get(c.variable, {})
         lg = classeur.ligne(c.ligne)
-        connu = [f"{x.variable} · {_periode(classeur, x.colonne)} : {x.central:,.6g}" for x in classeur.cases
-                 if x.ligne == c.ligne and x.colonne in publiees and x.central is not None][:12]
+        connu = deja_publie(classeur, c.ligne)
         out.append({
             "id": hid,
             "ligne": _nom(classeur, c.ligne),

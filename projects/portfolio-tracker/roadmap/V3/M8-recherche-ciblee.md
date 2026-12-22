@@ -513,3 +513,26 @@ connu du classeur ne lui était pas transmis (seulement les fiches trouvées du 
   US gratuit, Europe par les dépôts ESEF, sinon rapport annuel lu par M3, non coté = presse et repère. De nouveaux
   comptes du concurrent signalent périmés les retraitements qui les citaient. À vérifier : M4 se remplit pour une
   société non suivie sans lancer le dossier.
+
+### Lot 4b-2 CONSTRUIT et mesuré le 2026-12-22 (contrat 1.6.0, référentiel 1.6.0 ; gratuit, aucune migration, rien de branché)
+
+Détail : `app/modules/recherche/ARCHITECTURE.md` § « Lot 4b-2 ».
+- **Construit** : carte de publiabilité au référentiel (`publiabilite`, validée à la lecture, débrayable) ; `suites`
+  (contrat) et `Approche.suites` : la suite de chaque introuvable qui ne se décompose pas ; `a_approcher` ne garde
+  que les hypothèses à décomposer ; méthode fixée (consigne sans rechange, rechange rendue = refusée nommée ; le geste
+  pur reste pour 4b-5) ; historique transmis par `dossier.deja_publie` (détenteur unique, le plus récent d'abord —
+  corrigé : l'ancienne liste gardait les 12 premières cases, donc les plus anciennes) ; dépense des clients au dehors ;
+  croissance du marché en « comparables » (un taux ne se décompose pas en produit — la carte disait autre chose que
+  le code).
+- **Contrôles** : `check_recherche` [L13] carte coupée, [L14] la carte (220/0) ; négatif 197/197 ; suite : voir
+  `checks/LIGNE_DE_BASE.md` (seul rouge connu).
+- **Acceptation** (`tools/mesurer_recherche.sh suites TICKER`, gratuit, toute hypothèse tenue pour introuvable ;
+  sorties : `mesures/2026-12-22-m8-lot4b2/`) : **NVDA 3 hypothèses sur 30 partent chez le modèle** (les tailles de
+  marché ; 14 historique, 12 comparables, 1 repère) ; **RVMD 6 sur 33** (une taille de marché, cinq ventes au pic ; 11
+  historique, 14 comparables, 2 repères). Aucune part de coût, probabilité, année ou repère envoyé au modèle ;
+  trajectoires conformes au stade (vendu → marché × part, en développement → lancement et pic, accord à conclure,
+  plateforme, coûts en part ou en montant). Historique transmis : Hyperscale 60,1 / 48,7 / 43,1 Md$ (trimestres, le
+  plus récent d'abord), R&D NVDA 8,6 % (FY2026).
+- **Limites vues** : pour les coûts, le classeur ne porte que les exercices complets (pas les 9 mois de l'exercice
+  en cours de NVDA) ; la part de marché actuelle de Hyperscale est « historique » mais aucun marché publié ne la
+  calcule encore (concurrents : lot 4b-4).

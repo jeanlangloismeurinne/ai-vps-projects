@@ -124,6 +124,14 @@ def valider(r: Mapping[str, Any]) -> None:
     exige(int(cs["courtiers_min"]) >= 2 and float(cs["mois_max"]) > 0,
           "consensus_reconstitue : courtiers_min ≥ 2 et mois_max > 0")
     # Lot 4b-1 : la proposition par le modèle.
+    exige("publiabilite" in r, "section absente : publiabilite")
+    pb = r["publiabilite"]
+    exige(isinstance(pb.get("actif"), bool), "publiabilite.actif : vrai ou faux")
+    exige(isinstance(pb.get("a_defaut"), Mapping) and set(pb["a_defaut"]) <= set(variables)
+          and set(pb["a_defaut"].values()) <= set(C.SORTS_A_DEFAUT),
+          f"publiabilite.a_defaut : variables de M7 → une suite parmi {C.SORTS_A_DEFAUT}")
+    exige(isinstance(pb.get("concurrents_et_clients"), list) and set(pb["concurrents_et_clients"]) <= set(variables),
+          "publiabilite.concurrents_et_clients : variables de M7")
     exige("approche" in r, "section absente : approche")
     ap = r["approche"]
     exige(str(ap.get("modele", "")).strip() != "" and str(ap.get("consigne", "")).strip() != "",

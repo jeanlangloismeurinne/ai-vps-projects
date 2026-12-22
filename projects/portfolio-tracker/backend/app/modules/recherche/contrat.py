@@ -20,7 +20,7 @@ from typing import Any, Mapping, Sequence
 from app.modules.classeur import contrat as m7
 from app.modules.recueil import contrat as m2
 
-VERSION_CONTRAT = "1.5.0"   # 1.2.0 : pente des coûts, calendrier propre, écart d'un chiffre seul ; 1.3.0 (lot 3) : le dehors ;
+VERSION_CONTRAT = "1.6.0"   # 1.6.0 (lot 4b-2) : étape 0, la suite d'un introuvable par la carte de publiabilité, rechange retirée de la proposition ; 1.2.0 : pente des coûts, calendrier propre, écart d'un chiffre seul ; 1.3.0 (lot 3) : le dehors ;
 #                             1.4.0 (lot 4) : modélisation, classe de référence, clé de répartition, consensus reconstitué, rechange ;
 #                             1.5.0 (lot 4b-1) : la proposition par le modèle (méthode de rechange, ingrédients à chercher)
 NOM_DU_MODULE = "recherche"
@@ -354,6 +354,14 @@ def fiches_du_passage(lecture: LectureDuDossier, dehors_: LectureDuDehors | None
 MODELISEE = "modelisee"          # sort d'un ingrédient : sa valeur vient de sa propre modélisation
 A_CHERCHER = "a_chercher"        # lot 4b : proposé (nom, unité, définition, mots), pas encore cherché — un manque
 SORTS_D_INGREDIENT = (TROUVEE, ESTIMEE, INTROUVABLE, MODELISEE, A_CHERCHER)
+
+# Lot 4b-2 (étape 0) : la suite d'une hypothèse restée introuvable, par la carte de publiabilité du référentiel.
+HISTORIQUE = "historique"          # étape 2 : les douze derniers mois publiés, la pente
+COMPARABLES = "comparables"        # étape 4 : une classe de référence
+DECOMPOSER = "decomposer"          # étape 3 : la proposition par le modèle
+REPERE = "repere"                  # ce qu'un tiers publie : se lit, ne se reconstruit jamais
+HORS_RECHERCHE = "hors_recherche"  # les comptes (M4) ou un calcul
+SORTS_A_DEFAUT = (HISTORIQUE, COMPARABLES, DECOMPOSER, REPERE, HORS_RECHERCHE)
 METHODE_MODELISATION = "modelisation"
 METHODE_CLASSE = "classe_de_reference"
 METHODE_CLE = "cle_de_repartition"
@@ -527,29 +535,38 @@ def rechange(classeur: m7.Classeur, ligne: tuple[str, str], methode: str, motif:
 
 # ── Lot 4b-1 : la proposition par le modèle ───────────────────────────────────────────────────────────
 # *Ce que ferait un vrai fonds* : devant une case que ni le dossier ni le dehors ne remplissent, l'analyste se demande
-# comment quelqu'un d'autre l'aurait chiffrée : une autre méthode dont les moteurs se publient, ou un produit de
-# grandeurs publiées (population × part × prix). Il propose ; le modélisateur vérifie que les unités se composent et
-# que la méthode existe ; les chiffres viennent ensuite, cherchés comme les autres.
+# comment quelqu'un d'autre l'aurait chiffrée : un produit de grandeurs publiées (population × part × prix). Il propose ;
+# le modélisateur vérifie que les unités se composent ; les chiffres viennent ensuite, cherchés comme les autres.
+# Lot 4b-2 : seules partent les hypothèses que la carte de publiabilité envoie à la décomposition ; la méthode de la
+# ligne est fixée par le code (le changement de méthode revient au lot 4b-5, ligne vendue seulement).
 @dataclass(frozen=True)
 class LigneAApprocher:
-    """Une ligne du classeur dont des hypothèses restent introuvables au bout du passage : celles qui se modélisent
-    (une dimension), celles qui s'estiment seulement (une année, une croissance : classe de référence), et si sa
-    méthode peut se changer par le geste de M7."""
+    """Une ligne du classeur dont des hypothèses restées introuvables se décomposent (étape 3 : suite `decomposer` à
+    la carte de publiabilité, et une dimension). Sa méthode est fixée par le code (lot 4b-2) : la proposition ne la
+    change pas."""
     ligne: tuple[str, str]
     modelisables: tuple[m7.Commande, ...]
-    a_estimer: tuple[m7.Commande, ...]
-    rechange_possible: bool
+
+
+@dataclass(frozen=True)
+class Suite:
+    """Lot 4b-2 (étape 0) : une hypothèse restée introuvable qui ne part pas chez le modèle, et pourquoi — sa suite à
+    la carte de publiabilité (`SORTS_A_DEFAUT`, sauf `decomposer`)."""
+    ligne: tuple[str, str]
+    variable: str
+    sort: str
+    motif: str
 
 
 @dataclass(frozen=True)
 class Approche:
-    """Ce que la proposition rend pour un passage : les méthodes de rechange (rejouées par M7, refusées nommées), les
-    fiches introuvables portant leur modélisation proposée (ingrédients « à chercher »), les hypothèses sans voie
-    (le modèle dit « aucune », motif ; ou sans dimension : à estimer), les refus du code, les lignes non proposées
-    (plafond, échec), les appels et la dépense."""
+    """Ce que la proposition rend pour un passage : les fiches introuvables portant leur modélisation proposée
+    (ingrédients « à chercher »), les suites des introuvables qui ne se décomposent pas (étape 0), les hypothèses sans
+    voie (le modèle dit « aucune », motif), les refus du code, les lignes non proposées (plafond, échec), les appels
+    et la dépense."""
     emetteur: str
-    rechanges: tuple[Rechange, ...]
     fiches: tuple[Fiche, ...]
+    suites: tuple[Suite, ...]
     sans_voie: tuple[tuple[tuple[str, str], str, str], ...]
     refus: tuple[str, ...]
     non_lues: tuple[tuple[tuple[str, str], str], ...]
@@ -559,9 +576,16 @@ class Approche:
     version_contrat: str = VERSION_CONTRAT
 
 
+def suites(classeur: m7.Classeur, fiches: Sequence[Fiche], *,
+           referentiel_: Mapping[str, Any] | None = None) -> tuple[Suite, ...]:
+    """Lot 4b-2 (gratuit) : la suite de chaque hypothèse commandée restée introuvable qui ne se décompose pas."""
+    from app.modules.recherche import approche
+    return approche.suites(classeur, fiches, ref=referentiel_)
+
+
 def a_approcher(classeur: m7.Classeur, fiches: Sequence[Fiche]) -> tuple[LigneAApprocher, ...]:
-    """Lot 4b-1 (gratuit) : les lignes dont des hypothèses commandées restent introuvables au bout du passage, dans
-    l'ordre de la commande."""
+    """Lot 4b-1 (gratuit) : les lignes dont des hypothèses commandées restent introuvables au bout du passage et se
+    décomposent (lot 4b-2 : suite `decomposer` à la carte), dans l'ordre de la commande."""
     from app.modules.recherche import approche
     return approche.a_approcher(classeur, fiches)
 
@@ -570,8 +594,8 @@ async def approcher(classeur: m7.Classeur, fiches: Sequence[Fiche], *, modele: A
                     plafond_usd: float | None = None,
                     referentiel_: Mapping[str, Any] | None = None) -> Approche:
     """Lot 4b-1 : une proposition par ligne à approcher (même début de message que la lecture du dossier : la chemise,
-    servie depuis le cache) ; le code vérifie chaque proposition — une méthode de rechange par le rejeu de M7, une
-    modélisation par ses unités (liste fermée, composées jusqu'à la grandeur) — et ne garde que ce qui passe."""
+    servie depuis le cache) ; le code vérifie chaque modélisation par ses unités (liste fermée, composées jusqu'à la
+    grandeur) et ne garde que ce qui passe. La méthode de la ligne est fixée par le code (lot 4b-2)."""
     from app.modules.recherche import approche
     return await approche.approcher(classeur, fiches, modele=modele, chemise_=chemise_, plafond_usd=plafond_usd,
                                     ref=referentiel_)

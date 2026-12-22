@@ -1,5 +1,5 @@
 {
-  "version": "1.5.0",
+  "version": "1.6.0",
   "_role": "Le référentiel de la recherche ciblée (M8) : ce que le code tient pour vrai sans modèle. Arbitrages du 2026-12-22 (`roadmap/V3/M8-recherche-ciblee.md` §4). Changer un seuil ici ne touche aucun fichier de code.",
   "perimetre": {
     "_role": "Arbitrage n° 1 : par poids jusqu'à couvrir `couverture` du chiffre d'affaires (une part non publiée compte par son parent, une seule fois), plus les hypothèses touchées par un débat ; toujours, quel que soit leur poids, les lignes de coûts et de la société et les lignes de dépense (plateformes, `statuts_toujours`) (ce que la valorisation lira du classeur). Le reste reçoit la tendance passée publiée, marquée comme telle.",
@@ -213,6 +213,10 @@
       "consensus_des_analystes": {
         "genre": "chiffres_sur_la_societe",
         "termes": "revenue consensus analysts"
+      },
+      "depense_des_clients": {
+        "genre": "chiffres_de_marche",
+        "termes": "capital expenditure forecast"
       }
     },
     "_variables": "Grandeur → genre de document de la collecte (M2) et termes de la recherche formée par le code quand la lecture du dossier n'en propose pas (ordre 0 : nom de la ligne + termes ; une ligne de la société, dont le nom n'est pas un marché, ne donne que les termes).",
@@ -356,6 +360,58 @@
     "courtiers_min": 3,
     "mois_max": 3
   },
+  "publiabilite": {
+    "_role": "Lot 4b-2 (étape 0, arbitrages du 2026-12-22). *Ce que ferait un vrai fonds* : avant de chercher, l'analyste sait ce qui se publie et ce qu'il fera s'il ne le trouve pas — il ne demande pas à la documentation la part de R&D de 2029, il part des derniers mois publiés. Le dossier se lit toujours (presque gratuit) ; le dehors ne voit que `dehors.variables`. `a_defaut` dit la suite d'une hypothèse restée introuvable : `historique` (étape 2 : les douze derniers mois publiés, la pente), `comparables` (étape 4 : classe de référence), `decomposer` (étape 3 : la proposition par le modèle), `repere` (se lit, ne se reconstruit jamais), `hors_recherche` (les comptes ou un calcul). Une grandeur absente se décompose ; sans dimension, elle s'estime sur des comparables. `actif` false : tout introuvable se décompose (règle simple). `concurrents_et_clients` : les grandeurs que les comptes d'un concurrent ou d'un client publient (lot 4b-4 : acteurs du marché de chaque ligne, dossiers légers).",
+    "actif": true,
+    "a_defaut": {
+      "part_du_chiffre_affaires": "historique",
+      "montant_annuel": "historique",
+      "depense_de_developpement": "historique",
+      "taux_d_impot": "historique",
+      "dilution_nette": "historique",
+      "taux_de_renouvellement": "historique",
+      "revenu_par_client": "historique",
+      "rythme_d_ecoulement": "historique",
+      "chiffre_affaires_de_la_ligne": "historique",
+      "part_de_marche": "historique",
+      "part_normative": "comparables",
+      "croissance_de_long_terme": "comparables",
+      "probabilite_de_succes": "comparables",
+      "probabilite_de_conclusion": "comparables",
+      "annee_du_pic": "comparables",
+      "fin_d_exclusivite": "comparables",
+      "annee_de_lancement": "comparables",
+      "taux_de_penetration": "comparables",
+      "part_consacree": "comparables",
+      "taille_du_marche": "decomposer",
+      "croissance_du_marche": "comparables",
+      "ventes_au_pic": "decomposer",
+      "population_observable": "decomposer",
+      "valeur_par_unite": "decomposer",
+      "depense_des_clients": "decomposer",
+      "base_installee": "decomposer",
+      "prix_unitaire": "decomposer",
+      "volumes": "decomposer",
+      "nombre_de_clients": "decomposer",
+      "prevision_de_la_direction": "repere",
+      "consensus_des_analystes": "repere",
+      "tresorerie_nette": "hors_recherche",
+      "nombre_d_actions": "hors_recherche",
+      "flux_de_tresorerie_disponible": "hors_recherche",
+      "mois_de_survie": "hors_recherche",
+      "emissions_nettes_d_actions": "hors_recherche"
+    },
+    "concurrents_et_clients": [
+      "part_de_marche",
+      "part_normative",
+      "taille_du_marche",
+      "prix_unitaire",
+      "valeur_par_unite",
+      "depense_des_clients",
+      "annee_du_pic",
+      "taux_de_penetration"
+    ]
+  },
   "approche": {
     "_role": "Lot 4b-1 (la proposition par le modèle). *Ce que ferait un vrai fonds* : devant une case que ni le dossier ni le dehors ne remplissent, l'analyste se demande comment quelqu'un d'autre l'aurait chiffrée — une autre méthode dont les moteurs se publient, ou un produit de grandeurs publiées. Le modèle propose (aucun chiffre) ; le code vérifie la méthode par le rejeu de M7 et la décomposition par ses unités (liste fermée `modelisation.unites`). Même début de message que la lecture du dossier (la chemise) : le fournisseur le sert depuis son cache.",
     "modele": "deepseek-ai/DeepSeek-V4.1-Flash-1017",
@@ -363,6 +419,6 @@
     "max_jetons": 4000,
     "renvoi": true,
     "_renvoi": "Une proposition refusée par le code (unités qui ne se composent pas, mots que la collecte refuserait, voie inconnue, sans réponse) est renvoyée UNE fois au modèle avec les refus nommés (#136) ; seules les hypothèses refusées sont reprises. Faux : la règle simple, sans renvoi (débrayage).",
-    "consigne": "Vous êtes analyste financier. On vous montre le dossier d'une société cotée (documents D1, D2…), puis une LIGNE de son modèle de prévision : ce qu'elle vend, la méthode qui la chiffre, ce qu'on en connaît, et les HYPOTHÈSES de cette ligne (H1, H2…) qu'on n'a trouvées ni dans le dossier ni dans les publications extérieures, avec ce qui a déjà été cherché. Votre rôle : proposer comment les approcher à partir de grandeurs que quelqu'un publie sous sa responsabilité (statistique publique, société comparable ou cliente, étude de marché, registre, prix publié…). Vous ne donnez AUCUN chiffre : les chiffres seront cherchés ensuite. Deux voies, cumulables :\n1. « rechange » : une autre méthode, prise dans « methodes_de_rechange » (son id tel qu'écrit), si ses moteurs se publient alors que ceux de la méthode actuelle ne se publient pas ; null si la liste est vide ou si aucune ne vaut mieux. Le motif dit ce qui manque à la méthode actuelle et pourquoi les moteurs de l'autre se publient.\n2. Pour chaque hypothèse : « modelisation » — la décomposer en un PRODUIT d'au moins deux grandeurs observables dont les unités, multipliées, donnent exactement « unite_visee » (par exemple : nombre d'utilisateurs (unités) × part qui adopte ((0-1)) × dépense annuelle par utilisateur ($/unité/an) = $/an). Chaque unité est prise dans « unites », recopiée telle qu'écrite. Pour chaque grandeur : un nom précis (ce qu'on irait chercher, pas la grandeur visée elle-même), sa définition (périmètre, zone géographique, période) et les mots d'une recherche web en anglais (au plus le nombre de mots donné par « mots_de_recherche_au_plus ») qui trouveraient une publication de ce chiffre. Ou « aucune » si aucune décomposition crédible n'existe, avec le motif. Le motif d'une modélisation dit ce qui manquait et pourquoi ses grandeurs se publient.\nRépondez par un objet JSON seul, sans texte autour :\n{\"rechange\": {\"methode\": \"<id>\", \"motif\": \"…\"} ou null,\n \"hypotheses\": [{\"id\": \"H1\", \"voie\": \"modelisation\", \"motif\": \"…\", \"ingredients\": [{\"nom\": \"…\", \"unite\": \"<une des unites>\", \"definition\": \"…\", \"au_dehors\": \"…\"}]},\n                {\"id\": \"H2\", \"voie\": \"aucune\", \"motif\": \"…\"}]}\nRendez une entrée pour CHAQUE hypothèse."
+    "consigne": "Vous êtes analyste financier. On vous montre le dossier d'une société cotée (documents D1, D2…), puis une LIGNE de son modèle de prévision : ce qu'elle vend, la méthode qui la chiffre, ce qu'on en connaît, et les HYPOTHÈSES de cette ligne (H1, H2…) qu'on n'a trouvées ni dans le dossier ni dans les publications extérieures, avec ce qui a déjà été cherché. Votre rôle : proposer comment les approcher à partir de grandeurs que quelqu'un publie sous sa responsabilité (statistique publique, société comparable ou cliente, étude de marché, registre, prix publié…). Vous ne donnez AUCUN chiffre : les chiffres seront cherchés ensuite. La méthode de la ligne est fixée : ne la changez pas. Pour chaque hypothèse : « modelisation » — la décomposer en un PRODUIT d'au moins deux grandeurs observables dont les unités, multipliées, donnent exactement « unite_visee » (par exemple : nombre d'utilisateurs (unités) × part qui adopte ((0-1)) × dépense annuelle par utilisateur ($/unité/an) = $/an). Chaque unité est prise dans « unites », recopiée telle qu'écrite. Pour chaque grandeur : un nom précis (ce qu'on irait chercher, pas la grandeur visée elle-même), sa définition (périmètre, zone géographique, période) et les mots d'une recherche web en anglais (au plus le nombre de mots donné par « mots_de_recherche_au_plus ») qui trouveraient une publication de ce chiffre. Ou « aucune » si aucune décomposition crédible n'existe, avec le motif. Le motif d'une modélisation dit ce qui manquait et pourquoi ses grandeurs se publient.\nRépondez par un objet JSON seul, sans texte autour :\n{\"hypotheses\": [{\"id\": \"H1\", \"voie\": \"modelisation\", \"motif\": \"…\", \"ingredients\": [{\"nom\": \"…\", \"unite\": \"<une des unites>\", \"definition\": \"…\", \"au_dehors\": \"…\"}]},\n                {\"id\": \"H2\", \"voie\": \"aucune\", \"motif\": \"…\"}]}\nRendez une entrée pour CHAQUE hypothèse."
   }
 }

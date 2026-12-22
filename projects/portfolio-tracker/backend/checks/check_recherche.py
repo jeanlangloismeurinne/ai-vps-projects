@@ -206,7 +206,7 @@ def perim(*a_, **k_):
 
 
 # ── [L1] référentiel ────────────────────────────────────────────────────────────────────────────────
-chk(lambda: REF["version"] == "1.5.0", "[L1] le référentiel se charge et se valide")
+chk(lambda: REF["version"] == "1.6.0", "[L1] le référentiel se charge et se valide")
 for chemin, valeur, quoi in ((("perimetre", "couverture"), 0, "couverture nulle"),
                              (("rupture", "facteur"), 1, "facteur de rupture ≤ 1"),
                              (("passe_legere", "par_methode"), {"inconnue": ["ventes_au_pic"]}, "méthode inconnue"),
@@ -1250,7 +1250,13 @@ for quoi, chg in (("modelisation.profondeur_max < 1", lambda r: r["modelisation"
     chk(lambda: _refuse(r_x), f"[L1] refusé : {quoi}")
 
 # ── [L13] lot 4b-1 : la proposition par le modèle (société fictive, modèle simulé) ───────────────────
+# Carte de publiabilité COUPÉE (règle simple du lot 4b-2 : tout introuvable qui a une dimension se décompose) ; la
+# carte elle-même est éprouvée en [L14].
 from app.modules.recherche import approche as RA  # noqa: E402
+from app.modules.recherche import dossier as RD  # noqa: E402
+
+REF13 = copy.deepcopy(REF)
+REF13["publiabilite"]["actif"] = False
 
 CH13 = R.Chemise(documents=(), omis=(), texte="DOSSIER\n\n=== D1 · comptes · publié le 2026-11-05 ===\nL1: texte")
 I13 = [fiche(GRAND, "taille_du_marche", sort=R.INTROUVABLE, recherches=(DOS, DEH)),
@@ -1320,31 +1326,23 @@ class Simule13:
 
 async def _l13(cout=0.01, plafond=None, ref=None):
     m = Simule13(cout=cout)
-    ap = await R.approcher(KF, I13, modele=m, chemise_=CH13, plafond_usd=plafond, referentiel_=ref)
+    ap = await R.approcher(KF, I13, modele=m, chemise_=CH13, plafond_usd=plafond,
+                           referentiel_=REF13 if ref is None else ref)
     return ap, m
 
 
 aa = {}
 try:
-    aa = {tuple(x.ligne): x for x in R.a_approcher(KF, I13)}
+    aa = {tuple(x.ligne): x for x in RA.a_approcher(KF, I13, ref=REF13)}
 except Exception as exc:  # noqa: BLE001
     print(f"    (a_approcher levé : {type(exc).__name__} {exc})")
-chk(lambda: set(aa) == {GRAND, GAMMA, ("epsilon", "bis"), CV, DELTA} and PETIT not in aa,
-        "[L13] les lignes à approcher : les seules hypothèses commandées restées introuvables, par ligne")
-chk(lambda: [c.variable for c in aa[("epsilon", "bis")].a_estimer] == ["croissance_de_long_terme"]
-        and not aa[("epsilon", "bis")].modelisables and {c.variable for c in aa[GAMMA].modelisables} == {
-        "ventes_au_pic", "probabilite_de_succes"},
-        "[L13] une grandeur sans dimension (une croissance) s'estime ; celles qui ont une dimension se modélisent")
-chk(lambda: aa[GRAND].rechange_possible and not aa[CV].rechange_possible,
-        "[L13] la méthode d'une ligne se change selon le catalogue de M7 (une méthode fixe, non)")
-chk(lambda: RA._rechange_possible(KF, GRAND) and not RA._rechange_possible(KF, CV)
-        and not RA._rechange_possible(KF, ("alpha", ""))
-        and not RA._rechange_possible(classeur(lignes=tuple(
-            ligne(("alpha", ""), K.REVENU, "vendu", "marche_et_part", niveau=1) if x.cle == ("alpha", "") else x
-            for x in LIGNES)), ("alpha", "")),
-        "[L13] catalogue de M7 : une méthode fixe (coût hors catalogue) ou une somme de sous-lignes ne se change pas")
-chk(lambda: not aa[("epsilon", "bis")].rechange_possible,
-        "[L13] une autre méthode n'est motivée que par un moteur introuvable (pas par une croissance de long terme)")
+chk(lambda: set(aa) == {GRAND, GAMMA, CV, DELTA} and PETIT not in aa,
+        "[L13] carte coupée : les lignes à approcher sont les introuvables qui ont une dimension, par ligne")
+su13 = {(tuple(x.ligne), x.variable): x for x in RA.suites(KF, I13, ref=REF13)}
+chk(lambda: ("epsilon", "bis") not in aa and su13[(("epsilon", "bis"), "croissance_de_long_terme")].sort == R.COMPARABLES
+        and "sans dimension" in su13[(("epsilon", "bis"), "croissance_de_long_terme")].motif
+        and {c.variable for c in aa[GAMMA].modelisables} == {"ventes_au_pic", "probabilite_de_succes"},
+        "[L13] une grandeur sans dimension (une croissance) s'estime sur des comparables ; les autres se modélisent")
 chk(lambda: RA.unite_visee("ventes_au_pic", REF) == "$/an" and RA.unite_visee("part_de_marche", REF) == "(0-1)"
         and RA.unite_visee("croissance_de_long_terme", REF) == "", "[L13] l'unité visée est prise dans la liste fermée")
 L13 = run(_l13())
@@ -1356,18 +1354,21 @@ chk(lambda: m13.messages and all(x.startswith(CH13.texte + "\n\nLIGNE À APPROCH
 chk(lambda: len(m13.renvois) == 2 and "ne se composent pas" in m13.renvois[0] and "Reprenez SEULEMENT ces hypothèses : H2."
         in m13.renvois[0], "[L13] une proposition refusée est renvoyée une fois, refus du code nommés, seules les refusées")
 chk(lambda: (GRAND, "part_de_marche") in fa13 and "part_de_marche : modélisation refusée" not in rf13.replace(
-        "(renvoi) ", "§") and len([x for x in ap13.rechanges if tuple(x.ligne) == GRAND]) == 1 and "inventee" not in rf13,
-        "[L13] corrigée au renvoi : gardée, son refus retiré ; une rechange rendue au renvoi est ignorée")
+        "(renvoi) ", "§"), "[L13] corrigée au renvoi : gardée, son refus retiré")
 chk(lambda: "(renvoi) cout_des_ventes" in rf13 and (CV, "part_du_chiffre_affaires") not in fa13,
         "[L13] encore fautive au renvoi : refusée, nommée « (renvoi) », pas de second renvoi")
-chk(lambda: "aussi_introuvables_sans_decomposition" in m13.messages[0] and '"mots_de_recherche_au_plus": 8' in
-        m13.messages[0], "[L13] la question nomme les introuvables sans décomposition et le plafond de mots de la collecte")
+chk(lambda: '"deja_publie_pour_la_ligne"' in m13.messages[0] and "160" in m13.messages[0]
+        and '"mots_de_recherche_au_plus": 8' in m13.messages[0] and "methodes_de_rechange" not in m13.messages[0],
+        "[L13] la question porte l'historique publié de la ligne et le plafond de mots ; aucune méthode de rechange")
+chk(lambda: RD.deja_publie(KF, GRAND)[0].endswith(": 160") and RD.deja_publie(KF, GRAND)[1].endswith(": 590")
+        and RD.deja_publie(KF, GRAND, 1) == RD.deja_publie(KF, GRAND)[:1],
+        "[L13] l'historique publié d'une ligne : les colonnes les plus récentes d'abord (détenteur unique)")
 fg13 = fa13.get((GAMMA, "ventes_au_pic"))
 chk(lambda: fg13.sort == R.INTROUVABLE and [i.sort for i in fg13.modelisation.ingredients] == [R.A_CHERCHER] * 3
         and fg13.modelisation.ingredients[2].au_dehors and "à chercher" in fg13.motif and not sig(fg13),
         "[L13] une modélisation proposée et vérifiée : la fiche reste introuvable, ingrédients « à chercher », sans signal")
 chk(lambda: (GRAND, "taille_du_marche") in fa13, "[L13] une modélisation dont les unités se composent est gardée")
-r13r = copy.deepcopy(REF)
+r13r = copy.deepcopy(REF13)
 r13r["approche"]["renvoi"] = False
 L13r = run(_l13(ref=r13r))
 ap13r, m13r = L13r if L13r else (None, None)
@@ -1376,21 +1377,20 @@ chk(lambda: not m13r.renvois and (GRAND, "part_de_marche") not in {(tuple(f.lign
         and "part_de_marche : modélisation refusée" in rf13r and "ne se composent pas" in rf13r,
         "[L13] des unités qui ne se composent pas : refusée, nommée ; renvoi débrayé (règle simple)")
 chk(lambda: "inconnue 'H99'" in rf13, "[L13] une hypothèse inventée par la réponse est refusée")
-rcg = [x for x in (ap13.rechanges if ap13 else ()) if tuple(x.ligne) == GRAND]
-chk(lambda: len(rcg) == 1 and not rcg[0].refus and rcg[0].geste.methode == "depense_des_clients_et_part"
-        and {"depense_des_clients", "part_consacree"} <= {c.variable for c in rcg[0].nouvelles},
-        "[L13] une méthode de rechange proposée est rejouée par le geste de M7, ses hypothèses nouvelles commandées")
-chk(lambda: "méthode ne se change pas" in rf13 and not [x for x in ap13.rechanges if tuple(x.ligne) == CV],
-        "[L13] une rechange proposée pour une méthode fixe est refusée")
+chk(lambda: "grand : méthode de rechange proposée" in rf13 and "cout_des_ventes : méthode de rechange proposée" in rf13
+        and not hasattr(ap13, "rechanges") and (GRAND, "taille_du_marche") in fa13,
+        "[L13] une méthode de rechange proposée est refusée, nommée (la méthode est fixée par le code) ; le reste est gardé")
 chk(lambda: "la grandeur visée elle-même" in rf13r and (CV, "part_du_chiffre_affaires") not in fa13,
         "[L13] un ingrédient qui est la grandeur visée est refusé")
 chk(lambda: "refusés par la collecte" in rf13r, "[L13] des mots de recherche que la collecte refuserait : refusé")
 sv13 = {(tuple(l), v): m for l, v, m in (ap13.sans_voie if ap13 else ())}
-chk(lambda: REP not in aa and "ne se reconstruit pas" in sv13.get((REP, "prevision_de_la_direction"), ""),
-        "[L13] un repère (ce qu'un tiers publie) ne se reconstruit pas : sans voie, nommé, aucune proposition")
+su13a = {(tuple(x.ligne), x.variable): x for x in (ap13.suites if ap13 else ())}
+chk(lambda: REP not in aa and su13a[(REP, "prevision_de_la_direction")].sort == R.REPERE
+        and "ne se reconstruit pas" in su13a[(REP, "prevision_de_la_direction")].motif,
+        "[L13] un repère (ce qu'un tiers publie) ne se reconstruit pas, carte coupée comprise : suite nommée, aucune proposition")
 chk(lambda: "essais comparables" in sv13.get((GAMMA, "probabilite_de_succes"), "")
-        and "classe de référence" in sv13.get((("epsilon", "bis"), "croissance_de_long_terme"), ""),
-        "[L13] sans voie : « aucune » avec son motif, et ce qui s'estime seulement")
+        and (("epsilon", "bis"), "croissance_de_long_terme") in su13a,
+        "[L13] sans voie : « aucune » avec son motif ; ce qui s'estime seulement est une suite")
 chk(lambda: [l for l, _ in ap13.non_lues] == [DELTA] and abs(ap13.depense_usd - 0.06) < 1e-9
         and "échec" in ap13.appels[-1].issue, "[L13] une proposition en échec est nommée et sa dépense comptée")
 L13p = run(_l13(cout=0.01, plafond=0.015))
@@ -1407,5 +1407,60 @@ chk(lambda: _refuse(r13), "[L1] refusé : approche sans consigne")
 r13b = copy.deepcopy(REF)
 r13b["approche"]["renvoi"] = "oui"
 chk(lambda: _refuse(r13b), "[L1] refusé : approche.renvoi ni vrai ni faux")
+
+# ── [L14] lot 4b-2 : l'étape 0, la carte de publiabilité (société fictive, modèle simulé) ─────────────
+su14 = {}
+aa14 = {}
+try:
+    su14 = {(tuple(x.ligne), x.variable): x for x in R.suites(KF, I13)}
+    aa14 = {tuple(x.ligne): [c.variable for c in x.modelisables] for x in R.a_approcher(KF, I13)}
+except Exception as exc:  # noqa: BLE001
+    print(f"    (suites levé : {type(exc).__name__} {exc})")
+chk(lambda: aa14 == {GRAND: ["taille_du_marche"], GAMMA: ["ventes_au_pic"], DELTA: ["taille_du_marche"]},
+        "[L14] seules les grandeurs que la carte envoie à la décomposition partent chez le modèle")
+chk(lambda: su14[(CV, "part_du_chiffre_affaires")].sort == R.HISTORIQUE
+        and su14[(GRAND, "part_de_marche")].sort == R.HISTORIQUE and "étape 2" in su14[(CV, "part_du_chiffre_affaires")].motif,
+        "[L14] une part de coût, une part de marché actuelle : suite « historique » (étape 2), pas de proposition")
+chk(lambda: su14[(GAMMA, "probabilite_de_succes")].sort == R.COMPARABLES
+        and su14[(("epsilon", "bis"), "croissance_de_long_terme")].sort == R.COMPARABLES
+        and "sans dimension" not in su14[(("epsilon", "bis"), "croissance_de_long_terme")].motif,
+        "[L14] une probabilité de succès, une croissance de long terme : suite « comparables » (étape 4), par la carte")
+chk(lambda: su14[(REP, "prevision_de_la_direction")].sort == R.REPERE and (GRAND, "taille_du_marche") not in su14,
+        "[L14] un repère reste un repère ; une grandeur à décomposer n'est pas une suite")
+r14a = copy.deepcopy(REF)
+del r14a["publiabilite"]["a_defaut"]["part_de_marche"]
+chk(lambda: aa14 and "part_de_marche" in [c.variable for x in RA.a_approcher(KF, I13, ref=r14a) if tuple(x.ligne) == GRAND
+                                          for c in x.modelisables],
+        "[L14] une grandeur absente de la carte se décompose (règle simple)")
+r14b = copy.deepcopy(REF)
+r14b["publiabilite"]["a_defaut"]["croissance_de_long_terme"] = R.DECOMPOSER
+chk(lambda: (lambda x: x.sort == R.COMPARABLES and "sans dimension" in x.motif)(
+        {(tuple(y.ligne), y.variable): y for y in RA.suites(KF, I13, ref=r14b)}[(("epsilon", "bis"), "croissance_de_long_terme")]),
+        "[L14] une grandeur sans dimension envoyée à la décomposition s'estime sur des comparables, nommée")
+r14c = copy.deepcopy(REF)
+r14c["publiabilite"]["a_defaut"]["taille_du_marche"] = R.HORS_RECHERCHE
+chk(lambda: (GRAND, "taille_du_marche") not in {(tuple(x.ligne), c.variable) for x in RA.a_approcher(KF, I13, ref=r14c)
+                                                for c in x.modelisables}
+        and {(tuple(y.ligne), y.variable): y for y in RA.suites(KF, I13, ref=r14c)}[(GRAND, "taille_du_marche")].sort
+        == R.HORS_RECHERCHE, "[L14] la suite se lit à la carte du référentiel (aucune grandeur en dur)")
+L14 = run(_l13(ref=REF))
+ap14, m14 = L14 if L14 else (None, None)
+chk(lambda: m14 and len(m14.messages) - len(m14.renvois) == 3 and not any('"grandeur": "part du chiffre' in x
+                                                                          for x in m14.messages)
+        and len(ap14.suites) == 5 and {(tuple(x.ligne), x.variable) for x in ap14.suites} == set(su14),
+        "[L14] la proposition : une par ligne à décomposer ; les suites rendues avec elle, sans appel au modèle")
+chk(lambda: "méthode de la ligne est fixée" in REF["approche"]["consigne"] and '"rechange"' not in REF["approche"]["consigne"],
+        "[L14] la consigne fixe la méthode de la ligne et ne propose plus de rechange")
+chk(lambda: "depense_des_clients" in REF["dehors"]["variables"]
+        and set(REF["publiabilite"]["concurrents_et_clients"]) <= set(K.referentiel()["variables"]),
+        "[L14] la dépense des clients se cherche au dehors ; les grandeurs des concurrents et clients sont des variables de M7")
+for quoi, chg in (("publiabilite absente", lambda r: r.pop("publiabilite")),
+                  ("publiabilite.actif ni vrai ni faux", lambda r: r["publiabilite"].__setitem__("actif", "oui")),
+                  ("une suite inconnue", lambda r: r["publiabilite"]["a_defaut"].__setitem__("taille_du_marche", "deviner")),
+                  ("une variable inconnue de M7", lambda r: r["publiabilite"]["a_defaut"].__setitem__("inventee", "historique")),
+                  ("concurrents : variable inconnue", lambda r: r["publiabilite"]["concurrents_et_clients"].append("inventee"))):
+    r_x = copy.deepcopy(REF)
+    chg(r_x)
+    chk(lambda: _refuse(r_x), f"[L1] refusé : {quoi}")
 
 sys.exit(B.summary())

@@ -16,11 +16,15 @@ disparaissent avec elle) ; la dépense n'est imprimée qu'ici.
                                                         rencontrées passent d'abord à l'évaluateur (payant)
     bash tools/mesurer_recherche.sh approcher TICKER [--plafond=1.0] [--lignes=N] [--dehors] [--evaluer]
                                                         lot 4b-1 : la lecture du dossier (et du dehors avec --dehors),
-                                                        puis une proposition par ligne restée introuvable : méthode de
-                                                        rechange rejouée par M7, modélisations vérifiées (ingrédients
-                                                        « à chercher »), refus nommés. Sans --dehors, les « pas au
+                                                        puis les suites des introuvables (étape 0) et une proposition
+                                                        par ligne qui se décompose : modélisations vérifiées
+                                                        (ingrédients « à chercher »), refus nommés. Sans --dehors, les « pas au
                                                         dossier » tiennent lieu d'introuvables (le lot 3 n'a rien
                                                         trouvé au dehors sur NVDA et RVMD : mesure moins chère)
+    bash tools/mesurer_recherche.sh suites TICKER     lot 4b-2, gratuit : toute hypothèse du périmètre tenue pour
+                                                        introuvable ; par ligne, son stade et sa méthode (fixée par le
+                                                        code), puis la suite de chaque hypothèse à la carte de
+                                                        publiabilité (ce qui partirait chez le modèle : « décomposer »)
 
 Le plafond porte sur ce lancement : il est celui du module (la lecture suivante n'est pas faite si la dépense faite
 plus la dernière le dépasse) et celui de l'outil (au-delà, l'appel est refusé).
@@ -157,6 +161,9 @@ async def _passage(conn: Any, mode: str, emetteur: str, plafond: float, n_lignes
         print(f"  {g} : {', '.join(c.variable for c in cs)}")
     if mode == "a-blanc":
         return
+    if mode == "suites":
+        _suites(k, commandes)
+        return
     modele = _Plafonne(R.modele_reel(R.outils_reels(clef_moteur=""), clef_modele=os.environ["DEEPINFRA_API_KEY"]),
                        plafond)
     print("\n## Lecture")
@@ -270,18 +277,41 @@ async def _dehors(conn: Any, k: CLASSEUR.Classeur, res: M8.LectureDuDossier, fic
     return M8.fiches_du_passage(res, lu)
 
 
+def _suites(k: CLASSEUR.Classeur, commandes: Any) -> None:
+    """Gratuit : toute hypothèse du périmètre tenue pour introuvable ; la trajectoire de chaque ligne (stade, méthode
+    fixée par le code) et la suite de chaque hypothèse (étape 0)."""
+    fiches = [M8.Fiche(ligne=c.ligne, variable=c.variable, sort=M8.INTROUVABLE) for c in commandes]
+    su = {(tuple(x.ligne), x.variable): x for x in M8.suites(k, fiches)}
+    dec = {(tuple(a.ligne), c.variable) for a in M8.a_approcher(k, fiches) for c in a.modelisables}
+    print("\n## Trajectoires et suites (toute hypothèse tenue pour introuvable)")
+    compte: dict[str, int] = {}
+    vues: list[tuple[str, str]] = []
+    for c in commandes:
+        if tuple(c.ligne) not in vues:
+            vues.append(tuple(c.ligne))
+            lg = k.ligne(tuple(c.ligne))
+            m = lg.methode if lg is not None else None
+            print(f"- {' × '.join(x for x in c.ligne if x)} — {lg.genre if lg else '?'} · {lg.statut if lg else '?'} · "
+                  f"{m.id if m else '?'} ({m.origine if m else ''}) : {m.formule if m else ''}")
+            for x in M8D.deja_publie(k, tuple(c.ligne), 3):
+                print(f"    historique transmis : {x}")
+        cle = (tuple(c.ligne), c.variable)
+        sort = su[cle].sort if cle in su else ("decomposer" if cle in dec else "?")
+        compte[sort] = compte.get(sort, 0) + 1
+        print(f"    {c.variable} : {sort}" + (f" — {su[cle].motif}" if cle in su else ""))
+    print(f"\n## Bilan des suites : {compte} sur {len(commandes)} hypothèses")
+
+
 async def _approcher(k: CLASSEUR.Classeur, fiches: Any, ch: M8.Chemise, modele: Any, plafond: float) -> None:
     lignes = M8.a_approcher(k, fiches)
-    print(f"\n## Lignes à approcher ({len(lignes)}, plafond restant {plafond:.4f} $)")
+    su = M8.suites(k, fiches)
+    print(f"\n## Suites sans le modèle ({len(su)})")
+    for x in su:
+        print(f"  - {' × '.join(y for y in x.ligne if y)} · {x.variable} : {x.sort} — {x.motif}")
+    print(f"\n## Lignes à décomposer ({len(lignes)}, plafond restant {plafond:.4f} $)")
     for a in lignes:
-        print(f"  {' × '.join(x for x in a.ligne if x)} : modélisables {[c.variable for c in a.modelisables]} ; à "
-              f"estimer {[c.variable for c in a.a_estimer]} ; rechange {'possible' if a.rechange_possible else 'non'}")
+        print(f"  {' × '.join(x for x in a.ligne if x)} : {[c.variable for c in a.modelisables]}")
     ap = await M8.approcher(k, fiches, modele=modele, chemise_=ch, plafond_usd=max(plafond, 0.0))
-    print(f"\n## Méthodes de rechange ({len(ap.rechanges)})")
-    for x in ap.rechanges:
-        print(f"- {' × '.join(y for y in x.ligne if y)} → {x.methode} : "
-              + (f"REFUSÉE — {x.refus}" if x.refus else f"rejouée par M7, commande {[c.variable for c in x.nouvelles]}"))
-        print(f"    motif : {x.motif}")
     print(f"\n## Modélisations gardées ({len(ap.fiches)})")
     for f in ap.fiches:
         m = f.modelisation
@@ -301,15 +331,15 @@ async def _approcher(k: CLASSEUR.Classeur, fiches: Any, ch: M8.Chemise, modele: 
         print(f"  - {x[:400]}")
     for l, m in ap.non_lues:
         print(f"  - non proposée : {' × '.join(y for y in l if y)} : {m}")
-    print(f"\n## Bilan de la proposition : {len(ap.fiches)} modélisations gardées, "
-          f"{sum(not x.refus for x in ap.rechanges)} rechanges gardées, {len(ap.refus)} refus, {len(ap.sans_voie)} sans "
-          f"voie ; {len(ap.appels)} appels, {ap.depense_usd:.4f} $")
+    print(f"\n## Bilan de la proposition : {len(ap.fiches)} modélisations gardées, {len(ap.suites)} suites sans le "
+          f"modèle, {len(ap.refus)} refus, {len(ap.sans_voie)} sans voie ; {len(ap.appels)} appels, "
+          f"{ap.depense_usd:.4f} $")
 
 
 if __name__ == "__main__":
     args = [a for a in sys.argv[1:] if not a.startswith("--")]
     opts = dict(a[2:].split("=", 1) for a in sys.argv[1:] if a.startswith("--") and "=" in a)
-    if len(args) != 2 or args[0] not in ("a-blanc", "lire", "dehors", "approcher"):
+    if len(args) != 2 or args[0] not in ("a-blanc", "lire", "dehors", "approcher", "suites"):
         print(__doc__)
         sys.exit(2)
     asyncio.run(main(args[0], args[1], float(opts.get("plafond", "1.0")),

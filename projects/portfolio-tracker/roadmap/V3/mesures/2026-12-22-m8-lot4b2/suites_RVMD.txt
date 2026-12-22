@@ -1,0 +1,127 @@
+# RVMD — classeur rang 2595 ; périmètre 29 hypothèses + 4 en passe légère (couverture 100.0 %) ; lu ici : 33
+
+## Chemise : 23 documents, 1,453,954 caractères (≈ 363,488 jetons)
+  D1 presentation_aux_investisseurs  — 38 lignes, 884 car. — https://www.revmed.com/publications/
+  D2 annonces_importantes 2026-12-07 — 36 lignes, 3,652 car. — https://www.sec.gov/Archives/edgar/data/1628171/000119312526489708/0001193125-26-489708.txt
+  D3 comptes_intermediaires 2026-11-04 — 2033 lignes, 505,588 car. — https://www.sec.gov/Archives/edgar/data/1628171/000119312526447253/rvmd-20260930.htm
+  D4 derniers_comptes_annuels 2026-02-25 — 2444 lignes, 601,172 car. — https://www.sec.gov/Archives/edgar/data/1628171/000119312526071563/rvmd-20251231.htm
+  D5 liste_des_programmes_ou_produits  — 42 lignes, 1,000 car. — https://www.revmed.com/pipeline/
+  D6 document_de_convocation 2026-04-27 — 960 lignes, 182,779 car. — https://www.sec.gov/Archives/edgar/data/1628171/000119312526182453/d111313ddef14a.htm
+  D7 presentation_aux_investisseurs  — 83 lignes, 3,632 car. — https://ir.revmed.com/events-and-presentations
+  D8 annonces_importantes 2026-11-04 — 39 lignes, 3,760 car. — https://www.sec.gov/Archives/edgar/data/1628171/000119312526447193/0001193125-26-447193.txt
+  D9 annonces_importantes 2026-11-04 — 136 lignes, 27,489 car. — https://www.sec.gov/Archives/edgar/data/1628171/000119312526447193/0001193125-26-447193.txt
+  D10 annonces_importantes 2026-10-13 — 44 lignes, 6,631 car. — https://www.sec.gov/Archives/edgar/data/1628171/000162817126000004/0001628171-26-000004.txt
+  D11 annonces_importantes 2026-09-01 — 44 lignes, 7,599 car. — https://www.sec.gov/Archives/edgar/data/1628171/000119312526377362/0001193125-26-377362.txt
+  D12 annonces_importantes 2026-08-26 — 36 lignes, 3,474 car. — https://www.sec.gov/Archives/edgar/data/1628171/000119312526366931/0001193125-26-366931.txt
+  D13 annonces_importantes 2026-08-05 — 39 lignes, 3,737 car. — https://www.sec.gov/Archives/edgar/data/1628171/000119312526335039/0001193125-26-335039.txt
+  D14 annonces_importantes 2026-08-05 — 114 lignes, 21,772 car. — https://www.sec.gov/Archives/edgar/data/1628171/000119312526335039/0001193125-26-335039.txt
+  D15 annonces_importantes 2026-06-22 — 55 lignes, 7,491 car. — https://www.sec.gov/Archives/edgar/data/1628171/000119312526276718/0001193125-26-276718.txt
+  D16 annonces_importantes 2026-05-06 — 39 lignes, 3,726 car. — https://www.sec.gov/Archives/edgar/data/1628171/000119312526208918/0001193125-26-208918.txt
+  D17 annonces_importantes 2026-05-06 — 119 lignes, 19,586 car. — https://www.sec.gov/Archives/edgar/data/1628171/000119312526208918/0001193125-26-208918.txt
+  D18 annonces_importantes 2026-04-17 — 59 lignes, 12,892 car. — https://www.sec.gov/Archives/edgar/data/1628171/000119312526161800/0001193125-26-161800.txt
+  D19 annonces_importantes 2026-04-16 — 52 lignes, 7,310 car. — https://www.sec.gov/Archives/edgar/data/1628171/000119312526159289/0001193125-26-159289.txt
+  D20 annonces_importantes 2026-04-13 — 37 lignes, 6,258 car. — https://www.sec.gov/Archives/edgar/data/1628171/000119312526152039/0001193125-26-152039.txt
+  D21 annonces_importantes 2026-02-25 — 39 lignes, 3,749 car. — https://www.sec.gov/Archives/edgar/data/1628171/000119312526071517/0001193125-26-071517.txt
+  D22 annonces_importantes 2026-02-25 — 133 lignes, 18,719 car. — https://www.sec.gov/Archives/edgar/data/1628171/000119312526071517/0001193125-26-071517.txt
+  D23 liste_des_programmes_ou_produits  — 42 lignes, 1,001 car. — https://www.revmed.com/pipeline/
+  OMIS https://www.sec.gov/Archives/edgar/data/1628171/000119312526335104/rvmd-20260630.htm — plafond de 1600000 caractères atteint par des documents prioritaires
+  OMIS https://www.sec.gov/Archives/edgar/data/1628171/000119312526208969/rvmd-20260331.htm — plafond de 1600000 caractères atteint par des documents prioritaires
+
+## Lectures prévues : 17
+  #societe × reperes : consensus_des_analystes, prevision_de_la_direction
+  daraxonrasib × pdac 2l : croissance_de_long_terme, croissance_du_marche, part_de_marche, taille_du_marche
+  #couts × recherche_developpement : croissance_de_long_terme, montant_annuel
+  #couts × frais_commerciaux_administratifs : croissance_de_long_terme, montant_annuel
+  #couts × remuneration_en_actions : croissance_de_long_terme, montant_annuel
+  #couts × besoin_en_fonds_de_roulement : croissance_de_long_terme, montant_annuel
+  #couts × investissements_corporels : croissance_de_long_terme, montant_annuel
+  #couts × amortissements : croissance_de_long_terme, montant_annuel
+  #couts × cout_des_ventes : croissance_de_long_terme, montant_annuel
+  #couts × impot : croissance_de_long_terme, montant_annuel
+  zoldonrasib × crc 1l : annee_de_lancement, annee_du_pic, fin_d_exclusivite, probabilite_de_succes, ventes_au_pic
+  #societe × actions : dilution_nette
+  ras on inhibitors × #plateformes : depense_de_developpement
+  daraxonrasib × nsclc 2l : ventes_au_pic
+  daraxonrasib × pdac 1l : ventes_au_pic
+  daraxonrasib × pdac adjuvant : ventes_au_pic
+  zoldonrasib × pdac 1l : ventes_au_pic
+
+## Trajectoires et suites (toute hypothèse tenue pour introuvable)
+- #societe × reperes — societe ·  · reperes (gabarit) : repères : la projection de l'année 1 se confronte à la prévision publiée et au consensus ; l'écart se justifie
+    consensus_des_analystes : repere — repère : ce qu'un tiers publie se lit, il ne se reconstruit pas
+    prevision_de_la_direction : repere — repère : ce qu'un tiers publie se lit, il ne se reconstruit pas
+- daraxonrasib × pdac 2l — revenu · vendu · marche_et_part (gabarit) : chiffre d'affaires = taille du marché × part prise
+    historique transmis : chiffre_affaires_de_la_ligne · période publiée du 2026-01-01 au 2026-09-30 : 1.97559e+08
+    historique transmis : chiffre_affaires_de_la_ligne · exercice clos le 2025-12-31 — l'exercice qui se termine en 2025 (fin le 2025-12-31, 12 mois) : 0
+    croissance_de_long_terme : comparables — s'ancre sur des cas comparables (étape 4)
+    croissance_du_marche : comparables — sans dimension : s'ancre sur des cas comparables (étape 4)
+    part_de_marche : historique — se tire des derniers mois publiés (étape 2)
+    taille_du_marche : decomposer
+- #couts × recherche_developpement — cout ·  · montant_annuel (gabarit) : recherche et développement : montant par exercice
+    historique transmis : montant_annuel · exercice clos le 2025-12-31 — l'exercice qui se termine en 2025 (fin le 2025-12-31, 12 mois) : 9.87332e+08
+    croissance_de_long_terme : comparables — s'ancre sur des cas comparables (étape 4)
+    montant_annuel : historique — se tire des derniers mois publiés (étape 2)
+- #couts × frais_commerciaux_administratifs — cout ·  · montant_annuel (gabarit) : frais commerciaux et administratifs : montant par exercice
+    historique transmis : montant_annuel · exercice clos le 2025-12-31 — l'exercice qui se termine en 2025 (fin le 2025-12-31, 12 mois) : 1.95037e+08
+    croissance_de_long_terme : comparables — s'ancre sur des cas comparables (étape 4)
+    montant_annuel : historique — se tire des derniers mois publiés (étape 2)
+- #couts × remuneration_en_actions — cout ·  · montant_annuel (gabarit) : rémunération en actions : montant par exercice
+    historique transmis : montant_annuel · exercice clos le 2025-12-31 — l'exercice qui se termine en 2025 (fin le 2025-12-31, 12 mois) : 1.18389e+08
+    croissance_de_long_terme : comparables — s'ancre sur des cas comparables (étape 4)
+    montant_annuel : historique — se tire des derniers mois publiés (étape 2)
+- #couts × besoin_en_fonds_de_roulement — societe ·  · montant_annuel (gabarit) : besoin en fonds de roulement : montant par exercice
+    historique transmis : montant_annuel · exercice clos le 2025-12-31 — l'exercice qui se termine en 2025 (fin le 2025-12-31, 12 mois) : -6.4616e+07
+    croissance_de_long_terme : comparables — s'ancre sur des cas comparables (étape 4)
+    montant_annuel : historique — se tire des derniers mois publiés (étape 2)
+- #couts × investissements_corporels — cout ·  · montant_annuel (gabarit) : investissements corporels : montant par exercice
+    historique transmis : montant_annuel · exercice clos le 2025-12-31 — l'exercice qui se termine en 2025 (fin le 2025-12-31, 12 mois) : 1.599e+07
+    croissance_de_long_terme : comparables — s'ancre sur des cas comparables (étape 4)
+    montant_annuel : historique — se tire des derniers mois publiés (étape 2)
+- #couts × amortissements — cout ·  · montant_annuel (gabarit) : amortissements : montant par exercice
+    historique transmis : montant_annuel · exercice clos le 2025-12-31 — l'exercice qui se termine en 2025 (fin le 2025-12-31, 12 mois) : 7.78e+06
+    croissance_de_long_terme : comparables — s'ancre sur des cas comparables (étape 4)
+    montant_annuel : historique — se tire des derniers mois publiés (étape 2)
+- #couts × cout_des_ventes — cout ·  · montant_annuel (gabarit) : coût des ventes : montant par exercice
+    historique transmis : montant_annuel · exercice clos le 2025-12-31 — l'exercice qui se termine en 2025 (fin le 2025-12-31, 12 mois) : 0
+    croissance_de_long_terme : comparables — s'ancre sur des cas comparables (étape 4)
+    montant_annuel : historique — se tire des derniers mois publiés (étape 2)
+- #couts × impot — cout ·  · montant_annuel (gabarit) : impôt sur le résultat : montant par exercice
+    historique transmis : montant_annuel · exercice clos le 2025-12-31 — l'exercice qui se termine en 2025 (fin le 2025-12-31, 12 mois) : 0
+    croissance_de_long_terme : comparables — s'ancre sur des cas comparables (étape 4)
+    montant_annuel : historique — se tire des derniers mois publiés (étape 2)
+- zoldonrasib × crc 1l — revenu · en_developpement · lancement_et_pic (gabarit) : chiffre d'affaires = probabilité de succès × montée de zéro (lancement) aux ventes au pic (année du pic), jusqu'à la fin d'exclusivité
+    historique transmis : chiffre_affaires_de_la_ligne · période publiée du 2026-01-01 au 2026-09-30 : 0
+    historique transmis : chiffre_affaires_de_la_ligne · exercice clos le 2025-12-31 — l'exercice qui se termine en 2025 (fin le 2025-12-31, 12 mois) : 0
+    annee_de_lancement : comparables — s'ancre sur des cas comparables (étape 4)
+    annee_du_pic : comparables — s'ancre sur des cas comparables (étape 4)
+    fin_d_exclusivite : comparables — s'ancre sur des cas comparables (étape 4)
+    probabilite_de_succes : comparables — s'ancre sur des cas comparables (étape 4)
+    ventes_au_pic : decomposer
+- #societe × actions — societe ·  · actions_et_dilution (gabarit) : actions à venir = actions diluées × (1 + dilution nette), année par année
+    historique transmis : emissions_nettes_d_actions · exercice clos le 2025-12-31 — l'exercice qui se termine en 2025 (fin le 2025-12-31, 12 mois) : 0
+    historique transmis : dilution_nette · exercice clos le 2025-12-31 — l'exercice qui se termine en 2025 (fin le 2025-12-31, 12 mois) : 0.133491
+    dilution_nette : historique — se tire des derniers mois publiés (étape 2)
+- ras on inhibitors × #plateformes — revenu · plateforme · depense_de_plateforme (gabarit) : aucun chiffre d'affaires ; une dépense par exercice (la valeur d'option relève de la valorisation)
+    historique transmis : chiffre_affaires_de_la_ligne · période publiée du 2026-01-01 au 2026-09-30 : 0
+    historique transmis : chiffre_affaires_de_la_ligne · exercice clos le 2025-12-31 — l'exercice qui se termine en 2025 (fin le 2025-12-31, 12 mois) : 0
+    depense_de_developpement : historique — se tire des derniers mois publiés (étape 2)
+- daraxonrasib × nsclc 2l — revenu · en_developpement · lancement_et_pic (gabarit) : chiffre d'affaires = probabilité de succès × montée de zéro (lancement) aux ventes au pic (année du pic), jusqu'à la fin d'exclusivité
+    historique transmis : chiffre_affaires_de_la_ligne · période publiée du 2026-01-01 au 2026-09-30 : 0
+    historique transmis : chiffre_affaires_de_la_ligne · exercice clos le 2025-12-31 — l'exercice qui se termine en 2025 (fin le 2025-12-31, 12 mois) : 0
+    ventes_au_pic : decomposer
+- daraxonrasib × pdac 1l — revenu · en_developpement · lancement_et_pic (gabarit) : chiffre d'affaires = probabilité de succès × montée de zéro (lancement) aux ventes au pic (année du pic), jusqu'à la fin d'exclusivité
+    historique transmis : chiffre_affaires_de_la_ligne · période publiée du 2026-01-01 au 2026-09-30 : 0
+    historique transmis : chiffre_affaires_de_la_ligne · exercice clos le 2025-12-31 — l'exercice qui se termine en 2025 (fin le 2025-12-31, 12 mois) : 0
+    ventes_au_pic : decomposer
+- daraxonrasib × pdac adjuvant — revenu · en_developpement · lancement_et_pic (gabarit) : chiffre d'affaires = probabilité de succès × montée de zéro (lancement) aux ventes au pic (année du pic), jusqu'à la fin d'exclusivité
+    historique transmis : chiffre_affaires_de_la_ligne · période publiée du 2026-01-01 au 2026-09-30 : 0
+    historique transmis : chiffre_affaires_de_la_ligne · exercice clos le 2025-12-31 — l'exercice qui se termine en 2025 (fin le 2025-12-31, 12 mois) : 0
+    ventes_au_pic : decomposer
+- zoldonrasib × pdac 1l — revenu · en_developpement · lancement_et_pic (gabarit) : chiffre d'affaires = probabilité de succès × montée de zéro (lancement) aux ventes au pic (année du pic), jusqu'à la fin d'exclusivité
+    historique transmis : chiffre_affaires_de_la_ligne · période publiée du 2026-01-01 au 2026-09-30 : 0
+    historique transmis : chiffre_affaires_de_la_ligne · exercice clos le 2025-12-31 — l'exercice qui se termine en 2025 (fin le 2025-12-31, 12 mois) : 0
+    ventes_au_pic : decomposer
+
+## Bilan des suites : {'repere': 2, 'comparables': 14, 'historique': 11, 'decomposer': 6} sur 33 hypothèses
+
+(transaction annulée : rien n'est rangé)
