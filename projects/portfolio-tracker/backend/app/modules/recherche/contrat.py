@@ -18,8 +18,9 @@ from dataclasses import dataclass
 from typing import Any, Mapping, Sequence
 
 from app.modules.classeur import contrat as m7
+from app.modules.recueil import contrat as m2
 
-VERSION_CONTRAT = "1.2.0"   # arbitrages après le lot 2 : pente des coûts, calendrier propre, écart d'un chiffre seul
+VERSION_CONTRAT = "1.3.0"   # 1.2.0 : pente des coûts, calendrier propre, écart d'un chiffre seul ; 1.3.0 (lot 3) : le dehors
 NOM_DU_MODULE = "recherche"
 
 # ── Le sort d'une fiche ─────────────────────────────────────────────────────────────────────────────
@@ -91,6 +92,7 @@ class Fiche:
     methode_proposee: str = ""
     motif: str = ""
     autres_methodes: tuple[tuple[str, float], ...] = ()   # triangulation : (méthode, central de l'année 1)
+    sujet_au_dehors: str = ""   # lot 3 : les mots de recherche au dehors proposés par la lecture du dossier (non vérifiés)
 
     def valeur(self, colonne: str) -> Valeur | None:
         for v in self.valeurs:
@@ -265,3 +267,75 @@ async def lire_le_dossier(depot_connaissance: Any, classeur: m7.Classeur, comman
     return await dossier.lire(depot_connaissance, classeur, commandes, modele=modele, le=le, auteur=auteur,
                               chemise_=chemise_, fiche_emetteur=fiche_emetteur, plafond_usd=plafond_usd,
                               ref=referentiel_)
+
+
+# ── Lot 3 : la recherche au dehors ──────────────────────────────────────────────────────────────────
+@dataclass(frozen=True)
+class DemandeAuDehors:
+    """Une recherche au dehors, portée à la collecte (M2) : le genre et les mots, la date au-delà de laquelle une
+    publication est trop ancienne, les hypothèses qu'elle sert (ligne, variable), d'où viennent ses mots (proposés par
+    la lecture du dossier, ou formés par le code) et, si la proposition a été écartée, pourquoi."""
+    genre: str
+    sujet: str
+    depuis: str
+    hypotheses: tuple[tuple[tuple[str, str], str], ...]
+    origine: str
+    ecartee: str = ""
+
+    def demande(self, emetteur: str) -> m2.Demande:
+        return m2.Demande(genre=self.genre, emetteur=emetteur, depuis=self.depuis, sujet=self.sujet)
+
+
+@dataclass(frozen=True)
+class LectureDuDehors:
+    """Ce que la lecture du dehors rend : une fiche par hypothèse partie au dehors (trouvée, avec le rang de chaque
+    source décidé par le code ; ou introuvable, avec les recherches du dossier ET du dehors), les refus nommés, les
+    hypothèses non lues, la chemise des documents trouvés, la dépense des lectures (la collecte est déclarée par M2)."""
+    emetteur: str
+    demandes: tuple[DemandeAuDehors, ...]
+    chemise: Chemise
+    fiches: tuple[Fiche, ...]
+    refus: tuple[str, ...]
+    non_lues: tuple[tuple[m7.Commande, str], ...]
+    appels: tuple[Appel, ...]
+    depense_usd: float
+    version_referentiel: str
+    version_contrat: str = VERSION_CONTRAT
+
+
+ORIGINE_LECTURE = "proposés par la lecture du dossier"
+ORIGINE_CODE = "nom de la ligne et termes du référentiel"
+
+
+def demandes_au_dehors(classeur: m7.Classeur, lecture: LectureDuDossier, *, le: str,
+                       referentiel_: Mapping[str, Any] | None = None) -> tuple[DemandeAuDehors, ...]:
+    """Lot 3 (gratuit) : les recherches à porter au dehors — seulement pour les hypothèses que la lecture du dossier
+    a rendues « pas au dossier » (I6) et dont la grandeur se publie au dehors ; une même recherche une seule fois,
+    dans l'ordre de la commande."""
+    from app.modules.recherche import dehors
+    return dehors.demandes(classeur, lecture, le=le, ref=referentiel_)
+
+
+async def lire_le_dehors(depot_connaissance: Any, classeur: m7.Classeur, lecture: LectureDuDossier,
+                         demandes: Sequence[DemandeAuDehors], recueil: m2.Recueil, *, modele: Any, le: str,
+                         auteur: str, raison_sociale: str, fiche_emetteur: Any = None,
+                         plafond_usd: float | None = None,
+                         referentiel_: Mapping[str, Any] | None = None) -> LectureDuDehors:
+    """Lot 3 : lit les documents que la collecte a rapportés pour ces demandes (réponses du `recueil`, lus par M3,
+    d'une source admise), une lecture par ligne du classeur, documents en tête et consigne ensuite (arbitrage du
+    2026-12-22 sur le cache). Le rang de chaque source est décidé par le code : un lieu de la fiche est la société ; la
+    page de relations investisseurs d'une autre société, un tiers publié ; tout autre document ne compte que par le
+    cabinet qu'il cite, nommé dans la phrase même."""
+    from app.modules.recherche import dehors
+    return await dehors.lire(depot_connaissance, classeur, lecture, demandes, recueil, modele=modele, le=le,
+                             auteur=auteur, raison_sociale=raison_sociale, fiche_emetteur=fiche_emetteur,
+                             plafond_usd=plafond_usd, ref=referentiel_)
+
+
+def fiches_du_passage(lecture: LectureDuDossier, dehors_: LectureDuDehors | None) -> tuple[Fiche, ...]:
+    """Les fiches d'un passage : celles du dossier, remplacées par celles du dehors pour les hypothèses parties au
+    dehors (une fiche du dehors porte aussi les recherches faites au dossier)."""
+    if dehors_ is None:
+        return lecture.fiches
+    remplacees = {(f.ligne, f.variable): f for f in dehors_.fiches}
+    return tuple(remplacees.get((f.ligne, f.variable), f) for f in lecture.fiches)

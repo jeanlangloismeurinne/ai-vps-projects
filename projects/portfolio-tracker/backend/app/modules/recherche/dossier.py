@@ -183,8 +183,10 @@ def nombre_ecrit(ecrit: str, phrase: str) -> float | None:
 
 async def _citation(depot: Any, x: Any, *, unite: str, docs: Mapping[str, C.DocumentMontre], r: Mapping[str, Any],
                     emetteur: str, auteur: str, le: str, periode: str, rang: str, cabinet: str,
-                    date_du_cabinet: str) -> tuple[float, C.Piece] | str:
-    """Un chiffre cité → (valeur calculée par le code, pièce), ou le motif du refus."""
+                    date_du_cabinet: str, rangeur: Any = None) -> tuple[float, C.Piece] | str:
+    """Un chiffre cité → (valeur calculée par le code, pièce), ou le motif du refus. `rangeur` (lot 3, au dehors) : le
+    rang de la source décidé par le code, document par document — (document, phrase, cabinet, date) → (rang, cabinet,
+    date) ou le motif du refus ; sans rangeur, le rang déclaré pour l'hypothèse (le dossier est celui de la société)."""
     d = r["dossier"]
     if not isinstance(x, Mapping):
         return "citation absente ou mal formée"
@@ -202,6 +204,11 @@ async def _citation(depot: Any, x: Any, *, unite: str, docs: Mapping[str, C.Docu
     n = nombre_ecrit(ecrit, phrase)
     if n is None:
         return f"le chiffre {ecrit!r} n'est pas écrit dans la phrase citée"
+    if rangeur is not None:
+        qui = rangeur(doc, phrase, cabinet, date_du_cabinet)
+        if isinstance(qui, str):
+            return qui
+        rang, cabinet, date_du_cabinet = qui
     try:
         piece = await K.citer(depot, emetteur=emetteur, empreinte=doc.empreinte, extrait=phrase, auteur=auteur,
                               le=le, periode=periode)
@@ -236,34 +243,43 @@ def ecart_d_un_chiffre_seul(classeur: m7.Classeur, variable: str, colonne: str, 
 
 
 async def _fiche(depot: Any, h: Mapping[str, Any], c: m7.Commande, *, classeur: m7.Classeur,
-                 docs: Mapping[str, C.DocumentMontre], r: Mapping[str, Any], emetteur: str, auteur: str, le: str
-                 ) -> tuple[C.Fiche | None, list[str]]:
-    """Une hypothèse de la réponse → sa fiche (ou None), et les refus nommés."""
+                 docs: Mapping[str, C.DocumentMontre], r: Mapping[str, Any], emetteur: str, auteur: str, le: str,
+                 lieu: str = C.DOSSIER, rangeur: Any = None) -> tuple[C.Fiche | None, list[str]]:
+    """Une hypothèse de la réponse → sa fiche (ou None), et les refus nommés. `lieu` : le dossier (lot 2) ou le dehors
+    (lot 3, où le rang de chaque source est décidé par le code : `rangeur`)."""
     tete = f"{' × '.join(x for x in c.ligne if x)} · {c.variable}"
     refus: list[str] = []
-    lu = C.RechercheFaite(lieu=C.DOSSIER, requete=f"lecture du dossier ({len(docs)} documents montrés en entier)",
-                          rendu="")
+    ou = "du dossier" if lieu == C.DOSSIER else "des documents trouvés au dehors"
+    lu = C.RechercheFaite(lieu=lieu, requete=f"lecture {ou} ({len(docs)} documents montrés en entier)", rendu="")
     sort = str(h.get("sort") or "")
-    if sort == "pas_au_dossier":
+    absent = "pas_au_dossier" if lieu == C.DOSSIER else "pas_au_dehors"
+    if sort == absent:
         rf = []
         for x in h.get("recherches") or ():
             if isinstance(x, Mapping) and str(x.get("ou") or "").strip() and str(x.get("cherche") or "").strip():
-                rf.append(C.RechercheFaite(lieu=C.DOSSIER, requete=f"{x['ou']} — {x['cherche']}",
+                rf.append(C.RechercheFaite(lieu=lieu, requete=f"{x['ou']} — {x['cherche']}",
                                            rendu=str(x.get("trouve") or "").strip() or "rien"))
         if not rf:
-            return None, [f"{tete} : « pas au dossier » sans dire où la lecture a cherché"]
+            return None, [f"{tete} : « {absent.replace('_', ' ')} » sans dire où la lecture a cherché"]
+        if lieu == C.DOSSIER:
+            return C.Fiche(ligne=c.ligne, variable=c.variable, sort=C.INTROUVABLE, recherches=tuple(rf),
+                           motif="pas au dossier (lecture du lot 2) ; le dehors reste à chercher",
+                           sujet_au_dehors=" ".join(str(h.get("au_dehors") or "").split())), []
         return C.Fiche(ligne=c.ligne, variable=c.variable, sort=C.INTROUVABLE, recherches=tuple(rf),
-                       motif="pas au dossier (lecture du lot 2) ; le dehors reste à chercher"), []
+                       motif="ni au dossier ni au dehors ; une méthode de rechange reste à proposer (lot 4)"), []
     if sort != "trouvee":
         return None, [f"{tete} : sort inconnu {sort!r}"]
-    rang = str(h.get("rang") or "")
-    if rang not in (C.SOCIETE, C.CABINET_CITE):
-        return None, [f"{tete} : rang de source {rang!r} — le dossier est celui de la société (societe, cabinet_cite)"]
+    if rangeur is None:
+        rang = str(h.get("rang") or "")
+        if rang not in (C.SOCIETE, C.CABINET_CITE):
+            return None, [f"{tete} : rang de source {rang!r} — le dossier est celui de la société (societe, cabinet_cite)"]
+    else:
+        rang = ""      # décidé par le code, document par document
     cabinet = str(h.get("cabinet") or "").strip()
     periode = str(h.get("periode") or "").strip()
     unite = str(m7.referentiel()["variables"].get(c.variable, {}).get("unite", ""))
     kw = dict(unite=unite, docs=docs, r=r, emetteur=emetteur, auteur=auteur, le=le, periode=periode, rang=rang,
-              cabinet=cabinet, date_du_cabinet=str(h.get("date_du_cabinet") or "").strip())
+              cabinet=cabinet, date_du_cabinet=str(h.get("date_du_cabinet") or "").strip(), rangeur=rangeur)
     valeurs, pieces, methodes, cites = [], [], [], []
     vues: set[str] = set()
     for v in h.get("valeurs") or ():
@@ -319,7 +335,7 @@ async def _fiche(depot: Any, h: Mapping[str, Any], c: m7.Commande, *, classeur: 
             extra, methode = [p_e], f"plus ou moins publié ({100 * ecart_publie:g} %)"
         else:
             central, p_c = centre  # type: ignore[misc]
-            e_bas, e_haut, methode = ecart_d_un_chiffre_seul(classeur, c.variable, col, rang, r)
+            e_bas, e_haut, methode = ecart_d_un_chiffre_seul(classeur, c.variable, col, p_c.rang, r)
             bas, haut = sorted((central * (1 - e_bas), central * (1 + e_haut)))
             extra = []
         vues.add(col)
@@ -345,15 +361,15 @@ def groupes(commandes: Sequence[m7.Commande]) -> list[tuple[str, list[m7.Command
     return [(" × ".join(x for x in k if x), v) for k, v in par.items()]
 
 
-async def lire(depot: Any, classeur: m7.Classeur, commandes: Sequence[m7.Commande], *, modele: Any, le: str,
-               auteur: str, chemise_: C.Chemise | None = None, fiche_emetteur: Any = None,
-               plafond_usd: float | None = None, ref: Mapping[str, Any] | None = None) -> C.LectureDuDossier:
-    r = coeur._ref(ref)
+async def lire_par_ligne(depot: Any, classeur: m7.Classeur, commandes: Sequence[m7.Commande], *, modele: Any,
+                         docs: Mapping[str, C.DocumentMontre], debut: str, systeme: str, r: Mapping[str, Any], le: str,
+                         auteur: str, plafond: float, lieu: str = C.DOSSIER, rangeur: Any = None
+                         ) -> tuple[list[C.Fiche], list[str], list[tuple[m7.Commande, str]], list[C.Appel], float]:
+    """Une lecture par ligne du classeur, dans l'ordre de la commande, sous le plafond : avant chaque lecture, la
+    dépense faite plus celle de la dernière ne doit pas le dépasser. Le message commence par `debut` (le même pour
+    toutes les lectures : le fournisseur le sert depuis son cache), puis les hypothèses de la ligne. Rend (fiches,
+    refus, non lues, appels, dépense)."""
     d = r["dossier"]
-    plafond = float(r["perimetre"]["plafond_dollars_par_passage"]) if plafond_usd is None else float(plafond_usd)
-    ch = chemise_ if chemise_ is not None else await chemise(depot, emetteur=classeur.emetteur,
-                                                              fiche_emetteur=fiche_emetteur, ref=r)
-    docs = {x.id: x for x in ch.documents}
     fiches: list[C.Fiche] = []
     refus: list[str] = []
     non_lues: list[tuple[m7.Commande, str]] = []
@@ -361,17 +377,18 @@ async def lire(depot: Any, classeur: m7.Classeur, commandes: Sequence[m7.Command
     depense = derniere = 0.0
     for nom, cmds in groupes(commandes):
         if not docs:
-            non_lues += [(c, "aucun document lu au dossier") for c in cmds]
+            non_lues += [(c, "aucun document lu au dossier" if lieu == C.DOSSIER else "aucun document montré")
+                         for c in cmds]
             continue
         if appels and depense + derniere > plafond:
             non_lues += [(c, f"plafond de {plafond:.2f} $ : {depense:.4f} $ dépensés, la dernière lecture a coûté "
                              f"{derniere:.4f} $") for c in cmds]
             continue
         hyps = {f"H{i}": c for i, c in enumerate(cmds, 1)}
-        message = (ch.texte + "\n\nHYPOTHÈSES À CHERCHER\n"
+        message = (debut + "\n\nHYPOTHÈSES À CHERCHER\n"
                    + json.dumps(questions(classeur, hyps), ensure_ascii=False, indent=1))
         try:
-            objet, dep = await modele.completer(modele=str(d["modele"]), consigne=str(d["consigne"]), message=message,
+            objet, dep = await modele.completer(modele=str(d["modele"]), consigne=systeme, message=message,
                                                 temperature=float(d["temperature"]), max_jetons=int(d["max_jetons"]))
         except Exception as exc:   # un échec de lecture est nommé ; sa dépense, s'il en porte une, est comptée
             cout = float(getattr(getattr(exc, "depense", None), "modeles_usd", 0.0) or 0.0)
@@ -399,13 +416,28 @@ async def lire(depot: Any, classeur: m7.Classeur, commandes: Sequence[m7.Command
                 continue
             repondues.add(hid)
             f, rf = await _fiche(depot, h, hyps[hid], classeur=classeur, docs=docs, r=r,
-                                 emetteur=classeur.emetteur, auteur=auteur, le=le)
+                                 emetteur=classeur.emetteur, auteur=auteur, le=le, lieu=lieu, rangeur=rangeur)
             refus += rf
             if f is not None:
                 fiches.append(f)
         non_lues += [(c, "sans réponse de la lecture") for hid, c in hyps.items() if hid not in repondues]
         appels.append(C.Appel(groupe=nom, hypotheses=len(cmds), depense_usd=dep.modeles_usd,
                               issue=f"{len(repondues)}/{len(cmds)} répondues"))
+    return fiches, refus, non_lues, appels, depense
+
+
+async def lire(depot: Any, classeur: m7.Classeur, commandes: Sequence[m7.Commande], *, modele: Any, le: str,
+               auteur: str, chemise_: C.Chemise | None = None, fiche_emetteur: Any = None,
+               plafond_usd: float | None = None, ref: Mapping[str, Any] | None = None) -> C.LectureDuDossier:
+    r = coeur._ref(ref)
+    d = r["dossier"]
+    plafond = float(r["perimetre"]["plafond_dollars_par_passage"]) if plafond_usd is None else float(plafond_usd)
+    ch = chemise_ if chemise_ is not None else await chemise(depot, emetteur=classeur.emetteur,
+                                                              fiche_emetteur=fiche_emetteur, ref=r)
+    docs = {x.id: x for x in ch.documents}
+    fiches, refus, non_lues, appels, depense = await lire_par_ligne(
+        depot, classeur, commandes, modele=modele, docs=docs, debut=ch.texte, systeme=str(d["consigne"]), r=r, le=le,
+        auteur=auteur, plafond=plafond)
     return C.LectureDuDossier(emetteur=classeur.emetteur, chemise=ch, fiches=tuple(fiches), refus=tuple(refus),
                               non_lues=tuple(non_lues), appels=tuple(appels), depense_usd=depense,
                               version_referentiel=str(r["version"]))

@@ -197,7 +197,7 @@ def perim(*a_, **k_):
 
 
 # ── [L1] référentiel ────────────────────────────────────────────────────────────────────────────────
-chk(lambda: REF["version"] == "1.2.0", "[L1] le référentiel se charge et se valide")
+chk(lambda: REF["version"] == "1.3.0", "[L1] le référentiel se charge et se valide")
 for chemin, valeur, quoi in ((("perimetre", "couverture"), 0, "couverture nulle"),
                              (("rupture", "facteur"), 1, "facteur de rupture ≤ 1"),
                              (("passe_legere", "par_methode"), {"inconnue": ["ventes_au_pic"]}, "méthode inconnue"),
@@ -725,6 +725,269 @@ for quoi, chg in (("pente.cassure ≤ 1", lambda r: r["pente"].__setitem__("cass
                    lambda r: r["dossier"]["ecart_d_un_chiffre_seul"].__setitem__("societe", 0.1)),
                   ("écart par consensus : variable inconnue",
                    lambda r: r["dossier"]["ecart_par_consensus"].__setitem__("variables", ["inconnue"]))):
+    r_x = copy.deepcopy(REF)
+    chg(r_x)
+    chk(lambda: _refuse(r_x), f"[L1] refusé : {quoi}")
+
+
+# ── [L11] lot 3 : la recherche au dehors (société fictive, collecte et modèle simulés) ──────────────
+from app.modules.emetteurs import contrat as EM  # noqa: E402
+from app.modules.recherche import dehors as RDH  # noqa: E402
+from app.modules.recueil import contrat as M2  # noqa: E402
+from app.modules.recueil import coeur as M2C  # noqa: E402
+
+LE11 = "2026-12-22"
+DOS_G = R.RechercheFaite(R.DOSSIER, "D1, Outlook — taille du marché", "rien")
+
+
+def intro(cle, var, sujet="", recherches=(DOS_G,)):
+    return R.Fiche(ligne=cle, variable=var, sort=R.INTROUVABLE, recherches=recherches, motif="pas au dossier",
+                   sujet_au_dehors=sujet)
+
+
+PROPOSE_G = "alpha widget market size forecast"
+FICHES_DOS = (
+    fiche(GRAND, BASE, cols=("A1",)),                                     # trouvée au dossier : ne part pas
+    intro(GRAND, "taille_du_marche", PROPOSE_G),                          # proposée par la lecture
+    intro(GRAND, "part_de_marche", "alpha widget market share"),          # une part se calcule : ne part pas
+    intro(PETIT, "taille_du_marche", "un deux trois quatre cinq six sept huit neuf"),   # trop longue : écartée
+    intro(BX, "taille_du_marche", PROPOSE_G),                             # même recherche : une seule demande
+    intro(EPS, "taille_du_marche"),                                       # sans proposition : le code
+    intro(("epsilon", "bis"), "taille_du_marche", "epsilon bis market size",
+          recherches=(DEH, DOS_G)),                                       # déjà cherchée au dehors : ne repart pas
+    intro(GAMMA, "ventes_au_pic", "gamma peak sales"),
+    intro(GAMMA, "probabilite_de_succes", "gamma success rate"),          # classe de référence (lot 4)
+)
+LU_DOS = R.LectureDuDossier(emetteur="Fictive", chemise=R.Chemise((), (), ""), fiches=FICHES_DOS, refus=(),
+                            non_lues=(), appels=(), depense_usd=0.0, version_referentiel=REF["version"])
+
+
+def dem11(ref=None):
+    try:
+        return R.demandes_au_dehors(KF, LU_DOS, le=LE11, referentiel_=ref)
+    except Exception as exc:  # noqa: BLE001
+        print(f"    (demandes levées : {type(exc).__name__} {exc})")
+        return ()
+
+
+D11 = dem11()
+par_h = {h: d for d in D11 for h in d.hypotheses}
+chk(lambda: set(par_h) == {(GRAND, "taille_du_marche"), (PETIT, "taille_du_marche"), (BX, "taille_du_marche"),
+                           (EPS, "taille_du_marche"), (GAMMA, "ventes_au_pic")},
+    "[L11] I6 : au dehors, seulement les hypothèses rendues « pas au dossier » par la lecture du dossier, et dont la "
+    "grandeur se publie au dehors (ni une part, ni une probabilité, ni une trouvée, ni une déjà cherchée au dehors)")
+chk(lambda: par_h[(GRAND, "taille_du_marche")] is par_h[(BX, "taille_du_marche")] and len(D11) == 4
+    and par_h[(GRAND, "taille_du_marche")].sujet == PROPOSE_G
+    and par_h[(GRAND, "taille_du_marche")].origine == R.ORIGINE_LECTURE
+    and par_h[(GRAND, "taille_du_marche")].genre == "chiffres_de_marche",
+    "[L11] les mots proposés par la lecture du dossier d'abord ; une même recherche une seule fois")
+dp = par_h.get((PETIT, "taille_du_marche"))
+chk(lambda: dp.origine == R.ORIGINE_CODE and dp.sujet == "petit market size forecast" and "écartée : 9 mots" in dp.ecartee,
+    "[L11] une proposition que la collecte refuserait est écartée, nommée ; le code forme les mots (nom + termes)")
+chk(lambda: par_h[(EPS, "taille_du_marche")].sujet == "epsilon market size forecast"
+    and par_h[(GAMMA, "ventes_au_pic")].genre == "chiffres_sur_la_societe",
+    "[L11] sans proposition : les mots du code ; la grandeur choisit le genre de la collecte")
+chk(lambda: all(d.depuis == "2025-06-22" for d in D11), "[L11] une publication de plus de 18 mois n'est pas demandée")
+chk(lambda: RDH.sujet_du_code(KF, REP, "revenue consensus analysts", 8) == "revenue consensus analysts"
+    and RDH.sujet_du_code(KF, ("gamma", "x" * 3), "peak sales estimate", 8) == "gamma xxx peak sales estimate"
+    and RDH.sujet_du_code(KF, ("un deux trois quatre cinq six", ""), "market size forecast", 8)
+    == "un deux trois quatre cinq market size forecast",
+    "[L11] une ligne de la société ne nomme aucun marché (les termes seuls) ; le nom est raccourci, jamais les termes")
+
+
+def _acceptee(d):
+    try:
+        M2C.valider(d.demande("Fictive"))
+        return True
+    except M2.DemandeRefusee:
+        return False
+
+
+chk(lambda: D11 and all(_acceptee(d) for d in D11), "[L11] chaque demande est acceptée par la collecte (M2)")
+r_off = copy.deepcopy(REF)
+r_off["dehors"]["sujet_propose"] = False
+chk(lambda: {d.sujet for d in dem11(r_off)} == {"grand market size forecast", "petit market size forecast",
+                                                "x market size forecast", "epsilon market size forecast",
+                                                "gamma peak sales estimate"},
+    "[L11] interrupteur coupé : les seuls mots du code (ordre 0)")
+
+# La collecte (simulée : un recueil comme M2 le rend), les lectures de M3, la fiche de l'émetteur.
+NEWS = ["Widgets weekly", "According to IDC, the alpha widget market will reach $5.0 billion in 2026.",
+        "The alpha widget market is about $5.5 billion, our reporter estimates.",
+        "Analysts at Gartner see the market at $4.8 billion in 2026."]
+TIERS = ["Autre Corp investor news", "We estimate the alpha widget market at $6.0 billion in 2027."]
+OWN = ["Fictive news", "Fictive expects gamma peak sales of $2.0 billion."]
+SECRET = ["Unknown blog", "The widget market will be $9.0 billion in 2026."]
+DOCS11 = {"news-1": ("chiffres_de_marche", "https://news.test/widgets", "2026-11-01", NEWS),
+          "ir-tiers": ("chiffres_de_marche", "https://ir.autre.test/pr", "2026-10-01", TIERS),
+          "blog": ("chiffres_de_marche", "https://inconnu.test/x", "2026-10-15", SECRET),
+          "own-1": ("chiffres_sur_la_societe", "https://fictive.test/news/1", "2026-09-01", OWN),
+          "dup-1": ("annonces_importantes", "https://fictive.test/news/2", "2026-08-01", ["Already in the file."]),
+          "non-lu": ("chiffres_de_marche", "https://news.test/pas-lu", "2026-11-02", [])}
+
+
+def _doc(e):
+    genre, adr, publie, _ = DOCS11[e]
+    return M2.Document(empreinte=e, emetteur="Fictive", genre=genre,
+                       provenance=M2.Provenance(adaptateur="web", adresse=adr, publie_le=publie),
+                       type_media="text/html", taille=10, qualification=M2.Qualification(admise=True, niveau="B", motif=""),
+                       collecte_le=LE11)
+
+
+def recueil11(demandes):
+    sujets = {d.sujet: d for d in demandes}
+    reps = []
+    g = sujets.get(PROPOSE_G)
+    if g:
+        reps.append(M2.Reponse(demande=g.demande("Fictive"), documents=tuple(_doc(e) for e in ("news-1", "ir-tiers", "blog",
+                                                                                            "dup-1", "non-lu")),
+                               indisponibilite=None, depense=Depense(), collecte_le=LE11))
+    p_ = sujets.get("petit market size forecast")
+    if p_:
+        reps.append(M2.Reponse(demande=p_.demande("Fictive"), documents=(), depense=Depense(), collecte_le=LE11,
+                               indisponibilite=M2.Indisponibilite(genre=p_.genre, emetteur="Fictive",
+                                                                  raison="rien_publie", detail="aucun résultat")))
+    gm = sujets.get("gamma peak sales")
+    if gm:
+        reps.append(M2.Reponse(demande=gm.demande("Fictive"), documents=(_doc("own-1"),), indisponibilite=None,
+                               depense=Depense(), collecte_le=LE11))
+    return M2.Recueil(emetteur="Fictive", reponses=tuple(reps))      # epsilon : pas encore collectée
+
+
+async def monde11():
+    d = M3.DepotMemoire()
+    for e, (genre, adr, publie, lignes) in DOCS11.items():
+        if not lignes:
+            continue          # « non-lu » : rapporté par la collecte, pas encore lu par M3
+        lec, _ = lecture_m3(e, genre, publie, lignes)
+        await d.ranger_lecture({**lec, "adresse": adr}, lignes)
+    ed = EM.DepotMemoire()
+    await EM.etablir_fiche(ed, "Fictive", raison_sociale="Fictive Corp", auteur=EM.UTILISATEUR, motif="ouverture",
+                           le=LE11, lieux=[("site", "fictive.test")])
+    await EM.admettre_source(ed, source="news.test", portee=EM.PORTEE_GENERALE, natures=["interpretation"],
+                             niveau="B", auteur=EM.UTILISATEUR, motif="presse admise", le=LE11)
+    await EM.admettre_pages_investisseurs(ed, ["https://ir.autre.test/pr"], le=LE11)
+    return d, await EM.lire_fiche(ed, "Fictive")
+
+
+class Simule11:
+    """Le modèle simulé du dehors : il lit les documents (en tête), puis la consigne, puis les hypothèses."""
+
+    def __init__(self, cout=0.01):
+        self.messages, self.systemes, self.cout = [], [], cout
+
+    async def completer(self, *, modele, consigne, message, temperature, max_jetons):
+        self.messages.append(message)
+        self.systemes.append(consigne)
+        qs = json.loads(message.split("HYPOTHÈSES À CHERCHER\n", 1)[1])
+        ids = dict(re.findall(r"^=== (D\d+) · \S+ · publié le \S+ · (\S+) ===$", message, re.M))
+        par = {v: k for k, v in ids.items()}
+        N, T, O = (par.get(x, "D?") for x in ("https://news.test/widgets", "https://ir.autre.test/pr",
+                                              "https://fictive.test/news/1"))
+        out = []
+        for q in qs:
+            h = {"id": q["id"]}
+            if q["ligne"] == "grand":
+                h.update(sort="trouvee", cabinet="IDC", date_du_cabinet="2026-10", valeurs=[
+                    {**per("A1"), "central": cit(N, 2, NEWS[1], "5.0", "milliard")},
+                    {**per("A2"), "central": cit(T, 2, TIERS[1], "6.0", "milliard")}])
+            elif q["ligne"] == "x":
+                h.update(sort="trouvee", cabinet="Gartner", valeurs=[
+                    {**per("A1"), "central": cit(N, 2, NEWS[1], "5.0", "milliard")}])
+            elif q["ligne"] == "petit":       # jamais montrée : rien n'a été rapporté pour elle
+                h.update(sort="pas_au_dehors", recherches=[{"ou": "D1", "cherche": "x", "trouve": "rien"}])
+            elif q["ligne"] == "gamma":
+                h.update(sort="trouvee", cabinet="", valeurs=[
+                    {"colonne": "", "central": cit(O, 2, OWN[1], "2.0", "milliard")}])
+            out.append(h)
+        return {"hypotheses": out}, Depense(modeles_usd=self.cout)
+
+
+async def _l11(demandes=D11, cabinet_absent=False):
+    d, fe = await monde11()
+    m = Simule11()
+    if cabinet_absent:
+        orig = m.completer
+
+        async def sans(**kw):
+            o, dep = await orig(**kw)
+            for h in o["hypotheses"]:
+                h["cabinet"] = ""
+            return o, dep
+        m.completer = sans  # type: ignore[method-assign]
+    lu = await R.lire_le_dehors(d, KF, LU_DOS, demandes, recueil11(demandes), modele=m, le=LE11, auteur="m8-lot3",
+                                raison_sociale="Fictive Corp", fiche_emetteur=fe)
+    return lu, m
+
+
+L11 = run(_l11())
+lu11, m11 = L11 if L11 else (None, None)
+fi11 = {(tuple(f.ligne), f.variable): f for f in (lu11.fiches if lu11 else ())}
+ref11 = " | ".join(lu11.refus) if lu11 else ""
+ch11 = lu11.chemise if lu11 else None
+chk(lambda: [x.empreinte for x in ch11.documents] == ["news-1", "ir-tiers", "own-1"]
+    and any(e == "blog" and "source non admise" in m for e, _, m in ch11.omis),
+    "[L11] chemise : les documents rapportés, dans l'ordre des demandes ; une source non admise n'est pas montrée, nommée")
+chk(lambda: any(e == "dup-1" and m == "déjà au dossier (lu comme annonces_importantes)" for e, _, m in ch11.omis)
+    and any(e == "non-lu" and "pas encore lu" in m for e, _, m in ch11.omis),
+    "[L11] I7 : un document rapporté que le dossier avait déjà est nommé « déjà au dossier » ; un non lu, nommé")
+chk(lambda: len(m11.messages) == 3 and all(x.startswith("SOCIÉTÉ : Fictive Corp\n\nDOCUMENTS TROUVÉS AU DEHORS")
+                                           for x in m11.messages)
+    and len({x.split("HYPOTHÈSES À CHERCHER", 1)[0] for x in m11.messages}) == 1
+    and all(x.index("=== D1") < x.index("CONSIGNE.") < x.index("HYPOTHÈSES À CHERCHER") for x in m11.messages)
+    and set(m11.systemes) == {REF["dehors"]["systeme"]},
+    "[L11] une lecture par ligne qui a des documents ; même début (cache), documents en tête puis la consigne")
+chk(lambda: all("moins de 45 jours de ce 31 décembre" in x and "{jours_d_ecart}" not in x for x in m11.messages),
+    "[L11] la consigne dit au modèle l'écart de dates que le code accepte (lu au référentiel)")
+tg = fi11.get((GRAND, "taille_du_marche"))
+chk(lambda: tg.sort == R.TROUVEE and [p.rang for p in tg.pieces] == [R.CABINET_CITE, R.TIERS_PUBLIE]
+    and tg.pieces[0].cabinet == "IDC" and tg.pieces[0].date == "2026-10" and tg.pieces[1].cabinet == ""
+    and abs(tg.valeur("A1").bas - 5e9 * 0.65) < 1 and abs(tg.valeur("A2").bas - 6e9 * 0.85) < 1,
+    "[L11] le rang de chaque source par le code : presse citant un cabinet nommé dans la phrase (− 35 % / + 15 %), "
+    "page investisseurs d'une autre société = tiers publié (± 15 %)")
+chk(lambda: [x.lieu for x in tg.recherches] == [R.DOSSIER, R.DEHORS, R.DEHORS] and PROPOSE_G in tg.recherches[1].requete
+    and "D1" in tg.recherches[1].rendu and not a(R.verifier(tg, KF), "avant le dossier"),
+    "[L11] une fiche du dehors porte la recherche du dossier, puis celle du dehors (mots, ce qu'elle a rapporté)")
+chk(lambda: fi11.get((BX, "taille_du_marche")) is None and "« Gartner » n'est pas nommé dans la phrase citée" in ref11,
+    "[L11] un cabinet qui n'est pas nommé dans la phrase citée : refusé, nommé")
+gp11 = fi11.get((GAMMA, "ventes_au_pic"))
+chk(lambda: gp11.pieces[0].rang == R.SOCIETE and "− 10 % / + 10 %" in gp11.motif,
+    "[L11] un lieu de la fiche est la société, même trouvé au dehors")
+pt = fi11.get((PETIT, "taille_du_marche"))
+chk(lambda: pt.sort == R.INTROUVABLE and [x.lieu for x in pt.recherches] == [R.DOSSIER, R.DEHORS]
+    and "rien rapporté : rien_publie" in pt.recherches[1].rendu and not any('"petit"' in x for x in m11.messages),
+    "[L11] I5 : rien rapporté → introuvable sans lecture, le dossier puis le dehors nommés")
+ep = fi11.get((EPS, "taille_du_marche"))
+chk(lambda: ep.sort == R.INTROUVABLE and "pas encore collectée" in ep.recherches[-1].rendu,
+    "[L11] une demande sans réponse de la collecte : « pas encore collectée », nommée")
+L11b = run(_l11(cabinet_absent=True))
+r11b = " | ".join(L11b[0].refus) if L11b else ""
+chk(lambda: "aucun n'est nommé" in r11b and (GAMMA, "ventes_au_pic") in {(tuple(f.ligne), f.variable) for f in L11b[0].fiches},
+    "[L11] un chiffre de presse sans cabinet ni fournisseur nommé : refusé (l'estimation d'un auteur ne compte pas)")
+pas = run(_l11(demandes=tuple(d for d in D11 if d.sujet == "petit market size forecast")))
+chk(lambda: pas and len(pas[1].messages) == 0 and pas[0].depense_usd == 0,
+    "[L11] rien à lire : aucun appel au modèle, rien dépensé")
+passage = R.fiches_du_passage(LU_DOS, lu11) if lu11 else ()
+chk(lambda: len(passage) == len(FICHES_DOS) and tg in passage
+    and fiche(GRAND, BASE, cols=("A1",)) in passage, "[L11] les fiches du passage : celles du dehors remplacent les siennes")
+
+
+async def _au_dehors_lu():
+    h = {"id": "H1", "sort": "pas_au_dossier", "recherches": [{"ou": "D1", "cherche": "taille", "trouve": "rien"}],
+         "au_dehors": "  alpha  widget market size "}
+    f, _ = await RD._fiche(None, h, cmd(GRAND, "taille_du_marche", 0.5), classeur=KF, docs={}, r=REF,
+                           emetteur="Fictive", auteur="t", le=LE11)
+    return f
+
+
+fa = run(_au_dehors_lu())
+chk(lambda: fa.sujet_au_dehors == "alpha widget market size", "[L11] la lecture du dossier garde les mots proposés pour le dehors")
+for quoi, chg in (("dehors : genre sans sujet obligatoire",
+                   lambda r: r["dehors"]["variables"]["taille_du_marche"].__setitem__("genre", "annonces_importantes")),
+                  ("dehors : variable inconnue", lambda r: r["dehors"]["variables"].__setitem__("inconnue", {
+                      "genre": "chiffres_de_marche", "termes": "x"})),
+                  ("dehors : termes trop longs", lambda r: r["dehors"]["variables"]["taille_du_marche"].__setitem__(
+                      "termes", "un deux trois quatre cinq six sept huit"))):
     r_x = copy.deepcopy(REF)
     chg(r_x)
     chk(lambda: _refuse(r_x), f"[L1] refusé : {quoi}")

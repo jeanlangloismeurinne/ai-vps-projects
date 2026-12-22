@@ -2,7 +2,7 @@
 id: reprise-cartes-provenance
 status: prompt-de-reprise
 created: 2026-08-19
-updated: 2026-12-22 (M8 lots 1 et 2 construits, M7 clos sous réserve H12) — historique des mises à jour : `git log` de ce fichier
+updated: 2026-12-22 (M8 lots 1, 2, 2 bis et 3 construits, M7 clos sous réserve H12) — historique des mises à jour : `git log` de ce fichier
 project: portfolio-tracker
 role: >
   Prompt de reprise du chantier V3. Ne porte que l'ÉTAT, le PROCHAIN PAS et les pointeurs. Récit →
@@ -27,7 +27,13 @@ trouvées, RVMD 2/33, 0 refus — la commande demande des années futures que la
 dossier » réel : Hyperscale par trimestre (commentaires du CFO) absent du classeur → M4/M7. **Questions du lot 2 RENDUES le 2026-12-22** (M8 § « Arbitrages … (suite) ») : coûts = année 1 + long terme,
 pente calculée, calendrier propre sur trois signaux ; écart d'un chiffre seul = consensus d'abord, cabinet décalé vers le
 bas ; cache : documents en tête pour toute nouvelle lecture. **Lot 2 bis CONSTRUIT** (contrat/référentiel 1.2.0,
-`check_recherche` 115/0, négatif 94/94, suite 8586). **Prochain : lot 3 (le dehors, chemin « il manque X » de M2, 7b).** Réserve M7 : votre regard sur l'écran du classeur (H12), puis archivage.
+`check_recherche` 115/0, négatif 94/94, suite 8586). **Lot 3 « le dehors » CONSTRUIT et mesuré** (contrat/référentiel
+1.3.0, M2 référentiel 1.7.0 ; `check_recherche` 140/0, négatif 116/116, `check_recueil` 85/0, négatif 70/70, suite 8617 ;
+M8 §5 « Lot 3 ») : chaîne réelle complète (demandes → collecte M2 → évaluation des sources → M3 → lecture, rang par le
+code), **0 trouvée** sur NVDA (5) et RVMD (8) — le dehors publie sur un périmètre plus large que la ligne (capex des
+hyperscalers ; Leerink 7,6 Md$ pour 1L+2L réunis) et la presse cite des courtiers nommés, pas un consensus.
+**Deux questions à l'utilisateur avant le lot 4** (repère de groupe ; consensus reconstitué). Réserve M7 : votre regard
+sur l'écran du classeur (H12), puis archivage.
 
 **M6 « Carte des sources de profit » OUVERT le 2026-12-12** (`roadmap/V3/M6-carte-sources-profit.md` ; détail du
 construit : `app/modules/carte/ARCHITECTURE.md` ; récit des lots 1 à 4 : archive, « 2026-12-12 — M6 lots 1 à 4 »).

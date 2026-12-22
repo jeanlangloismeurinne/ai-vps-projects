@@ -116,6 +116,12 @@ référentiel. Le consensus est au courrier (relevé de nouveau à chaque rappor
 terminé consulte les `familles_sans_depense` (registre, agrégateur). La presse (7b) n'est pas encore sue du web. Garde :
 `checks/check_recueil_agregateur.py` [G1]-[G8], `checks/negatif_recueil_agregateur.sh` (19 mutations).
 
+**Les chiffres publiés au dehors (M8 lot 3, 2026-12-22 ; référentiel 1.7.0, `web.json` 1.3.0)** : genres
+`chiffres_de_marche` (requête = le sujet) et `chiffres_sur_la_societe` (requête = raison sociale + sujet), marqués
+`sujet_obligatoire` (une demande sans sujet est refusée) et cherchés au **web ouvert seulement** (`web_ouvert_seulement` :
+ce que d'autres publient ne se cherche pas d'abord chez la société, dont M8 a déjà lu le dossier). Garde : `[B15]` de
+`check_recueil.py`, 4 mutations de `negatif_recueil.sh`.
+
 ## Invariant → assert garant
 
 Contrôle : `checks/check_recueil.py` (société fictive) ; test négatif : `checks/negatif_recueil.sh`

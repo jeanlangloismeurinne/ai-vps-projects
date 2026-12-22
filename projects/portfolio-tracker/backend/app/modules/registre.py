@@ -138,8 +138,10 @@ MODULES: tuple[Module, ...] = (
         # `recherche_` écarté (2026-12-22) : 15 chaînes de l'ancien code le portent ; `enquete_` : 0.
         prefixe_tables="enquete_",
         # M7 (lot 1) : la commande, les lignes, les cases publiées et le consensus du classeur. M3 (lot 2) : les
-        # documents lus (en entier) et la citation vérifiée mot pour mot.
-        lit=("classeur", "connaissance"),
+        # documents lus (en entier) et la citation vérifiée mot pour mot. Lot 3 : M2 (les genres de la collecte, la
+        # demande et le recueil de la recherche au dehors) ; M1 (la fiche : lieux de la société, pages de relations
+        # investisseurs d'une autre société — le rang d'une source).
+        lit=("classeur", "connaissance", "recueil", "emetteurs"),
     ),
 )
 

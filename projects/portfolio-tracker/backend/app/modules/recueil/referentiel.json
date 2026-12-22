@@ -1,5 +1,5 @@
 {
-  "version": "1.6.0",
+  "version": "1.7.0",
   "genres": {
     "derniers_comptes_annuels": {
       "libelle": "Les derniers comptes annuels audités publiés par la société.",
@@ -52,6 +52,20 @@
       "nature": "interpretation",
       "etendue": "dernier"
     },
+    "chiffres_de_marche": {
+      "libelle": "Les publications récentes qui chiffrent un marché (sa taille, sa croissance) : presse ou dépôt citant un cabinet d'études, chiffres d'un concurrent ou d'un client (M8 lot 3, arbitrage n° 4 du 2026-12-22). Se cherche TOUJOURS sur un sujet (le marché d'une ligne du classeur), au web ouvert.",
+      "nature": "interpretation",
+      "etendue": "depuis",
+      "sujet": true,
+      "sujet_obligatoire": true
+    },
+    "chiffres_sur_la_societe": {
+      "libelle": "Les publications récentes d'autres que la société qui chiffrent ce qu'on attend d'elle (consensus des analystes repris par la presse, ventes au pic d'un produit citées par un cabinet) : M8 lot 3 et lot 7b de M7. Se cherche TOUJOURS sur un sujet, au web ouvert.",
+      "nature": "interpretation",
+      "etendue": "depuis",
+      "sujet": true,
+      "sujet_obligatoire": true
+    },
     "page_web": {
       "libelle": "Une page précise, à l'adresse donnée par la demande.",
       "nature": "interpretation",
@@ -59,6 +73,7 @@
     }
   },
   "_sujet": "Contrat 1.1.0 (M6 lot 4, 2026-12-12) : un genre marqué « sujet » se cherche aussi sur un sujet donné par la demande (un métier, un nom de produit) — la recherche ciblée : la carte demande les produits d'un métier publié, ou un nom qu'elle n'a pas su couvrir.",
+  "_sujet_obligatoire": "Référentiel 1.7.0 (M8 lot 3, 2026-12-22) : un genre marqué « sujet_obligatoire » n'a pas de recherche générale ; une demande sans sujet est refusée.",
   "sujet_mots_max": 8,
   "familles_dans_l_ordre": ["registre", "site", "agregateur", "web"],
   "raisons": {

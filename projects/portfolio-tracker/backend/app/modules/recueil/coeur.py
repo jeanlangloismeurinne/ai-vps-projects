@@ -117,6 +117,8 @@ def valider(demande: Demande) -> Mapping[str, Any]:
         _date(demande.depuis, "depuis")
     if genre["etendue"] == "adresse" and not demande.adresse.strip():
         raise DemandeRefusee(f"le genre « {demande.genre} » se demande à une adresse")
+    if genre.get("sujet_obligatoire") and not demande.sujet:
+        raise DemandeRefusee(f"le genre « {demande.genre} » se cherche toujours sur un sujet")
     if demande.sujet:
         if not genre.get("sujet"):
             raise DemandeRefusee(f"le genre « {demande.genre} » ne se cherche pas sur un sujet")

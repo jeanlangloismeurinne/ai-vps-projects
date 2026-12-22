@@ -55,6 +55,33 @@ changer un seuil ne touche aucun fichier de code). Tables (à venir) : préfixe 
   bas, − 35 % / + 15 %) ; pour une grandeur de chiffre d'affaires (`dossier.ecart_par_consensus`), l'écart de la
   fourchette du consensus de la même colonne au classeur ; liste vide = règle simple.
 
+## Lot 3 : la recherche au dehors (`dehors.py`, contrat 1.3.0, référentiel 1.3.0 ; 2026-12-22)
+
+*Ce que ferait un vrai fonds* : une case que le dossier ne remplit pas part chez la documentation avec les mots d'une
+recherche ; l'analyste ne reprend un chiffre que s'il est attribué, dans la phrase même, à qui le publie sous sa
+responsabilité — jamais l'estimation d'un journaliste.
+
+- **Les demandes** (`demandes_au_dehors`, gratuit) : seulement les fiches « pas au dossier » de la lecture du dossier
+  (I6 : une fiche qui porte déjà une recherche au dehors ne repart pas), dont la grandeur est à `dehors.variables`
+  (marché, croissance du marché, ventes au pic, année de lancement, consensus ; jamais une part, qui se calcule, ni une
+  probabilité, qui s'ancre sur une classe de référence). Les mots : ceux que la lecture du dossier propose
+  (`au_dehors`, même appel, sans dépense : elle sait ce que la ligne vend), écartés et nommés si la collecte les
+  refuserait ; à défaut, ou interrupteur `sujet_propose` coupé, le nom de la ligne et les termes du référentiel (une
+  ligne « #… » : les termes seuls). Une même recherche une fois ; « depuis » = 18 mois avant le jour.
+- **La collecte** est celle de M2 (genres `chiffres_de_marche`, `chiffres_sur_la_societe`, à sujet obligatoire, au web
+  ouvert seulement) ; les sources inconnues passent à son évaluateur (#145). M8 reçoit le recueil.
+- **La chemise** : les documents rapportés, lus par M3, d'une source admise, dans l'ordre des demandes ; non admis, non
+  lus, plafond, **déjà au dossier** (même contenu sous un autre genre : I7) — chacun nommé.
+- **La lecture** : une par ligne (`dossier.lire_par_ligne`, boucle commune au dossier), documents en tête puis la
+  consigne (arbitrage du 2026-12-22 sur le cache) ; l'écart de dates que le code accepte est dit au modèle (une année
+  civile vaut pour un exercice clos à moins de 45 jours de son 31 décembre).
+- **Le rang d'une source, par le code** (`rangeur`) : un lieu de la fiche (M1) est la société ; la page de relations
+  investisseurs d'une autre société, un tiers publié ; tout autre document ne compte que par le cabinet ou le
+  fournisseur qu'il cite, nommé dans la phrase citée (sinon refus nommé).
+- **La fiche** porte la recherche du dossier, puis celle du dehors (mots, origine, ce qu'elle a rapporté), puis ce que
+  la lecture a regardé ; rien rapporté → introuvable sans appel au modèle. `fiches_du_passage` : celles du dehors
+  remplacent celles du dossier.
+
 ## Invariant → assert garant
 
 Contrôle : `checks/check_recherche.py` (hors ligne). Preuve qu'il rougit : `checks/negatif_recherche.sh`.
@@ -70,6 +97,7 @@ Contrôle : `checks/check_recherche.py` (hors ligne). Preuve qu'il rougit : `che
 | L7 | Synthèse : entrées seules, exceptions, refus, moteurs, sondage | `[L7] …` |
 | L8 | Le réel (classeurs NVDA 2480, RVMD 2595 copiés de la production) | `[L8] …` |
 | L10 | Lot 2 bis : pente des coûts (année 1 → long terme, années publiées gardées, pièces), calendrier propre (débat, cassure) en exception, écart d'un chiffre seul (consensus, rang asymétrique), débrayable | `[L10] …` |
+| L11 | Lot 3 : I6 (seules les « pas au dossier », grandeurs publiables), mots proposés puis ceux du code (interrupteur), demandes acceptées par M2, chemise (ordre, non admis, déjà au dossier I7, non lu), documents en tête, rang par le code (société, tiers publié, cabinet nommé dans la phrase), I5 (dossier puis dehors nommés, rien rapporté sans lecture), fusion du passage | `[L11] …` |
 | L9 | Lot 2 : chemise (ordre, entiers, omis nommés, même début), une lecture par ligne, chaque chiffre vérifié (période, échelle, écrit, mot pour mot), fourchettes, refus nommés, échec compté, plafond | `[L9] …` |
 
 ## Limites (ce que la garde ne voit pas)
@@ -83,3 +111,7 @@ Contrôle : `checks/check_recherche.py` (hors ligne). Preuve qu'il rougit : `che
   le repère attrapent l'ordre de grandeur, pas une erreur de 20 %.
 - **Le produit des bornes** (bas × bas) élargit la fourchette d'une ligne calculée ; dit dans le repère.
 - **La tendance passée** du hors périmètre n'est pas encore calculée (listée seulement).
+- **Lot 3, ce que la garde ne voit pas** : le rang « cabinet » se reconnaît au nom écrit dans la phrase ; une société
+  citée par la presse (« Microsoft prévoit… ») passe pour un cabinet (écart − 35 % / + 15 %, prudent). Le même périmètre
+  (marché de la ligne et non un voisin) est jugé par la lecture, pas par le code. Le moteur ne rend pas deux fois les
+  mêmes pages (mesuré : NVDA, deux passages, deux jeux de sources différents).

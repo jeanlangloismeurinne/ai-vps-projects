@@ -353,9 +353,11 @@ def main() -> int:
         await fiches(ed)
         out = Outils(Transport(monde()), Moteur(RESULTATS))
         rendus = {}
-        for g in json.loads((MODULE / "referentiel.json").read_text(encoding="utf-8"))["genres"]:
+        genres_ref = json.loads((MODULE / "referentiel.json").read_text(encoding="utf-8"))["genres"]
+        for g in genres_ref:
             d = R.Demande(g, "FICTIVE-PRIVEE", depuis="2026-01-01" if g != "page_web" else "",
-                          adresse="https://ir.fictive-privee.example/news/q3.html" if g == "page_web" else "")
+                          adresse="https://ir.fictive-privee.example/news/q3.html" if g == "page_web" else "",
+                          sujet="racks" if genres_ref[g].get("sujet_obligatoire") else "")
             rendus[g] = await R.collecter(d, depot=rd, emetteurs_depot=ed, outils=out, le=JOUR)
         sans = await R.collecter(R.Demande("derniers_comptes_annuels", "INCONNUE"), depot=rd,
                                  emetteurs_depot=ed, outils=out, le=JOUR)
@@ -924,6 +926,46 @@ def main() -> int:
     b.check(refusee(R.Demande("liste_des_programmes_ou_produits", "X", sujet="un deux trois quatre cinq six sept huit neuf"))
             and refusee(R.Demande("liste_des_programmes_ou_produits", "X", sujet="2026")),
             "[B14] un sujet trop long, ou sans lettre, est refusé")
+
+    # [B15] les chiffres publiés AU DEHORS (référentiel 1.7.0, web.json 1.3.0 ; M8 lot 3, 2026-12-22) : un genre à sujet
+    # obligatoire refuse une demande sans sujet ; il cherche au web ouvert seulement (jamais d'abord dans les domaines de
+    # la fiche, déjà lus par le dossier) ; la requête nomme le sujet, et la société quand la règle le dit.
+    b.check(refusee(R.Demande("chiffres_de_marche", "X", depuis="2025-06-01"))
+            and refusee(R.Demande("chiffres_sur_la_societe", "X", depuis="2025-06-01")),
+            "[B15] un genre à sujet obligatoire refuse une demande sans sujet")
+    b.check(not refusee(R.Demande("chiffres_de_marche", "X", depuis="2025-06-01", sujet="racks market size forecast")),
+            "[B15] le même genre accepte une demande à sujet")
+    req_marche = WEB["genres"]["chiffres_de_marche"]["requete_sujet"].format(
+        raison_sociale="Société Fictive Privée", sujet="racks market size forecast")
+    req_soc = WEB["genres"]["chiffres_sur_la_societe"]["requete_sujet"].format(
+        raison_sociale="Société Fictive Privée", sujet="revenue consensus analysts")
+
+    async def s_dehors(genre, sujet, req):
+        ed, rd = E.DepotMemoire(), R.DepotMemoire()
+        await fiches(ed)
+        m = Moteur({(req, True): [AD.Resultat("https://www.fictive-privee.example/racks.html", "racks", "2026-03-01")],
+                    (req, False): [AD.Resultat("https://news.example/racks-market", "market", "2026-02-01"),
+                                   AD.Resultat("https://news.example/ancien", "old", "2024-01-01")]})
+        p = {"https://www.fictive-privee.example/racks.html": html("Our racks."),
+             "https://news.example/racks-market": html("The racks market reached $12 billion in 2025, according to "
+                                                       "Cabinet Fictif."),
+             "https://news.example/ancien": html("Old news.")}
+        rep = await R.collecter(R.Demande(genre, "FICTIVE-PRIVEE", depuis="2025-06-01", sujet=sujet),
+                                depot=rd, emetteurs_depot=ed, outils=Outils(Transport(p), moteur=m), le=JOUR)
+        return rep, m.appels
+    rep_m, appels_m = run(s_dehors("chiffres_de_marche", "racks market size forecast", req_marche), n=2)
+    b.check(appels_m == [(req_marche, ())],
+            "[B15] un chiffre de marché se cherche au web ouvert seulement, jamais d'abord dans les domaines de la fiche",
+            f"{appels_m}")
+    b.check(rep_m is not None and [d.provenance.adresse for d in rep_m.documents] == ["https://news.example/racks-market"],
+            "[B15] ce que le web ouvert rend dans la période est rangé ; un résultat plus ancien que « depuis » ne l'est pas",
+            f"{rep_m and [d.provenance.adresse for d in rep_m.documents]}")
+    b.check(req_marche == "racks market size forecast" and req_soc == "Société Fictive Privée revenue consensus analysts",
+            "[B15] la requête d'un chiffre de marché est son sujet ; celle d'un chiffre sur la société nomme la société",
+            f"{req_marche!r} / {req_soc!r}")
+    _, appels_s = run(s_dehors("chiffres_sur_la_societe", "revenue consensus analysts", req_soc), n=2)
+    b.check(appels_s == [(req_soc, ())], "[B15] un chiffre sur la société se cherche aussi au web ouvert seulement",
+            f"{appels_s}")
 
     # [B14] une réponse rangée sous le contrat 1.0.0 (avant le sujet) se relit ; une version inconnue est refusée.
     async def s_versions(version):

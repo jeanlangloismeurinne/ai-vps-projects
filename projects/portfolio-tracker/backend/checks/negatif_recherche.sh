@@ -9,6 +9,8 @@ CHECK="checks/check_recherche.py"
 CO="app/modules/recherche/coeur.py"
 RF="app/modules/recherche/referentiel.json"
 DO="app/modules/recherche/dossier.py"
+DH="app/modules/recherche/dehors.py"
+CT="app/modules/recherche/contrat.py"
 
 mutations=(
 # [L1] la couverture n'est plus vérifiée.
@@ -199,6 +201,51 @@ mutations=(
 "$DO¦        if hors:¦        if False:¦[L9] le chiffre d'un trimestre n'est pas celui d'une année"
 # [L9] la question ne date plus l'exercice.
 "$DO¦    if col.genre in (m7.EXERCICE, m7.PROJECTION) and col.fin:¦    if False:¦[L9] la question nomme un exercice par l'année où il se termine"
-)
+
+# [L11] (lot 3) la recherche au dehors.
+# I6 : une fiche déjà cherchée au dehors repart.
+"$DH¦        if not f.recherches or any(x.lieu != C.DOSSIER for x in f.recherches):¦        if not f.recherches:¦[L11] I6 : au dehors, seulement"
+# une variable hors de la liste part au dehors.
+"$DH¦        if f.sort != C.INTROUVABLE or f.variable not in dh[\"variables\"]:¦        if f.sort != C.INTROUVABLE:¦[L11] I6 : au dehors, seulement"
+# la proposition de la lecture n'est plus prise.
+"$DH¦        if dh[\"sujet_propose\"] and f.sujet_au_dehors:¦        if False:¦[L11] les mots proposés par la lecture du dossier d'abord"
+# une proposition trop longue n'est plus écartée.
+"$DH¦    if len(mots) > mots_max:¦    if False:¦[L11] une proposition que la collecte refuserait"
+# l'interrupteur n'est plus lu.
+"$DH¦        if dh[\"sujet_propose\"] and f.sujet_au_dehors:¦        if f.sujet_au_dehors:¦[L11] interrupteur coupé"
+# une ligne de la société nomme son libellé.
+"$DH¦    if ligne[0].startswith(\"#\"):¦    if False:¦[L11] une ligne de la société ne nomme aucun marché"
+# les termes sont raccourcis au lieu du nom.
+"$DH¦    return \" \".join(nom[: max(0, mots_max - len(t))] + t)¦    return \" \".join((nom + t)[:mots_max])¦[L11] une ligne de la société ne nomme aucun marché"
+# l'ancienneté n'est plus appliquée.
+"$DH¦    date_min = depuis(le, int(dh[\"anciennete_mois\"]))¦    date_min = depuis(le, 0)¦[L11] une publication de plus de 18 mois"
+# une source non admise est montrée.
+"$DH¦        exclues = frozenset(e for e, _, _ in non_admis)¦        exclues = frozenset()¦[L11] chemise : les documents rapportés"
+# la consigne passe avant les documents.
+"$DH¦        depot, classeur, a_lire, modele=modele, docs=docs, debut=debut,¦        depot, classeur, a_lire, modele=modele, docs=docs, debut=str(dh[\"consigne\"]) + ch.texte,¦[L11] une lecture par ligne qui a des documents"
+# le rang du tiers publié n'est plus reconnu.
+"$DH¦        if E.page_investisseurs(doc.adresse):¦        if False:¦[L11] le rang de chaque source par le code"
+# un lieu de la fiche n'est plus la société.
+"$DH¦            if q.admise and q.source in lieux:¦            if False:¦[L11] un lieu de la fiche est la société"
+# le cabinet n'est plus cherché dans la phrase.
+"$DH¦        if _plat(cab) not in _plat(phrase):¦        if False:¦[L11] un cabinet qui n'est pas nommé dans la phrase citée"
+# un chiffre sans cabinet passe.
+"$DH¦        if not any(ch.isalpha() for ch in cab):¦        if False:¦[L11] un chiffre de presse sans cabinet"
+# l'écart de dates n'est plus dit au modèle.
+"$DH¦    consigne = str(dh[\"consigne\"]).replace(\"{jours_d_ecart}\", str(r[\"dossier\"][\"periode\"][\"jours_d_ecart\"]))¦    consigne = str(dh[\"consigne\"])¦[L11] la consigne dit au modèle l'écart de dates"
+# I7 : un document déjà au dossier n'est plus nommé comme tel.
+"$DH¦    if manquants:¦    if False:¦[L11] I7 : un document rapporté que le dossier avait déjà"
+# la recherche du dossier n'est plus portée par la fiche du dehors.
+"$DH¦        fiches.append(replace(f, recherches=du_dossier[h].recherches + (cherche[h],) + f.recherches))¦        fiches.append(replace(f, recherches=(cherche[h],) + f.recherches))¦[L11] une fiche du dehors porte la recherche du dossier"
+# rien rapporté : la recherche du dehors n'est pas nommée.
+"$DH¦                                      recherches=du_dossier[h].recherches + (rf,),¦                                      recherches=du_dossier[h].recherches,¦[L11] I5 : rien rapporté"
+# rien rapporté : la lecture est faite quand même.
+"$DH¦            if vus:¦            if True:¦[L11] I5 : rien rapporté"
+# la fusion des fiches du passage ignore le dehors.
+"$CT¦    return tuple(remplacees.get((f.ligne, f.variable), f) for f in lecture.fiches)¦    return lecture.fiches¦[L11] les fiches du passage"
+# la lecture du dossier oublie les mots proposés.
+"$DO¦                           sujet_au_dehors=\" \".join(str(h.get(\"au_dehors\") or \"\").split())), []¦                           ), []¦[L11] la lecture du dossier garde les mots proposés"
+# [L1] (lot 3) un genre sans sujet obligatoire passe.
+"$CO¦        exige(g is not None and bool(g.get(\"sujet_obligatoire\")),¦        exige(g is not None,¦[L1] refusé : dehors : genre sans sujet obligatoire")
 source "$(dirname "$0")/_negatif.sh"
 run_mutations

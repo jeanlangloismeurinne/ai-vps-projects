@@ -80,6 +80,23 @@ def valider(r: Mapping[str, Any]) -> None:
         fractions = set(d.get("unites_en_pourcent") or ()) - {"%/an"}
         exige(u_lt == u_m or {u_lt, u_m} <= fractions,
               f"pente.methodes : {mid} — le long terme n'a pas l'unité du moteur")
+    # Lot 3 : la recherche au dehors (genres de la collecte de M2, lus par son contrat).
+    from app.modules.recueil import contrat as m2
+    exige("dehors" in r, "section absente : dehors")
+    dh = r["dehors"]
+    genres_m2, mots_max = m2.genres(), m2.sujet_mots_max()
+    exige(len(dh.get("variables") or {}) > 0, "dehors.variables vide")
+    for v, x in dh["variables"].items():
+        exige(v in variables, f"dehors.variables : variable inconnue du classeur : {v}")
+        g = genres_m2.get(str(x.get("genre")))
+        exige(g is not None and bool(g.get("sujet_obligatoire")),
+              f"dehors.variables : {v} — genre de la collecte inconnu ou sans sujet obligatoire : {x.get('genre')!r}")
+        exige(0 < len(str(x.get("termes", "")).split()) < mots_max,
+              f"dehors.variables : {v} — termes vides ou trop longs (moins de {mots_max} mots)")
+    exige(isinstance(dh.get("sujet_propose"), bool), "dehors.sujet_propose : vrai ou faux")
+    exige(int(dh["anciennete_mois"]) > 0 and int(dh["caracteres_max"]) > 0, "dehors : ancienneté ou plafond ≤ 0")
+    exige(str(dh.get("systeme", "")).strip() != "" and str(dh.get("consigne", "")).strip() != "",
+          "dehors : message système ou consigne absents")
 
 
 def _charge() -> dict[str, Any]:

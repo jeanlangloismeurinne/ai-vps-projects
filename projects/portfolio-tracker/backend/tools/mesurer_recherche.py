@@ -9,6 +9,11 @@ disparaissent avec elle) ; la dépense n'est imprimée qu'ici.
                                                         le passage réel sur le périmètre (passe légère comprise) :
                                                         chaque lecture et son coût (le cache se voit à la deuxième),
                                                         chaque fiche, les refus, les non lues, puis la synthèse
+    bash tools/mesurer_recherche.sh dehors TICKER [--plafond=1.0] [--lignes=N] [--evaluer]
+                                                        lot 3 : la lecture du dossier, puis les recherches au dehors
+                                                        (collecte réelle par M2, moteur payant), la lecture de M3, la
+                                                        lecture du dehors ; --evaluer : les sources inconnues
+                                                        rencontrées passent d'abord à l'évaluateur (payant)
 
 Le plafond porte sur ce lancement : il est celui du module (la lecture suivante n'est pas faite si la dépense faite
 plus la dernière le dépasse) et celui de l'outil (au-delà, l'appel est refusé).
@@ -98,13 +103,13 @@ async def _classeur(conn: Any, emetteur: str) -> tuple[CLASSEUR.Classeur, int] |
     return KS.depuis_dict(CLASSEUR.Classeur, contenu["classeur"]), dernier["rang"]
 
 
-async def main(mode: str, emetteur: str, plafond: float, n_lignes: int | None) -> None:
+async def main(mode: str, emetteur: str, plafond: float, n_lignes: int | None, evaluer: bool = False) -> None:
     await init_pool(os.environ["DATABASE_URL"].replace("postgresql+asyncpg://", "postgresql://"))
     try:
         async with get_db_session() as conn:
             try:
                 async with conn.transaction():
-                    await _passage(conn, mode, emetteur, plafond, n_lignes)
+                    await _passage(conn, mode, emetteur, plafond, n_lignes, evaluer)
                     raise _Annule
             except _Annule:
                 print("\n(transaction annulée : rien n'est rangé)")
@@ -112,7 +117,8 @@ async def main(mode: str, emetteur: str, plafond: float, n_lignes: int | None) -
         await close_pool()
 
 
-async def _passage(conn: Any, mode: str, emetteur: str, plafond: float, n_lignes: int | None) -> None:
+async def _passage(conn: Any, mode: str, emetteur: str, plafond: float, n_lignes: int | None,
+                   evaluer: bool = False) -> None:
     lu = await _classeur(conn, emetteur)
     if lu is None:
         print(f"{emetteur} : aucun classeur rangé")
@@ -164,9 +170,12 @@ async def _passage(conn: Any, mode: str, emetteur: str, plafond: float, n_lignes
     print(f"\n## Bilan : {trouvees} trouvées au dossier, {sum(f.sort == M8.INTROUVABLE for f in res.fiches)} pas au "
           f"dossier, {len(res.refus)} refus, {len(res.non_lues)} non lues, sur {len(commandes)} hypothèses ; "
           f"{len(res.appels)} lectures, {res.depense_usd:.4f} $")
-    pics = {tuple(f.ligne): f.valeurs[0].central for f in res.fiches
+    fiches = res.fiches
+    if mode == "dehors":
+        fiches = await _dehors(conn, k, res, fiche, emetteur, modele, plafond - res.depense_usd, evaluer)
+    pics = {tuple(f.ligne): f.valeurs[0].central for f in fiches
             if f.variable == "ventes_au_pic" and f.sort == M8.TROUVEE and f.valeurs}
-    sy = M8.synthese(k, [f for f in res.fiches if (tuple(f.ligne), f.variable) in
+    sy = M8.synthese(k, [f for f in fiches if (tuple(f.ligne), f.variable) in
                          {(tuple(c.ligne), c.variable) for c in M8.perimetre(k, pics=pics).dans}],
                      graine=f"{emetteur}-{_le()}", pics=pics)
     r = sy.repere
@@ -178,11 +187,83 @@ async def _passage(conn: Any, mode: str, emetteur: str, plafond: float, n_lignes
         print(f"    exception · {' × '.join(x for x in t.fiche.ligne if x)} · {t.fiche.variable} : {' | '.join(t.signaux)}")
 
 
+async def _dehors(conn: Any, k: CLASSEUR.Classeur, res: M8.LectureDuDossier, fiche: Any, emetteur: str,
+                  modele: Any, plafond: float, evaluer: bool) -> tuple[M8.Fiche, ...]:
+    le = _le()
+    demandes = M8.demandes_au_dehors(k, res, le=le)
+    print(f"\n## Recherches au dehors ({len(demandes)})")
+    for d in demandes:
+        print(f"  {d.genre} « {d.sujet} » depuis {d.depuis} — {d.origine}"
+              f"{' — ' + d.ecartee if d.ecartee else ''} — pour {[(' × '.join(x for x in l if x), v) for l, v in d.hypotheses]}")
+    rdepot, edepot, kdepot = R.depot_base(conn), E.depot_base(conn), M3.depot_base(conn)
+    outils = R.outils_reels(clef_moteur=os.environ.get("EXA_API_KEY", ""))
+    collecte = 0.0
+    print("\n## Collecte (M2, moteur réel)")
+    for d in demandes:
+        rep = await R.collecter(d.demande(emetteur), depot=rdepot, emetteurs_depot=edepot, outils=outils, le=le)
+        collecte += rep.depense.web_usd + rep.depense.modeles_usd
+        if rep.documents:
+            print(f"  « {d.sujet} » : {len(rep.documents)} documents ({rep.depense.web_usd:.4f} $)")
+            for x in rep.documents:
+                print(f"     - {x.provenance.adresse} · publié {x.provenance.publie_le or '?'} · "
+                      f"{'admise' if x.qualification.admise else 'NON ADMISE : ' + x.qualification.motif[:80]}")
+        else:
+            i = rep.indisponibilite
+            print(f"  « {d.sujet} » : rien — {i.raison if i else '?'} {(i.detail[:200] if i else '')}")
+    if evaluer:
+        reel = R.evaluateur_reel(outils, clef_modele=os.environ["DEEPINFRA_API_KEY"])
+        paye = [0.0]
+
+        async def ev(source: str, adresses: list[str]) -> Any:
+            try:
+                evaluation, dep = await reel(source, adresses)
+            except Exception as exc:
+                d = getattr(exc, "depense", None)
+                paye[0] += (d.modeles_usd + d.web_usd) if d is not None else 0.0
+                raise
+            paye[0] += dep.modeles_usd + dep.web_usd
+            return evaluation, dep
+        jugees = await R.evaluer_les_sources_rencontrees(depot=rdepot, emetteurs_depot=edepot, evaluateur=ev, le=le,
+                                                         emetteur=emetteur)
+        collecte += paye[0]
+        print(f"\n## Évaluation des sources rencontrées ({len(jugees)}) — {paye[0]:.4f} $")
+        for j in jugees:
+            print(f"  {j}"[:300])
+        fiche = await E.lire_fiche(edepot, emetteur)
+    lus = await M3.lire_documents(kdepot, recueil_depot=rdepot, emetteur=emetteur, le=le)
+    print(f"\n## Lecture par M3 : {len(lus)} documents lus")
+    recueil = await R.lire_recueil(rdepot, emetteur)
+    print(f"\n## Lecture du dehors (plafond restant {plafond:.4f} $)")
+    lu = await M8.lire_le_dehors(kdepot, k, res, demandes, recueil, modele=modele, le=le, auteur="m8-lot3-mesure",
+                                 raison_sociale=getattr(fiche, "raison_sociale", emetteur), fiche_emetteur=fiche,
+                                 plafond_usd=max(plafond, 0.0))
+    print(f"  chemise : {len(lu.chemise.documents)} documents, {len(lu.chemise.texte):,} car.")
+    for x in lu.chemise.documents:
+        print(f"    {x.id} {x.genre} {x.publie_le} — {x.caracteres:,} car. — {x.adresse}")
+    for e, a, m in lu.chemise.omis:
+        print(f"    OMIS {a or e} — {m}")
+    print(f"\n## Fiches du dehors ({len(lu.fiches)})")
+    for f in lu.fiches:
+        _imprimer_fiche(f)
+        sig = M8.verifier(f, k)
+        if sig:
+            print(f"    SIGNAUX DU CODE : {' | '.join(sig)}")
+    print(f"\n## Refus du dehors ({len(lu.refus)})")
+    for x in lu.refus:
+        print(f"  - {x}")
+    for c, m in lu.non_lues:
+        print(f"  - non lue : {' × '.join(x for x in c.ligne if x)} · {c.variable} : {m}")
+    t = sum(f.sort == M8.TROUVEE for f in lu.fiches)
+    print(f"\n## Bilan du dehors : {t} trouvées / {len(lu.fiches)} fiches ; {len(lu.refus)} refus ; collecte "
+          f"{collecte:.4f} $ ; lectures {lu.depense_usd:.4f} $ ({len(lu.appels)})")
+    return M8.fiches_du_passage(res, lu)
+
+
 if __name__ == "__main__":
     args = [a for a in sys.argv[1:] if not a.startswith("--")]
     opts = dict(a[2:].split("=", 1) for a in sys.argv[1:] if a.startswith("--") and "=" in a)
-    if len(args) != 2 or args[0] not in ("a-blanc", "lire"):
+    if len(args) != 2 or args[0] not in ("a-blanc", "lire", "dehors"):
         print(__doc__)
         sys.exit(2)
     asyncio.run(main(args[0], args[1], float(opts.get("plafond", "1.0")),
-                     int(opts["lignes"]) if "lignes" in opts else None))
+                     int(opts["lignes"]) if "lignes" in opts else None, "--evaluer" in sys.argv[1:]))

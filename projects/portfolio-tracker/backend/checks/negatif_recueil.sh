@@ -20,6 +20,7 @@ AD="app/modules/recueil/adaptateurs/__init__.py"
 REF="app/modules/recueil/referentiel.json"
 EM="app/modules/emetteurs/regles.py"
 K="app/modules/recueil/contrat.py"
+WEBJ="app/modules/recueil/adaptateurs/web.json"
 
 mutations=(
 # [B0] le cœur ouvre lui-même une connexion.
@@ -57,7 +58,7 @@ mutations=(
 # [B5] toutes les pièces d'une soumission sont rangées, images comprises.
 "$SEC¦            if typ != ligne[\"form\"].upper() and not typ.startswith(jointes):¦            if False:¦[B5] seules les pièces que le référentiel nomme"
 # [B5] le web cherche d'abord le web ouvert : le site de l'émetteur passe après.
-"$WEB¦        for restreint in ([domaines] if domaines else []) + [[]]:¦        for restreint in [[]] + ([domaines] if domaines else []):¦[B5] le site de l'émetteur trouvé par le web"
+"$WEB¦        for restreint in ([domaines] if domaines and not regle.get(\"web_ouvert_seulement\") else []) + [[]]:¦        for restreint in [[]] + ([domaines] if domaines and not regle.get(\"web_ouvert_seulement\") else []):¦[B5] le site de l'émetteur trouvé par le web"
 # [B6] une source inconnue n'est plus présentée à l'évaluateur.
 "$C¦        if not q.admise and not q.source and q.niveau != illisible:¦        if False:¦[B6] la source inconnue est notée à évaluer"
 # [B6] l'évaluateur qui plante fait tomber le passage.
@@ -143,6 +144,11 @@ mutations=(
 "$SITE¦            retenus = list(dict.fromkeys(a.split(\"#\", 1)[0] for a in retenus))   # une adresse, une fois¦            pass¦[B14] la page consacrée au sujet d'abord"
 "$SITE¦                retenus.sort(key=lambda a: (not all(m in _plat(_chemin(a)) for m in sujet), _chemin(a).count(\"/\")))¦                pass¦[B14] la page consacrée au sujet d'abord"
 "$SITE¦                retenus.sort(key=lambda a: (not all(m in _plat(_chemin(a)) for m in sujet), _chemin(a).count(\"/\")))¦                retenus.sort(key=lambda a: _chemin(a).count(\"/\"))¦[B14] la page consacrée au sujet d'abord"
-)
+
+# [B15] (référentiel 1.7.0, M8 lot 3) les chiffres publiés au dehors.
+"$C¦    if genre.get(\"sujet_obligatoire\") and not demande.sujet:¦    if False:¦[B15] un genre à sujet obligatoire refuse"
+"$WEB¦domaines and not regle.get(\"web_ouvert_seulement\") else¦domaines else¦[B15] un chiffre de marché se cherche au web ouvert seulement"
+"$WEBJ¦\"requete_sujet\": \"{raison_sociale} {sujet}\", \"nombre\": 5¦\"requete_sujet\": \"{sujet}\", \"nombre\": 5¦[B15] la requête d'un chiffre de marché est son sujet"
+"$WEBJ¦\"chiffres_sur_la_societe\": {\"requete_sujet\": \"{raison_sociale} {sujet}\", \"nombre\": 5, \"web_ouvert_seulement\": true}¦\"chiffres_sur_la_societe\": {\"requete_sujet\": \"{raison_sociale} {sujet}\", \"nombre\": 5}¦[B15] un chiffre sur la société se cherche aussi au web ouvert")
 source "$(dirname "$0")/_negatif.sh"
 run_mutations

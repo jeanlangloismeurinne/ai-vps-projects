@@ -45,7 +45,8 @@ class Web:
         domaines = sorted({l.adresse.split("/", 1)[0] for l in appel.fiche.lieux})
         depense = Depense()
         resultats: list[Resultat] = []
-        for restreint in ([domaines] if domaines else []) + [[]]:
+        # Un genre au web ouvert seulement (référentiel 1.3.0) : ce que d'autres publient ne se cherche pas chez la société.
+        for restreint in ([domaines] if domaines and not regle.get("web_ouvert_seulement") else []) + [[]]:
             try:
                 r, d = await appel.moteur.rechercher(requete, domaines=restreint, depuis=appel.demande.depuis,
                                                      nombre=regle["nombre"])

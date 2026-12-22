@@ -289,3 +289,52 @@ d'affaires, cabinet − 35 % / + 15 %). La commande à la lecture n'a pas chang�
 (seul rouge connu). Constat en route : M7 utilise `part_normative` (« part du chiffre d'affaires à l'horizon ») comme
 long terme du **taux d'impôt** — même unité de fraction, mais la définition ne le dit pas : à reprendre à la
 prochaine version du classeur.
+
+### Lot 3 CONSTRUIT et mesuré le 2026-12-22 (contrat 1.3.0, référentiel 1.3.0 ; M2 référentiel 1.7.0 ; rien de branché)
+
+*Ce que ferait un vrai fonds* : une case que le dossier ne remplit pas part chez la documentation avec les mots d'une
+recherche ; l'analyste ne reprend un chiffre que s'il est attribué, dans la phrase même, à qui le publie sous sa
+responsabilité (société, concurrent ou client, cabinet ou fournisseur de données cité) — jamais l'estimation d'un
+journaliste. Détail du construit : `app/modules/recherche/ARCHITECTURE.md` § « Lot 3 ».
+
+- **Construit** : M2 — deux genres à sujet obligatoire cherchés au web ouvert (`chiffres_de_marche`,
+  `chiffres_sur_la_societe`) ; M8 — les demandes (seules les « pas au dossier » dont la grandeur se publie au dehors :
+  I6), les mots proposés par la lecture du dossier dans le même appel (interrupteur, ordre 0 = nom de la ligne +
+  termes), la chemise du dehors (source admise par M1 seulement, #145 ; « déjà au dossier » nommé : I7), la lecture
+  (documents en tête), le **rang de chaque source décidé par le code**, la fiche qui porte les recherches du dossier
+  puis du dehors (I5).
+- **Contrôles** : `check_recherche` 140/0 ([L11]), négatif 116/116 ; `check_recueil` 85/0 ([B15]), négatif 70/70 ;
+  charte (M8 lit M2 et M1, déclaré) ; suite 8617 (seul rouge connu).
+- **Mesure réelle** (`tools/mesurer_recherche.sh dehors TICKER [--evaluer]`, transaction annulée ; sorties :
+  `mesures/2026-12-22-m8-lot3/`) :
+
+| | NVDA (2ᵉ passage, avec évaluation) | RVMD (avec évaluation) |
+|---|---|---|
+| Recherches au dehors | 5 (marchés Hyperscale, ACIE, Hugging Face) | 9 (marché PDAC 2L+, 6 ventes au pic, lancement, consensus 7b) |
+| Documents rapportés / sources jugées | 15 / 13 (5 admises) | 26 / 21 (4 admises, 5 non jugeables) |
+| Montrés à la lecture | 4 | 6 |
+| Coût | collecte 0,083 $ (évaluation non comptée : outil corrigé ensuite), lectures 0,004 $ | collecte 0,15 $ + évaluation 0,197 $, lectures 0,007 $ |
+| Trouvées | 0 / 5 | 0 / 8 (1 refus) |
+
+- **Ce que la mesure dit** (les « pas au dehors » sont justes, relus un à un) :
+  1. **Le dehors publie sur un autre périmètre que la ligne** : dépenses d'investissement des hyperscalers (JPMorgan
+     ≈ 1 400 Md$ en 2027, Morgan Stanley ≈ 1 600 Md$), pas la dépense en accélérateurs ; ventes au pic Leerink
+     ≈ 7,6 Md$ pour daraxonrasib 1L **et** 2L du pancréas métastatique réunis, quand le classeur sépare 1L, 2L+,
+     adjuvant. La lecture refuse à bon droit (même périmètre) ; ces chiffres sont des **ingrédients** (lot 4) et des
+     **repères de groupe** — question 1 ci-dessous.
+  2. **Le consensus (7b) n'est pas publié comme tel** pour RVMD : la presse cite des prévisions de courtiers nommés
+     (Truist ≈ 989 M$, Evercore 2,8 Md$ pour 2027). Un « consensus des analystes » sans fournisseur nommé a été refusé
+     par le code — question 2.
+  3. **Les vendeurs d'études** (MarketsandMarkets, Technavio, DelveInsight…) sont jugés faibles par l'évaluateur (notes
+     0,20-0,67, en suspens) : ils ne sont jamais montrés. **L'évaluateur n'est pas stable** : finance.yahoo.com admise
+     à 0,93 sur NVDA, en suspens à 0,40 sur RVMD le même jour (même cause que « jugement de modèle instable » ; en
+     production une source est jugée une fois et gardée).
+  4. **Le moteur n'est pas reproductible** : deux passages NVDA, deux jeux de sources (I11 se mesurera sur les valeurs
+     trouvées, pas sur les pages).
+  5. **Corrigé en route (cause)** : la consigne ne disait pas au modèle l'écart de dates que le code accepte ; il
+     écartait une année civile face à un exercice clos fin janvier → la règle du code est dite (lue au référentiel).
+- **Coût** : la lecture est négligeable (cache : 0,0003 $ par lecture après la première) ; l'évaluation des sources
+  inconnues domine au premier passage d'une société (≈ 0,2 $), puis s'amortit.
+
+**Questions pour l'utilisateur (avant le lot 4)** — voir la fin de la conversation du 2026-12-22 et le compte rendu
+qui suivra.

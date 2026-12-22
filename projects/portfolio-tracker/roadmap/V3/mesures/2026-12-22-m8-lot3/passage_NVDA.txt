@@ -1,0 +1,338 @@
+# NVDA — classeur rang 2480 ; périmètre 28 hypothèses + 2 en passe légère (couverture 92.9 %) ; lu ici : 30
+
+## Chemise : 40 documents, 1,580,853 caractères (≈ 395,213 jetons)
+  D1 presentation_aux_investisseurs  — 16 lignes, 893 car. — https://investor.nvidia.com/events-and-presentations/presentations/default.aspx
+  D2 annonces_importantes 2026-12-09 — 51 lignes, 5,550 car. — https://www.sec.gov/Archives/edgar/data/1045810/000104581026000100/0001045810-26-000100.txt
+  D3 comptes_intermediaires 2026-12-09 — 1202 lignes, 241,410 car. — https://www.sec.gov/Archives/edgar/data/1045810/000104581026000101/nvda-20261025.htm
+  D4 derniers_comptes_annuels 2026-02-25 — 1852 lignes, 351,084 car. — https://www.sec.gov/Archives/edgar/data/1045810/000104581026000021/nvda-20260125.htm
+  D5 liste_des_programmes_ou_produits  — 288 lignes, 18,775 car. — https://www.nvidia.com/en-us/networking/
+  D6 document_de_convocation 2026-05-12 — 1416 lignes, 263,237 car. — https://www.sec.gov/Archives/edgar/data/1045810/000104581026000036/nvda-20260512.htm
+  D7 presentation_aux_investisseurs  — 185 lignes, 10,920 car. — https://s201.q4cdn.com/141608511/files/doc_financials/2027/Q327/NVDA-F3Q27-Quarterly-Presentation.pdf
+  D8 presentation_aux_investisseurs  — 10 lignes, 777 car. — https://investor.nvidia.com/events-and-presentations/presentations/presentation-details/2026/Company-Overview-July/default.aspx
+  D9 annonces_importantes 2026-11-23 — 17 lignes, 3,521 car. — https://www.sec.gov/Archives/edgar/data/1045810/000104581026000090/0001045810-26-000090.txt
+  D10 annonces_importantes 2026-11-23 — 45 lignes, 3,537 car. — https://www.sec.gov/Archives/edgar/data/1045810/000104581026000090/0001045810-26-000090.txt
+  D11 annonces_importantes 2026-11-17 — 194 lignes, 13,158 car. — https://www.sec.gov/Archives/edgar/data/1045810/000104581026000088/0001045810-26-000088.txt
+  D12 annonces_importantes 2026-11-17 — 252 lignes, 26,701 car. — https://www.sec.gov/Archives/edgar/data/1045810/000104581026000088/0001045810-26-000088.txt
+  D13 annonces_importantes 2026-11-17 — 165 lignes, 21,877 car. — https://www.sec.gov/Archives/edgar/data/1045810/000104581026000088/0001045810-26-000088.txt
+  D14 annonces_importantes 2026-11-17 — 49 lignes, 4,721 car. — https://www.sec.gov/Archives/edgar/data/1045810/000104581026000088/0001045810-26-000088.txt
+  D15 annonces_importantes 2026-11-12 — 19 lignes, 3,631 car. — https://www.sec.gov/Archives/edgar/data/1045810/000104581026000082/0001045810-26-000082.txt
+  D16 annonces_importantes 2026-11-12 — 46 lignes, 4,231 car. — https://www.sec.gov/Archives/edgar/data/1045810/000104581026000082/0001045810-26-000082.txt
+  D17 annonces_importantes 2026-09-03 — 56 lignes, 8,428 car. — https://www.sec.gov/Archives/edgar/data/1045810/000104581026000078/0001045810-26-000078.txt
+  D18 annonces_importantes 2026-08-26 — 245 lignes, 23,619 car. — https://www.sec.gov/Archives/edgar/data/1045810/000104581026000073/0001045810-26-000073.txt
+  D19 annonces_importantes 2026-08-26 — 46 lignes, 4,288 car. — https://www.sec.gov/Archives/edgar/data/1045810/000104581026000073/0001045810-26-000073.txt
+  D20 annonces_importantes 2026-08-26 — 158 lignes, 20,479 car. — https://www.sec.gov/Archives/edgar/data/1045810/000104581026000073/0001045810-26-000073.txt
+  D21 annonces_importantes 2026-08-17 — 41 lignes, 10,142 car. — https://www.sec.gov/Archives/edgar/data/1045810/000104581026000069/0001045810-26-000069.txt
+  D22 annonces_importantes 2026-08-17 — 57 lignes, 9,849 car. — https://www.sec.gov/Archives/edgar/data/1045810/000104581026000069/0001045810-26-000069.txt
+  D23 annonces_importantes 2026-07-02 — 44 lignes, 5,649 car. — https://www.sec.gov/Archives/edgar/data/1045810/000104581026000060/0001045810-26-000060.txt
+  D24 annonces_importantes 2026-06-30 — 119 lignes, 7,604 car. — https://www.sec.gov/Archives/edgar/data/1045810/000104581026000056/0001045810-26-000056.txt
+  D25 annonces_importantes 2026-06-18 — 61 lignes, 7,115 car. — https://www.sec.gov/Archives/edgar/data/1045810/000119312526275783/0001193125-26-275783.txt
+  D26 annonces_importantes 2026-05-20 — 236 lignes, 22,071 car. — https://www.sec.gov/Archives/edgar/data/1045810/000104581026000051/0001045810-26-000051.txt
+  D27 annonces_importantes 2026-05-20 — 46 lignes, 4,276 car. — https://www.sec.gov/Archives/edgar/data/1045810/000104581026000051/0001045810-26-000051.txt
+  D28 annonces_importantes 2026-05-20 — 131 lignes, 16,302 car. — https://www.sec.gov/Archives/edgar/data/1045810/000104581026000051/0001045810-26-000051.txt
+  D29 annonces_importantes 2026-05-08 — 41 lignes, 4,166 car. — https://www.sec.gov/Archives/edgar/data/1045810/000104581026000028/0001045810-26-000028.txt
+  D30 annonces_importantes 2026-04-27 — 45 lignes, 5,304 car. — https://www.sec.gov/Archives/edgar/data/1045810/000104581026000026/0001045810-26-000026.txt
+  D31 annonces_importantes 2026-03-06 — 54 lignes, 5,228 car. — https://www.sec.gov/Archives/edgar/data/1045810/000104581026000024/0001045810-26-000024.txt
+  D32 annonces_importantes 2026-02-25 — 178 lignes, 19,387 car. — https://www.sec.gov/Archives/edgar/data/1045810/000104581026000019/0001045810-26-000019.txt
+  D33 annonces_importantes 2026-02-25 — 285 lignes, 27,559 car. — https://www.sec.gov/Archives/edgar/data/1045810/000104581026000019/0001045810-26-000019.txt
+  D34 annonces_importantes 2026-02-25 — 46 lignes, 4,310 car. — https://www.sec.gov/Archives/edgar/data/1045810/000104581026000019/0001045810-26-000019.txt
+  D35 comptes_intermediaires 2026-08-26 — 1037 lignes, 153,416 car. — https://www.sec.gov/Archives/edgar/data/1045810/000104581026000075/nvda-20260726.htm
+  D36 comptes_intermediaires 2026-05-20 — 973 lignes, 141,426 car. — https://www.sec.gov/Archives/edgar/data/1045810/000104581026000052/nvda-20260426.htm
+  D37 liste_des_programmes_ou_produits  — 372 lignes, 22,237 car. — https://www.nvidia.com/en-eu/data-center/dgx-cloud/
+  D38 liste_des_programmes_ou_produits  — 885 lignes, 48,515 car. — https://www.nvidia.com/en-eu/edge-computing/products/igx/
+  D39 liste_des_programmes_ou_produits  — 256 lignes, 15,617 car. — https://www.nvidia.com/en-eu/data-center/products/dsx/
+  D40 liste_des_programmes_ou_produits  — 358 lignes, 19,756 car. — https://www.nvidia.com/en-us/data-center/products/
+  OMIS https://www.nvidia.com/fi-fi/geforce/graphics-cards/ — plafond de 1600000 caractères atteint par des documents prioritaires
+
+## Lectures prévues : 13
+  #societe × reperes : prevision_de_la_direction
+  data center × hyperscale : chiffre_affaires_de_la_ligne, croissance_de_long_terme, croissance_du_marche, part_de_marche, taille_du_marche
+  data center × acie : chiffre_affaires_de_la_ligne, croissance_de_long_terme, croissance_du_marche, part_de_marche, taille_du_marche
+  #couts × cout_des_ventes : part_du_chiffre_affaires, part_normative
+  #couts × besoin_en_fonds_de_roulement : part_du_chiffre_affaires, part_normative
+  #couts × impot : part_normative, taux_d_impot
+  #couts × recherche_developpement : part_du_chiffre_affaires, part_normative
+  #couts × remuneration_en_actions : part_du_chiffre_affaires, part_normative
+  #couts × investissements_corporels : part_du_chiffre_affaires, part_normative
+  #couts × frais_commerciaux_administratifs : part_du_chiffre_affaires, part_normative
+  #couts × amortissements : part_du_chiffre_affaires, part_normative
+  #societe × actions : dilution_nette
+  hugging face : part_de_marche, taille_du_marche
+
+## Lecture
+  [lecture #1] 1581369 car. — 0.02928 $ (cumul 0.0293 $) — 9 s
+  [lecture #2] 1586908 car. — 0.00135 $ (cumul 0.0306 $) — 15 s
+  [lecture #3] 1586883 car. — 0.00132 $ (cumul 0.0319 $) — 8 s
+  [lecture #4] 1582641 car. — 0.00110 $ (cumul 0.0330 $) — 7 s
+  [lecture #5] 1582667 car. — 0.00111 $ (cumul 0.0341 $) — 6 s
+  [lecture #6] 1582601 car. — 0.00119 $ (cumul 0.0353 $) — 12 s
+  [lecture #7] 1582665 car. — 0.00113 $ (cumul 0.0365 $) — 6 s
+  [lecture #8] 1582659 car. — 0.00106 $ (cumul 0.0375 $) — 8 s
+  [lecture #9] 1582663 car. — 0.00113 $ (cumul 0.0387 $) — 7 s
+  [lecture #10] 1582683 car. — 0.00108 $ (cumul 0.0397 $) — 11 s
+  [lecture #11] 1582641 car. — 0.00110 $ (cumul 0.0408 $) — 6 s
+  [lecture #12] 1582324 car. — 0.00100 $ (cumul 0.0418 $) — 9 s
+  [lecture #13] 1584059 car. — 0.00109 $ (cumul 0.0429 $) — 4 s
+
+## Fiches (30)
+- #societe × reperes · prevision_de_la_direction · trouvee
+    sans période : 126.100 Md / 130.000 Md / 133.900 Md
+    méthode : sans période : plus ou moins publié (3 %)
+    pièce [societe 2026-11-17 · fourth quarter of fiscal 2027 (fin 2027-01-31, 3 mois)] « •Revenue is expected to be $130.0 billion, plus or minus 3%. NVIDIA is not assuming any Data Center compute revenue from China in its outlook. »
+    cherché (dossier) : lecture du dossier (40 documents montrés en entier) → cité : sans période ← •Revenue is expected to be $130.0 billion, plus or minus 3%. NVIDIA is not assum
+- data center × hyperscale · chiffre_affaires_de_la_ligne · introuvable
+    méthode : pas au dossier (lecture du lot 2) ; le dehors reste à chercher
+    cherché (dossier) : D4 (10-K FY2026), Note 16 Segment Information et MD&A Revenue by End Market — chiffre d'affaires Hyperscale pour l'exercice clos 2026-01-25 → Aucune ligne Hyperscale : la ventilation par marché est Data Center / Compute / Networking / Gaming / Professional Visualization / Automotive / OEM and Other (L1682-L1688). Le sous-marché Hyperscale n
+    cherché (dossier) : D33/D32 (résultats Q4 et FY2026, 2026-02-25), tableaux Revenue by Market Platform — Hyperscale FY2026 → Ventilation trimestrielle Q4 FY26 par Data Center/Compute/Networking/Gaming/Prof.Viz/Automotive/OEM, pas de ligne Hyperscale.
+    cherché (dossier) : D6 (proxy 2026), Business Overview — revenue Hyperscale FY2026 → Marchés présentés : Data Center, Gaming, Professional Visualization, Automotive ; pas de sous-ligne Hyperscale.
+- data center × hyperscale · croissance_de_long_terme · introuvable
+    méthode : pas au dossier (lecture du lot 2) ; le dehors reste à chercher
+    cherché (dossier) : D7 (présentation Q3 FY27), D13 (CFO commentary Q3 FY27), D20 (CFO commentary Q2 FY27), D28 (CFO commentary Q1 FY27) — taux de croissance à long terme / convergence de la ligne Hyperscale → Aucun taux de croissance pluriannuel ni hypothèse de convergence : uniquement des variations Q/Q et Y/Y historiques (ex. D13 L30 : Hyperscale 60.1 / 48.7 / 35.1, +23% Q/Q, +71% Y/Y).
+    cherché (dossier) : D4 (10-K FY2026) MD&A et Risk Factors — growth rate forecast Hyperscale → Aucune prévision de croissance chiffrée.
+- data center × hyperscale · croissance_du_marche · introuvable
+    méthode : pas au dossier (lecture du lot 2) ; le dehors reste à chercher
+    cherché (dossier) : D7, D13, D20, D28 (présentations et CFO commentarys) — croissance annuelle du marché Hyperscale FY2027-FY2031 → Aucune taille de marché ni taux de croissance de marché ; seuls des revenus historiques et un outlook trimestriel (D13 L92 : revenue Q4 FY27 $130.0 billion ±3%).
+    cherché (dossier) : D4 (10-K FY2026) Item 1 Business et Item 7 — market size / TAM Hyperscale → Aucune taille de marché chiffrée.
+- data center × hyperscale · part_de_marche · introuvable
+    méthode : pas au dossier (lecture du lot 2) ; le dehors reste à chercher
+    cherché (dossier) : D7, D13, D20, D28 — part de marché Hyperscale (revenus ligne / taille de marché) → Aucune part de marché déclarée ; la société ne publie ni taille de marché ni part.
+    cherché (dossier) : D4 (10-K FY2026) — market share Hyperscale → Aucune donnée de part de marché.
+- data center × hyperscale · taille_du_marche · introuvable
+    méthode : pas au dossier (lecture du lot 2) ; le dehors reste à chercher
+    cherché (dossier) : D7, D13, D20, D28 — taille du marché adressable Hyperscale FY2027-FY2031 → Aucune taille de marché publiée ; seuls revenus réalisés et outlook trimestriel.
+    cherché (dossier) : D4 (10-K FY2026) Item 1 Business — TAM / market size data center → Aucune taille de marché chiffrée.
+- data center × acie · chiffre_affaires_de_la_ligne · introuvable
+    méthode : pas au dossier (lecture du lot 2) ; le dehors reste à chercher
+    cherché (dossier) : D4 (10-K FY2026), Note 16 Segment Information et tableau Revenue by End Market — chiffre d'affaires ACIE / AI Clouds, Industrial & Enterprise pour l'exercice clos 2026-01-25 → Le 10-K ne présente que Data Center (193 737 M$), Compute (162 361), Networking (31 376), Gaming, ProViz, Automotive, OEM ; la maille ACIE n'existe pas dans le 10-K FY2026 (elle n'apparaît qu'à partir
+    cherché (dossier) : D3 (10-Q T3 FY2027), Note 13 et MD&A Revenue by Market Platform — ACIE pour l'exercice FY2026 → Seulement trimestres et neuf mois du FY2027 et FY2026 (ACIE 9M FY2026 = 49 855 M$), pas l'exercice complet FY2026.
+    cherché (dossier) : D6 (proxy 2026), Business Overview / Fiscal 2026 Market Platforms — ACIE FY2026 → Data Center 193,7 Md$, Gaming, ProViz, Automotive ; pas de ligne ACIE.
+- data center × acie · croissance_de_long_terme · introuvable
+    méthode : pas au dossier (lecture du lot 2) ; le dehors reste à chercher
+    cherché (dossier) : D7 (Investor Presentation Q3 FY27) et D12/D13 (résultats T3 FY2027) — taux de croissance à long terme / convergence de la ligne ACIE → Aucun taux de croissance à l'horizon ni hypothèse de convergence ; uniquement croissance réalisée (ACIE +195% a/a au T3 FY27).
+    cherché (dossier) : D4 (10-K FY2026) et D6 (proxy) — prévisions de croissance de marché par plateforme → Aucune prévision chiffrée de croissance de marché.
+- data center × acie · croissance_du_marche · introuvable
+    méthode : pas au dossier (lecture du lot 2) ; le dehors reste à chercher
+    cherché (dossier) : D7 (Investor Presentation Q3 FY27) — croissance annuelle du marché ACIE FY2027-FY2031 → Aucune taille de marché ni taux de croissance de marché ; uniquement résultats et outlook trimestriel.
+    cherché (dossier) : D4, D6, D12, D13 — taille de marché / croissance de marché → Aucune donnée de taille de marché adressable chiffrée.
+- data center × acie · part_de_marche · introuvable
+    méthode : pas au dossier (lecture du lot 2) ; le dehors reste à chercher
+    cherché (dossier) : ensemble du dossier — part prise = revenus ACIE / taille de marché → Aucune taille de marché publiée, donc aucune part prise déclarée ; le dossier ne donne que des revenus ACIE trimestriels.
+- data center × acie · taille_du_marche · introuvable
+    méthode : pas au dossier (lecture du lot 2) ; le dehors reste à chercher
+    cherché (dossier) : D7 (Investor Presentation Q3 FY27), D12/D13 (T3 FY2027), D4 (10-K FY2026) — taille du marché adressable ACIE FY2027-FY2031 → Aucune taille de marché ; seules des données de revenus, de commitments et de garanties.
+- #couts × cout_des_ventes · part_du_chiffre_affaires · introuvable
+    méthode : pas au dossier (lecture du lot 2) ; le dehors reste à chercher
+    cherché (dossier) : D3 (10-Q T3 FY27), tableau 'Results of Operations' en % du chiffre d'affaires, lignes 832-846 — coût des ventes en % du chiffre d'affaires pour l'exercice clos le 2027-01-25 → seulement les trimestres et les neuf mois du T3 FY27 (25.2% au T3, 25.1% sur neuf mois) et du T3 FY26 (26.6%, 30.7%) — aucun exercice complet FY2027
+    cherché (dossier) : D4 (10-K FY2026), tableau en % du chiffre d'affaires, lignes 629-646 — coût des ventes en % du chiffre d'affaires pour FY2027 à FY2031 → uniquement FY2026 (28.9%) et FY2025 (25.0%) — exercices passés, pas de prévision
+    cherché (dossier) : D7 (présentation T3 FY27), D12/D13 (communiqué et CFO commentary T3 FY27), D18/D20 (T2 FY27), D26/D28 (T1 FY27), D32/D33 (T4 FY26) — prévisions de coût des ventes en % du chiffre d'affaires pour les e → seules les marges brutes (GAAP et non-GAAP) par trimestre et les prévisions de marge brute du T4 FY27 (71.0%-72.0%) ; aucune ligne de coût des ventes en % du CA pour un exercice complet futur
+- #couts × cout_des_ventes · part_normative · introuvable
+    méthode : pas au dossier (lecture du lot 2) ; le dehors reste à chercher
+    cherché (dossier) : D3, D4, D7, D12, D13, D18, D20, D26, D28, D32, D33 — sections résultats, marges et perspectives — part du chiffre d'affaires vers laquelle le coût des ventes converge à l'horizon (dernière année de co → aucune mention d'un horizon de convergence ni d'une part cible du coût des ventes ; seules des marges brutes historiques et des prévisions trimestrielles de marge brute (ex. 71.0%-72.0% au T4 FY27) so
+- #couts × besoin_en_fonds_de_roulement · part_du_chiffre_affaires · introuvable
+    méthode : pas au dossier (lecture du lot 2) ; le dehors reste à chercher
+    cherché (dossier) : D3 (10-Q T3 FY27), tableau « Results of Operations » exprimé en % du chiffre d'affaires (L832-L846) et tableau des flux de trésorerie (L218-L256) — ligne « besoin en fonds de roulement » ou « working  → aucune ligne de besoin en fonds de roulement ; le tableau en % du CA ne liste que coût des ventes, marge brute, R&D, SG&A, charges opérationnelles, résultat opérationnel, autres produits, impôt, résul
+    cherché (dossier) : D4 (10-K FY26), MD&A « Results of Operations » en % du CA (L629-L646) et « Liquidity and Capital Resources » (L707-L733) — part du besoin en fonds de roulement dans le chiffre d'affaires, exercices 20 → aucune mention de besoin en fonds de roulement en % du CA ; seules les lignes de compte de résultat en % du CA et les flux de trésorerie en montants.
+    cherché (dossier) : D7 (présentation T3 FY27), D12/D13 (communiqué et commentaire CFO T3 FY27), D18/D20 (T2 FY27), D26/D28 (T1 FY27), D32/D33 (T4 FY26) — prévisions de besoin en fonds de roulement en % du CA pour les exe → aucune prévision de BFR ; les perspectives ne portent que sur le chiffre d'affaires, la marge brute, les charges opérationnelles et le taux d'imposition du trimestre suivant.
+- #couts × besoin_en_fonds_de_roulement · part_normative · introuvable
+    méthode : pas au dossier (lecture du lot 2) ; le dehors reste à chercher
+    cherché (dossier) : D3, D4, D7, D12, D13, D18, D20, D26, D28, D32, D33 — sections MD&A, perspectives et présentations investisseurs — part à l'horizon (valeur de convergence) du besoin en fonds de roulement en % du chiff → aucune mention d'un besoin en fonds de roulement ni d'une hypothèse de convergence ; les documents ne contiennent pas de modèle de prévision détaillé de BFR.
+- #couts × impot · part_normative · introuvable
+    méthode : pas au dossier (lecture du lot 2) ; le dehors reste à chercher
+    cherché (dossier) : D3 (10-Q T3 FY27), Note 11 Income Taxes et MD&A Income Taxes — part de l'impôt sur le résultat dans le chiffre d'affaires à un horizon de convergence → taux effectif d'impôt (17,4% T3 FY27; 16,8% 9M FY27) et fourchette de taux 16,0%-18,0% pour l'exercice 2027, mais aucune part à l'horizon
+    cherché (dossier) : D4 (10-K FY26), Note 13 Income Taxes et MD&A — part de l'impôt sur le résultat dans le chiffre d'affaires à un horizon de convergence → taux effectif 15,1% FY26 et 13,3% FY25, pas de part à l'horizon
+    cherché (dossier) : D7 (présentation T3 FY27) et D12/D13 (communiqué et CFO commentary T3 FY27) — part de l'impôt sur le résultat dans le chiffre d'affaires à un horizon de convergence → fourchette de taux d'impôt 16,0%-18,0% pour l'exercice 2027, pas de part à l'horizon
+- #couts × impot · taux_d_impot · trouvee
+    A1 : 0.16 / 0.16 / 0.18
+    méthode : A1 : fourchette publiée
+    pièce [societe 2026-11-17 · full year fiscal 2027 (fin 2027-01-25, 12 mois)] « For the full year fiscal 2027, NVIDIA expects GAAP and non-GAAP tax rates to be between 16.0% and 18.0%, excluding any discrete items and material changes to NVIDIA's tax environment. »
+    cherché (dossier) : lecture du dossier (40 documents montrés en entier) → cité : A1 ← For the full year fiscal 2027, NVIDIA expects GAAP and non-GAAP tax rates to be 
+    SIGNAUX DU CODE : colonnes rendues ['A1'] ≠ commandées ['A1', 'A2', 'A3', 'A4', 'A5']
+- #couts × recherche_developpement · part_du_chiffre_affaires · introuvable
+    méthode : pas au dossier (lecture du lot 2) ; le dehors reste à chercher
+    cherché (dossier) : D4 (10-K FY2026), tableau des résultats en % du chiffre d'affaires (L629-L646) et compte de résultat consolidé (L875-L900) — R&D en % du chiffre d'affaires pour l'exercice clos le 2027-01-25 → Seul l'exercice clos le 2026-01-25 est donné (R&D 8.6% du CA, L636) ; aucun exercice clos en 2027 n'est présenté (le 10-K FY2026 s'arrête à janvier 2026)
+    cherché (dossier) : D3 (10-Q T3 FY2027), tableau en % du CA (L832-L846) et compte de résultat (L76-L95) — R&D en % du CA pour l'exercice clos le 2027-01-25 → Seuls les trimestres et les neuf mois du FY2027 sont donnés (R&D 6.4% du CA au T3, 7.1% sur neuf mois) ; pas de chiffre annuel FY2027
+    cherché (dossier) : D7 (présentation investisseurs T3 FY27), D12/D13 (communiqué et commentaire CFO T3 FY27) — R&D en % du CA annuel FY2027 → Aucune ligne R&D en % du CA ; seules les charges opérationnelles totales et les prévisions T4 FY27 sont données
+    cherché (dossier) : D35 (10-Q T2 FY2027), D36 (10-Q T1 FY2027) — R&D en % du CA annuel FY2027 → Seuls les trimestres et semestres du FY2027 sont donnés ; pas de chiffre annuel
+- #couts × recherche_developpement · part_normative · introuvable
+    méthode : pas au dossier (lecture du lot 2) ; le dehors reste à chercher
+    cherché (dossier) : D4 (10-K FY2026), section MD&A et tableau en % du CA — Une part cible de R&D dans le chiffre d'affaires à un horizon de convergence → Aucune mention d'un objectif ou d'une convergence de la R&D en % du CA ; seules les valeurs historiques FY2024-FY2026 sont données
+    cherché (dossier) : D7 (présentation investisseurs T3 FY27), D12/D13 (communiqué et commentaire CFO T3 FY27) — Une part cible de R&D dans le chiffre d'affaires à un horizon → Aucune cible de R&D en % du CA ; seules les prévisions de charges opérationnelles totales du T4 FY27 sont données
+    cherché (dossier) : D3, D35, D36 (10-Q FY2027) — Une part cible de R&D dans le chiffre d'affaires à un horizon → Aucune cible de convergence ; seules les valeurs historiques trimestrielles et cumulées sont données
+- #couts × remuneration_en_actions · part_du_chiffre_affaires · introuvable
+    méthode : pas au dossier (lecture du lot 2) ; le dehors reste à chercher
+    cherché (dossier) : D3 (10-Q T3 FY27), tableau des pourcentages du chiffre d'affaires L832-L846 ; D4 (10-K FY26) L629-L646 ; D7 (présentation T3 FY27) ; D12/D13 (communiqués T3 FY27) — part de la rémunération en actions  → Les tableaux en % du chiffre d'affaires ne présentent que coût des ventes, marge brute, R&D, SG&A, charges opérationnelles, résultat opérationnel, autres produits, impôt, résultat net — aucune ligne d
+- #couts × remuneration_en_actions · part_normative · introuvable
+    méthode : pas au dossier (lecture du lot 2) ; le dehors reste à chercher
+    cherché (dossier) : D3, D4, D7, D12, D13 — sections MD&A, réconciliations GAAP/non-GAAP et perspectives — part du chiffre d'affaires à l'horizon (convergence) de la rémunération en actions → Aucune mention d'un horizon de convergence ni d'une part cible de la rémunération en actions dans le chiffre d'affaires ; seuls des montants absolus de stock-based compensation et la note indiquant qu
+- #couts × investissements_corporels · part_du_chiffre_affaires · introuvable
+    méthode : pas au dossier (lecture du lot 2) ; le dehors reste à chercher
+    cherché (dossier) : D7 (Investor Presentation Q3 FY27), section Q4 FY27 Outlook et réconciliation non-GAAP — capex en % du chiffre d'affaires pour FY2027-FY2031 → aucune ligne d'investissements corporels rapportée au chiffre d'affaires ; seulement des prévisions de revenu, marge brute, opex et taux d'imposition
+    cherché (dossier) : D12/D13 (press release et CFO commentary Q3 FY27), section Outlook — capex / revenue FY2027-FY2031 → prévisions de revenu Q4 FY27 ($130.0 Md ±3%), marges brutes 71.0%-72.0%, opex ~$11.0/$10.7 Md, taux d'imposition 16.0%-18.0% ; rien sur les capex en % du CA
+    cherché (dossier) : D3 (10-Q Q3 FY27) et D35 (10-Q Q2 FY27), section Liquidité — capex en pourcentage du chiffre d'affaires → achats liés aux immobilisations en valeur absolue ($8,856 M sur 9 mois ; $4,434 M sur 6 mois) et engagements de capex ($6 Md reste 2027), pas de ratio en %
+    cherché (dossier) : D4 (10-K FY2026), MD&A — capex en % du CA pour exercices futurs → « We expect to increase capital expenditures in fiscal year 2027 relative to fiscal year 2026 » sans chiffre ni ratio
+    cherché (dossier) : D6 (proxy statement 2026) — objectifs de capex en % du CA → aucun objectif de capex ; seuls les objectifs de rémunération (revenu, Non-GAAP Operating Income, TSR)
+- #couts × investissements_corporels · part_normative · introuvable
+    méthode : pas au dossier (lecture du lot 2) ; le dehors reste à chercher
+    cherché (dossier) : D7 (Investor Presentation Q3 FY27) — part à l'horizon des investissements corporels (convergence) → aucune mention d'un horizon de convergence ni d'un ratio capex/CA cible
+    cherché (dossier) : D12/D13 (Q3 FY27 press release et CFO commentary) — ratio cible capex/CA à long terme → aucun ratio cible ; uniquement les prévisions trimestrielles et annuelles de revenu, marge et opex
+    cherché (dossier) : D4 (10-K FY2026) et D3/D35 (10-Qs) — objectif de capex en % du chiffre d'affaires → capex décrit en valeur absolue et en engagements pluriannuels, pas de part cible du CA
+    cherché (dossier) : D6 (proxy statement 2026) — objectif de marge/capex à l'horizon → aucun objectif de capex ; objectifs de rémunération uniquement
+- #couts × frais_commerciaux_administratifs · part_du_chiffre_affaires · introuvable
+    méthode : pas au dossier (lecture du lot 2) ; le dehors reste à chercher
+    cherché (dossier) : D4 (10-K FY2026), section Results of Operations, tableau 'certain items ... expressed as a percentage of revenue' — SG&A en % du chiffre d'affaires pour l'exercice clos le 2026-01-25 → 2.1% (FY2026) — exercice clos 2026-01-25, pas 2027-01-25
+    cherché (dossier) : D3 (10-Q T3 FY2027), section Results of Operations, tableau en % du chiffre d'affaires — SG&A en % du CA pour l'exercice clos 2027-01-25 → 1.5% pour le trimestre et 1.5% pour les neuf mois — périodes intermédiaires, pas l'exercice complet
+    cherché (dossier) : D7 (présentation T3 FY27), D12/D13 (communiqué et CFO commentary T3 FY27) — prévision de SG&A en % du CA pour FY2027-FY2031 → aucune prévision annuelle de SG&A en % du CA ; seule la marge brute et les opex totaux sont guidés (T4 FY27)
+- #couts × frais_commerciaux_administratifs · part_normative · introuvable
+    méthode : pas au dossier (lecture du lot 2) ; le dehors reste à chercher
+    cherché (dossier) : D4 (10-K FY2026) et D3 (10-Q T3 FY2027), MD&A et tableaux en % du CA — part du CA vers laquelle les frais commerciaux et administratifs convergent à l'horizon → aucune mention d'un horizon de convergence ni d'une part cible de SG&A
+    cherché (dossier) : D7, D12, D13 (présentations et commentaires résultats) — objectif de moyen terme sur les frais commerciaux et administratifs → aucun objectif de ce type ; seules les prévisions trimestrielles d'opex totaux figurent
+- #couts × amortissements · part_du_chiffre_affaires · introuvable
+    méthode : pas au dossier (lecture du lot 2) ; le dehors reste à chercher
+    cherché (dossier) : D3 (10-Q T3 FY27), tableau des charges d'exploitation en % du chiffre d'affaires (L832-L846) et note 4 amortissements (L337) — amortissements en % du chiffre d'affaires pour l'exercice clos le 2027-01 → seulement des montants en millions ($265M/$96M au T3, $734M/$338M sur 9 mois) et des % du CA pour R&D, SG&A, charges d'exploitation totales, résultat opérationnel, impôt, résultat net — pas de ligne a
+    cherché (dossier) : D4 (10-K FY26), tableau en % du CA (L629-L646) et note 6 (L1242) — amortissements en % du CA pour FY2027-FY2031 → amortissement FY2026 = $488M (montant, pas %), tableau % du CA sans ligne amortissements ; tableau d'amortissement futur par exercice (L1247-L1252) en millions, pas en % du CA
+    cherché (dossier) : D7 (présentation T3 FY27), D11/D12/D13 (communiqués et CFO commentary T3 FY27), D18/D20 (T2 FY27), D26/D28 (T1 FY27), D32/D33 (T4 FY26) — amortissements en % du CA pour exercices 2027 à 2031 → aucune ligne amortissements en % du CA ; seuls des montants d'amortissement d'intangibles en millions et des % de marge brute/opérationnelle
+- #couts × amortissements · part_normative · introuvable
+    méthode : pas au dossier (lecture du lot 2) ; le dehors reste à chercher
+    cherché (dossier) : D3, D4, D7, D11-D13, D18-D20, D26-D28, D32-D33 — part du chiffre d'affaires vers laquelle les amortissements convergent à l'horizon → aucune mention d'un horizon de convergence ni d'une part cible des amortissements dans le CA ; seuls des tableaux d'amortissement futur en millions ($310M reste 2027, $1,070M 2028, $917M 2029, $793M 2
+- #societe × actions · dilution_nette · introuvable
+    méthode : pas au dossier (lecture du lot 2) ; le dehors reste à chercher
+    cherché (dossier) : D4 (10-K FY2026), tableau des actions moyennes diluées et note 4 ; D3 (10-Q T3 FY2027) ; D35 (10-Q T2 FY2027) ; D36 (10-Q T1 FY2027) ; D7 (présentation T3 FY27) ; D12/D13 (communiqués T3 FY2027) — pré → uniquement des nombres d'actions diluées historiques (24 514 M en FY2026, 24 287 M sur 9 mois FY2027, 24 186 M au T3 FY2027) et des rachats/émissions passés ; aucune hypothèse de dilution nette en %/a
+- hugging face · part_de_marche · introuvable
+    méthode : pas au dossier (lecture du lot 2) ; le dehors reste à chercher
+    cherché (dossier) : D3, D4, D6, D17 (Hugging Face) — part de marché de Hugging Face, chiffre d'affaires Hugging Face → D17/D3/D4/D6 ne donnent que le prix d'acquisition (~11.9 Md$) et le programme de rétention (~1.0 Md$) ; aucun chiffre d'affaires ni part de marché de Hugging Face
+    cherché (dossier) : D7, D12, D13 (présentation et résultats trimestriels) — revenus ou part de marché Hugging Face → aucune mention de revenus Hugging Face ; seule l'acquisition est évoquée
+- hugging face · taille_du_marche · introuvable
+    méthode : pas au dossier (lecture du lot 2) ; le dehors reste à chercher
+    cherché (dossier) : D3, D4, D6, D17 (Hugging Face) — taille du marché adressable de Hugging Face → aucune taille de marché ; seuls le prix d'acquisition (~11.9 Md$) et le programme de rétention (~1.0 Md$) sont écrits
+    cherché (dossier) : D7, D12, D13 (présentation et résultats trimestriels) — taille du marché IA / plateformes de modèles ouverts → aucune taille de marché chiffrée pour Hugging Face ou les plateformes de modèles ouverts
+
+## Refus (0)
+
+## Non lues (0)
+
+## Bilan : 2 trouvées au dossier, 28 pas au dossier, 0 refus, 0 non lues, sur 30 hypothèses ; 13 lectures, 0.0429 $
+
+## Recherches au dehors (5)
+  chiffres_de_marche « hyperscale data center market size forecast » depuis 2025-06-22 — proposés par la lecture du dossier — pour [('data center × hyperscale', 'croissance_du_marche')]
+  chiffres_de_marche « hyperscale data center spending forecast » depuis 2025-06-22 — proposés par la lecture du dossier — pour [('data center × hyperscale', 'taille_du_marche')]
+  chiffres_de_marche « AI data center market size forecast CAGR » depuis 2025-06-22 — proposés par la lecture du dossier — pour [('data center × acie', 'croissance_du_marche')]
+  chiffres_de_marche « AI factory market size forecast » depuis 2025-06-22 — proposés par la lecture du dossier — pour [('data center × acie', 'taille_du_marche')]
+  chiffres_de_marche « AI model hub platform market size forecast » depuis 2025-06-22 — proposés par la lecture du dossier — pour [('hugging face', 'taille_du_marche')]
+
+## Collecte (M2, moteur réel)
+  « hyperscale data center market size forecast » : 4 documents (0.0070 $)
+     - https://www.technavio.com/report/hyperscale-data-center-market-industry-analysis · publié 2026-03-10 · NON ADMISE : aucune admission ne couvre technavio.com
+     - https://www.marketsandmarkets.com/Market-Reports/hyperscale-data-center-market-26026183.html · publié ? · NON ADMISE : aucune admission ne couvre marketsandmarkets.com
+     - https://www.meticulousresearch.com/product/hyperscale-data-centers-market-6397 · publié 2026-03-23 · NON ADMISE : aucune admission ne couvre meticulousresearch.com
+     - https://www.researchandmarkets.com/reports/6256827/hyperscale-data-centers-global-market · publié ? · NON ADMISE : aucune admission ne couvre researchandmarkets.com
+  « hyperscale data center spending forecast » : 5 documents (0.0070 $)
+     - https://www.jpmorgan.com/insights/global-research/artificial-intelligence/ai-capex · publié 2026-10-19 · NON ADMISE : aucune admission ne couvre jpmorgan.com
+     - https://www.trendforce.com/presscenter/news/20261014-13269.html · publié 2026-10-14 · NON ADMISE : aucune admission ne couvre trendforce.com
+     - https://www.tmtfinance.com/insights/2026-hyperscaler-capex-tops-us700bn-analysis-2/ · publié 2026-09-23 · NON ADMISE : aucune admission ne couvre tmtfinance.com
+     - https://www.trendforce.com/presscenter/news/20260506-13033.html · publié 2026-05-06 · NON ADMISE : aucune admission ne couvre trendforce.com
+     - https://longbridge.com/en/topics/100000001040940 · publié 2026-12-18 · NON ADMISE : aucune admission ne couvre longbridge.com
+  « AI data center market size forecast CAGR » : 3 documents (0.0150 $)
+     - https://www.marketsandmarkets.com/Market-Reports/ai-data-center-market-267395404.html · publié ? · NON ADMISE : aucune admission ne couvre marketsandmarkets.com
+     - https://www.kbvresearch.com/press-release/ai-data-center-market/ · publié 2026-05-20 · NON ADMISE : aucune admission ne couvre kbvresearch.com
+     - https://www.thebusinessresearchcompany.com/report/global-ai-datacenters-market-report · publié 2026-09-16 · NON ADMISE : aucune admission ne couvre thebusinessresearchcompany.com
+  « AI factory market size forecast » : 5 documents (0.0070 $)
+     - https://www.mordorintelligence.com/industry-reports/ai-factory-infrastructure-market · publié 2026-07-07 · NON ADMISE : aucune admission ne couvre mordorintelligence.com
+     - https://www.kaisoresearch.com/report-store/ai-factories-market · publié 2026-07-14 · NON ADMISE : aucune admission ne couvre kaisoresearch.com
+     - https://www.market-reports.com/reports/ai-factory-ecosystem · publié ? · NON ADMISE : aucune admission ne couvre market-reports.com
+     - https://www.market-reports.com/reports/ai-factory-infrastructure · publié ? · NON ADMISE : aucune admission ne couvre market-reports.com
+     - https://www.htfmarketreport.com/reports/4406485-enterprise-ai-factory-infrastructure-market · publié ? · NON ADMISE : aucune admission ne couvre htfmarketreport.com
+  « AI model hub platform market size forecast » : 5 documents (0.0070 $)
+     - https://www.technavio.com/report/ai-model-hosting-market-industry-analysis · publié 2026-05-07 · NON ADMISE : aucune admission ne couvre technavio.com
+     - https://www.researchandmarkets.com/reports/6142650/model-hosting-platform-market-global-forecast · publié ? · NON ADMISE : aucune admission ne couvre researchandmarkets.com
+     - https://www.gii.tw/report/infi2030931-global-model-serving-platforms-market.html · publié ? · NON ADMISE : aucune admission ne couvre gii.tw
+     - https://www.nextmsc.com/report/ai-model-hosting-market-ic6230 · publié ? · NON ADMISE : aucune admission ne couvre nextmsc.com
+     - https://dataintelo.com/report/ai-model-marketplace-market · publié ? · NON ADMISE : aucune admission ne couvre dataintelo.com
+
+## Lecture par M3 : 22 documents lus
+
+## Lecture du dehors (plafond restant 0.9571 $)
+  chemise : 0 documents, 29 car.
+    OMIS https://www.trendforce.com/presscenter/news/20261014-13269.html — source non admise : aucune admission ne couvre trendforce.com
+    OMIS https://www.mordorintelligence.com/industry-reports/ai-factory-infrastructure-market — source non admise : aucune admission ne couvre mordorintelligence.com
+    OMIS https://www.researchandmarkets.com/reports/6142650/model-hosting-platform-market-global-forecast — source non admise : aucune admission ne couvre researchandmarkets.com
+    OMIS https://dataintelo.com/report/ai-model-marketplace-market — source non admise : aucune admission ne couvre dataintelo.com
+    OMIS https://www.technavio.com/report/hyperscale-data-center-market-industry-analysis — source non admise : aucune admission ne couvre technavio.com
+    OMIS https://www.technavio.com/report/ai-model-hosting-market-industry-analysis — source non admise : aucune admission ne couvre technavio.com
+    OMIS https://www.marketsandmarkets.com/Market-Reports/hyperscale-data-center-market-26026183.html — source non admise : aucune admission ne couvre marketsandmarkets.com
+    OMIS https://www.htfmarketreport.com/reports/4406485-enterprise-ai-factory-infrastructure-market — source non admise : aucune admission ne couvre htfmarketreport.com
+    OMIS https://www.meticulousresearch.com/product/hyperscale-data-centers-market-6397 — source non admise : aucune admission ne couvre meticulousresearch.com
+    OMIS https://www.nextmsc.com/report/ai-model-hosting-market-ic6230 — source non admise : aucune admission ne couvre nextmsc.com
+    OMIS https://www.gii.tw/report/infi2030931-global-model-serving-platforms-market.html — source non admise : aucune admission ne couvre gii.tw
+    OMIS https://www.researchandmarkets.com/reports/6256827/hyperscale-data-centers-global-market — source non admise : aucune admission ne couvre researchandmarkets.com
+    OMIS https://www.thebusinessresearchcompany.com/report/global-ai-datacenters-market-report — source non admise : aucune admission ne couvre thebusinessresearchcompany.com
+    OMIS https://www.jpmorgan.com/insights/global-research/artificial-intelligence/ai-capex — source non admise : aucune admission ne couvre jpmorgan.com
+    OMIS https://www.market-reports.com/reports/ai-factory-ecosystem — source non admise : aucune admission ne couvre market-reports.com
+    OMIS https://www.marketsandmarkets.com/Market-Reports/ai-data-center-market-267395404.html — source non admise : aucune admission ne couvre marketsandmarkets.com
+    OMIS https://www.market-reports.com/reports/ai-factory-infrastructure — source non admise : aucune admission ne couvre market-reports.com
+    OMIS https://www.kaisoresearch.com/report-store/ai-factories-market — source non admise : aucune admission ne couvre kaisoresearch.com
+    OMIS https://www.kbvresearch.com/press-release/ai-data-center-market/ — source non admise : aucune admission ne couvre kbvresearch.com
+    OMIS https://www.trendforce.com/presscenter/news/20260506-13033.html — source non admise : aucune admission ne couvre trendforce.com
+    OMIS https://www.tmtfinance.com/insights/2026-hyperscaler-capex-tops-us700bn-analysis-2/ — source non admise : aucune admission ne couvre tmtfinance.com
+    OMIS https://longbridge.com/en/topics/100000001040940 — source non admise : aucune admission ne couvre longbridge.com
+
+## Fiches du dehors (5)
+- data center × hyperscale · croissance_du_marche · introuvable
+    méthode : ni au dossier ni au dehors (rien à lire) ; une méthode de rechange reste à proposer (lot 4)
+    cherché (dossier) : D7, D13, D20, D28 (présentations et CFO commentarys) — croissance annuelle du marché Hyperscale FY2027-FY2031 → Aucune taille de marché ni taux de croissance de marché ; seuls des revenus historiques et un outlook trimestriel (D13 L92 : revenue Q4 FY27 $130.0 billion ±3%).
+    cherché (dossier) : D4 (10-K FY2026) Item 1 Business et Item 7 — market size / TAM Hyperscale → Aucune taille de marché chiffrée.
+    cherché (dehors) : chiffres_de_marche « hyperscale data center market size forecast » depuis le 2025-06-22 (proposés par la lecture du dossier) → 4 document(s) rapporté(s), aucun montré (source non admise, non lu ou plafond)
+- data center × hyperscale · taille_du_marche · introuvable
+    méthode : ni au dossier ni au dehors (rien à lire) ; une méthode de rechange reste à proposer (lot 4)
+    cherché (dossier) : D7, D13, D20, D28 — taille du marché adressable Hyperscale FY2027-FY2031 → Aucune taille de marché publiée ; seuls revenus réalisés et outlook trimestriel.
+    cherché (dossier) : D4 (10-K FY2026) Item 1 Business — TAM / market size data center → Aucune taille de marché chiffrée.
+    cherché (dehors) : chiffres_de_marche « hyperscale data center spending forecast » depuis le 2025-06-22 (proposés par la lecture du dossier) → 5 document(s) rapporté(s), aucun montré (source non admise, non lu ou plafond)
+- data center × acie · croissance_du_marche · introuvable
+    méthode : ni au dossier ni au dehors (rien à lire) ; une méthode de rechange reste à proposer (lot 4)
+    cherché (dossier) : D7 (Investor Presentation Q3 FY27) — croissance annuelle du marché ACIE FY2027-FY2031 → Aucune taille de marché ni taux de croissance de marché ; uniquement résultats et outlook trimestriel.
+    cherché (dossier) : D4, D6, D12, D13 — taille de marché / croissance de marché → Aucune donnée de taille de marché adressable chiffrée.
+    cherché (dehors) : chiffres_de_marche « AI data center market size forecast CAGR » depuis le 2025-06-22 (proposés par la lecture du dossier) → 3 document(s) rapporté(s), aucun montré (source non admise, non lu ou plafond)
+- data center × acie · taille_du_marche · introuvable
+    méthode : ni au dossier ni au dehors (rien à lire) ; une méthode de rechange reste à proposer (lot 4)
+    cherché (dossier) : D7 (Investor Presentation Q3 FY27), D12/D13 (T3 FY2027), D4 (10-K FY2026) — taille du marché adressable ACIE FY2027-FY2031 → Aucune taille de marché ; seules des données de revenus, de commitments et de garanties.
+    cherché (dehors) : chiffres_de_marche « AI factory market size forecast » depuis le 2025-06-22 (proposés par la lecture du dossier) → 5 document(s) rapporté(s), aucun montré (source non admise, non lu ou plafond)
+- hugging face · taille_du_marche · introuvable
+    méthode : ni au dossier ni au dehors (rien à lire) ; une méthode de rechange reste à proposer (lot 4)
+    cherché (dossier) : D3, D4, D6, D17 (Hugging Face) — taille du marché adressable de Hugging Face → aucune taille de marché ; seuls le prix d'acquisition (~11.9 Md$) et le programme de rétention (~1.0 Md$) sont écrits
+    cherché (dossier) : D7, D12, D13 (présentation et résultats trimestriels) — taille du marché IA / plateformes de modèles ouverts → aucune taille de marché chiffrée pour Hugging Face ou les plateformes de modèles ouverts
+    cherché (dehors) : chiffres_de_marche « AI model hub platform market size forecast » depuis le 2025-06-22 (proposés par la lecture du dossier) → 5 document(s) rapporté(s), aucun montré (source non admise, non lu ou plafond)
+
+## Refus du dehors (0)
+
+## Bilan du dehors : 0 trouvées / 5 fiches ; 0 refus ; collecte 0.0430 $ ; lectures 0.0000 $ (0)
+
+## Synthèse — repère : partiel (lignes calculées : 0 % du chiffre d'affaires de base (seuil 90 %) ; comparaison non tranchée)
+  moteurs : [('data center × hyperscale', 'chiffre_affaires_de_la_ligne'), ('data center × hyperscale', 'croissance_de_long_terme'), ('data center × hyperscale', 'croissance_du_marche'), ('data center × hyperscale', 'part_de_marche'), ('data center × hyperscale', 'taille_du_marche')]
+  exceptions : 27 ; entrées seules : 1 ; sondage : [('#societe × reperes', 'prevision_de_la_direction')]
+    exception · data center × hyperscale · chiffre_affaires_de_la_ligne : introuvable : aucune méthode de rechange proposée
+    exception · data center × hyperscale · croissance_de_long_terme : introuvable : aucune méthode de rechange proposée
+    exception · data center × hyperscale · croissance_du_marche : introuvable : aucune méthode de rechange proposée
+    exception · data center × hyperscale · part_de_marche : introuvable : aucune méthode de rechange proposée
+    exception · data center × hyperscale · taille_du_marche : introuvable : aucune méthode de rechange proposée
+    exception · data center × acie · chiffre_affaires_de_la_ligne : introuvable : aucune méthode de rechange proposée
+    exception · data center × acie · croissance_de_long_terme : introuvable : aucune méthode de rechange proposée
+    exception · data center × acie · croissance_du_marche : introuvable : aucune méthode de rechange proposée
+    exception · data center × acie · part_de_marche : introuvable : aucune méthode de rechange proposée
+    exception · data center × acie · taille_du_marche : introuvable : aucune méthode de rechange proposée
+    exception · #couts × cout_des_ventes · part_du_chiffre_affaires : introuvable : aucune méthode de rechange proposée
+    exception · #couts × cout_des_ventes · part_normative : introuvable : aucune méthode de rechange proposée
+    exception · #couts × besoin_en_fonds_de_roulement · part_du_chiffre_affaires : introuvable : aucune méthode de rechange proposée
+    exception · #couts × besoin_en_fonds_de_roulement · part_normative : introuvable : aucune méthode de rechange proposée
+    exception · #couts × impot · part_normative : introuvable : aucune méthode de rechange proposée
+    exception · #couts × impot · taux_d_impot : colonnes rendues ['A1'] ≠ commandées ['A1', 'A2', 'A3', 'A4', 'A5']
+    exception · #couts × recherche_developpement · part_du_chiffre_affaires : introuvable : aucune méthode de rechange proposée
+    exception · #couts × recherche_developpement · part_normative : introuvable : aucune méthode de rechange proposée
+    exception · #couts × remuneration_en_actions · part_du_chiffre_affaires : introuvable : aucune méthode de rechange proposée
+    exception · #couts × remuneration_en_actions · part_normative : introuvable : aucune méthode de rechange proposée
+    exception · #couts × investissements_corporels · part_du_chiffre_affaires : introuvable : aucune méthode de rechange proposée
+    exception · #couts × investissements_corporels · part_normative : introuvable : aucune méthode de rechange proposée
+    exception · #couts × frais_commerciaux_administratifs · part_du_chiffre_affaires : introuvable : aucune méthode de rechange proposée
+    exception · #couts × frais_commerciaux_administratifs · part_normative : introuvable : aucune méthode de rechange proposée
+    exception · #couts × amortissements · part_du_chiffre_affaires : introuvable : aucune méthode de rechange proposée
+    exception · #couts × amortissements · part_normative : introuvable : aucune méthode de rechange proposée
+    exception · #societe × actions · dilution_nette : introuvable : aucune méthode de rechange proposée
+
+(transaction annulée : rien n'est rangé)
