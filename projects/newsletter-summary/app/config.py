@@ -86,6 +86,10 @@ class Settings(BaseSettings):
     DEST_ALLOWED_DOMAINS: str = ""
     # Domaines jamais transférés (banque, impôts, cabinet…), refusés comme expéditeur.
     DENY_FROM: str = ""
+    # Adresse de transfert UNIQUE (validée une fois dans Gmail) vers laquelle tous les filtres transfèrent ;
+    # le moteur range ensuite chaque mail dans l'alias de sa règle, d'après l'expéditeur. Vide = mode
+    # d'origine (chaque filtre transfère directement à l'adresse de son alias, à valider une à une dans Gmail).
+    GMAIL_SHARED_FORWARD: str = ""
     # Date (ISO, AAAA-MM-JJ) de la dernière rotation du secret ; sinon la date du premier usage.
     SECRET_ROTATED_AT: str = ""
 

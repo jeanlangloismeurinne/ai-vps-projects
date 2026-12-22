@@ -145,14 +145,16 @@ def sender_allowed(alias: Alias, from_addr: str) -> bool:
     return bool(sender) and sender in {normalize_sender(s) for s in (alias.allowed_senders or [])}
 
 
-def admit(alias: Alias | None, from_addr: str, *, sender_known: bool = True) -> tuple[bool, str]:
+def admit(alias: Alias | None, from_addr: str, *, sender_known: bool = True,
+          via_rule: bool = False) -> tuple[bool, str]:
     """(admis, raison du refus). `sender_known=False` : l'expéditeur n'est pas encore rapatrié,
-    on ne refuse pas sur une adresse vide — le moteur re-contrôle, et c'est LUI qui fait foi."""
+    on ne refuse pas sur une adresse vide — le moteur re-contrôle, et c'est LUI qui fait foi.
+    `via_rule` : rangé par une règle Gmail (cf. routing.py) — la règle vaut autorisation de l'expéditeur."""
     if alias is None:
         return False, "aucun alias (ni défaut) configuré"
     if not alias.enabled:
         return False, f"alias {alias.local_part} désactivé"
-    if alias.open_senders:
+    if alias.open_senders or via_rule:
         return True, ""
     if not sender_known and not normalize_sender(from_addr):
         return True, ""

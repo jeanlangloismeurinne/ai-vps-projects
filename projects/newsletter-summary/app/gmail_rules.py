@@ -19,6 +19,7 @@ from datetime import datetime, timedelta
 from sqlalchemy import delete, func, select
 
 from app import aliases as al
+from app.routing import shared_address
 from app.config import settings
 from app.gmail_client import (ScriptClient, ScriptError, ScriptSignatureError, ScriptUnreachable, payload_hash)
 from app.models import GmailAudit, GmailRule, GmailSetting
@@ -127,8 +128,10 @@ def normalize_fields(data: dict) -> dict:
         raise RuleError("invalid_field", "destination : adresse invalide")
     if dest.split("@", 1)[1] not in allowed_dest_domains():
         raise RuleError("destination_not_allowed", "destination : domaine non autorisé")
+    # Adresse de transfert unique configurée : le filtre Gmail y transfère, le moteur range dans `dest`.
     return {"name": name, "from_addr": frm, "subject_contains": subject, "exclude_words": exclude,
-            "skip_inbox": bool(data.get("skip_inbox", False)), "destination": dest}
+            "skip_inbox": bool(data.get("skip_inbox", False)), "destination": dest,
+            "forward_to": shared_address() or dest}
 
 
 async def check_limits(db, f: dict, *, enabled: bool, confirm_broad: bool, exclude_id: str | None = None) -> None:
@@ -140,6 +143,18 @@ async def check_limits(db, f: dict, *, enabled: bool, confirm_broad: bool, exclu
         GmailRule.destination == f["destination"], *( [GmailRule.id != exclude_id] if exclude_id else [])))
     if dup.first():
         raise RuleError("duplicate", "une règle existe déjà pour ce expéditeur + sujet + destination", 409)
+    if shared_address():
+        # Tous les filtres transfèrent à la même adresse : le moteur ne range que d'après expéditeur + sujet,
+        # deux règles identiques vers deux alias seraient indécidables.
+        same = await db.execute(select(GmailRule.destination).where(
+            GmailRule.from_addr == f["from_addr"], GmailRule.subject_contains == f["subject_contains"],
+            *( [GmailRule.id != exclude_id] if exclude_id else [])))
+        other = same.first()
+        if other:
+            raise RuleError("duplicate", f"une règle range déjà cet expéditeur + sujet dans {other[0]}", 409)
+        local, _, domain = f["destination"].partition("@")
+        if domain != settings.INBOUND_DOMAIN.lower() or local not in {a.local_part for a in await al.list_aliases(db)}:
+            raise RuleError("destination_not_alias", "destination : ce n'est pas un alias du moteur", 400)
     if enabled:
         q = select(func.count()).select_from(GmailRule).where(GmailRule.enabled.is_(True))
         if exclude_id:
@@ -167,7 +182,7 @@ async def engine_warnings(db, f: dict) -> list[str]:
     out = []
     if not alias.enabled:
         out.append(f"l'alias « {alias.local_part} » est désactivé : ces mails seront refusés.")
-    elif not alias.open_senders:
+    elif not alias.open_senders and not shared_address():   # rangé par la règle = expéditeur autorisé
         allowed = [s.lower() for s in (alias.allowed_senders or [])]
         frm = f["from_addr"]
         if not frm:
@@ -232,7 +247,8 @@ async def call_script(db, action: str, payload: dict | None = None, *, rule_id=N
 
 def _script_payload(rule: GmailRule, crid: str) -> dict:
     return {"client_request_id": crid, "from": rule.from_addr, "subject_contains": rule.subject_contains,
-            "exclude_words": rule.exclude_words, "skip_inbox": rule.skip_inbox, "destination": rule.destination}
+            "exclude_words": rule.exclude_words, "skip_inbox": rule.skip_inbox,
+            "destination": rule.forward_to or rule.destination}   # l'adresse que le FILTRE vise
 
 
 def _failure_message(exc: Exception) -> str:
@@ -313,7 +329,9 @@ async def create_rule(db, data: dict, *, enabled: bool = True, confirm_broad: bo
     return rule, warnings
 
 
-_CRITERIA = ("from_addr", "subject_contains", "exclude_words", "skip_inbox", "destination")
+# Ce que porte le filtre Gmail. La destination (l'alias) n'en fait partie qu'à travers `forward_to` :
+# avec l'adresse unique, changer d'alias ne réécrit rien dans Gmail.
+_CRITERIA = ("from_addr", "subject_contains", "exclude_words", "skip_inbox", "forward_to")
 
 
 async def update_rule(db, rule_id: str, data: dict, *, confirm_broad: bool = False):
@@ -399,6 +417,15 @@ async def forwarding_addresses(db, *, refresh: bool = False) -> dict:
                 raise
             stale = True
     aliases = {a.local_part: a for a in await al.list_aliases(db)}
+    shared = shared_address()
+    if shared:
+        # Mode adresse unique : on choisit un ALIAS ; seul compte l'état de l'adresse unique dans Gmail.
+        st = next((a["status"] for a in _addr_cache["data"] if a["email"].lower() == shared), "absent")
+        out = [{"email": al.full_address(a), "status": st, "selectable": st == "accepted",
+                "alias": {"id": a.id, "local_part": a.local_part, "frequency": a.frequency,
+                          "enabled": a.enabled, "is_default": a.is_default}}
+               for a in aliases.values()]
+        return {"addresses": out, "stale": stale, "shared": {"email": shared, "status": st}}
     out = []
     for a in _addr_cache["data"]:
         local, _, domain = a["email"].partition("@")
@@ -415,7 +442,7 @@ async def forwarding_addresses(db, *, refresh: bool = False) -> dict:
 def _matches(f: dict, r: GmailRule) -> bool:
     c, a = f.get("criteria") or {}, f.get("action") or {}
     return ((c.get("from") or "").lower() == r.from_addr and (c.get("subject") or "") == r.subject_contains
-            and (a.get("forward") or "").lower() == r.destination)
+            and (a.get("forward") or "").lower() == (r.forward_to or r.destination))
 
 
 def classify(rules: list[GmailRule], filters: list[dict]) -> dict:
@@ -544,7 +571,7 @@ async def adopt_orphan(db, filter_id: str) -> GmailRule:
         raise RuleError("duplicate", "une règle équivalente existe déjà", 409)
     rule = GmailRule(id=str(uuid.uuid4()), name=f"Adoptée — {frm or subject}"[:80], enabled=True, from_addr=frm,
                      subject_contains=subject, exclude_words="", skip_inbox="INBOX" in (a.get("removeLabelIds") or []),
-                     destination=dest, gmail_filter_id=f["id"], client_request_id=f.get("client_request_id"),
+                     destination=dest, forward_to=dest, gmail_filter_id=f["id"], client_request_id=f.get("client_request_id"),
                      sync_status="synced")
     db.add(rule)
     await db.commit()

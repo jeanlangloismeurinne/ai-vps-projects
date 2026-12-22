@@ -18,7 +18,9 @@ Vous décrivez une règle (« les mails de `@exemple.com` vont vers l'alias `vei
 ## Étapes
 
 1. **Alias de réception.** Dans le Hub, onglet Newsletter → Alias : créer un alias par famille de sources (partie locale + `@oozeenaru.resend.app`). Ce sont les seules destinations proposées dans le formulaire de règle.
-2. **Autoriser chaque adresse dans Gmail** (Paramètres → Transfert et POP/IMAP → Ajouter une adresse de transfert). Gmail envoie un lien de confirmation à l'alias : il arrive chez Resend, ouvrez-le depuis le tableau de bord. **Laisser « Désactiver le transfert » coché** : seuls les filtres du système doivent transférer.
+2. **Autoriser l'adresse de transfert dans Gmail** (Paramètres → Transfert et POP/IMAP → Ajouter une adresse de transfert). Gmail envoie un lien de confirmation : il arrive chez Resend, ouvrez-le depuis le tableau de bord. **Laisser « Désactiver le transfert » coché** : seuls les filtres du système doivent transférer.
+   - **Mode adresse unique (recommandé, depuis le 2026-12-22)** : `GMAIL_SHARED_FORWARD` posé dans le `.env` (ex. `newsletter@oozeenaru.resend.app`). On ne valide **que cette adresse**, une fois. Tous les filtres y transfèrent ; le moteur range chaque mail dans l'alias de sa règle d'après l'expéditeur (Gmail garde l'expéditeur d'origine). Créer un alias ne demande alors plus rien côté Gmail. Google n'offre pas d'API pour ajouter une adresse de transfert sur un compte personnel (réservé à Workspace avec délégation) : c'est pourquoi l'on contourne plutôt qu'on automatise.
+   - **Mode d'origine** (`GMAIL_SHARED_FORWARD` vide) : chaque adresse d'alias doit être validée une à une ; un alias non validé n'apparaît pas sélectionnable dans le formulaire.
 3. **Projet Apps Script** (script.google.com, compte Gmail concerné) : service Gmail API ajouté, manifeste affiché, puis coller `apps-script/appsscript.json` et `apps-script/Code.gs` de ce dépôt. Le manifeste ne demande que `gmail.settings.basic`.
 4. **Propriétés du script** : `HMAC_SECRET` (`openssl rand -hex 32`), `DEST_ALLOWED_DOMAINS` = `oozeenaru.resend.app`, `DENY_FROM` (domaines jamais transférés : banque, impôts, messagerie pro…), `DISABLED` = `false`.
 5. **Autoriser et déployer** : exécuter `authorize` (l'écran ne doit citer que les paramètres Gmail), puis Déployer → Application Web, « Exécuter en tant que : Moi », « Accès : Tout le monde ». Copier l'URL `/exec`.
@@ -31,6 +33,7 @@ Vous décrivez une règle (« les mails de `@exemple.com` vont vers l'alias `vei
 | `DEST_ALLOWED_DOMAINS` | `oozeenaru.resend.app` |
 | `DENY_FROM` | la même liste que dans le script |
 | `SECRET_ROTATED_AT` | date du jour (AAAA-MM-JJ) |
+| `GMAIL_SHARED_FORWARD` | adresse de transfert unique (validée dans Gmail) ; vide = un filtre par adresse d'alias |
 | `HUB_API_TOKEN` | déjà posé ; obligatoire (sans lui, les routes Gmail répondent 503) |
 
 7. **Déployer** newsletter-summary puis le Hub (`infrastructure/compose-deploy.sh`).

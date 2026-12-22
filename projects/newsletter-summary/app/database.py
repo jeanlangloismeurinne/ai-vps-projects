@@ -31,6 +31,10 @@ _MIGRATIONS = [
     "CREATE INDEX IF NOT EXISTS ix_prompt_versions_alias_id ON prompt_versions (alias_id)",
     # Pilotage Gmail : un seul triplet expéditeur+sujet+destination par règle (cf. gmail_rules.py).
     "CREATE UNIQUE INDEX IF NOT EXISTS ux_gmail_rules_triplet ON gmail_rules (from_addr, subject_contains, destination)",
+    # Adresse de transfert unique : adresse réellement visée par le filtre, règle qui a rangé le mail.
+    "ALTER TABLE gmail_rules ADD COLUMN IF NOT EXISTS forward_to VARCHAR(320) NOT NULL DEFAULT ''",
+    "UPDATE gmail_rules SET forward_to = destination WHERE forward_to = ''",
+    "ALTER TABLE emails ADD COLUMN IF NOT EXISTS gmail_rule_id VARCHAR(36)",
 ]
 
 

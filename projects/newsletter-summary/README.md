@@ -74,6 +74,13 @@ Un alias = une adresse de réception + sa politique, configurés dans le Hub (`/
   Réservation atomique (`UPDATE … RETURNING`), `processing` orphelins récupérés après 15 min, run borné à 10 min.
 - **Plafond** : `ALIAS_MAX_PER_DAY` (40) mails/jour sur les alias à liste blanche. Le gateway plafonne à **60 e-mails/jour pour tout
   ce client** : sans ce garde-fou un afflux affamerait le digest newsletter. Relever la policy gateway si besoin.
+- **Adresse de transfert unique** (`GMAIL_SHARED_FORWARD`, depuis le 2026-12-22) : tous les filtres Gmail transfèrent à
+  cette seule adresse (validée une fois dans Gmail) ; à la réception, le moteur range le mail dans l'alias de la règle qui
+  couvre l'expéditeur (`app/routing.py`) — adresse exacte > domaine le plus long > domaine parent > sans expéditeur, puis
+  règle à sujet, puis la plus ancienne. Rangé par une règle = expéditeur autorisé (`emails.gmail_rule_id`), même sur un alias
+  à liste blanche. Sans règle → alias de l'adresse (défaut). Mail adressé directement à un alias → rangement d'origine.
+  Expéditeur absent du webhook → rangé au rapatriement du corps. Changer l'alias d'une règle ne réécrit rien dans Gmail.
+  Les règles d'avant (filtre vers l'adresse de l'alias, `forward_to = destination`) continuent de marcher telles quelles.
 - Non inclus : repli « `+tag` → alias de base » ; `system` du LLM encore rédigé « newsletter, 600 mots, sans pub » (à rendre par alias
   quand le prompt divergera).
 
@@ -97,7 +104,7 @@ sujet, **sans réduire le contenu**. Code : `app/synthesis.py` ; interrupteur `S
 
 ## Vérification
 
-`checks/run_all.sh` (11 checks, base jetable `db_ns_scratch`, aucune requête réseau) → `BILAN checks : N/N verts`.
+`checks/run_all.sh` (12 checks, base jetable `db_ns_scratch`, aucune requête réseau) → `BILAN checks : N/N verts`.
 `python3 checks/mutations.py` (hôte) mute chaque garde et exige que **le bon check rougisse pour la bonne raison** → `BILAN mutations`.
 Le **test d'or** (`check_golden_newsletter.py`) exige que l'e-mail de la newsletter soit identique octet pour octet à celui de l'ancien
 code (fixtures gelées `checks/golden/`, capturées avant le chantier — ne jamais relancer `golden_capture_legacy.py`).
@@ -137,6 +144,7 @@ Puis configurer le webhook inbound Resend : mails vers `*@oozeenaru.resend.app`
 | `INBOUND_DOMAIN` | Domaine affiché dans le Hub (défaut `oozeenaru.resend.app`) ; le routage ignore le domaine |
 | `ALIAS_MAX_PER_DAY` | Plafond de mails/jour sur les alias à liste blanche (défaut 40) |
 | `ALIAS_MAX_ATTEMPTS` | Tentatives par mail en cadence `minute` (défaut 3) |
+| `GMAIL_SHARED_FORWARD` | Adresse de transfert unique des filtres Gmail (ex. `newsletter@oozeenaru.resend.app`) ; vide = un filtre par adresse d'alias, chacune à valider dans Gmail |
 | `SYNTHESIS_ENABLED` | 2ᵉ e-mail « Synthèse » après chaque envoi groupé d'au moins 2 résumés (défaut `true` ; `false` = digest seul) |
 
 ## Endpoints

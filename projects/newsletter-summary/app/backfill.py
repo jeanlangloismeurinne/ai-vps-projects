@@ -4,7 +4,7 @@ from __future__ import annotations
 import asyncio
 import logging
 
-from app import comms_client
+from app import aliases as al, comms_client, routing
 from app.database import AsyncSessionLocal
 from app.models import Email
 
@@ -45,10 +45,16 @@ async def backfill_body(row_id: int, email_id: str) -> dict:
         if not row.email_id:
             row.email_id = email_id
         # Backfill métadonnées si le webhook ne les avait pas livrées.
+        sender_was_missing = not row.from_addr
         if not row.from_addr and data.get("from"):
             row.from_addr = data.get("from") or ""
         if not row.subject and data.get("subject"):
             row.subject = data.get("subject") or ""
+        # Sans expéditeur, le webhook n'a pas pu chercher la règle Gmail : on range maintenant.
+        if sender_was_missing and row.from_addr and row.status == "new" and not row.gmail_rule_id:
+            alias, rule = await routing.resolve(db, await al.list_aliases(db), row.to_addr, row.from_addr, row.subject)
+            if rule is not None:
+                row.alias_id, row.gmail_rule_id = alias.id, rule.id
         await db.commit()
     logger.info(
         "Backfill corps OK — row=%d email_id=%s text_len=%d",

@@ -18,6 +18,11 @@ from app import aliases as al  # noqa: E402
 from app.database import AsyncSessionLocal, init_db  # noqa: E402
 from app.models import Email  # noqa: E402
 from app.prompts import seed_default  # noqa: E402
+from app.config import settings as _settings  # noqa: E402
+
+# Chaque check part du mode d'origine (un filtre par alias), quel que soit le `.env` de prod passé par
+# run.sh : seul check_shared_forward active l'adresse de transfert unique.
+_settings.GMAIL_SHARED_FORWARD = ""
 
 GOLDEN = Path(__file__).resolve().parent / "golden"
 ERROR_MARKER = "[[echec-resume]]"

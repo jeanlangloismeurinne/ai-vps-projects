@@ -11,7 +11,7 @@ from sqlalchemy.exc import IntegrityError
 from app.config import settings
 from app.database import init_db, get_db, AsyncSessionLocal
 from app.models import Email, KbDocument
-from app import resend, backfill
+from app import resend, backfill, routing
 from app import aliases as al
 from app.prompts import get_active_html_prompt, list_versions, create_version, activate_version, seed_default
 from app.kb import envelope_to_dict
@@ -117,9 +117,11 @@ async def webhook_resend(request: Request):
         # Routage : alias dont la partie locale correspond EXACTEMENT au destinataire, sinon l'alias
         # par défaut (la newsletter — le catch-all d'avant les alias). Un `From` vide n'est pas
         # refusé ici (pas encore rapatrié) : le moteur re-contrôle à l'instant du traitement.
-        alias = al.match_alias(await al.list_aliases(db), fields["to_addr"])
-        admitted, refusal = al.admit(alias, fields["from_addr"], sender_known=False)
-        email = Email(**fields, alias_id=alias.id if alias else None,
+        # Arrivé par l'adresse de transfert unique : rangé d'après la règle Gmail de l'expéditeur.
+        alias, rule = await routing.resolve(db, await al.list_aliases(db), fields["to_addr"],
+                                            fields["from_addr"], fields["subject"])
+        admitted, refusal = al.admit(alias, fields["from_addr"], sender_known=False, via_rule=rule is not None)
+        email = Email(**fields, alias_id=alias.id if alias else None, gmail_rule_id=rule.id if rule else None,
                       status="new" if admitted else "rejected",
                       last_error=None if admitted else refusal)
         db.add(email)

@@ -118,7 +118,7 @@ async def _admit(db, alias: Alias, claimed: list[Email]) -> list[Email]:
     budget = None if alias.open_senders else await _budget_left(db)
     kept: list[Email] = []
     for e in claimed:
-        ok, reason = al.admit(alias, e.from_addr)
+        ok, reason = al.admit(alias, e.from_addr, via_rule=bool(e.gmail_rule_id))
         if not ok:
             _reject(e, reason)
         elif budget is not None and budget <= 0:

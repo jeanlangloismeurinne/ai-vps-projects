@@ -34,6 +34,9 @@ class Email(Base):
     last_error: Mapped[str | None] = mapped_column(Text, nullable=True)
     # Instant de la réservation (status='processing') : sert à récupérer un run interrompu.
     claimed_at: Mapped[datetime | None] = mapped_column(DateTime, nullable=True)
+    # Règle Gmail qui a rangé le mail (arrivé par l'adresse de transfert unique) : vaut autorisation de
+    # l'expéditeur — l'utilisateur l'a choisi en créant la règle. NULL = rangé par l'adresse destinataire.
+    gmail_rule_id: Mapped[str | None] = mapped_column(String(36), nullable=True)
 
 
 class Alias(Base):
@@ -128,7 +131,11 @@ class GmailRule(Base):
     subject_contains: Mapped[str] = mapped_column(String(120), default="")
     exclude_words: Mapped[str] = mapped_column(String(120), default="")
     skip_inbox: Mapped[bool] = mapped_column(Boolean, default=False)
+    # Alias (adresse complète) où le moteur range les mails de cette règle.
     destination: Mapped[str] = mapped_column(String(320), default="")
+    # Adresse vers laquelle le filtre Gmail transfère réellement : l'adresse unique (GMAIL_SHARED_FORWARD)
+    # ou, en mode d'origine, la destination elle-même. Vide (ligne d'avant la colonne) = destination.
+    forward_to: Mapped[str] = mapped_column(String(320), default="", server_default="")
     gmail_filter_id: Mapped[str | None] = mapped_column(String(128), nullable=True)
     # Identifiant d'idempotence de la DERNIÈRE écriture demandée au script (renouvelé à chaque
     # changement de critères ; rejoué tel quel lors d'un « Réessayer »).
