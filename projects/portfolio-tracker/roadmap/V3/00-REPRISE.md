@@ -32,7 +32,7 @@ bas ; cache : documents en tête pour toute nouvelle lecture. **Lot 2 bis CONSTR
 M8 §5 « Lot 3 ») : chaîne réelle complète (demandes → collecte M2 → évaluation des sources → M3 → lecture, rang par le
 code), **0 trouvée** sur NVDA (5) et RVMD (8) — le dehors publie sur un périmètre plus large que la ligne (capex des
 hyperscalers ; Leerink 7,6 Md$ pour 1L+2L réunis) et la presse cite des courtiers nommés, pas un consensus.
-**Deux questions à l'utilisateur avant le lot 4** (repère de groupe ; consensus reconstitué). Réserve M7 : votre regard
+**Questions du lot 3 RENDUES le 2026-12-22** (M8 « Arbitrages … (après le lot 3) ») : introuvable → méthode d'approximation ; chiffre réuni → clé de répartition sourcée ; consensus reconstitué (≥ 3 courtiers, < 3 mois) ; coût du dehors détaillé (0,75 $ = tout le banc). **Lot 4 PROPOSÉ, attend la validation de l'utilisateur** (M8 § « Lot 4 — proposé »). Réserve M7 : votre regard
 sur l'écran du classeur (H12), puis archivage.
 
 **M6 « Carte des sources de profit » OUVERT le 2026-12-12** (`roadmap/V3/M6-carte-sources-profit.md` ; détail du
