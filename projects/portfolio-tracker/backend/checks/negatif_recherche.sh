@@ -296,7 +296,7 @@ mutations=(
 "$AP¦        \"mots_de_recherche_au_plus\": m2.sujet_mots_max(),¦¦[L13] la question porte"
 "$AP¦        if signaux:¦        if False:¦[L13] des unités qui ne se composent pas"
 "$AP¦            signaux.append(f\"« {nom} » : l'ingrédient est la grandeur visée elle-même\")¦            pass¦[L13] un ingrédient qui est la grandeur visée"
-"$AP¦        if pq:¦        if False:¦[L13] des mots de recherche que la collecte refuserait"
+"$AP¦        if pq and not trop_longue:¦        if False:¦[L13] des mots de recherche que la collecte refuserait"
 "$AP¦        if hid not in hyps:¦        if False:¦[L13] une hypothèse inventée"
 "$AP¦                sans_voie.append((tuple(c.ligne), c.variable, f\"aucune décomposition proposée : {motif}\"))¦                pass¦[L13] sans voie"
 "$AP¦        if appels and depense + derniere > plafond:¦        if False:¦[L13] plafond"
@@ -381,6 +381,10 @@ mutations=(
 "$CO¦    exige(len(pops) > 0 and set(pops) <= dims_connues,¦    exige(True,¦[L1] refusé : modelisation.populations vide"
 "$CO¦    exige(dict(mo[\"unites\"].get(dc.get(\"unite\"), {}).get(\"dimension\") or {}) == {\"an\": 1},¦    exige(True,¦[L1] refusé : duree_completee.unite"
 "$CO¦    exige(\"{flux}\" in str(dc.get(\"nom\", \"\")),¦    exige(True,¦[L1] refusé : duree_completee.nom sans {flux}"
+# [L18] lot 4b-3quater : phrase trop longue tolérée, à raccourcir ; sans lettre, refusée.
+"$AP¦        trop_longue = bool(pq) and len(mots.split()) > m2.sujet_mots_max()¦        trop_longue = False¦[L18] une phrase de 9 mots"
+"$AP¦        trop_longue = bool(pq) and len(mots.split()) > m2.sujet_mots_max()¦        trop_longue = bool(pq)¦[L18] une phrase sans lettre reste refusée"
+"$AP¦mots_a_raccourcir=pq if trop_longue else \"\"))¦mots_a_raccourcir=\"\"))¦[L18] une phrase de 9 mots"
 )
 source "$(dirname "$0")/_negatif.sh"
 run_mutations

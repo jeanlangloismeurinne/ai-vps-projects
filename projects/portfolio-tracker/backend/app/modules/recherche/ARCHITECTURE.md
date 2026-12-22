@@ -205,6 +205,10 @@ Arbitrages Q1-Q3 du 2026-12-22 (M8 § « Lot 4b-3bis »).
   pas (une seule par fiche, sinon signal). Perdue : la garde « clients × prix par appareil » (aucune erreur avérée
   attrapée ; l'ordre de grandeur se contrôle au lot 4b-4).
 
+- **Lot 4b-3quater (Q6 ; contrat 1.10.0)** : une phrase de recherche au-delà du plafond de mots de la collecte ne
+  fait plus tomber la décomposition ; l'ingrédient porte `mots_a_raccourcir` (le motif), la recherche (4b-4) la
+  raccourcit. Une phrase sans mot ou sans lettre reste refusée.
+
 ## Invariant → assert garant
 
 Contrôle : `checks/check_recherche.py` (hors ligne). Preuve qu'il rougit : `checks/negatif_recherche.sh`.
@@ -227,6 +231,7 @@ Contrôle : `checks/check_recherche.py` (hors ligne). Preuve qu'il rougit : `che
 | L15 | Lot 4b-3 : champs fixes remplis (périmètre, publieur, genre, correspondance), genre et correspondance dans leurs listes fermées, circularité (classée sur une hypothèse de la ligne, libellé d'une hypothèse, genre circulaire ; pénétration admise pour des ventes au pic), flux × prix annuel sans durée refusé par les unités, plafond de 5 rejoué par `verifier`, part chiffrée dans [0, 1], question (hypothèses de la ligne, genres admis, bornes), consigne générique sans exemple, concordance de deux passages | `[L15] …`, `[L1] refusé : ingredients_max…`, `[L1] refusé : approche.publieurs…` |
 | L16 | Lot 4b-3bis : unités symétriques (`clients/an`, `$/client`, `$/client/mois`) sans fusion des deux comptes ; la durée complétée par le code dans le seul cas strict (manque exactement an¹, un seul flux d'un compte de `populations`, aucune durée déjà là, place sous le plafond, proposition sans autre refus), insérée après le flux, nommée d'après lui ; exemption de mots réservée à une durée (pas de porte dérobée), rejouée par `verifier` ; un refus d'unités montre les unités proposées ; stabilité = gardée aux deux passages (`GARDEE_AUX_DEUX`) | `[L16] …`, `[L1] refusé : modelisation.populations…`, `[L1] refusé : duree_completee…` |
 | L17 | Lot 4b-3ter : un seul compte (`client` fondu dans `unite`, libellés gardés) — un patient en unités × un prix par client se compose, la durée complétée ; la durée ajoutée hors plafond (le plafond compte les grandeurs proposées), une seule par fiche, rejouée par `verifier` | `[L17] …` |
+| L18 | Lot 4b-3quater : une phrase de recherche trop longue ne refuse plus — la grandeur porte `mots_a_raccourcir` (nommé), raccourcie à la recherche (4b-4) ; sans lettre ou vide, toujours refusée | `[L18] …` |
 | L9 | Lot 2 : chemise (ordre, entiers, omis nommés, même début), une lecture par ligne, chaque chiffre vérifié (période, échelle, écrit, mot pour mot), fourchettes, refus nommés, échec compté, plafond | `[L9] …` |
 
 ## Limites (ce que la garde ne voit pas)

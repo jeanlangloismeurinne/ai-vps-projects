@@ -220,11 +220,14 @@ def modelisation_proposee(h: Mapping[str, Any], c: m7.Commande, nom_ligne: str, 
             signaux.append(f"« {nom} » : circulaire — publiée par {genre}, ce n'est pas un sous-jacent")
         mots = champs["au_dehors"]
         pq = motif_sujet(mots, m2.sujet_mots_max())
-        if pq:
+        # Lot 4b-3quater (arbitrage du 2026-12-22, Q6) : une phrase trop LONGUE ne fait plus tomber la décomposition —
+        # elle est portée, nommée, et raccourcie à la recherche (4b-4) ; une phrase sans mot ou sans lettre reste refusée.
+        trop_longue = bool(pq) and len(mots.split()) > m2.sujet_mots_max()
+        if pq and not trop_longue:
             signaux.append(f"« {nom} » : mots de recherche refusés par la collecte ({pq})")
         ings.append(C.Ingredient(nom=nom, unite=champs["unite"], sort=C.A_CHERCHER, perimetre=champs["perimetre"],
                                  publieur=champs["publieur"], genre_du_publieur=genre, au_dehors=mots,
-                                 correspond_a=corr))
+                                 correspond_a=corr, mots_a_raccourcir=pq if trop_longue else ""))
     cible = M.dimension_de_variable(c.variable, r)
     if cible is not None and not signaux:
         ings = list(M.completer_duree(ings, cible, r))   # lot 4b-3bis : le flux sans sa durée, complété par le code

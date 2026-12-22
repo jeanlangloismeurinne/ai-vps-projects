@@ -359,7 +359,7 @@ async def _approcher(k: CLASSEUR.Classeur, fiches: Any, ch: M8.Chemise, modele: 
         print(f"    motif : {m.motif}")
         for i in m.ingredients:
             print(f"    · {'(AJOUTÉE PAR LE CODE) ' if i.complete_par_le_code else ''}{i.nom} [= {i.correspond_a}] — {i.perimetre[:140]} — {i.publieur} ({i.genre_du_publieur}) — cherché par "
-                  f"« {i.au_dehors} »")
+                  f"« {i.au_dehors} »" + (f" (À RACCOURCIR : {i.mots_a_raccourcir})" if i.mots_a_raccourcir else ""))
         sig = M8.verifier(f, k)
         if sig:
             print(f"    SIGNAUX DU CODE : {' | '.join(sig)}")

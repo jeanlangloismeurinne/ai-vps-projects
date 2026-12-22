@@ -1319,7 +1319,7 @@ class Simule13:
             out = {"rechange": {"methode": "volumes_et_prix", "motif": "une méthode qui ne se change pas, essayée"},
                    "hypotheses": [{"id": q["hypotheses"][0]["id"], "voie": "modelisation", "motif": "tautologie",
                                    "ingredients": [i13(g, "(0-1)"), i13("autre part", "(0-1)",
-                                                                        mots="un deux trois quatre cinq six sept huit neuf")]}]}
+                                                                        mots="1 2 3")]}]}
         else:
             out = {"rechange": None, "hypotheses": []}
         return out, Depense(modeles_usd=self.cout)
@@ -1383,7 +1383,7 @@ chk(lambda: "grand : méthode de rechange proposée" in rf13 and "cout_des_vente
         "[L13] une méthode de rechange proposée est refusée, nommée (la méthode est fixée par le code) ; le reste est gardé")
 chk(lambda: "la grandeur visée elle-même" in rf13r and (CV, "part_du_chiffre_affaires") not in fa13,
         "[L13] un ingrédient qui est la grandeur visée est refusé")
-chk(lambda: "refusés par la collecte" in rf13r, "[L13] des mots de recherche que la collecte refuserait : refusé")
+chk(lambda: "refusés par la collecte" in rf13r, "[L13] des mots de recherche que la collecte refuserait (sans lettre) : refusé")
 sv13 = {(tuple(l), v): m for l, v, m in (ap13.sans_voie if ap13 else ())}
 su13a = {(tuple(x.ligne), x.variable): x for x in (ap13.suites if ap13 else ())}
 chk(lambda: REP not in aa and su13a[(REP, "prevision_de_la_direction")].sort == R.REPERE
@@ -1677,5 +1677,16 @@ for quoi, chg in (("modelisation.populations vide", lambda r: r["modelisation"].
     r_x = copy.deepcopy(REF)
     chg(r_x)
     chk(lambda: _refuse(r_x), f"[L1] refusé : {quoi}")
+
+# ── [L18] lot 4b-3quater : une phrase de recherche trop longue ne refuse plus, elle est à raccourcir ─────────────
+m18, s18 = prop15(CG, [i13("nouveaux patients par an", "unités/an", mots="un deux trois quatre cinq six sept huit neuf"),
+                       i13("part traitée", "(0-1)"), i13("durée", "an"), i13("prix annuel net", "$/unité/an")])
+chk(lambda: not s18 and m18.ingredients[0].mots_a_raccourcir == "9 mots proposés, la collecte en admet 8"
+        and not m18.ingredients[1].mots_a_raccourcir,
+        "[L18] une phrase de 9 mots : la décomposition est gardée, la grandeur porte « à raccourcir », nommé")
+_, s18b = prop15(CG, [i13("nouveaux patients par an", "unités/an", mots="2026 / 12"), i13("part traitée", "(0-1)"),
+                      i13("durée", "an"), i13("prix annuel net", "$/unité/an")])
+chk(lambda: any("mots de recherche refusés par la collecte (aucune lettre)" in x for x in s18b),
+        "[L18] une phrase sans lettre reste refusée (seule la longueur est tolérée)")
 
 sys.exit(B.summary())

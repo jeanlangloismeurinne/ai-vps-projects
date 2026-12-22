@@ -627,3 +627,18 @@ durée ajoutée par le code hors plafond (une seule par fiche). `check_recherche
 - **Question pour l'utilisateur (Q6)** : une phrase de recherche trop longue ne refuse plus la décomposition ; la
   grandeur garde sa phrase, signalée, et la recherche (4b-4) la reformule — comme les mots de la durée ajoutée. Sans
   ces refus, RVMD et NVDA auraient gardé presque toutes leurs décompositions aux deux passages.
+
+### Lot 4b-3quater CONSTRUIT et mesuré le 2026-12-22 (contrat 1.10.0 ; référentiel inchangé 1.9.0) — ACCEPTATION ATTEINTE
+
+**Arbitrage Q6 (utilisateur, 2026-12-22)** : une phrase trop longue ne refuse plus la décomposition ; à raccourcir en
+4b-4 ; « on avisera si ça réduit la qualité ». `check_recherche` [L18] 260/0, négatif 247/247, suite 8737 (seul rouge
+connu).
+- **Mesure réelle** (`mesures/2026-12-22-m8-lot4b3quater/`, ≈ 0,028 $) : **RVMD gardées aux deux passages 5/6**
+  (6 puis 5 gardées par passage, durée ajoutée par le code 6 fois), **NVDA 2/3** (3 puis 2). L'acceptation du lot
+  4b-3 (la majorité des moteurs stable, aucune décomposition circulaire ni sans durée gardée) est **atteinte**, au
+  critère « gardée aux deux passages » (Q1). Restent 2 refus d'unités justes : un prix écrit « $/an » sans « par
+  unité » (RVMD), un « $ × $ » (NVDA ACIE).
+- **À surveiller (qualité, 4b-4)** : libéré, le modèle allonge ses phrases — **30 phrases à raccourcir sur RVMD,
+  9 sur NVDA** (9 à 13 mots). La reformulation en 4b-4 est donc un passage systématique, pas une exception ; si les
+  recherches raccourcies trouvent moins bien, revenir sur Q6 (par exemple : le code garde les 8 premiers mots, ou la
+  proposition rend une phrase courte ET une longue).
