@@ -225,6 +225,9 @@ def modelisation_proposee(h: Mapping[str, Any], c: m7.Commande, nom_ligne: str, 
         ings.append(C.Ingredient(nom=nom, unite=champs["unite"], sort=C.A_CHERCHER, perimetre=champs["perimetre"],
                                  publieur=champs["publieur"], genre_du_publieur=genre, au_dehors=mots,
                                  correspond_a=corr))
+    cible = M.dimension_de_variable(c.variable, r)
+    if cible is not None and not signaux:
+        ings = list(M.completer_duree(ings, cible, r))   # lot 4b-3bis : le flux sans sa durée, complété par le code
     m = C.Modelisation(cible=f"{nom_ligne} · {libelle}", ingredients=tuple(ings),
                        motif=" ".join(str(h.get("motif") or "").split()))
     ev = M.evaluer(m, variable=c.variable, colonnes=c.colonnes, ref=r)

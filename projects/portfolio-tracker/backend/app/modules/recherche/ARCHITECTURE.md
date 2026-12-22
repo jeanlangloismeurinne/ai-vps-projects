@@ -186,6 +186,20 @@ ligne ; on note pour chacune qui la publie. Le modélisateur refuse ce qui tourn
 - **Mesure** : `tools/mesurer_recherche.sh approcher TICKER --sans-lecture [--deux] [--a-sec]` — toute hypothèse du
   périmètre tenue pour introuvable, sans lecture du dossier ; `--a-sec` imprime la question, 0 $.
 
+## Lot 4b-3bis : la durée complétée, les unités symétriques, la stabilité par « gardée aux deux » (contrat 1.8.0, référentiel 1.8.0 ; 2026-12-22)
+
+Arbitrages Q1-Q3 du 2026-12-22 (M8 § « Lot 4b-3bis »).
+- **Q3 — la durée par le code** (`modelisation.completer_duree`, appelée par `approche.modelisation_proposee` avant
+  l'évaluation) : les présents = les arrivées par an × la durée de présence. Cas strict seulement ; hors de lui, la
+  décomposition passe telle quelle et les unités la refusent (l'indice « il manque un facteur en … » demeure).
+  L'ingrédient ajouté porte `complete_par_le_code`, « à chercher », sans mots (formulés à la recherche, 4b-4) ;
+  l'exemption de mots ne vaut que pour une unité de durée, sinon signal (rejoué par `verifier`).
+- **Q2 — unités symétriques** : chaque compte (`unite`, `client`) a stock, flux et prix par chose, par an, par mois ;
+  les deux comptes restent distincts. **Mesure : insuffisant** — le modèle compte le patient en « unités/an » et
+  paie « par client » (7 refus sur 8 avec la trace) : voir M8.
+- **Q1 — stabilité** : `GARDEE_AUX_DEUX` (même forme ou autre forme) ; la forme reste un repère de lecture.
+- **Trace** : un refus d'unités liste les unités proposées (`[a × b × c]`) — la cause se lit au lieu de se déduire.
+
 ## Invariant → assert garant
 
 Contrôle : `checks/check_recherche.py` (hors ligne). Preuve qu'il rougit : `checks/negatif_recherche.sh`.
@@ -206,6 +220,7 @@ Contrôle : `checks/check_recherche.py` (hors ligne). Preuve qu'il rougit : `che
 | L13 | Lot 4b-1 (carte coupée) : lignes à approcher (introuvables qui ont une dimension ; sans dimension : suite « comparables »), unité visée de la liste fermée, une proposition par ligne chemise en tête, historique publié dans la question (le plus récent d'abord, détenteur unique), modélisation gardée introuvable à ingrédients « à chercher », refus nommés (unités, grandeur visée, mots refusés par la collecte, hypothèse inventée, méthode de rechange proposée), repère jamais reconstruit, sans voie, échec compté, plafond | `[L13] …` |
 | L14 | Lot 4b-2 : la carte de publiabilité — seules les grandeurs à décomposer partent chez le modèle ; historique, comparables, repère, hors recherche lus au référentiel ; absente = décomposer ; sans dimension = comparables nommé ; suites rendues avec la proposition ; consigne sans rechange ; dépense des clients au dehors ; carte invalide refusée | `[L14] …`, `[L1] refusé : publiabilite…` |
 | L15 | Lot 4b-3 : champs fixes remplis (périmètre, publieur, genre, correspondance), genre et correspondance dans leurs listes fermées, circularité (classée sur une hypothèse de la ligne, libellé d'une hypothèse, genre circulaire ; pénétration admise pour des ventes au pic), flux × prix annuel sans durée refusé par les unités, plafond de 5 rejoué par `verifier`, part chiffrée dans [0, 1], question (hypothèses de la ligne, genres admis, bornes), consigne générique sans exemple, concordance de deux passages | `[L15] …`, `[L1] refusé : ingredients_max…`, `[L1] refusé : approche.publieurs…` |
+| L16 | Lot 4b-3bis : unités symétriques (`clients/an`, `$/client`, `$/client/mois`) sans fusion des deux comptes ; la durée complétée par le code dans le seul cas strict (manque exactement an¹, un seul flux d'un compte de `populations`, aucune durée déjà là, place sous le plafond, proposition sans autre refus), insérée après le flux, nommée d'après lui ; exemption de mots réservée à une durée (pas de porte dérobée), rejouée par `verifier` ; un refus d'unités montre les unités proposées ; stabilité = gardée aux deux passages (`GARDEE_AUX_DEUX`) | `[L16] …`, `[L1] refusé : modelisation.populations…`, `[L1] refusé : duree_completee…` |
 | L9 | Lot 2 : chemise (ordre, entiers, omis nommés, même début), une lecture par ligne, chaque chiffre vérifié (période, échelle, écrit, mot pour mot), fourchettes, refus nommés, échec compté, plafond | `[L9] …` |
 
 ## Limites (ce que la garde ne voit pas)

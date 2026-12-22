@@ -581,3 +581,34 @@ case vide en grandeurs qu'un AUTRE publie ; le code tient le structurel.
     « clients ».
   - Q3 — durée : ajouter au référentiel une unité de prix « par traitement » (`$/unité`) mise en avant pour un flux
     annuel (flux × prix par traitement, sans durée) — générique, change la forme plutôt que d'exhorter.
+
+### Lot 4b-3bis CONSTRUIT et mesuré le 2026-12-22 (contrat 1.8.0, référentiel 1.8.0 ; aucune migration, rien de branché)
+
+**Arbitrages Q1-Q3 (utilisateur, 2026-12-22, après une analyse des causes sur les quatre essais du lot 4b-3)** :
+Q1 → (b) : la stabilité = « gardée aux deux passages », quelle que soit la forme (la forme par les unités se trompait
+dans les deux sens : Hyperscale « même forme » avec deux chaînes différentes, Hugging Face « autre forme » pour la
+même chaîne plus ou moins fine ; deux chemins justes se triangulent, M7 sait le faire ; la répétabilité viendra de la
+bibliothèque, 4b-6). Q2 → compléter la liste d'unités plutôt que fusionner ou exhorter. Q3 → pas de prix « par
+traitement » (rarement publié : il faudrait le reconstruire) ; le code ajoute la durée. Le modèle reste
+DeepSeek V4.1-Flash-1017 (1214 : même prix au catalogue ; banc éventuel entre deux lots, avant 4b-4).
+- **Construit** : unités `clients/an`, `$/client`, `$/client/mois` ; `completer_duree` (cas strict) ; exemption de mots
+  réservée à une durée ; trace des unités proposées dans un refus ; `GARDEE_AUX_DEUX` et le bilan « Stabilité » de
+  l'outil de mesure. `check_recherche` [L16] 255/0, négatif 242/242.
+- **Mesure réelle** (`mesures/2026-12-22-m8-lot4b3bis/`, ≈ 0,035 $) : NVDA gardée aux deux passages **1/3**, RVMD
+  **0/6**. La durée n'a été ajoutée **aucune fois**.
+- **Cause, lue grâce à la trace (et non plus déduite)** : sur RVMD, **7 refus d'unités sur 8 sont
+  « unités/an × parts × $/client/an »** — le patient compté en « unités », son prix « par client », alors que
+  « clients/an » existe désormais ; 1 refus est l'inverse (« clients/an × $/unité/mois × mois »). **L'hypothèse
+  « liste asymétrique » est réfutée** : la distinction unité/client est elle-même la source, le modèle ne la tient
+  pas d'un ingrédient à l'autre. Le résidu mêle donc un compte et une durée : le cas strict de la durée n'est jamais
+  atteint. Deuxième cause : **le plafond de 5** — 3 refus « 6 proposés » et 4 des 7 décompositions ci-dessus en ont
+  déjà 5 (un entonnoir de pharmacie : incidence × stade × mutation × traitée × part × durée × prix est long par
+  nature). Résiduel : 2 phrases de 9 mots (la limite de 8 est dans la question). ACIE : une durée ajoutée par le
+  modèle à tort ($/an × an), refusée à juste titre.
+- **Questions pour l'utilisateur (Q4, Q5)** — rejeu gratuit des refus tracés de RVMD (sans les 3 refus « 6 proposés », non tracés) : fusion seule → +1 et +2
+  gardées ; fusion + plafond 6 → +3 et +4, soit 5/6 et 4/6 gardées par passage (contre 2/6 et 0/6).
+  - Q4 — fusionner les comptes `unite` et `client` en un seul (« unités comptées » : une personne, un appareil, une
+    entreprise). Perd la garde « clients × prix par unité », qui n'a jamais attrapé une erreur avérée ; le contrôle
+    des ordres de grandeur au lot 4b-4 la remplace en partie.
+  - Q5 — la durée ajoutée par le code ne compte pas dans le plafond (le plafond borne ce que le modèle propose), ou
+    plafond porté à 6.

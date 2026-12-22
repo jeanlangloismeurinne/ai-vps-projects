@@ -51,6 +51,33 @@ def _ecart(obtenue: Mapping[str, int], cible: Mapping[str, int], r: Mapping[str,
     return " ; il manque un facteur en " + " ou ".join(noms(manque)) if noms(manque) else ""
 
 
+def completer_duree(ingredients: Sequence[C.Ingredient], cible: Mapping[str, int], r: Mapping[str, Any]
+                    ) -> tuple[C.Ingredient, ...]:
+    """Lot 4b-3bis — les présents = les arrivées par an × la durée de présence : une décomposition qui multiplie un
+    flux (un compte de `populations` par an) par un prix par période laisse exactement une durée manquante ; le code
+    l'ajoute, nommée d'après le flux, « à chercher » (ses mots se formulent à la recherche). Seulement dans ce cas
+    strict (toutes unités connues, manque exactement an¹, un seul flux, aucune durée déjà là, place sous le plafond) ;
+    sinon la décomposition est rendue telle quelle et les unités la refusent."""
+    mr = r["modelisation"]
+    dc = mr["duree_completee"]
+    us = [_unite(i.unite, r) for i in ingredients]
+    if any(u is None for u in us) or len(ingredients) >= int(mr["ingredients_max"]):
+        return tuple(ingredients)
+    dims = [u[0] for u in us]
+    if _somme([cible, {k: -e for k, e in _somme(dims).items()}]) != {"an": 1} or any(d == {"an": 1} for d in dims):
+        return tuple(ingredients)
+    pops = set(mr["populations"])
+    flux = [i for i, d in zip(ingredients, dims)
+            if d.get("an") == -1 and any(d.get(p) == 1 for p in pops) and set(d) <= pops | {"an"}]
+    if len(flux) != 1:
+        return tuple(ingredients)
+    f = flux[0]
+    duree = C.Ingredient(nom=dc["nom"].format(flux=f.nom), unite=dc["unite"], sort=C.A_CHERCHER,
+                         perimetre=f.perimetre, correspond_a="aucune", complete_par_le_code=True)
+    k = list(ingredients).index(f) + 1
+    return (*ingredients[:k], duree, *ingredients[k:])
+
+
 def dimension_de_variable(variable: str, r: Mapping[str, Any]) -> dict[str, int] | None:
     """La dimension d'une variable du classeur : celle de M7, sinon celle que M8 lui donne ; aucune → elle ne se
     modélise pas par un produit (une année, une croissance : elle s'estime)."""
@@ -101,6 +128,9 @@ def _evaluer(m: C.Modelisation, cible: dict[str, int], colonnes: Sequence[str], 
             signaux.append(f"{oi} : unité inconnue « {ing.unite} »")
             par_ingredient.append(None)
             continue
+        if ing.complete_par_le_code and u[0] != {"an": 1}:
+            # L'exemption de mots ne vaut que pour la durée que le code ajoute : jamais une porte dérobée.
+            signaux.append(f"{oi} : « complétée par le code » n'est permis qu'à une durée")
         dims.append(u[0])
         facteurs.append(u[1])
         recherches += list(ing.recherches)
@@ -115,7 +145,7 @@ def _evaluer(m: C.Modelisation, cible: dict[str, int], colonnes: Sequence[str], 
         if ing.sort == C.A_CHERCHER:
             # Proposé, pas encore cherché (lot 4b) : un manque ; ses mots de recherche sont exigés.
             manques.append(f"{oi} : à chercher")
-            if not ing.au_dehors.strip():
+            if not ing.au_dehors.strip() and not ing.complete_par_le_code:
                 signaux.append(f"{oi} : à chercher sans mots de recherche")
             if ing.valeurs or ing.pieces:
                 signaux.append(f"{oi} : « à chercher » porte déjà une valeur ou une pièce")
@@ -173,7 +203,8 @@ def _evaluer(m: C.Modelisation, cible: dict[str, int], colonnes: Sequence[str], 
         manques.append(f"{ou} : une unité inconnue empêche le calcul")
     elif _somme(dims) != cible:
         signaux.append(f"{ou} : les unités ne se composent pas — {_somme(dims) or 'sans dimension'} ≠ "
-                       f"{cible or 'sans dimension'}" + _ecart(_somme(dims), cible, r))
+                       f"{cible or 'sans dimension'}" + _ecart(_somme(dims), cible, r)
+                       + " [" + " × ".join(i.unite for i in m.ingredients) + "]")
         manques.append(f"{ou} : unités incompatibles, aucune valeur calculée")
     valeurs: list[C.Valeur] = []
     if not manques and all(x is not None for x in par_ingredient) and len(facteurs) == len(m.ingredients):

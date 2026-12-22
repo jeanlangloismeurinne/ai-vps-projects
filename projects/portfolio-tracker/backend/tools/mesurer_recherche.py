@@ -197,7 +197,7 @@ async def _passage(conn: Any, mode: str, emetteur: str, plafond: float, n_lignes
         if deux and not a_sec:
             print("\n# Second passage de la proposition (mêmes fiches)")
             a2 = await _approcher(k, fiches, ch, modele, plafond - modele.total)
-            _concordance(a1, a2)
+            _concordance(a1, a2, sum(len(x.modelisables) for x in M8.a_approcher(k, fiches)))
         return
     modele = _Plafonne(R.modele_reel(R.outils_reels(clef_moteur=""), clef_modele=os.environ["DEEPINFRA_API_KEY"]),
                        plafond)
@@ -228,7 +228,7 @@ async def _passage(conn: Any, mode: str, emetteur: str, plafond: float, n_lignes
         if deux:
             print("\n# Second passage de la proposition (mêmes fiches)")
             a2 = await _approcher(k, fiches, ch, modele, plafond - modele.total)
-            _concordance(a1, a2)
+            _concordance(a1, a2, sum(len(x.modelisables) for x in M8.a_approcher(k, fiches)))
         return
     pics = {tuple(f.ligne): f.valeurs[0].central for f in fiches
             if f.variable == "ventes_au_pic" and f.sort == M8.TROUVEE and f.valeurs}
@@ -358,7 +358,7 @@ async def _approcher(k: CLASSEUR.Classeur, fiches: Any, ch: M8.Chemise, modele: 
               + " × ".join(f"{i.nom} [{i.unite}]" for i in m.ingredients))
         print(f"    motif : {m.motif}")
         for i in m.ingredients:
-            print(f"    · {i.nom} [= {i.correspond_a}] — {i.perimetre[:140]} — {i.publieur} ({i.genre_du_publieur}) — cherché par "
+            print(f"    · {'(AJOUTÉE PAR LE CODE) ' if i.complete_par_le_code else ''}{i.nom} [= {i.correspond_a}] — {i.perimetre[:140]} — {i.publieur} ({i.genre_du_publieur}) — cherché par "
                   f"« {i.au_dehors} »")
         sig = M8.verifier(f, k)
         if sig:
@@ -377,7 +377,7 @@ async def _approcher(k: CLASSEUR.Classeur, fiches: Any, ch: M8.Chemise, modele: 
     return ap
 
 
-def _concordance(a1: Any, a2: Any) -> None:
+def _concordance(a1: Any, a2: Any, demandees: int) -> None:
     cs = M8.concordance(a1, a2)
     print(f"\n## Concordance des deux passages ({len(cs)} hypothèses)")
     for x in cs:
@@ -389,8 +389,11 @@ def _concordance(a1: Any, a2: Any) -> None:
     for x in cs:
         compte[x.issue] = compte.get(x.issue, 0) + 1
     gardees = sum(v for k, v in compte.items() if k != M8.SANS_VOIE_DEUX_FOIS)
+    aux_deux = sum(compte.get(k, 0) for k in M8.GARDEE_AUX_DEUX)
     print(f"\n## Bilan de la concordance : {compte} ; même forme {compte.get(M8.MEME_FORME, 0)}/{gardees} "
           f"hypothèses gardées au moins une fois")
+    # Lot 4b-3bis (Q1) : l'acceptation — gardée aux deux passages, quelle que soit la forme, sur les hypothèses demandées.
+    print(f"## Stabilité : gardée aux deux passages {aux_deux}/{demandees} hypothèses à décomposer")
 
 
 if __name__ == "__main__":

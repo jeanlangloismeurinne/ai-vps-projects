@@ -109,6 +109,14 @@ def valider(r: Mapping[str, Any]) -> None:
     for u, x in mo["unites"].items():
         exige(isinstance(x.get("dimension"), Mapping) and all(isinstance(e, int) for e in x["dimension"].values())
               and float(x.get("facteur", 0)) > 0, f"modelisation.unites : {u} — dimension entière et facteur > 0")
+    # Lot 4b-3bis : les comptes (stock, flux) et la durée que le code complète.
+    pops = mo.get("populations") or ()
+    dims_connues = {k for x in mo["unites"].values() for k in x["dimension"]}
+    exige(len(pops) > 0 and set(pops) <= dims_connues, "modelisation.populations vide ou hors des dimensions des unités")
+    dc = mo.get("duree_completee") or {}
+    exige(dict(mo["unites"].get(dc.get("unite"), {}).get("dimension") or {}) == {"an": 1},
+          "modelisation.duree_completee.unite : une unité de durée (dimension an¹) attendue")
+    exige("{flux}" in str(dc.get("nom", "")), "modelisation.duree_completee.nom : « {flux} » attendu")
     for v, dim in (mo.get("dimension_des_variables") or {}).items():
         exige(v in variables, f"modelisation.dimension_des_variables : variable inconnue du classeur : {v}")
         exige(variables[v].get("dimension") is None,
