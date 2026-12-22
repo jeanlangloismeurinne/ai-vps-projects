@@ -485,3 +485,31 @@ connu du classeur ne lui était pas transmis (seulement les fiches trouvées du 
 - **Ouverts** : contenu initial de la carte de publiabilité (à valider au lot 4b-2, depuis les mesures des lots 2-3) ;
   phrase d'origine de Leerink (relance du dehors RVMD, 0,10-0,30 $) ; seuils (plafond 5, concordance entre passages) ;
   source et liste fermée de la spécialité d'une société.
+
+### Arbitrages du 2026-12-22 (suite) — contenu de la carte, concurrents et clients, rangement
+
+- **Mesure gratuite (lots 2-3)** : les 15 parts de coûts « pas au dossier » de NVDA (8 parts à l'horizon, 7 parts de
+  l'année) ne partent déjà pas au dehors et coûtent ≈ 0,001 $ de lecture ; RVMD a trouvé 2 montants de coûts (la
+  prévision de l'année suivante se publie). Le défaut était la SUITE (tout introuvable partait chez le modèle). La
+  carte dit donc, par grandeur : dossier (toujours), concurrents et clients, dehors, et **à défaut** :
+  historique (étape 2) : part d'un coût, montant annuel, dépense de développement, taux d'impôt, dilution,
+  renouvellement, revenu par client, écoulement, chiffre d'affaires de la ligne, part de marché actuelle ;
+  comparables (étape 4) : part d'un coût à l'horizon, croissance de long terme, probabilités de succès et de
+  conclusion, année du pic, fin d'exclusivité, année de lancement, pénétration, part consacrée ;
+  décomposer (étape 3) : taille et croissance du marché, ventes au pic, population, valeur par unité, dépense des
+  clients, base installée, prix, volumes, nombre de clients ; repère jamais reconstruit : prévision de la direction,
+  consensus ; hors recherche : trésorerie, actions, flux, mois de survie, émissions. Dehors : liste existante +
+  **dépense des clients**. Acceptation 4b-2 : aucune grandeur historique / comparables / repère / hors recherche
+  envoyée au modèle.
+- **Concurrents et clients** = références retraitées par une méthode simple : taille par addition des acteurs, part
+  actuelle (ventes ÷ total des acteurs, non circulaire), prix d'un produit concurrent, comparables (coûts de
+  concurrents mûrs, montée d'un lancement analogue), dépense publiée des clients. Un chiffre n'entre dans une
+  addition qu'à même périmètre, sinon repère. **Acteurs de chaque ligne (lot 4b-4)** : relevés au dossier (section
+  « Concurrence »), noms vérifiés dans le texte par le code, identité par le registre, homonyme jamais tranché (#147).
+- **Rangement** : les chiffres d'un concurrent sont des faits du monde rangés UNE fois à son nom (#34) — fiche
+  émetteur + socle des comptes M4, « dossier léger » sans carte ni questions ni classeur — jamais dans le dossier de
+  la société étudiée (#87) ; le retraitement est un jugement rangé dans le classeur de la société étudiée, par
+  renvoi. Analyse 360 seulement si elle sert ailleurs (portefeuille, candidat), en partant du dossier léger. Coût :
+  US gratuit, Europe par les dépôts ESEF, sinon rapport annuel lu par M3, non coté = presse et repère. De nouveaux
+  comptes du concurrent signalent périmés les retraitements qui les citaient. À vérifier : M4 se remplit pour une
+  société non suivie sans lancer le dossier.
