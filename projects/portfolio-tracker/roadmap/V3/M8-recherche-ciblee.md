@@ -1,0 +1,150 @@
+---
+id: m8-recherche-ciblee
+status: OUVERT le 2026-12-22 — tri, mesure gratuite et acceptation écrits AVANT la construction ; questions §4 en attente de l'utilisateur
+created: 2026-12-22
+project: portfolio-tracker
+role: >
+  Le dossier d'ouverture du module M8 « Recherche ciblée » : ce que M8 rend, le tri de l'ancien code, ce que les
+  vrais classeurs commandent, puis l'acceptation, écrite AVANT la construction (charte, points 6 et 7). Part dans
+  `roadmap/archive/` le jour où M8 est accepté.
+---
+
+# M8 — Recherche ciblée
+
+*Ce que ferait un vrai fonds* : le modélisateur remet à l'analyste **la liste des cases vides du classeur, triée par
+poids** (M7, « la commande »). L'analyste part de la plus lourde. Pour chacune, il **cherche d'abord dans ce que le
+dossier contient déjà** (rapports, présentations, comptes rendus d'appels), puis **au dehors** (concurrents, clients,
+presse citant un cabinet d'études), jamais dans un service payant qu'on n'a pas. Il rend **trois chiffres** (bas,
+central, haut) avec **la pièce** de chacun, ou la **méthode** qui les a produits (fourchette publiée, dispersion
+observée, classe de référence, récit chiffré). Quand une donnée reste introuvable **après des recherches qu'il sait
+nommer**, il ne l'invente pas : il **propose une autre méthode** pour la ligne. Le modélisateur vérifie que les unités
+se composent et que l'arbre retombe sur le passé publié (calage) ; l'analyste responsable **valide**. Son année 1
+totale est confrontée au **consensus** des analystes : un écart se justifie.
+
+## 0. Ce que M8 rend
+
+Pour chaque émetteur, **un seul objet versionné** (contrat `recherche`, version 1) qui répond à la commande du
+classeur rangé, case par case :
+
+- **Une fiche par hypothèse commandée** (ligne × variable × colonnes, comme `Commande` de M7) :
+  - `trouvee` : bas / central / haut, **chacun avec sa pièce** (extrait vérifié mot pour mot par M3, détenteur
+    unique) ; le code dérive la fourchette quand la source n'en donne qu'une (méthode nommée) ;
+  - `estimee` : trois valeurs produites par une **méthode du catalogue** (classe de référence, dispersion observée,
+    récit chiffré), chaque ingrédient avec sa pièce ;
+  - `introuvable` : **les recherches faites, nommées** (dans le dossier, puis au dehors) et, si la ligne le permet,
+    **une méthode de rechange proposée** (geste « changer de méthode » de M7, motivé par ce qui manque) ;
+  - `deja_au_dossier` : la pièce existait avant la recherche → **défaut de rangement renvoyé à M3**, jamais un
+    changement de méthode (ligne d'acceptation écrite au M7 §4, reprise en I7).
+- **Le chiffre se lit, le code calcule** : le modèle nomme la grandeur observable et cite ; le code vérifie les
+  dimensions (`approximation.py` de M7), les bornes (`controles.py` repris par M7), bas ≤ central ≤ haut, le calage
+  de l'arbre sur les colonnes publiées, la somme des sœurs = parent publié.
+- **Le repère extérieur** : l'année 1 totale qui résulte des hypothèses, face au consensus (et à la prévision de la
+  direction) ; un écart hors fourchette est un signal nommé à justifier, jamais corrigé par le code.
+- **La dépense**, comptée par pas et plafonnée par société (chef de dossier, pause tous les 1 $).
+
+M8 **ne valorise pas** (M10), **ne juge pas** (M9) ; il ne remplit le classeur que par les **gestes typés** de M7
+(« saisir une hypothèse bas/central/haut », « changer de méthode »), avec aperçu, que vous confirmez — le modèle
+n'écrit jamais (`ARCHITECTURE-CIBLE.md` § « Cible transverse »).
+
+**Repris de M7** : le lot **7b** (le consensus d'un article de presse citant LSEG / FactSet, pour RVMD et SpaceX) — la
+lecture d'un chiffre dans un article est exactement le geste de M8 ; les cases **Hyperscale / ACIE FY2026** (lot D de
+M4, transféré le 2026-12-20).
+
+## 1. Le tri (charte, point 7)
+
+Inventaire du 2026-12-22 (code relu en lecture seule). L'ancien flux (`app/agents/v2/`, ≈ 16 300 lignes) répondait à
+des **questions de méthodologie** (« le capital employé rapporte-t-il plus que son coût ? »), pas à des **cases d'un
+classeur** ; il en reste des mécanismes éprouvés.
+
+| Ce que l'ancien système contient | Où | Décision |
+|---|---|---|
+| « Tout chiffre renvoie à une pièce » : chaque nombre retrouvé dans une pièce citée ou un calcul montré et refait | `agents/v2/recoupement.py` | **Repris derrière le contrat** (pur, testé, fixture copiée du réel) : appliqué à chaque fiche. |
+| Plan de collecte persisté avant la collecte (« mauvais plan ou mauvaise collecte ? » sinon indécidable) ; collecte aveugle à la question | `traducteur.py`, `collecteur.py`, `collecte_executor.py`, `collecte_persist.py` | **Repris en idée** : la recherche d'une case est d'abord **nommée et rangée** (où chercher, quelle grandeur), puis exécutée par M2 ; c'est ce qui rend « introuvable » démontrable. Le code est laissé. |
+| Assemblage du corpus remis au modèle (une chemise par point, la pièce en vigueur, plafond qui ne coupe jamais une pièce en vigueur) | `dossier.py` | **Repris en idée** pour la chemise d'une case ; laissé. |
+| Manager aux 4 contrôles déterministes (complétude, fondation, honnêteté, non-substitution) ; renvoi → mandat | `manager.py`, `manager_persist.py`, `bouclage.py` | **Repris en idée** (le contrôle « non-substitution » = une valeur ne remplace pas une autre grandeur) ; le bouclage est remplacé par le chef de dossier. Laissé. |
+| Boucle d'outils, télémétrie de coût exacte (un abandon est facturé comme un succès) | `runner.py` | **Repris tel quel** s'il est déjà la boucle commune des lectures V3 (à vérifier au lot 1). |
+| Recherche ciblée « il manque X » (M6 lot 5b-2) : M2 range la demande, la tâche de fond la lance | `modules/carte`, `modules/recueil` | **Réutilisé** : même chemin pour une case (pas de chemin parallèle). |
+| Agrégateur du consensus (M7 lot 7a) | `modules/recueil/agregateur.py` | **Réutilisé** ; 7b ajoute la famille « presse » au web. |
+| Boucle de décision V2 (bull/bear, comité, sortie, suivi), note flash, classement | `debate.py`, `decision.py`, `comite.py`… | **Hors M8** : triés à l'ouverture de M9 et M11. |
+
+## 2. Ce que les vrais classeurs commandent (mesuré le 2026-12-22, gratuit, lecture seule)
+
+Classeurs rangés les plus récents : NVDA 2480, RVMD 2595, SpaceX 2596.
+
+| | NVDA | RVMD | SpaceX |
+|---|---|---|---|
+| Hypothèses commandées | **69** (255 cases vides) | **49** (102 cases) | 9 (« pas de base ») |
+| Dont « à chiffrer par deux méthodes » | 14 | 8 | 0 |
+| Sans poids (ligne qui ne vend pas encore) | 6 | **27** | 9 |
+| Touchées par un débat de la carte | 10 | 5 | 2 |
+| En tête | prévision de la direction ; Hyperscale (51,9 %) puis ACIE (41,0 %) : chiffre d'affaires, croissance de long terme, marché, part | consensus (7b) ; prévision ; daraxonrasib × PDAC 2L+ (100 %) ; R&D (74,5 %), frais commerciaux (14,7 %) | croissance de long terme seulement |
+
+Constats :
+- **Le volume** : ≈ 70 hypothèses pour une grande société, ≈ 50 pour une biotech à une molécule vendue. À ≈ 0,01-0,02 $
+  la lecture (ordre des lectures de M6), un passage complet coûte quelques dizaines de cents — mais la recherche au
+  dehors en multiplie le nombre. D'où la question 1.
+- **RVMD : 27 hypothèses sans poids** (les cinq programmes en Phase 3 : lancement, probabilité de succès, ventes au
+  pic, pic, fin d'exclusivité). Elles passent aujourd'hui **après les coûts**, alors que la valeur d'une biotech est
+  dans son portefeuille de molécules (constat ouvert de M7). D'où la question 3.
+- **SpaceX** n'a pas de base (comptes en texte à ressaisir, M4) : troisième cas, hors acceptation, comme en M6 et M7.
+
+## 3. L'acceptation (charte, point 6) — écrite avant la construction
+
+Passée sur **NVDA et RVMD**, sans kit de spécialité (RVMD : avec le kit biotech s'il existe à ce moment) ; SpaceX en
+troisième cas.
+
+| # | Ligne d'acceptation | Comment on le constate |
+|---|---|---|
+| I1 | Un seul objet versionné, lu par une seule fonction ; tables au préfixe `recherche_` ; M8 ne lit de M7, M3, M2 que leurs contrats de sortie | `check_charte_modules` vert ; il rougit sur un accès interdit |
+| I2 | Une société fictive (une case trouvée au dossier, une trouvée au dehors, une estimée, une introuvable, une déjà au dossier mal rangée, une incohérente en unités) traverse M8 **sans dépense** (lectures simulées) | `check_recherche` ; négatif |
+| I3 | **Toute valeur a sa pièce** (extrait vérifié mot pour mot) ou sa méthode et ses ingrédients ; aucun chiffre sans origine | contrôle (`recoupement` repris) ; réel |
+| I4 | **Le code vérifie, le modèle lit** : unités qui se composent, bornes, bas ≤ central ≤ haut, calage sur le publié, sœurs = parent ; une erreur injectée (feuille × 10) fait rougir le calage | contrôle ; erreur injectée |
+| I5 | **Introuvable = recherches nommées** (dans le dossier, puis au dehors, avec leurs requêtes et ce qu'elles ont rendu) ; jamais une case laissée vide sans dire où l'on a cherché | contrôle ; réel |
+| I6 | **Dans le dossier d'abord** : aucune recherche au dehors pour une case tant que la lecture du dossier n'a pas été faite pour elle | contrôle de l'ordre ; dépense par pas |
+| I7 | **Le tri avant le changement de méthode** (écrit en M7 §4) : sur NVDA et RVMD, chaque case introuvable est vérifiée « pièce déjà au dossier ? » ; présente → défaut de rangement renvoyé à M3 ; le nombre de survivants qui justifient « changer de méthode » est **publié** avec l'acceptation (zéro survivant : le geste reste, la mesure dit qu'il ne compense rien) | mesure réelle publiée |
+| I8 | Le modèle n'écrit jamais : chaque valeur entre au classeur par un geste typé de M7 avec aperçu, confirmé ; vos refus et corrections sont journalisés (mesure de l'autonomie) | contrôle ; écran |
+| I9 | **Repère extérieur** : l'année 1 issue des hypothèses face au consensus et à la prévision de la direction ; hors fourchette → signal nommé | contrôle ; NVDA réel (406,9 / 423,6 / 433,3 Md$) |
+| I10 | **7b** : RVMD a un consensus relevé d'un article de presse citant LSEG / FactSet (pièce, date, nombre d'analystes s'il est dit), ou « introuvable » nommé | réel |
+| I11 | Stabilité : deux passages sur les mêmes pièces donnent les mêmes valeurs centrales sur les cases trouvées (température 0) ; les écarts sont mesurés avant d'être exigés | mesure sur NVDA |
+| I12 | Dépense déclarée au chef de dossier, plafonnée par société ; rien de payant en pause | contrôle du chef |
+| I13 | L'écran montre la commande et, par case, le sort, les trois valeurs, les pièces et les recherches faites | écran sur NVDA et RVMD |
+
+## 4. Questions pour l'utilisateur
+
+1. **Jusqu'où remplir à chaque passage.** *Un vrai fonds* ne chiffre pas tout avec le même soin : l'analyste passe ses
+   heures sur les deux ou trois lignes qui font la valeur et met des repères simples sur le reste.
+   - (a) *recommandé* — **par poids, jusqu'à couvrir 90 % du chiffre d'affaires** (et toujours les cases touchées par
+     un débat), plafond **1 $ par société et par passage** ; le reste reçoit une valeur de départ simple (la
+     tendance passée publiée), marquée comme telle. NVDA : Hyperscale et ACIE seuls font 93 %.
+   - (b) toute la commande à chaque passage (≈ 70 hypothèses pour NVDA ; plus cher, beaucoup de soin sur des
+     lignes de 1 %).
+2. **Qui valide une valeur trouvée.**
+   - (a) *recommandé* — comme la carte : M8 propose, **vous validez ligne par ligne** (toutes les hypothèses d'une
+     ligne d'un coup, refus et corrections journalisés) ; l'autonomie viendra quand le taux de refus sera mesuré.
+   - (b) entrée automatique au classeur quand la pièce est vérifiée et que le code ne signale rien ; vous relisez
+     après coup.
+3. **L'ordre des molécules en développement** (RVMD : 27 hypothèses sans poids, rangées après les coûts).
+   - (a) *recommandé* — **une première passe légère sur les ventes au pic** de toutes les lignes en développement
+     (le chiffre que la société, les concurrents ou la presse citent le plus souvent), qui leur donne un poids
+     provisoire ; puis la commande est retriée et la passe détaillée suit l'ordre.
+   - (b) les placer juste après la première ligne vendue, dans l'ordre de leur phase.
+4. **Les sources admises pour un chiffre de marché.** *Un vrai fonds* préfère ce que la société affirme sous sa
+   responsabilité, puis ce que d'autres publient sous la leur, puis les cabinets d'études cités, et n'achète pas les
+   études s'il n'en a pas l'abonnement.
+   - (a) *recommandé* — dans l'ordre : **la société** (dépôts, présentations, appels) ; **concurrents et clients
+     publiés** (dépenses d'investissement des hyperscalers pour NVDA) ; **presse ou dépôt citant un cabinet** (le
+     chiffre du cabinet repris avec sa source et sa date) ; à défaut **estimation par la méthode**, marquée. Jamais
+     une étude payante.
+   - (b) les mêmes, mais le chiffre d'un cabinet seulement en recoupement, jamais comme valeur centrale.
+
+## 5. Construction, lot par lot (proposé, à ajuster après les réponses)
+
+1. **Lot 1 — contrat et cœur purs (gratuit)** : l'objet `recherche`, les quatre sorts, les vérifications du code
+   (I3, I4), le repère extérieur (I9), la société fictive (I2) ; mesure gratuite : pour les dix cases les plus
+   lourdes de NVDA et RVMD, ce que M3 contient déjà (recherche par mots, sans modèle).
+2. **Lot 2 — la lecture du dossier** (payant, plafonné) : chemise d'une case, lecture, citations vérifiées ;
+   « déjà au dossier » détecté (I6, I7).
+3. **Lot 3 — la recherche au dehors** par le chemin de M2 (« il manque X ») ; la famille presse et **7b**.
+4. **Lot 4 — la méthode de rechange** : proposition motivée par l'introuvable, via le geste de M7.
+5. **Lot 5 — l'écran et vos gestes** (valider, corriger, refuser), aperçu, journal.
+6. **Lot 6 — passage réel** NVDA et RVMD, mesures I7, I10, I11 publiées ; tri soldé.

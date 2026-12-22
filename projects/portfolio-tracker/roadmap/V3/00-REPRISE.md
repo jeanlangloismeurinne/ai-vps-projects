@@ -2,7 +2,7 @@
 id: reprise-cartes-provenance
 status: prompt-de-reprise
 created: 2026-08-19
-updated: 2026-12-21 (M7 lot 7a, consensus des analystes) — historique des mises à jour : `git log` de ce fichier
+updated: 2026-12-22 (M8 ouvert, M7 clos sous réserve H12) — historique des mises à jour : `git log` de ce fichier
 project: portfolio-tracker
 role: >
   Prompt de reprise du chantier V3. Ne porte que l'ÉTAT, le PROCHAIN PAS et les pointeurs. Récit →
@@ -17,6 +17,12 @@ role: >
 > développement vaut pour toutes les entreprises : on corrige la cause, jamais l'exemple**).
 
 ## ➜ Prochain pas
+
+**2026-12-22 — M7 CLOS sous réserve de H12, M8 « Recherche ciblée » OUVERT** (`roadmap/V3/M8-recherche-ciblee.md`) :
+tri de `agents/v2` fait, commande mesurée en production (NVDA 2480 : 69 hypothèses, 255 cases ; RVMD 2595 : 49 dont
+27 sans poids ; SpaceX 2596 : 9, pas de base), acceptation I1-I13 écrite avant la construction ; 7b et Hyperscale/ACIE
+FY2026 repris dans M8. **À VOTRE MAIN : les 4 questions de M8 §4** (jusqu'où remplir, qui valide, ordre des molécules,
+sources de marché) ; puis lot 1 (gratuit). Réserve M7 : votre regard sur l'écran du classeur (H12), puis archivage.
 
 **M6 « Carte des sources de profit » OUVERT le 2026-12-12** (`roadmap/V3/M6-carte-sources-profit.md` ; détail du
 construit : `app/modules/carte/ARCHITECTURE.md` ; récit des lots 1 à 4 : archive, « 2026-12-12 — M6 lots 1 à 4 »).

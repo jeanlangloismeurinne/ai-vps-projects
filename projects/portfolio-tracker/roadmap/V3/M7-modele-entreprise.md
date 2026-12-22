@@ -1,6 +1,6 @@
 ---
 id: m7-modele-entreprise
-status: OUVERT le 2026-12-19 — lot 1 construit le même jour ; tri, mesure gratuite et acceptation écrits AVANT la construction ; questions §4 tranchées le même jour (1, 3, 4 validées ; 2 corrigée : méthode ligne à ligne, changée par M8 faute de données, trois valeurs)
+status: CLOS le 2026-12-22 sous réserve de H12 (votre regard sur l'écran NVDA/RVMD, non bloquant) ; 7b transféré à M8 (`M8-recherche-ciblee.md`) ; archivé après H12. OUVERT le 2026-12-19 — lot 1 construit le même jour ; tri, mesure gratuite et acceptation écrits AVANT la construction ; questions §4 tranchées le même jour (1, 3, 4 validées ; 2 corrigée : méthode ligne à ligne, changée par M8 faute de données, trois valeurs)
 created: 2026-12-19
 project: portfolio-tracker
 role: >
@@ -480,5 +480,7 @@ Détail : `app/modules/recueil/ARCHITECTURE.md` (agrégateur) et `app/modules/cl
   Défaut trouvé : les classeurs RVMD et SpaceX établis avant la réponse disaient « pas encore collecté » pour toujours
   (un manque n'entrait pas dans la clé) → la raison du manque entre dans la clé (`manque:hors_offre`), [K6] et sa
   mutation ; suite 8462.
-- Reste : **7b** (la presse, pour RVMD et SpaceX) — le web doit savoir le genre, et le chiffre d'un article se relève
+- **2026-12-22 : 7b TRANSFÉRÉ à M8** (décision de l'utilisateur : relever un chiffre dans un article est le geste de M8 ;
+  ligne d'acceptation I10 de `M8-recherche-ciblee.md`). M7 clos sous réserve de H12.
+- (Rappel) **7b** (la presse, pour RVMD et SpaceX) — le web doit savoir le genre, et le chiffre d'un article se relève
   par une lecture (M8) ; d'ici là, RVMD et SpaceX n'ont pas de consensus.
