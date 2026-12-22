@@ -94,6 +94,15 @@ def _evaluer(m: C.Modelisation, cible: dict[str, int], colonnes: Sequence[str], 
             signaux.append(f"{oi} : « modélisée » et sa modélisation vont ensemble")
             par_ingredient.append(None)
             continue
+        if ing.sort == C.A_CHERCHER:
+            # Proposé, pas encore cherché (lot 4b) : un manque ; ses mots de recherche sont exigés.
+            manques.append(f"{oi} : à chercher")
+            if not ing.au_dehors.strip():
+                signaux.append(f"{oi} : à chercher sans mots de recherche")
+            if ing.valeurs or ing.pieces:
+                signaux.append(f"{oi} : « à chercher » porte déjà une valeur ou une pièce")
+            par_ingredient.append(None)
+            continue
         if ing.sort == C.INTROUVABLE:
             manques.append(f"{oi} : introuvable — " + (
                 "à modéliser" if profondeur < pmax else "profondeur maximale atteinte : estimation sur une classe de "

@@ -110,8 +110,29 @@ unités, profondeur, rôles de la clé, seuils sont au référentiel.
 - **La méthode de rechange** (`rechange`) : motivée par un introuvable de la ligne, rejouée par `m7.retenir` (le geste
   « changer de méthode » de M7, détenteur unique), refusée si tous ses moteurs sont déjà introuvables ; rend les
   hypothèses nouvelles qu'elle commande.
-- **À venir (lot 4b)** : la proposition par le modèle (méthode, ingrédients, mots de recherche, clé, chiffre réuni
-  déclaré par la lecture), la recherche des ingrédients par les lots 2-3, le passage réel NVDA / RVMD.
+
+## Lot 4b-1 : la proposition par le modèle (`approche.py`, contrat 1.5.0, référentiel 1.5.0 ; 2026-12-22)
+
+*Ce que ferait un vrai fonds* : devant une case vide au bout de la recherche, l'analyste se demande comment quelqu'un
+d'autre l'aurait chiffrée — une autre méthode dont les moteurs se publient, ou un produit de grandeurs publiées. Il
+propose ; le modélisateur vérifie ; les chiffres viennent ensuite.
+
+- **Les lignes à approcher** (`a_approcher`, gratuit) : les hypothèses commandées restées introuvables (sans
+  modélisation portée), par ligne, dans l'ordre de la commande ; avec une dimension → modélisables ; sans (une année,
+  une croissance) → à estimer sur une classe de référence (lot 4b-3). Une autre méthode est possible si le geste de
+  M7 l'admet (`m7.catalogue_des_methodes`, détenteur unique) **et** qu'un moteur de la méthode en vigueur manque.
+- **Une proposition par ligne** (`approcher`) : même début de message que la lecture du dossier (la chemise, servie
+  depuis le cache), puis la ligne (méthode, connu, introuvables et ce qui a été cherché, catalogue de rechange,
+  unités de la liste fermée, plafond de mots de la collecte) ; consigne et modèle au référentiel (`approche`) ;
+  plafond de dépense comme la lecture. Aucun chiffre n'est demandé.
+- **Le code vérifie** : une rechange par `modelisation.rechange` (rejeu de M7) ; une modélisation par
+  `modelisation.evaluer` — ingrédients au sort `a_chercher` (nom, unité, définition, mots), unités composées jusqu'à
+  l'unité visée ; un ingrédient qui est la grandeur visée, des mots que la collecte refuserait : refusés, nommés.
+  Gardée, la fiche reste **introuvable** et porte sa modélisation (motif : « à chercher ») ; « aucune » avec motif →
+  sans voie.
+- **À venir** : lot 4b-2 — la recherche des ingrédients par les lots 2-3 (puis modélisation d'un ingrédient
+  introuvable, profondeur 2) ; lot 4b-3 — classe de référence (cas comparables cherchés), chiffre réuni déclaré par
+  la lecture et sa clé ; passage réel NVDA / RVMD.
 
 ## Invariant → assert garant
 
@@ -130,6 +151,7 @@ Contrôle : `checks/check_recherche.py` (hors ligne). Preuve qu'il rougit : `che
 | L10 | Lot 2 bis : pente des coûts (année 1 → long terme, années publiées gardées, pièces), calendrier propre (débat, cassure) en exception, écart d'un chiffre seul (consensus, rang asymétrique), débrayable | `[L10] …` |
 | L11 | Lot 3 : I6 (seules les « pas au dossier », grandeurs publiables), mots proposés puis ceux du code (interrupteur), demandes acceptées par M2, chemise (ordre, non admis, déjà au dossier I7, non lu), documents en tête, rang par le code (société, tiers publié, cabinet nommé dans la phrase), I5 (dossier puis dehors nommés, rien rapporté sans lecture), fusion du passage | `[L11] …` |
 | L12 | Lot 4a : modélisation (unités composées, facteurs, profondeur bornée, manques, classe de référence à la profondeur maximale, variable sans dimension, rejouée par `verifier`), classe de référence, clé de répartition (somme, raffinement complet et d'une source, repère), consensus reconstitué, rechange par M7 | `[L12] …` |
+| L13 | Lot 4b-1 : lignes à approcher (introuvables seules, sans dimension à estimer, rechange motivée par un moteur et admise par M7), unité visée de la liste fermée, une proposition par ligne chemise en tête, modélisation gardée introuvable à ingrédients « à chercher », refus nommés (unités, grandeur visée, mots refusés par la collecte, hypothèse inventée, rechange d'une méthode fixe), rechange rejouée par M7, sans voie, échec compté, plafond | `[L13] …` |
 | L9 | Lot 2 : chemise (ordre, entiers, omis nommés, même début), une lecture par ligne, chaque chiffre vérifié (période, échelle, écrit, mot pour mot), fourchettes, refus nommés, échec compté, plafond | `[L9] …` |
 
 ## Limites (ce que la garde ne voit pas)

@@ -2,7 +2,7 @@
 id: reprise-cartes-provenance
 status: prompt-de-reprise
 created: 2026-08-19
-updated: 2026-12-22 (M8 lots 1, 2, 2 bis et 3 construits, M7 clos sous réserve H12) — historique des mises à jour : `git log` de ce fichier
+updated: 2026-12-22 (M8 lots 1 à 4a et 4b-1 construits, M7 clos sous réserve H12) — historique des mises à jour : `git log` de ce fichier
 project: portfolio-tracker
 role: >
   Prompt de reprise du chantier V3. Ne porte que l'ÉTAT, le PROCHAIN PAS et les pointeurs. Récit →
@@ -32,7 +32,7 @@ bas ; cache : documents en tête pour toute nouvelle lecture. **Lot 2 bis CONSTR
 M8 §5 « Lot 3 ») : chaîne réelle complète (demandes → collecte M2 → évaluation des sources → M3 → lecture, rang par le
 code), **0 trouvée** sur NVDA (5) et RVMD (8) — le dehors publie sur un périmètre plus large que la ligne (capex des
 hyperscalers ; Leerink 7,6 Md$ pour 1L+2L réunis) et la presse cite des courtiers nommés, pas un consensus.
-**Questions du lot 3 RENDUES le 2026-12-22** (M8 « Arbitrages … (après le lot 3) ») : introuvable → méthode d'approximation ; chiffre réuni → clé de répartition sourcée ; consensus reconstitué (≥ 3 courtiers, < 3 mois) ; coût du dehors détaillé (0,75 $ = tout le banc). **Lot 4 VALIDÉ** (profondeur 2 puis classe de référence ; générique) — **lot 4a CONSTRUIT** (pur : `modelisation.py`, contrat/référentiel 1.4.0, `check_recherche` [L12] ; M8 § « Lot 4a »). **Prochain pas : lot 4b** — la proposition par le modèle (méthode de rechange, ingrédients et leurs mots de recherche, clé, chiffre réuni déclaré par la lecture), la recherche des ingrédients par les lots 2-3, puis passage réel NVDA / RVMD ; à trancher en route : un chiffre réuni sur une ligne vendue et une ligne en développement (RVMD PDAC 1L / 2L). Réserve M7 : votre regard
+**Questions du lot 3 RENDUES le 2026-12-22** (M8 « Arbitrages … (après le lot 3) ») : introuvable → méthode d'approximation ; chiffre réuni → clé de répartition sourcée ; consensus reconstitué (≥ 3 courtiers, < 3 mois) ; coût du dehors détaillé (0,75 $ = tout le banc). **Lot 4 VALIDÉ** (profondeur 2 puis classe de référence ; générique) — **lot 4a CONSTRUIT** (pur : `modelisation.py`, contrat/référentiel 1.4.0, `check_recherche` [L12] ; M8 § « Lot 4a »). **Lot 4b-1 « la proposition » CONSTRUIT et mesuré** (contrat/référentiel 1.5.0, `approche.py`, [L13] ; M8 § « Lot 4b-1 ») : avec renvoi une fois, NVDA 5 modélisations gardées, RVMD 10, ≈ 0,025 $ par société ; trois constats de cause (parts en quotient, flux × prix annuel sans durée, rechanges fausses pour un fonds). **En attente de l'utilisateur** : le périmètre des méthodes de rechange (constat 3) et le chiffre réuni sur une ligne vendue et une ligne en développement (RVMD PDAC 1L / 2L). **Ensuite : lot 4b-2** — la recherche des ingrédients par les lots 2-3, puis la modélisation d'un ingrédient introuvable (profondeur 2) ; lot 4b-3 — classe de référence, chiffre réuni et sa clé. Réserve M7 : votre regard
 sur l'écran du classeur (H12), puis archivage.
 
 **M6 « Carte des sources de profit » OUVERT le 2026-12-12** (`roadmap/V3/M6-carte-sources-profit.md` ; détail du

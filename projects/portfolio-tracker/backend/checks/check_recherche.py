@@ -206,7 +206,7 @@ def perim(*a_, **k_):
 
 
 # ── [L1] référentiel ────────────────────────────────────────────────────────────────────────────────
-chk(lambda: REF["version"] == "1.4.0", "[L1] le référentiel se charge et se valide")
+chk(lambda: REF["version"] == "1.5.0", "[L1] le référentiel se charge et se valide")
 for chemin, valeur, quoi in ((("perimetre", "couverture"), 0, "couverture nulle"),
                              (("rupture", "facteur"), 1, "facteur de rupture ≤ 1"),
                              (("passe_legere", "par_methode"), {"inconnue": ["ventes_au_pic"]}, "méthode inconnue"),
@@ -1248,5 +1248,164 @@ for quoi, chg in (("modelisation.profondeur_max < 1", lambda r: r["modelisation"
     r_x = copy.deepcopy(REF)
     chg(r_x)
     chk(lambda: _refuse(r_x), f"[L1] refusé : {quoi}")
+
+# ── [L13] lot 4b-1 : la proposition par le modèle (société fictive, modèle simulé) ───────────────────
+from app.modules.recherche import approche as RA  # noqa: E402
+
+CH13 = R.Chemise(documents=(), omis=(), texte="DOSSIER\n\n=== D1 · comptes · publié le 2026-11-05 ===\nL1: texte")
+I13 = [fiche(GRAND, "taille_du_marche", sort=R.INTROUVABLE, recherches=(DOS, DEH)),
+       fiche(GRAND, "part_de_marche", sort=R.INTROUVABLE, recherches=(DOS, DEH)),
+       fiche(PETIT, "taille_du_marche"),
+       fiche(GAMMA, "ventes_au_pic", sort=R.INTROUVABLE, cols=("",), recherches=(DOS, DEH)),
+       fiche(GAMMA, "probabilite_de_succes", sort=R.INTROUVABLE, cols=("",), recherches=(DOS,)),
+       fiche(("epsilon", "bis"), "croissance_de_long_terme", sort=R.INTROUVABLE, cols=("",), recherches=(DOS,)),
+       fiche(CV, "part_du_chiffre_affaires", sort=R.INTROUVABLE, recherches=(DOS,)),
+       fiche(DELTA, "taille_du_marche", sort=R.INTROUVABLE, recherches=(DOS, DEH)),
+       fiche(REP, "prevision_de_la_direction", sort=R.INTROUVABLE, cols=("",), recherches=(DOS, DEH))]
+
+
+def i13(nom, unite, mots="public statistics figure 2026"):
+    return {"nom": nom, "unite": unite, "definition": "monde, par an", "au_dehors": mots}
+
+
+class Simule13:
+    """Le modèle simulé de la proposition : il lit la ligne (JSON après « LIGNE À APPROCHER ») et répond selon elle."""
+
+    def __init__(self, cout=0.01):
+        self.messages, self.renvois, self.cout = [], [], cout
+
+    async def completer(self, *, modele, consigne, message, temperature, max_jetons):
+        self.messages.append(message)
+        q, _ = json.JSONDecoder().raw_decode(message.split("LIGNE À APPROCHER\n", 1)[1])
+        ids = {h["grandeur"]: h["id"] for h in q["hypotheses"]}
+        if "VOTRE PREMIÈRE RÉPONSE" in message:     # le renvoi : « grand » se corrige, « cout_des_ventes » non
+            self.renvois.append(message)
+            if q["ligne"] == "grand":
+                return {"rechange": {"methode": "inventee", "motif": "ignorée au renvoi, quel que soit le motif"},
+                        "hypotheses": [{"id": ids["part prise"], "voie": "modelisation", "motif": "unités corrigées",
+                                        "ingredients": [i13("part des clients servis", "(0-1)"),
+                                                        i13("part gagnée", "(0-1)")]}]}, Depense(modeles_usd=self.cout)
+            g = q["hypotheses"][0]["grandeur"]
+            return {"hypotheses": [{"id": q["hypotheses"][0]["id"], "voie": "modelisation", "motif": "tautologie",
+                                    "ingredients": [i13(g, "(0-1)"), i13("autre", "(0-1)")]}]}, Depense(
+                modeles_usd=self.cout)
+        if q["ligne"] == "delta":
+            raise _Echec("délai dépassé", Depense(modeles_usd=self.cout))
+        if q["ligne"] == "grand":
+            out = {"rechange": {"methode": "depense_des_clients_et_part",
+                                "motif": "personne ne mesure ce marché ; la dépense des clients est publiée"},
+                   "hypotheses": [
+                       {"id": ids["taille du marché"], "voie": "modelisation", "motif": "dépense publiée × part",
+                        "ingredients": [i13("dépense annuelle des clients", "$/an"), i13("part consacrée", "(0-1)")]},
+                       {"id": ids["part prise"], "voie": "modelisation", "motif": "unités faux",
+                        "ingredients": [i13("clients servis", "unités"), i13("part gagnée", "(0-1)")]},
+                       {"id": "H99", "voie": "aucune", "motif": "inventée"}]}
+        elif q["ligne"] == "gamma":
+            out = {"rechange": None, "hypotheses": [
+                {"id": ids["ventes au pic"], "voie": "modelisation", "motif": "patients × part × prix",
+                 "ingredients": [i13("patients éligibles", "unités"), i13("part traitée", "(0-1)"),
+                                 i13("prix mensuel", "$/unité/mois")]},
+                {"id": ids["probabilité de succès"], "voie": "aucune",
+                 "motif": "une probabilité s'ancre sur des essais comparables"}]}
+        elif q["ligne"] == "cout_des_ventes":
+            g = q["hypotheses"][0]["grandeur"]
+            out = {"rechange": {"methode": "volumes_et_prix", "motif": "une méthode qui ne se change pas, essayée"},
+                   "hypotheses": [{"id": q["hypotheses"][0]["id"], "voie": "modelisation", "motif": "tautologie",
+                                   "ingredients": [i13(g, "(0-1)"), i13("autre part", "(0-1)",
+                                                                        mots="un deux trois quatre cinq six sept huit neuf")]}]}
+        else:
+            out = {"rechange": None, "hypotheses": []}
+        return out, Depense(modeles_usd=self.cout)
+
+
+async def _l13(cout=0.01, plafond=None, ref=None):
+    m = Simule13(cout=cout)
+    ap = await R.approcher(KF, I13, modele=m, chemise_=CH13, plafond_usd=plafond, referentiel_=ref)
+    return ap, m
+
+
+aa = {}
+try:
+    aa = {tuple(x.ligne): x for x in R.a_approcher(KF, I13)}
+except Exception as exc:  # noqa: BLE001
+    print(f"    (a_approcher levé : {type(exc).__name__} {exc})")
+chk(lambda: set(aa) == {GRAND, GAMMA, ("epsilon", "bis"), CV, DELTA} and PETIT not in aa,
+        "[L13] les lignes à approcher : les seules hypothèses commandées restées introuvables, par ligne")
+chk(lambda: [c.variable for c in aa[("epsilon", "bis")].a_estimer] == ["croissance_de_long_terme"]
+        and not aa[("epsilon", "bis")].modelisables and {c.variable for c in aa[GAMMA].modelisables} == {
+        "ventes_au_pic", "probabilite_de_succes"},
+        "[L13] une grandeur sans dimension (une croissance) s'estime ; celles qui ont une dimension se modélisent")
+chk(lambda: aa[GRAND].rechange_possible and not aa[CV].rechange_possible,
+        "[L13] la méthode d'une ligne se change selon le catalogue de M7 (une méthode fixe, non)")
+chk(lambda: RA._rechange_possible(KF, GRAND) and not RA._rechange_possible(KF, CV)
+        and not RA._rechange_possible(KF, ("alpha", ""))
+        and not RA._rechange_possible(classeur(lignes=tuple(
+            ligne(("alpha", ""), K.REVENU, "vendu", "marche_et_part", niveau=1) if x.cle == ("alpha", "") else x
+            for x in LIGNES)), ("alpha", "")),
+        "[L13] catalogue de M7 : une méthode fixe (coût hors catalogue) ou une somme de sous-lignes ne se change pas")
+chk(lambda: not aa[("epsilon", "bis")].rechange_possible,
+        "[L13] une autre méthode n'est motivée que par un moteur introuvable (pas par une croissance de long terme)")
+chk(lambda: RA.unite_visee("ventes_au_pic", REF) == "$/an" and RA.unite_visee("part_de_marche", REF) == "(0-1)"
+        and RA.unite_visee("croissance_de_long_terme", REF) == "", "[L13] l'unité visée est prise dans la liste fermée")
+L13 = run(_l13())
+ap13, m13 = L13 if L13 else (None, None)
+fa13 = {(tuple(f.ligne), f.variable): f for f in (ap13.fiches if ap13 else ())}
+rf13 = " | ".join(ap13.refus) if ap13 else ""
+chk(lambda: m13.messages and all(x.startswith(CH13.texte + "\n\nLIGNE À APPROCHER\n") for x in m13.messages)
+        and len(m13.messages) - len(m13.renvois) == 4, "[L13] une proposition par ligne, toutes avec la chemise du dossier en tête")
+chk(lambda: len(m13.renvois) == 2 and "ne se composent pas" in m13.renvois[0] and "Reprenez SEULEMENT ces hypothèses : H2."
+        in m13.renvois[0], "[L13] une proposition refusée est renvoyée une fois, refus du code nommés, seules les refusées")
+chk(lambda: (GRAND, "part_de_marche") in fa13 and "part_de_marche : modélisation refusée" not in rf13.replace(
+        "(renvoi) ", "§") and len([x for x in ap13.rechanges if tuple(x.ligne) == GRAND]) == 1 and "inventee" not in rf13,
+        "[L13] corrigée au renvoi : gardée, son refus retiré ; une rechange rendue au renvoi est ignorée")
+chk(lambda: "(renvoi) cout_des_ventes" in rf13 and (CV, "part_du_chiffre_affaires") not in fa13,
+        "[L13] encore fautive au renvoi : refusée, nommée « (renvoi) », pas de second renvoi")
+chk(lambda: "aussi_introuvables_sans_decomposition" in m13.messages[0] and '"mots_de_recherche_au_plus": 8' in
+        m13.messages[0], "[L13] la question nomme les introuvables sans décomposition et le plafond de mots de la collecte")
+fg13 = fa13.get((GAMMA, "ventes_au_pic"))
+chk(lambda: fg13.sort == R.INTROUVABLE and [i.sort for i in fg13.modelisation.ingredients] == [R.A_CHERCHER] * 3
+        and fg13.modelisation.ingredients[2].au_dehors and "à chercher" in fg13.motif and not sig(fg13),
+        "[L13] une modélisation proposée et vérifiée : la fiche reste introuvable, ingrédients « à chercher », sans signal")
+chk(lambda: (GRAND, "taille_du_marche") in fa13, "[L13] une modélisation dont les unités se composent est gardée")
+r13r = copy.deepcopy(REF)
+r13r["approche"]["renvoi"] = False
+L13r = run(_l13(ref=r13r))
+ap13r, m13r = L13r if L13r else (None, None)
+rf13r = " | ".join(ap13r.refus) if ap13r else ""
+chk(lambda: not m13r.renvois and (GRAND, "part_de_marche") not in {(tuple(f.ligne), f.variable) for f in ap13r.fiches}
+        and "part_de_marche : modélisation refusée" in rf13r and "ne se composent pas" in rf13r,
+        "[L13] des unités qui ne se composent pas : refusée, nommée ; renvoi débrayé (règle simple)")
+chk(lambda: "inconnue 'H99'" in rf13, "[L13] une hypothèse inventée par la réponse est refusée")
+rcg = [x for x in (ap13.rechanges if ap13 else ()) if tuple(x.ligne) == GRAND]
+chk(lambda: len(rcg) == 1 and not rcg[0].refus and rcg[0].geste.methode == "depense_des_clients_et_part"
+        and {"depense_des_clients", "part_consacree"} <= {c.variable for c in rcg[0].nouvelles},
+        "[L13] une méthode de rechange proposée est rejouée par le geste de M7, ses hypothèses nouvelles commandées")
+chk(lambda: "méthode ne se change pas" in rf13 and not [x for x in ap13.rechanges if tuple(x.ligne) == CV],
+        "[L13] une rechange proposée pour une méthode fixe est refusée")
+chk(lambda: "la grandeur visée elle-même" in rf13r and (CV, "part_du_chiffre_affaires") not in fa13,
+        "[L13] un ingrédient qui est la grandeur visée est refusé")
+chk(lambda: "refusés par la collecte" in rf13r, "[L13] des mots de recherche que la collecte refuserait : refusé")
+sv13 = {(tuple(l), v): m for l, v, m in (ap13.sans_voie if ap13 else ())}
+chk(lambda: REP not in aa and "ne se reconstruit pas" in sv13.get((REP, "prevision_de_la_direction"), ""),
+        "[L13] un repère (ce qu'un tiers publie) ne se reconstruit pas : sans voie, nommé, aucune proposition")
+chk(lambda: "essais comparables" in sv13.get((GAMMA, "probabilite_de_succes"), "")
+        and "classe de référence" in sv13.get((("epsilon", "bis"), "croissance_de_long_terme"), ""),
+        "[L13] sans voie : « aucune » avec son motif, et ce qui s'estime seulement")
+chk(lambda: [l for l, _ in ap13.non_lues] == [DELTA] and abs(ap13.depense_usd - 0.06) < 1e-9
+        and "échec" in ap13.appels[-1].issue, "[L13] une proposition en échec est nommée et sa dépense comptée")
+L13p = run(_l13(cout=0.01, plafond=0.015))
+chk(lambda: L13p[0] and len(L13p[1].messages) == 1 and len(L13p[0].non_lues) == 3
+        and "renvoi non fait (plafond)" in L13p[0].appels[0].issue
+        and "plafond" in L13p[0].non_lues[0][1], "[L13] plafond : la proposition suivante n'est pas faite, nommée")
+e13 = evaluer_(R.Modelisation("x", (R.Ingredient("a", "unités", R.A_CHERCHER),
+                                    R.Ingredient("b", "$/unité/an", R.A_CHERCHER, au_dehors="b price")), "motif"))
+chk(lambda: a(e13.signaux, "sans mots de recherche") and a(e13.manques, "à chercher") and not e13.valeurs,
+        "[L13] un ingrédient « à chercher » est un manque ; sans mots de recherche, signalé")
+r13 = copy.deepcopy(REF)
+r13["approche"]["consigne"] = ""
+chk(lambda: _refuse(r13), "[L1] refusé : approche sans consigne")
+r13b = copy.deepcopy(REF)
+r13b["approche"]["renvoi"] = "oui"
+chk(lambda: _refuse(r13b), "[L1] refusé : approche.renvoi ni vrai ni faux")
 
 sys.exit(B.summary())

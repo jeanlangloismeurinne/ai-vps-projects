@@ -14,6 +14,13 @@ disparaissent avec elle) ; la dépense n'est imprimée qu'ici.
                                                         (collecte réelle par M2, moteur payant), la lecture de M3, la
                                                         lecture du dehors ; --evaluer : les sources inconnues
                                                         rencontrées passent d'abord à l'évaluateur (payant)
+    bash tools/mesurer_recherche.sh approcher TICKER [--plafond=1.0] [--lignes=N] [--dehors] [--evaluer]
+                                                        lot 4b-1 : la lecture du dossier (et du dehors avec --dehors),
+                                                        puis une proposition par ligne restée introuvable : méthode de
+                                                        rechange rejouée par M7, modélisations vérifiées (ingrédients
+                                                        « à chercher »), refus nommés. Sans --dehors, les « pas au
+                                                        dossier » tiennent lieu d'introuvables (le lot 3 n'a rien
+                                                        trouvé au dehors sur NVDA et RVMD : mesure moins chère)
 
 Le plafond porte sur ce lancement : il est celui du module (la lecture suivante n'est pas faite si la dépense faite
 plus la dernière le dépasse) et celui de l'outil (au-delà, l'appel est refusé).
@@ -103,13 +110,14 @@ async def _classeur(conn: Any, emetteur: str) -> tuple[CLASSEUR.Classeur, int] |
     return KS.depuis_dict(CLASSEUR.Classeur, contenu["classeur"]), dernier["rang"]
 
 
-async def main(mode: str, emetteur: str, plafond: float, n_lignes: int | None, evaluer: bool = False) -> None:
+async def main(mode: str, emetteur: str, plafond: float, n_lignes: int | None, evaluer: bool = False,
+               dehors_aussi: bool = False) -> None:
     await init_pool(os.environ["DATABASE_URL"].replace("postgresql+asyncpg://", "postgresql://"))
     try:
         async with get_db_session() as conn:
             try:
                 async with conn.transaction():
-                    await _passage(conn, mode, emetteur, plafond, n_lignes, evaluer)
+                    await _passage(conn, mode, emetteur, plafond, n_lignes, evaluer, dehors_aussi)
                     raise _Annule
             except _Annule:
                 print("\n(transaction annulée : rien n'est rangé)")
@@ -118,7 +126,7 @@ async def main(mode: str, emetteur: str, plafond: float, n_lignes: int | None, e
 
 
 async def _passage(conn: Any, mode: str, emetteur: str, plafond: float, n_lignes: int | None,
-                   evaluer: bool = False) -> None:
+                   evaluer: bool = False, dehors_aussi: bool = False) -> None:
     lu = await _classeur(conn, emetteur)
     if lu is None:
         print(f"{emetteur} : aucun classeur rangé")
@@ -171,8 +179,11 @@ async def _passage(conn: Any, mode: str, emetteur: str, plafond: float, n_lignes
           f"dossier, {len(res.refus)} refus, {len(res.non_lues)} non lues, sur {len(commandes)} hypothèses ; "
           f"{len(res.appels)} lectures, {res.depense_usd:.4f} $")
     fiches = res.fiches
-    if mode == "dehors":
+    if mode == "dehors" or (mode == "approcher" and dehors_aussi):
         fiches = await _dehors(conn, k, res, fiche, emetteur, modele, plafond - res.depense_usd, evaluer)
+    if mode == "approcher":
+        await _approcher(k, fiches, ch, modele, plafond - modele.total)
+        return
     pics = {tuple(f.ligne): f.valeurs[0].central for f in fiches
             if f.variable == "ventes_au_pic" and f.sort == M8.TROUVEE and f.valeurs}
     sy = M8.synthese(k, [f for f in fiches if (tuple(f.ligne), f.variable) in
@@ -259,11 +270,48 @@ async def _dehors(conn: Any, k: CLASSEUR.Classeur, res: M8.LectureDuDossier, fic
     return M8.fiches_du_passage(res, lu)
 
 
+async def _approcher(k: CLASSEUR.Classeur, fiches: Any, ch: M8.Chemise, modele: Any, plafond: float) -> None:
+    lignes = M8.a_approcher(k, fiches)
+    print(f"\n## Lignes à approcher ({len(lignes)}, plafond restant {plafond:.4f} $)")
+    for a in lignes:
+        print(f"  {' × '.join(x for x in a.ligne if x)} : modélisables {[c.variable for c in a.modelisables]} ; à "
+              f"estimer {[c.variable for c in a.a_estimer]} ; rechange {'possible' if a.rechange_possible else 'non'}")
+    ap = await M8.approcher(k, fiches, modele=modele, chemise_=ch, plafond_usd=max(plafond, 0.0))
+    print(f"\n## Méthodes de rechange ({len(ap.rechanges)})")
+    for x in ap.rechanges:
+        print(f"- {' × '.join(y for y in x.ligne if y)} → {x.methode} : "
+              + (f"REFUSÉE — {x.refus}" if x.refus else f"rejouée par M7, commande {[c.variable for c in x.nouvelles]}"))
+        print(f"    motif : {x.motif}")
+    print(f"\n## Modélisations gardées ({len(ap.fiches)})")
+    for f in ap.fiches:
+        m = f.modelisation
+        print(f"- {' × '.join(y for y in f.ligne if y)} · {f.variable} = "
+              + " × ".join(f"{i.nom} [{i.unite}]" for i in m.ingredients))
+        print(f"    motif : {m.motif}")
+        for i in m.ingredients:
+            print(f"    · {i.nom} — {i.definition[:160]} — cherché par « {i.au_dehors} »")
+        sig = M8.verifier(f, k)
+        if sig:
+            print(f"    SIGNAUX DU CODE : {' | '.join(sig)}")
+    print(f"\n## Sans voie ({len(ap.sans_voie)})")
+    for l, v, m in ap.sans_voie:
+        print(f"  - {' × '.join(y for y in l if y)} · {v} : {m[:240]}")
+    print(f"\n## Refus ({len(ap.refus)})")
+    for x in ap.refus:
+        print(f"  - {x[:400]}")
+    for l, m in ap.non_lues:
+        print(f"  - non proposée : {' × '.join(y for y in l if y)} : {m}")
+    print(f"\n## Bilan de la proposition : {len(ap.fiches)} modélisations gardées, "
+          f"{sum(not x.refus for x in ap.rechanges)} rechanges gardées, {len(ap.refus)} refus, {len(ap.sans_voie)} sans "
+          f"voie ; {len(ap.appels)} appels, {ap.depense_usd:.4f} $")
+
+
 if __name__ == "__main__":
     args = [a for a in sys.argv[1:] if not a.startswith("--")]
     opts = dict(a[2:].split("=", 1) for a in sys.argv[1:] if a.startswith("--") and "=" in a)
-    if len(args) != 2 or args[0] not in ("a-blanc", "lire", "dehors"):
+    if len(args) != 2 or args[0] not in ("a-blanc", "lire", "dehors", "approcher"):
         print(__doc__)
         sys.exit(2)
     asyncio.run(main(args[0], args[1], float(opts.get("plafond", "1.0")),
-                     int(opts["lignes"]) if "lignes" in opts else None, "--evaluer" in sys.argv[1:]))
+                     int(opts["lignes"]) if "lignes" in opts else None, "--evaluer" in sys.argv[1:],
+                     "--dehors" in sys.argv[1:]))

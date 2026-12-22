@@ -123,6 +123,14 @@ def valider(r: Mapping[str, Any]) -> None:
     cs = r["consensus_reconstitue"]
     exige(int(cs["courtiers_min"]) >= 2 and float(cs["mois_max"]) > 0,
           "consensus_reconstitue : courtiers_min ≥ 2 et mois_max > 0")
+    # Lot 4b-1 : la proposition par le modèle.
+    exige("approche" in r, "section absente : approche")
+    ap = r["approche"]
+    exige(str(ap.get("modele", "")).strip() != "" and str(ap.get("consigne", "")).strip() != "",
+          "approche : modèle ou consigne absents")
+    exige(int(ap.get("max_jetons", 0)) > 0 and 0 <= float(ap.get("temperature", -1)) <= 2,
+          "approche : max_jetons > 0, température dans [0, 2]")
+    exige(isinstance(ap.get("renvoi"), bool), "approche.renvoi : vrai ou faux")
 
 
 def _charge() -> dict[str, Any]:

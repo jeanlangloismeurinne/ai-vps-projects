@@ -1,0 +1,334 @@
+# RVMD — classeur rang 2595 ; périmètre 29 hypothèses + 4 en passe légère (couverture 100.0 %) ; lu ici : 33
+
+## Chemise : 23 documents, 1,453,954 caractères (≈ 363,488 jetons)
+  D1 presentation_aux_investisseurs  — 38 lignes, 884 car. — https://www.revmed.com/publications/
+  D2 annonces_importantes 2026-12-07 — 36 lignes, 3,652 car. — https://www.sec.gov/Archives/edgar/data/1628171/000119312526489708/0001193125-26-489708.txt
+  D3 comptes_intermediaires 2026-11-04 — 2033 lignes, 505,588 car. — https://www.sec.gov/Archives/edgar/data/1628171/000119312526447253/rvmd-20260930.htm
+  D4 derniers_comptes_annuels 2026-02-25 — 2444 lignes, 601,172 car. — https://www.sec.gov/Archives/edgar/data/1628171/000119312526071563/rvmd-20251231.htm
+  D5 liste_des_programmes_ou_produits  — 42 lignes, 1,000 car. — https://www.revmed.com/pipeline/
+  D6 document_de_convocation 2026-04-27 — 960 lignes, 182,779 car. — https://www.sec.gov/Archives/edgar/data/1628171/000119312526182453/d111313ddef14a.htm
+  D7 presentation_aux_investisseurs  — 83 lignes, 3,632 car. — https://ir.revmed.com/events-and-presentations
+  D8 annonces_importantes 2026-11-04 — 39 lignes, 3,760 car. — https://www.sec.gov/Archives/edgar/data/1628171/000119312526447193/0001193125-26-447193.txt
+  D9 annonces_importantes 2026-11-04 — 136 lignes, 27,489 car. — https://www.sec.gov/Archives/edgar/data/1628171/000119312526447193/0001193125-26-447193.txt
+  D10 annonces_importantes 2026-10-13 — 44 lignes, 6,631 car. — https://www.sec.gov/Archives/edgar/data/1628171/000162817126000004/0001628171-26-000004.txt
+  D11 annonces_importantes 2026-09-01 — 44 lignes, 7,599 car. — https://www.sec.gov/Archives/edgar/data/1628171/000119312526377362/0001193125-26-377362.txt
+  D12 annonces_importantes 2026-08-26 — 36 lignes, 3,474 car. — https://www.sec.gov/Archives/edgar/data/1628171/000119312526366931/0001193125-26-366931.txt
+  D13 annonces_importantes 2026-08-05 — 39 lignes, 3,737 car. — https://www.sec.gov/Archives/edgar/data/1628171/000119312526335039/0001193125-26-335039.txt
+  D14 annonces_importantes 2026-08-05 — 114 lignes, 21,772 car. — https://www.sec.gov/Archives/edgar/data/1628171/000119312526335039/0001193125-26-335039.txt
+  D15 annonces_importantes 2026-06-22 — 55 lignes, 7,491 car. — https://www.sec.gov/Archives/edgar/data/1628171/000119312526276718/0001193125-26-276718.txt
+  D16 annonces_importantes 2026-05-06 — 39 lignes, 3,726 car. — https://www.sec.gov/Archives/edgar/data/1628171/000119312526208918/0001193125-26-208918.txt
+  D17 annonces_importantes 2026-05-06 — 119 lignes, 19,586 car. — https://www.sec.gov/Archives/edgar/data/1628171/000119312526208918/0001193125-26-208918.txt
+  D18 annonces_importantes 2026-04-17 — 59 lignes, 12,892 car. — https://www.sec.gov/Archives/edgar/data/1628171/000119312526161800/0001193125-26-161800.txt
+  D19 annonces_importantes 2026-04-16 — 52 lignes, 7,310 car. — https://www.sec.gov/Archives/edgar/data/1628171/000119312526159289/0001193125-26-159289.txt
+  D20 annonces_importantes 2026-04-13 — 37 lignes, 6,258 car. — https://www.sec.gov/Archives/edgar/data/1628171/000119312526152039/0001193125-26-152039.txt
+  D21 annonces_importantes 2026-02-25 — 39 lignes, 3,749 car. — https://www.sec.gov/Archives/edgar/data/1628171/000119312526071517/0001193125-26-071517.txt
+  D22 annonces_importantes 2026-02-25 — 133 lignes, 18,719 car. — https://www.sec.gov/Archives/edgar/data/1628171/000119312526071517/0001193125-26-071517.txt
+  D23 liste_des_programmes_ou_produits  — 42 lignes, 1,001 car. — https://www.revmed.com/pipeline/
+  OMIS https://www.sec.gov/Archives/edgar/data/1628171/000119312526335104/rvmd-20260630.htm — plafond de 1600000 caractères atteint par des documents prioritaires
+  OMIS https://www.sec.gov/Archives/edgar/data/1628171/000119312526208969/rvmd-20260331.htm — plafond de 1600000 caractères atteint par des documents prioritaires
+
+## Lectures prévues : 17
+  #societe × reperes : consensus_des_analystes, prevision_de_la_direction
+  daraxonrasib × pdac 2l : croissance_de_long_terme, croissance_du_marche, part_de_marche, taille_du_marche
+  #couts × recherche_developpement : croissance_de_long_terme, montant_annuel
+  #couts × frais_commerciaux_administratifs : croissance_de_long_terme, montant_annuel
+  #couts × remuneration_en_actions : croissance_de_long_terme, montant_annuel
+  #couts × besoin_en_fonds_de_roulement : croissance_de_long_terme, montant_annuel
+  #couts × investissements_corporels : croissance_de_long_terme, montant_annuel
+  #couts × amortissements : croissance_de_long_terme, montant_annuel
+  #couts × cout_des_ventes : croissance_de_long_terme, montant_annuel
+  #couts × impot : croissance_de_long_terme, montant_annuel
+  zoldonrasib × crc 1l : annee_de_lancement, annee_du_pic, fin_d_exclusivite, probabilite_de_succes, ventes_au_pic
+  #societe × actions : dilution_nette
+  ras on inhibitors × #plateformes : depense_de_developpement
+  daraxonrasib × nsclc 2l : ventes_au_pic
+  daraxonrasib × pdac 1l : ventes_au_pic
+  daraxonrasib × pdac adjuvant : ventes_au_pic
+  zoldonrasib × pdac 1l : ventes_au_pic
+
+## Lecture
+  [lecture #1] 1455126 car. — 0.00090 $ (cumul 0.0009 $) — 6 s
+  [lecture #2] 1458829 car. — 0.00092 $ (cumul 0.0018 $) — 11 s
+  [lecture #3] 1455831 car. — 0.00089 $ (cumul 0.0027 $) — 5 s
+  [lecture #4] 1455849 car. — 0.00094 $ (cumul 0.0037 $) — 11 s
+  [lecture #5] 1455825 car. — 0.00092 $ (cumul 0.0046 $) — 6 s
+  [lecture #6] 1455835 car. — 0.00084 $ (cumul 0.0054 $) — 9 s
+  [lecture #7] 1455825 car. — 0.00085 $ (cumul 0.0063 $) — 5 s
+  [lecture #8] 1455801 car. — 0.00095 $ (cumul 0.0072 $) — 13 s
+  [lecture #9] 1455789 car. — 0.00091 $ (cumul 0.0081 $) — 7 s
+  [lecture #10] 1455801 car. — 0.00083 $ (cumul 0.0090 $) — 7 s
+  [lecture #11] 1457425 car. — 0.00096 $ (cumul 0.0099 $) — 7 s
+  [lecture #12] 1455413 car. — 0.00082 $ (cumul 0.0107 $) — 10 s
+  [lecture #13] 1455345 car. — 0.00088 $ (cumul 0.0116 $) — 6 s
+  [lecture #14] 1454710 car. — 0.00079 $ (cumul 0.0124 $) — 11 s
+  [lecture #15] 1454685 car. — 0.00080 $ (cumul 0.0132 $) — 4 s
+  [lecture #16] 1454691 car. — 0.00079 $ (cumul 0.0140 $) — 4 s
+  [lecture #17] 1454684 car. — 0.00079 $ (cumul 0.0148 $) — 8 s
+
+## Fiches (33)
+- #societe × reperes · consensus_des_analystes · introuvable
+    méthode : pas au dossier (lecture du lot 2) ; le dehors reste à chercher
+    cherché (dossier) : D3 (10-Q T3 2026), Item 2 MD&A et Risk Factors — consensus des analystes / prévisions de chiffre d'affaires des analystes pour 2026 et 2027 → Aucun consensus ni prévision d'analystes ; seules des mentions génériques de 'securities analysts' (ex. L1183, L1971-1972) sans chiffre
+    cherché (dossier) : D9 (communiqué T3 2026), section Financial Guidance — prévisions de revenus des analystes → Guidance de charges opérationnelles GAAP 2026 ($2.1-2.2 Md) et stock-based comp, pas de consensus de CA
+    cherché (dossier) : D4 (10-K 2025), D14/D17/D22 (communiqués trimestriels) — consensus de chiffre d'affaires analystes → Aucun chiffre de consensus ; uniquement des guidances de charges
+- #societe × reperes · prevision_de_la_direction · introuvable
+    méthode : pas au dossier (lecture du lot 2) ; le dehors reste à chercher
+    cherché (dossier) : D9 (communiqué T3 2026), section Financial Guidance (L80-81) — prévision de chiffre d'affaires de la direction → Guidance uniquement sur les charges opérationnelles GAAP 2026 ($2.1-2.2 Md) et stock-based compensation ($270-290 M) ; aucune prévision de CA
+    cherché (dossier) : D14 (communiqué T2 2026), Financial Guidance (L71-72) — prévision de CA de la direction → Guidance de charges opérationnelles GAAP 2026 $2.1-2.2 Md et stock-based comp $270-290 M ; pas de CA
+    cherché (dossier) : D17 (communiqué T1 2026), Financial Guidance (L77-78) — prévision de CA de la direction → Guidance de charges opérationnelles GAAP 2026 $1.7-1.8 Md et stock-based comp $260-280 M ; pas de CA
+    cherché (dossier) : D22 (communiqué T4/année 2025), 2026 Financial Guidance (L83-84) — prévision de CA de la direction → Guidance de charges opérationnelles GAAP 2026 entre $1.6 et $1.7 Md, stock-based comp $180-200 M ; pas de CA
+    cherché (dossier) : D3 (10-Q T3 2026), MD&A Liquidité — prévision de revenus → Aucune guidance de CA ; mention d'augmentation attendue du CA produit sans chiffre
+- daraxonrasib × pdac 2l · croissance_de_long_terme · introuvable
+    méthode : pas au dossier (lecture du lot 2) ; le dehors reste à chercher
+    cherché (dossier) : D3 (10-Q T3 2026), MD&A et notes ; D4 (10-K 2025) ; D9/D14/D17/D22 (communiqués trimestriels) ; D1, D5, D7, D23 (pages web) ; D6 (proxy) — taux de croissance à l'horizon / convergence de la ligne dara → Aucun taux de croissance de ligne ni prévision de chiffre d'affaires par ligne : les documents ne donnent que des revenus historiques (197,559 milliers au T3 2026), des guidances de charges opérationn
+- daraxonrasib × pdac 2l · croissance_du_marche · introuvable
+    méthode : pas au dossier (lecture du lot 2) ; le dehors reste à chercher
+    cherché (dossier) : D3, D4, D9, D14, D17, D22 (sections MD&A, Financial Highlights, Financial Guidance) ; D1, D5, D7, D23 — taux de croissance annuel du marché du PDAC 2L+ pour 2026-2030 → Aucune taille de marché ni taux de croissance de marché ; seules des données d'épidémiologie (plus de 190 000 nouveaux diagnostics RAS mutants aux États-Unis, dont ~56 000 PDAC) sont citées, sans vale
+- daraxonrasib × pdac 2l · part_de_marche · introuvable
+    méthode : pas au dossier (lecture du lot 2) ; le dehors reste à chercher
+    cherché (dossier) : D3, D4, D9, D14, D17, D22 ; D1, D5, D7, D23 — part de marché de daraxonrasib dans le PDAC 2L+ (2026-2030) → Aucune part de marché déclarée ; les documents ne fournissent ni taille de marché ni part, seulement des revenus produits historiques et des données cliniques
+- daraxonrasib × pdac 2l · taille_du_marche · introuvable
+    méthode : pas au dossier (lecture du lot 2) ; le dehors reste à chercher
+    cherché (dossier) : D3, D4, D9, D14, D17, D22 (MD&A, Financial Highlights, Financial Guidance) ; D1, D5, D7, D23 — taille du marché adressable du PDAC 2L+ en dollars pour 2026-2030 → Aucune taille de marché en dollars ; seules des estimations de populations de patients (plus de 190 000 diagnostics RAS mutants/an aux États-Unis, ~56 000 PDAC) et le prix de vente de RASONQUE (39 800
+- #couts × recherche_developpement · croissance_de_long_terme · introuvable
+    méthode : pas au dossier (lecture du lot 2) ; le dehors reste à chercher
+    cherché (dossier) : D3 (10-Q T3 2026), MD&A et notes ; D4 (10-K 2025), MD&A ; D9, D14, D17, D22 (communiqués résultats) ; D6 (proxy) — taux de croissance de la R&D à l'horizon / convergence → aucun taux de croissance pluriannuel de la R&D ; seulement des guidances de charges opérationnelles GAAP totales (ex. D9 L81 : 2,1 à 2,2 Md$ pour 2026) et des commentaires qualitatifs « expect R&D exp
+- #couts × recherche_developpement · montant_annuel · trouvee
+    A1 : 2.100 Md / 2.150 Md / 2.200 Md
+    méthode : A1 : milieu de la fourchette publiée
+    pièce [societe 2026-11-04 · full year 2026 (fin 2026-12-31, 12 mois)] « Revolution Medicines is reiterating full-year 2026 GAAP operating expense guidance of $2.1 billion to $2.2 billion, including expected non-cash stock-based compensation expense of $270 million to $290 million. »
+    cherché (dossier) : lecture du dossier (23 documents montrés en entier) → cité : A1 ← Revolution Medicines is reiterating full-year 2026 GAAP operating expense guidan
+    SIGNAUX DU CODE : colonnes rendues ['A1'] ≠ commandées ['A1', 'A2', 'A3', 'A4', 'A5']
+- #couts × frais_commerciaux_administratifs · croissance_de_long_terme · introuvable
+    méthode : pas au dossier (lecture du lot 2) ; le dehors reste à chercher
+    cherché (dossier) : D9 (press release résultats T3 2026), section Financial Guidance — taux de croissance des frais commerciaux et administratifs (SG&A) à l'horizon / dernière année de convergence → seule une guidance de charges opérationnelles GAAP totales 2026 (2,1 à 2,2 Md$) et de stock-based compensation (270 à 290 M$) ; aucun taux de croissance SG&A à long terme
+    cherché (dossier) : D14 (press release T2 2026) et D17 (press release T1 2026), sections Financial Guidance — taux de croissance SG&A à l'horizon → guidances de charges opérationnelles GAAP totales 2026 (2,1–2,2 Md$ puis 1,7–1,8 Md$) et de stock-based compensation ; aucun taux de croissance SG&A
+    cherché (dossier) : D22 (press release résultats annuels 2025), section 2026 Financial Guidance — taux de croissance SG&A à l'horizon → guidance de charges opérationnelles GAAP 2026 entre 1,6 et 1,7 Md$ ; aucun taux de croissance SG&A
+    cherché (dossier) : D3 (10-Q T3 2026) et D4 (10-K 2025), sections MD&A / Risk Factors — taux de croissance SG&A à long terme → commentaires qualitatifs (« We expect our selling, general and administrative expenses to increase for the foreseeable future ») sans chiffre de croissance
+- #couts × frais_commerciaux_administratifs · montant_annuel · introuvable
+    méthode : pas au dossier (lecture du lot 2) ; le dehors reste à chercher
+    cherché (dossier) : D9 (press release T3 2026), section Financial Guidance — montant annuel des frais commerciaux et administratifs (SG&A) pour exercices 2026 à 2030 → guidance de charges opérationnelles GAAP totales 2026 de 2,1 à 2,2 Md$ (incluant R&D et SG&A) ; aucun montant SG&A annuel par exercice
+    cherché (dossier) : D14 (press release T2 2026) et D17 (press release T1 2026), sections Financial Guidance — montant SG&A annuel 2026-2030 → guidances de charges opérationnelles GAAP totales 2026 (2,1–2,2 Md$ ; 1,7–1,8 Md$) ; aucun montant SG&A annuel
+    cherché (dossier) : D22 (press release annuel 2025), section 2026 Financial Guidance — montant SG&A annuel 2026-2030 → guidance de charges opérationnelles GAAP 2026 entre 1,6 et 1,7 Md$ ; aucun montant SG&A annuel
+    cherché (dossier) : D3 (10-Q T3 2026) et D4 (10-K 2025), états financiers et MD&A — montant SG&A prévisionnel par exercice → SG&A historiques uniquement (153,3 M$ au T3 2026 ; 195,0 M$ pour l'exercice 2025) ; aucune prévision par exercice
+- #couts × remuneration_en_actions · croissance_de_long_terme · introuvable
+    méthode : pas au dossier (lecture du lot 2) ; le dehors reste à chercher
+    cherché (dossier) : D4 (10-K 2025), section Compensation / CD&A et notes sur stock-based compensation — taux de croissance de la rémunération en actions à l'horizon de convergence → aucun taux de croissance à long terme ; seuls des montants annuels de stock-based compensation (par ex. D4 L2160 total 118,389 milliers pour 2025) et des estimations de dépense pour 2026 (D9 L81, D14 
+    cherché (dossier) : D9, D14, D17 (communiqués trimestriels), section Financial Guidance — taux de croissance pluriannuel de la rémunération en actions → fourchettes de dépense de stock-based compensation pour 2026 uniquement (270-290 M$, 260-280 M$), pas de taux de croissance à l'horizon
+- #couts × remuneration_en_actions · montant_annuel · trouvee
+    A1 : 270.00 M / 280.00 M / 290.00 M
+    méthode : A1 : milieu de la fourchette publiée
+    pièce [societe 2026-11-04 · full year 2026 (fin 2026-12-31, 12 mois)] « Revolution Medicines is reiterating full-year 2026 GAAP operating expense guidance of $2.1 billion to $2.2 billion, including expected non-cash stock-based compensation expense of $270 million to $290 million. »
+    cherché (dossier) : lecture du dossier (23 documents montrés en entier) → cité : A1 ← Revolution Medicines is reiterating full-year 2026 GAAP operating expense guidan
+    SIGNAUX DU CODE : colonnes rendues ['A1'] ≠ commandées ['A1', 'A2', 'A3', 'A4', 'A5']
+- #couts × besoin_en_fonds_de_roulement · croissance_de_long_terme · introuvable
+    méthode : pas au dossier (lecture du lot 2) ; le dehors reste à chercher
+    cherché (dossier) : D3 (10-Q T3 2026), sections Liquidité et flux de trésorerie ; D4 (10-K 2025), MD&A et états financiers ; D9/D14/D17/D22 (communiqués résultats) — taux de croissance de convergence du besoin en fonds d → aucun taux de croissance de convergence publié ; les documents ne donnent que des variations historiques de postes de bilan (créances, stocks, dettes) et des prévisions de charges opérationnelles, pas
+- #couts × besoin_en_fonds_de_roulement · montant_annuel · introuvable
+    méthode : pas au dossier (lecture du lot 2) ; le dehors reste à chercher
+    cherché (dossier) : D3 (10-Q T3 2026), bilan et tableau des flux ; D4 (10-K 2025), bilan et flux ; D9/D14/D17/D22 (communiqués trimestriels) — montant annuel du besoin en fonds de roulement pour les exercices 2026 à 2030 → aucun montant de BFR ni prévision de BFR ; seuls figurent des postes individuels (créances clients 230 724 milliers, stocks 11 018 milliers, dettes fournisseurs, charges à payer) et des prévisions de 
+- #couts × investissements_corporels · croissance_de_long_terme · introuvable
+    méthode : pas au dossier (lecture du lot 2) ; le dehors reste à chercher
+    cherché (dossier) : D3 (10-Q T3 2026), tableau des flux d'investissement L285 et D4 (10-K 2025) L1719 — taux de croissance des investissements corporels / capex à l'horizon de convergence → uniquement des montants de purchases of property and equipment (7,520 milliers sur 9 mois 2026 ; 15,990 milliers en 2025), aucun taux de croissance
+    cherché (dossier) : D9, D14, D17, D22 (communiqués de résultats) et D7 (présentations) — prévisions de capex ou taux de croissance à long terme → guidance de charges opérationnelles GAAP seulement, pas de capex ni de taux de convergence
+- #couts × investissements_corporels · montant_annuel · introuvable
+    méthode : pas au dossier (lecture du lot 2) ; le dehors reste à chercher
+    cherché (dossier) : D3 (10-Q T3 2026), tableau des flux de trésorerie L285 et D4 (10-K 2025) L1719 — prévision de purchases of property and equipment pour 2026-2030 → seuls des montants historiques : 7,520 milliers (9 mois 2026), 15,990 milliers (2025), 10,308 milliers (2024) ; aucune prévision par exercice
+    cherché (dossier) : D9, D14, D17, D22 (communiqués trimestriels) et D7 (présentations investisseurs) — capex prévisionnel 2026-2030 → guidance limitée aux charges opérationnelles GAAP 2026 (2,1-2,2 Md$), aucune ligne d'investissements corporels prévisionnels
+- #couts × amortissements · croissance_de_long_terme · introuvable
+    méthode : pas au dossier (lecture du lot 2) ; le dehors reste à chercher
+    cherché (dossier) : D3 (10-Q T3 2026), notes 7 Intangible assets and goodwill et MD&A ; D4 (10-K 2025), notes 7 et MD&A ; D9/D14/D17/D22 (communiqués résultats) ; D1, D5, D7, D23 (pages web) ; D6 (proxy) — taux de croiss → aucun taux de croissance de convergence ; seulement des tables d'amortissement futur par année (D3 L513-L518 : 2026 restant 822, 2027 3,282, 2028 3,282, 2029 3,282, 2030 3,282, Thereafter 41,524, en m
+- #couts × amortissements · montant_annuel · trouvee
+    A1 : 7.398e+05 / 8.22e+05 / 9.042e+05
+    A2 : 2.95 M / 3.28 M / 3.61 M
+    A3 : 2.95 M / 3.28 M / 3.61 M
+    A4 : 2.95 M / 3.28 M / 3.61 M
+    A5 : 2.95 M / 3.28 M / 3.61 M
+    méthode : A1 : chiffre seul : − 10 % / + 10 % (écart du référentiel, source societe) ; A2 : chiffre seul : − 10 % / + 10 % (écart du référentiel, source societe) ; A3 : chiffre seul : − 10 % / + 10 % (écart du référentiel, source societe) ; A4 : chiffre seul : − 10 % / + 10 % (écart du référentiel, source societe) ; A5 : chiffre seul : − 10 % / + 10 % (écart du référentiel, source societe)
+    pièce [societe 2026-11-04 · 2026 (remaining three months) (fin 2026-12-31, 12 mois)] « 2026 (remaining three months)	$822 »
+    pièce [societe 2026-11-04 · 2027 (fin 2027-12-31, 12 mois)] « 2026 (remaining three months)	$822
+2027	3,282
+2028	3,282 »
+    pièce [societe 2026-11-04 · 2028 (fin 2028-12-31, 12 mois)] « 2027	3,282
+2028	3,282
+2029	3,282 »
+    pièce [societe 2026-11-04 · 2029 (fin 2029-12-31, 12 mois)] « 2028	3,282
+2029	3,282
+2030	3,282 »
+    pièce [societe 2026-11-04 · 2030 (fin 2030-12-31, 12 mois)] « 2029	3,282
+2030	3,282
+Thereafter	41,524 »
+    cherché (dossier) : lecture du dossier (23 documents montrés en entier) → cité : A1 ← 2026 (remaining three months)	$822 ; A2 ← 2026 (remaining three months)	$822
+2027	3,282
+2028	3,282 ; A3 ← 2027	3,282
+2028	3,282
+2029	3,282 ; A4 ← 2028	3,282
+2029	3,282
+2030	3,282 ; A5 ← 20
+- #couts × cout_des_ventes · croissance_de_long_terme · introuvable
+    méthode : pas au dossier (lecture du lot 2) ; le dehors reste à chercher
+    cherché (dossier) : D3 (10-Q T3 2026), section MD&A 'Cost of sales' et note 2 'Cost of sales' — taux de croissance du coût des ventes à l'horizon / convergence → Aucun taux de croissance ; seulement des montants ($0.3 million au T3 2026, $1.8 million d'effet si capitalisé) et une mention 'We expect our cost of sales to increase as a percentage of product reven
+    cherché (dossier) : D9 (communiqué T3 2026), section Financial Highlights 'Cost of Sales' — taux de croissance du coût des ventes → Montant de $0.3 million pour le trimestre, aucune croissance chiffrée
+    cherché (dossier) : D4 (10-K 2025), MD&A et notes — prévision de croissance du coût des ventes → Aucune ligne 'cost of sales' prévisionnelle ; la société n'avait pas de produit commercial
+    cherché (dossier) : D22 (communiqué T4/année 2025), guidance — croissance du coût des ventes → Guidance uniquement sur les opex GAAP totaux et la charge de rémunération en actions
+- #couts × cout_des_ventes · montant_annuel · introuvable
+    méthode : pas au dossier (lecture du lot 2) ; le dehors reste à chercher
+    cherché (dossier) : D3 (10-Q T3 2026), compte de résultat et MD&A — coût des ventes annuel 2026-2030 → Coût des ventes de $327 milliers pour le trimestre et les neuf mois clos le 2026-09-30 (période passée, non exercice complet) ; aucune prévision annuelle 2026-2030
+    cherché (dossier) : D9 (communiqué T3 2026), Financial Highlights et Financial Guidance — coût des ventes annuel prévu → Coût des ventes de $0.3 million pour le trimestre ; guidance limitée aux opex GAAP 2026 ($2.1-2.2 Md) et à la rémunération en actions ($270-290 M)
+    cherché (dossier) : D22 (communiqué T4/année 2025), 2026 Financial Guidance — coût des ventes 2026-2030 → Guidance opex GAAP 2026 entre $1.6 et $1.7 Md et rémunération en actions entre $180 et $200 M ; pas de coût des ventes
+    cherché (dossier) : D4 (10-K 2025), états financiers — coût des ventes → Aucune ligne de coût des ventes (société sans produit commercial en 2025)
+- #couts × impot · croissance_de_long_terme · introuvable
+    méthode : pas au dossier (lecture du lot 2) ; le dehors reste à chercher
+    cherché (dossier) : D3 (10-Q T3 2026), état du résultat et note 14 impôts ; D4 (10-K 2025), note 14 Income taxes ; D9/D14/D17/D22 (communiqués résultats) — taux de croissance de l'impôt sur le résultat à l'horizon de con → Aucun taux de croissance prévisionnel de l'impôt ; seulement des charges/benefits d'impôt historiques (ex. D3 L167 'Benefit from income taxes 2,353', D4 note 14 'Effective tax rate 0.0%') et aucune pr
+- #couts × impot · montant_annuel · introuvable
+    méthode : pas au dossier (lecture du lot 2) ; le dehors reste à chercher
+    cherché (dossier) : D3 (10-Q T3 2026) état du résultat, lignes 166-167 ; D4 (10-K 2025) note 14 Income taxes ; D9, D14, D17, D22 communiqués — montant d'impôt sur le résultat prévu pour exercices 2026-2030 → Aucune prévision d'impôt ; uniquement des montants historiques (D3 L167 'Benefit from income taxes 2,353' pour le trimestre/9 mois 2026 ; D4 note 14 'The Company recorded no income tax expense or bene
+- zoldonrasib × crc 1l · annee_de_lancement · introuvable
+    méthode : pas au dossier (lecture du lot 2) ; le dehors reste à chercher
+    cherché (dossier) : D3 (10-Q T3 2026), MD&A et notes ; D4 (10-K 2025), Business/Clinical Development ; D9, D14, D17, D22 (communiqués trimestriels) ; D5/D23 (pipeline) ; D6 (proxy) — année de lancement commercial de zold → Aucune année de lancement. D3 L804 : « We currently expect to provide a clinical data update and the trial design for RASonate 312 in the first half of 2027. » ; D9 L53-54 : « The company is initiatin
+- zoldonrasib × crc 1l · annee_du_pic · introuvable
+    méthode : pas au dossier (lecture du lot 2) ; le dehors reste à chercher
+    cherché (dossier) : D3, D4, D9, D14, D17, D22, D5/D23, D6 — année du pic de ventes de zoldonrasib en 1L CRC → Aucune projection de ventes ni année de pic pour zoldonrasib/CRC ; seules mentions de développement clinique (RASonate 312, data update 1H 2027).
+- zoldonrasib × crc 1l · fin_d_exclusivite · introuvable
+    méthode : pas au dossier (lecture du lot 2) ; le dehors reste à chercher
+    cherché (dossier) : D4 (10-K 2025) Item 1 Business—Intellectual Property ; D3 (10-K/10-Q) Risk Factors brevets — fin d'exclusivité / expiration de brevet pour zoldonrasib en CRC → D4 L275-276 : portefeuille RAS(ON) « expected to expire between 2031 ... and 2045 » et RAS companion inhibitors « between 2035 and 2043 » — pas de date spécifique à zoldonrasib/CRC. D3 L1731 : brevets
+- zoldonrasib × crc 1l · probabilite_de_succes · introuvable
+    méthode : pas au dossier (lecture du lot 2) ; le dehors reste à chercher
+    cherché (dossier) : D3, D4, D9, D14, D17, D22, D6 — probabilité de succès (POS) pour zoldonrasib en CRC 1L → Aucune probabilité de succès publiée ; seules descriptions qualitatives (« encouraging objective response rates and disease control rates » D9 L53).
+- zoldonrasib × crc 1l · ventes_au_pic · introuvable
+    méthode : pas au dossier (lecture du lot 2) ; le dehors reste à chercher
+    cherché (dossier) : D3, D4, D9, D14, D17, D22, D5/D23, D6 — ventes au pic de zoldonrasib en 1L CRC → Aucune estimation de ventes au pic ; aucune projection de chiffre d'affaires par ligne/produit dans le dossier.
+- #societe × actions · dilution_nette · introuvable
+    méthode : pas au dossier (lecture du lot 2) ; le dehors reste à chercher
+    cherché (dossier) : D3 (10-Q T3 2026), tableau des actions diluées exclues (L727-L735) et note 15 — dilution nette prévisionnelle 2026-2030 en %/an → seulement des actions potentiellement dilutives à une date (options, RSU, ESPP, notes convertibles, warrants) et le nombre moyen pondéré d'actions de la période ; aucune variation annuelle prévisionne
+    cherché (dossier) : D4 (10-K 2025), note 12 Common stock et note 15 Net loss per share — dilution nette prévisionnelle → actions réservées et potentiellement dilutives au 31/12/2025 ; pas de prévision de dilution en %/an
+    cherché (dossier) : D9, D14, D17, D22 (communiqués de résultats trimestriels), section Financial Guidance — hypothèse de dilution nette → guidance de charges opérationnelles GAAP et de rémunération en actions uniquement ; aucune dilution en %/an
+    cherché (dossier) : D6 (proxy statement 2026), tableaux d'actions en circulation et plans d'équité — dilution nette prévisionnelle → actions en circulation, BPA et plans ; pas de prévision de dilution annuelle
+- ras on inhibitors × #plateformes · depense_de_developpement · introuvable
+    méthode : pas au dossier (lecture du lot 2) ; le dehors reste à chercher
+    cherché (dossier) : D4 (10-K 2025), tableau des composantes du R&D (L1437-L1450) et note 2 (L1829-L1838) — dépense de développement pour les programmes précoces / plateforme RAS(ON) Inhibitors, exercices 2026-2030 → Le tableau ne détaille que par programme clinique (Daraxonrasib, Zoldonrasib, Elironrasib, RMC-5127, RAS companion inhibitors, Preclinical programs) pour 2025 et 2024 ; aucune ligne « RAS(ON) Inhibito
+    cherché (dossier) : D3 (10-Q T3 2026), tableau R&D L889-L902 et MD&A L884-L905 — dépense de développement par programme/plateforme pour l'exercice 2026 et suivants → Détail par programme clinique pour les 3 et 9 mois clos le 30/09/2026 (RASONQUE, Zoldonrasib, Elironrasib, RMC-5127, RAS companion inhibitors, Preclinical programs) ; pas de ligne « RAS(ON) Inhibitors
+    cherché (dossier) : D9 (communiqué T3 2026), section Financial Guidance L80-L81 — dépense de développement par ligne pour 2026 → Guidance de charges opérationnelles GAAP totales 2026 de 2,1 à 2,2 Md$ (dont stock-based compensation 270-290 M$) ; pas de ventilation par programme/plateforme.
+    cherché (dossier) : D14 (communiqué T2 2026) L71-L72 et D17 (communiqué T1 2026) L77-L78 — guidance de dépenses par programme → Guidance de charges opérationnelles GAAP totales 2026 (2,1-2,2 Md$ puis 1,7-1,8 Md$) et stock-based compensation ; aucune ventilation par ligne/programme.
+    cherché (dossier) : D22 (communiqué T4/année 2025) L83-L84 — guidance 2026 par programme → Guidance de charges opérationnelles GAAP 2026 entre 1,6 et 1,7 Md$ ; pas de détail par programme.
+- daraxonrasib × nsclc 2l · ventes_au_pic · introuvable
+    méthode : pas au dossier (lecture du lot 2) ; le dehors reste à chercher
+    cherché (dossier) : D3 (10-Q T3 2026), MD&A et notes ; D4 (10-K 2025), Item 1 Business et MD&A ; D9/D14/D17/D22 (communiqués trimestriels) ; D6 (proxy) ; D1, D5, D7, D23 (pages web) — recherche de 'peak sales', 'peak rev → Aucun chiffre de ventes au pic. On trouve seulement des estimations de population de patients (D3 L774 : 'more than 190,000 new RAS mutant cancer diagnoses each year in the U.S.', dont ~60,000 NSCLC) 
+- daraxonrasib × pdac 1l · ventes_au_pic · introuvable
+    méthode : pas au dossier (lecture du lot 2) ; le dehors reste à chercher
+    cherché (dossier) : D3 (10-Q T3 2026), MD&A et notes ; D4 (10-K 2025) ; D9, D14, D17, D22 (communiqués trimestriels) ; D6 (proxy) ; D1, D5, D7, D23 (pages web) ; D2, D8, D10-D13, D15-D16, D18-D21 (8-K) — ventes au pic /  → Aucun chiffre de ventes au pic ni de prévision de chiffre d'affaires par ligne. Le dossier ne contient que des données historiques (produit net 197,559 k$ au T3 2026), des royalties (4,55%/2,50%/1,00%
+- daraxonrasib × pdac adjuvant · ventes_au_pic · introuvable
+    méthode : pas au dossier (lecture du lot 2) ; le dehors reste à chercher
+    cherché (dossier) : D3 (10-Q T3 2026), MD&A et notes ; D4 (10-K 2025), Item 1 Business et MD&A ; D9, D14, D17, D22 (communiqués trimestriels) ; D6 (proxy) ; D1, D5, D7, D23 (pages web) — ventes au pic / peak sales annuel → Aucun chiffre de ventes au pic ni de prévision de chiffre d'affaires par ligne. Les documents ne donnent que des données historiques (produit net 197,559 k$ au T3 2026), des estimations de population 
+- zoldonrasib × pdac 1l · ventes_au_pic · introuvable
+    méthode : pas au dossier (lecture du lot 2) ; le dehors reste à chercher
+    cherché (dossier) : D3 (10-Q T3 2026), Item 2 MD&A et notes ; D4 (10-K 2025) ; D9, D14, D17, D22 (communiqués trimestriels) ; D6 (proxy) ; D1, D5, D7, D23 (pages web pipeline/investisseurs) — ventes au pic / peak sales a → Aucun chiffre de ventes au pic ni de prévision de chiffre d'affaires par ligne : les documents ne donnent que des données cliniques (ORR, DCR, PFS, OS), des tailles de population (ex. ~56 000 patients
+
+## Refus (0)
+
+## Non lues (0)
+
+## Bilan : 3 trouvées au dossier, 30 pas au dossier, 0 refus, 0 non lues, sur 33 hypothèses ; 17 lectures, 0.0148 $
+
+## Lignes à approcher (17, plafond restant 0.4852 $)
+  #societe × reperes : modélisables ['consensus_des_analystes', 'prevision_de_la_direction'] ; à estimer [] ; rechange non
+  daraxonrasib × pdac 2l : modélisables ['part_de_marche', 'taille_du_marche'] ; à estimer ['croissance_de_long_terme', 'croissance_du_marche'] ; rechange possible
+  #couts × recherche_developpement : modélisables [] ; à estimer ['croissance_de_long_terme'] ; rechange non
+  #couts × frais_commerciaux_administratifs : modélisables ['montant_annuel'] ; à estimer ['croissance_de_long_terme'] ; rechange possible
+  #couts × remuneration_en_actions : modélisables [] ; à estimer ['croissance_de_long_terme'] ; rechange non
+  #couts × besoin_en_fonds_de_roulement : modélisables ['montant_annuel'] ; à estimer ['croissance_de_long_terme'] ; rechange possible
+  #couts × investissements_corporels : modélisables ['montant_annuel'] ; à estimer ['croissance_de_long_terme'] ; rechange possible
+  #couts × amortissements : modélisables [] ; à estimer ['croissance_de_long_terme'] ; rechange non
+  #couts × cout_des_ventes : modélisables ['montant_annuel'] ; à estimer ['croissance_de_long_terme'] ; rechange possible
+  #couts × impot : modélisables ['montant_annuel'] ; à estimer ['croissance_de_long_terme'] ; rechange possible
+  zoldonrasib × crc 1l : modélisables ['probabilite_de_succes', 'ventes_au_pic'] ; à estimer ['annee_de_lancement', 'annee_du_pic', 'fin_d_exclusivite'] ; rechange possible
+  #societe × actions : modélisables ['dilution_nette'] ; à estimer [] ; rechange non
+  daraxonrasib × nsclc 2l : modélisables ['ventes_au_pic'] ; à estimer [] ; rechange possible
+  daraxonrasib × pdac 1l : modélisables ['ventes_au_pic'] ; à estimer [] ; rechange possible
+  daraxonrasib × pdac adjuvant : modélisables ['ventes_au_pic'] ; à estimer [] ; rechange possible
+  ras on inhibitors × #plateformes : modélisables ['depense_de_developpement'] ; à estimer [] ; rechange possible
+  zoldonrasib × pdac 1l : modélisables ['ventes_au_pic'] ; à estimer [] ; rechange possible
+  [lecture #18] 1457094 car. — 0.02415 $ (cumul 0.0389 $) — 11 s
+  [lecture #19] 1458988 car. — 0.00107 $ (cumul 0.0400 $) — 10 s
+  [lecture #20] 1456268 car. — 0.00088 $ (cumul 0.0409 $) — 5 s
+  [lecture #21] 1455598 car. — 0.00090 $ (cumul 0.0418 $) — 9 s
+  [lecture #22] 1455813 car. — 0.00086 $ (cumul 0.0427 $) — 4 s
+  [lecture #23] 1456123 car. — 0.00089 $ (cumul 0.0435 $) — 13 s
+  [lecture #24] 1455584 car. — 0.00090 $ (cumul 0.0444 $) — 5 s
+  [lecture #25] 1458682 car. — 0.00114 $ (cumul 0.0456 $) — 17 s
+  [lecture #26] 1455973 car. — 0.00086 $ (cumul 0.0465 $) — 9 s
+  [lecture #27] 1458207 car. — 0.00103 $ (cumul 0.0475 $) — 8 s
+  [lecture #28] 1458182 car. — 0.00103 $ (cumul 0.0485 $) — 7 s
+  [lecture #29] 1458188 car. — 0.00101 $ (cumul 0.0495 $) — 8 s
+  [lecture #30] 1459323 car. — 0.00097 $ (cumul 0.0505 $) — 5 s
+  [lecture #31] 1458181 car. — 0.00100 $ (cumul 0.0515 $) — 10 s
+
+## Méthodes de rechange (8)
+- daraxonrasib × pdac 2l → population_penetration_valeur : rejouée par M7, commande ['croissance_de_long_terme', 'part_de_marche', 'population_observable', 'taux_de_penetration', 'valeur_par_unite']
+    motif : La méthode actuelle (marché × part) ne se publie pas : ni la taille du marché PDAC 2L+ en dollars ni la part de daraxonrasib ne sont déclarées par quiconque (le dossier ne donne que des revenus produits et des populations de patients). La méthode population × pénétration × valeur par unité × part prise reconstruit le marché depuis des grandeurs publiées sous responsabilité : incidence/prévalence du PDAC et des mutations RAS (registres du cancer type SEER/ACS, publications épidémiologiques), lignes de traitement et taux de traitement (études de pratique), prix de liste publié (WAC de RASONQUE, prix des comparateurs), et part prise observable via les données de prescription/ventes de médicaments oncologiques.
+- #couts × cout_des_ventes → part_du_chiffre_affaires : rejouée par M7, commande ['part_du_chiffre_affaires', 'part_normative']
+    motif : La méthode actuelle (montant annuel du coût des ventes) n'a aucun moteur publié : la société ne donne aucune guidance de coût des ventes, seulement des opex. Le coût des ventes est désormais une part du chiffre d'affaires (produit RASONQUE vendu à un prix publié de 39 800 $/30 jours) ; la part (marge brute) se publie chez des comparables commercialisant des thérapies oncologiques orales et dans les états financiers de la société dès qu'un exercice complet de ventes existe.
+- #couts × impot → taux_d_impot : rejouée par M7, commande ['part_normative', 'taux_d_impot']
+    motif : La méthode actuelle (montant annuel d'impôt) n'a aucun moteur publié : la société est en perte fiscale, l'impôt est nul ou un crédit, et aucune prévision d'impôt n'est diffusée. La méthode « taux d'impôt » a des moteurs publiables : le taux effectif d'impôt sur le résultat avant impôt se lit dans les comptes (réconciliation du taux effectif, note Income taxes) et le résultat avant impôt est projetable à partir de lignes publiées (produit net, R&D, SG&A, charges financières).
+- zoldonrasib × crc 1l → population_penetration_valeur : rejouée par M7, commande ['croissance_de_long_terme', 'part_de_marche', 'population_observable', 'taux_de_penetration', 'valeur_par_unite']
+    motif : La méthode actuelle repose sur des moteurs (probabilité de succès, ventes au pic, année du pic, fin d'exclusivité) qui ne sont publiés par personne sous responsabilité éditoriale pour une ligne en développement. La méthode population × pénétration × valeur par unité × part prise reconstruit le marché depuis des grandeurs publiées : incidence du cancer colorectal aux États-Unis (registres SEER/NCI, American Cancer Society), prévalence de la mutation KRAS G12D dans le CRC (littérature Foundation Medicine / études épidémiologiques), prix de liste publié des thérapies ciblées oncologiques comparables (WAC Medicare/analystes) et part de marché des entrants dans une classe. Les moteurs de cette méthode se publient, ceux de la méthode actuelle non.
+- daraxonrasib × nsclc 2l → population_penetration_valeur : rejouée par M7, commande ['croissance_de_long_terme', 'part_de_marche', 'population_observable', 'taux_de_penetration', 'valeur_par_unite']
+    motif : La méthode actuelle repose sur des moteurs (probabilité de succès, ventes au pic, année du pic) qui ne sont publiés par personne et relèvent de jugements internes. La méthode population × pénétration × valeur par unité × part prise reconstruit le marché depuis des grandeurs publiées sous responsabilité : incidence et prévalence du cancer du poumon et des mutations RAS (registres de cancer, ACS Cancer Facts, publications épidémiologiques), prix de liste publié (WAC de RASONQUE divulgué dans le 8-K), et part de marché observable via analogues cotés (sotorasib/adagrasib, KRAS G12C).
+- daraxonrasib × pdac 1l → population_penetration_valeur : rejouée par M7, commande ['croissance_de_long_terme', 'part_de_marche', 'population_observable', 'taux_de_penetration', 'valeur_par_unite']
+    motif : La méthode actuelle repose sur des ventes au pic et une probabilité de succès propres à la ligne, que la société ne publie pas (le dossier ne contient que des revenus historiques du lancement 2L). En revanche, la population adressable du 1L PDAC peut se reconstruire depuis des statistiques publiques (incidence du cancer du pancréas, taux de mutation RAS, taux de stade métastatique) et le prix unitaire est publié (WAC de RASONQUE, 39 800 $/30 jours, D12) ; la part prise reste à estimer mais ses moteurs amont se publient.
+- daraxonrasib × pdac adjuvant → population_penetration_valeur : rejouée par M7, commande ['croissance_de_long_terme', 'part_de_marche', 'population_observable', 'taux_de_penetration', 'valeur_par_unite']
+    motif : La méthode actuelle repose sur des moteurs (probabilité de succès, ventes au pic, année du pic, fin d'exclusivité) qui ne sont publiés par personne sous responsabilité : ce sont des jugements internes de la société. La méthode population × pénétration × valeur par unité × part prise reconstruit le marché depuis des grandeurs publiées : incidence du cancer du pancréas et taux de résection (registres de cancer type SEER/ACS/Globocan), prix public publié (WAC de RASONQUE, 39 800 $/30 jours, et prix des comparateurs), et part de marché observable via les analogues approuvés (sotorasib, adagrasib) ou les guidelines NCCN. Les moteurs de cette méthode se publient, ceux de la méthode actuelle non.
+- zoldonrasib × pdac 1l → population_penetration_valeur : rejouée par M7, commande ['croissance_de_long_terme', 'part_de_marche', 'population_observable', 'taux_de_penetration', 'valeur_par_unite']
+    motif : La méthode actuelle repose sur des ventes au pic et une probabilité de succès propres à la ligne, que la société ne publie pas (aucune prévision par produit dans le dossier). La méthode population × pénétration × valeur par unité × part prise se reconstruit depuis des grandeurs publiées sous responsabilité : incidence du cancer du pancréas et taux de mutation RAS G12D (registres de cancer / ACS / Foundation Medicine), prix de vente publié du RASONQUE (WAC 39 800 $/30 jours, D12) comme référence de valeur par patient-année, et part de marché observable via analogues commercialisés.
+
+## Modélisations gardées (4)
+- daraxonrasib × pdac 2l · part_de_marche = Taux d'adoption de RASONQUE parmi les oncologues traitant le PDAC 2L+ aux États-Unis [(0-1)] × Part des prescriptions de 2L+ PDAC captée par RASONQUE parmi les prescripteurs adoptants [(0-1)]
+    motif : La part prise n'est jamais déclarée ; on peut la reconstruire comme le produit d'un taux d'adoption par les prescripteurs et d'une part de prescriptions captée, grandeurs observables via les données de prescription et de remboursement publiées par des tiers (sociétés de données de santé, payeurs, registres de pharmacie).
+    · Taux d'adoption de RASONQUE parmi les oncologues traitant le PDAC 2L+ aux États-Unis — Part des oncologues/centres traitant des patients PDAC métastatique après au moins une ligne qui ont prescrit RASONQUE au moins une fois, États-Unis, par année  — cherché par « oncology prescriber adoption daraxonrasib pancreatic cancer »
+    · Part des prescriptions de 2L+ PDAC captée par RASONQUE parmi les prescripteurs adoptants — Part des prescriptions de traitement systémique de 2L+ PDAC attribuées à RASONQUE chez les prescripteurs qui l'utilisent, États-Unis, par année (A1-A5). — cherché par « daraxonrasib share of prescriptions pancreatic cancer »
+- #couts × frais_commerciaux_administratifs · montant_annuel = Effectif total de la société (salariés) [unités] × Coût moyen par salarié (rémunération, charges et frais généraux par tête) [$/unité/an]
+    motif : Le montant SG&A annuel n'est pas publié en prévision par la société (seulement des charges opérationnelles totales agrégées et des SG&A historiques). On peut le reconstruire comme effectif total (unités) × coût moyen par salarié ($/unité/an), deux grandeurs que la société publie en historique (effectif dans le 10-K) et que des comparables cotés ou des enquêtes de rémunération publient sous leur responsabilité ; l'effectif futur peut lui-même être approché par la croissance d'effectif observée chez des sociétés comparables de même stade.
+    · Effectif total de la société (salariés) — Nombre de salariés à temps plein de Revolution Medicines en fin d'exercice, périmètre consolidé mondial, exercices A1 à A5 (projection à partir de l'effectif hi — cherché par « headcount full-time employees oncology company annual report »
+    · Coût moyen par salarié (rémunération, charges et frais généraux par tête) — Dépense annuelle moyenne par salarié (salaires, avantages, stock-based compensation et frais généraux alloués) pour des sociétés biopharmaceutiques cotées de ta — cherché par « biopharma SG&A expense per employee benchmark »
+- #couts × impot · montant_annuel = Taux effectif d'impôt sur le résultat avant impôt [(0-1)] × Résultat avant impôt [$/an]
+    motif : Le montant d'impôt n'est pas publié en prévision, mais il se décompose en un taux effectif d'impôt (observable dans la réconciliation du taux effectif des comptes annuels et trimestriels) appliqué à un résultat avant impôt lui-même reconstituable à partir de lignes publiées (produit net, R&D, SG&A, résultat non opérationnel). Les deux grandeurs se publient sous responsabilité de la société (états financiers) et, pour le résultat avant impôt, des comparables cotés.
+    · Taux effectif d'impôt sur le résultat avant impôt — Taux effectif (impôt comptabilisé / résultat avant impôt) de Revolution Medicines, périmètre consolidé mondial, exercice annuel, tel que publié dans la réconcil — cherché par « effective tax rate reconciliation income taxes annual report »
+    · Résultat avant impôt — Résultat avant impôt consolidé de Revolution Medicines sur l'exercice (produit net moins R&D, SG&A et résultat non opérationnel), reconstitué à partir des ligne — cherché par « loss before income taxes guidance operating expenses »
+- zoldonrasib × crc 1l · probabilite_de_succes = Taux de base de succès phase 3 → approbation en oncologie (toutes classes) [(0-1)] × Facteur d'ajustement pour thérapie ciblée avec biomarqueur sélectionné [(0-1)]
+    motif : La probabilité de succès n'est publiée par personne pour cette ligne précise, mais elle peut être approchée comme le produit d'un taux de base de succès de phase 3 en oncologie (publié par des études académiques de taux d'attrition, ex. Biomedtracker/Informa, Clinical Development Success Rates) et d'un facteur d'ajustement lié au profil de la classe (biomarqueur sélectionné, indication). Les deux grandeurs sont publiées sous responsabilité d'études de marché et de revues académiques.
+    · Taux de base de succès phase 3 → approbation en oncologie (toutes classes) — Proportion de programmes oncologiques entrés en phase 3 qui obtiennent une approbation réglementaire, toutes modalités confondues, sur la période 2010-2025, mon — cherché par « clinical development success rates oncology phase 3 approval »
+    · Facteur d'ajustement pour thérapie ciblée avec biomarqueur sélectionné — Ratio du taux de succès des thérapies ciblées avec biomarqueur vs taux de base oncologique, issu des mêmes études d'attrition, période 2010-2025 — cherché par « targeted therapy biomarker success rate oncology attrition »
+
+## Sans voie (13)
+  - daraxonrasib × pdac 2l · croissance_de_long_terme : sans dimension : s'estime sur une classe de référence
+  - daraxonrasib × pdac 2l · croissance_du_marche : sans dimension : s'estime sur une classe de référence
+  - #couts × recherche_developpement · croissance_de_long_terme : sans dimension : s'estime sur une classe de référence
+  - #couts × frais_commerciaux_administratifs · croissance_de_long_terme : sans dimension : s'estime sur une classe de référence
+  - #couts × remuneration_en_actions · croissance_de_long_terme : sans dimension : s'estime sur une classe de référence
+  - #couts × besoin_en_fonds_de_roulement · croissance_de_long_terme : sans dimension : s'estime sur une classe de référence
+  - #couts × investissements_corporels · croissance_de_long_terme : sans dimension : s'estime sur une classe de référence
+  - #couts × amortissements · croissance_de_long_terme : sans dimension : s'estime sur une classe de référence
+  - #couts × cout_des_ventes · croissance_de_long_terme : sans dimension : s'estime sur une classe de référence
+  - #couts × impot · croissance_de_long_terme : sans dimension : s'estime sur une classe de référence
+  - zoldonrasib × crc 1l · annee_de_lancement : sans dimension : s'estime sur une classe de référence
+  - zoldonrasib × crc 1l · annee_du_pic : sans dimension : s'estime sur une classe de référence
+  - zoldonrasib × crc 1l · fin_d_exclusivite : sans dimension : s'estime sur une classe de référence
+
+## Refus (13)
+  - repères de l'année 1 · consensus_des_analystes : modélisation refusée — « repères de l'année 1 · consensus des analystes » : les unités ne se composent pas — {'an': -2, '$': 1} ≠ {'$': 1, 'an': -1}
+  - repères de l'année 1 · prevision_de_la_direction : modélisation refusée — « Patients éligibles annuels (PDAC métastatique précédemment traité, États-Unis) » : mots de recherche refusés par la collecte (9 mots proposés, la collecte en admet 8) | « repères de l'année 1 · prévision de la direction » : les unités ne se composent pas — {'an': -2, '$': 1} ≠ {'$': 1}
+  - daraxonrasib × PDAC · 2L+ · taille_du_marche : modélisation refusée — « daraxonrasib × PDAC · 2L+ · taille du marché » : les unités ne se composent pas — {'an': -2, '$': 1} ≠ {'$': 1, 'an': -1}
+  - besoin en fonds de roulement · montant_annuel : modélisation refusée — « besoin en fonds de roulement · montant annuel » : les unités ne se composent pas — {'$': 2, 'an': 1} ≠ {'$': 1, 'an': -1}
+  - investissements corporels · montant_annuel : modélisation refusée — « Surface de laboratoires et bureaux occupée (ou à aménager) par la société » : mots de recherche refusés par la collecte (10 mots proposés, la collecte en admet 8) | « Dépense d'aménagement et d'équipement par pied carré de laboratoire » : mots de recherche refusés par la collecte (11 mots proposés, la collecte en admet 8) | « in
+  - coût des ventes · montant_annuel : modélisation refusée — « Coût de fabrication par cure de 30 jours » : mots de recherche refusés par la collecte (10 mots proposés, la collecte en admet 8)
+  - zoldonrasib × CRC · 1L [KRAS G12D] · ventes_au_pic : modélisation refusée — « Prix annuel par patient d'une thérapie ciblée oncologique orale comparable » : mots de recherche refusés par la collecte (9 mots proposés, la collecte en admet 8) | « zoldonrasib × CRC · 1L [KRAS G12D] · ventes au pic » : les unités ne se composent pas — {'an': -2, '$': 1} ≠ {'$': 1, 'an': -1}
+  - actions et dilution · dilution_nette : modélisation refusée — « Actions nouvelles nettes émises sur l'exercice (rémunération en actions + levées + conversions − rachats) » : mots de recherche refusés par la collecte (11 mots proposés, la collecte en admet 8) | « Nombre moyen pondéré d'actions ordinaires en circulation sur l'exercice » : mots de recherche refusés par la collecte (9 mots proposés, l
+  - daraxonrasib × NSCLC · 2L+ [RAS G12 / RAS mutant] · ventes_au_pic : modélisation refusée — « Nouveaux cas annuels de cancer du poumon non à petites cellules (NSCLC) aux États-Unis » : mots de recherche refusés par la collecte (9 mots proposés, la collecte en admet 8) | « daraxonrasib × NSCLC · 2L+ [RAS G12 / RAS mutant] · ventes au pic » : les unités ne se composent pas — {'an': -2, '$': 1} ≠ {'$'
+  - daraxonrasib × PDAC · 1L · ventes_au_pic : modélisation refusée — « Nouveaux cas annuels de cancer du pancréas aux États-Unis » : mots de recherche refusés par la collecte (10 mots proposés, la collecte en admet 8) | « daraxonrasib × PDAC · 1L · ventes au pic » : les unités ne se composent pas — {'an': -2, '$': 1} ≠ {'$': 1, 'an': -1}
+  - daraxonrasib × PDAC · adjuvant · ventes_au_pic : modélisation refusée — « Patients incidents de cancer du pancréas réséqués éligibles à un traitement adjuvant (États-Unis) » : mots de recherche refusés par la collecte (9 mots proposés, la collecte en admet 8) | « daraxonrasib × PDAC · adjuvant · ventes au pic » : les unités ne se composent pas — {'an': -2, '$': 1} ≠ {'$': 1, 'an': -1}
+  - programmes précoces et plateforme de « RAS(ON) Inhibitors » · depense_de_developpement : modélisation refusée — « Effectif affecté aux programmes précoces et à la plateforme » : mots de recherche refusés par la collecte (36 mots proposés, la collecte en admet 8) | « Coût annuel par employé de R&D » : mots de recherche refusés par la collecte (31 mots proposés, la collecte en admet 8)
+  - zoldonrasib × PDAC · 1L · ventes_au_pic : modélisation refusée — « Nouveaux cas annuels de PDAC métastatique en 1L aux États-Unis » : mots de recherche refusés par la collecte (15 mots proposés, la collecte en admet 8) | « Taux de pénétration du zoldonrasib dans la population G12D 1L traitée » : mots de recherche refusés par la collecte (9 mots proposés, la collecte en admet 8) | « Valeur annuelle
+
+## Bilan de la proposition : 4 modélisations gardées, 8 rechanges gardées, 13 refus, 13 sans voie ; 14 appels, 0.0367 $
+
+(transaction annulée : rien n'est rangé)

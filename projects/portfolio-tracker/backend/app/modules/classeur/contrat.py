@@ -538,6 +538,14 @@ def retenir(classeur: Classeur, gestes: Sequence[Geste], *, referentiel_: Mappin
     return G.retenir(classeur, gestes, ref=referentiel_)
 
 
+def catalogue_des_methodes(genre: str, *, referentiel_: Mapping[str, Any] | None = None
+                           ) -> dict[str, Mapping[str, Any]]:
+    """Les méthodes qu'une ligne de ce genre peut prendre par le geste « changer de méthode » (détenteur unique :
+    celui que le rejeu des gestes applique). Lecture seule ; n'entre pas dans la clé d'un classeur."""
+    from . import gestes as G
+    return G.catalogue(referentiel_ if referentiel_ is not None else referentiel(), genre)
+
+
 async def journal(depot: Depot, emetteur: str) -> list[GesteRange]:
     """Le journal de vos gestes sur le classeur de l'émetteur, dans l'ordre (annulations comprises)."""
     from . import gestes as G

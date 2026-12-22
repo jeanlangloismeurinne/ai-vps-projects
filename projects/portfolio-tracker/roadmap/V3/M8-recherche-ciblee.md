@@ -412,3 +412,35 @@ modèle est le lot 4b.
   2L » couvre donc deux lignes qui ne commandent pas la même variable. La clé découpe aujourd'hui une variable
   commandée par toutes ses lignes (refus nommé sinon) ; à trancher au lot 4b : la part d'une ligne vendue devient un
   repère sur son niveau de pic (marché × part à maturité), pas une hypothèse.
+
+### Lot 4b-1 CONSTRUIT et mesuré le 2026-12-22 (contrat 1.5.0, référentiel 1.5.0 ; aucune migration, rien de branché)
+
+Détail : `app/modules/recherche/ARCHITECTURE.md` § « Lot 4b-1 ». Le modèle propose comment approcher chaque
+introuvable ; le code vérifie ; aucun chiffre n'est demandé (la recherche des ingrédients est le lot 4b-2).
+
+- **Construit** (`approche.py`) : lignes à approcher (introuvables seules ; sans dimension → classe de référence ;
+  un repère — consensus, prévision de la direction — ne se reconstruit jamais) ; une proposition par ligne, chemise
+  du dossier en tête (cache) ; méthode de rechange rejouée par M7, seulement si un **moteur** manque et que M7 admet
+  le geste ; modélisation vérifiée par ses unités (ingrédients au sort `a_chercher`, la fiche reste introuvable et
+  porte sa modélisation) ; ingrédient = grandeur visée, mots refusés par la collecte : refusés ; **renvoi une fois**
+  avec les refus du code (#136, débrayable `approche.renvoi`).
+- **Contrôles** : `check_recherche` [L13] (208/0), négatif : voir le commit ; suite : voir `checks/LIGNE_DE_BASE.md`.
+- **Mesure réelle** (`tools/mesurer_recherche.sh approcher TICKER`, transaction annulée, « pas au dossier » tenant
+  lieu d'introuvables ; sorties : `mesures/2026-12-22-m8-lot4b1/`) : ≈ 0,025 $ par société pour la proposition (cache :
+  0,03 $ le premier appel, puis ≈ 0,001 $). Sans renvoi : NVDA 4 modélisations gardées / 13 refus, RVMD 4 / 13 ; **avec
+  renvoi : NVDA 5 / 11, RVMD 10 / 7** (deux indications de RVMD désormais modélisées avec la durée de traitement).
+  Justes : Hyperscale = capex des hyperscalers × part consacrée aux accélérateurs × part prise ; ventes au pic =
+  nouveaux cas × part mutée × pénétration × durée × prix. Faibles : « nombre de clients × dépense moyenne » pour un
+  marché.
+- **Constats (causes, pas exemples)** :
+  1. **Une part se décompose naturellement en QUOTIENT** (coût ÷ chiffre d'affaires, ventes ÷ marché) : la forme
+     « produit seul » les refuse toutes (8 lignes de coûts NVDA, parts de marché). Non changé : la part d'un coût
+     vient de l'historique (pente du lot 2 bis) ; une part de marché en quotient serait circulaire.
+  2. **Un flux annuel × un prix annuel** (nouveaux cas par an × prix annuel) donne des $/an² : le modèle oublie la
+     durée de traitement ; le renvoi en corrige une partie (3 indications sur 5 restent refusées).
+  3. **Les méthodes de rechange acceptées par M7 sont souvent fausses pour un fonds** : les lignes en développement
+     de RVMD passent de « lancement, pic » à « population × pénétration » (perdent probabilité de succès et
+     calendrier) ; tous les coûts de NVDA passent en « montant annuel » (contre l'arbitrage de la pente) ; les coûts
+     de RVMD, société sans chiffre d'affaires, en « part du chiffre d'affaires ». **Question posée à l'utilisateur.**
+  4. Corrigé en route : le consensus de RVMD était « modélisé » (patients × durée × prix) — un repère ne se
+     reconstruit plus.
