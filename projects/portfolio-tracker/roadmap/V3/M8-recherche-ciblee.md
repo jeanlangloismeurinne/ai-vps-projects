@@ -178,7 +178,9 @@ d'erreur publié par passage ».
 2. **Lot 2 — la lecture du dossier** (payant, plafonné) : chemise d'une case, lecture, citations vérifiées ;
    « déjà au dossier » détecté (I6, I7).
 3. **Lot 3 — la recherche au dehors** par le chemin de M2 (« il manque X ») ; la famille presse et **7b**.
-4. **Lot 4 — la méthode de rechange** : proposition motivée par l'introuvable, via le geste de M7.
+4. **Lot 4 — la méthode de rechange et la clé de répartition** (arbitrages 1-2 « après le lot 3 ») : proposition
+   motivée par l'introuvable, via le geste de M7 ; un chiffre réuni découpé par une clé sourcée ; consensus
+   reconstitué (7b) ; leviers de coût (a)-(c).
 5. **Lot 5 — l'écran et vos gestes** (valider, corriger, refuser), aperçu, journal.
 6. **Lot 6 — passage réel** NVDA et RVMD, mesures I7, I10, I11 publiées ; tri soldé.
 
@@ -336,5 +338,50 @@ journaliste. Détail du construit : `app/modules/recherche/ARCHITECTURE.md` § �
 - **Coût** : la lecture est négligeable (cache : 0,0003 $ par lecture après la première) ; l'évaluation des sources
   inconnues domine au premier passage d'une société (≈ 0,2 $), puis s'amortit.
 
-**Questions pour l'utilisateur (avant le lot 4)** — voir la fin de la conversation du 2026-12-22 et le compte rendu
-qui suivra.
+**Questions pour l'utilisateur (avant le lot 4)** — rendues le 2026-12-22, ci-dessous.
+
+### Arbitrages du 2026-12-22 (après le lot 3)
+
+1. **Un chiffre introuvable s'approxime par une méthode nouvelle** (consigne de l'utilisateur) : une donnée que ni le
+   dossier ni le dehors ne rendent n'est pas laissée vide ; M8 définit une méthode pour l'approcher à partir de
+   grandeurs qu'on peut aller chercher (lot 4).
+2. **Un chiffre publié pour deux lignes réunies se sépare par une clé de répartition** (consigne de l'utilisateur,
+   remplace l'option « repère de groupe » proposée) : Leerink 7,6 Md$ pour daraxonrasib 1L **et** 2L → le fonds
+   découpe ce chiffre entre les deux lignes selon une clé, la clé étant elle-même faite de données à aller chercher
+   (lot 4). La somme des parts égale le chiffre réuni par construction.
+3. **Consensus reconstitué** (option a, acceptée) : à défaut d'un consensus publié, le code calcule bas / moyenne /
+   haut des prévisions de courtiers nommés — au moins 3 courtiers distincts, même exercice, publiées depuis moins de
+   3 mois — marqué « consensus reconstitué (n courtiers) ». En dessous de 3 : chaque prévision reste un repère nommé.
+4. **Coût du dehors** (question de l'utilisateur : « 0,75 € me semble élevé ») — relevé sur les sorties du lot 3 :
+   les 0,75 $ couvraient **tout le banc** (trois passages : NVDA deux fois, RVMD une fois, dont la première évaluation
+   de ≈ 35 sources inconnues), pas une société. Par société et par passage : lecture du dossier 0,01-0,04 $ ;
+   recherche au dehors 0,04-0,15 $ (Exa ≈ 0,007-0,023 $ par recherche, 5 à 9 recherches) ; évaluation des sources
+   nouvelles ≈ 0,2 $ **au premier passage seulement** (une source jugée est gardée). Leviers retenus pour le lot 4 :
+   (a) **une recherche par produit et grandeur, pas par ligne** (RVMD : 4 recherches « ventes au pic » quasi
+   identiques pour daraxonrasib → 1) ; (b) **le dehors ne repart pas à chaque passage** : seulement pour une case
+   nouvelle ou dont la valeur a passé sa fraîcheur ; (c) l'évaluation d'une source n'est demandée que pour un
+   document que la lecture montrerait.
+
+
+### Lot 4 — proposé le 2026-12-22 (à valider avant construction)
+
+*Ce que ferait un vrai fonds* : quand un chiffre manque, l'analyste le reconstruit à partir de grandeurs que
+quelqu'un publie (en pharmacie, les ventes au pic se tirent du nombre de patients × part traitée × prix × durée de
+traitement ; en matériel, le marché se tire de la dépense des clients × part consacrée) ; quand un chiffre couvre
+deux lignes, il le découpe avec une clé qu'il peut sourcer, et il dit laquelle.
+
+Lu sur les sorties du lot 3 (gratuit), les introuvables tombent en trois cas :
+
+| Cas | Exemple réel | Ce que fait le lot 4 |
+|---|---|---|
+| La **méthode de la ligne** demande ce que personne ne publie | NVDA Hyperscale : pas de « marché des accélérateurs », mais la dépense des hyperscalers est publiée (JPMorgan ≈ 1 400 Md$, Morgan Stanley ≈ 1 600 Md$ en 2027) | proposer une autre méthode du catalogue de M7 dont les moteurs se publient (`depense_des_clients_et_part`), par le geste « changer de méthode » |
+| Un **moteur** est introuvable, la méthode est juste | RVMD ventes au pic de chaque indication | approcher le moteur par un produit de grandeurs observables (patients × part traitée × prix annuel × durée), dimensions vérifiées par le code (`approximation.py` de M7, étendu au moteur) |
+| Un chiffre **réuni** couvre plusieurs lignes | Leerink 7,6 Md$ pour PDAC 1L + 2L | part de chaque ligne = chiffre réuni × clé ; clé = une grandeur par ligne prise **à la même source** ; la somme des parts égale le chiffre réuni |
+
+- Les ingrédients d'une méthode ou d'une clé deviennent de nouvelles cases de la commande (dossier, puis dehors),
+  **un seul étage** : un ingrédient introuvable n'ouvre pas une nouvelle méthode, il est nommé.
+- Le modèle propose (méthode, ingrédients, mots de recherche, motif tiré de ce qui manque) ; le code vérifie
+  (dimensions, catalogue, clé à somme 1, même source) et calcule ; vous validez par l'aperçu de M7.
+- **Clé de répartition, ordre 0** : le nombre de patients (ou d'unités) de chaque ligne ; **raffinement débrayable** :
+  × durée de traitement (une 2ᵉ ligne se traite moins longtemps qu'une 1ʳᵉ). Clé incomplète → pas de découpage, le
+  chiffre réuni reste un repère sur la somme des lignes, nommé.
