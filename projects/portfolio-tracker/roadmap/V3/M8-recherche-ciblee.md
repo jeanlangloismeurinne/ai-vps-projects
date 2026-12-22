@@ -252,3 +252,15 @@ commander à la recherche que l'année 1 et le niveau de long terme des coûts, 
 par la convergence du classeur ; ou (b) garder la commande année par année (la recherche les laissera presque toutes
 « pas au dossier », puis à l'estimation) ? Et : l'écart posé autour d'un chiffre seul (± 10 % société, ± 25 % cabinet)
 vous convient-il comme valeur de départ ?
+
+### Arbitrages du 2026-12-22 (suite, après le lot 2)
+
+1. **Coûts : l'année 1 et le niveau de long terme** (option a). L'année 1 vient de la prévision de la direction ou de
+   la tendance récente (M4) ; le niveau de long terme est la part normative ; le code calcule les années 2 à 5 en
+   pente régulière (calcul neuf, gratuit). **Réserve de l'utilisateur** : certaines lignes demandent une trajectoire
+   propre (les investissements d'un programme de centres de données ne sont pas récurrents) — règle à proposer.
+2. **Écart autour d'un chiffre seul** (« que ferait un fonds ? » → proposition acceptée) : ± 10 % (société) et
+   ± 25 % (cabinet) restent la règle de départ, débrayable ; **la fourchette du consensus des analystes la remplace**
+   quand elle existe (déjà au classeur, M7 lot 7a) ; **un chiffre de cabinet seul est décalé vers le bas**
+   (− 35 % / + 15 %, valeur de départ corrigeable). **En attente** : régler l'écart d'une prévision de la direction
+   sur la façon dont la société a tenu ses prévisions passées (suppose de conserver les anciennes prévisions).
