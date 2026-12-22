@@ -1,6 +1,6 @@
 ---
 project: newsletter-summary
-updated: 2026-12-21
+updated: 2026-12-22
 role: >
   Prompt de reprise du moteur de résumé de mails. État : en production ; la newsletter (8h) et les alias
   à la demande (`summary@…`) passent par un moteur unique. Aucun chantier en cours — un 360° est proposé.
@@ -44,6 +44,14 @@ Spec et docs : `docs/gmail-forward/` (`SPEC.md`, `TUTORIEL.md`, `CONSTATS.md`, `
   (chemin `portfolio-tracker/roadmap/provenance-cards/00-REPRISE.md` disparu depuis la réorganisation du 2026-09-13).
 
 ## Reste à faire / dettes ouvertes
+
+- **2026-12-22 — adresse de transfert Gmail unique (livré, déployé, commits 3f93cbb + Hub 592ee69)** : `GMAIL_SHARED_FORWARD=newsletter@…`
+  posé en prod ; les nouvelles règles transfèrent toutes à cette adresse et le moteur range d'après l'expéditeur
+  (`README.md` § Alias). Motif : Google n'a pas d'API pour ajouter une adresse de transfert sur un compte personnel.
+  Suite 12/12, mutations 95/95. **Jamais exécuté avec un vrai mail transféré** : à vérifier sur la 1re règle vers
+  `veille+public` — ligne `emails` avec `alias_id = 7` et `gmail_rule_id` renseigné, puis présente dans le digest de 8h.
+  Les 2 règles `veille+spatial` gardent leur transfert direct (fonctionne) ; elles basculeront à leur prochaine modification.
+  Limite connue : une règle « mots exclus » n'est pas rejouée par le moteur (Gmail a déjà filtré).
 
 - **2026-12-21 — synthèse fusionnée (livrée, déployée, commit 7b4c43c)** : 2ᵉ e-mail « 🧩 Synthèse <alias>@ » après
   chaque envoi groupé (détail : `README.md` § Synthèse fusionnée). **À vérifier le 2026-12-22 après 8h** : deux
