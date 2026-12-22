@@ -148,7 +148,7 @@ mutations=(
 # [L9] le plus ou moins publié ignoré (écart du référentiel à la place).
 "$DO¦        elif isinstance(v.get(\"plus_ou_moins\"), Mapping):¦        elif False:¦[L9] prévision : 280,0 M\$ ± 2 % publiés"
 # [L9] l'écart d'un chiffre seul pris au rang « société » pour tous.
-"$DO¦    ecart = float(r[\"dossier\"][\"ecart_d_un_chiffre_seul\"][rang])¦    ecart = float(r[\"dossier\"][\"ecart_d_un_chiffre_seul\"][\"societe\"])¦[L9] cabinet cité : nommé, daté"
+"$DO¦    e = d[\"ecart_d_un_chiffre_seul\"][rang]¦    e = d[\"ecart_d_un_chiffre_seul\"][\"societe\"]¦[L9] cabinet cité : nommé, daté"
 # [L9] la fourchette seule prend le bas pour central.
 "$DO¦                central, p_c, extra, methode = (bas + haut) / 2, p_b, [p_h], \"milieu de la fourchette publiée\"¦                central, p_c, extra, methode = bas, p_b, [p_h], \"milieu de la fourchette publiée\"¦[L9] fourchette seule : bas et haut cités, le milieu par le code"
 # [L9] une colonne non commandée acceptée.
@@ -162,7 +162,35 @@ mutations=(
 # [L9] une lecture pour tout (plus de groupe par ligne).
 "$DO¦        par.setdefault(c.ligne, []).append(c)¦        par.setdefault((\"tout\", \"\"), []).append(c)¦[L9] une lecture par ligne"
 # [L1] l'écart par rang n'est plus validé.
-"$CO¦    exige(set(e1) == set(C.RANGS_DE_SOURCE) and all(0 < float(x) < 1 for x in e1.values()),¦    exige(True or set(e1) == set(C.RANGS_DE_SOURCE),¦[L1] refusé : dossier — un écart manquant"
+"$CO¦    exige(set(e1) == set(C.RANGS_DE_SOURCE) and all(¦    exige(True or set(e1) == set(C.RANGS_DE_SOURCE) and all(¦[L1] refusé : dossier — un écart manquant"
+# [L1] un écart en nombre seul (symétrique, ancienne forme) passe.
+"$CO¦        isinstance(x, Mapping) and set(x) == {\"bas\", \"haut\"} and all(0 < float(y) < 1 for y in x.values())¦        all(0 < float(y) < 1 for y in (x.values() if isinstance(x, Mapping) else [x]))¦[L1] refusé : écart d'un rang symétrique en nombre seul"
+# [L1] une variable inconnue dans l'écart par consensus passe.
+"$CO¦    exige(isinstance(ec.get(\"variables\"), list) and set(ec[\"variables\"]) <= set(variables),¦    exige(True,¦[L1] refusé : écart par consensus : variable inconnue"
+# [L1] la cassure n'est plus validée.
+"$CO¦    exige(float(pt[\"cassure\"]) > 1, \"pente.cassure ≤ 1\")¦    pass¦[L1] refusé : pente.cassure ≤ 1"
+# [L1] un long terme hors de la méthode passe.
+"$CO¦        exige(mid in mc and lt in (mc[mid].get(\"convergence\") or []),¦        exige(mid in mc,¦[L1] refusé : pente : long terme hors de la méthode"
+# [L10] la pente atteint le long terme en année 5 au lieu de l'année 10.
+"$CO¦            t = (rang[col] - rang[premiere]) / (n - rang[premiere])¦            t = (rang[col] - rang[premiere]) / (5 - rang[premiere])¦[L10] pente : A2-A5"
+# [L10] la pente remplace une année publiée.
+"$CO¦        manquantes = [col for col in cmd.colonnes if f.valeur(col) is None and col in rang]¦        manquantes = [col for col in cmd.colonnes if col in rang and col != \"A1\"]¦[L10] (a) une année publiée"
+# [L10] la pièce du long terme perdue.
+"$CO¦        pieces = tuple(dict.fromkeys(list(f.pieces) + list(g.pieces)))  # type: ignore[union-attr]¦        pieces = f.pieces¦[L10] la pente est nommée et porte les pièces"
+# [L10] une pente sans long terme.
+"$CO¦        if v1 is None or lt is None:¦        if v1 is None:¦[L10] sans niveau de long terme : aucune pente"
+# [L10] un débat n'arrête plus la pente.
+"$CO¦    if debats:¦    if False:¦[L10] (c) une ligne touchée par un débat"
+# [L10] une cassure n'arrête plus la pente.
+"$CO¦    if len(passe) >= 2 and max(passe) >= f * min(passe):¦    if False:¦[L10] (b) cassure dans l'historique"
+# [L10] le calendrier propre n'est plus signalé.
+"$CO¦        if k in propres:¦        if False:¦[L10] le calendrier propre est une exception"
+# [L10] la synthèse n'applique plus la pente.
+"$CO¦    fiches, propres = pente(classeur, fiches, ref=r)¦    propres = {}¦[L10] la ligne complétée par la pente entre seule"
+# [L10] le consensus n'est plus lu.
+"$DO¦    if variable in (d.get(\"ecart_par_consensus\") or {}).get(\"variables\", ()):¦    if False:¦[L10] chiffre d'affaires seul"
+# [L10] l'écart du cabinet redevient symétrique.
+"$DO¦    e_bas, e_haut = float(e[\"bas\"]), float(e[\"haut\"])¦    e_bas, e_haut = float(e[\"haut\"]), float(e[\"haut\"])¦[L10] chiffre d'un cabinet seul"
 # [L9] la durée de la période n'est plus confrontée.
 "$DO¦    if duree != int(attendus):¦    if False:¦[L9] le chiffre d'un trimestre n'est pas celui d'une année"
 # [L9] la fin de la période n'est plus confrontée.

@@ -24,9 +24,10 @@ début de message → cache : **≈ 0,04 $ par société et par passage**), une 
 le code (période datée, échelle, écrit dans la phrase, mot pour mot par M3). `check_recherche` 96/0, négatif 80/80,
 suite 8566 (seul rouge connu). Mesure réelle (`tools/mesurer_recherche.sh lire TICKER`, transaction annulée) : NVDA 1/30
 trouvées, RVMD 2/33, 0 refus — la commande demande des années futures que la société ne publie pas ; premier « déjà au
-dossier » réel : Hyperscale par trimestre (commentaires du CFO) absent du classeur → M4/M7. **Prochain : la question du
-§5 lot 2 à l'utilisateur** (coûts : année 1 + niveau de long terme seulement, la transition calculée ? écart d'un
-chiffre seul ±10/±25 % ?), puis lot 3 (le dehors). Réserve M7 : votre regard sur l'écran du classeur (H12), puis archivage.
+dossier » réel : Hyperscale par trimestre (commentaires du CFO) absent du classeur → M4/M7. **Questions du lot 2 RENDUES le 2026-12-22** (M8 § « Arbitrages … (suite) ») : coûts = année 1 + long terme,
+pente calculée, calendrier propre sur trois signaux ; écart d'un chiffre seul = consensus d'abord, cabinet décalé vers le
+bas ; cache : documents en tête pour toute nouvelle lecture. **Lot 2 bis CONSTRUIT** (contrat/référentiel 1.2.0,
+`check_recherche` 115/0, négatif 94/94, suite 8586). **Prochain : lot 3 (le dehors, chemin « il manque X » de M2, 7b).** Réserve M7 : votre regard sur l'écran du classeur (H12), puis archivage.
 
 **M6 « Carte des sources de profit » OUVERT le 2026-12-12** (`roadmap/V3/M6-carte-sources-profit.md` ; détail du
 construit : `app/modules/carte/ARCHITECTURE.md` ; récit des lots 1 à 4 : archive, « 2026-12-12 — M6 lots 1 à 4 »).

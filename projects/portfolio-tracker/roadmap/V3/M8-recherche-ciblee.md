@@ -264,3 +264,28 @@ vous convient-il comme valeur de départ ?
    quand elle existe (déjà au classeur, M7 lot 7a) ; **un chiffre de cabinet seul est décalé vers le bas**
    (− 35 % / + 15 %, valeur de départ corrigeable). **En attente** : régler l'écart d'une prévision de la direction
    sur la façon dont la société a tenu ses prévisions passées (suppose de conserver les anciennes prévisions).
+3. **Coûts à calendrier propre** (réponse à la réserve du point 1, validé) : par défaut, année 1 + long terme ; une
+   ligne de coût est chiffrée **année par année** (méthode « montant annuel » du classeur) puis revient au niveau de
+   long terme si l'un de trois signaux est présent : (a) le dossier porte un plan pluriannuel pour cette ligne
+   (programme annoncé, prévision au-delà de l'année 1) ; (b) cassure dans les 3 exercices d'historique (part du
+   chiffre d'affaires doublée ou divisée par deux — calculée par le code, gratuit) ; (c) l'utilisateur ou un débat
+   de la carte la signale. Pas de scission entretien / programme dans le classeur tant qu'une société réelle ne la
+   demande pas.
+4. **Cache** (mesuré le 2026-12-22, gratuit : NVDA chemise 1,58 M car. ; carte ≈ 180 000 car. renvoyés ≈ 7 fois, ses
+   documents presque tous dans la chemise ; filtres 16-36 000 car.) : le cache ne sert que le DÉBUT identique d'une
+   demande, et chaque module commence par sa consigne → aucun partage aujourd'hui. Gain d'une chemise commune :
+   1 à 2 centimes par société, au prix d'une revalidation de la carte et de la suppression des points de
+   validation entre modules. Retenu : (1) **toute nouvelle lecture du dossier met les documents en tête, la consigne
+   ensuite** (lots 3, 4, M9-M10, dans la séance de la recherche) ; (2) la carte ne sera réordonnée qu'à sa prochaine
+   modification, avec mesure ; (3) jamais de fusion des questions en un seul appel.
+
+### Lot 2 bis CONSTRUIT le 2026-12-22 (contrat 1.2.0, référentiel 1.2.0 ; gratuit, rien de branché)
+
+Les arbitrages 1 à 3 ci-dessus dans le code (détail : `app/modules/recherche/ARCHITECTURE.md` § « Lot 2 bis ») :
+pente des coûts (année 1 → long terme atteint en année 10, années publiées gardées, pièces des deux bouts), calendrier
+propre (débat, cassure de l'historique ×2) en exception nommée, écart d'un chiffre seul (consensus pour le chiffre
+d'affaires, cabinet − 35 % / + 15 %). La commande à la lecture n'a pas changé : elle accepte déjà une réponse partielle
+(souvent l'année 1 seule) ; la pente complète ensuite. `check_recherche` 115/0 ([L10]), négatif 94/94, suite 8586
+(seul rouge connu). Constat en route : M7 utilise `part_normative` (« part du chiffre d'affaires à l'horizon ») comme
+long terme du **taux d'impôt** — même unité de fraction, mais la définition ne le dit pas : à reprendre à la
+prochaine version du classeur.

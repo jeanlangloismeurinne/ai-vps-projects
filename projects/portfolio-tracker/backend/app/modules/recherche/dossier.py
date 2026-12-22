@@ -215,6 +215,26 @@ async def _citation(depot: Any, x: Any, *, unite: str, docs: Mapping[str, C.Docu
         periode=periode)
 
 
+def ecart_d_un_chiffre_seul(classeur: m7.Classeur, variable: str, colonne: str, rang: str, r: Mapping[str, Any]
+                            ) -> tuple[float, float, str]:
+    """L'écart posé autour d'un chiffre seul (arbitrage du 2026-12-22) : pour une grandeur de chiffre d'affaires, celui
+    de la fourchette du consensus des analystes de la même colonne au classeur (l'année 1 pour un chiffre sans
+    période) ; sinon celui du rang de la source (un cabinet seul décalé vers le bas). Rend (bas, haut, méthode)."""
+    d = r["dossier"]
+    if variable in (d.get("ecart_par_consensus") or {}).get("variables", ()):
+        col = colonne or str(r["repere"]["colonne"])
+        cs = classeur.case(tuple(r["repere"]["ligne"]), str(r["repere"]["consensus"]), col)  # type: ignore[arg-type]
+        if cs is not None and None not in (cs.bas, cs.central, cs.haut) and cs.central > 0 \
+                and cs.bas <= cs.central <= cs.haut:
+            e_bas, e_haut = 1 - cs.bas / cs.central, cs.haut / cs.central - 1
+            return e_bas, e_haut, (f"chiffre seul : − {100 * e_bas:.3g} % / + {100 * e_haut:.3g} % (fourchette du "
+                                   f"consensus des analystes, {col})")
+    e = d["ecart_d_un_chiffre_seul"][rang]
+    e_bas, e_haut = float(e["bas"]), float(e["haut"])
+    return e_bas, e_haut, (f"chiffre seul : − {100 * e_bas:g} % / + {100 * e_haut:g} % (écart du référentiel, "
+                           f"source {rang})")
+
+
 async def _fiche(depot: Any, h: Mapping[str, Any], c: m7.Commande, *, classeur: m7.Classeur,
                  docs: Mapping[str, C.DocumentMontre], r: Mapping[str, Any], emetteur: str, auteur: str, le: str
                  ) -> tuple[C.Fiche | None, list[str]]:
@@ -242,7 +262,6 @@ async def _fiche(depot: Any, h: Mapping[str, Any], c: m7.Commande, *, classeur: 
     cabinet = str(h.get("cabinet") or "").strip()
     periode = str(h.get("periode") or "").strip()
     unite = str(m7.referentiel()["variables"].get(c.variable, {}).get("unite", ""))
-    ecart = float(r["dossier"]["ecart_d_un_chiffre_seul"][rang])
     kw = dict(unite=unite, docs=docs, r=r, emetteur=emetteur, auteur=auteur, le=le, periode=periode, rang=rang,
               cabinet=cabinet, date_du_cabinet=str(h.get("date_du_cabinet") or "").strip())
     valeurs, pieces, methodes, cites = [], [], [], []
@@ -300,8 +319,9 @@ async def _fiche(depot: Any, h: Mapping[str, Any], c: m7.Commande, *, classeur: 
             extra, methode = [p_e], f"plus ou moins publié ({100 * ecart_publie:g} %)"
         else:
             central, p_c = centre  # type: ignore[misc]
-            bas, haut = sorted((central * (1 - ecart), central * (1 + ecart)))
-            extra, methode = [], f"chiffre seul : ± {100 * ecart:g} % (écart du référentiel, source {rang})"
+            e_bas, e_haut, methode = ecart_d_un_chiffre_seul(classeur, c.variable, col, rang, r)
+            bas, haut = sorted((central * (1 - e_bas), central * (1 + e_haut)))
+            extra = []
         vues.add(col)
         valeurs.append(C.Valeur(colonne=col, bas=bas, central=central, haut=haut))
         for p in [p_c] + extra:

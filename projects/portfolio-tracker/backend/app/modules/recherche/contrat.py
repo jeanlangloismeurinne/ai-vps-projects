@@ -19,7 +19,7 @@ from typing import Any, Mapping, Sequence
 
 from app.modules.classeur import contrat as m7
 
-VERSION_CONTRAT = "1.1.0"   # lot 2 : la lecture du dossier (chemise, lecture, période d'une pièce)
+VERSION_CONTRAT = "1.2.0"   # arbitrages après le lot 2 : pente des coûts, calendrier propre, écart d'un chiffre seul
 NOM_DU_MODULE = "recherche"
 
 # ── Le sort d'une fiche ─────────────────────────────────────────────────────────────────────────────

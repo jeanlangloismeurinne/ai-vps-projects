@@ -62,8 +62,24 @@ def valider(r: Mapping[str, Any]) -> None:
           and all(int(x) > 0 for x in (pe.get("mois_par_genre") or {}).values()) and pe.get("mois_par_genre"),
           "dossier.periode : jours_d_ecart ≥ 0, mois_par_genre par genre de colonne")
     e1 = d.get("ecart_d_un_chiffre_seul") or {}
-    exige(set(e1) == set(C.RANGS_DE_SOURCE) and all(0 < float(x) < 1 for x in e1.values()),
-          "dossier.ecart_d_un_chiffre_seul : un écart dans ]0, 1[ par rang de source")
+    exige(set(e1) == set(C.RANGS_DE_SOURCE) and all(
+        isinstance(x, Mapping) and set(x) == {"bas", "haut"} and all(0 < float(y) < 1 for y in x.values())
+        for x in e1.values()), "dossier.ecart_d_un_chiffre_seul : un écart bas et haut dans ]0, 1[ par rang de source")
+    ec = d.get("ecart_par_consensus") or {}
+    exige(isinstance(ec.get("variables"), list) and set(ec["variables"]) <= set(variables),
+          "dossier.ecart_par_consensus.variables : liste de variables du classeur")
+    # Arbitrages du 2026-12-22 (après le lot 2) : la pente des coûts.
+    exige("pente" in r, "section absente : pente")
+    pt = r["pente"]
+    exige(float(pt["cassure"]) > 1, "pente.cassure ≤ 1")
+    mc = m7.referentiel()["methodes_des_couts"]
+    for mid, lt in (pt.get("methodes") or {}).items():
+        exige(mid in mc and lt in (mc[mid].get("convergence") or []),
+              f"pente.methodes : {mid} → {lt} n'est pas une méthode de coût et sa variable de long terme")
+        u_lt, u_m = (variables.get(x, {}).get("unite") for x in (lt, mc[mid]["moteurs"][0]))
+        fractions = set(d.get("unites_en_pourcent") or ()) - {"%/an"}
+        exige(u_lt == u_m or {u_lt, u_m} <= fractions,
+              f"pente.methodes : {mid} — le long terme n'a pas l'unité du moteur")
 
 
 def _charge() -> dict[str, Any]:
@@ -383,6 +399,76 @@ def repere(classeur: m7.Classeur, fiches: Mapping[tuple[Cle, str], C.Fiche], *,
 
 
 # ── Synthèse (arbitrage n° 2, pilotage senior) ──────────────────────────────────────────────────────
+# ── La pente des coûts (arbitrages du 2026-12-22, après le lot 2) ───────────────────────────────────
+def calendrier_propre(classeur: m7.Classeur, cle: Cle, moteur: str, r: Mapping[str, Any]) -> str:
+    """Pourquoi une ligne de coût ne suit pas la pente (vide : elle la suit) : (b) une cassure dans son historique au
+    classeur ; (c) un débat de la carte qui touche l'une de ses hypothèses."""
+    debats = sorted({d for c in classeur.commande if _cle(c.ligne) == cle for d in c.debats})
+    if debats:
+        return f"touchée par un débat de la carte ({', '.join(debats)})"
+    publiees = {c.id for c in classeur.colonnes_publiees()}
+    passe = [x.central for x in classeur.cases if x.ligne == cle and x.variable == moteur and x.colonne in publiees
+             and x.central is not None and x.central > 0]
+    f = float(r["pente"]["cassure"])
+    if len(passe) >= 2 and max(passe) >= f * min(passe):
+        return f"cassure dans l'historique publié ({min(passe):.4g} à {max(passe):.4g}, au moins × {f:g})"
+    return ""
+
+
+def pente(classeur: m7.Classeur, fiches: Sequence[C.Fiche], *, ref: Mapping[str, Any] | None = None
+          ) -> tuple[tuple[C.Fiche, ...], dict[tuple[Cle, str], str]]:
+    """Les années détaillées qu'une ligne de coût n'a pas reçues de sa source, calculées en pente régulière de son
+    année 1 jusqu'à son niveau de long terme, atteint à la dernière année de convergence (bas, central, haut chacun
+    sur sa pente, méthode nommée, pièces des deux bouts). Une année rendue par la source n'est jamais remplacée. Rend
+    les fiches (complétées) et, par hypothèse laissée à son calendrier propre, la raison."""
+    r = _ref(ref)
+    h = m7.referentiel()["horizon"]
+    n = int(h["annees_detaillees"]) + int(h["annees_de_convergence"])
+    rang = {c.id: i for i, c in enumerate((c for c in classeur.colonnes if c.genre == m7.PROJECTION), 1)}
+    mc = m7.referentiel()["methodes_des_couts"]
+    par_cle = {(f.ligne, f.variable): f for f in fiches}
+    complete: dict[tuple[Cle, str], C.Fiche] = {}
+    propres: dict[tuple[Cle, str], str] = {}
+    for lg in classeur.lignes:
+        lt_var = (r["pente"].get("methodes") or {}).get(lg.methode.id)
+        if lt_var is None:
+            continue
+        moteur = str(mc[lg.methode.id]["moteurs"][0])
+        cmd = next((c for c in classeur.commande if _cle(c.ligne) == lg.cle and c.variable == moteur), None)
+        f, g = par_cle.get((lg.cle, moteur)), par_cle.get((lg.cle, lt_var))
+        if cmd is None or f is None or f.sort not in C.SORTS_AVEC_VALEUR:
+            continue
+        manquantes = [col for col in cmd.colonnes if f.valeur(col) is None and col in rang]
+        if not manquantes:
+            continue
+        raison = calendrier_propre(classeur, lg.cle, moteur, r)
+        if raison:
+            propres[(lg.cle, moteur)] = raison
+            continue
+        premiere = min((col for col in cmd.colonnes if col in rang), key=lambda c: rang[c])
+        v1 = f.valeur(premiere)
+        lt = None if g is None or g.sort not in C.SORTS_AVEC_VALEUR else (g.valeur("") or
+                                                                          (g.valeurs[0] if g.valeurs else None))
+        if v1 is None or lt is None:
+            continue
+        nouvelles = []
+        for col in manquantes:
+            t = (rang[col] - rang[premiere]) / (n - rang[premiere])
+            b, c_, hh = sorted(a + (z - a) * t for a, z in ((v1.bas, lt.bas), (v1.central, lt.central),
+                                                             (v1.haut, lt.haut)))
+            nouvelles.append(C.Valeur(colonne=col, bas=b, central=c_, haut=hh))
+        ordre = {col: i for i, col in enumerate(cmd.colonnes)}
+        valeurs = tuple(sorted(list(f.valeurs) + nouvelles, key=lambda v: ordre.get(v.colonne, len(ordre))))
+        pieces = tuple(dict.fromkeys(list(f.pieces) + list(g.pieces)))  # type: ignore[union-attr]
+        motif = (f"{', '.join(manquantes)} : pente de {premiere} ({v1.central:.4g}) jusqu'au long terme "
+                 f"({lt.central:.4g}, {lt_var}) atteint en année {n}")
+        complete[(lg.cle, moteur)] = C.Fiche(
+            ligne=f.ligne, variable=f.variable, sort=f.sort, valeurs=valeurs, pieces=pieces, recherches=f.recherches,
+            methode=f.methode, methode_proposee=f.methode_proposee,
+            motif=f"{f.motif} ; {motif}" if f.motif else motif, autres_methodes=f.autres_methodes)
+    return tuple(complete.get((f.ligne, f.variable), f) for f in fiches), propres
+
+
 def _tirage(graine: str, f: C.Fiche) -> str:
     return hashlib.sha256(f"{graine}|{f.ligne[0]}|{f.ligne[1]}|{f.variable}".encode()).hexdigest()
 
@@ -393,6 +479,7 @@ def synthese(classeur: m7.Classeur, fiches: Sequence[C.Fiche], *, graine: str,
     per = perimetre(classeur, pics=pics, ref=r)
     autorisees = {(_cle(c.ligne), c.variable): c for c in (*per.dans, *per.passe_legere)}
     prov = _provisoires(classeur, pics)
+    fiches, propres = pente(classeur, fiches, ref=r)
     refusees: list[tuple[C.Fiche, str]] = []
     retenues: dict[tuple[Cle, str], C.Fiche] = {}
     signaux: dict[tuple[Cle, str], list[str]] = {}
@@ -424,6 +511,8 @@ def synthese(classeur: m7.Classeur, fiches: Sequence[C.Fiche], *, graine: str,
     traitements: list[C.Traitement] = []
     for k, f in retenues.items():
         sig = list(signaux[k])
+        if k in propres:
+            sig.append(f"calendrier propre : {propres[k]} — les années manquantes restent à chercher, pas de pente")
         if f.sort == C.ESTIMEE:
             sig.append(f"estimation par la méthode « {f.methode} », sans source directe")
         elif f.sort == C.INTROUVABLE:

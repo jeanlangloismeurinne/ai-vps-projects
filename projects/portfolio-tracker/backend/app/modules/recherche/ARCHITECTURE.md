@@ -41,6 +41,20 @@ changer un seuil ne touche aucun fichier de code). Tables (à venir) : préfixe 
 - Sorts du lot 2 : `trouvee`, ou `introuvable` AU DOSSIER avec les recherches nommées (lieu `dossier`) ; le dehors
   (lot 3) et « déjà au dossier » (I7) viennent ensuite.
 
+## Lot 2 bis : arbitrages du 2026-12-22 après le lot 2 (contrat 1.2.0, référentiel 1.2.0 ; gratuit)
+
+- **La pente des coûts** (`coeur.pente`, appliquée en tête de `synthese`) : une ligne de coût dont la méthode figure
+  à `pente.methodes` (part du chiffre d'affaires, taux d'impôt) reçoit ses années détaillées manquantes en pente
+  régulière de son année 1 jusqu'à son niveau de long terme, atteint à la dernière année de convergence (`horizon`
+  de M7) ; bas, central et haut chacun sur sa pente ; méthode nommée ; pièces des deux bouts. Une année rendue par
+  la source n'est jamais remplacée (signal (a) : un plan pluriannuel publié prime) ; sans long terme, pas de pente.
+- **Calendrier propre** (`coeur.calendrier_propre`) : (b) cassure dans l'historique publié de la ligne au classeur
+  (plus haut ≥ `pente.cassure` × plus bas), (c) débat de la carte sur la ligne → pas de pente, exception nommée à la
+  synthèse ; les années manquantes restent à chercher (lots 3-4).
+- **L'écart d'un chiffre seul** (`dossier.ecart_d_un_chiffre_seul`) : bas et haut par rang (cabinet décalé vers le
+  bas, − 35 % / + 15 %) ; pour une grandeur de chiffre d'affaires (`dossier.ecart_par_consensus`), l'écart de la
+  fourchette du consensus de la même colonne au classeur ; liste vide = règle simple.
+
 ## Invariant → assert garant
 
 Contrôle : `checks/check_recherche.py` (hors ligne). Preuve qu'il rougit : `checks/negatif_recherche.sh`.
@@ -55,6 +69,7 @@ Contrôle : `checks/check_recherche.py` (hors ligne). Preuve qu'il rougit : `che
 | L6 | Repère extérieur (I9) | `[L6] …` |
 | L7 | Synthèse : entrées seules, exceptions, refus, moteurs, sondage | `[L7] …` |
 | L8 | Le réel (classeurs NVDA 2480, RVMD 2595 copiés de la production) | `[L8] …` |
+| L10 | Lot 2 bis : pente des coûts (année 1 → long terme, années publiées gardées, pièces), calendrier propre (débat, cassure) en exception, écart d'un chiffre seul (consensus, rang asymétrique), débrayable | `[L10] …` |
 | L9 | Lot 2 : chemise (ordre, entiers, omis nommés, même début), une lecture par ligne, chaque chiffre vérifié (période, échelle, écrit, mot pour mot), fourchettes, refus nommés, échec compté, plafond | `[L9] …` |
 
 ## Limites (ce que la garde ne voit pas)

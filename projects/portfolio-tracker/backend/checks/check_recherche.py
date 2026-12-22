@@ -20,6 +20,11 @@ Hors ligne : aucune base, aucun réseau, aucune dépense ; `negatif_recherche.sh
        (92,9 %), Edge hors, coûts tous dedans, Hugging Face en passe légère ; RVMD — daraxonrasib × PDAC 2L+ (100 %),
        zoldonrasib × CRC 1L par son débat, la plateforme dedans, quatre ventes au pic en passe légère ; NVDA consensus
        A1 lu comme repère
+  [L10] arbitrages du 2026-12-22 après le lot 2 : une ligne de coût reçoit ses années détaillées manquantes en pente
+       de l'année 1 au long terme (année 10), bornes sur leur pente, pièces des deux bouts ; une année publiée n'est
+       jamais remplacée ; sans long terme, pas de pente ; calendrier propre (débat, cassure de l'historique) : pas de
+       pente, exception nommée ; un chiffre d'affaires seul prend l'écart du consensus, sinon l'écart du rang (cabinet
+       décalé vers le bas), débrayable
   [L9] la lecture du dossier (lot 2, modèle simulé, dossier en mémoire) : la chemise montre le dernier document de
        chaque genre d'abord, entier, lignes numérotées, et nomme chaque omis (plafond) ; toutes les lectures commencent
        par la même chemise ; une lecture par ligne ; chaque chiffre cité mot pour mot, écrit dans sa phrase, mis à
@@ -192,7 +197,7 @@ def perim(*a_, **k_):
 
 
 # ── [L1] référentiel ────────────────────────────────────────────────────────────────────────────────
-chk(lambda: REF["version"] == "1.1.0", "[L1] le référentiel se charge et se valide")
+chk(lambda: REF["version"] == "1.2.0", "[L1] le référentiel se charge et se valide")
 for chemin, valeur, quoi in ((("perimetre", "couverture"), 0, "couverture nulle"),
                              (("rupture", "facteur"), 1, "facteur de rupture ≤ 1"),
                              (("passe_legere", "par_methode"), {"inconnue": ["ventes_au_pic"]}, "méthode inconnue"),
@@ -559,8 +564,9 @@ chk(lambda: R.verifier(pv, KF) == (), "[L9] une fiche lue juste ne porte aucun s
 tm = f9(GRAND, "taille_du_marche")
 chk(lambda: [v.colonne for v in tm.valeurs] == ["A1", "A2"] and tm.valeurs[0].central == 3.2e9
     and tm.pieces[0].cabinet == "Gartner" and tm.pieces[0].date == "2026" and tm.pieces[0].rang == R.CABINET_CITE
-    and abs(tm.valeurs[0].bas - 3.2e9 * 0.75) < 1 and "± 25 %" in tm.motif,
-    "[L9] cabinet cité : nommé, daté ; chiffre seul → écart du référentiel selon le rang (± 25 %), nommé")
+    and abs(tm.valeurs[0].bas - 3.2e9 * 0.65) < 1 and abs(tm.valeurs[0].haut - 3.2e9 * 1.15) < 1
+    and "− 35 % / + 15 %" in tm.motif,
+    "[L9] cabinet cité : nommé, daté ; chiffre seul → écart du rang, décalé vers le bas (− 35 % / + 15 %), nommé")
 chk(lambda: "A3 : central — le chiffre '5.0' n'est pas écrit dans la phrase citée" in ref9,
     "[L9] un chiffre absent de la phrase citée est refusé, nommé", )
 chk(lambda: "colonne 'A9' non commandée" in ref9, "[L9] une colonne non commandée est refusée")
@@ -588,8 +594,8 @@ bx = f9(BX, "taille_du_marche")
 chk(lambda: bx.valeurs[0].bas == 100e6 and bx.valeurs[0].haut == 120e6 and bx.valeurs[0].central == 110e6
     and "milieu de la fourchette publiée" in bx.motif, "[L9] fourchette seule : bas et haut cités, le milieu par le code")
 gp = f9(GAMMA, "ventes_au_pic")
-chk(lambda: gp.valeurs[0].central == 1.5e9 and abs(gp.valeurs[0].haut - 1.65e9) < 1 and "± 10 %" in gp.motif,
-    "[L9] chiffre seul de la société : ± 10 %, nommé")
+chk(lambda: gp.valeurs[0].central == 1.5e9 and abs(gp.valeurs[0].haut - 1.65e9) < 1 and abs(gp.valeurs[0].bas - 1.35e9) < 1 and "− 10 % / + 10 %" in gp.motif,
+    "[L9] chiffre seul de la société : − 10 % / + 10 %, nommé")
 chk(lambda: "hypothèse inconnue 'H99'" in ref9, "[L9] une hypothèse inconnue de la réponse est refusée")
 chk(lambda: any("lecture en échec" in m for c, m in lu9.non_lues if tuple(c.ligne) == EPS)
     and abs(lu9.depense_usd - 0.07) < 1e-9, "[L9] une lecture en échec : hypothèses nommées non lues, dépense comptée")
@@ -621,5 +627,106 @@ chk(lambda: _refuse(r_bad), "[L1] refusé : dossier — un écart manquant pour 
 r_bad2 = copy.deepcopy(REF)
 r_bad2["dossier"]["echelles"].pop("pourcent")
 chk(lambda: _refuse(r_bad2), "[L1] refusé : dossier — échelles sans « pourcent »")
+
+# ── [L10] arbitrages du 2026-12-22 après le lot 2 : pente des coûts, calendrier propre, écart d'un chiffre seul ──
+RD_ = ("#couts", "recherche_developpement")
+_MC = K.referentiel()["methodes_des_couts"]["part_du_chiffre_affaires"]
+L_RD = K.Ligne(cle=RD_, nom="R&D", niveau=0, parent=None, genre=K.COUT, statut="",
+               methodes=(K.Methode(id="part_du_chiffre_affaires", libelle="part", moteurs=tuple(_MC["moteurs"]),
+                                   formule=_MC["formule"], convergence=tuple(_MC["convergence"])),))
+H_RD = (K.Case(RD_, "part_du_chiffre_affaires", EX, K.PUBLIE, 0.19, 0.19, 0.19, (P,)),)
+C_RD = (cmd(RD_, "part_du_chiffre_affaires", 0.2), cmd(RD_, "part_normative", 0.2, colonnes=("",)))
+PIECE_LT = R.Piece(document="sha:lt", extrait="long-term R&D of 11% of revenue", rang=R.SOCIETE, date="2026-03-01")
+
+
+def kp(cases=H_RD, commande=C_RD):
+    return classeur(lignes=LIGNES + (L_RD,), cases=CASES + tuple(cases), commande=COMMANDE + tuple(commande))
+
+
+A1_RD = fiche(RD_, "part_du_chiffre_affaires", 0.18, 0.20, 0.22, cols=("A1",))
+LT_RD = fiche(RD_, "part_normative", 0.10, 0.11, 0.12, cols=("",), pieces=(PIECE_LT,))
+
+
+def _var(fs, v="part_du_chiffre_affaires"):
+    return next((f for f in fs if f.variable == v), None)
+
+
+def pente_(k, fs):
+    try:
+        return RC.pente(k, fs)
+    except Exception as exc:  # noqa: BLE001
+        print(f"    (pente levée : {type(exc).__name__} {exc})")
+        return (), {}
+
+
+KP = kp()
+FP, PR = pente_(KP, [A1_RD, LT_RD])
+fp = _var(FP)
+chk(lambda: [v.colonne for v in fp.valeurs] == list(A15) and fp.valeur("A1").central == 0.20
+    and abs(fp.valeur("A2").central - 0.19) < 1e-12 and abs(fp.valeur("A5").central - 0.16) < 1e-12
+    and abs(fp.valeur("A5").bas - (0.18 - 0.08 * 4 / 9)) < 1e-12 and abs(fp.valeur("A5").haut - (0.22 - 0.10 * 4 / 9)) < 1e-12,
+    "[L10] pente : A2-A5 de l'année 1 (20 %) au long terme (11 %) atteint en année 10 — A2 19 %, A5 16 %, bornes sur leur pente")
+chk(lambda: "pente" in fp.motif and "A2, A3, A4, A5" in fp.motif and PIECE_LT in fp.pieces and PIECE in fp.pieces
+    and PR == {}, "[L10] la pente est nommée et porte les pièces des deux bouts")
+chk(lambda: not a(R.verifier(fp, KP), "colonnes rendues"), "[L10] la fiche complétée a toutes ses colonnes")
+A13 = R.Fiche(ligne=RD_, variable="part_du_chiffre_affaires", sort=R.TROUVEE, pieces=(PIECE,), recherches=(DOS,),
+              valeurs=(R.Valeur("A1", 0.18, 0.20, 0.22), R.Valeur("A3", 0.25, 0.25, 0.25)))
+fp3 = _var(pente_(KP, [A13, LT_RD])[0])
+chk(lambda: fp3.valeur("A3").central == 0.25 and "A2, A4, A5" in fp3.motif and fp3.valeur("A2") is not None,
+    "[L10] (a) une année publiée par la source n'est jamais remplacée par la pente")
+fp0 = _var(pente_(KP, [A1_RD])[0])
+chk(lambda: [v.colonne for v in fp0.valeurs] == ["A1"], "[L10] sans niveau de long terme : aucune pente")
+KD = kp(commande=(cmd(RD_, "part_du_chiffre_affaires", 0.2), cmd(RD_, "part_normative", 0.2, colonnes=("",),
+                                                                   debats=("programme",))))
+FD, PD = pente_(KD, [A1_RD, LT_RD])
+chk(lambda: [v.colonne for v in _var(FD).valeurs] == ["A1"]
+    and "débat" in PD.get((RD_, "part_du_chiffre_affaires"), ""),
+    "[L10] (c) une ligne touchée par un débat garde son calendrier propre : pas de pente, raison nommée")
+KC = kp(cases=H_RD + (K.Case(RD_, "part_du_chiffre_affaires", TR, K.PUBLIE, 0.40, 0.40, 0.40, (P,)),))
+FC, PC = pente_(KC, [A1_RD, LT_RD])
+chk(lambda: [v.colonne for v in _var(FC).valeurs] == ["A1"]
+    and "cassure" in PC.get((RD_, "part_du_chiffre_affaires"), ""),
+    "[L10] (b) cassure dans l'historique publié (19 % → 40 %) : calendrier propre, pas de pente")
+SC = synth(KC, [A1_RD, LT_RD], graine="g")
+chk(lambda: any(t.fiche.ligne == RD_ and t.fiche.variable == "part_du_chiffre_affaires"
+                and a(t.signaux, "calendrier propre") for t in SC.exceptions),
+    "[L10] le calendrier propre est une exception de la synthèse, nommée")
+SP = synth(KP, [A1_RD, LT_RD], graine="g")
+chk(lambda: any(t.fiche.ligne == RD_ and t.fiche.variable == "part_du_chiffre_affaires" and t.issue == R.ENTREE_SEULE
+                for t in SP.entrees_seules), "[L10] la ligne complétée par la pente entre seule (aucun signal)")
+
+
+def ecart_(*a_):
+    try:
+        return RD.ecart_d_un_chiffre_seul(*a_)
+    except Exception as exc:  # noqa: BLE001
+        print(f"    (écart levé : {type(exc).__name__} {exc})")
+        return (None, None, "")
+
+
+eb, eh, em = ecart_(KF, "prevision_de_la_direction", "", R.SOCIETE, REF)
+chk(lambda: abs(eb - (1 - 1000 / 1100)) < 1e-12 and abs(eh - (1200 / 1100 - 1)) < 1e-12 and "consensus" in em,
+    "[L10] chiffre d'affaires seul : l'écart de la fourchette du consensus (1 000 / 1 100 / 1 200) remplace ± 10 %")
+chk(lambda: ecart_(KF, "part_du_chiffre_affaires", "A1", R.SOCIETE, REF)[:2] == (0.1, 0.1),
+    "[L10] une grandeur hors chiffre d'affaires garde l'écart du rang")
+chk(lambda: ecart_(classeur(cases=CASES[:-1]), BASE, "A1", R.SOCIETE, REF)[:2] == (0.1, 0.1),
+    "[L10] sans consensus au classeur : l'écart du rang")
+r_deb = copy.deepcopy(REF)
+r_deb["dossier"]["ecart_par_consensus"]["variables"] = []
+chk(lambda: ecart_(KF, "prevision_de_la_direction", "", R.SOCIETE, r_deb)[:2] == (0.1, 0.1),
+    "[L10] débrayage : liste vide → la règle simple")
+chk(lambda: ecart_(KF, "taille_du_marche", "A1", R.CABINET_CITE, REF)[:2] == (0.35, 0.15),
+    "[L10] chiffre d'un cabinet seul : décalé vers le bas (− 35 % / + 15 %)")
+for quoi, chg in (("pente.cassure ≤ 1", lambda r: r["pente"].__setitem__("cassure", 1.0)),
+                  ("pente : méthode inconnue", lambda r: r["pente"]["methodes"].__setitem__("inconnue", "part_normative")),
+                  ("pente : long terme hors de la méthode",
+                   lambda r: r["pente"]["methodes"].__setitem__("part_du_chiffre_affaires", "part_de_marche")),
+                  ("écart d'un rang symétrique en nombre seul",
+                   lambda r: r["dossier"]["ecart_d_un_chiffre_seul"].__setitem__("societe", 0.1)),
+                  ("écart par consensus : variable inconnue",
+                   lambda r: r["dossier"]["ecart_par_consensus"].__setitem__("variables", ["inconnue"]))):
+    r_x = copy.deepcopy(REF)
+    chg(r_x)
+    chk(lambda: _refuse(r_x), f"[L1] refusé : {quoi}")
 
 sys.exit(B.summary())
