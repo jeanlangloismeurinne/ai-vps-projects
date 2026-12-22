@@ -924,8 +924,16 @@ def main() -> int:
     b.check(refusee(R.Demande("derniers_comptes_annuels", "X", sujet="Data Center")),
             "[B14] un sujet sur un genre qui ne se cherche pas sur un sujet est refusé")
     b.check(refusee(R.Demande("liste_des_programmes_ou_produits", "X", sujet="un deux trois quatre cinq six sept huit neuf"))
-            and refusee(R.Demande("liste_des_programmes_ou_produits", "X", sujet="2026")),
-            "[B14] un sujet trop long, ou sans lettre, est refusé")
+            and refusee(R.Demande("liste_des_programmes_ou_produits", "X", sujet="2026"))
+            and refusee(R.Demande("chiffres_de_marche", "X", sujet="2026 / 12")),
+            "[B14] un sujet trop long pour le site, ou sans lettre, est refusé")
+    # Contrat 1.3.0 (2026-12-22) : le plafond est celui du GENRE (le site retient les liens qui portent tous les mots) ;
+    # au web ouvert, une phrase entière est admise.
+    _long = "global gene therapy market size forecast billion dollars 2026 2030 compound growth"
+    b.check(not refusee(R.Demande("chiffres_de_marche", "X", depuis="2025-01-01", sujet=_long))
+            and R.sujet_mots_max("chiffres_de_marche") is None and R.sujet_mots_max("chiffres_sur_la_societe") is None
+            and R.sujet_mots_max("liste_des_programmes_ou_produits") == 8,
+            "[B14] au web ouvert, un sujet long (12 mots) est admis : le plafond de mots est propre au genre du site")
 
     # [B15] les chiffres publiés AU DEHORS (référentiel 1.7.0, web.json 1.3.0 ; M8 lot 3, 2026-12-22) : un genre à sujet
     # obligatoire refuse une demande sans sujet ; il cherche au web ouvert seulement (jamais d'abord dans les domaines de

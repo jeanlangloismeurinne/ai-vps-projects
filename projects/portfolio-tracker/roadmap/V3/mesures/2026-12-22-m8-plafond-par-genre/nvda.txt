@@ -1,0 +1,208 @@
+# NVDA — classeur rang 2480 ; périmètre 28 hypothèses + 2 en passe légère (couverture 92.9 %) ; lu ici : 30
+
+## Chemise : 40 documents, 1,580,853 caractères (≈ 395,213 jetons)
+  D1 presentation_aux_investisseurs  — 16 lignes, 893 car. — https://investor.nvidia.com/events-and-presentations/presentations/default.aspx
+  D2 annonces_importantes 2026-12-09 — 51 lignes, 5,550 car. — https://www.sec.gov/Archives/edgar/data/1045810/000104581026000100/0001045810-26-000100.txt
+  D3 comptes_intermediaires 2026-12-09 — 1202 lignes, 241,410 car. — https://www.sec.gov/Archives/edgar/data/1045810/000104581026000101/nvda-20261025.htm
+  D4 derniers_comptes_annuels 2026-02-25 — 1852 lignes, 351,084 car. — https://www.sec.gov/Archives/edgar/data/1045810/000104581026000021/nvda-20260125.htm
+  D5 liste_des_programmes_ou_produits  — 288 lignes, 18,775 car. — https://www.nvidia.com/en-us/networking/
+  D6 document_de_convocation 2026-05-12 — 1416 lignes, 263,237 car. — https://www.sec.gov/Archives/edgar/data/1045810/000104581026000036/nvda-20260512.htm
+  D7 presentation_aux_investisseurs  — 185 lignes, 10,920 car. — https://s201.q4cdn.com/141608511/files/doc_financials/2027/Q327/NVDA-F3Q27-Quarterly-Presentation.pdf
+  D8 presentation_aux_investisseurs  — 10 lignes, 777 car. — https://investor.nvidia.com/events-and-presentations/presentations/presentation-details/2026/Company-Overview-July/default.aspx
+  D9 annonces_importantes 2026-11-23 — 17 lignes, 3,521 car. — https://www.sec.gov/Archives/edgar/data/1045810/000104581026000090/0001045810-26-000090.txt
+  D10 annonces_importantes 2026-11-23 — 45 lignes, 3,537 car. — https://www.sec.gov/Archives/edgar/data/1045810/000104581026000090/0001045810-26-000090.txt
+  D11 annonces_importantes 2026-11-17 — 194 lignes, 13,158 car. — https://www.sec.gov/Archives/edgar/data/1045810/000104581026000088/0001045810-26-000088.txt
+  D12 annonces_importantes 2026-11-17 — 252 lignes, 26,701 car. — https://www.sec.gov/Archives/edgar/data/1045810/000104581026000088/0001045810-26-000088.txt
+  D13 annonces_importantes 2026-11-17 — 165 lignes, 21,877 car. — https://www.sec.gov/Archives/edgar/data/1045810/000104581026000088/0001045810-26-000088.txt
+  D14 annonces_importantes 2026-11-17 — 49 lignes, 4,721 car. — https://www.sec.gov/Archives/edgar/data/1045810/000104581026000088/0001045810-26-000088.txt
+  D15 annonces_importantes 2026-11-12 — 19 lignes, 3,631 car. — https://www.sec.gov/Archives/edgar/data/1045810/000104581026000082/0001045810-26-000082.txt
+  D16 annonces_importantes 2026-11-12 — 46 lignes, 4,231 car. — https://www.sec.gov/Archives/edgar/data/1045810/000104581026000082/0001045810-26-000082.txt
+  D17 annonces_importantes 2026-09-03 — 56 lignes, 8,428 car. — https://www.sec.gov/Archives/edgar/data/1045810/000104581026000078/0001045810-26-000078.txt
+  D18 annonces_importantes 2026-08-26 — 245 lignes, 23,619 car. — https://www.sec.gov/Archives/edgar/data/1045810/000104581026000073/0001045810-26-000073.txt
+  D19 annonces_importantes 2026-08-26 — 46 lignes, 4,288 car. — https://www.sec.gov/Archives/edgar/data/1045810/000104581026000073/0001045810-26-000073.txt
+  D20 annonces_importantes 2026-08-26 — 158 lignes, 20,479 car. — https://www.sec.gov/Archives/edgar/data/1045810/000104581026000073/0001045810-26-000073.txt
+  D21 annonces_importantes 2026-08-17 — 41 lignes, 10,142 car. — https://www.sec.gov/Archives/edgar/data/1045810/000104581026000069/0001045810-26-000069.txt
+  D22 annonces_importantes 2026-08-17 — 57 lignes, 9,849 car. — https://www.sec.gov/Archives/edgar/data/1045810/000104581026000069/0001045810-26-000069.txt
+  D23 annonces_importantes 2026-07-02 — 44 lignes, 5,649 car. — https://www.sec.gov/Archives/edgar/data/1045810/000104581026000060/0001045810-26-000060.txt
+  D24 annonces_importantes 2026-06-30 — 119 lignes, 7,604 car. — https://www.sec.gov/Archives/edgar/data/1045810/000104581026000056/0001045810-26-000056.txt
+  D25 annonces_importantes 2026-06-18 — 61 lignes, 7,115 car. — https://www.sec.gov/Archives/edgar/data/1045810/000119312526275783/0001193125-26-275783.txt
+  D26 annonces_importantes 2026-05-20 — 236 lignes, 22,071 car. — https://www.sec.gov/Archives/edgar/data/1045810/000104581026000051/0001045810-26-000051.txt
+  D27 annonces_importantes 2026-05-20 — 46 lignes, 4,276 car. — https://www.sec.gov/Archives/edgar/data/1045810/000104581026000051/0001045810-26-000051.txt
+  D28 annonces_importantes 2026-05-20 — 131 lignes, 16,302 car. — https://www.sec.gov/Archives/edgar/data/1045810/000104581026000051/0001045810-26-000051.txt
+  D29 annonces_importantes 2026-05-08 — 41 lignes, 4,166 car. — https://www.sec.gov/Archives/edgar/data/1045810/000104581026000028/0001045810-26-000028.txt
+  D30 annonces_importantes 2026-04-27 — 45 lignes, 5,304 car. — https://www.sec.gov/Archives/edgar/data/1045810/000104581026000026/0001045810-26-000026.txt
+  D31 annonces_importantes 2026-03-06 — 54 lignes, 5,228 car. — https://www.sec.gov/Archives/edgar/data/1045810/000104581026000024/0001045810-26-000024.txt
+  D32 annonces_importantes 2026-02-25 — 178 lignes, 19,387 car. — https://www.sec.gov/Archives/edgar/data/1045810/000104581026000019/0001045810-26-000019.txt
+  D33 annonces_importantes 2026-02-25 — 285 lignes, 27,559 car. — https://www.sec.gov/Archives/edgar/data/1045810/000104581026000019/0001045810-26-000019.txt
+  D34 annonces_importantes 2026-02-25 — 46 lignes, 4,310 car. — https://www.sec.gov/Archives/edgar/data/1045810/000104581026000019/0001045810-26-000019.txt
+  D35 comptes_intermediaires 2026-08-26 — 1037 lignes, 153,416 car. — https://www.sec.gov/Archives/edgar/data/1045810/000104581026000075/nvda-20260726.htm
+  D36 comptes_intermediaires 2026-05-20 — 973 lignes, 141,426 car. — https://www.sec.gov/Archives/edgar/data/1045810/000104581026000052/nvda-20260426.htm
+  D37 liste_des_programmes_ou_produits  — 372 lignes, 22,237 car. — https://www.nvidia.com/en-eu/data-center/dgx-cloud/
+  D38 liste_des_programmes_ou_produits  — 885 lignes, 48,515 car. — https://www.nvidia.com/en-eu/edge-computing/products/igx/
+  D39 liste_des_programmes_ou_produits  — 256 lignes, 15,617 car. — https://www.nvidia.com/en-eu/data-center/products/dsx/
+  D40 liste_des_programmes_ou_produits  — 358 lignes, 19,756 car. — https://www.nvidia.com/en-us/data-center/products/
+  OMIS https://www.nvidia.com/fi-fi/geforce/graphics-cards/ — plafond de 1600000 caractères atteint par des documents prioritaires
+
+## Lectures prévues : 13
+  #societe × reperes : prevision_de_la_direction
+  data center × hyperscale : chiffre_affaires_de_la_ligne, croissance_de_long_terme, croissance_du_marche, part_de_marche, taille_du_marche
+  data center × acie : chiffre_affaires_de_la_ligne, croissance_de_long_terme, croissance_du_marche, part_de_marche, taille_du_marche
+  #couts × cout_des_ventes : part_du_chiffre_affaires, part_normative
+  #couts × besoin_en_fonds_de_roulement : part_du_chiffre_affaires, part_normative
+  #couts × impot : part_normative, taux_d_impot
+  #couts × recherche_developpement : part_du_chiffre_affaires, part_normative
+  #couts × remuneration_en_actions : part_du_chiffre_affaires, part_normative
+  #couts × investissements_corporels : part_du_chiffre_affaires, part_normative
+  #couts × frais_commerciaux_administratifs : part_du_chiffre_affaires, part_normative
+  #couts × amortissements : part_du_chiffre_affaires, part_normative
+  #societe × actions : dilution_nette
+  hugging face : part_de_marche, taille_du_marche
+
+## Suites sans le modèle (27)
+  - #societe × reperes · prevision_de_la_direction : repere — repère : ce qu'un tiers publie se lit, il ne se reconstruit pas
+  - data center × hyperscale · chiffre_affaires_de_la_ligne : historique — se tire des derniers mois publiés (étape 2)
+  - data center × hyperscale · croissance_de_long_terme : comparables — s'ancre sur des cas comparables (étape 4)
+  - data center × hyperscale · croissance_du_marche : comparables — s'ancre sur des cas comparables (étape 4)
+  - data center × hyperscale · part_de_marche : historique — se tire des derniers mois publiés (étape 2)
+  - data center × acie · chiffre_affaires_de_la_ligne : historique — se tire des derniers mois publiés (étape 2)
+  - data center × acie · croissance_de_long_terme : comparables — s'ancre sur des cas comparables (étape 4)
+  - data center × acie · croissance_du_marche : comparables — s'ancre sur des cas comparables (étape 4)
+  - data center × acie · part_de_marche : historique — se tire des derniers mois publiés (étape 2)
+  - #couts × cout_des_ventes · part_du_chiffre_affaires : historique — se tire des derniers mois publiés (étape 2)
+  - #couts × cout_des_ventes · part_normative : comparables — s'ancre sur des cas comparables (étape 4)
+  - #couts × besoin_en_fonds_de_roulement · part_du_chiffre_affaires : historique — se tire des derniers mois publiés (étape 2)
+  - #couts × besoin_en_fonds_de_roulement · part_normative : comparables — s'ancre sur des cas comparables (étape 4)
+  - #couts × impot · part_normative : comparables — s'ancre sur des cas comparables (étape 4)
+  - #couts × impot · taux_d_impot : historique — se tire des derniers mois publiés (étape 2)
+  - #couts × recherche_developpement · part_du_chiffre_affaires : historique — se tire des derniers mois publiés (étape 2)
+  - #couts × recherche_developpement · part_normative : comparables — s'ancre sur des cas comparables (étape 4)
+  - #couts × remuneration_en_actions · part_du_chiffre_affaires : historique — se tire des derniers mois publiés (étape 2)
+  - #couts × remuneration_en_actions · part_normative : comparables — s'ancre sur des cas comparables (étape 4)
+  - #couts × investissements_corporels · part_du_chiffre_affaires : historique — se tire des derniers mois publiés (étape 2)
+  - #couts × investissements_corporels · part_normative : comparables — s'ancre sur des cas comparables (étape 4)
+  - #couts × frais_commerciaux_administratifs · part_du_chiffre_affaires : historique — se tire des derniers mois publiés (étape 2)
+  - #couts × frais_commerciaux_administratifs · part_normative : comparables — s'ancre sur des cas comparables (étape 4)
+  - #couts × amortissements · part_du_chiffre_affaires : historique — se tire des derniers mois publiés (étape 2)
+  - #couts × amortissements · part_normative : comparables — s'ancre sur des cas comparables (étape 4)
+  - #societe × actions · dilution_nette : historique — se tire des derniers mois publiés (étape 2)
+  - hugging face · part_de_marche : historique — se tire des derniers mois publiés (étape 2)
+
+## Lignes à décomposer (3, plafond restant 1.0000 $)
+  data center × hyperscale : ['taille_du_marche']
+  data center × acie : ['taille_du_marche']
+  hugging face : ['taille_du_marche']
+  [lecture #1] 1584382 car. — 0.02935 $ (cumul 0.0294 $) — 38 s
+  [lecture #2] 1586984 car. — 0.00109 $ (cumul 0.0304 $) — 11 s
+  [lecture #3] 1584377 car. — 0.00119 $ (cumul 0.0316 $) — 20 s
+  [lecture #4] 1587929 car. — 0.02956 $ (cumul 0.0612 $) — 33 s
+  [lecture #5] 1584570 car. — 0.00114 $ (cumul 0.0623 $) — 26 s
+  [lecture #6] 1587360 car. — 0.00107 $ (cumul 0.0634 $) — 7 s
+
+## Modélisations gardées (3)
+- data center × hyperscale · taille_du_marche = Dépenses d'investissement annuelles des grands opérateurs de cloud et de l'internet grand public (capex des hyperscalers) [$/an] × Part des dépenses d'investissement des hyperscalers consacrée aux serveurs et infrastructures de calcul accéléré pour l'IA [(0-1)] × Part des serveurs accélérés pour l'IA livrés sous forme de systèmes rack-scale complets (par opposition aux composants revendus par des intégrateurs) [(0-1)]
+    motif : La taille du marché hyperscale adressable par la ligne n'est publiée par personne telle quelle : il faut partir d'une dépense mesurée par un tiers (dépenses d'investissement des grands opérateurs de cloud et de l'internet grand public, ou dépenses mondiales en infrastructures de centres de données), puis la ramener au périmètre de la ligne par la part consacrée aux serveurs accélérés pour l'IA et la part de ces serveurs qui sont des systèmes complets de la société (rack-scale) plutôt que des composants revendus par des intégrateurs. Chaque étage se publie : capex des hyperscalers dans leurs comptes, dépenses d'infrastructure de centres de données par les cabinets d'études, part des serveurs accélérés dans les dépenses serveurs par les études de marché, part des systèmes rack-scale dans les livraisons de serveurs IA par les études de marché.
+    · Dépenses d'investissement annuelles des grands opérateurs de cloud et de l'internet grand public (capex des hyperscalers) [= depense_des_clients] — Monde, exercice fiscal de la ligne, opérateurs hyperscale (cloud public et plus grandes sociétés internet) — société comparable ou concurrente (société comparable ou concurrente) — cherché par « hyperscaler capital expenditure annual 10-K Microsoft Amazon Alphabet Meta capex » (10 mots)
+    · Part des dépenses d'investissement des hyperscalers consacrée aux serveurs et infrastructures de calcul accéléré pour l'IA [= part_consacree] — Monde, dépenses capex hyperscale, part affectée aux serveurs accélérés et à l'infrastructure IA — étude de marché (étude de marché) — cherché par « share of hyperscaler capex spent on AI accelerated servers data center infrastructure » (12 mots)
+    · Part des serveurs accélérés pour l'IA livrés sous forme de systèmes rack-scale complets (par opposition aux composants revendus par des intégrateurs) [= aucune] — Monde, serveurs accélérés pour l'IA livrés aux hyperscalers, part des systèmes rack-scale complets — étude de marché (étude de marché) — cherché par « rack-scale AI server shipments share full systems versus component GPU boards » (11 mots)
+    SIGNAUX DU CODE : aucune recherche nommée
+- data center × acie · taille_du_marche = Dépense mondiale annuelle d'infrastructure des data centers (serveurs, accélérateurs, réseau) [$/an] × Part de la dépense data center consacrée au calcul accéléré pour l'IA (hors serveurs classiques, stockage, immobilier) [(0-1)] × Part de la dépense en calcul accéléré IA portée par les acheteurs non-hyperscale (néoclouds, clouds IA, entreprises, industriels, souverains) [(0-1)] × Part de la dépense en calcul accéléré IA non-hyperscale qui revient au fournisseur d'accélérateurs (nette des CPU, mémoire, intégration et marge OEM/ODM) [(0-1)]
+    motif : La taille du marché ACIE (dépense annuelle des clients servis par l'offre Data Center hors hyperscale : néoclouds, clouds IA, entreprises, industriels, souverains) n'est publiée par personne sous ce périmètre exact ; on la reconstruit en partant d'une population de dépense mesurée par un tiers (dépense mondiale d'infrastructure des data centers, ou dépense cloud/IA des entreprises), puis en appliquant les parts qui la ramènent au périmètre de la ligne : part de la dépense qui va au calcul accéléré IA (hors serveurs classiques, stockage, immobilier), part de cette dépense accélérée qui est le fait de clients non-hyperscale (néoclouds, entreprises, souverains) plutôt que d'hyperscalers, et part de cette dépense qui revient au fournisseur d'accélérateurs (le reste étant CPU, mémoire, intégration, marge des OEM/ODM). Chaque grandeur se publie sous la responsabilité d'un tiers : cabinets d'études (IDC, Gartner, Synergy, Dell'Oro, Omdia, TrendForce) pour la dépense data center et la répartition hyperscale/non-hyperscale, statistiques publiques (BEA, Eurostat, OCDE) pour la dépense TIC des entreprises, et publications de comparables (AMD, Broadcom, Intel) pour la part accélérateurs.
+    · Dépense mondiale annuelle d'infrastructure des data centers (serveurs, accélérateurs, réseau) [= depense_des_clients] — Monde, toutes catégories de clients data centers, période de la ligne — étude de marché (étude de marché) — cherché par « worldwide data center infrastructure spending forecast IDC Gartner Dell'Oro » (9 mots)
+    · Part de la dépense data center consacrée au calcul accéléré pour l'IA (hors serveurs classiques, stockage, immobilier) [= part_consacree] — Monde, dépense data center, période de la ligne — étude de marché (étude de marché) — cherché par « AI accelerator share of data center capex accelerated computing server spending share » (12 mots)
+    · Part de la dépense en calcul accéléré IA portée par les acheteurs non-hyperscale (néoclouds, clouds IA, entreprises, industriels, souverains) [= part_consacree] — Monde, acheteurs de calcul accéléré IA hors hyperscalers, période de la ligne — étude de marché (étude de marché) — cherché par « non-hyperscale share AI infrastructure spending neocloud enterprise sovereign AI capex share » (11 mots)
+    · Part de la dépense en calcul accéléré IA non-hyperscale qui revient au fournisseur d'accélérateurs (nette des CPU, mémoire, intégration et marge OEM/ODM) [= part_consacree] — Monde, achats non-hyperscale de calcul accéléré IA, période de la ligne — société comparable ou concurrente (société comparable ou concurrente) — cherché par « accelerator vendor share of AI server bill of materials GPU content per AI server AMD Intel accelerator revenue share » (19 mots)
+    SIGNAUX DU CODE : aucune recherche nommée
+- hugging face · taille_du_marche = Nombre de développeurs de logiciels dans le monde (population de référence des utilisateurs de plateformes de modèles ouverts) [clients] × Dépense annuelle moyenne par développeur en outils et services logiciels d'IA (abonnements, API, plateformes) [$/client/an] × Part de la dépense des développeurs consacrée aux plateformes de modèles ouverts, datasets et applications (hubs de modèles) [(0-1)]
+    motif : La taille du marché adressable de la ligne (dépense annuelle des clients qu'une plateforme de modèles ouverts, de datasets et d'applications peut servir) n'est publiée par personne sous cette forme agrégée ; elle se reconstitue en partant d'une population mesurée par un tiers (développeurs actifs, entreprises utilisatrices d'IA) puis en appliquant les parts qui la ramènent au périmètre de la ligne (part consacrée aux plateformes de modèles ouverts, part de la dépense captée par les hubs de modèles), sans jamais réintroduire la part prise par la ligne elle-même.
+    · Nombre de développeurs de logiciels dans le monde (population de référence des utilisateurs de plateformes de modèles ouverts) [= population_observable] — Monde, développeurs professionnels et amateurs actifs, année de la période dite — étude de marché (étude de marché) — cherché par « global developer population estimate number of software developers worldwide » (9 mots)
+    · Dépense annuelle moyenne par développeur en outils et services logiciels d'IA (abonnements, API, plateformes) [= revenu_par_client] — Monde, développeurs utilisant des outils d'IA, année de la période dite — étude de marché (étude de marché) — cherché par « average annual spend per developer AI tools software market spend per developer » (12 mots)
+    · Part de la dépense des développeurs consacrée aux plateformes de modèles ouverts, datasets et applications (hubs de modèles) [= part_consacree] — Monde, dépense des développeurs en outils d'IA, année de la période dite — étude de marché (étude de marché) — cherché par « open source AI model hub platform share of AI developer spend » (11 mots)
+    SIGNAUX DU CODE : aucune recherche nommée
+
+## Sans voie (0)
+
+## Refus (0)
+
+## Bilan de la proposition : 3 modélisations gardées, 27 suites sans le modèle, 0 refus, 0 sans voie ; 3 appels, 0.0634 $
+
+# Second passage de la proposition (mêmes fiches)
+
+## Suites sans le modèle (27)
+  - #societe × reperes · prevision_de_la_direction : repere — repère : ce qu'un tiers publie se lit, il ne se reconstruit pas
+  - data center × hyperscale · chiffre_affaires_de_la_ligne : historique — se tire des derniers mois publiés (étape 2)
+  - data center × hyperscale · croissance_de_long_terme : comparables — s'ancre sur des cas comparables (étape 4)
+  - data center × hyperscale · croissance_du_marche : comparables — s'ancre sur des cas comparables (étape 4)
+  - data center × hyperscale · part_de_marche : historique — se tire des derniers mois publiés (étape 2)
+  - data center × acie · chiffre_affaires_de_la_ligne : historique — se tire des derniers mois publiés (étape 2)
+  - data center × acie · croissance_de_long_terme : comparables — s'ancre sur des cas comparables (étape 4)
+  - data center × acie · croissance_du_marche : comparables — s'ancre sur des cas comparables (étape 4)
+  - data center × acie · part_de_marche : historique — se tire des derniers mois publiés (étape 2)
+  - #couts × cout_des_ventes · part_du_chiffre_affaires : historique — se tire des derniers mois publiés (étape 2)
+  - #couts × cout_des_ventes · part_normative : comparables — s'ancre sur des cas comparables (étape 4)
+  - #couts × besoin_en_fonds_de_roulement · part_du_chiffre_affaires : historique — se tire des derniers mois publiés (étape 2)
+  - #couts × besoin_en_fonds_de_roulement · part_normative : comparables — s'ancre sur des cas comparables (étape 4)
+  - #couts × impot · part_normative : comparables — s'ancre sur des cas comparables (étape 4)
+  - #couts × impot · taux_d_impot : historique — se tire des derniers mois publiés (étape 2)
+  - #couts × recherche_developpement · part_du_chiffre_affaires : historique — se tire des derniers mois publiés (étape 2)
+  - #couts × recherche_developpement · part_normative : comparables — s'ancre sur des cas comparables (étape 4)
+  - #couts × remuneration_en_actions · part_du_chiffre_affaires : historique — se tire des derniers mois publiés (étape 2)
+  - #couts × remuneration_en_actions · part_normative : comparables — s'ancre sur des cas comparables (étape 4)
+  - #couts × investissements_corporels · part_du_chiffre_affaires : historique — se tire des derniers mois publiés (étape 2)
+  - #couts × investissements_corporels · part_normative : comparables — s'ancre sur des cas comparables (étape 4)
+  - #couts × frais_commerciaux_administratifs · part_du_chiffre_affaires : historique — se tire des derniers mois publiés (étape 2)
+  - #couts × frais_commerciaux_administratifs · part_normative : comparables — s'ancre sur des cas comparables (étape 4)
+  - #couts × amortissements · part_du_chiffre_affaires : historique — se tire des derniers mois publiés (étape 2)
+  - #couts × amortissements · part_normative : comparables — s'ancre sur des cas comparables (étape 4)
+  - #societe × actions · dilution_nette : historique — se tire des derniers mois publiés (étape 2)
+  - hugging face · part_de_marche : historique — se tire des derniers mois publiés (étape 2)
+
+## Lignes à décomposer (3, plafond restant 0.9366 $)
+  data center × hyperscale : ['taille_du_marche']
+  data center × acie : ['taille_du_marche']
+  hugging face : ['taille_du_marche']
+  [lecture #7] 1584382 car. — 0.00106 $ (cumul 0.0645 $) — 26 s
+  [lecture #8] 1587692 car. — 0.00107 $ (cumul 0.0655 $) — 10 s
+  [lecture #9] 1584377 car. — 0.00105 $ (cumul 0.0666 $) — 9 s
+  [lecture #10] 1587364 car. — 0.00110 $ (cumul 0.0677 $) — 6 s
+  [lecture #11] 1584570 car. — 0.02940 $ (cumul 0.0971 $) — 17 s
+
+## Modélisations gardées (3)
+- data center × hyperscale · taille_du_marche = Dépenses d'investissement (capex) annuelles des principaux opérateurs hyperscale et internet mondiaux (serveurs, réseaux, data centers) [$/an] × Part des capex hyperscale consacrée aux serveurs accélérateurs IA (part de la dépense d'infrastructure affectée au compute accéléré) [(0-1)]
+    motif : La taille du marché hyperscale adressable par la ligne n'est publiée par personne telle quelle : elle se reconstitue en partant d'une dépense mesurée par un tiers (dépenses d'investissement des grands opérateurs de cloud et d'internet), puis en appliquant la part de cette dépense consacrée aux serveurs accélérateurs IA. Les capex des hyperscalers sont publiés sous leur responsabilité dans leurs comptes ; la part des capex affectée aux serveurs accélérateurs est publiée par des cabinets d'études de marché. La part prise par la ligne reste l'hypothèse de la ligne et n'entre pas dans la décomposition.
+    · Dépenses d'investissement (capex) annuelles des principaux opérateurs hyperscale et internet mondiaux (serveurs, réseaux, data centers) [= depense_des_clients] — Monde, exercice fiscal de la ligne (périodes A1-A5), opérateurs hyperscale et grandes sociétés internet (public clouds et plus grandes socié — société comparable ou concurrente (société comparable ou concurrente) — cherché par « hyperscaler capex annual 10-K Alphabet Microsoft Amazon Meta capital expenditures » (10 mots)
+    · Part des capex hyperscale consacrée aux serveurs accélérateurs IA (part de la dépense d'infrastructure affectée au compute accéléré) [= part_consacree] — Monde, opérateurs hyperscale et grandes sociétés internet, période de la ligne — étude de marché (étude de marché) — cherché par « hyperscaler capex share accelerator servers AI infrastructure spending share IDC Omdia » (11 mots)
+    SIGNAUX DU CODE : aucune recherche nommée
+- data center × acie · taille_du_marche = Dépense annuelle mondiale d'infrastructure des centres de données (serveurs, accélérateurs, réseau) [$/an] × Part de la dépense d'infrastructure data center réalisée par les clients non-hyperscale (néoclouds, entreprises, industriels, souverains) [(0-1)] × Part de la dépense non-hyperscale consacrée aux accélérateurs et systèmes d'IA (vs infrastructure générale) [(0-1)]
+    motif : La taille du marché ACIE (dépense annuelle des clients servis par l'offre Data Center hors hyperscale : néoclouds, AI factories d'entreprise, industriels, souverains) n'est publiée par personne en tant que telle ; on la reconstruit en partant d'une population de dépenses mesurée par des tiers (dépense mondiale d'infrastructure des centres de données, ou dépense cloud/IA des entreprises) puis en appliquant les parts qui la ramènent au périmètre ACIE (part non-hyperscale, part accélérateur/IA). Chaque facteur se publie : cabinets d'études pour la dépense data center et cloud, autorités/statistiques pour la population d'entreprises, et la répartition hyperscale/non-hyperscale se déduit des publications des opérateurs et des études de marché. La part que prend la ligne elle-même reste l'hypothèse de part de marché, hors de cette décomposition.
+    · Dépense annuelle mondiale d'infrastructure des centres de données (serveurs, accélérateurs, réseau) [= depense_des_clients] — Monde, tous opérateurs de centres de données, année fiscale de la ligne — étude de marché (étude de marché) — cherché par « data center infrastructure spending forecast worldwide annual » (7 mots)
+    · Part de la dépense d'infrastructure data center réalisée par les clients non-hyperscale (néoclouds, entreprises, industriels, souverains) [= part_consacree] — Monde, segment non-hyperscale des acheteurs de capacité de calcul IA — étude de marché (étude de marché) — cherché par « non-hyperscale share of data center capex neocloud enterprise sovereign » (9 mots)
+    · Part de la dépense non-hyperscale consacrée aux accélérateurs et systèmes d'IA (vs infrastructure générale) [= part_consacree] — Monde, acheteurs non-hyperscale, dépense en accélérateurs IA et systèmes rack — étude de marché (étude de marché) — cherché par « AI accelerator share of enterprise data center spending GPU systems » (10 mots)
+    SIGNAUX DU CODE : aucune recherche nommée
+- hugging face · taille_du_marche = Nombre de développeurs de logiciels professionnels dans le monde [clients] × Part des développeurs professionnels utilisant une plateforme de modèles/datasets open source (hub de modèles) [(0-1)] × Dépense annuelle moyenne par développeur en outillage et plateformes de modèles IA (hors compute) [$/client/an]
+    motif : La taille du marché adressable de Hugging Face (plateforme de modèles, datasets et applications open source) n'est publiée par personne en tant que telle ; on la reconstitue en partant d'une population mesurée par des tiers (développeurs de logiciels dans le monde, recensés par des organismes professionnels et des cabinets d'études), puis en appliquant le taux de pénétration de l'outillage IA open source et la dépense annuelle par développeur pour de l'outillage/plateforme de modèles, pour aboutir à une dépense annuelle en $/an sur le périmètre de la ligne.
+    · Nombre de développeurs de logiciels professionnels dans le monde [= population_observable] — Monde, développeurs professionnels (hors amateurs), année de la période dite — étude de marché (étude de marché) — cherché par « global professional software developers population estimate IDC Evans Data » (9 mots)
+    · Part des développeurs professionnels utilisant une plateforme de modèles/datasets open source (hub de modèles) [= taux_de_penetration] — Monde, développeurs professionnels, usage d'un hub de modèles open source, année de la période dite — étude de marché (étude de marché) — cherché par « share of developers using open source model hub survey Stack Overflow developer survey AI » (14 mots)
+    · Dépense annuelle moyenne par développeur en outillage et plateformes de modèles IA (hors compute) [= depense_des_clients] — Monde, développeurs professionnels utilisateurs de plateformes de modèles open source, année de la période dite — étude de marché (étude de marché) — cherché par « average annual spend per developer AI tooling model platform market » (10 mots)
+    SIGNAUX DU CODE : aucune recherche nommée
+
+## Sans voie (0)
+
+## Refus (0)
+
+## Bilan de la proposition : 3 modélisations gardées, 27 suites sans le modèle, 0 refus, 0 sans voie ; 3 appels, 0.0337 $
+
+## Concordance des deux passages (3 hypothèses)
+  - data center × hyperscale · taille_du_marche : autre forme
+      1 : Dépenses d'investissement annuelles des grands opérateurs de cloud et de l'internet grand public (capex des hyperscalers) × Part des dépenses d'investissement des hyperscalers consacrée aux serveurs et infrastructures de calcul accéléré pour l'IA × Part des serveurs accélérés pour l'IA livrés sous forme de systèmes rack-scale complets (par opposition aux composants revendus par des intégrateurs)  [$/an, (0-1), (0-1)]
+      2 : Dépenses d'investissement (capex) annuelles des principaux opérateurs hyperscale et internet mondiaux (serveurs, réseaux, data centers) × Part des capex hyperscale consacrée aux serveurs accélérateurs IA (part de la dépense d'infrastructure affectée au compute accéléré)  [$/an, (0-1)]
+  - data center × acie · taille_du_marche : autre forme
+      1 : Dépense mondiale annuelle d'infrastructure des data centers (serveurs, accélérateurs, réseau) × Part de la dépense data center consacrée au calcul accéléré pour l'IA (hors serveurs classiques, stockage, immobilier) × Part de la dépense en calcul accéléré IA portée par les acheteurs non-hyperscale (néoclouds, clouds IA, entreprises, industriels, souverains) × Part de la dépense en calcul accéléré IA non-hyperscale qui revient au fournisseur d'accélérateurs (nette des CPU, mémoire, intégration et marge OEM/ODM)  [$/an, (0-1), (0-1), (0-1)]
+      2 : Dépense annuelle mondiale d'infrastructure des centres de données (serveurs, accélérateurs, réseau) × Part de la dépense d'infrastructure data center réalisée par les clients non-hyperscale (néoclouds, entreprises, industriels, souverains) × Part de la dépense non-hyperscale consacrée aux accélérateurs et systèmes d'IA (vs infrastructure générale)  [$/an, (0-1), (0-1)]
+  - hugging face · taille_du_marche : même forme
+      1 : Nombre de développeurs de logiciels dans le monde (population de référence des utilisateurs de plateformes de modèles ouverts) × Dépense annuelle moyenne par développeur en outils et services logiciels d'IA (abonnements, API, plateformes) × Part de la dépense des développeurs consacrée aux plateformes de modèles ouverts, datasets et applications (hubs de modèles)  [$/client/an, (0-1), clients]
+      2 : Nombre de développeurs de logiciels professionnels dans le monde × Part des développeurs professionnels utilisant une plateforme de modèles/datasets open source (hub de modèles) × Dépense annuelle moyenne par développeur en outillage et plateformes de modèles IA (hors compute)  [$/client/an, (0-1), clients]
+
+## Bilan de la concordance : {'autre forme': 2, 'même forme': 1} ; même forme 1/3 hypothèses gardées au moins une fois
+## Stabilité : gardée aux deux passages 3/3 hypothèses à décomposer
+
+(transaction annulée : rien n'est rangé)

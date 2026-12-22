@@ -45,36 +45,38 @@ def depuis(le: str, mois: int) -> str:
     return date(n // 12, n % 12 + 1, min(j.day, 28)).isoformat()
 
 
-def motif_sujet(sujet: str, mots_max: int) -> str:
+def motif_sujet(sujet: str, mots_max: int | None) -> str:
     """Pourquoi des mots de recherche ne seraient pas acceptés par la collecte (M2), ou "" : la même règle que la
-    sienne (au plus `mots_max` mots, une lettre), lue ici pour écarter une proposition avant de la porter."""
+    sienne (une lettre ; au plus `mots_max` mots si le genre a un plafond — None : aucun, contrat M2 1.3.0), lue ici
+    pour écarter une proposition avant de la porter."""
     mots = sujet.split()
     if not mots:
         return "aucun mot proposé"
-    if len(mots) > mots_max:
+    if mots_max is not None and len(mots) > mots_max:
         return f"{len(mots)} mots proposés, la collecte en admet {mots_max}"
     if not any(ch.isalpha() for ch in sujet):
         return "aucune lettre"
     return ""
 
 
-def sujet_du_code(classeur: m7.Classeur, ligne: tuple[str, str], termes: str, mots_max: int) -> str:
+def sujet_du_code(classeur: m7.Classeur, ligne: tuple[str, str], termes: str, mots_max: int | None) -> str:
     """L'ordre 0 : le nom de la ligne (sa ponctuation ôtée), puis les termes du référentiel, sous le plafond de mots
-    (le nom est raccourci, jamais les termes). Une ligne de la société (« #… ») ne nomme aucun marché : les termes
-    seuls."""
+    du genre s'il en a un (le nom est raccourci, jamais les termes). Une ligne de la société (« #… ») ne nomme aucun
+    marché : les termes seuls."""
     t = termes.split()
     if ligne[0].startswith("#"):
         return " ".join(t)
     lg = classeur.ligne(ligne)
     nom = (lg.nom if lg is not None else " ".join(x for x in ligne if x)).translate(_PONCTUATION).split()
-    return " ".join(nom[: max(0, mots_max - len(t))] + t)
+    if mots_max is not None:
+        nom = nom[: max(0, mots_max - len(t))]
+    return " ".join(nom + t)
 
 
 def demandes(classeur: m7.Classeur, lecture: C.LectureDuDossier, *, le: str,
              ref: Mapping[str, Any] | None = None) -> tuple[C.DemandeAuDehors, ...]:
     r = coeur._ref(ref)
     dh = r["dehors"]
-    mots_max = m2.sujet_mots_max()
     date_min = depuis(le, int(dh["anciennete_mois"]))
     groupes: dict[tuple[str, str], dict[str, Any]] = {}
     for f in lecture.fiches:
@@ -83,6 +85,7 @@ def demandes(classeur: m7.Classeur, lecture: C.LectureDuDossier, *, le: str,
         if not f.recherches or any(x.lieu != C.DOSSIER for x in f.recherches):
             continue      # I6 : seule une fiche que la lecture du DOSSIER a rendue introuvable part au dehors
         regle = dh["variables"][f.variable]
+        mots_max = m2.sujet_mots_max(str(regle["genre"]))   # contrat M2 1.3.0 : propre au genre, None = sans plafond
         sujet, origine, ecartee = "", C.ORIGINE_CODE, ""
         if dh["sujet_propose"] and f.sujet_au_dehors:
             ecartee = motif_sujet(f.sujet_au_dehors, mots_max)

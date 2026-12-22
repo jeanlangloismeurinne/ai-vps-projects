@@ -160,7 +160,6 @@ def question(classeur: m7.Classeur, a: C.LigneAApprocher, fiches: Sequence[C.Fic
         "publieurs": [g for g, circ in r["approche"]["publieurs"].items() if not circ],
         "ingredients_au_moins": int(r["modelisation"]["ingredients_min"]),
         "ingredients_au_plus": int(r["modelisation"]["ingredients_max"]),
-        "mots_de_recherche_au_plus": m2.sujet_mots_max(),
     }
     return q, hyps
 
@@ -219,15 +218,14 @@ def modelisation_proposee(h: Mapping[str, Any], c: m7.Commande, nom_ligne: str, 
         elif genre and publieurs[genre]:
             signaux.append(f"« {nom} » : circulaire — publiée par {genre}, ce n'est pas un sous-jacent")
         mots = champs["au_dehors"]
-        pq = motif_sujet(mots, m2.sujet_mots_max())
-        # Lot 4b-3quater (arbitrage du 2026-12-22, Q6) : une phrase trop LONGUE ne fait plus tomber la décomposition —
-        # elle est portée, nommée, et raccourcie à la recherche (4b-4) ; une phrase sans mot ou sans lettre reste refusée.
-        trop_longue = bool(pq) and len(mots.split()) > m2.sujet_mots_max()
-        if pq and not trop_longue:
+        # La règle de la collecte pour le genre où la grandeur se cherche (contrat M2 1.3.0) : le web ouvert n'a pas de
+        # plafond de mots (2026-12-22, remplace le « à raccourcir » de 4b-3quater) ; sans mot ou sans lettre : refusée.
+        pq = motif_sujet(mots, m2.sujet_mots_max(str(r["approche"]["genre_au_dehors"])))
+        if pq:
             signaux.append(f"« {nom} » : mots de recherche refusés par la collecte ({pq})")
         ings.append(C.Ingredient(nom=nom, unite=champs["unite"], sort=C.A_CHERCHER, perimetre=champs["perimetre"],
                                  publieur=champs["publieur"], genre_du_publieur=genre, au_dehors=mots,
-                                 correspond_a=corr, mots_a_raccourcir=pq if trop_longue else ""))
+                                 correspond_a=corr))
     cible = M.dimension_de_variable(c.variable, r)
     if cible is not None and not signaux:
         ings = list(M.completer_duree(ings, cible, r))   # lot 4b-3bis : le flux sans sa durée, complété par le code

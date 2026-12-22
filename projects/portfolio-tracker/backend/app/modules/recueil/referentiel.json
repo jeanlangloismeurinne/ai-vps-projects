@@ -1,5 +1,5 @@
 {
-  "version": "1.7.0",
+  "version": "1.8.0",
   "genres": {
     "derniers_comptes_annuels": {
       "libelle": "Les derniers comptes annuels audités publiés par la société.",
@@ -45,7 +45,8 @@
       "libelle": "La liste que la société publie de ses programmes en développement ou de ses produits (tableau des programmes, gamme), la plus récente : ce qu'on demande pour dresser la carte des sources de profit (M6).",
       "nature": "interpretation",
       "etendue": "dernier",
-      "sujet": true
+      "sujet": true,
+      "sujet_mots_max": 8
     },
     "consensus_des_analystes": {
       "libelle": "Le consensus des analystes le plus récent : la moyenne de leurs prévisions par exercice, la plus basse et la plus haute, et leur nombre (M7 lot 7, arbitrage du 2026-12-21 : un agrégateur gratuit d'abord, la presse ensuite, jamais une offre payante).",
@@ -74,7 +75,7 @@
   },
   "_sujet": "Contrat 1.1.0 (M6 lot 4, 2026-12-12) : un genre marqué « sujet » se cherche aussi sur un sujet donné par la demande (un métier, un nom de produit) — la recherche ciblée : la carte demande les produits d'un métier publié, ou un nom qu'elle n'a pas su couvrir.",
   "_sujet_obligatoire": "Référentiel 1.7.0 (M8 lot 3, 2026-12-22) : un genre marqué « sujet_obligatoire » n'a pas de recherche générale ; une demande sans sujet est refusée.",
-  "sujet_mots_max": 8,
+  "_sujet_mots_max": "Référentiel 1.8.0 (M8, 2026-12-22) : le plafond de mots d'un sujet est une propriété du GENRE, pas de la collecte. Il vient du site (une demande ciblée n'y retient que les liens qui portent TOUS les mots du sujet : un sujet long ne retient rien) ; un genre cherché seulement sur le web ouvert n'a pas de plafond (le moteur lit une phrase entière). Un genre à sujet sans « sujet_mots_max » n'a pas de plafond.",
   "familles_dans_l_ordre": ["registre", "site", "agregateur", "web"],
   "raisons": {
     "fiche_absente": "Aucune fiche n'est établie pour cet émetteur : la collecte ne sait ni qui il est ni où il publie.",

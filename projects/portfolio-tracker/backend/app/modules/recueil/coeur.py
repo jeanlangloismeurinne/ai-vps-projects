@@ -123,10 +123,12 @@ def valider(demande: Demande) -> Mapping[str, Any]:
         if not genre.get("sujet"):
             raise DemandeRefusee(f"le genre « {demande.genre} » ne se cherche pas sur un sujet")
         mots = demande.sujet.split()
-        if demande.sujet != demande.sujet.strip() or not mots or len(mots) > int(referentiel()["sujet_mots_max"]) \
-                or not any(c.isalpha() for c in demande.sujet):
-            raise DemandeRefusee(f"un sujet de recherche est un nom court (au plus {referentiel()['sujet_mots_max']} "
-                                 f"mots, avec une lettre) ; reçu {demande.sujet!r}")
+        plafond = genre.get("sujet_mots_max")   # référentiel 1.8.0 : propre au genre (le site), absent = sans plafond
+        if demande.sujet != demande.sujet.strip() or not mots or not any(c.isalpha() for c in demande.sujet):
+            raise DemandeRefusee(f"un sujet de recherche a au moins un mot, avec une lettre ; reçu {demande.sujet!r}")
+        if plafond is not None and len(mots) > int(plafond):
+            raise DemandeRefusee(f"le genre « {demande.genre} » se cherche sur un nom court (au plus {plafond} mots) ; "
+                                 f"reçu {demande.sujet!r}")
     return genre
 
 

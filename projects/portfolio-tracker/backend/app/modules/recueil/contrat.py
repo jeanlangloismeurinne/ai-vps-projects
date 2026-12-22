@@ -36,11 +36,11 @@ from app.modules.chef_de_dossier.contrat import (
     Resultat,
 )
 
-VERSION_CONTRAT = "1.2.0"   # 1.1.0 (2026-12-12) : `Demande.sujet`, la recherche ciblée (M6 lot 4) ; 1.2.0 (2026-12-20) :
+VERSION_CONTRAT = "1.3.0"   # 1.3.0 (2026-12-22, M8) : `sujet_mots_max(genre)`, le plafond de mots propre au genre ; 1.1.0 (2026-12-12) : `Demande.sujet`, la recherche ciblée (M6 lot 4) ; 1.2.0 (2026-12-20) :
 # le relevé du courrier (M4 rouvert, lot C) — une réponse rangée peut porter `courrier` (le dépôt qui l'a fait relancer)
 # Les versions d'une réponse rangée que ce contrat relit : 1.1.0 n'a fait qu'AJOUTER un champ facultatif (le sujet,
 # vide par défaut) ; une réponse 1.0.0 se relit telle quelle. Une version absente d'ici est refusée.
-VERSIONS_LUES = ("1.0.0", "1.1.0", "1.2.0")   # 1.2.0 n'ajoute qu'une clé facultative
+VERSIONS_LUES = ("1.0.0", "1.1.0", "1.2.0", "1.3.0")   # 1.2.0 n'ajoute qu'une clé facultative ; 1.3.0 ne change pas la réponse
 NOM_DU_MODULE = "recueil"
 
 # Qui signe ce que la collecte écrit chez M1 : la révision d'identité tirée d'un registre (#147).
@@ -341,10 +341,13 @@ async def evaluer_les_sources_rencontrees(*, depot: Depot, emetteurs_depot: Any,
                                                        evaluateur=evaluateur, le=le, emetteur=emetteur)
 
 
-def sujet_mots_max() -> int:
-    """Le nombre de mots au plus d'un sujet de recherche (contrat 1.1.0) : un module qui forme des sujets le lit ici."""
+def sujet_mots_max(genre: str) -> int | None:
+    """Le nombre de mots au plus d'un sujet de recherche pour ce genre, ou None s'il n'a pas de plafond (contrat
+    1.3.0 : le plafond vient du site, où un lien retenu porte tous les mots du sujet ; un genre cherché sur le web
+    ouvert seulement n'en a pas). Un module qui forme des sujets le lit ici ; un genre inconnu lève KeyError."""
     from .coeur import referentiel
-    return int(referentiel()["sujet_mots_max"])
+    plafond = referentiel()["genres"][genre].get("sujet_mots_max")
+    return None if plafond is None else int(plafond)
 
 
 def genres() -> dict[str, dict[str, Any]]:

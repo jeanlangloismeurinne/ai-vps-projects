@@ -62,10 +62,17 @@ def _demandes_du_referentiel(ref: Mapping[str, Any] | None = None) -> list[Mappi
     return list(rendues)
 
 
+def mots_max() -> int | None:
+    """Le plafond de mots d'un sujet pour le genre que la carte demande (contrat de M2 1.3.0 : propre au genre ;
+    None : sans plafond, ou aucun genre demandé sur un sujet)."""
+    g = genre_cible()
+    return R.sujet_mots_max(g) if g else None
+
+
 def _sujet_valable(nom: str) -> bool:
-    """Un nom qui peut servir de sujet à la collecte (contrat de M2 1.1.0 : court, avec une lettre)."""
-    mots = nom.split()
-    return bool(mots) and len(mots) <= R.sujet_mots_max() and any(c.isalpha() for c in nom)
+    """Un nom qui peut servir de sujet à la collecte (contrat de M2 1.3.0 : avec une lettre, sous le plafond du genre)."""
+    mots, plafond = nom.split(), mots_max()
+    return bool(mots) and (plafond is None or len(mots) <= plafond) and any(c.isalpha() for c in nom)
 
 
 def metiers(comptes: Any, ref: Mapping[str, Any] | None = None) -> tuple[str, ...]:

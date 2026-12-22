@@ -84,16 +84,21 @@ def valider(r: Mapping[str, Any]) -> None:
     from app.modules.recueil import contrat as m2
     exige("dehors" in r, "section absente : dehors")
     dh = r["dehors"]
-    genres_m2, mots_max = m2.genres(), m2.sujet_mots_max()
+    genres_m2 = m2.genres()
     exige(len(dh.get("variables") or {}) > 0, "dehors.variables vide")
     for v, x in dh["variables"].items():
         exige(v in variables, f"dehors.variables : variable inconnue du classeur : {v}")
         g = genres_m2.get(str(x.get("genre")))
         exige(g is not None and bool(g.get("sujet_obligatoire")),
               f"dehors.variables : {v} — genre de la collecte inconnu ou sans sujet obligatoire : {x.get('genre')!r}")
-        exige(0 < len(str(x.get("termes", "")).split()) < mots_max,
-              f"dehors.variables : {v} — termes vides ou trop longs (moins de {mots_max} mots)")
+        mots_max = m2.sujet_mots_max(str(x.get("genre"))) if g is not None else None
+        exige(len(str(x.get("termes", "")).split()) > 0 and (mots_max is None
+                                                             or len(str(x.get("termes")).split()) < mots_max),
+              f"dehors.variables : {v} — termes vides ou trop longs (moins de {mots_max} mots, plafond du genre)")
     exige(isinstance(dh.get("sujet_propose"), bool), "dehors.sujet_propose : vrai ou faux")
+    ga = genres_m2.get(str((r.get("approche") or {}).get("genre_au_dehors")))
+    exige(ga is not None and bool(ga.get("sujet_obligatoire")),
+          "approche.genre_au_dehors : genre de la collecte inconnu ou sans sujet obligatoire")
     exige(int(dh["anciennete_mois"]) > 0 and int(dh["caracteres_max"]) > 0, "dehors : ancienneté ou plafond ≤ 0")
     exige(str(dh.get("systeme", "")).strip() != "" and str(dh.get("consigne", "")).strip() != "",
           "dehors : message système ou consigne absents")

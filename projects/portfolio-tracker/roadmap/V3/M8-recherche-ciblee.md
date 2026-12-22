@@ -642,3 +642,28 @@ connu).
   9 sur NVDA** (9 à 13 mots). La reformulation en 4b-4 est donc un passage systématique, pas une exception ; si les
   recherches raccourcies trouvent moins bien, revenir sur Q6 (par exemple : le code garde les 8 premiers mots, ou la
   proposition rend une phrase courte ET une longue).
+
+### Plafond de mots propre au genre — CONSTRUIT et mesuré le 2026-12-22 (M2 contrat 1.3.0 / référentiel 1.8.0 ; M8 contrat 1.11.0 / référentiel 1.10.0 ; aucune migration, rien de branché)
+
+**Arbitrage (utilisateur, 2026-12-22)** : « pourquoi se fixer une contrainte de mots dans la collecte ? ». Relu : le
+plafond de 8 mots est né au M6 lot 4 pour la recherche ciblée **sur le site** (un lien retenu porte TOUS les mots du
+sujet — un sujet long ne retient rien) ; il était posé sur toute la collecte, et le M8 l'a hérité pour des phrases
+envoyées au **web ouvert**, où le moteur lit une phrase entière. Aucune mesure ne l'avait jamais justifié là.
+- **Le plafond devient une propriété du genre** : `sujet_mots_max: 8` sur `liste_des_programmes_ou_produits` seule ;
+  `chiffres_de_marche` et `chiffres_sur_la_societe` sans plafond. `contrat.sujet_mots_max(genre)` rend None sans
+  plafond ; la carte lit celui de son genre cible (inchangé : 8).
+- **M8** : `approche.genre_au_dehors` (`chiffres_de_marche`) dit où une grandeur proposée se cherche ; sa phrase suit
+  la règle de ce genre. `mots_a_raccourcir` **retiré** (Q6 sans objet) ; les deux consignes ne nomment plus de nombre
+  de mots ; `sujet_du_code` ne raccourcit le nom de la ligne que sous un plafond. Une lettre reste exigée partout.
+- Checks : recueil [B14] 86/0, recherche [L11] [L13] [L18] 264/0, carte 165/0, carte_chat 69/0 ; négatifs recueil
+  72/72, recherche 251/251, carte_chat 51/51 ; suite 8742 (seul rouge connu `check_signature_modele_persist`).
+- **Mesure réelle** (`mesures/2026-12-22-m8-plafond-par-genre/`, `approcher TICKER --sans-lecture --deux`, ≈ 0,13 $ :
+  le premier passage paie le cache de la consigne modifiée) : gardées aux deux passages **RVMD 4/6** (5/6 avant),
+  **NVDA 3/3** (2/3 avant) — 7/9 dans les deux cas, l'acceptation de 4b-3 tient. **Aucun refus par les mots** ; les 4
+  refus RVMD sont d'unités (flux × prix annuel sans durée : `unite·an⁻²·$`) et le plafond de 5 ingrédients (6
+  proposés), causes déjà connues — l'écart 5/6 → 4/6 est dans la variance entre passages, pas lié à la règle.
+- **Phrases** : 6 à 19 mots (RVMD surtout 8-12, NVDA 9-12), descriptives et ciblées (« American Cancer Society
+  Cancer Facts and Figures pancreatic cancer estimated new cases United States »). 7 phrases vides sur RVMD : la
+  durée ajoutée par le code, dont les mots restent à formuler (4b-4).
+- **Lot 4b-4 allégé** : plus de raccourcissement. Reste : formuler les mots de la durée ajoutée, contrôle des ordres
+  de grandeur ; et **mesurer si une phrase longue trouve bien** (qualité des résultats du moteur, non mesurée ici).

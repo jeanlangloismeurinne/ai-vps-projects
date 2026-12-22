@@ -206,7 +206,7 @@ def perim(*a_, **k_):
 
 
 # ── [L1] référentiel ────────────────────────────────────────────────────────────────────────────────
-chk(lambda: REF["version"] == "1.9.0", "[L1] le référentiel se charge et se valide")
+chk(lambda: REF["version"] == "1.10.0", "[L1] le référentiel se charge et se valide")
 for chemin, valeur, quoi in ((("perimetre", "couverture"), 0, "couverture nulle"),
                              (("rupture", "facteur"), 1, "facteur de rupture ≤ 1"),
                              (("passe_legere", "par_methode"), {"inconnue": ["ventes_au_pic"]}, "méthode inconnue"),
@@ -754,12 +754,12 @@ def intro(cle, var, sujet="", recherches=(DOS_G,)):
                    sujet_au_dehors=sujet)
 
 
-PROPOSE_G = "alpha widget market size forecast"
+PROPOSE_G = "alpha widget global market size forecast billion dollars 2026 2030"   # 10 mots : le web ouvert n'a pas de plafond
 FICHES_DOS = (
     fiche(GRAND, BASE, cols=("A1",)),                                     # trouvée au dossier : ne part pas
     intro(GRAND, "taille_du_marche", PROPOSE_G),                          # proposée par la lecture
     intro(GRAND, "part_de_marche", "alpha widget market share"),          # une part se calcule : ne part pas
-    intro(PETIT, "taille_du_marche", "un deux trois quatre cinq six sept huit neuf"),   # trop longue : écartée
+    intro(PETIT, "taille_du_marche", "2026 / 12"),                         # sans lettre : écartée
     intro(BX, "taille_du_marche", PROPOSE_G),                             # même recherche : une seule demande
     intro(EPS, "taille_du_marche"),                                       # sans proposition : le code
     intro(("epsilon", "bis"), "taille_du_marche", "epsilon bis market size",
@@ -791,8 +791,12 @@ chk(lambda: par_h[(GRAND, "taille_du_marche")] is par_h[(BX, "taille_du_marche")
     and par_h[(GRAND, "taille_du_marche")].genre == "chiffres_de_marche",
     "[L11] les mots proposés par la lecture du dossier d'abord ; une même recherche une seule fois")
 dp = par_h.get((PETIT, "taille_du_marche"))
-chk(lambda: dp.origine == R.ORIGINE_CODE and dp.sujet == "petit market size forecast" and "écartée : 9 mots" in dp.ecartee,
+chk(lambda: dp.origine == R.ORIGINE_CODE and dp.sujet == "petit market size forecast" and "écartée : aucune lettre" in dp.ecartee,
     "[L11] une proposition que la collecte refuserait est écartée, nommée ; le code forme les mots (nom + termes)")
+_neuf = "un deux trois quatre cinq six sept huit neuf"
+chk(lambda: RDH.motif_sujet(_neuf, None) == "" and RDH.motif_sujet(_neuf, 8) == "9 mots proposés, la collecte en admet 8"
+    and RDH.motif_sujet("2026", None) == "aucune lettre",
+    "[L11] la règle de la collecte : le plafond du genre s'il en a un (aucun au web ouvert), une lettre toujours")
 chk(lambda: par_h[(EPS, "taille_du_marche")].sujet == "epsilon market size forecast"
     and par_h[(GAMMA, "ventes_au_pic")].genre == "chiffres_sur_la_societe",
     "[L11] sans proposition : les mots du code ; la grandeur choisit le genre de la collecte")
@@ -800,7 +804,9 @@ chk(lambda: all(d.depuis == "2025-06-22" for d in D11), "[L11] une publication d
 chk(lambda: RDH.sujet_du_code(KF, REP, "revenue consensus analysts", 8) == "revenue consensus analysts"
     and RDH.sujet_du_code(KF, ("gamma", "x" * 3), "peak sales estimate", 8) == "gamma xxx peak sales estimate"
     and RDH.sujet_du_code(KF, ("un deux trois quatre cinq six", ""), "market size forecast", 8)
-    == "un deux trois quatre cinq market size forecast",
+    == "un deux trois quatre cinq market size forecast"
+    and RDH.sujet_du_code(KF, ("un deux trois quatre cinq six", ""), "market size forecast", None)
+    == "un deux trois quatre cinq six market size forecast",
     "[L11] une ligne de la société ne nomme aucun marché (les termes seuls) ; le nom est raccourci, jamais les termes")
 
 
@@ -995,8 +1001,11 @@ for quoi, chg in (("dehors : genre sans sujet obligatoire",
                    lambda r: r["dehors"]["variables"]["taille_du_marche"].__setitem__("genre", "annonces_importantes")),
                   ("dehors : variable inconnue", lambda r: r["dehors"]["variables"].__setitem__("inconnue", {
                       "genre": "chiffres_de_marche", "termes": "x"})),
-                  ("dehors : termes trop longs", lambda r: r["dehors"]["variables"]["taille_du_marche"].__setitem__(
-                      "termes", "un deux trois quatre cinq six sept huit"))):
+                  ("dehors : termes vides", lambda r: r["dehors"]["variables"]["taille_du_marche"].__setitem__(
+                      "termes", " ")),
+                  ("approche : genre au dehors inconnu", lambda r: r["approche"].__setitem__("genre_au_dehors", "x")),
+                  ("approche : genre au dehors sans sujet obligatoire",
+                   lambda r: r["approche"].__setitem__("genre_au_dehors", "liste_des_programmes_ou_produits"))):
     r_x = copy.deepcopy(REF)
     chg(r_x)
     chk(lambda: _refuse(r_x), f"[L1] refusé : {quoi}")
@@ -1359,8 +1368,9 @@ chk(lambda: (GRAND, "part_de_marche") in fa13 and "part_de_marche : modélisatio
 chk(lambda: "(renvoi) cout_des_ventes" in rf13 and (CV, "part_du_chiffre_affaires") not in fa13,
         "[L13] encore fautive au renvoi : refusée, nommée « (renvoi) », pas de second renvoi")
 chk(lambda: '"deja_publie_pour_la_ligne"' in m13.messages[0] and "160" in m13.messages[0]
-        and '"mots_de_recherche_au_plus": 8' in m13.messages[0] and "methodes_de_rechange" not in m13.messages[0],
-        "[L13] la question porte l'historique publié de la ligne et le plafond de mots ; aucune méthode de rechange")
+        and "mots_de_recherche_au_plus" not in m13.messages[0] and "au plus 8" not in m13.messages[0]
+        and "methodes_de_rechange" not in m13.messages[0],
+        "[L13] la question porte l'historique publié de la ligne, sans plafond de mots ; aucune méthode de rechange")
 chk(lambda: RD.deja_publie(KF, GRAND)[0].endswith(": 160") and RD.deja_publie(KF, GRAND)[1].endswith(": 590")
         and RD.deja_publie(KF, GRAND, 1) == RD.deja_publie(KF, GRAND)[:1],
         "[L13] l'historique publié d'une ligne : les colonnes les plus récentes d'abord (détenteur unique)")
@@ -1678,12 +1688,22 @@ for quoi, chg in (("modelisation.populations vide", lambda r: r["modelisation"].
     chg(r_x)
     chk(lambda: _refuse(r_x), f"[L1] refusé : {quoi}")
 
-# ── [L18] lot 4b-3quater : une phrase de recherche trop longue ne refuse plus, elle est à raccourcir ─────────────
-m18, s18 = prop15(CG, [i13("nouveaux patients par an", "unités/an", mots="un deux trois quatre cinq six sept huit neuf"),
+# ── [L18] une phrase de recherche suit la règle du genre où elle se cherche (contrat M2 1.3.0, 2026-12-22) ─────────
+_l18 = "us newly diagnosed patients per year incidence estimate 2026 registry data"   # 11 mots
+m18, s18 = prop15(CG, [i13("nouveaux patients par an", "unités/an", mots=_l18),
                        i13("part traitée", "(0-1)"), i13("durée", "an"), i13("prix annuel net", "$/unité/an")])
-chk(lambda: not s18 and m18.ingredients[0].mots_a_raccourcir == "9 mots proposés, la collecte en admet 8"
-        and not m18.ingredients[1].mots_a_raccourcir,
-        "[L18] une phrase de 9 mots : la décomposition est gardée, la grandeur porte « à raccourcir », nommé")
+chk(lambda: not s18 and m18 is not None and m18.ingredients[0].au_dehors == _l18,
+        "[L18] une phrase de 11 mots au web ouvert : la décomposition est gardée, la phrase telle quelle")
+_r18 = copy.deepcopy(REF)
+_r18["approche"]["genre_au_dehors"] = "liste_des_programmes_ou_produits"
+try:
+    _, s18c = RA.modelisation_proposee({"voie": "modelisation", "motif": "m", "ingredients": [
+        i13("nouveaux patients par an", "unités/an", mots=_l18), i13("part traitée", "(0-1)"), i13("durée", "an"),
+        i13("prix annuel net", "$/unité/an")]}, CG, "ligne", _r18, classeur=KF)
+except Exception as exc:  # noqa: BLE001
+    s18c = [f"levé {exc}"]
+chk(lambda: any("11 mots proposés, la collecte en admet 8" in x for x in s18c),
+        "[L18] le plafond lu est celui du genre où la grandeur se cherche (un genre du site : 8 mots, refusée)")
 _, s18b = prop15(CG, [i13("nouveaux patients par an", "unités/an", mots="2026 / 12"), i13("part traitée", "(0-1)"),
                       i13("durée", "an"), i13("prix annuel net", "$/unité/an")])
 chk(lambda: any("mots de recherche refusés par la collecte (aucune lettre)" in x for x in s18b),

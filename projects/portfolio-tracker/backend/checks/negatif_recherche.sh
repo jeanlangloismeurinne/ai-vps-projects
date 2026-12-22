@@ -212,13 +212,21 @@ mutations=(
 # la proposition de la lecture n'est plus prise.
 "$DH¦        if dh[\"sujet_propose\"] and f.sujet_au_dehors:¦        if False:¦[L11] les mots proposés par la lecture du dossier d'abord"
 # une proposition trop longue n'est plus écartée.
-"$DH¦    if len(mots) > mots_max:¦    if False:¦[L11] une proposition que la collecte refuserait"
+"$DH¦    if mots_max is not None and len(mots) > mots_max:¦    if False:¦[L11] la règle de la collecte"
+# le plafond d'un autre genre appliqué au web ouvert.
+"$DH¦        mots_max = m2.sujet_mots_max(str(regle[\"genre\"]))¦        mots_max = 8¦[L11] les mots proposés par la lecture du dossier d'abord"
+# le plafond du genre ignoré.
+"$DH¦    if mots_max is not None:¦    if False:¦[L11] une ligne de la société ne nomme aucun marché"
 # l'interrupteur n'est plus lu.
 "$DH¦        if dh[\"sujet_propose\"] and f.sujet_au_dehors:¦        if f.sujet_au_dehors:¦[L11] interrupteur coupé"
 # une ligne de la société nomme son libellé.
 "$DH¦    if ligne[0].startswith(\"#\"):¦    if False:¦[L11] une ligne de la société ne nomme aucun marché"
 # les termes sont raccourcis au lieu du nom.
-"$DH¦    return \" \".join(nom[: max(0, mots_max - len(t))] + t)¦    return \" \".join((nom + t)[:mots_max])¦[L11] une ligne de la société ne nomme aucun marché"
+"$DH¦        nom = nom[: max(0, mots_max - len(t))]¦        t = t[: max(0, mots_max - len(nom))]¦[L11] une ligne de la société ne nomme aucun marché"
+# le genre au dehors de la proposition n'est plus vérifié.
+"$CO¦    exige(ga is not None and bool(ga.get(\"sujet_obligatoire\")),¦    exige(True,¦[L1] refusé : approche : genre au dehors"
+# des termes vides admis.
+"$CO¦        exige(len(str(x.get(\"termes\", \"\")).split()) > 0 and (mots_max is None¦        exige(True and (mots_max is None¦[L1] refusé : dehors : termes vides"
 # l'ancienneté n'est plus appliquée.
 "$DH¦    date_min = depuis(le, int(dh[\"anciennete_mois\"]))¦    date_min = depuis(le, 0)¦[L11] une publication de plus de 18 mois"
 # une source non admise est montrée.
@@ -293,10 +301,10 @@ mutations=(
 # [L13] lot 4b-1 : la proposition par le modèle.
 "$AP¦    intro = {(tuple(f.ligne), f.variable) for f in fiches if f.sort == C.INTROUVABLE and f.modelisation is None}¦    intro = {(tuple(f.ligne), f.variable) for f in fiches}¦[L13] carte coupée"
 "$AP¦        message = chemise_.texte + ¦        message = \"x\" + ¦[L13] une proposition par ligne"
-"$AP¦        \"mots_de_recherche_au_plus\": m2.sujet_mots_max(),¦¦[L13] la question porte"
+"$AP¦        \"ingredients_au_plus\": int(r[\"modelisation\"][\"ingredients_max\"]),¦        \"ingredients_au_plus\": int(r[\"modelisation\"][\"ingredients_max\"]), \"mots_de_recherche_au_plus\": 8,¦[L13] la question porte"
 "$AP¦        if signaux:¦        if False:¦[L13] des unités qui ne se composent pas"
 "$AP¦            signaux.append(f\"« {nom} » : l'ingrédient est la grandeur visée elle-même\")¦            pass¦[L13] un ingrédient qui est la grandeur visée"
-"$AP¦        if pq and not trop_longue:¦        if False:¦[L13] des mots de recherche que la collecte refuserait"
+"$AP¦        if pq:¦        if False:¦[L13] des mots de recherche que la collecte refuserait"
 "$AP¦        if hid not in hyps:¦        if False:¦[L13] une hypothèse inventée"
 "$AP¦                sans_voie.append((tuple(c.ligne), c.variable, f\"aucune décomposition proposée : {motif}\"))¦                pass¦[L13] sans voie"
 "$AP¦        if appels and depense + derniere > plafond:¦        if False:¦[L13] plafond"
@@ -381,10 +389,10 @@ mutations=(
 "$CO¦    exige(len(pops) > 0 and set(pops) <= dims_connues,¦    exige(True,¦[L1] refusé : modelisation.populations vide"
 "$CO¦    exige(dict(mo[\"unites\"].get(dc.get(\"unite\"), {}).get(\"dimension\") or {}) == {\"an\": 1},¦    exige(True,¦[L1] refusé : duree_completee.unite"
 "$CO¦    exige(\"{flux}\" in str(dc.get(\"nom\", \"\")),¦    exige(True,¦[L1] refusé : duree_completee.nom sans {flux}"
-# [L18] lot 4b-3quater : phrase trop longue tolérée, à raccourcir ; sans lettre, refusée.
-"$AP¦        trop_longue = bool(pq) and len(mots.split()) > m2.sujet_mots_max()¦        trop_longue = False¦[L18] une phrase de 9 mots"
-"$AP¦        trop_longue = bool(pq) and len(mots.split()) > m2.sujet_mots_max()¦        trop_longue = bool(pq)¦[L18] une phrase sans lettre reste refusée"
-"$AP¦mots_a_raccourcir=pq if trop_longue else \"\"))¦mots_a_raccourcir=\"\"))¦[L18] une phrase de 9 mots"
+# [L18] la phrase suit la règle du genre où elle se cherche (contrat M2 1.3.0) : aucun plafond au web ouvert, une lettre toujours.
+"$AP¦        pq = motif_sujet(mots, m2.sujet_mots_max(str(r[\"approche\"][\"genre_au_dehors\"])))¦        pq = motif_sujet(mots, 8)¦[L18] une phrase de 11 mots au web ouvert"
+"$AP¦        pq = motif_sujet(mots, m2.sujet_mots_max(str(r[\"approche\"][\"genre_au_dehors\"])))¦        pq = motif_sujet(mots, None)¦[L18] le plafond lu est celui du genre"
+"$AP¦            signaux.append(f\"« {nom} » : mots de recherche refusés par la collecte ({pq})\")¦            pass¦[L18] le plafond lu est celui du genre"
 )
 source "$(dirname "$0")/_negatif.sh"
 run_mutations

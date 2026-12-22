@@ -425,7 +425,7 @@ async def demander_une_recherche(depot: Any, emetteur: str, *, carte: str, sujet
     x = " ".join(str(sujet or "").split())
     if not dossier._sujet_valable(x):
         raise C.RechercheRefusee(f"« {x} » n'est pas un sujet de recherche : un nom d'au plus "
-                                 f"{R.sujet_mots_max()} mots, avec une lettre")
+                                 f"{dossier.mots_max()} mots, avec une lettre")
     genre = dossier.genre_cible(ref)
     if not genre:
         raise C.RechercheRefusee("la carte ne demande rien sur un sujet (aucune demande « par métier » au référentiel)")

@@ -71,6 +71,7 @@ mutations=(
 # [H7] le plafond n'est plus exigé.
 "$CC¦    manque = [k for k in (\"modele\", \"temperature\", \"max_jetons\", \"plafond_usd\", \"extrait_mots_min\", \"question_max\",¦    manque = [k for k in (\"modele\", \"temperature\", \"max_jetons\", \"extrait_mots_min\", \"question_max\",¦[H7] un chat sans plafond est refusé"
 # [H7] la section du chat change la clé de relevé (régler le chat referait toutes les cartes).
+"$DS¦    return bool(mots) and (plafond is None or len(mots) <= plafond) and any(c.isalpha() for c in nom)¦    return bool(mots) and any(c.isalpha() for c in nom)¦[H8] trop long pour la collecte"
 "$DS¦_SECTIONS_SANS_EFFET = (\"dossier\", \"ecran\", \"chat\", \"version\")¦_SECTIONS_SANS_EFFET = (\"dossier\", \"ecran\", \"version\")¦[H7] régler le chat ne change pas la clé de relevé"
 # [H7] l'écran ne reçoit plus le budget.
 "$RG¦        \"chat\": await budget_du_chat(depot, emetteur),¦        \"chat\": None,¦[H7] l'écran reçoit la dépense du chat"

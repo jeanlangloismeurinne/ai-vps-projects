@@ -1,6 +1,6 @@
 # Collecte de sources — `app/modules/recueil/`
 
-Contrat **1.1.0** (2026-12-12 : `Demande.sujet`, la recherche ciblée demandée par la carte, M6 lot 4 ; gardé par [B14]). Module M2 du plan `roadmap/V3/07-avant-comite.md`. **État : ACCEPTÉ le 2026-11-28.** Prouvé
+Contrat **1.3.0** (2026-12-22 : `sujet_mots_max(genre)` — le plafond de mots d'un sujet est propre au genre : 8 pour la liste des produits, cherchée sur le site où un lien retenu porte tous les mots du sujet ; aucun pour les chiffres cherchés au web ouvert ; gardé par [B14]. 1.1.0, 2026-12-12 : `Demande.sujet`, la recherche ciblée demandée par la carte, M6 lot 4). Module M2 du plan `roadmap/V3/07-avant-comite.md`. **État : ACCEPTÉ le 2026-11-28.** Prouvé
 hors ligne sur société fictive (`checks/check_recueil.py`, `check_recueil_evaluateur.py`), en base
 (`check_recueil_persist.py`, migration 064 appliquée en production le 2026-11-22), puis en réel sur
 NVDA, RVMD et SpaceX le 2026-11-22 (déclencheur et écran : module `etude`). L'évaluation réelle d'une
