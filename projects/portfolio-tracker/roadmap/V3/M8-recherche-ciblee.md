@@ -444,3 +444,44 @@ introuvable ; le code vérifie ; aucun chiffre n'est demandé (la recherche des 
      de RVMD, société sans chiffre d'affaires, en « part du chiffre d'affaires ». **Question posée à l'utilisateur.**
   4. Corrigé en route : le consensus de RVMD était « modélisé » (patients × durée × prix) — un repère ne se
      reconstruit plus.
+
+### Arbitrages du 2026-12-22 (après le lot 4b-1) — la logique en cinq étapes, VALIDÉE
+
+Guide de mise en place complet (schéma, tableaux, lots) : document « M8 — Modélisation d'une case vide : guide de
+mise en place » (https://claude.ai/artifact/RUcKo3RckjaJpr2tzLpEBa), validé par l'utilisateur le 2026-12-22.
+Analyse du constat 3 : le modèle avait été induit en erreur par la question, pas par son jugement — l'historique
+connu du classeur ne lui était pas transmis (seulement les fiches trouvées du passage), le seul critère offert était
+« publiable », le catalogue entier des méthodes lui était offert, et les coûts lui étaient présentés comme un échec.
+
+- **Étape 0 — ce qui se publie** (code, gratuit) : carte de publiabilité au référentiel, grandeur × stade × genre →
+  se cherche (étape 1) / se tire de l'historique (étape 2) / s'ancre sur des comparables (étape 4). Absente de la
+  carte = se cherche ; débrayable (coupée = tout se cherche). Un repère se cherche, ne se reconstruit jamais.
+- **Étape 1 — chercher** : lots 2-3 tels quels, seulement ce que l'étape 0 déclare cherchable.
+- **Étape 2 — trajectoire fixée par le stade** (code, `methode_de_depart` de M7 détenteur unique), ancrée sur
+  l'historique du classeur, **transmis à chaque lecture** par la fonction de la lecture du dossier. Coûts : pente
+  depuis la dernière part publiée, jamais de changement de méthode.
+- **Étape 3 — sous-jacents des moteurs manquants** : bibliothèque apprise d'abord (ordre 0), proposition du modèle
+  ensuite (ordre 1) en **champs fixes** par grandeur (nom, unité de la liste fermée, périmètre, publieur probable,
+  mots) ; **lignes directrices génériques** dans la consigne, sans exemple sectoriel (partir large puis filtrer ;
+  publieur nommé ; même périmètre que la ligne ; flux annuel × prix annuel exige une durée ; valeur encaissée nette) ;
+  le code tient le structurel (unités, **circularité** — aucun ingrédient ne nomme la ligne ou ses hypothèses —,
+  **2 à 5 ingrédients** au référentiel, part entre 0 et 1, triangulation M7) ; renvoi une fois ; **une recherche par
+  grandeur**, pas par ligne.
+- **Étape 4 — encore manquant** : paramètre décomposé (profondeur < 2, retour à 3) ; classe de référence ; changer
+  de méthode **pour une ligne vendue seulement**, entre méthodes de vente, aperçu et validation (retour à 2). Une
+  ligne en développement ou de coût ne change jamais de méthode ; une rechange n'est motivée que par un moteur.
+- **Bibliothèque apprise** : décomposition validée à l'aperçu, rangée par grandeur × spécialité (kits M7), reprise
+  sans appel au modèle, reconduite ; amorcée seulement par du validé, jamais par de l'inventé.
+- **Chiffre réuni** : découpé seulement si la phrase citée mot pour mot nomme chaque ligne couverte (vérifié par le
+  code), sinon repère sur la somme ; part d'une ligne en développement = hypothèse de ventes au pic, part d'une
+  ligne vendue = repère sur son pic. Leerink 7,6 Md$ (RVMD PDAC) : périmètre douteux (article sur un essai 2L), à
+  trancher sur la phrase d'origine.
+- **Lots** (chacun gardé par check + négatif, accepté sur NVDA et RVMD avant le suivant) : **4b-2** étapes 0 et 2,
+  retrait de la rechange proposée par le modèle (gratuit ; acceptation : aucune recherche pour une part de coût
+  future — 15 évitées sur NVDA —, trajectoires lues en texte conformes au stade) ; **4b-3** étape 3 réécrite
+  (≈ 0,10 $ ; deux passages : aucune décomposition circulaire ni sans durée gardée, mêmes grandeurs pour la majorité
+  des moteurs) ; **4b-4** recherche des grandeurs, hypothèses estimées (≈ 0,30 $) ; **4b-5** étape 4 et chiffre réuni
+  (≈ 0,30 $) ; **4b-6** bibliothèque, aperçu/validation, branchement, déploiement (≈ 0,10 $).
+- **Ouverts** : contenu initial de la carte de publiabilité (à valider au lot 4b-2, depuis les mesures des lots 2-3) ;
+  phrase d'origine de Leerink (relance du dehors RVMD, 0,10-0,30 $) ; seuils (plafond 5, concordance entre passages) ;
+  source et liste fermée de la spécialité d'une société.
