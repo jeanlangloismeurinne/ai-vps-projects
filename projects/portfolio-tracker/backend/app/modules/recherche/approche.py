@@ -228,7 +228,10 @@ def modelisation_proposee(h: Mapping[str, Any], c: m7.Commande, nom_ligne: str, 
                                  correspond_a=corr))
     cible = M.dimension_de_variable(c.variable, r)
     if cible is not None and not signaux:
-        ings = list(M.completer_duree(ings, cible, r))   # lot 4b-3bis : le flux sans sa durée, complété par le code
+        mots = " ".join(str(h.get("duree_au_dehors") or "").split())
+        if motif_sujet(mots, m2.sujet_mots_max(str(r["approche"]["genre_au_dehors"]))):
+            mots = ""   # Q14 : des mots que la collecte refuserait → ceux du code, à la recherche
+        ings = list(M.completer_duree(ings, cible, r, mots))   # lot 4b-3bis : le flux sans sa durée, complété par le code
     m = C.Modelisation(cible=f"{nom_ligne} · {libelle}", ingredients=tuple(ings),
                        motif=" ".join(str(h.get("motif") or "").split()))
     ev = M.evaluer(m, variable=c.variable, colonnes=c.colonnes, ref=r)

@@ -188,6 +188,20 @@ def nombre_ecrit(ecrit: str, phrase: str) -> float | None:
     return n[0] if n[0] in _nombres(phrase) else None
 
 
+_FIN_DE_PHRASE = re.compile(r"[.!?][\"”’»)\]\d,\s]*$")     # un point final, un renvoi de note éventuel après lui
+
+
+def _mots(texte: str) -> set[str]:
+    """Les mots d'un texte, un nombre collé à son unité séparé (« $5bn » → « bn »)."""
+    return set(re.findall(r"[^\W\d_]+", texte.casefold()))
+
+
+def echelle_non_ecrite(phrase: str, echelle: str, r: Mapping[str, Any]) -> bool:
+    """Une phrase (pas une ligne de tableau) qui n'écrit nulle part l'échelle qu'on lui prête."""
+    mots = r["dossier"]["mots_d_echelle"].get(echelle)
+    return bool(mots) and bool(_FIN_DE_PHRASE.search(phrase.strip())) and not _mots(phrase) & set(mots)
+
+
 async def _citation(depot: Any, x: Any, *, unite: str, docs: Mapping[str, C.DocumentMontre], r: Mapping[str, Any],
                     emetteur: str, auteur: str, le: str, periode: str, rang: str, cabinet: str,
                     date_du_cabinet: str, rangeur: Any = None) -> tuple[float, C.Piece] | str:
@@ -201,6 +215,7 @@ async def _citation(depot: Any, x: Any, *, unite: str, docs: Mapping[str, C.Docu
     if doc is None:
         return f"document non montré {x.get('document')!r}"
     phrase, ecrit, echelle = str(x.get("phrase") or ""), str(x.get("ecrit") or ""), str(x.get("echelle") or "")
+    echelle = {"unité": "unite", "unités": "unite"}.get(echelle, echelle)
     if not phrase.strip() or not ecrit.strip():
         return "phrase ou chiffre absent"
     if echelle not in d["echelles"]:
@@ -211,6 +226,8 @@ async def _citation(depot: Any, x: Any, *, unite: str, docs: Mapping[str, C.Docu
     n = nombre_ecrit(ecrit, phrase)
     if n is None:
         return f"le chiffre {ecrit!r} n'est pas écrit dans la phrase citée"
+    if echelle_non_ecrite(phrase, echelle, r):
+        return f"la phrase citée n'écrit pas l'échelle « {echelle} » ({ecrit})"
     if rangeur is not None:
         qui = rangeur(doc, phrase, cabinet, date_du_cabinet)
         if isinstance(qui, str):

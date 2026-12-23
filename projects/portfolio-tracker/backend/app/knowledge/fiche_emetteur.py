@@ -54,6 +54,7 @@ _PAR_CRITERE: dict[str, str | dict[str, str]] = {
     "presse_financiere": "financial_press",
     "organisme_publiant_ses_estimations": "web_search_reputable",
     "redaction_specialisee": "web_search_reputable",
+    "publication_scientifique": "web_search_reputable",
 }
 _NATURES: tuple[str, ...] = tuple(sorted(NATURES))
 

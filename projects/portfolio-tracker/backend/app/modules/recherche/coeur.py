@@ -159,8 +159,11 @@ def valider(r: Mapping[str, Any]) -> None:
     gr = r["grandeurs"]
     du = gr.get("duree") or {}
     exige(isinstance(du.get("termes"), str) and any(ch.isalpha() for ch in du["termes"])
-          and isinstance(du.get("au_dossier_d_abord"), bool),
-          "grandeurs.duree : termes (une lettre au moins) et au_dossier_d_abord (vrai ou faux)")
+          and isinstance(gr.get("au_dossier_d_abord"), bool),
+          "grandeurs : duree.termes (une lettre au moins) et au_dossier_d_abord (vrai ou faux)")
+    exige(isinstance(dh.get("rang_par_critere"), Mapping)
+          and set(dh["rang_par_critere"].values()) <= {C.TIERS_PUBLIE, C.CABINET_CITE},
+          "dehors.rang_par_critere : critère d'admission de M1 → tiers_publie ou cabinet_cite")
     exige(isinstance((gr.get("sans_periode") or {}).get("parts_reconduites"), bool),
           "grandeurs.sans_periode.parts_reconduites : vrai ou faux")
     exige(sorted(gr.get("rang_prefere") or ()) == sorted(C.RANGS_DE_SOURCE),
@@ -172,6 +175,12 @@ def valider(r: Mapping[str, Any]) -> None:
             and x.get("variable") in variables and x.get("variable") != v and isinstance(x.get("ferme"), bool)
             for x in xs) for v, xs in bo.items()),
           "grandeurs.bornes : variable de M7 → [{sens plancher|plafond|repere, variable de M7 (une autre), ferme}]")
+    exige(set(gr.get("mots_de_duree") or {}) == {u for u, x in (r.get("modelisation") or {}).get("unites", {}).items()
+                                                 if dict(x["dimension"]) == {"an": 1}},
+          "grandeurs.mots_de_duree : toutes les unités de durée de la liste fermée, et elles seules")
+    me = r["dossier"].get("mots_d_echelle") or {}
+    exige(set(me) == set(r["dossier"]["echelles"]) - {"unite", "pourcent"} and all(me.values()),
+          "dossier.mots_d_echelle : chaque échelle sauf unite et pourcent, au moins un mot")
     exige(isinstance(gr.get("unites_ecrites"), Mapping) and all(
         v in (r.get("modelisation") or {}).get("unites", {}) for v in gr["unites_ecrites"].values())
         and int(gr.get("max_jetons", 0)) > 0,

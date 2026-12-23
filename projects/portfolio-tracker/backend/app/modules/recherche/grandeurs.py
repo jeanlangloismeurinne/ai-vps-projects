@@ -7,10 +7,12 @@ résultat tient debout (un marché plus petit que les ventes de la ligne est fau
 - **Toute grandeur se cherche** (Q7 révisée : on ne sait pas d'avance ce qui se publie — la mesure le dira, la
   bibliothèque de 4b-6 l'apprendra). Une recherche par phrase distincte : une grandeur commune à deux lignes est
   cherchée une fois (`courses_au_dehors`).
-- **La durée ajoutée par le code** (Q8) : celle pendant laquelle une unité paie ; ses mots sont formés par le code (le
-  nom de la ligne + les termes du référentiel, jamais un vocabulaire de secteur) ; elle se lit d'abord au dossier de
-  la société (le fournisseur publie la durée d'usage de ce qu'il vend), puis au dehors.
-- **Une lecture par décomposition** (documents en tête : le même début pour toutes, servi depuis le cache), qui rend
+- **Le dossier d'abord** (`lire_au_dossier`, I6) : toute grandeur s'y lit avant de partir au dehors ; ce qu'il donne ne
+  part pas en recherche payante.
+- **La durée ajoutée par le code** (Q8, Q14) : celle pendant laquelle une unité paie ; le code décide quand elle
+  manque, la proposition donne les mots pour la chercher ; à défaut, le nom de la ligne et les termes du référentiel.
+- **Une lecture par décomposition**, sur les seuls documents de SES courses (Q13 : la collecte n'est pas plafonnée, la
+  lecture ne porte que sur l'utile), qui rend
   par grandeur ses sources ; **le code vérifie** chaque chiffre (document montré, phrase mot pour mot par M3, chiffre
   écrit, échelle, période accordée à la colonne, rang de la source par le code, unité écrite de la liste fermée et de
   même dimension — le code convertit —, une part dans [0, 1]).
@@ -64,7 +66,7 @@ def mots_de_la_duree(classeur: m7.Classeur, ligne: Cle, r: Mapping[str, Any]) ->
 
 
 def _sujet(classeur: m7.Classeur, f: C.Fiche, x: C.Ingredient, r: Mapping[str, Any]) -> tuple[str, str]:
-    if x.complete_par_le_code:
+    if x.complete_par_le_code and not x.au_dehors:
         return mots_de_la_duree(classeur, tuple(f.ligne), r), C.ORIGINE_DUREE
     return x.au_dehors, C.ORIGINE_PROPOSITION
 
@@ -91,10 +93,8 @@ def _rangeur_du_dossier() -> Callable[[C.DocumentMontre, str, str, str], tuple[s
     """Au dossier, la source est la société, sauf un cabinet nommé dans la phrase (alors cité, daté)."""
     def ranger(doc: C.DocumentMontre, phrase: str, cabinet: str, date_: str) -> tuple[str, str, str] | str:
         cab = " ".join(str(cabinet or "").split())
-        if not any(ch.isalpha() for ch in cab):
-            return C.SOCIETE, "", doc.publie_le
-        if DH._plat(cab) not in DH._plat(phrase):
-            return f"« {cab} » n'est pas nommé dans la phrase citée ({doc.id})"
+        if not any(ch.isalpha() for ch in cab) or DH._plat(cab) not in DH._plat(phrase):
+            return C.SOCIETE, "", doc.publie_le     # le document est celui de la société : elle en répond
         return C.CABINET_CITE, cab, str(date_ or "").strip() or doc.publie_le
     return ranger
 
@@ -178,6 +178,10 @@ async def _grandeur(depot: Any, g: Mapping[str, Any], x: C.Ingredient, cmd: m7.C
                 refus.append(f"{tete} · {col or 'sans période'} : {c}")
                 continue
             n, piece = c
+            duree = r["grandeurs"]["mots_de_duree"].get(ue)
+            if duree and not D._mots(piece.extrait) & set(duree):
+                refus.append(f"{tete} · {col or 'sans période'} : la phrase citée ne dit pas « {ue} »")
+                continue
             valeur = n * conversion
             if part and not 0 <= valeur <= 1:
                 refus.append(f"{tete} · {col or 'sans période'} : part hors de [0, 1] ({valeur:g})")
@@ -223,7 +227,7 @@ def _question(classeur: m7.Classeur, f: C.Fiche, cmd: m7.Commande, gs: Mapping[s
 
 
 async def _lire(depot: Any, classeur: m7.Classeur, groupes: Sequence[tuple[C.Fiche, Sequence[int]]], *,
-                modele: Any, docs: Mapping[str, C.DocumentMontre], debut: str, lieu: str,
+                modele: Any, contexte: Callable[[C.Fiche], tuple[C.Chemise, str]], lieu: str,
                 requetes: Mapping[Ref, str], rangeur: Any, r: Mapping[str, Any], le: str, auteur: str,
                 plafond: float) -> tuple[dict[Ref, tuple[C.Ingredient, bool]], list[str], list[tuple[Ref, str]],
                                          list[C.Appel], float]:
@@ -247,6 +251,8 @@ async def _lire(depot: Any, classeur: m7.Classeur, groupes: Sequence[tuple[C.Fic
             non_lues += [(k, f"plafond de {plafond:.2f} $ : {depense:.4f} $ dépensés, la dernière lecture a coûté "
                              f"{derniere:.4f} $") for k in refs]
             continue
+        ch, debut = contexte(f)
+        docs = {x.id: x for x in ch.documents}
         gs = {f"G{n}": f.modelisation.ingredients[i] for n, i in enumerate(indices, 1)}
         message = debut + "\n\nGRANDEURS À CHERCHER\n" + json.dumps(_question(classeur, f, cmd, gs, r),
                                                                      ensure_ascii=False, indent=1)
@@ -400,60 +406,77 @@ def _groupes(fiches: Sequence[C.Fiche], quelles: Callable[[C.Fiche, int, C.Ingre
     return list(par.values())
 
 
+def _plafond(r: Mapping[str, Any], plafond_usd: float | None) -> float:
+    return float(r["perimetre"]["plafond_dollars_par_passage"]) if plafond_usd is None else float(plafond_usd)
+
+
+async def lire_au_dossier(depot: Any, classeur: m7.Classeur, approche: C.Approche, chemise_: C.Chemise, *,
+                          modele: Any, le: str, auteur: str, raison_sociale: str, plafond_usd: float | None = None,
+                          ref: Mapping[str, Any] | None = None) -> C.GrandeursAuDossier:
+    """I6 : toute grandeur à chercher se lit d'abord au dossier de la société (débrayable)."""
+    r = coeur._ref(ref)
+    if not r["grandeurs"]["au_dossier_d_abord"] or not chemise_.documents:
+        return C.GrandeursAuDossier(approche=approche, refus=(), non_lues=(), appels=(), depense_usd=0.0)
+    gp = _groupes(approche.fiches, lambda f, i, x: True)
+    req = {(tuple(f.ligne), f.variable, i): f"dossier « {f.modelisation.ingredients[i].nom} »"
+           for f, idx in gp for i in idx}
+    debut = f"SOCIÉTÉ : {raison_sociale}\n\n{chemise_.texte}\n\n{_consigne(r, C.DOSSIER)}"
+    lus, refus, non_lues, appels, depense = await _lire(
+        depot, classeur, gp, modele=modele, contexte=lambda f: (chemise_, debut), lieu=C.DOSSIER, requetes=req,
+        rangeur=_rangeur_du_dossier(), r=r, le=le, auteur=auteur, plafond=_plafond(r, plafond_usd))
+    fiches = _remplacer(approche.fiches, {k: x for k, (x, _) in lus.items()})
+    return C.GrandeursAuDossier(approche=replace(approche, fiches=tuple(fiches)), refus=tuple(refus),
+                                non_lues=tuple(non_lues), appels=tuple(appels), depense_usd=depense)
+
+
 async def lire(depot: Any, classeur: m7.Classeur, approche: C.Approche, recueil: m2.Recueil,
                courses: Sequence[C.Course], *, modele: Any, le: str, auteur: str, raison_sociale: str,
-               chemise_dossier: C.Chemise | None = None, fiche_emetteur: Any = None, plafond_usd: float | None = None,
+               fiche_emetteur: Any = None, plafond_usd: float | None = None,
                ref: Mapping[str, Any] | None = None) -> C.LectureDesGrandeurs:
-    """Le passage d'un lot 4b-4 : (1) au dossier, les durées ajoutées par le code (si le référentiel le dit et que la
-    chemise du dossier est donnée) ; (2) au dehors, les grandeurs encore à chercher, documents rapportés par la collecte
-    pour les `courses` ; (3) les grandeurs sans rien de retenu deviennent introuvables, recherches nommées ; (4) le
-    calcul par `modelisation` ; (5) le contrôle des ordres de grandeur."""
+    """Le passage d'un lot 4b-4, après le dossier : (1) par décomposition, la chemise de SES documents (Q13) ; (2) la
+    lecture des grandeurs encore à chercher ; (3) celles sans rien de retenu deviennent introuvables, recherches
+    nommées ; (4) le calcul par `modelisation` ; (5) le contrôle des ordres de grandeur."""
     r = coeur._ref(ref)
-    plafond = float(r["perimetre"]["plafond_dollars_par_passage"]) if plafond_usd is None else float(plafond_usd)
     emetteur = classeur.emetteur
     fiches = list(approche.fiches)
-    refus: list[str] = []
-    non_lues: list[tuple[Ref, str]] = []
-    appels: list[C.Appel] = []
-    depense = 0.0
-    trouvees: set[Ref] = set()
-    # (1) Q8 : la durée d'abord au dossier de la société.
-    if chemise_dossier is not None and r["grandeurs"]["duree"]["au_dossier_d_abord"] and chemise_dossier.documents:
-        gp = _groupes(fiches, lambda f, i, x: x.complete_par_le_code)
-        req = {(tuple(f.ligne), f.variable, i): f"dossier « {mots_de_la_duree(classeur, tuple(f.ligne), r)} »"
-               for f, idx in gp for i in idx}
-        debut = f"SOCIÉTÉ : {raison_sociale}\n\n{chemise_dossier.texte}\n\n{_consigne(r, C.DOSSIER)}"
-        lus, rf, nl, ap, dep = await _lire(depot, classeur, gp, modele=modele,
-                                           docs={x.id: x for x in chemise_dossier.documents}, debut=debut,
-                                           lieu=C.DOSSIER, requetes=req, rangeur=_rangeur_du_dossier(), r=r, le=le,
-                                           auteur=auteur, plafond=plafond)
-        fiches = _remplacer(fiches, {k: x for k, (x, _) in lus.items()})
-        trouvees |= {k for k, (_, ok) in lus.items() if ok}
-        refus, non_lues, appels, depense = refus + rf, non_lues + nl, appels + ap, depense + dep
-    # (2) Au dehors : les documents rapportés pour les courses (une durée trouvée au dossier n'y a pas de course utile).
-    envoyees = [c for c in courses if not c.ecartee]
-    ch, montres = await DH.chemise(depot, envoyees, recueil, emetteur=emetteur, fiche_emetteur=fiche_emetteur, ref=r)
-    docs = {x.id: x for x in ch.documents}
     reponses = DH._reponses(recueil)
     en_cours = {x.cle for x in recueil.en_cours}
     course_de: dict[Ref, C.Course] = {k: c for c in courses for k in c.grandeurs}
-    vus_de: dict[Ref, tuple[str, ...]] = {}
-    for c in courses:
-        cle = c.demande(emetteur).cle
-        for k in c.grandeurs:
-            vus_de[k] = () if c.ecartee else montres.get(cle, ())
     req = {k: f"{c.genre} « {c.sujet} » depuis le {c.depuis} ({c.origine})" for k, c in course_de.items()}
-    gp = _groupes(fiches, lambda f, i, x: (tuple(f.ligne), f.variable, i) not in trouvees
-                  and bool(vus_de.get((tuple(f.ligne), f.variable, i))))
-    debut = f"SOCIÉTÉ : {raison_sociale}\n\n{ch.texte}\n\n{_consigne(r, C.DEHORS)}"
-    lus, rf, nl, ap, dep = await _lire(depot, classeur, gp, modele=modele, docs=docs, debut=debut, lieu=C.DEHORS,
-                                       requetes=req, rangeur=DH.rangeur(fiche_emetteur), r=r, le=le, auteur=auteur,
-                                       plafond=max(plafond - depense, 0.0))
+    # (1) Une chemise par décomposition : les documents de ses courses, et eux seuls.
+    vus_de: dict[Ref, tuple[str, ...]] = {}
+    chemises: dict[tuple[Cle, str], C.Chemise] = {}
+    for f, indices in _groupes(fiches, lambda f, i, x: True):
+        refs = [(tuple(f.ligne), f.variable, i) for i in indices]
+        siennes = list(dict.fromkeys(course_de[k] for k in refs if k in course_de and not course_de[k].ecartee))
+        ch, montres = await DH.chemise(depot, siennes, recueil, emetteur=emetteur, fiche_emetteur=fiche_emetteur, ref=r)
+        chemises[(tuple(f.ligne), f.variable)] = ch
+        for k in refs:
+            c = course_de.get(k)
+            vus_de[k] = () if c is None or c.ecartee else montres.get(c.demande(emetteur).cle, ())
+    # (2) Toutes les grandeurs d'une décomposition se cherchent dans tous ses documents.
+    gp = _groupes(fiches, lambda f, i, x: bool(chemises[(tuple(f.ligne), f.variable)].documents)
+                  and (tuple(f.ligne), f.variable, i) in course_de)
+
+    def contexte(f: C.Fiche) -> tuple[C.Chemise, str]:
+        ch = chemises[(tuple(f.ligne), f.variable)]
+        return ch, f"SOCIÉTÉ : {raison_sociale}\n\n{ch.texte}\n\n{_consigne(r, C.DEHORS)}"
+
+    lus, refus, non_lues, appels, depense = await _lire(
+        depot, classeur, gp, modele=modele, contexte=contexte, lieu=C.DEHORS, requetes=req,
+        rangeur=DH.rangeur(fiche_emetteur, r), r=r, le=le, auteur=auteur, plafond=_plafond(r, plafond_usd))
     fiches = _remplacer(fiches, {k: x for k, (x, _) in lus.items()})
-    trouvees |= {k for k, (_, ok) in lus.items() if ok}
-    refus, non_lues, appels, depense = refus + rf, non_lues + nl, appels + ap, depense + dep
     lues_au_dehors = set(lus)
     # (3) Ce qui reste : introuvable, recherches nommées (une course jamais lue dit pourquoi).
+    motif_non_lue = dict(non_lues)
+
+    def de_sa_course(c: C.Course) -> str:
+        if c.ecartee:
+            return f"non envoyée : {c.ecartee}"
+        cle = c.demande(emetteur).cle
+        return DH._rendu(C.DemandeAuDehors(genre=c.genre, sujet=c.sujet, depuis=c.depuis, hypotheses=(),
+                                           origine=c.origine), reponses.get(cle), (), cle in en_cours)
+
     maj: dict[Ref, C.Ingredient] = {}
     for f, i, x in a_chercher(fiches):
         k = (tuple(f.ligne), f.variable, i)
@@ -462,14 +485,15 @@ async def lire(depot: Any, classeur: m7.Classeur, approche: C.Approche, recueil:
         if k not in lues_au_dehors:
             if c is None:
                 rendu, requete = "aucune course au dehors", "dehors"
-            elif c.ecartee:
-                rendu, requete = f"non envoyée : {c.ecartee}", req[k]
+            elif k in motif_non_lue:
+                rendu, requete = f"non lue : {motif_non_lue[k]}", req[k]
             else:
-                rep = reponses.get(c.demande(emetteur).cle)
-                rendu, requete = DH._rendu(C.DemandeAuDehors(genre=c.genre, sujet=c.sujet, depuis=c.depuis,
-                                                             hypotheses=(), origine=c.origine),
-                                           rep, (), c.demande(emetteur).cle in en_cours), req[k]
+                rendu, requete = de_sa_course(c), req[k]
             rfs = rfs + (C.RechercheFaite(lieu=C.DEHORS, requete=requete, rendu=rendu),)
+        elif c is not None and not vus_de.get(k):
+            # Lue dans les documents rapportés pour les autres grandeurs : sa propre course n'a rien donné, dit aussi.
+            rfs = rfs[:-1] + (C.RechercheFaite(lieu=C.DEHORS, requete=req[k], rendu=de_sa_course(c)),
+                              replace(rfs[-1], requete="les documents des autres grandeurs de la décomposition"))
         maj[k] = replace(x, sort=C.INTROUVABLE, recherches=rfs,
                          motif="introuvable au dossier et au dehors : à modéliser un étage plus bas, ou classe de "
                                "référence à la profondeur maximale (lot 4b-4b)")
@@ -484,7 +508,8 @@ async def lire(depot: Any, classeur: m7.Classeur, approche: C.Approche, recueil:
                                documents=len(vus_de.get((tuple(f.ligne), f.variable, i), ())),
                                recherches=x.recherches, valeurs=x.valeurs, pieces=x.pieces, methode=x.methode)
                  for f in fiches if f.modelisation is not None for i, x in enumerate(f.modelisation.ingredients))
-    return C.LectureDesGrandeurs(emetteur=emetteur, courses=tuple(courses), chemise=ch, fiches=tuple(controlees),
+    return C.LectureDesGrandeurs(emetteur=emetteur, courses=tuple(courses),
+                                 chemises=tuple((l, v, ch) for (l, v), ch in chemises.items()), fiches=tuple(controlees),
                                  grandeurs=lues, controles=tuple(controles), refus=tuple(refus),
                                  non_lues=tuple(non_lues), appels=tuple(appels), depense_usd=depense,
                                  version_referentiel=str(r["version"]))

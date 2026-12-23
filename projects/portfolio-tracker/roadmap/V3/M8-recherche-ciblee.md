@@ -769,3 +769,51 @@ Détail : `app/modules/recherche/ARCHITECTURE.md` § « Lot 4b-4 », `app/module
   5. NVDA : le dehors publie l'agrégat (marché « neocloud » 25 / 82 / 212 Md$) plutôt que ses facteurs.
 - **Questions pour l'utilisateur (Q11-Q14)** : voir la conversation du 2026-12-23 ; la modélisation un étage plus bas
   (« à défaut », 4b-4b) attend leurs réponses.
+
+### Arbitrages Q11-Q14 (utilisateur, 2026-12-23) et lot 4b-4 suite (contrat 1.13.0, référentiel 1.12.0 ; M1 contrat 1.2.0 / réf. 1.4.0 ; rien de branché)
+
+- **Q11 OK** : un organisme sur sa propre page répond de ses chiffres (`dehors.rang_par_critere`, par le critère sous
+  lequel M1 a admis la source : organisme public, publication scientifique → tiers publié ; cabinet sur sa page → cabinet
+  cité, nommé par son domaine ; presse : toujours par le cabinet nommé dans la phrase).
+- **Q12 OK** : organismes publics et publications scientifiques admis d'office, reconnus à l'**adresse** (M1
+  `reconnues_a_l_adresse`, comme #144 ; dépôts avant relecture exclus ; votre révocation tient) ; critère écrit
+  `publication_scientifique` ajouté, que l'évaluateur peut proposer. Le reste : votre arbitrage.
+- **Q13 OK** (« ne pas plafonner la collecte, ne lire que les documents utiles pour la décomposition ») : une chemise du
+  dehors par décomposition.
+- **Q14 OK** : le code décide quand la durée manque, la proposition donne ses mots (`duree_au_dehors`).
+- **Défaut de conception corrigé (I6)** : seules les durées se lisaient au dossier ; or le 10-Q de RVMD publie les
+  populations RAS (≈ 56 000 PDAC, 60 000 CBNPC, 75 000 CRC par an). Toute grandeur se lit d'abord au dossier.
+- **Rectificatif de la mesure précédente** : refus de rang d'un organisme sur sa page, 7 sur 10 (et non 8) ; l'évaluation
+  des sources était repayée à chaque mesure (transaction annulée) — l'outil garde désormais les évaluations sur l'hôte.
+- **Question ouverte de l'utilisateur** : recherche en langage naturel sur les documents, ou raisonnement en plusieurs
+  étapes ? Lecture de la trace : voir le bilan de la mesure ci-dessous.
+- **Mesure réelle** (`mesures/2026-12-23-m8-lot4b4-suite/`, transaction annulée ; ≈ 1,0 $ : RVMD 0,58 $, NVDA 0,46 $,
+  dont 0,50 $ d'évaluation de sources, désormais gardée) : **RVMD 10/29** rendues trouvées (3/33 avant), **NVDA 1/11** ;
+  **aucune hypothèse complète**, A4 toujours non atteinte.
+- **Lues une à une, les 10 de RVMD ne valent pas 10** : 5 justes (nouveaux cas du pancréas × 3, 51 % au stade
+  métastatique, prix de la classe) ; **2 fausses par l'unité** (« 229,000 people » → 229 millions ; « 2 years » → 2 mois) ;
+  3 au mauvais périmètre (prix de liste rendu pour un prix net). Rien n'en est sorti : aucune décomposition complète.
+- **Corrigé après la mesure, non re-mesuré** (référentiel 1.13.0) : dans une phrase, l'échelle doit être écrite
+  (`dossier.mots_d_echelle` ; vaut aussi pour les lots 2 et 3) ; l'unité d'une durée aussi (`grandeurs.mots_de_duree`) ;
+  « unité » accentué accepté (3 refus). **Reste ouvert** : brut / net, et une fourchette publiée (28 000 – 32 000 $)
+  que la lecture des grandeurs ne sait pas rendre.
+- **Les 19 introuvables de RVMD, classées à la main sur la trace** : 5 dont la réponse a été LUE ailleurs dans le même
+  passage ou se tire de deux chiffres lus ; 6 partielles ou par analogue ; 6 jugements sur l'avenir (parts de marché,
+  adoption) ; 2 sans rien. Exemples : « median time on treatment was about six months » (pancréas) lu dans le dossier
+  du poumon, introuvable pour le pancréas ; 46 % de patients traités en 2ᵉ ligne lu dans le dossier de l'adjuvant,
+  introuvable pour la 2ᵉ ligne ; 75 000 cas RAS = 50 % des cancers colorectaux, au 10-Q, « introuvable » car on
+  demandait le total ; prix net 28 000 – 32 000 $ (Jefferies).
+- **Conclusion** : la perte n'est plus dans la collecte, elle est dans l'enchaînement en un seul coup — on décompose avant de
+  savoir ce qui se publie, on lit une fois, et ce qui est lu pour l'un est perdu pour l'autre.
+
+### Proposition après la mesure (à valider) — l'enquête en plusieurs tours, remplace 4b-4b
+
+1. **Un carnet de faits par société** : toute lecture note chaque chiffre sourcé utile, même d'un autre périmètre (valeur ou
+   fourchette, périmètre dit, phrase), vérifié par le code ; partagé entre toutes les décompositions.
+2. **Tour suivant** : le modèle reçoit la décomposition, ce qui manque et le carnet ; il révise (remplacer deux facteurs
+   par le chiffre publié, scinder une part composée, prendre un analogue nommé) et donne les nouvelles recherches.
+3. **Écart de périmètre en liste fermée** (identique, plus large, plus étroit, autre nature — brut / net) : seul
+   « identique » entre tel quel ; les autres exigent un facteur de passage.
+4. **Arrêt** : complète, ou rien de neuf au tour, ou 3 tours, ou plafond. Les jugements sur l'avenir → comparables (4b-5).
+5. **Recherche dans les documents déjà collectés** : un geste de l'enquête, par les mots d'abord (`chercher` de M3, gratuit) ;
+   en langage naturel (vecteurs) seulement si la mesure montre que les mots manquent des passages.

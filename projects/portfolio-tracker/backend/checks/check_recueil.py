@@ -552,6 +552,22 @@ def main() -> int:
     b.check(not any(s == "ir.fictive-privee.example" for s, _ in admises),
             "[B7] les pages de la société elle-même ne sont pas admises comme celles d'une autre")
 
+    # Q12 (2026-12-23) : un organisme public rencontré est admis à son adresse, sans passer par l'évaluateur.
+    async def s_reconnu():
+        ed, rd = E.DepotMemoire(), R.DepotMemoire()
+        await fiches(ed)
+        a_, o_ = "https://stat.agence.gov/racks", "https://news.example/racks"
+        m = Moteur({("racks market", False): [AD.Resultat(a_, "a", "2026-02-01"), AD.Resultat(o_, "o", "2026-02-01")]})
+        t = Transport({a_: html("Racks: 12 billion dollars."), o_: html("Racks market news of the week.")})
+        await R.collecter(R.Demande("chiffres_de_marche", "FICTIVE-PRIVEE", depuis="2025-06-01", sujet="racks market"),
+                          depot=rd, emetteurs_depot=ed, outils=Outils(t, moteur=m), le=JOUR)
+        f = await E.lire_fiche(ed, "FICTIVE-PRIVEE")
+        return E.qualifier(f, a_, "mesure").admise, {s["source"] for s in await rd.sources_rencontrees()}
+    rec = run(s_reconnu())
+    b.check(rec == (True, {"news.example"}),
+            "[B7] un organisme public rencontré est admis à son adresse et ne va pas à l'évaluateur ; la presse, si",
+            f"{rec}")
+
     # ── [B8] un travail suivi ────────────────────────────────────────────────────────────
     demandes = [R.Demande("derniers_comptes_annuels", "FICTIVE-INTRO"),
                 R.Demande("annonces_importantes", "FICTIVE-INTRO", depuis="2026-01-01")]

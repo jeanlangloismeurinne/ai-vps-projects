@@ -51,8 +51,8 @@ def _ecart(obtenue: Mapping[str, int], cible: Mapping[str, int], r: Mapping[str,
     return " ; il manque un facteur en " + " ou ".join(noms(manque)) if noms(manque) else ""
 
 
-def completer_duree(ingredients: Sequence[C.Ingredient], cible: Mapping[str, int], r: Mapping[str, Any]
-                    ) -> tuple[C.Ingredient, ...]:
+def completer_duree(ingredients: Sequence[C.Ingredient], cible: Mapping[str, int], r: Mapping[str, Any],
+                    au_dehors: str = "") -> tuple[C.Ingredient, ...]:
     """Lot 4b-3bis — les présents = les arrivées par an × la durée de présence : une décomposition qui multiplie un
     flux (un compte de `populations` par an) par un prix par période laisse exactement une durée manquante ; le code
     l'ajoute, nommée d'après le flux, « à chercher » (ses mots se formulent à la recherche). Seulement dans ce cas
@@ -74,7 +74,8 @@ def completer_duree(ingredients: Sequence[C.Ingredient], cible: Mapping[str, int
         return tuple(ingredients)
     f = flux[0]
     duree = C.Ingredient(nom=dc["nom"].format(flux=f.nom), unite=dc["unite"], sort=C.A_CHERCHER,
-                         perimetre=f.perimetre, correspond_a="aucune", complete_par_le_code=True)
+                         perimetre=f.perimetre, correspond_a="aucune", complete_par_le_code=True,
+                         au_dehors=au_dehors)   # Q14 : les mots donnés par la proposition ("" : ceux du code)
     k = list(ingredients).index(f) + 1
     return (*ingredients[:k], duree, *ingredients[k:])
 

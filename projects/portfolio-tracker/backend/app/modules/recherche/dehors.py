@@ -109,11 +109,12 @@ def _plat(texte: str) -> str:
     return " ".join(texte.casefold().split())
 
 
-def rangeur(fiche_emetteur: Any) -> Callable[[C.DocumentMontre, str, str, str], tuple[str, str, str] | str]:
+def rangeur(fiche_emetteur: Any, ref: Mapping[str, Any] | None = None) -> Callable[[C.DocumentMontre, str, str, str], tuple[str, str, str] | str]:
     """Le rang d'une source au dehors, décidé par le code sur la provenance du document (M1, détenteur des lieux et
     des pages de relations investisseurs) et sur la phrase citée — jamais déclaré par le modèle."""
     lieux = {l.adresse for l in fiche_emetteur.lieux} if fiche_emetteur is not None else set()
     natures = {nom: g["nature"] for nom, g in m2.genres().items()}
+    par_critere = coeur._ref(ref)["dehors"]["rang_par_critere"]
 
     def ranger(doc: C.DocumentMontre, phrase: str, cabinet: str, date_: str) -> tuple[str, str, str] | str:
         if fiche_emetteur is not None and doc.genre in natures:
@@ -123,6 +124,13 @@ def rangeur(fiche_emetteur: Any) -> Callable[[C.DocumentMontre, str, str, str], 
         if E.page_investisseurs(doc.adresse):
             return C.TIERS_PUBLIE, "", doc.publie_le
         cab = " ".join(str(cabinet or "").split())
+        # Q11 : un organisme sur sa propre page répond de ses chiffres ; le critère de son admission (M1) le dit.
+        rang = "" if fiche_emetteur is None or doc.genre not in natures else \
+            par_critere.get(E.critere_de(fiche_emetteur, doc.adresse, natures[doc.genre]), "")
+        if rang == C.TIERS_PUBLIE:
+            return C.TIERS_PUBLIE, "", doc.publie_le
+        if rang == C.CABINET_CITE and _plat(cab) not in _plat(phrase) or rang and not cab:
+            return C.CABINET_CITE, E.domaine(doc.adresse) or doc.adresse, doc.publie_le
         if not any(ch.isalpha() for ch in cab):
             return (f"{doc.id} n'est ni de la société ni d'une autre société : un chiffre n'y compte que par le cabinet "
                     "ou le fournisseur qu'il cite, et aucun n'est nommé")
@@ -262,7 +270,7 @@ async def lire(depot: Any, classeur: m7.Classeur, lecture: C.LectureDuDossier,
     debut = f"SOCIÉTÉ : {raison_sociale}\n\n{ch.texte}\n\n{consigne}"
     lues, rf_lus, non_lues, appels, depense = await D.lire_par_ligne(
         depot, classeur, a_lire, modele=modele, docs=docs, debut=debut, systeme=str(dh["systeme"]), r=r, le=le,
-        auteur=auteur, plafond=plafond, lieu=C.DEHORS, rangeur=rangeur(fiche_emetteur))
+        auteur=auteur, plafond=plafond, lieu=C.DEHORS, rangeur=rangeur(fiche_emetteur, r))
     refus += rf_lus
     for f in lues:
         h = (f.ligne, f.variable)

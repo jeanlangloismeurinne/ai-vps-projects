@@ -23,7 +23,9 @@ from typing import Any, Mapping, Protocol, Sequence
 
 from app.modules.chef_de_dossier.contrat import ACTE_HUMAIN, FAIT, Contexte, Pas, Resultat
 
-VERSION_CONTRAT = "1.1.0"   # 1.1.0 (2026-11-14) : sources en suspens, évaluation des sources inconnues
+VERSION_CONTRAT = "1.2.0"   # 1.2.0 (2026-12-23) : organismes publics et publications scientifiques admis à leur adresse, critère d'une adresse ; 1.1.0 (2026-11-14) : sources en suspens, évaluation des sources inconnues
+# Les fiches rangées qui se lisent : 1.2.0 n'ajoute que des lectures et un geste, la fiche rangée est la même.
+VERSIONS_LUES = ("1.1.0", VERSION_CONTRAT)
 NOM_DU_MODULE = "emetteurs"
 NOM_DU_PAS = "fiche_emetteur"
 
@@ -389,6 +391,27 @@ async def admettre_pages_investisseurs(depot: Depot, adresses: Sequence[str], *,
     révoquée reste révoquée. Rend une ligne par domaine reconnu : admise, déjà admise, écartée."""
     from . import regles
     return await regles.admettre_pages_investisseurs(depot, adresses, le=le)
+
+
+def source_reconnue(adresse: str) -> tuple[str, str] | None:
+    """(domaine, critère) d'un organisme public ou d'une publication scientifique reconnus à leur adresse, ou `None`
+    (arbitrage du 2026-12-23) : ceux-là ne passent pas par l'évaluateur."""
+    from . import regles
+    return regles.source_reconnue(adresse)
+
+
+async def admettre_sources_reconnues(depot: Depot, adresses: Sequence[str], *, le: str) -> list[dict[str, Any]]:
+    """Le système admet les organismes publics et les publications scientifiques rencontrés dans ces adresses (portée
+    générale, critère écrit, signé du système). Une source que l'utilisateur a révoquée reste révoquée."""
+    from . import regles
+    return await regles.admettre_sources_reconnues(depot, adresses, le=le)
+
+
+def critere_de(fiche: Fiche, adresse: str, nature: str) -> str:
+    """Le critère écrit sous lequel la source de cette adresse est admise pour cette nature d'information ("" : non
+    admise, un lieu de la société, ou une admission sans critère)."""
+    from . import regles
+    return regles.critere_de(fiche, adresse, nature)
 
 
 # ── L'écran ──────────────────────────────────────────────────────────────────────────────────

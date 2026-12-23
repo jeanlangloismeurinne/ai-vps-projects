@@ -1,0 +1,384 @@
+# NVDA — classeur rang 2480 ; périmètre 28 hypothèses + 2 en passe légère (couverture 92.9 %) ; lu ici : 30
+
+## Chemise : 40 documents, 1,580,853 caractères (≈ 395,213 jetons)
+  D1 presentation_aux_investisseurs  — 16 lignes, 893 car. — https://investor.nvidia.com/events-and-presentations/presentations/default.aspx
+  D2 annonces_importantes 2026-12-09 — 51 lignes, 5,550 car. — https://www.sec.gov/Archives/edgar/data/1045810/000104581026000100/0001045810-26-000100.txt
+  D3 comptes_intermediaires 2026-12-09 — 1202 lignes, 241,410 car. — https://www.sec.gov/Archives/edgar/data/1045810/000104581026000101/nvda-20261025.htm
+  D4 derniers_comptes_annuels 2026-02-25 — 1852 lignes, 351,084 car. — https://www.sec.gov/Archives/edgar/data/1045810/000104581026000021/nvda-20260125.htm
+  D5 liste_des_programmes_ou_produits  — 288 lignes, 18,775 car. — https://www.nvidia.com/en-us/networking/
+  D6 document_de_convocation 2026-05-12 — 1416 lignes, 263,237 car. — https://www.sec.gov/Archives/edgar/data/1045810/000104581026000036/nvda-20260512.htm
+  D7 presentation_aux_investisseurs  — 185 lignes, 10,920 car. — https://s201.q4cdn.com/141608511/files/doc_financials/2027/Q327/NVDA-F3Q27-Quarterly-Presentation.pdf
+  D8 presentation_aux_investisseurs  — 10 lignes, 777 car. — https://investor.nvidia.com/events-and-presentations/presentations/presentation-details/2026/Company-Overview-July/default.aspx
+  D9 annonces_importantes 2026-11-23 — 17 lignes, 3,521 car. — https://www.sec.gov/Archives/edgar/data/1045810/000104581026000090/0001045810-26-000090.txt
+  D10 annonces_importantes 2026-11-23 — 45 lignes, 3,537 car. — https://www.sec.gov/Archives/edgar/data/1045810/000104581026000090/0001045810-26-000090.txt
+  D11 annonces_importantes 2026-11-17 — 194 lignes, 13,158 car. — https://www.sec.gov/Archives/edgar/data/1045810/000104581026000088/0001045810-26-000088.txt
+  D12 annonces_importantes 2026-11-17 — 252 lignes, 26,701 car. — https://www.sec.gov/Archives/edgar/data/1045810/000104581026000088/0001045810-26-000088.txt
+  D13 annonces_importantes 2026-11-17 — 165 lignes, 21,877 car. — https://www.sec.gov/Archives/edgar/data/1045810/000104581026000088/0001045810-26-000088.txt
+  D14 annonces_importantes 2026-11-17 — 49 lignes, 4,721 car. — https://www.sec.gov/Archives/edgar/data/1045810/000104581026000088/0001045810-26-000088.txt
+  D15 annonces_importantes 2026-11-12 — 19 lignes, 3,631 car. — https://www.sec.gov/Archives/edgar/data/1045810/000104581026000082/0001045810-26-000082.txt
+  D16 annonces_importantes 2026-11-12 — 46 lignes, 4,231 car. — https://www.sec.gov/Archives/edgar/data/1045810/000104581026000082/0001045810-26-000082.txt
+  D17 annonces_importantes 2026-09-03 — 56 lignes, 8,428 car. — https://www.sec.gov/Archives/edgar/data/1045810/000104581026000078/0001045810-26-000078.txt
+  D18 annonces_importantes 2026-08-26 — 245 lignes, 23,619 car. — https://www.sec.gov/Archives/edgar/data/1045810/000104581026000073/0001045810-26-000073.txt
+  D19 annonces_importantes 2026-08-26 — 46 lignes, 4,288 car. — https://www.sec.gov/Archives/edgar/data/1045810/000104581026000073/0001045810-26-000073.txt
+  D20 annonces_importantes 2026-08-26 — 158 lignes, 20,479 car. — https://www.sec.gov/Archives/edgar/data/1045810/000104581026000073/0001045810-26-000073.txt
+  D21 annonces_importantes 2026-08-17 — 41 lignes, 10,142 car. — https://www.sec.gov/Archives/edgar/data/1045810/000104581026000069/0001045810-26-000069.txt
+  D22 annonces_importantes 2026-08-17 — 57 lignes, 9,849 car. — https://www.sec.gov/Archives/edgar/data/1045810/000104581026000069/0001045810-26-000069.txt
+  D23 annonces_importantes 2026-07-02 — 44 lignes, 5,649 car. — https://www.sec.gov/Archives/edgar/data/1045810/000104581026000060/0001045810-26-000060.txt
+  D24 annonces_importantes 2026-06-30 — 119 lignes, 7,604 car. — https://www.sec.gov/Archives/edgar/data/1045810/000104581026000056/0001045810-26-000056.txt
+  D25 annonces_importantes 2026-06-18 — 61 lignes, 7,115 car. — https://www.sec.gov/Archives/edgar/data/1045810/000119312526275783/0001193125-26-275783.txt
+  D26 annonces_importantes 2026-05-20 — 236 lignes, 22,071 car. — https://www.sec.gov/Archives/edgar/data/1045810/000104581026000051/0001045810-26-000051.txt
+  D27 annonces_importantes 2026-05-20 — 46 lignes, 4,276 car. — https://www.sec.gov/Archives/edgar/data/1045810/000104581026000051/0001045810-26-000051.txt
+  D28 annonces_importantes 2026-05-20 — 131 lignes, 16,302 car. — https://www.sec.gov/Archives/edgar/data/1045810/000104581026000051/0001045810-26-000051.txt
+  D29 annonces_importantes 2026-05-08 — 41 lignes, 4,166 car. — https://www.sec.gov/Archives/edgar/data/1045810/000104581026000028/0001045810-26-000028.txt
+  D30 annonces_importantes 2026-04-27 — 45 lignes, 5,304 car. — https://www.sec.gov/Archives/edgar/data/1045810/000104581026000026/0001045810-26-000026.txt
+  D31 annonces_importantes 2026-03-06 — 54 lignes, 5,228 car. — https://www.sec.gov/Archives/edgar/data/1045810/000104581026000024/0001045810-26-000024.txt
+  D32 annonces_importantes 2026-02-25 — 178 lignes, 19,387 car. — https://www.sec.gov/Archives/edgar/data/1045810/000104581026000019/0001045810-26-000019.txt
+  D33 annonces_importantes 2026-02-25 — 285 lignes, 27,559 car. — https://www.sec.gov/Archives/edgar/data/1045810/000104581026000019/0001045810-26-000019.txt
+  D34 annonces_importantes 2026-02-25 — 46 lignes, 4,310 car. — https://www.sec.gov/Archives/edgar/data/1045810/000104581026000019/0001045810-26-000019.txt
+  D35 comptes_intermediaires 2026-08-26 — 1037 lignes, 153,416 car. — https://www.sec.gov/Archives/edgar/data/1045810/000104581026000075/nvda-20260726.htm
+  D36 comptes_intermediaires 2026-05-20 — 973 lignes, 141,426 car. — https://www.sec.gov/Archives/edgar/data/1045810/000104581026000052/nvda-20260426.htm
+  D37 liste_des_programmes_ou_produits  — 372 lignes, 22,237 car. — https://www.nvidia.com/en-eu/data-center/dgx-cloud/
+  D38 liste_des_programmes_ou_produits  — 885 lignes, 48,515 car. — https://www.nvidia.com/en-eu/edge-computing/products/igx/
+  D39 liste_des_programmes_ou_produits  — 256 lignes, 15,617 car. — https://www.nvidia.com/en-eu/data-center/products/dsx/
+  D40 liste_des_programmes_ou_produits  — 358 lignes, 19,756 car. — https://www.nvidia.com/en-us/data-center/products/
+  OMIS https://www.nvidia.com/fi-fi/geforce/graphics-cards/ — plafond de 1600000 caractères atteint par des documents prioritaires
+
+## Lectures prévues : 13
+  #societe × reperes : prevision_de_la_direction
+  data center × hyperscale : chiffre_affaires_de_la_ligne, croissance_de_long_terme, croissance_du_marche, part_de_marche, taille_du_marche
+  data center × acie : chiffre_affaires_de_la_ligne, croissance_de_long_terme, croissance_du_marche, part_de_marche, taille_du_marche
+  #couts × cout_des_ventes : part_du_chiffre_affaires, part_normative
+  #couts × besoin_en_fonds_de_roulement : part_du_chiffre_affaires, part_normative
+  #couts × impot : part_normative, taux_d_impot
+  #couts × recherche_developpement : part_du_chiffre_affaires, part_normative
+  #couts × remuneration_en_actions : part_du_chiffre_affaires, part_normative
+  #couts × investissements_corporels : part_du_chiffre_affaires, part_normative
+  #couts × frais_commerciaux_administratifs : part_du_chiffre_affaires, part_normative
+  #couts × amortissements : part_du_chiffre_affaires, part_normative
+  #societe × actions : dilution_nette
+  hugging face : part_de_marche, taille_du_marche
+
+## Suites sans le modèle (27)
+  - #societe × reperes · prevision_de_la_direction : repere — repère : ce qu'un tiers publie se lit, il ne se reconstruit pas
+  - data center × hyperscale · chiffre_affaires_de_la_ligne : historique — se tire des derniers mois publiés (étape 2)
+  - data center × hyperscale · croissance_de_long_terme : comparables — s'ancre sur des cas comparables (étape 4)
+  - data center × hyperscale · croissance_du_marche : comparables — s'ancre sur des cas comparables (étape 4)
+  - data center × hyperscale · part_de_marche : historique — se tire des derniers mois publiés (étape 2)
+  - data center × acie · chiffre_affaires_de_la_ligne : historique — se tire des derniers mois publiés (étape 2)
+  - data center × acie · croissance_de_long_terme : comparables — s'ancre sur des cas comparables (étape 4)
+  - data center × acie · croissance_du_marche : comparables — s'ancre sur des cas comparables (étape 4)
+  - data center × acie · part_de_marche : historique — se tire des derniers mois publiés (étape 2)
+  - #couts × cout_des_ventes · part_du_chiffre_affaires : historique — se tire des derniers mois publiés (étape 2)
+  - #couts × cout_des_ventes · part_normative : comparables — s'ancre sur des cas comparables (étape 4)
+  - #couts × besoin_en_fonds_de_roulement · part_du_chiffre_affaires : historique — se tire des derniers mois publiés (étape 2)
+  - #couts × besoin_en_fonds_de_roulement · part_normative : comparables — s'ancre sur des cas comparables (étape 4)
+  - #couts × impot · part_normative : comparables — s'ancre sur des cas comparables (étape 4)
+  - #couts × impot · taux_d_impot : historique — se tire des derniers mois publiés (étape 2)
+  - #couts × recherche_developpement · part_du_chiffre_affaires : historique — se tire des derniers mois publiés (étape 2)
+  - #couts × recherche_developpement · part_normative : comparables — s'ancre sur des cas comparables (étape 4)
+  - #couts × remuneration_en_actions · part_du_chiffre_affaires : historique — se tire des derniers mois publiés (étape 2)
+  - #couts × remuneration_en_actions · part_normative : comparables — s'ancre sur des cas comparables (étape 4)
+  - #couts × investissements_corporels · part_du_chiffre_affaires : historique — se tire des derniers mois publiés (étape 2)
+  - #couts × investissements_corporels · part_normative : comparables — s'ancre sur des cas comparables (étape 4)
+  - #couts × frais_commerciaux_administratifs · part_du_chiffre_affaires : historique — se tire des derniers mois publiés (étape 2)
+  - #couts × frais_commerciaux_administratifs · part_normative : comparables — s'ancre sur des cas comparables (étape 4)
+  - #couts × amortissements · part_du_chiffre_affaires : historique — se tire des derniers mois publiés (étape 2)
+  - #couts × amortissements · part_normative : comparables — s'ancre sur des cas comparables (étape 4)
+  - #societe × actions · dilution_nette : historique — se tire des derniers mois publiés (étape 2)
+  - hugging face · part_de_marche : historique — se tire des derniers mois publiés (étape 2)
+
+## Lignes à décomposer (3, plafond restant 1.0000 $)
+  data center × hyperscale : ['taille_du_marche']
+  data center × acie : ['taille_du_marche']
+  hugging face : ['taille_du_marche']
+  [lecture #1] 1584382 car. — 0.02934 $ (cumul 0.0293 $) — 20 s
+  [lecture #2] 1586842 car. — 0.00108 $ (cumul 0.0304 $) — 5 s
+  [lecture #3] 1584377 car. — 0.00115 $ (cumul 0.0316 $) — 7 s
+  [lecture #4] 1587266 car. — 0.00113 $ (cumul 0.0327 $) — 6 s
+  [lecture #5] 1584570 car. — 0.00115 $ (cumul 0.0338 $) — 13 s
+
+## Modélisations gardées (3)
+- data center × hyperscale · taille_du_marche = Dépenses d'investissement annuelles (capex) des grands opérateurs cloud et internet mondiaux [$/an] × Part des capex d'infrastructure consacrée aux serveurs accélérés pour l'IA [(0-1)] × Part de la dépense serveurs IA hyperscale portant sur les accélérateurs et la mise en réseau de data centers (hors stockage, services et intégration) [(0-1)]
+    motif : La taille du marché hyperscale adressable par la ligne n'est publiée par personne telle quelle : on la reconstruit en partant d'une dépense d'investissement mesurée par un tiers (dépenses d'infrastructure des grands opérateurs cloud et internet), puis en isolant la part consacrée aux serveurs accélérés pour l'IA et la part de cette dépense qui porte sur les accélérateurs et la mise en réseau de data centers hyperscale. Chaque étage se publie : les capex des hyperscalers dans leurs comptes, la part serveurs IA dans les études de marché et les guides d'achat, la part accélérateurs/réseau dans les mêmes études.
+    · Dépenses d'investissement annuelles (capex) des grands opérateurs cloud et internet mondiaux [= depense_des_clients] — Hyperscalers mondiaux (public clouds et plus grandes sociétés internet), exercice annuel — société comparable ou concurrente (société comparable ou concurrente) — cherché par « hyperscaler capital expenditure annual cloud infrastructure spending Microsoft Amazon Google Meta capex » (12 mots)
+    · Part des capex d'infrastructure consacrée aux serveurs accélérés pour l'IA [= part_consacree] — Dépenses d'infrastructure des hyperscalers mondiaux, part matériel serveurs IA — étude de marché (étude de marché) — cherché par « AI server share of data center capex hyperscaler accelerator server spending forecast » (12 mots)
+    · Part de la dépense serveurs IA hyperscale portant sur les accélérateurs et la mise en réseau de data centers (hors stockage, services et intégration) [= part_consacree] — Dépense serveurs IA des hyperscalers mondiaux, segment accélérateurs et mise en réseau — étude de marché (étude de marché) — cherché par « AI server spending breakdown accelerators networking share data center infrastructure » (10 mots)
+    SIGNAUX DU CODE : aucune recherche nommée
+- data center × acie · taille_du_marche = Dépenses d'investissement annuelles des opérateurs de data centers (hyperscalers, néoclouds, colocation, entreprises) dans le monde [$/an] × Part des dépenses data center consacrée aux serveurs accélérés (GPU/accélérateurs) plutôt qu'aux serveurs classiques [(0-1)] × Part du calcul accéléré achetée en propre par les clients plutôt que louée à un fournisseur cloud [(0-1)] × Part des dépenses de calcul accéléré data center réalisée hors hyperscalers (néoclouds, industriels, entreprises, souverains) [(0-1)]
+    motif : La taille du marché ACIE (data centers IA purpose-built, néoclouds, industriels, entreprises, souverains) n'est publiée par personne en tant que telle : on la reconstruit en partant d'une dépense mesurée par un tiers (dépenses d'investissement des opérateurs de data centers, capex des hyperscalers et néoclouds, budgets informatiques des entreprises), puis en appliquant les parts qui ramènent au périmètre de la ligne (part de la dépense consacrée au calcul accéléré, part de ce calcul achetée et non louée, part de la dépense hors hyperscale). Chaque facteur se publie séparément : capex des opérateurs (comptes et registres), part serveurs accélérés (études de marché), part achat vs location (études de marché), part hors hyperscale (études de marché).
+    · Dépenses d'investissement annuelles des opérateurs de data centers (hyperscalers, néoclouds, colocation, entreprises) dans le monde [= depense_des_clients] — Monde, opérateurs de data centers, exercice annuel — registre ou autorité (registre ou autorité) — cherché par « data center capex annual spending hyperscalers neoclouds colocation » (8 mots)
+    · Part des dépenses data center consacrée aux serveurs accélérés (GPU/accélérateurs) plutôt qu'aux serveurs classiques [= part_consacree] — Monde, dépenses serveurs data center, année — étude de marché (étude de marché) — cherché par « accelerated server share of data center server spending GPU share » (10 mots)
+    · Part du calcul accéléré achetée en propre par les clients plutôt que louée à un fournisseur cloud [= part_consacree] — Monde, clients data center hors hyperscalers, année — étude de marché (étude de marché) — cherché par « on-premises versus cloud share of AI compute spending enterprise » (9 mots)
+    · Part des dépenses de calcul accéléré data center réalisée hors hyperscalers (néoclouds, industriels, entreprises, souverains) [= part_consacree] — Monde, dépense de calcul accéléré data center, année — étude de marché (étude de marché) — cherché par « non-hyperscale share of AI infrastructure spending neocloud enterprise sovereign » (9 mots)
+    SIGNAUX DU CODE : aucune recherche nommée
+- hugging face · taille_du_marche = Nombre de développeurs et de scientifiques de données utilisant l'IA open source dans le monde [clients] × Part des développeurs et organisations qui adoptent une plateforme de modèles ouverts (dépôt, téléchargement, hébergement) [(0-1)] × Dépense annuelle moyenne par organisation en plateformes et services de modèles IA (abonnements, hébergement, inférence) [$/client/an] × Part de la dépense en plateformes de modèles IA consacrée aux offres de type Hugging Face (dépôt et distribution de modèles ouverts) [(0-1)]
+    motif : La taille du marché de la ligne (dépense annuelle des clients qu'Hugging Face peut servir tel qu'il existe : plateforme de modèles, datasets et applications open source, hébergement et inférence associés) n'est pas publiée par la société ; elle se reconstitue en partant d'une population large mesurée par des tiers (développeurs et organisations utilisant l'IA open source), multipliée par une dépense moyenne par utilisateur ou par organisation, puis ramenée au périmètre de la ligne par la part de cette dépense consacrée aux services de plateforme de modèles. Chaque facteur se publie : recensements de développeurs et d'entreprises par les organismes professionnels et les cabinets d'études, dépenses informatiques et IA par les instituts d'études de marché, tarifs d'hébergement et d'inférence par les fournisseurs cloud.
+    · Nombre de développeurs et de scientifiques de données utilisant l'IA open source dans le monde [= population_observable] — Monde, développeurs et data scientists professionnels utilisant des modèles ouverts, période de référence de la ligne — étude de marché (étude de marché) — cherché par « global developer population survey open source AI developers number » (9 mots)
+    · Part des développeurs et organisations qui adoptent une plateforme de modèles ouverts (dépôt, téléchargement, hébergement) [= taux_de_penetration] — Monde, développeurs et organisations utilisant l'IA open source, période de référence de la ligne — étude de marché (étude de marché) — cherché par « open source AI model hub adoption rate developers survey » (9 mots)
+    · Dépense annuelle moyenne par organisation en plateformes et services de modèles IA (abonnements, hébergement, inférence) [= revenu_par_client] — Monde, organisations clientes de plateformes de modèles IA, période de référence de la ligne — étude de marché (étude de marché) — cherché par « average annual spend per enterprise AI model platform services » (9 mots)
+    · Part de la dépense en plateformes de modèles IA consacrée aux offres de type Hugging Face (dépôt et distribution de modèles ouverts) [= part_consacree] — Monde, dépense des organisations en plateformes de modèles IA, période de référence de la ligne — étude de marché (étude de marché) — cherché par « share of AI model platform spend open model repositories market » (10 mots)
+    SIGNAUX DU CODE : aucune recherche nommée
+
+## Sans voie (0)
+
+## Refus (0)
+
+## Bilan de la proposition : 3 modélisations gardées, 27 suites sans le modèle, 0 refus, 0 sans voie ; 3 appels, 0.0338 $
+  [lecture #6] 1587894 car. — 0.03024 $ (cumul 0.0641 $) — 25 s
+  [lecture #7] 1589072 car. — 0.00136 $ (cumul 0.0654 $) — 20 s
+  [lecture #8] 1589358 car. — 0.00125 $ (cumul 0.0667 $) — 7 s
+
+## Au dossier : 0 grandeurs trouvées ; 0 refus ; 0.0328 $
+
+## Courses des grandeurs (11)
+  « hyperscaler capital expenditure annual cloud infrastructure spending Microsoft Amazon Google Meta capex » (12 mots) — proposés avec la décomposition — 1 grandeur(s)
+  « AI server share of data center capex hyperscaler accelerator server spending forecast » (12 mots) — proposés avec la décomposition — 1 grandeur(s)
+  « AI server spending breakdown accelerators networking share data center infrastructure » (10 mots) — proposés avec la décomposition — 1 grandeur(s)
+  « data center capex annual spending hyperscalers neoclouds colocation » (8 mots) — proposés avec la décomposition — 1 grandeur(s)
+  « accelerated server share of data center server spending GPU share » (10 mots) — proposés avec la décomposition — 1 grandeur(s)
+  « on-premises versus cloud share of AI compute spending enterprise » (9 mots) — proposés avec la décomposition — 1 grandeur(s)
+  « non-hyperscale share of AI infrastructure spending neocloud enterprise sovereign » (9 mots) — proposés avec la décomposition — 1 grandeur(s)
+  « global developer population survey open source AI developers number » (9 mots) — proposés avec la décomposition — 1 grandeur(s)
+  « open source AI model hub adoption rate developers survey » (9 mots) — proposés avec la décomposition — 1 grandeur(s)
+  « average annual spend per enterprise AI model platform services » (9 mots) — proposés avec la décomposition — 1 grandeur(s)
+  « share of AI model platform spend open model repositories market » (10 mots) — proposés avec la décomposition — 1 grandeur(s)
+
+## Collecte (M2, moteur réel)
+  « hyperscaler capital expenditure annual cloud infrastructure spending Microsoft Amazon Google Meta capex » : 5 documents (0.0070 $)
+     - https://chartedfacts.com/charts/big-tech-capital-expenditure · publié ? · NON ADMISE : aucune admission ne couvre chartedfacts.com
+     - https://platformonomics.com/2026/02/follow-the-capex-2025-retrospective/ · publié 2026-02-25 · NON ADMISE : aucune admission ne couvre platformonomics.com
+     - https://interactive.aljazeera.com/aje/2026/ai-spend-2026/ · publié 2026-12-23 · NON ADMISE : aucune admission ne couvre interactive.aljazeera.com
+     - https://thewattstreet.com/ai-infrastructure/capex/ · publié ? · NON ADMISE : aucune admission ne couvre thewattstreet.com
+     - https://www.atlasbig.com/technology/ai-data-center-spending · publié 2026-11-13 · NON ADMISE : aucune admission ne couvre atlasbig.com
+  « AI server share of data center capex hyperscaler accelerator server spending forecast » : 4 documents (0.0070 $)
+     - https://rcrtech.com/ai-infrastructure-news/power-constraint-dc-capex/ · publié 2026-08-20 · NON ADMISE : aucune admission ne couvre rcrtech.com
+     - https://www.delloro.com/news/data-center-capex-to-grow-at-21-percent-cagr-through-2029/ · publié 2025-08-06 · NON ADMISE : aucune admission ne couvre delloro.com
+     - https://finance.yahoo.com/news/ai-boom-drives-data-center-130000299.html · publié 2026-02-11 · NON ADMISE : aucune admission ne couvre finance.yahoo.com
+     - https://theweightedaverage.com/posts/2026-08-22-data-center-capex-three-trillion/ · publié 2026-08-22 · NON ADMISE : aucune admission ne couvre theweightedaverage.com
+  « AI server spending breakdown accelerators networking share data center infrastructure » : 5 documents (0.0070 $)
+     - https://www.ieee802.org/3/ad_hoc/E4AI/public/26_0611/weckel_e4ai_01_260611.pdf · publié ? · NON ADMISE : aucune admission ne couvre ieee802.org
+     - https://www.trendforce.com/research/download/RP251016DL · publié 2025-10-16 · NON ADMISE : aucune admission ne couvre trendforce.com
+     - https://inlevel9.com/en/issues/ai-capex-100-dollar-map · publié 2026-09-06 · NON ADMISE : aucune admission ne couvre inlevel9.com
+     - https://business.columbia.edu/sites/default/files-efs/imce-uploads/Research/Research_Papers/Datacenters-Slide-deck%20v9.pdf · publié ? · NON ADMISE : aucune admission ne couvre business.columbia.edu
+     - https://www.frenzycap.com/blog/investing-in-the-ai-supply-chain · publié 2026-12-06 · NON ADMISE : aucune admission ne couvre frenzycap.com
+  « data center capex annual spending hyperscalers neoclouds colocation » : 4 documents (0.0150 $)
+     - https://www.delloro.com/news/ai-boom-drives-data-center-capex-to-1-7-trillion-by-2030/ · publié 2026-02-11 · NON ADMISE : aucune admission ne couvre delloro.com
+     - https://www.delloro.com/news/data-center-capex-surges-57-percent-in-2025-as-ai-deployments-accelerate/ · publié 2026-03-17 · NON ADMISE : aucune admission ne couvre delloro.com
+     - https://www.trefis.com/p/ai_tracker?from=storyline_ai · publié ? · NON ADMISE : aucune admission ne couvre trefis.com
+     - https://www.delloro.com/research/data-center-infrastructure/data-center-it-capex/ · publié ? · NON ADMISE : aucune admission ne couvre delloro.com
+  « accelerated server share of data center server spending GPU share » : 4 documents (0.0070 $)
+     - https://www.idc.com/tech-market-trends/servers/ · publié 2026-12-16 · admise
+     - https://www.nextplatform.com/compute/2026/09/21/accelerated-server-sales-are-themselves-accelerating/5297993 · publié 2026-09-21 · NON ADMISE : aucune admission ne couvre nextplatform.com
+     - https://www.techradar.com/pro/ai-demand-sends-global-server-revenues-booming-with-gpu-accelerated-systems-accounting-for-over-half · publié 2026-12-18 · NON ADMISE : aucune admission ne couvre techradar.com
+     - https://www.electronicsweekly.com/news/business/q3-vendor-server-revenue-hits-record-227-6bn-2026-12/ · publié 2026-12-22 · NON ADMISE : aucune admission ne couvre electronicsweekly.com
+  « on-premises versus cloud share of AI compute spending enterprise » : 5 documents (0.0070 $)
+     - https://mfe-prod.idc.com/getdoc.jsp?containerId=US54294626 · publié ? · admise
+     - https://hyperionresearch.com/wp-content/uploads/2024/11/Mark-Nossokoff_Hyperion-Research-Market-Update-SC24-_HPC-AI-Cloud-Update.pdf · publié ? · NON ADMISE : aucune admission ne couvre hyperionresearch.com
+     - https://hyperionresearch.com/wp-content/uploads/2025/06/Hyperion-Research-Pre-ISC25-Virtual-Event_Presentations.pdf · publié ? · NON ADMISE : aucune admission ne couvre hyperionresearch.com
+     - https://www.intel.com/content/dam/www/central-libraries/us/en/documents/2025-02/idc-ai-infrastructure-balancing-dc-and-cloud-investments-brief.pdf · publié ? · NON ADMISE : aucune admission ne couvre intel.com
+     - https://www.cisco.com/c/dam/en/us/solutions/artificial-intelligence/ai-infrastructure-report.pdf · publié ? · NON ADMISE : aucune admission ne couvre cisco.com
+  « non-hyperscale share of AI infrastructure spending neocloud enterprise sovereign » : 4 documents (0.0150 $)
+     - https://research.contrary.com/cutting-edges/2026/governments-companies-buying-more-ai-compute-outside-big-us · publié ? · NON ADMISE : aucune admission ne couvre research.contrary.com
+     - https://www.bain.com/insights/ais-clearest-signal-is-coming-from-neoclouds-not-hyperscalers/ · publié 2026-12-17 · NON ADMISE : aucune admission ne couvre bain.com
+     - https://www.datacenterfrontier.com/press-releases/press-release/55384998/ai-infrastructure-market-grew-60-in-2025-forecast-to-exceed-520b-by-2030 · publié 2026-06-17 · NON ADMISE : aucune admission ne couvre datacenterfrontier.com
+     - https://www.deeptech.asia/p/where-are-chinese-neoclouds · publié 2026-11-18 · NON ADMISE : aucune admission ne couvre deeptech.asia
+  « global developer population survey open source AI developers number » : 2 documents (0.0070 $)
+     - https://www.slashdata.co/research/progression-of-how-developers-engage-with-ai · publié 2026-05-06 · NON ADMISE : aucune admission ne couvre slashdata.co
+     - https://www.slashdata.co/research/topic/developer-population · publié ? · NON ADMISE : aucune admission ne couvre slashdata.co
+  « open source AI model hub adoption rate developers survey » : 4 documents (0.0070 $)Ignoring wrong pointing object 7 0 (offset 0)
+
+     - https://www.slashdata.co/blog/open-models-production-gap · publié 2026-09-07 · NON ADMISE : aucune admission ne couvre slashdata.co
+     - https://stateofopensource.ai/state-of-open-source-ai-v1-0-1.pdf · publié ? · NON ADMISE : aucune admission ne couvre stateofopensource.ai
+     - https://huggingface.co/blog/huggingface/state-of-os-hf-spring-2026 · publié 2026-03-17 · NON ADMISE : aucune admission ne couvre huggingface.co
+     - https://www.linkedin.com/posts/slashdata_opensource-aiadoption-developerresearch-activity-7502645065434144768-aXgL · publié 2026-09-07 · NON ADMISE : aucune admission ne couvre linkedin.com
+  « average annual spend per enterprise AI model platform services » : 4 documents (0.0150 $)
+     - https://vendorbenchmark.com/benchmarks/ai-machine-learning-platforms · publié ? · NON ADMISE : aucune admission ne couvre vendorbenchmark.com
+     - https://aiwiremedia.com/insights/analysis/openai-and-anthropic-compete-for-ai-ipo-leadership · publié 2026-01-31 · NON ADMISE : aucune admission ne couvre aiwiremedia.com
+     - https://modernaiguide.dev/docs/enterprise/enterprise-ai-cost-picture · publié ? · NON ADMISE : aucune admission ne couvre modernaiguide.dev
+     - https://vendorbenchmark.com/blog/ai-platform-tco-total-cost-benchmark · publié 2025-08-20 · NON ADMISE : aucune admission ne couvre vendorbenchmark.com
+  « share of AI model platform spend open model repositories market » : 4 documents (0.0150 $)
+     - https://menlovc.com/perspective/2026-the-state-of-enterprise-ai/ · publié 2026-11-03 · NON ADMISE : aucune admission ne couvre menlovc.com
+     - https://ramp.com/leading-indicators/ai-infrastructure-spending-2026 · publié 2026-02-10 · NON ADMISE : aucune admission ne couvre ramp.com
+     - https://thebeat.dev/threads/open-weights-as-distribution/ · publié 2026-08-11 · NON ADMISE : aucune admission ne couvre thebeat.dev
+     - https://www.linuxfoundation.org/blog/revealing-the-hidden-economics-of-open-models-in-the-ai-era · publié 2025-11-19 · NON ADMISE : aucune admission ne couvre linuxfoundation.org
+
+## Évaluation des sources rencontrées (35) — 0.2751 $
+  chartedfacts.com : a_evaluer — 1 publication(s) complète(s) de chartedfacts.com sur 3 exigées ; lues incomplètes (aperçu, accès payant) : https://chartedfacts.com/stories (Le texte fourni est une page 
+  platformonomics.com : en_suspens — évaluée sur 3 publication(s) : note 0.40 (seuil 0.80) — en suspens, note 0.40 sous le seuil 0.80 ; attend votre arbitrage
+  interactive.aljazeera.com : admise — évaluée sur 3 publication(s) : note 0.87 (seuil 0.80) — admise sous « presse_financiere »
+  thewattstreet.com : en_suspens — évaluée sur 3 publication(s) : note 0.60 (seuil 0.80) — en suspens, note 0.60 sous le seuil 0.80 ; attend votre arbitrage
+  atlasbig.com : en_suspens — évaluée sur 3 publication(s) : note 0.73 (seuil 0.80) — en suspens, note 0.73 sous le seuil 0.80 ; attend votre arbitrage
+  rcrtech.com : admise — évaluée sur 3 publication(s) : note 1.00 (seuil 0.80) — admise sous « presse_financiere »
+  delloro.com : en_suspens — évaluée sur 3 publication(s) : note 0.00 (seuil 0.80) — en suspens, note 0.00 sous le seuil 0.80 ; attend votre arbitrage
+  finance.yahoo.com : en_suspens — évaluée sur 3 publication(s) : note 0.67 (seuil 0.80) — en suspens, aucun critère écrit ne convient à cette source ; attend votre arbitrage
+  theweightedaverage.com : admise — évaluée sur 3 publication(s) : note 1.00 (seuil 0.80) — admise sous « redaction_specialisee »
+  ieee802.org : en_suspens — évaluée sur 3 publication(s) : note 0.80 (seuil 0.80) — en suspens, aucun critère écrit ne convient à cette source ; attend votre arbitrage
+  trendforce.com : a_evaluer — 2 publication(s) complète(s) de trendforce.com sur 3 exigées ; lues incomplètes (aperçu, accès payant) : https://www.trendforce.com/research/download/RP251016DL (Il s'agi
+  inlevel9.com : admise — évaluée sur 3 publication(s) : note 1.00 (seuil 0.80) — admise sous « redaction_specialisee »
+  business.columbia.edu : en_suspens — évaluée sur 3 publication(s) : note 0.87 (seuil 0.80) — en suspens, aucun critère écrit ne convient à cette source ; attend votre arbitrage
+  frenzycap.com : en_suspens — évaluée sur 3 publication(s) : note 0.47 (seuil 0.80) — en suspens, note 0.47 sous le seuil 0.80 ; attend votre arbitrage
+  trefis.com : en_suspens — évaluée sur 3 publication(s) : note 0.20 (seuil 0.80) — en suspens, note 0.20 sous le seuil 0.80 ; attend votre arbitrage
+  nextplatform.com : admise — évaluée sur 3 publication(s) : note 1.00 (seuil 0.80) — admise sous « presse_financiere »
+  techradar.com : admise — évaluée sur 3 publication(s) : note 0.80 (seuil 0.80) — admise sous « presse_financiere »
+  electronicsweekly.com : en_suspens — évaluée sur 3 publication(s) : note 0.73 (seuil 0.80) — en suspens, note 0.73 sous le seuil 0.80 ; attend votre arbitrage
+  hyperionresearch.com : admise — évaluée sur 3 publication(s) : note 0.87 (seuil 0.80) — admise sous « organisme_publiant_ses_estimations »
+  intel.com : en_suspens — évaluée sur 3 publication(s) : note 0.87 (seuil 0.80) — en suspens, aucun critère écrit ne convient à cette source ; attend votre arbitrage
+  cisco.com : admise — évaluée sur 3 publication(s) : note 1.00 (seuil 0.80) — admise sous « organisme_publiant_ses_estimations »
+  research.contrary.com : en_suspens — évaluée sur 3 publication(s) : note 0.40 (seuil 0.80) — en suspens, note 0.40 sous le seuil 0.80 ; attend votre arbitrage
+  bain.com : en_suspens — évaluée sur 3 publication(s) : note 0.73 (seuil 0.80) — en suspens, note 0.73 sous le seuil 0.80 ; attend votre arbitrage
+  datacenterfrontier.com : admise — évaluée sur 3 publication(s) : note 0.80 (seuil 0.80) — admise sous « redaction_specialisee »
+  deeptech.asia : en_suspens — évaluée sur 3 publication(s) : note 0.60 (seuil 0.80) — en suspens, note 0.60 sous le seuil 0.80 ; attend votre arbitrage
+  slashdata.co : en_suspens — évaluée sur 3 publication(s) : note 0.67 (seuil 0.80) — en suspens, note 0.67 sous le seuil 0.80 ; attend votre arbitrage
+  stateofopensource.ai : admise — évaluée sur 3 publication(s) : note 1.00 (seuil 0.80) — admise sous « organisme_publiant_ses_estimations »
+  huggingface.co : admise — évaluée sur 3 publication(s) : note 1.00 (seuil 0.80) — admise sous « organisme_publiant_ses_estimations »
+  vendorbenchmark.com : en_suspens — évaluée sur 3 publication(s) : note 0.27 (seuil 0.80) — en suspens, note 0.27 sous le seuil 0.80 ; attend votre arbitrage
+  aiwiremedia.com : en_suspens — évaluée sur 3 publication(s) : note 0.80 (seuil 0.80) — en suspens, aucun critère écrit ne convient à cette source ; attend votre arbitrage
+  modernaiguide.dev : en_suspens — évaluée sur 3 publication(s) : note 0.20 (seuil 0.80) — en suspens, aucun critère écrit ne convient à cette source ; attend votre arbitrage
+  menlovc.com : en_suspens — évaluée sur 3 publication(s) : note 0.60 (seuil 0.80) — en suspens, note 0.60 sous le seuil 0.80 ; attend votre arbitrage
+  ramp.com : en_suspens — évaluée sur 3 publication(s) : note 0.67 (seuil 0.80) — en suspens, note 0.67 sous le seuil 0.80 ; attend votre arbitrage
+  thebeat.dev : admise — évaluée sur 3 publication(s) : note 0.87 (seuil 0.80) — admise sous « redaction_specialisee »
+  linuxfoundation.org : admise — évaluée sur 3 publication(s) : note 0.87 (seuil 0.80) — admise sous « organisme_publiant_ses_estimations »
+
+## Lecture par M3 : 45 documents lus
+
+## Lecture des grandeurs (plafond restant 0.9333 $)
+  [lecture #9] 78381 car. — 0.00190 $ (cumul 0.0686 $) — 7 s
+  [lecture #10] 138509 car. — 0.00365 $ (cumul 0.0722 $) — 12 s
+  [lecture #11] 146594 car. — 0.00357 $ (cumul 0.0758 $) — 8 s
+  data center × hyperscale · taille_du_marche : 4 documents, 71,294 car.
+    D1 2026-12-23 — 16,369 car. — https://interactive.aljazeera.com/aje/2026/ai-spend-2026/
+    D2 2026-08-20 — 8,346 car. — https://rcrtech.com/ai-infrastructure-news/power-constraint-dc-capex/
+    D3 2026-08-22 — 7,356 car. — https://theweightedaverage.com/posts/2026-08-22-data-center-capex-three-trillion/
+    D4 2026-09-06 — 39,188 car. — https://inlevel9.com/en/issues/ai-capex-100-dollar-map
+    OMIS https://www.delloro.com/news/data-center-capex-to-grow-at-21-percent-cagr-through-2029/ — source non admise : delloro.com en suspens depuis le 2026-12-23 (note 0.00 sous le seuil 0.80 ou non jugeable) : attend votre arbitrage
+    OMIS https://platformonomics.com/2026/02/follow-the-capex-2025-retrospective/ — source non admise : platformonomics.com en suspens depuis le 2026-12-23 (note 0.40 sous le seuil 0.80 ou non jugeable) : attend votre arbitrage
+    OMIS https://www.trendforce.com/research/download/RP251016DL — source non admise : aucune admission ne couvre trendforce.com
+    OMIS https://thewattstreet.com/ai-infrastructure/capex/ — source non admise : thewattstreet.com en suspens depuis le 2026-12-23 (note 0.60 sous le seuil 0.80 ou non jugeable) : attend votre arbitrage
+    OMIS https://finance.yahoo.com/news/ai-boom-drives-data-center-130000299.html — source non admise : finance.yahoo.com en suspens depuis le 2026-12-23 (note 0.67 sous le seuil 0.80 ou non jugeable) : attend votre arbitrage
+    OMIS https://www.frenzycap.com/blog/investing-in-the-ai-supply-chain — source non admise : frenzycap.com en suspens depuis le 2026-12-23 (note 0.47 sous le seuil 0.80 ou non jugeable) : attend votre arbitrage
+    OMIS https://chartedfacts.com/charts/big-tech-capital-expenditure — source non admise : aucune admission ne couvre chartedfacts.com
+    OMIS https://business.columbia.edu/sites/default/files-efs/imce-uploads/Research/Research_Papers/Datacenters-Slide-deck%20v9.pdf — source non admise : business.columbia.edu en suspens depuis le 2026-12-23 (note 0.87 sous le seuil 0.80 ou non jugeable) : attend votre arbitrage
+    OMIS https://www.atlasbig.com/technology/ai-data-center-spending — source non admise : atlasbig.com en suspens depuis le 2026-12-23 (note 0.73 sous le seuil 0.80 ou non jugeable) : attend votre arbitrage
+    OMIS https://www.ieee802.org/3/ad_hoc/E4AI/public/26_0611/weckel_e4ai_01_260611.pdf — source non admise : ieee802.org en suspens depuis le 2026-12-23 (note 0.80 sous le seuil 0.80 ou non jugeable) : attend votre arbitrage
+  data center × acie · taille_du_marche : 8 documents, 130,244 car.
+    D1 2026-12-16 — 10,816 car. — https://www.idc.com/tech-market-trends/servers/
+    D2 2026-09-21 — 10,526 car. — https://www.nextplatform.com/compute/2026/09/21/accelerated-server-sales-are-themselves-accelerating/5297993
+    D3 2026-12-18 — 16,950 car. — https://www.techradar.com/pro/ai-demand-sends-global-server-revenues-booming-with-gpu-accelerated-systems-accounting-for-over-half
+    D4  — 4,533 car. — https://mfe-prod.idc.com/getdoc.jsp?containerId=US54294626
+    D5  — 8,364 car. — https://hyperionresearch.com/wp-content/uploads/2024/11/Mark-Nossokoff_Hyperion-Research-Market-Update-SC24-_HPC-AI-Cloud-Update.pdf
+    D6  — 40,236 car. — https://hyperionresearch.com/wp-content/uploads/2025/06/Hyperion-Research-Pre-ISC25-Virtual-Event_Presentations.pdf
+    D7  — 29,391 car. — https://www.cisco.com/c/dam/en/us/solutions/artificial-intelligence/ai-infrastructure-report.pdf
+    D8 2026-06-17 — 9,385 car. — https://www.datacenterfrontier.com/press-releases/press-release/55384998/ai-infrastructure-market-grew-60-in-2025-forecast-to-exceed-520b-by-2030
+    OMIS https://www.electronicsweekly.com/news/business/q3-vendor-server-revenue-hits-record-227-6bn-2026-12/ — source non admise : electronicsweekly.com en suspens depuis le 2026-12-23 (note 0.73 sous le seuil 0.80 ou non jugeable) : attend votre arbitrage
+    OMIS https://www.deeptech.asia/p/where-are-chinese-neoclouds — source non admise : deeptech.asia en suspens depuis le 2026-12-23 (note 0.60 sous le seuil 0.80 ou non jugeable) : attend votre arbitrage
+    OMIS https://www.delloro.com/news/data-center-capex-surges-57-percent-in-2025-as-ai-deployments-accelerate/ — source non admise : delloro.com en suspens depuis le 2026-12-23 (note 0.00 sous le seuil 0.80 ou non jugeable) : attend votre arbitrage
+    OMIS https://www.intel.com/content/dam/www/central-libraries/us/en/documents/2025-02/idc-ai-infrastructure-balancing-dc-and-cloud-investments-brief.pdf — source non admise : intel.com en suspens depuis le 2026-12-23 (note 0.87 sous le seuil 0.80 ou non jugeable) : attend votre arbitrage
+    OMIS https://www.delloro.com/news/ai-boom-drives-data-center-capex-to-1-7-trillion-by-2030/ — source non admise : delloro.com en suspens depuis le 2026-12-23 (note 0.00 sous le seuil 0.80 ou non jugeable) : attend votre arbitrage
+    OMIS https://www.delloro.com/research/data-center-infrastructure/data-center-it-capex/ — source non admise : delloro.com en suspens depuis le 2026-12-23 (note 0.00 sous le seuil 0.80 ou non jugeable) : attend votre arbitrage
+    OMIS https://www.bain.com/insights/ais-clearest-signal-is-coming-from-neoclouds-not-hyperscalers/ — source non admise : bain.com en suspens depuis le 2026-12-23 (note 0.73 sous le seuil 0.80 ou non jugeable) : attend votre arbitrage
+    OMIS https://www.trefis.com/p/ai_tracker?from=storyline_ai — source non admise : trefis.com en suspens depuis le 2026-12-23 (note 0.20 sous le seuil 0.80 ou non jugeable) : attend votre arbitrage
+    OMIS https://research.contrary.com/cutting-edges/2026/governments-companies-buying-more-ai-compute-outside-big-us — source non admise : research.contrary.com en suspens depuis le 2026-12-23 (note 0.40 sous le seuil 0.80 ou non jugeable) : attend votre arbitrage
+  hugging face · taille_du_marche : 4 documents, 138,043 car.
+    D1  — 68,744 car. — https://stateofopensource.ai/state-of-open-source-ai-v1-0-1.pdf
+    D2 2026-03-17 — 23,439 car. — https://huggingface.co/blog/huggingface/state-of-os-hf-spring-2026
+    D3 2026-08-11 — 32,805 car. — https://thebeat.dev/threads/open-weights-as-distribution/
+    D4 2025-11-19 — 13,020 car. — https://www.linuxfoundation.org/blog/revealing-the-hidden-economics-of-open-models-in-the-ai-era
+    OMIS https://www.slashdata.co/blog/open-models-production-gap — source non admise : slashdata.co en suspens depuis le 2026-12-23 (note 0.67 sous le seuil 0.80 ou non jugeable) : attend votre arbitrage
+    OMIS https://www.slashdata.co/research/progression-of-how-developers-engage-with-ai — source non admise : slashdata.co en suspens depuis le 2026-12-23 (note 0.67 sous le seuil 0.80 ou non jugeable) : attend votre arbitrage
+    OMIS https://menlovc.com/perspective/2026-the-state-of-enterprise-ai/ — source non admise : menlovc.com en suspens depuis le 2026-12-23 (note 0.60 sous le seuil 0.80 ou non jugeable) : attend votre arbitrage
+    OMIS https://vendorbenchmark.com/blog/ai-platform-tco-total-cost-benchmark — source non admise : vendorbenchmark.com en suspens depuis le 2026-12-23 (note 0.27 sous le seuil 0.80 ou non jugeable) : attend votre arbitrage
+    OMIS https://www.linkedin.com/posts/slashdata_opensource-aiadoption-developerresearch-activity-7502645065434144768-aXgL — source non admise : aucune admission ne couvre linkedin.com
+    OMIS https://aiwiremedia.com/insights/analysis/openai-and-anthropic-compete-for-ai-ipo-leadership — source non admise : aiwiremedia.com en suspens depuis le 2026-12-23 (note 0.80 sous le seuil 0.80 ou non jugeable) : attend votre arbitrage
+    OMIS https://ramp.com/leading-indicators/ai-infrastructure-spending-2026 — source non admise : ramp.com en suspens depuis le 2026-12-23 (note 0.67 sous le seuil 0.80 ou non jugeable) : attend votre arbitrage
+    OMIS https://vendorbenchmark.com/benchmarks/ai-machine-learning-platforms — source non admise : vendorbenchmark.com en suspens depuis le 2026-12-23 (note 0.27 sous le seuil 0.80 ou non jugeable) : attend votre arbitrage
+    OMIS https://www.slashdata.co/research/topic/developer-population — source non admise : slashdata.co en suspens depuis le 2026-12-23 (note 0.67 sous le seuil 0.80 ou non jugeable) : attend votre arbitrage
+    OMIS https://modernaiguide.dev/docs/enterprise/enterprise-ai-cost-picture — source non admise : modernaiguide.dev en suspens depuis le 2026-12-23 (note 0.20 sous le seuil 0.80 ou non jugeable) : attend votre arbitrage
+
+## Grandeurs (11)
+- data center × hyperscale · taille_du_marche › Dépenses d'investissement annuelles (capex) des grands opérateurs cloud et internet mondiaux [$/an] : introuvable — 1 doc. montrés — « hyperscaler capital expenditure annual cloud infrastructure spending Microsoft Amazon Google Meta capex »
+    cherché (dossier) : dossier « Dépenses d'investissement annuelles (capex) des grands opérateurs cloud et internet mondiaux » → rien de retenu — D1 : capex des grands opérateurs cloud et internet mondiaux → aucun chiffre de capex hyperscaler ; seulement la liste des présentations investisseurs ; D2 : capex hyperscalers → rémunérations des dirigeants uniquement ; D3 : capex hyperscalers → capex NVIDIA (8 856 M$ sur 9 mois) et
+    cherché (dehors) : chiffres_de_marche « hyperscaler capital expenditure annual cloud infrastructure spending Microsoft Amazon Google Meta capex » depuis le 2025-06-23 (proposés av → rien de retenu — D2 : capex hyperscalers annuel → Aucun chiffre de capex hyperscaler annuel attribué à un organisme ; seulement le $3T de capex data center 2030 de Dell'Oro et la part de 40% des serveurs accélérés ; D3 : capex hyperscalers 2026 → $750bn 2026 attribué à S&P Global (repris par Motley 
+- data center × hyperscale · taille_du_marche › Part des capex d'infrastructure consacrée aux serveurs accélérés pour l'IA [(0-1)] : introuvable — 2 doc. montrés — « AI server share of data center capex hyperscaler accelerator server spending forecast »
+    cherché (dossier) : dossier « Part des capex d'infrastructure consacrée aux serveurs accélérés pour l'IA » → rien de retenu — D1 : part des capex infrastructure consacrée aux serveurs accélérés IA → aucune étude de marché ; D2 : part serveurs IA → aucun chiffre ; D3 : part serveurs IA → aucune part publiée par une étude de marché ; D4 : part serveurs IA → aucune part de marché ; D5 : part serveurs IA → auc
+    cherché (dehors) : chiffres_de_marche « AI server share of data center capex hyperscaler accelerator server spending forecast » depuis le 2025-06-23 (proposés avec la décompositio → rien de retenu — D1 : part serveurs accélérés IA dans capex → « About 80 percent of it is expected to go on AI » (part du capex hyperscaler allant à l'IA, sans attribution nominative d'un cabinet dans la phrase) ; pas de part serveurs accélérés ; D3 : part serveurs accélérés → « accelerated servers 
+- data center × hyperscale · taille_du_marche › Part de la dépense serveurs IA hyperscale portant sur les accélérateurs et la mise en réseau de data centers (hors stockage, services et intégration) [(0-1)] : introuvable — 1 doc. montrés — « AI server spending breakdown accelerators networking share data center infrastructure »
+    cherché (dossier) : dossier « Part de la dépense serveurs IA hyperscale portant sur les accélérateurs et la mise en réseau de data centers (hors stockage, services et intégration)  → rien de retenu — D1 : part accélérateurs et réseau dans la dépense serveurs IA hyperscale → aucune étude de marché ; D2 : part accélérateurs/réseau → aucun chiffre ; D3 : part accélérateurs/réseau → aucune part publiée par une étude ; D4 : part accélérateurs/réseau → aucune part de marché ; D5 : par
+    cherché (dehors) : chiffres_de_marche « AI server spending breakdown accelerators networking share data center infrastructure » depuis le 2025-06-23 (proposés avec la décompositio → rien de retenu — D1 : part accélérateurs + réseau dans dépense serveurs IA hyperscale → « About half of AI infrastructure spending goes on chips and servers » (BNP Paribas) ; pas de part accélérateurs/réseau isolée ; D2 : part accélérateurs et réseau → 40% des serveurs accélérés dans le capex data c
+- data center × acie · taille_du_marche › Dépenses d'investissement annuelles des opérateurs de data centers (hyperscalers, néoclouds, colocation, entreprises) dans le monde [$/an] : introuvable — 0 doc. montrés — « data center capex annual spending hyperscalers neoclouds colocation »
+    cherché (dossier) : dossier « Dépenses d'investissement annuelles des opérateurs de data centers (hyperscalers, néoclouds, colocation, entreprises) dans le monde » → rien de retenu — D3 (10-Q T3 FY27) : capex annuel des opérateurs de data centers mondiaux → uniquement les engagements et capex propres de NVIDIA (supply and capacity 390 Md$, capital expenditures 6 Md$), pas la dépense des opérateurs ; D4 (10-K FY26) : dépenses d'investissement des opérateurs de da
+    cherché (dehors) : chiffres_de_marche « data center capex annual spending hyperscalers neoclouds colocation » depuis le 2025-06-23 (proposés avec la décomposition) → 4 document(s) rapporté(s), aucun montré (source non admise, non lu ou plafond)
+    cherché (dehors) : les documents des autres grandeurs de la décomposition → rien de retenu — D1 : dépenses d'investissement annuelles des opérateurs de data centers (capex hyperscalers/néoclouds/colocation/entreprises), monde, exercice annuel → Aucun capex d'opérateurs. D1 (IDC) donne des dépenses serveurs : 232,8 Md$ au T3 2026, prévision 2026 de 782,3 Md$, >1,1 T$ en 2027
+- data center × acie · taille_du_marche › Part des dépenses data center consacrée aux serveurs accélérés (GPU/accélérateurs) plutôt qu'aux serveurs classiques [(0-1)] : trouvee — 3 doc. montrés — « accelerated server share of data center server spending GPU share »
+    sans période : 0.3673 / 0.565 / 0.6498
+    méthode : sans période : chiffre seul : − 35 % / + 15 % (source cabinet_cite) ; part sans période, reconduite à toutes les colonnes
+    pièce [cabinet_cite idc.com 2026-12-16] « GPU servers accounted for 56.5% of spending overall, and non-x86 systems, mostly ARM-based platforms in NVIDIA's NVL72 racks, accounted for 48.1%. »
+    cherché (dossier) : dossier « Part des dépenses data center consacrée aux serveurs accélérés (GPU/accélérateurs) plutôt qu'aux serveurs classiques » → rien de retenu — D3, D4, D7, D12, D13, D18, D20, D26, D28, D33, D34 : part des serveurs accélérés dans les dépenses serveurs data center → aucune étude de marché citée ; seules les parts de revenu NVIDIA par plateforme (Data Center, Hyperscale, ACIE) sont données ; D6 (proxy) : étude de marché serve
+    cherché (dehors) : chiffres_de_marche « accelerated server share of data center server spending GPU share » depuis le 2025-06-23 (proposés avec la décomposition) → cité : sans période ← GPU servers accounted for 56.5% of spending overall, and non-x86 systems, mostly
+- data center × acie · taille_du_marche › Part du calcul accéléré achetée en propre par les clients plutôt que louée à un fournisseur cloud [(0-1)] : introuvable — 4 doc. montrés — « on-premises versus cloud share of AI compute spending enterprise »
+    cherché (dossier) : dossier « Part du calcul accéléré achetée en propre par les clients plutôt que louée à un fournisseur cloud » → rien de retenu — D3, D4, D7, D12, D13, D18, D20, D26, D28, D33, D34 : part achat vs location du calcul accéléré → aucune étude de marché ; les documents décrivent seulement les modèles néocloud/cloud de NVIDIA ; D6 (proxy) : part achat vs location → aucune ; D5, D37, D38, D39, D40 : part achat vs lo
+    cherché (dehors) : chiffres_de_marche « on-premises versus cloud share of AI compute spending enterprise » depuis le 2025-06-23 (proposés avec la décomposition) → rien de retenu — D1 : part du calcul accéléré achetée vs louée → Rien ; D1 parle de concentration géographique (US 68,2%) et de mix GPU/non-GPU, pas d'achat vs location. ; D2 : part achat vs location → Rien ; répartition par constructeurs et ODM (ODM 53,9% des ventes), pas achat vs location. ; D3 : 
+- data center × acie · taille_du_marche › Part des dépenses de calcul accéléré data center réalisée hors hyperscalers (néoclouds, industriels, entreprises, souverains) [(0-1)] : introuvable — 1 doc. montrés — « non-hyperscale share of AI infrastructure spending neocloud enterprise sovereign »
+    cherché (dossier) : dossier « Part des dépenses de calcul accéléré data center réalisée hors hyperscalers (néoclouds, industriels, entreprises, souverains) » → rien de retenu — D3 (10-Q T3 FY27) : part du calcul accéléré hors hyperscalers → NVIDIA publie sa propre répartition de revenu (Hyperscale 60,1 Md$ vs ACIE 47,5 Md$ au T3 FY27), mais c'est le revenu de NVIDIA, pas une étude de marché de la dépense de calcul accéléré ; D12/D13 (T3 FY27) : part hors h
+    cherché (dehors) : chiffres_de_marche « non-hyperscale share of AI infrastructure spending neocloud enterprise sovereign » depuis le 2025-06-23 (proposés avec la décomposition) → rien de retenu — D1 : part hors hyperscale → Rien ; D1 donne la part des États-Unis (68,2%) et des ODM, pas la part hors hyperscale. ; D2 : part hors hyperscale → Rien ; ODM 53,9% des ventes serveurs, pas une part hors hyperscale du calcul accéléré. ; D3 : part hors hyperscale → Rien ; ODM Direct 52
+- hugging face · taille_du_marche › Nombre de développeurs et de scientifiques de données utilisant l'IA open source dans le monde [clients] : introuvable — 0 doc. montrés — « global developer population survey open source AI developers number »
+    cherché (dossier) : dossier « Nombre de développeurs et de scientifiques de données utilisant l'IA open source dans le monde » → rien de retenu — D1, D8, D7 (présentations investisseurs) : nombre de développeurs utilisant l'IA open source → aucun chiffre de développeurs open source ; D4 (10-K) mentionne 'over 7.5 million developers worldwide using CUDA' mais c'est le périmètre CUDA, pas l'IA open source ; D2, D9-D34 (annonces
+    cherché (dehors) : chiffres_de_marche « global developer population survey open source AI developers number » depuis le 2025-06-23 (proposés avec la décomposition) → 2 document(s) rapporté(s), aucun montré (source non admise, non lu ou plafond)
+    cherché (dehors) : les documents des autres grandeurs de la décomposition → rien de retenu — D1 : nombre de développeurs et data scientists professionnels utilisant des modèles ouverts dans le monde → Parts seulement : 79% des développeurs ajoutant de l'IA utilisent des modèles ouverts (Mozilla/SlashData 2026, n=1,494) ; 89% des entreprises utilisent des composants ouverts 
+- hugging face · taille_du_marche › Part des développeurs et organisations qui adoptent une plateforme de modèles ouverts (dépôt, téléchargement, hébergement) [(0-1)] : introuvable — 2 doc. montrés — « open source AI model hub adoption rate developers survey »
+    cherché (dossier) : dossier « Part des développeurs et organisations qui adoptent une plateforme de modèles ouverts (dépôt, téléchargement, hébergement) » → rien de retenu — D1, D7, D8 : taux d'adoption d'une plateforme de modèles ouverts → aucun chiffre d'adoption ; D2, D9-D34 : part des développeurs/organisations adoptant une plateforme de modèles ouverts → aucun chiffre ; D17 évoque seulement l'engagement de garder Hugging Face ouvert ; D3, D35, D36 
+    cherché (dehors) : chiffres_de_marche « open source AI model hub adoption rate developers survey » depuis le 2025-06-23 (proposés avec la décomposition) → rien de retenu — D1 : part des développeurs/organisations adoptant une plateforme de modèles ouverts (dépôt, téléchargement, hébergement) → 79% des développeurs utilisent des modèles ouverts ; 89% des entreprises utilisent des composants ouverts ; 51% des modèles ouverts atteignent la production ; 3
+- hugging face · taille_du_marche › Dépense annuelle moyenne par organisation en plateformes et services de modèles IA (abonnements, hébergement, inférence) [$/client/an] : introuvable — 0 doc. montrés — « average annual spend per enterprise AI model platform services »
+    cherché (dossier) : dossier « Dépense annuelle moyenne par organisation en plateformes et services de modèles IA (abonnements, hébergement, inférence) » → rien de retenu — D1, D7, D8 : dépense annuelle moyenne par organisation en plateformes de modèles IA → aucun chiffre ; D2, D9-D34 : dépense moyenne par client en plateformes de modèles → aucun chiffre ; D17 donne seulement le prix d'acquisition de Hugging Face (11,9 Md$) ; D3, D35, D36 : dépense par
+    cherché (dehors) : chiffres_de_marche « average annual spend per enterprise AI model platform services » depuis le 2025-06-23 (proposés avec la décomposition) → 4 document(s) rapporté(s), aucun montré (source non admise, non lu ou plafond)
+    cherché (dehors) : les documents des autres grandeurs de la décomposition → rien de retenu — D1 : dépense annuelle moyenne par organisation en plateformes et services de modèles IA → Dépenses individuelles citées (Uber : 500–2 000 $/mois par ingénieur, plafonné à 1 500 $ par outil et par employé ; Microsoft : budget annuel épuisé) ; pas de moyenne par organisation. ; D2 : d
+- hugging face · taille_du_marche › Part de la dépense en plateformes de modèles IA consacrée aux offres de type Hugging Face (dépôt et distribution de modèles ouverts) [(0-1)] : introuvable — 2 doc. montrés — « share of AI model platform spend open model repositories market »
+    cherché (dossier) : dossier « Part de la dépense en plateformes de modèles IA consacrée aux offres de type Hugging Face (dépôt et distribution de modèles ouverts) » → rien de retenu — D1, D7, D8 : part de la dépense en plateformes de modèles consacrée au dépôt/distribution de modèles ouverts → aucun chiffre ; D2, D9-D34 : part de marché des offres de type Hugging Face → aucun chiffre ; D17 décrit Hugging Face qualitativement ; D3, D35, D36 : part de dépense → auc
+    cherché (dehors) : chiffres_de_marche « share of AI model platform spend open model repositories market » depuis le 2025-06-23 (proposés avec la décomposition) → rien de retenu — D1 : part de la dépense en plateformes de modèles IA consacrée au dépôt/distribution de modèles ouverts → Part de l'usage (~20% open) et du revenu (~4% open) sur OpenRouter (Nagle–Yue/Linux Foundation) ; pas de part de dépense en plateformes de dépôt. ; D2 : part de dépense consacré
+
+## Hypothèses recalculées (3)
+- data center × hyperscale · taille_du_marche · introuvable
+    méthode : « Hyperscale · taille du marché » › « Dépenses d'investissement annuelles (capex) des grands opérateurs cloud et internet mondiaux » : introuvable — à modéliser; « Hyperscale · taille du marché » › « Part des capex d'infrastructure consacrée aux serveurs accélérés pour l'IA » : introuvable — à modéliser; « Hyperscale · taille du marché » › « Part de la dépense serveurs IA hyperscale portant sur les accélérateurs et la mise en réseau de data centers (hors stockage, services et intégration) » : introuvable — à modéliser
+    cherché (dossier) : dossier « Dépenses d'investissement annuelles (capex) des grands opérateurs cloud et internet mondiaux » → rien de retenu — D1 : capex des grands opérateurs cloud et internet mondiaux → aucun chiffre de capex hyperscaler ; seulement la liste des présentations investisseurs ; D2 : capex hyperscalers → rémun
+    cherché (dehors) : chiffres_de_marche « hyperscaler capital expenditure annual cloud infrastructure spending Microsoft Amazon Google Meta capex » depuis le 2025-06-23 (proposés avec la décomposition) → rien de retenu — D2 : capex hyperscalers annuel → Aucun chiffre de capex hyperscaler annuel attribué à un organisme ; seulement le $3T de capex data center 2030 de Dell'Oro et la part de 40% des serve
+    cherché (dossier) : dossier « Part des capex d'infrastructure consacrée aux serveurs accélérés pour l'IA » → rien de retenu — D1 : part des capex infrastructure consacrée aux serveurs accélérés IA → aucune étude de marché ; D2 : part serveurs IA → aucun chiffre ; D3 : part serveurs IA → aucune part publiée p
+    cherché (dehors) : chiffres_de_marche « AI server share of data center capex hyperscaler accelerator server spending forecast » depuis le 2025-06-23 (proposés avec la décomposition) → rien de retenu — D1 : part serveurs accélérés IA dans capex → « About 80 percent of it is expected to go on AI » (part du capex hyperscaler allant à l'IA, sans attribution nominative d'un cabinet dans
+    cherché (dossier) : dossier « Part de la dépense serveurs IA hyperscale portant sur les accélérateurs et la mise en réseau de data centers (hors stockage, services et intégration) » → rien de retenu — D1 : part accélérateurs et réseau dans la dépense serveurs IA hyperscale → aucune étude de marché ; D2 : part accélérateurs/réseau → aucun chiffre ; D3 : part accélérateurs/réseau → a
+    cherché (dehors) : chiffres_de_marche « AI server spending breakdown accelerators networking share data center infrastructure » depuis le 2025-06-23 (proposés avec la décomposition) → rien de retenu — D1 : part accélérateurs + réseau dans dépense serveurs IA hyperscale → « About half of AI infrastructure spending goes on chips and servers » (BNP Paribas) ; pas de part accélérateurs
+- data center × acie · taille_du_marche · introuvable
+    méthode : « ACIE · taille du marché » › « Dépenses d'investissement annuelles des opérateurs de data centers (hyperscalers, néoclouds, colocation, entreprises) dans le monde » : introuvable — à modéliser; « ACIE · taille du marché » › « Part du calcul accéléré achetée en propre par les clients plutôt que louée à un fournisseur cloud » : introuvable — à modéliser; « ACIE · taille du marché » › « Part des dépenses de calcul accéléré data center réalisée hors hyperscalers (néoclouds, industriels, entreprises, souverains) » : introuvable — à modéliser
+    cherché (dossier) : dossier « Dépenses d'investissement annuelles des opérateurs de data centers (hyperscalers, néoclouds, colocation, entreprises) dans le monde » → rien de retenu — D3 (10-Q T3 FY27) : capex annuel des opérateurs de data centers mondiaux → uniquement les engagements et capex propres de NVIDIA (supply and capacity 390 Md$, capital expenditures 6 M
+    cherché (dehors) : chiffres_de_marche « data center capex annual spending hyperscalers neoclouds colocation » depuis le 2025-06-23 (proposés avec la décomposition) → 4 document(s) rapporté(s), aucun montré (source non admise, non lu ou plafond)
+    cherché (dehors) : les documents des autres grandeurs de la décomposition → rien de retenu — D1 : dépenses d'investissement annuelles des opérateurs de data centers (capex hyperscalers/néoclouds/colocation/entreprises), monde, exercice annuel → Aucun capex d'opérateurs. D1 (I
+    cherché (dossier) : dossier « Part des dépenses data center consacrée aux serveurs accélérés (GPU/accélérateurs) plutôt qu'aux serveurs classiques » → rien de retenu — D3, D4, D7, D12, D13, D18, D20, D26, D28, D33, D34 : part des serveurs accélérés dans les dépenses serveurs data center → aucune étude de marché citée ; seules les parts de revenu NVI
+    cherché (dehors) : chiffres_de_marche « accelerated server share of data center server spending GPU share » depuis le 2025-06-23 (proposés avec la décomposition) → cité : sans période ← GPU servers accounted for 56.5% of spending overall, and non-x86 systems, mostly
+    cherché (dossier) : dossier « Part du calcul accéléré achetée en propre par les clients plutôt que louée à un fournisseur cloud » → rien de retenu — D3, D4, D7, D12, D13, D18, D20, D26, D28, D33, D34 : part achat vs location du calcul accéléré → aucune étude de marché ; les documents décrivent seulement les modèles néocloud/cloud 
+    cherché (dehors) : chiffres_de_marche « on-premises versus cloud share of AI compute spending enterprise » depuis le 2025-06-23 (proposés avec la décomposition) → rien de retenu — D1 : part du calcul accéléré achetée vs louée → Rien ; D1 parle de concentration géographique (US 68,2%) et de mix GPU/non-GPU, pas d'achat vs location. ; D2 : part achat vs location 
+    cherché (dossier) : dossier « Part des dépenses de calcul accéléré data center réalisée hors hyperscalers (néoclouds, industriels, entreprises, souverains) » → rien de retenu — D3 (10-Q T3 FY27) : part du calcul accéléré hors hyperscalers → NVIDIA publie sa propre répartition de revenu (Hyperscale 60,1 Md$ vs ACIE 47,5 Md$ au T3 FY27), mais c'est le revenu d
+    cherché (dehors) : chiffres_de_marche « non-hyperscale share of AI infrastructure spending neocloud enterprise sovereign » depuis le 2025-06-23 (proposés avec la décomposition) → rien de retenu — D1 : part hors hyperscale → Rien ; D1 donne la part des États-Unis (68,2%) et des ODM, pas la part hors hyperscale. ; D2 : part hors hyperscale → Rien ; ODM 53,9% des ventes serveurs,
+- hugging face · taille_du_marche · introuvable
+    méthode : « Hugging Face · taille du marché » › « Nombre de développeurs et de scientifiques de données utilisant l'IA open source dans le monde » : introuvable — à modéliser; « Hugging Face · taille du marché » › « Part des développeurs et organisations qui adoptent une plateforme de modèles ouverts (dépôt, téléchargement, hébergement) » : introuvable — à modéliser; « Hugging Face · taille du marché » › « Dépense annuelle moyenne par organisation en plateformes et services de modèles IA (abonnements, hébergement, inférence) » : introuvable — à modéliser; « Hugging Face · taille du marché » › « Part de la dépense en plateformes de modèles IA consacrée aux offres de type Hugging Face (dépôt et distribution de modèles ouverts) » : introuvable — à modéliser
+    cherché (dossier) : dossier « Nombre de développeurs et de scientifiques de données utilisant l'IA open source dans le monde » → rien de retenu — D1, D8, D7 (présentations investisseurs) : nombre de développeurs utilisant l'IA open source → aucun chiffre de développeurs open source ; D4 (10-K) mentionne 'over 7.5 million develo
+    cherché (dehors) : chiffres_de_marche « global developer population survey open source AI developers number » depuis le 2025-06-23 (proposés avec la décomposition) → 2 document(s) rapporté(s), aucun montré (source non admise, non lu ou plafond)
+    cherché (dehors) : les documents des autres grandeurs de la décomposition → rien de retenu — D1 : nombre de développeurs et data scientists professionnels utilisant des modèles ouverts dans le monde → Parts seulement : 79% des développeurs ajoutant de l'IA utilisent des modèl
+    cherché (dossier) : dossier « Part des développeurs et organisations qui adoptent une plateforme de modèles ouverts (dépôt, téléchargement, hébergement) » → rien de retenu — D1, D7, D8 : taux d'adoption d'une plateforme de modèles ouverts → aucun chiffre d'adoption ; D2, D9-D34 : part des développeurs/organisations adoptant une plateforme de modèles ouver
+    cherché (dehors) : chiffres_de_marche « open source AI model hub adoption rate developers survey » depuis le 2025-06-23 (proposés avec la décomposition) → rien de retenu — D1 : part des développeurs/organisations adoptant une plateforme de modèles ouverts (dépôt, téléchargement, hébergement) → 79% des développeurs utilisent des modèles ouverts ; 89% des
+    cherché (dossier) : dossier « Dépense annuelle moyenne par organisation en plateformes et services de modèles IA (abonnements, hébergement, inférence) » → rien de retenu — D1, D7, D8 : dépense annuelle moyenne par organisation en plateformes de modèles IA → aucun chiffre ; D2, D9-D34 : dépense moyenne par client en plateformes de modèles → aucun chiffre
+    cherché (dehors) : chiffres_de_marche « average annual spend per enterprise AI model platform services » depuis le 2025-06-23 (proposés avec la décomposition) → 4 document(s) rapporté(s), aucun montré (source non admise, non lu ou plafond)
+    cherché (dehors) : les documents des autres grandeurs de la décomposition → rien de retenu — D1 : dépense annuelle moyenne par organisation en plateformes et services de modèles IA → Dépenses individuelles citées (Uber : 500–2 000 $/mois par ingénieur, plafonné à 1 500 $ par 
+    cherché (dossier) : dossier « Part de la dépense en plateformes de modèles IA consacrée aux offres de type Hugging Face (dépôt et distribution de modèles ouverts) » → rien de retenu — D1, D7, D8 : part de la dépense en plateformes de modèles consacrée au dépôt/distribution de modèles ouverts → aucun chiffre ; D2, D9-D34 : part de marché des offres de type Hugging F
+    cherché (dehors) : chiffres_de_marche « share of AI model platform spend open model repositories market » depuis le 2025-06-23 (proposés avec la décomposition) → rien de retenu — D1 : part de la dépense en plateformes de modèles IA consacrée au dépôt/distribution de modèles ouverts → Part de l'usage (~20% open) et du revenu (~4% open) sur OpenRouter (Nagle–Yue
+
+## Contrôles des ordres de grandeur (0)
+
+## Refus (7)
+  - data center × hyperscale · taille_du_marche › « Dépenses d'investissement annuelles (capex) des grands opérateurs cloud et internet mondiaux » : un montant sans colonne — il ne vaut que pour la période dont il parle
+  - data center × hyperscale · taille_du_marche › « Dépenses d'investissement annuelles (capex) des grands opérateurs cloud et internet mondiaux » : un montant sans colonne — il ne vaut que pour la période dont il parle
+  - data center × hyperscale · taille_du_marche › « Dépenses d'investissement annuelles (capex) des grands opérateurs cloud et internet mondiaux » · A1 : période du chiffre close le 2027-12-31, la colonne A1 le 2027-01-25
+  - data center × hyperscale · taille_du_marche › « Part des capex d'infrastructure consacrée aux serveurs accélérés pour l'IA » · A4 : période du chiffre close le 2030-12-31, la colonne A4 le 2030-01-25
+  - data center × acie · taille_du_marche › « Part des dépenses data center consacrée aux serveurs accélérés (GPU/accélérateurs) plutôt qu'aux serveurs classiques » · sans période : « IDC » n'est pas nommé dans la phrase citée (D3)
+  - data center × acie · taille_du_marche › « Part des dépenses data center consacrée aux serveurs accélérés (GPU/accélérateurs) plutôt qu'aux serveurs classiques » · sans période : « IDC » n'est pas nommé dans la phrase citée (D2)
+  - data center × acie · taille_du_marche › « Part des dépenses de calcul accéléré data center réalisée hors hyperscalers (néoclouds, industriels, entreprises, souverains) » · sans période : échelle 'milliard' incompatible avec l'unité '(0-1)'
+
+## Bilan des grandeurs : 1/11 trouvées (9 %) {'introuvable': 10, 'trouvee': 1} ; hypothèses estimées 0/3 ; collecte 0.3841 $ ; lectures 0.0091 $ (3) ; modèle cumulé 0.0758 $
+
+(transaction annulée : rien n'est rangé)

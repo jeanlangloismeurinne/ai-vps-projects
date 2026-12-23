@@ -73,7 +73,13 @@ mutations=(
 # [A16] le geste ne reconnaît plus une page déjà admise : le second passage tombe sur un refus.
 "$REG¦        if cle in admises:¦        if False:¦[A16] section interrompue"
 # [A16] le geste du système ne cite plus son critère : l'admission serait refusée, rien n'entre.
-"$REG¦critere=CRITERE_PAGES_INVESTISSEURS,¦critere=\"\",¦[A16]"
+"$REG¦auteur=AUTEUR_PAGES_INVESTISSEURS, critere=critere, motif=motif, le=le)¦auteur=AUTEUR_PAGES_INVESTISSEURS, critere=\"\", motif=motif, le=le)¦[A16]"
+# [A18] organismes publics et publications scientifiques, reconnus à l'adresse (Q12, 2026-12-23).
+"$REG¦        if any(_couvre(h, hote) for h in x.get(\"sauf_hotes\") or ()):¦        if False:¦[A18] organismes publics"
+"$REG¦        if len(fin) == 2 and len(fin[1]) == 2 and fin[0] in¦        if len(fin) == 2 and fin[0] in¦[A18] organismes publics"
+"$REG¦        if x.get(\"article_enregistre\") and¦        if False and¦[A18] organismes publics"
+"$CTR¦VERSIONS_LUES = (\"1.1.0\", VERSION_CONTRAT)¦VERSIONS_LUES = (VERSION_CONTRAT,)¦[A18] une fiche rangée sous le contrat 1.1.0"
+"$REG¦if s.source == q.source and nature in s.natures¦if False¦[A18] le système les admet au niveau"
 # [A17] la note égale au seuil ne suffit plus : le seuil écrit ne dit plus ce qu'il dit.
 "$REG¦    elif note < seuil:¦    elif note <= seuil:¦[A17] note égale au seuil : admise"
 # [A17] sous le seuil, le système admet quand même : plus d'arbitrage de l'utilisateur.

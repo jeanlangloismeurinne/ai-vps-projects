@@ -395,6 +395,49 @@ def _a16(b: Bilan) -> None:
             "[A16] une page que l'utilisateur a révoquée reste révoquée : le système ne la rétablit pas")
 
 
+def _a18(b: Bilan) -> None:
+    PS, AP = "publication_scientifique", "autorite_publique"
+    cas = {"https://seer.agence.gov/x": ("seer.agence.gov", AP), "https://www.stat.gov.uk/x": ("stat.gov.uk", AP),
+           "https://ine.gob.es/x": ("ine.gob.es", AP), "https://ec.europa.eu/x": ("ec.europa.eu", AP),
+           "https://pmc.ncbi.nlm.nih.gov/articles/P1/": ("pmc.ncbi.nlm.nih.gov", PS),
+           "https://revue.example/doi/full/10.3322/caac.1": ("revue.example", PS),
+           "https://www.medrxiv.org/content/10.1101/2026.1": None, "https://gov.example/x": None,
+           "https://mongov.example/x": None, "https://blog.example/10.5/x": None, "https://stat.gov.example/x": None,
+           "pas une adresse": None}
+    vus = {a: C.source_reconnue(a) for a in cas}
+    b.check(vus == cas, "[A18] organismes publics et publications scientifiques reconnus à la forme de l'adresse ; un "
+            "dépôt avant relecture, un nom qui ressemble ne le sont pas" + ("" if vus == cas else f" { {a: v for a, v in vus.items() if v != cas[a]} }"))
+    depot = C.DepotMemoire()
+    asyncio.run(_fiche_cotee(depot))
+    adr = "https://seer.agence.gov/x"
+    r1 = asyncio.run(C.admettre_sources_reconnues(depot, list(cas), le=JOUR))
+    f = asyncio.run(C.lire_fiche(depot, COTEE))
+    b.check(len(r1) == 6 and all(x["issue"] == "admise" for x in r1) and C.qualifier(f, adr, "mesure").niveau == "A"
+            and C.critere_de(f, adr, "mesure") == AP and C.critere_de(f, "https://revue.example/z", "mesure") == PS
+            and C.critere_de(f, "https://autre.example/z", "mesure") == "",
+            "[A18] le système les admet au niveau de leur critère, et le critère d'une adresse se lit")
+    asyncio.run(C.revoquer_source(depot, source="seer.agence.gov", portee=C.PORTEE_GENERALE, auteur=C.UTILISATEUR,
+                                  motif="essai", le="2026-12-24"))
+    r2 = asyncio.run(C.admettre_sources_reconnues(depot, [adr], le="2026-12-25"))
+    f = asyncio.run(C.lire_fiche(depot, COTEE))
+    b.check(r2[0]["issue"] == "ecartee" and not C.qualifier(f, adr, "mesure").admise and C.critere_de(f, adr, "mesure") == "",
+            "[A18] une source reconnue que l'utilisateur a révoquée reste révoquée")
+    from app.modules.emetteurs import regles as RG
+    contenu = {"version_contrat": "1.1.0", "emetteur": "X", "raison_sociale": "X", "pays": "", "cotations": [],
+               "references": [], "lieux": [], "specialite": "", "revision": 1, "le": JOUR, "auteur": "u",
+               "motif": "m", "version_referentiel": "1.3.0"}
+
+    def lit(v):
+        try:
+            return RG._fiche_depuis({**contenu, "version_contrat": v}).raison_sociale == "X"
+        except ValueError:
+            return False
+    b.check(lit("1.1.0") and lit(C.VERSION_CONTRAT) and not lit("0.9.0"),
+            "[A18] une fiche rangée sous le contrat 1.1.0 se lit toujours ; une version inconnue est refusée")
+    b.check(PS in C.grille_d_evaluation()["criteres"],
+            "[A18] l'évaluateur peut proposer « publication scientifique » pour une revue que l'adresse ne dit pas")
+
+
 QUESTIONS = ("auteur_identifie", "date_de_publication", "origine_des_chiffres", "premiere_main_ou_citee",
              "non_promotionnel")
 
@@ -561,7 +604,7 @@ def main() -> int:
     b = Bilan()
     for nom, section in (("[A1]", _a1), ("[A2]", _a2), ("[A3]", _a3), ("[A4]", _a4), ("[A5]", _a5),
                          ("[A6]", _a6), ("[A7]", _a7), ("[A8]", _a8), ("[A9]", _a9), ("[A10]", _a10),
-                         ("[A11]", _a11), ("[A16]", _a16), ("[A17]", _a17), ("[A0]", _a0)):
+                         ("[A11]", _a11), ("[A16]", _a16), ("[A17]", _a17), ("[A18]", _a18), ("[A0]", _a0)):
         try:
             section(b)
         except Exception as exc:  # noqa: BLE001 — une section qui plante est un échec NOMMÉ

@@ -21,7 +21,7 @@ from datetime import date
 from functools import lru_cache
 from pathlib import Path
 from typing import Any, Mapping, Sequence
-from urllib.parse import urlsplit
+from urllib.parse import unquote, urlsplit
 
 from .contrat import (
     ADMETTRE,
@@ -35,6 +35,7 @@ from .contrat import (
     SUSPENDRE,
     UTILISATEUR,
     VERSION_CONTRAT,
+    VERSIONS_LUES,
     ActeRefuse,
     Cotation,
     Depot,
@@ -87,6 +88,17 @@ def referentiel() -> Mapping[str, Any]:
         if c["niveau_max"] not in niveaux or not c["natures"] or not set(c["natures"]) <= set(natures) \
                 or not str(c.get("texte", "")).strip():
             defauts.append(f"critère « {nom} » mal formé")
+    ra = {k: v for k, v in (ref.get("reconnues_a_l_adresse") or {}).items() if not k.startswith("_")}
+    if not ra or any(c not in ref["criteres"] or c == CRITERE_PAGES_INVESTISSEURS for c in ra):
+        defauts.append("sources reconnues à l'adresse : vides, ou un critère absent")
+    for c, x in ra.items():
+        try:
+            re.compile(x.get("article_enregistre") or "")
+        except re.error:
+            defauts.append(f"sources reconnues à l'adresse « {c} » : motif illisible")
+        listes = [x.get(k) or [] for k in ("hotes", "suffixes", "suffixes_suivis_d_un_pays")]
+        if any("" in l for l in listes) or not (any(listes) or x.get("article_enregistre")):
+            defauts.append(f"sources reconnues à l'adresse « {c} » : aucune règle, ou une règle vide")
     ev = ref.get("evaluation_des_sources") or {}
     seuil, minimum, questions = ev.get("seuil"), ev.get("exemples_min"), ev.get("questions") or {}
     if not isinstance(seuil, (int, float)) or isinstance(seuil, bool) or not 0 < seuil <= 1:
@@ -297,9 +309,9 @@ def _fiche_depuis(contenu: Mapping[str, Any], sources: tuple[SourceAdmise, ...] 
                   revocations: tuple[SourceRevoquee, ...] = (),
                   en_suspens: tuple[SourceEnSuspens, ...] = ()) -> Fiche:
     version = contenu.get("version_contrat")
-    if version != VERSION_CONTRAT:
+    if version not in VERSIONS_LUES:
         # Une fiche d'une autre version ne se lit pas « au mieux » : elle se refuse, nommément.
-        raise ValueError(f"fiche en version {version!r}, attendu {VERSION_CONTRAT!r}")
+        raise ValueError(f"fiche en version {version!r}, lues : {', '.join(VERSIONS_LUES)}")
     return Fiche(
         emetteur=contenu["emetteur"],
         raison_sociale=contenu["raison_sociale"],
@@ -570,20 +582,16 @@ def page_investisseurs(adresse: str) -> str | None:
     return hote
 
 
-async def admettre_pages_investisseurs(depot: Depot, adresses: Sequence[str], *, le: str) -> list[dict[str, Any]]:
-    """Le système admet lui-même, pour toutes les analyses, les pages de relations investisseurs
-    des autres sociétés rencontrées dans ces adresses (arbitrage du 2026-11-14). Chaque admission
-    est un acte du journal, signé du système, qui cite son critère ; l'utilisateur la révoque s'il
-    le juge bon, et le système ne revient pas sur sa décision. Rend une ligne par domaine reconnu :
-    admis (avec son rang), déjà admis, ou écarté (avec la raison)."""
-    regle = referentiel()["criteres"][CRITERE_PAGES_INVESTISSEURS]
-    vus: list[str] = []
-    for a in adresses:
-        d = page_investisseurs(a)
-        if d and d not in vus:
-            vus.append(d)
+async def _admettre_reconnues(depot: Depot, reconnues: Sequence[tuple[str, str, str]], *, le: str
+                             ) -> list[dict[str, Any]]:
+    """Les sources reconnues à leur adresse (domaine, critère, motif) admises par le système, une fois chacune ;
+    l'utilisateur révoque, et le système ne revient pas sur sa décision."""
+    vus: dict[str, tuple[str, str]] = {}
+    for d, critere, motif in reconnues:
+        vus.setdefault(d, (critere, motif))
     rendu: list[dict[str, Any]] = []
-    for d in vus:
+    for d, (critere, motif) in vus.items():
+        regle = referentiel()["criteres"][critere]
         admises, _, dernier, _ = etat_des_sources(await depot.actes())
         cle = (d, PORTEE_GENERALE)
         if dernier.get(cle) == UTILISATEUR:  # l'utilisateur a statué : on n'y revient pas
@@ -594,10 +602,58 @@ async def admettre_pages_investisseurs(depot: Depot, adresses: Sequence[str], *,
             continue
         rang = await acter_source(
             depot, acte=ADMETTRE, source=d, portee=PORTEE_GENERALE, natures=regle["natures"],
-            niveau=regle["niveau_max"], auteur=AUTEUR_PAGES_INVESTISSEURS, critere=CRITERE_PAGES_INVESTISSEURS,
-            motif=f"page de relations investisseurs d'une société, reconnue à son adresse dédiée ({d})", le=le)
+            niveau=regle["niveau_max"], auteur=AUTEUR_PAGES_INVESTISSEURS, critere=critere, motif=motif, le=le)
         rendu.append({"source": d, "issue": "admise", "rang": rang})
     return rendu
+
+
+async def admettre_pages_investisseurs(depot: Depot, adresses: Sequence[str], *, le: str) -> list[dict[str, Any]]:
+    """Le système admet lui-même, pour toutes les analyses, les pages de relations investisseurs
+    des autres sociétés rencontrées dans ces adresses (arbitrage du 2026-11-14). Chaque admission
+    est un acte du journal, signé du système, qui cite son critère ; l'utilisateur la révoque s'il
+    le juge bon, et le système ne revient pas sur sa décision. Rend une ligne par domaine reconnu :
+    admis (avec son rang), déjà admis, ou écarté (avec la raison)."""
+    return await _admettre_reconnues(depot, [
+        (d, CRITERE_PAGES_INVESTISSEURS,
+         f"page de relations investisseurs d'une société, reconnue à son adresse dédiée ({d})")
+        for d in map(page_investisseurs, adresses) if d], le=le)
+
+
+# ── Les organismes publics et les publications scientifiques (Q12, 2026-12-23) ─────────────────
+
+def source_reconnue(adresse: str) -> tuple[str, str] | None:
+    """(domaine, critère) d'un organisme public ou d'une publication scientifique reconnus à leur adresse
+    (référentiel `reconnues_a_l_adresse`), ou `None`. La forme de l'adresse, jamais un jugement."""
+    hc = _hote_et_chemin(adresse)
+    if hc is None:
+        return None
+    hote, chemin = hc
+    for critere, x in referentiel()["reconnues_a_l_adresse"].items():
+        if critere.startswith("_"):
+            continue
+        if any(_couvre(h, hote) for h in x.get("sauf_hotes") or ()):
+            continue
+        if any(_couvre(h, hote) for h in (*(x.get("hotes") or ()), *(x.get("suffixes") or ()))):
+            return hote, critere
+        fin = hote.split(".")[-2:]
+        if len(fin) == 2 and len(fin[1]) == 2 and fin[0] in (x.get("suffixes_suivis_d_un_pays") or ()):
+            return hote, critere
+        if x.get("article_enregistre") and re.search(x["article_enregistre"], unquote(chemin)):
+            return hote, critere
+    return None
+
+
+async def admettre_sources_reconnues(depot: Depot, adresses: Sequence[str], *, le: str) -> list[dict[str, Any]]:
+    return await _admettre_reconnues(depot, [
+        (*x, f"reconnue à son adresse ({x[0]}) sous « {x[1]} »") for x in map(source_reconnue, adresses) if x],
+        le=le)
+
+
+def critere_de(fiche: Fiche, adresse: str, nature: str) -> str:
+    """Le critère écrit sous lequel la source de cette adresse est admise pour cette nature ; "" sinon."""
+    q = qualifier(fiche, adresse, nature)   # révoquée ou en suspens : absente de `fiche.sources`
+    return next((s.critere for s in fiche.sources if s.source == q.source and nature in s.natures
+                 and s.niveau == q.niveau), "")
 
 
 # ── La qualification ─────────────────────────────────────────────────────────────────────────

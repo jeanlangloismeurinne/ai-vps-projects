@@ -67,6 +67,9 @@ mutations=(
 "$C¦        if s[\"statut\"] != A_EVALUER or (emetteur is not None and s[\"emetteur\"] != emetteur):¦        if emetteur is not None and s[\"emetteur\"] != emetteur:¦[B6]"
 # [B7] les pages des autres sociétés ne sont plus admises.
 "$C¦    if autres:¦    if False:¦[B7] la page de relations investisseurs d'une autre société"
+# [B7] Q12 : un organisme public n'est plus admis à son adresse ; il part à l'évaluateur (payant).
+"$C¦    await E.admettre_sources_reconnues(emetteurs_depot,¦    0 and await E.admettre_sources_reconnues(emetteurs_depot,¦[B7] un organisme public rencontré"
+"$C¦            if source and E.source_reconnue(d.provenance.adresse) is None:¦            if source:¦[B7] un organisme public rencontré"
 # [B7] la société elle-même est admise comme une autre.
 "$C¦              if (dom := E.domaine(a)) and not any(dom == s or dom.endswith(\".\" + s) for s in siens if s)]¦              if (dom := E.domaine(a))]¦[B7] les pages de la société elle-même"
 # [B8] le pas fait tout de suite, sans attendre la collecte.

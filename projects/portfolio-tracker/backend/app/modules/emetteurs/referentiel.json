@@ -1,7 +1,18 @@
 {
-  "version": "1.3.0",
-  "natures": ["mesure", "evenement", "interpretation"],
-  "niveaux": ["A", "A-", "B+", "B", "C+", "C"],
+  "version": "1.4.0",
+  "natures": [
+    "mesure",
+    "evenement",
+    "interpretation"
+  ],
+  "niveaux": [
+    "A",
+    "A-",
+    "B+",
+    "B",
+    "C+",
+    "C"
+  ],
   "niveau_sans_admission": "C+",
   "niveau_adresse_illisible": "C",
   "genres_de_lieu": {
@@ -14,7 +25,12 @@
       "libelle": "Le reste du site de la société : elle y parle d'elle-même, sans l'engagement d'une publication aux actionnaires."
     }
   },
-  "prefixes_relations_investisseurs": ["ir", "investor", "investors", "investorrelations"],
+  "prefixes_relations_investisseurs": [
+    "ir",
+    "investor",
+    "investors",
+    "investorrelations"
+  ],
   "evaluation_des_sources": {
     "libelle": "Une source inconnue est jugée par l'évaluateur de sources sur quelques-unes de ses publications. Chaque publication répond oui ou non à chaque question, avec ce qui a été constaté ; la note est la part de oui. Au seuil ou au-dessus, la source est admise par le système ; en dessous, elle est mise en suspens et attend votre arbitrage.",
     "seuil": 0.8,
@@ -27,32 +43,111 @@
       "non_promotionnel": "Le contenu n'est ni publicitaire, ni publi-rédactionnel, ni écrit pour le référencement ; un encart inséré dans la publication qui pousse à s'abonner ou à acheter un service de la source la rend promotionnelle."
     }
   },
-  "roles_qui_utilisent_les_sources": ["collecteur", "analyste", "traducteur", "architecte", "redacteur"],
+  "roles_qui_utilisent_les_sources": [
+    "collecteur",
+    "analyste",
+    "traducteur",
+    "architecte",
+    "redacteur"
+  ],
   "criteres": {
     "autorite_publique": {
       "texte": "Autorité de marché, registre officiel ou organisme public : fait foi pour ce qu'il publie lui-même.",
       "niveau_max": "A",
-      "natures": ["mesure", "evenement", "interpretation"]
+      "natures": [
+        "mesure",
+        "evenement",
+        "interpretation"
+      ]
     },
     "presse_financiere": {
       "texte": "Rédaction financière identifiée, à comité de rédaction : rapporte et recoupe, ne produit pas le chiffre d'origine.",
       "niveau_max": "B+",
-      "natures": ["mesure", "evenement", "interpretation"]
+      "natures": [
+        "mesure",
+        "evenement",
+        "interpretation"
+      ]
     },
     "organisme_publiant_ses_estimations": {
       "texte": "Organisme ou cabinet d'études qui publie ses propres estimations : première main pour ces estimations, qui restent des estimations.",
       "niveau_max": "B",
-      "natures": ["mesure", "evenement", "interpretation"]
+      "natures": [
+        "mesure",
+        "evenement",
+        "interpretation"
+      ]
     },
     "relations_investisseurs_d_une_autre_societe": {
       "texte": "Pages de relations investisseurs d'une autre société (concurrent, client, fournisseur), reconnues à leur adresse dédiée (ir., investor., investors.) : ce qu'elle déclare officiellement à ses actionnaires, première main sur elle-même.",
       "niveau_max": "A",
-      "natures": ["mesure", "evenement", "interpretation"]
+      "natures": [
+        "mesure",
+        "evenement",
+        "interpretation"
+      ]
     },
     "redaction_specialisee": {
       "texte": "Rédaction spécialisée dans un secteur, à couverture de fond : éclaire l'interprétation ; le chiffre reste à la publication d'origine.",
       "niveau_max": "B",
-      "natures": ["interpretation"]
+      "natures": [
+        "interpretation"
+      ]
+    },
+    "publication_scientifique": {
+      "texte": "Revue scientifique à comité de lecture, ou archive publique de ses articles : première main pour les résultats qu'elle publie, signés de leurs auteurs. Un article déposé avant relecture n'en est pas une.",
+      "niveau_max": "B",
+      "natures": [
+        "mesure",
+        "evenement",
+        "interpretation"
+      ]
+    }
+  },
+  "reconnues_a_l_adresse": {
+    "_role": "Q12 (arbitrage du 2026-12-23) : le système admet d'office les organismes publics et les publications scientifiques, reconnus à leur ADRESSE (comme les pages de relations investisseurs, #144) ; tout le reste passe par l'évaluateur et votre arbitrage (#145). Constat (M8 lot 4b-4) : une archive publique d'articles scientifiques notée 1,00 restait en suspens, faute d'un critère écrit qui lui convienne. Lu dans l'ordre : la première règle qui reconnaît l'adresse vaut.",
+    "publication_scientifique": {
+      "hotes": [
+        "pmc.ncbi.nlm.nih.gov",
+        "pubmed.ncbi.nlm.nih.gov",
+        "europepmc.org"
+      ],
+      "article_enregistre": "(^|/)10\\.\\d{4,9}/",
+      "_article_enregistre": "L'identifiant d'article (DOI) écrit dans le chemin de l'adresse : l'éditeur a enregistré cette publication.",
+      "sauf_hotes": [
+        "medrxiv.org",
+        "biorxiv.org",
+        "arxiv.org",
+        "ssrn.com",
+        "researchsquare.com",
+        "preprints.org",
+        "zenodo.org",
+        "figshare.com",
+        "osf.io"
+      ],
+      "_sauf_hotes": "Dépôts d'articles avant relecture et de fichiers libres : ils portent un identifiant sans comité de lecture."
+    },
+    "autorite_publique": {
+      "suffixes": [
+        "gov",
+        "mil",
+        "int",
+        "europa.eu",
+        "gc.ca",
+        "canada.ca",
+        "nhs.uk",
+        "admin.ch",
+        "gouv.fr",
+        "go.jp",
+        "go.kr"
+      ],
+      "suffixes_suivis_d_un_pays": [
+        "gov",
+        "gob",
+        "gouv",
+        "govt"
+      ],
+      "_suffixes_suivis_d_un_pays": "« gov.uk », « gob.es »… : le mot, puis deux lettres de pays."
     }
   }
 }

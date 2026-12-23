@@ -247,6 +247,17 @@ déjà. Arbitrages Q7-Q10 du 2026-12-23 (M8 § « Lot 4b-4 »).
   vérifiée (un chiffre en euros lu en $ passe) ; « même périmètre » n'est jugé que par la lecture (`perimetre_lu` est
   demandé, pas vérifié).
 
+## Lot 4b-4 suite : Q11-Q14 (contrat 1.13.0, référentiel 1.13.0 ; 2026-12-23) — prime sur la section précédente
+
+- **Dossier d'abord pour toute grandeur** (`lire_au_dossier`, I6) ; seules les absentes ont une course au dehors.
+- **Une chemise du dehors par décomposition** (Q13) : `LectureDesGrandeurs.chemises`.
+- **Rang d'un organisme sur sa propre page** (Q11) : `dehors.rang_par_critere`, par `emetteurs.critere_de`.
+- **Mots de la durée** (Q14) : `duree_au_dehors` de la proposition ; à défaut, nom de la ligne + termes.
+- **L'échelle et l'unité de durée s'écrivent dans la phrase** (`dossier.echelle_non_ecrite`, `grandeurs.mots_de_duree`) ; une
+  ligne de tableau (sans point final) n'est pas contrôlée.
+- **Limites** : un prix brut rendu pour un prix net passe ; une fourchette publiée ne se rend pas ; un document lu pour une
+  décomposition n'est pas vu par les autres.
+
 ## Invariant → assert garant
 
 Contrôle : `checks/check_recherche.py` (hors ligne). Preuve qu'il rougit : `checks/negatif_recherche.sh`.

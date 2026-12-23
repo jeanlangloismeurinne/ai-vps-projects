@@ -45,6 +45,7 @@ from __future__ import annotations
 
 import asyncio
 import os
+import pickle
 import sys
 from datetime import datetime
 from pathlib import Path
@@ -63,6 +64,9 @@ from app.modules.recherche import contrat as M8  # noqa: E402
 from app.modules.recherche import dossier as M8D  # noqa: E402
 from app.modules.recueil import contrat as R  # noqa: E402
 from app.modules.recueil.adaptateurs.deepinfra import ModeleEnEchec  # noqa: E402
+
+
+_CACHE = Path("/cache")   # les évaluations de sources déjà payées (mesurer_recherche.sh monte ce dossier de l'hôte)
 
 
 class _Annule(Exception):
@@ -334,6 +338,18 @@ async def _grandeurs(conn: Any, k: CLASSEUR.Classeur, ap: Any, ch: M8.Chemise, f
                      modele: Any, plafond: float, evaluer: bool, a_sec: bool) -> None:
     """Lot 4b-4 : les courses des grandeurs, la collecte réelle, la lecture des grandeurs, le contrôle."""
     le = _le()
+    raison = getattr(fiche, "raison_sociale", emetteur)
+    if not a_sec:
+        dos = await M8.lire_les_grandeurs_au_dossier(M3.depot_base(conn), k, ap, ch, modele=modele, le=le,
+                                                     auteur="m8-4b4-mesure", raison_sociale=raison,
+                                                     plafond_usd=max(plafond - modele.total, 0.0))
+        ap = dos.approche
+        n = sum(i.sort == M8.TROUVEE for f in ap.fiches if f.modelisation for i in f.modelisation.ingredients)
+        print(f"\n## Au dossier : {n} grandeurs trouvées ; {len(dos.refus)} refus ; {dos.depense_usd:.4f} $")
+        for x in dos.refus:
+            print(f"  - {x[:400]}")
+        for kk, m in dos.non_lues:
+            print(f"  - non lue : {kk} : {m}")
     courses = M8.courses_des_grandeurs(k, ap.fiches, le=le)
     print(f"\n## Courses des grandeurs ({len(courses)})")
     for c in courses:
@@ -363,6 +379,9 @@ async def _grandeurs(conn: Any, k: CLASSEUR.Classeur, ap: Any, ch: M8.Chemise, f
         paye = [0.0]
 
         async def ev(source: str, adresses: list[str]) -> Any:
+            garde = _CACHE / f"{E.grille_d_evaluation()['version']}_{source}.pickle"
+            if garde.exists():      # déjà payée par une mesure précédente (la transaction annulée l'oublie)
+                return pickle.loads(garde.read_bytes()), Depense()
             try:
                 evaluation, dep = await reel(source, adresses)
             except Exception as exc:
@@ -370,25 +389,30 @@ async def _grandeurs(conn: Any, k: CLASSEUR.Classeur, ap: Any, ch: M8.Chemise, f
                 paye[0] += (d.modeles_usd + d.web_usd) if d is not None else 0.0
                 raise
             paye[0] += dep.modeles_usd + dep.web_usd
+            if _CACHE.is_dir():
+                garde.write_bytes(pickle.dumps(evaluation))
             return evaluation, dep
         jugees = await R.evaluer_les_sources_rencontrees(depot=rdepot, emetteurs_depot=edepot, evaluateur=ev, le=le,
                                                          emetteur=emetteur)
         collecte += paye[0]
         print(f"\n## Évaluation des sources rencontrées ({len(jugees)}) — {paye[0]:.4f} $")
-        fiche = await E.lire_fiche(edepot, emetteur)
+        for j in jugees:
+            print(f"  {j['source']} : {j.get('issue', '?')} — {str(j.get('motif', ''))[:170]}")
+    fiche = await E.lire_fiche(edepot, emetteur)
     lus = await M3.lire_documents(kdepot, recueil_depot=rdepot, emetteur=emetteur, le=le)
     print(f"\n## Lecture par M3 : {len(lus)} documents lus")
     recueil = await R.lire_recueil(rdepot, emetteur)
     reste = max(plafond - modele.total, 0.0)
     print(f"\n## Lecture des grandeurs (plafond restant {reste:.4f} $)")
     lu = await M8.lire_les_grandeurs(kdepot, k, ap, recueil, courses, modele=modele, le=le, auteur="m8-4b4-mesure",
-                                     raison_sociale=getattr(fiche, "raison_sociale", emetteur), chemise_dossier=ch,
+                                     raison_sociale=raison,
                                      fiche_emetteur=fiche, plafond_usd=reste)
-    print(f"  chemise du dehors : {len(lu.chemise.documents)} documents, {len(lu.chemise.texte):,} car.")
-    for x in lu.chemise.documents:
-        print(f"    {x.id} {x.genre} {x.publie_le} — {x.caracteres:,} car. — {x.adresse}")
-    for e, a, m in lu.chemise.omis:
-        print(f"    OMIS {a or e} — {m}")
+    for l, v, c in lu.chemises:
+        print(f"  {' × '.join(y for y in l if y)} · {v} : {len(c.documents)} documents, {len(c.texte):,} car.")
+        for x in c.documents:
+            print(f"    {x.id} {x.publie_le} — {x.caracteres:,} car. — {x.adresse}")
+        for e, a, m in c.omis:
+            print(f"    OMIS {a or e} — {m}")
     print(f"\n## Grandeurs ({len(lu.grandeurs)})")
     compte: dict[str, int] = {}
     for g in lu.grandeurs:

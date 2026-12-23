@@ -302,7 +302,7 @@ async def collecter(demande: Demande, *, depot: Depot, emetteurs_depot: Any, out
         q = d.qualification
         if not q.admise and not q.source and q.niveau != illisible:
             source = E.domaine(d.provenance.adresse)
-            if source:
+            if source and E.source_reconnue(d.provenance.adresse) is None:   # reconnue : admise plus bas, sans juge
                 await depot.noter_source_rencontree({
                     "source": source, "emetteur": demande.emetteur, "nature": genre["nature"],
                     "adresses": [d.provenance.adresse], "vue_le": le, "statut": A_EVALUER,
@@ -314,6 +314,8 @@ async def collecter(demande: Demande, *, depot: Depot, emetteurs_depot: Any, out
               if (dom := E.domaine(a)) and not any(dom == s or dom.endswith("." + s) for s in siens if s)]
     if autres:
         await E.admettre_pages_investisseurs(emetteurs_depot, autres, le=le)
+    # Les organismes publics et les publications scientifiques : admis à leur adresse (Q12, 2026-12-23).
+    await E.admettre_sources_reconnues(emetteurs_depot, [d.provenance.adresse for d in documents], le=le)
 
     if documents:
         rep = Reponse(demande, tuple(documents), None, depense, le, acte_attendu=acte, identite=identite,
