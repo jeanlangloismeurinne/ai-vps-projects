@@ -860,3 +860,21 @@ Question posée : le chiffre d'affaires d'UNE ligne sur une année à venir.
 - **Rectificatif** : la part de NVIDIA dans le budget de ses grands clients est 25 à 30 % selon la base, et non « ≈ 24 % »
   (le premier calcul mélangeait des trimestres avant et après reclassement).
 - Dépense totale du prototype : ≈ 3 $.
+
+### Obtenir une formule JUSTE (question de l'utilisateur, 2026-12-23 ; essais : `mesures/2026-12-23-m8-prise-de-recul/evalue.py`, `boucle.py`)
+
+Objection fondée de l'utilisateur : une sandbox exécute exactement une formule fausse. Mesuré, V4.1-Flash seul :
+- **Évaluer une formule** (19 cas d'école de cinq métiers, 11 fautes connues, 3 réponses à la majorité) : consigne générale 10/11 fautes,
+  8/8 justes, mais des motifs faux ; **avec une fiche de méthode 11/11 et 8/8** (3 fautes sur 3 hors fiche). Cas et fiche écrits par la
+  même main : à confirmer sur des cas réels.
+- **Une fiche mal écrite rend l'évaluateur nuisible** : une phrase ambiguë sur « parc et durée » faisait rejeter une formule juste sur le
+  vrai carnet RVMD. Réécrite, avec les unités vérifiées par le code sous les yeux, la formule passe.
+- **Boucle écrire → évaluer → corriger, formule LIBRE** (carnets figés, 4 passages) : sans rien, RVMD 1,6 à 9,8 Md et NVDA 198 à 715 Md ;
+  avec fiche et évaluateur, RVMD 1,1 à 1,7 Md et NVDA 317 à 499 Md. Acceptées par l'évaluateur : 4 sur 8 (RVMD 1,7 et 1,1 ; NVDA 317 et 347).
+- **La faute des « 7 trimestres » est vue à chaque fois, mais l'auteur ne peut pas la corriger** : son langage (+ − × ÷) n'écrit pas
+  « 3,5 trimestres ». Il lui manque une brique `prolonger(rythme, croissance)` dont le code tient la distance.
+- **Conception retenue (à valider)** : fiche de méthode + briques sûres dans le bac à calcul (#96) + évaluateur à preuve citée + contrôles du
+  code ; une formule non acceptée ne sort pas. Les calculs types deviennent des briques et des exemples. Les cas d'école deviennent un contrôle de
+  non-régression : toute faute trouvée y entre.
+- **Carnet (arbitrage proposé)** : rangé par société, étiqueté par ligne, faits du monde partagés (#34). Ordre proposé : carnet ; bac ; LVMH et
+  TotalEnergies ; Capgemini et Microsoft.

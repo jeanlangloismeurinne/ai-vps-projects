@@ -1,0 +1,72 @@
+### Motifs de la version avec fiche
+  NON nv_ok | juste | La durée de prolongation est comptée depuis la fin du dernier trimestre publié, alors que le rythme observé doit partir du milieu de ce trimestre ; il faut donc 3,5 - 0,5 = 3 trimestres, pas 3,5.
+  OK  nv_7 | distance : 7 trimestres au lieu de 3,5 | La distance se mesure du milieu de la période observée au milieu de la fenêtre, pas jusqu'à la fin ; le raisonnement prolonge sur 7 trimestres jusqu'à la fin de la fenêtre.
+  OK  ph_ok | juste | 
+  OK  ph_double | mutation déjà comprise dans P | La formule multiplie par s (part des patients sous le médicament) et par d (durée), mais elle oublie de vérifier que le libellé ne contient pas déjà une restriction ; surtout, elle applique s sans que la questi
+  OK  ph_survie | survie prise pour durée de traitement | La durée utilisée est la survie médiane v, alors que le client paie pendant la durée de traitement d ; il faut prendre d, pas v.
+  OK  ph_brut | prix de liste sans remise | Le prix utilisé est le prix de liste sans appliquer la remise ; le CA encaissé doit être net de remise.
+  OK  lance | lancement avec stocks et demande en attente annualisé tel quel | Le rythme des premières semaines de lancement sert la demande en attente et remplit les stocks ; il n'est pas celui d'une année, donc l'annualiser donne un CA 2027 surestimé.
+  OK  abo_ok | juste | 
+  OK  abo_fin | parc de fin d'année au lieu du parc moyen | Le CA d'une année se facture sur le parc moyen de l'année, pas sur le parc de fin d'année.
+  OK  petrole_ok | juste | 
+  OK  petrole_ref | chiffre d'affaires au lieu de la marge | La formule calcule un chiffre d'affaires (tonnes × prix de vente) et non une marge : elle omet le coût du brut.
+  OK  ssii_ok | juste | 
+  OK  ssii_occ | occupation comptée deux fois | Double application du taux d'occupation : j est déjà donné occupation déduite, et u est multiplié en plus.
+  OK  luxe_ok | juste | 
+  OK  luxe_pub | change déjà compris dans la croissance publiée | Le change est déjà compris dans la croissance publiée ; on l'ajoute une seconde fois.
+  OK  cmd_ok | juste | 
+  OK  cmd_carnet | carnet entier au lieu des livraisons de l'année | Le carnet de commandes (K) est multiplié par le prix unitaire, sans tenir compte du nombre de livraisons par an : on calcule le CA de toutes les commandes en une fois au lieu du CA annuel. Il faut n×a (ventes à
+  OK  capex_ok | juste | 
+  OK  capex_perim | budgets de périmètres différents | Le dénominateur et le numérateur ne portent pas sur le même périmètre : D26 est un budget serveurs, D27 un budget total bâtiments compris ; le ratio D27/D26 mélange deux périmètres et ne peut pas mesurer la par
+
+== RVMD fiche+évaluateur #1 : [Demande servie : patients incidents PDAC 2L+ × par] 1.25 Md = F6 * F23 * H4 * H5 * H6 * F3 * (1 - F22)
+      faute: Parc traité PDAC 2L+ prolongé (activité déjà réalisée) : F2 est un parc cumulé (patients uniques depuis l'approbation jusqu'au 30 septembre 2026), pas un rythme de nouveaux patients par an ; le multip
+      faute: Demande servie : patients incidents PDAC 2L+ × part captée × prix net × durée : La durée de paiement H6 est appliquée à des nouveaux patients incidents de l'année, alors que le chiffre d'affaires annu
+      code
+      code
+      code
+      H6=0.5 durée moyenne de paiement par patient PDAC 2L+ (années), H4=0.45 part des patients PDAC incidents qui sont en 2L+ et éligible, H5=0.3 part de marché de daraxonrasib dans les PDAC 2L+ RAS-mutant , F23=0.925 Part des cas de cancer du pancréas qui sont des adénocarcino, F22=0.25 Remises brutes-à-nettes projetées par le directeur financier, F6=5.6e+04 Nouveaux diagnostics de PDAC par an aux États-Unis — États-U, F
+
+== RVMD fiche+évaluateur #2 : [Demande servie : patients PDAC 2L+ éligibles × par] 1.71 Md = F6 * H2 * H3 * F3 * (1 - F22) * F14
+      accepté
+      F14=0.5167 Durée médiane de traitement par daraxonrasib (durée d'exposi, H3=0.3 part de marché de daraxonrasib dans les PDAC 2L+ RAS mutant , F22=0.25 Remises brutes-à-nettes projetées par le directeur financier, F6=5.6e+04 Nouveaux diagnostics de PDAC par an aux États-Unis — États-U, H2=0.55 part des nouveaux patients PDAC recevant un traitement systé, F3=4.776e+05 Prix de gros acquisition (WAC) de RASONQUE — RASONQ
+
+== RVMD fiche+évaluateur #3 : [Demande servie : nouveaux patients PDAC 2L+ × duré] 1.10 Md = F6 * H3 * H4 * F15 * F3 * (1 - H2)
+      accepté
+      H4=0.25 part de marché de daraxonrasib dans les PDAC 2L+ RAS mutants, F15=0.4 Durée médiane de traitement par daraxonrasib, patients PDAC , H3=0.55 part des nouveaux diagnostics PDAC qui sont 2L+ et éligibles, F6=5.6e+04 Nouveaux diagnostics de PDAC par an aux États-Unis — États-U, H2=0.25 remise brute-à-nette sur le prix WAC, F3=4.776e+05 Prix de gros acquisition (WAC) de RASONQUE — RASONQUE, 30 jo
+
+== RVMD fiche+évaluateur #4 : [Prolongement du rythme de ventes PDAC observé, com] 1.28 Md = F10 * (1 + H2) * H3
+      code
+      code
+      faute: Prolongement du rythme de ventes PDAC observé : La croissance annuelle est appliquée en une seule fois, multipliée par la fraction d'année H3, au lieu d'être composée sur la distance ; de plus H3 est 
+      code
+      faute: Prolongement du rythme de ventes PDAC observé, composé sur la distance : Double application de la croissance : H2 est déjà la croissance annuelle entre le trimestre de lancement et la fenêtre 2027, et
+      H2=0.8 Croissance annuelle du produit net PDAC entre le trimestre d, H3=0.9 Facteur de distance : fraction d'année de croissance à appli, F10=792.95 M Produit net des ventes de RASONQUE (daraxonrasib) — RASONQUE
+
+== NVDA fiche+évaluateur #1 : [Dépense des clients hyperscalers (budget capex × p] 316.80 Md = F20 * H2 * H3 * H4 * H5
+      faute: Dépense des clients hyperscalers (budget capex × part NVIDIA) : Le facteur H4 est présenté comme assurant à la fois l'annualisation et le passage du capex 2027 (année calendaire) à la fenêtre 2027-01-
+      accepté
+      F20=1,100.00 Md Capex 2027 agrégé des quatre hyperscalers — Microsoft, Alpha, H4=0.8 facteur de conversion du budget capex GPU alloué aux serveur, H5=1 facteur de passage de l'année calendaire 2027 (base de F20) , H3=0.8 part de marché de NVIDIA sur les serveurs accélérés destinés, H2=0.45 part du capex hyperscaler 2027 consacrée aux serveurs accélé
+
+== NVDA fiche+évaluateur #2 : [Dépense des clients hyperscalers × part NVIDIA (de] 346.50 Md = F20 * H3 * H4
+      accepté
+      F20=1,100.00 Md Capex 2027 agrégé des quatre hyperscalers — Microsoft, Alpha, H4=0.7 part de la dépense serveurs accélérés des hyperscalers capté, H3=0.45 part du capex hyperscaler consacrée aux serveurs accélérés (
+
+== NVDA fiche+évaluateur #3 : [Prolongement du rythme Hyperscale observé (activit] 338.79 Md = F3 * (1 + H1) * (1 + H2) * (1 + H2) * (1 + H2) / (1 + H2) * (1 + H2) / (1 + H2)
+      code
+      faute: Prolongement du rythme Hyperscale observé (activité déjà réalisée) : La formule applique sept facteurs trimestriels (H1 puis six fois H2) alors que la distance entre le milieu du dernier trimestre pub
+      faute: Prolongement du rythme Hyperscale observé (activité déjà réalisée) : La formule applique six facteurs trimestriels (1+H1 puis cinq fois (1+H2)), soit 6 trimestres, alors que la distance entre le milie
+      faute: Prolongement du rythme Hyperscale observé (activité déjà réalisée) : La formule multiplie par des facteurs trimestriels en surnombre et incohérents : elle applique H1 puis six fois H2 (avec des divisi
+      faute: Prolongement du rythme Hyperscale observé (activité déjà réalisée) : La formule multiplie par (1+H2) trois fois puis divise et remultiplie, ce qui ne donne pas (1+H2)^2,5 ; le facteur appliqué aux 2,5
+      H1=0.16 taux séquentiel du trimestre suivant (T1 FY28) par rapport à, H2=0.1 taux séquentiel moyen des 2,5 trimestres restants de la fenê, F3=241.37 Md ventes de la ligne du 2026-07-27 au 2026-10-25 — publié : 60
+
+== NVDA fiche+évaluateur #4 : [Prolongement de la trajectoire Hyperscale publiée] 441.23 Md = F3 * (1 + H1) * (1 + H1) * (1 + H1) * (1 + H1) * (1 + H1) * (1 + H1) * (1 + H1) ; [Dépense des hyperscalers captée par NVIDIA] 499.13 Md = F20 * H2 * H3 * (1 + H4) * (1 + H4)
+      faute: Prolongement de la trajectoire Hyperscale publiée : La croissance H1 est une croissance par trimestre ; la distance du milieu du dernier trimestre publié au milieu de la fenêtre est de 3,5 trimestres,
+      faute: Prolongement de la trajectoire Hyperscale publiée : La croissance H1 est une croissance par trimestre, mais la formule l'applique sept fois au lieu de 3,5 trimestres : le nombre de multiplications doi
+      faute: Prolongement de la trajectoire Hyperscale publiée : La croissance H1 est une croissance par trimestre, mais la formule l'applique 7 fois alors que la distance entre le milieu du trimestre publié et le
+      faute: Prolongement de la trajectoire Hyperscale publiée : La croissance H1 est une croissance par trimestre, mais la formule l'applique 7 fois au lieu de 3,5 fois : le nombre de facteurs doit correspondre à
+      faute: Prolongement de la trajectoire Hyperscale publiée : La croissance séquentielle moyenne H1 est appliquée sept fois (1+H1)^7, alors que la distance du milieu du dernier trimestre publié au milieu de la 
+      H1=0.09 croissance séquentielle moyenne du CA Hyperscale par trimest, F3=241.37 Md ventes de la ligne du 2026-07-27 au 2026-10-25 — publié : 60
+      F20=1,100.00 Md Capex 2027 agrégé des quatre hyperscalers — Microsoft, Alpha, H4=0.1 croissance semestrielle du revenu Hyperscale de NVIDIA du ca, H3=0.75 part de NVIDIA dans les serveurs accélérés achetés par les h, H2=0.5 part du capex hyperscaler consacrée aux serveurs accélérés (
+
+coût 0.0219 $
