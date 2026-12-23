@@ -838,3 +838,25 @@ d'avoir lu, puis cherche chaque morceau seul ; un analyste lit, note, puis chois
   décident ; (3) chemin de calcul depuis le carnet ; (4) recherche des seuls manques qui font bouger le résultat, 3 tours au
   plus ; (5) recoupement (ventes réelles, prévisions de courtiers, second chemin) ; (6) votre validation des jugements.
 - **Prototype avant tout module** : RVMD PDAC 2ᵉ ligne et NVDA Hyperscale de bout en bout, puis une société jamais vue.
+
+### Prototype de l'enquête (validé et mesuré le 2026-12-23) — DeepSeek V4.1-Flash seul (consigne ferme : aucune comparaison de modèles)
+
+`tools/prototype_enquete.{py,sh}` + `tools/prototype_gabarits.py`, hors de tout module, transaction annulée ; `--test` hors ligne.
+Question posée : le chiffre d'affaires d'UNE ligne sur une année à venir.
+- **Répartition retenue, par la mesure** : le modèle relève les faits, choisit ceux qui remplissent un gabarit, traduit un manque en
+  mots du métier, donne des jugements bornés (cinq réponses, médiane par le code). Le code vérifie les citations (un renvoi des
+  refusés), ramène tout à l'année, calcule les croissances des comptes, tient QUATRE gabarits généraux (prolonger les ventes ;
+  clients × prix × durée ; abonnés × prix ; dépense des clients × part), contrôle, concilie les chemins.
+- **Essayé et abandonné** : la formule libre écrite par le modèle (7 trimestres au lieu de 3,5) ; la relecture par le même modèle
+  (elle dégrade : NVDA 441 → 642 Md$).
+- **Dernier tour, trois passages par société, 9 estimations complètes sur 9, ≈ 0,10 $ le passage** (centraux, $ par an) :
+  NVDA Hyperscale 370 / 379 / 308 Md (repère : consensus × poids de la ligne 377) ; SpaceX Starlink 2027, jamais vue avant :
+  21,5 / 24,2 / 26,1 Md (aucun repère extérieur) ; RVMD PDAC 2ᵉ ligne 2027 : 1,2 / 3,5 / 2,2 Md — **ne concorde pas**.
+- **Cause RVMD** : la durée de traitement et la part traitée en 2ᵉ ligne ne sont trouvées qu'au passage 3 (2,2 Md) ; sans elles le modèle
+  se rabat sur la survie médiane. Sur un carnet CUMULÉ de deux passages (prévision d'Evercore, 2,4 Md, retirée) : 2,2 / 2,3 / 2,9 Md.
+  Donc le carnet doit être conservé et enrichi d'un passage à l'autre, pas refait.
+- **NVDA passage 3** : le cumul de neuf mois pris pour rythme récent → le code doit imposer la période la plus récente.
+- **Trou de module constaté** : la liste d'échelles de M8 s'arrête au milliard (« 1.3 trillion » lu 1,3 milliard) — à porter.
+- **Rectificatif** : la part de NVIDIA dans le budget de ses grands clients est 25 à 30 % selon la base, et non « ≈ 24 % »
+  (le premier calcul mélangeait des trimestres avant et après reclassement).
+- Dépense totale du prototype : ≈ 3 $.

@@ -1,0 +1,366 @@
+
+
+################ RVMD ('daraxonrasib', 'pdac 2l') A2 — PASSAGE 1
+
+QUESTION : Chiffre d'affaires de Revolution Medicines, Inc. sur la ligne « daraxonrasib × PDAC · 2L+ » (dans RAS(ON) Inhibitors), pour les douze mois clos le 2027-12-31, en $ par an. Nous sommes le 2026-12-23. La fenêtre va du 2027-01-01 au 2027-12-31 ; son milieu est le 2027-07-01. L'année civile 2027 convient pour cette fenêtre, l'année civile 2026 pour « l'année en cours ». Son milieu est à 6 mois d'aujourd'hui.
+   (comptes : première période de vente, durée réelle inconnue — laissée au carnet : 197.56 M $)
+  [lecture #1] 1458914 car. — 0.00182 $ (cumul 0.0018 $) — 34 s
+  [lecture #2] 1460628 car. — 0.00188 $ (cumul 0.0037 $) — 35 s
+   renvoi : 7 refusés, 6 récupérés
+
+## 1. Carnet après le dossier : 23 faits, 5 refus
+   refus : Patients ayant reçu daraxonrasib via Expanded Access Program aux États-Unis (US, médecins de centres académiques et pratiques communautaires, près de 50 États et Porto Rico, programme EAP) : un montant sur une période sans nombre de jours
+   refus : Position NCCN de RASONQUE en PDAC (US, PDAC localement avancé ou métastatique, ou récidive après traitement systémique; aussi 'Useful in Certain Circumstances' en maladie métastatique non traitée) : échelle « unite » incompatible avec l'unité « part »
+   refus : Avis positif CHMP pour daraxonrasib (UE, monothérapie, adultes avec adénocarcinome pancréatique métastatique ayant reçu au moins un traitement systémique antérieur) : échelle « unite » incompatible avec l'unité « part »
+   refus : Enrollment US complété dans RASolute 303 (essai Phase 3 global, daraxonrasib seul ou avec chimiothérapie, PDAC métastatique non traité en 1L; enrollment global attendu au 1er semestre 2027) : échelle « unite » incompatible avec l'unité « part »
+   refus : Enrollment RASolve 301 en voie de clôture (essai Phase 3 daraxonrasib, NSCLC RAS mutant précédemment traité; readout initial attendu en 2027) : échelle « unite » incompatible avec l'unité « part »
+  [lecture #3] 11374 car. — 0.00054 $ (cumul 0.0043 $) — 9 s
+   (tour 1, essai 1) refus du code : prolonger_les_ventes : case « croissances_observees » vide
+  [lecture #4] 14887 car. — 0.00036 $ (cumul 0.0046 $) — 8 s
+  [lecture #5] 9954 car. — 0.00035 $ (cumul 0.0050 $) — 6 s
+  [lecture #6] 9954 car. — 0.00012 $ (cumul 0.0051 $) — 7 s
+  [lecture #7] 9954 car. — 0.00015 $ (cumul 0.0052 $) — 8 s
+  [lecture #8] 9954 car. — 0.00012 $ (cumul 0.0054 $) — 6 s
+  [lecture #9] 9954 car. — 0.00017 $ (cumul 0.0055 $) — 8 s
+
+## 2. Tour 1 : 23 faits au carnet
+   clients_prix_duree → 639.47 M / 2.13 Md / 4.82 Md $/an
+  [lecture #10] 7886 car. — 0.00025 $ (cumul 0.0058 $) — 5 s
+fontTools is required to fully parse the encoding of a CFF Type1 font in font dictionary {'/BaseFont': '/EEFEGM+MyriadPro-Regular', '/Encoding': IndirectObject(2927, 0, 138344547014304), '/FirstChar': 32, '/FontDescriptor': IndirectObject(2930, 0, 138344547014304), '/LastChar': 121, '/Subtype': '/Type1', '/ToUnicode': IndirectObject(4172, 0, 138344547014304), '/Type': '/Font', '/Widths': [212, 500, 500, 500, 500, 500, 500, 188, 500, 500, 500, 500, 500, 307, 207, 500, 513, 513, 513, 513, 513, 513, 513, 513, 513, 513, 207, 500, 500, 500, 500, 500, 500, 612, 542, 580, 666, 492, 487, 646, 652, 239, 370, 542, 472, 804, 658, 689, 532, 689, 538, 493, 497, 647, 558, 846, 500, 541, 553, 500, 500, 500, 500, 500, 500, 482, 569, 448, 564, 501, 292, 559, 555, 234, 500, 469, 236, 834, 555, 549, 569, 500, 327, 396, 331, 551, 500, 500, 500, 471]}, but is not installed. Consider installing fontTools if you encounter encoding problems.
+fontTools is required to fully parse the encoding of a CFF Type1 font in font dictionary {'/BaseFont': '/EEFEGM+MyriadPro-Regular', '/Encoding': IndirectObject(2927, 0, 138344547014304), '/FirstChar': 32, '/FontDescriptor': IndirectObject(2930, 0, 138344547014304), '/LastChar': 121, '/Subtype': '/Type1', '/ToUnicode': IndirectObject(4172, 0, 138344547014304), '/Type': '/Font', '/Widths': [212, 500, 500, 500, 500, 500, 500, 188, 500, 500, 500, 500, 500, 307, 207, 500, 513, 513, 513, 513, 513, 513, 513, 513, 513, 513, 207, 500, 500, 500, 500, 500, 500, 612, 542, 580, 666, 492, 487, 646, 652, 239, 370, 542, 472, 804, 658, 689, 532, 689, 538, 493, 497, 647, 558, 846, 500, 541, 553, 500, 500, 500, 500, 500, 500, 482, 569, 448, 564, 501, 292, 559, 555, 234, 500, 469, 236, 834, 555, 549, 569, 500, 327, 396, 331, 551, 500, 500, 500, 471]}, but is not installed. Consider installing fontTools if you encounter encoding problems.
+fontTools is required to fully parse the encoding of a CFF Type1 font in font dictionary {'/BaseFont': '/EEFEGM+MyriadPro-Regular', '/Encoding': IndirectObject(2927, 0, 138344547014304), '/FirstChar': 32, '/FontDescriptor': IndirectObject(2930, 0, 138344547014304), '/LastChar': 121, '/Subtype': '/Type1', '/ToUnicode': IndirectObject(4172, 0, 138344547014304), '/Type': '/Font', '/Widths': [212, 500, 500, 500, 500, 500, 500, 188, 500, 500, 500, 500, 500, 307, 207, 500, 513, 513, 513, 513, 513, 513, 513, 513, 513, 513, 207, 500, 500, 500, 500, 500, 500, 612, 542, 580, 666, 492, 487, 646, 652, 239, 370, 542, 472, 804, 658, 689, 532, 689, 538, 493, 497, 647, 558, 846, 500, 541, 553, 500, 500, 500, 500, 500, 500, 482, 569, 448, 564, 501, 292, 559, 555, 234, 500, 469, 236, 834, 555, 549, 569, 500, 327, 396, 331, 551, 500, 500, 500, 471]}, but is not installed. Consider installing fontTools if you encounter encoding problems.
+fontTools is required to fully parse the encoding of a CFF Type1 font in font dictionary {'/BaseFont': '/EEFEGM+MyriadPro-Regular', '/Encoding': IndirectObject(2927, 0, 138344547014304), '/FirstChar': 32, '/FontDescriptor': IndirectObject(2930, 0, 138344547014304), '/LastChar': 121, '/Subtype': '/Type1', '/ToUnicode': IndirectObject(4172, 0, 138344547014304), '/Type': '/Font', '/Widths': [212, 500, 500, 500, 500, 500, 500, 188, 500, 500, 500, 500, 500, 307, 207, 500, 513, 513, 513, 513, 513, 513, 513, 513, 513, 513, 207, 500, 500, 500, 500, 500, 500, 612, 542, 580, 666, 492, 487, 646, 652, 239, 370, 542, 472, 804, 658, 689, 532, 689, 538, 493, 497, 647, 558, 846, 500, 541, 553, 500, 500, 500, 500, 500, 500, 482, 569, 448, 564, 501, 292, 559, 555, 234, 500, 469, 236, 834, 555, 549, 569, 500, 327, 396, 331, 551, 500, 500, 500, 471]}, but is not installed. Consider installing fontTools if you encounter encoding problems.
+   manque : part des clients concernés que la société servira pendant la fenêtre = Part des patients PDAC métastatique en 2L+ aux États-Unis qui reçoivent effectivement daraxonrasib (RASONQUE) pendant la fenêtre, c'est-à-dire le taux de pénétration du p → « daraxonrasib RASONQUE metastatic pancreatic cancer second-line uptake penetration rate patients treated US »
+   manque : part de la population visée par la ligne = Part de la population PDAC (ou RAS mutant PDAC) éligible à la ligne daraxonrasib × PDAC 2L+ que représente le segment adressable — c'est-à-dire la fraction des patients P → « pancreatic ductal adenocarcinoma RAS mutant prevalence second-line eligible patient share daraxonrasib addressable population »
+   manque : croissances trimestrielles séquentielles de la ligne daraxonrasib × PDAC 2L+ (au moins deu = Croissance trimestrielle séquentielle des ventes nettes de RASONQUE (daraxonrasib) sur le segment PDAC 2L+, c'est-à-dire l'évolution des net product revenue d'un trimestr → « RASONQUE daraxonrasib net product revenue quarterly sequential growth pancreatic cancer Q4 2026 Q1 2027 »
+  [lecture #11] 128543 car. — 0.00313 $ (cumul 0.0089 $) — 13 s
+  [lecture #12] 129485 car. — 0.00054 $ (cumul 0.0095 $) — 26 s
+   renvoi : 2 refusés, 2 récupérés
+   refus : Patients uniques ayant reçu RASONQUE commercial aux États-Unis au troisième trimestre 2026 (États-Unis, patients uniques, RASONQUE commercial) : D5 n'est ni de la société ni d'une autre société : un chiffre n'y compte qu
+   refus : Part des patients de l'essai RASolute 302 porteurs de mutations KRAS G12 (population de l'essai RASolute 302 (500 patients randomisés), mutations KRAS G12) : citation refusée par la base de connaissance (D1) — extrait in
+   6 documents lus, 5 écartés, 8 faits nouveaux
+  [lecture #13] 14800 car. — 0.00038 $ (cumul 0.0098 $) — 9 s
+   (tour 2, essai 1) refus du code : prolonger_les_ventes : case « croissances_observees » vide
+  [lecture #14] 18511 car. — 0.00039 $ (cumul 0.0102 $) — 7 s
+  [lecture #15] 13148 car. — 0.00044 $ (cumul 0.0107 $) — 6 s
+  [lecture #16] 13148 car. — 0.00014 $ (cumul 0.0108 $) — 12 s
+  [lecture #17] 13148 car. — 0.00012 $ (cumul 0.0109 $) — 5 s
+  [lecture #18] 13148 car. — 0.00012 $ (cumul 0.0110 $) — 5 s
+  [lecture #19] 13148 car. — 0.00014 $ (cumul 0.0112 $) — 6 s
+
+## 2. Tour 2 : 31 faits au carnet
+   clients_prix_duree → 1.13 Md / 3.37 Md / 6.62 Md $/an
+  [lecture #20] 7964 car. — 0.00011 $ (cumul 0.0113 $) — 5 s
+   manque : croissances trimestrielles d'un trimestre sur l'autre des ventes de la ligne daraxonrasib  = Croissance séquentielle trimestrielle des ventes nettes de RASONQUE (daraxonrasib) chez les patients atteints de PDAC métastatique en 2e ligne et au-delà, c'est-à-dire l' → « RASONQUE daraxonrasib net product revenue sequential quarterly growth metastatic pancreatic cancer second-line Q4 2026 Q1 2027 Revolution Medicines »
+   manque : nombre de clients actifs payant en continu pour la ligne daraxonrasib × PDAC · 2L+ (modèle = Nombre de patients PDAC métastatique 2L+ sous traitement RASONQUE actif et remboursé de façon continue (base de patients persistants sous daraxonrasib, renouvellement men → « RASONQUE daraxonrasib number of patients on treatment persistent refill metastatic pancreatic cancer second-line prescriber base Revolution Medicines »
+   manque : budget des clients pour la ligne daraxonrasib × PDAC · 2L+ sur la fenêtre 2027-01-01 au 20 = Dépense pharmaceutique totale (budget payeur/remboursement) consacrée à RASONQUE chez les patients PDAC métastatique 2L+ sur l'année 2027, soit le coût du traitement dara → « RASONQUE daraxonrasib cost of therapy per patient metastatic pancreatic cancer second-line payer spending budget 2027 WAC annual treatment cost »
+  [lecture #21] 316329 car. — 0.00614 $ (cumul 0.0174 $) — 15 s
+  [lecture #22] 318235 car. — 0.00069 $ (cumul 0.0181 $) — 20 s
+   renvoi : 7 refusés, 0 récupérés
+   refus : Avertissement sur la représentativité du trimestre de lancement (RASONQUE, dynamiques de début de lancement : transition EAP et cohorte de patients en attente finies) (RASONQUE, dynamiques de début de lancement (transiti
+   refus : Durée médiane de traitement par daraxonrasib dans l'essai RASolute 302 (RASONQUE, patients PDAC métastatique précédemment traités, essai RASolute 302) : le chiffre 'six' n'est pas écrit dans la phrase citée
+   refus : Prix de liste (WAC) de RASONQUE pour 30 jours (RASONQUE, prix de gros acquisition (liste, avant remises), 30-day supply) : D6 n'est ni de la société ni d'une autre société : un chiffre n'y compte que par le cabinet ou le
+   refus : Prix de liste annualisé de RASONQUE sur douze remplissages consécutifs (RASONQUE, WAC annualisé sur douze remplissages consécutifs, avant assurance, remises ou assistance) : D6 n'est ni de la société ni d'une autre socié
+   6 documents lus, 4 écartés, 1 faits nouveaux
+  [lecture #23] 15122 car. — 0.00031 $ (cumul 0.0184 $) — 10 s
+   (tour 3, essai 1) refus du code : prolonger_les_ventes : case « croissances_observees » vide
+  [lecture #24] 19004 car. — 0.00040 $ (cumul 0.0188 $) — 25 s
+  [lecture #25] 13717 car. — 0.00046 $ (cumul 0.0193 $) — 6 s
+  [lecture #26] 13717 car. — 0.00015 $ (cumul 0.0194 $) — 6 s
+  [lecture #27] 13717 car. — 0.00014 $ (cumul 0.0196 $) — 6 s
+  [lecture #28] 13717 car. — 0.00014 $ (cumul 0.0197 $) — 6 s
+  [lecture #29] 13717 car. — 0.00012 $ (cumul 0.0198 $) — 5 s
+
+## 2. Tour 3 : 32 faits au carnet
+   clients_prix_duree → 321.63 M / 1.16 Md / 3.01 Md $/an
+
+## 3. Carnet final
+F1 = 2.06 Md $/an — RASONQUE net product revenue — RASONQUE (daraxonrasib), ventes nettes, lancement commercial US du 26 août 2026, inclut transition EAP et stock initial de canal — trois mois clos le 30 septembre 2026 (environ cinq semaines de disponibilité commerciale) ; publié : 197.60 M $ sur 35 jours, ramené à l'année par le code — societe 2026-11-04 « RASONQUE generated net product revenue of $197.6 million for the quarter ended September 30, 2026, reflecting approximately five weeks of commercial availability following FDA approval on August 26. »
+F2 = 792.95 M $/an — Product revenue, net — RASONQUE, total net, US et named patient access international — trois et neuf mois clos le 30 septembre 2026 ; publié : 197.56 M $ sur 91 jours, ramené à l'année par le code — societe 2026-11-04 « Product revenue, net	$197,559	$-	$197,559	$- »
+F3 = 5.218e+04 unités/an — patients uniques ayant reçu RASONQUE commercial — US, depuis approbation FDA jusqu'au 30 septembre 2026 — du 26 août 2026 au 30 septembre 2026 ; publié : 5,000 unités sur 35 jours, ramené à l'année par le code — societe 2026-11-04 « From FDA approval through September 30, 2026, more than 5,000 unique patients received commercial RASONQUE in the U.S. »
+F4 = 4.776e+05 $/unité/an — wholesale acquisition cost de RASONQUE — US, 30-day supply, dose quotidienne recommandée — au 26 août 2026 — societe 2026-08-26 « The wholesale acquisition cost of RASONQUE is $39,800 for a 30-day supply, based on the recommended daily dose. »
+F5 = 1.9e+05 unités/an — nouveaux diagnostics de cancer RAS mutant par an aux États-Unis — US, tous cancers RAS mutants, données Foundation Medicine × American Cancer Society — estimation annuelle — societe 2026-11-04 « there are an estimated more than 190,000 new RAS mutant cancer diagnoses each year in the U.S. »
+F6 = 5.6e+04 unités/an — nouveaux diagnostics de PDAC par an aux États-Unis — US, PDAC, plus de 90% des diagnostics de PDAC — estimation annuelle — societe 2026-11-04 « approximately 56,000 patients with PDAC, representing more than 90% of PDAC diagnoses »
+F7 = 6e+04 unités/an — patients avec NSCLC RAS mutant par an aux États-Unis — US, NSCLC, environ 30% des diagnostics de NSCLC — estimation annuelle — societe 2026-11-04 « approximately 60,000 patients with NSCLC, representing approximately 30% of NSCLC diagnoses »
+F8 = 7.5e+04 unités/an — patients avec CRC RAS mutant par an aux États-Unis — US, CRC, environ 50% des diagnostics de CRC — estimation annuelle — societe 2026-11-04 « approximately 75,000 patients with colorectal cancer (CRC), representing approximately 50% of CRC diagnoses »
+F9 = 1.1 an — médiane de survie globale daraxonrasib vs chimiothérapie, RASolute 302 — PDAC métastatique précédemment traité, population ITT, daraxonrasib 13.2 mois vs chimiothérapie 6.7 mois, hazard ratio 0.40 — analyse intermédiaire, résultats finaux PFS et OS — societe 2026-04-13 « daraxonrasib demonstrated a median OS of 13.2 months versus 6.7 months for chemotherapy, with a hazard ratio of 0.40 (p < 0.0001) »
+F10 = 0.9 (soit +90.0 %) sans unité — couverture des réclamations RASONQUE par les plans de santé — US, plans représentant plus de 90% des vies couvertes PDAC aux États-Unis, politiques formelles encore en développement — depuis lancement jusqu'au 4 novembre 2026 — societe 2026-11-04 « RASONQUE claims have been reimbursed across health plans collectively representing greater than 90% of U.S. PDAC covered lives while formal coverage policies continue to develop. »
+F11 = 2.15 Md $/an (de 2.10 Md à 2.20 Md) — guidance GAAP operating expenses 2026 — société, inclut stock-based compensation non-cash de 270 à 290 millions — année 2026 ; publié : 2.15 Md $ sur 365 jours, ramené à l'année par le code — cabinet_cite Revolution Medicines 2026-11-04 « Revolution Medicines is reiterating full-year 2026 GAAP operating expense guidance of $2.1 billion to $2.2 billion, including expected non-cash stock-based compensation expense of $270 million to $290 million. »
+F12 = 1.67 Md $/an — R&D expenses — société, total — trois mois clos le 30 septembre 2026 ; publié : 417.09 M $ sur 91 jours, ramené à l'année par le code — societe 2026-11-04 « Research and development	417,087	262,506	1,155,976	692,389 »
+F13 = 615.28 M $/an — SG&A expenses — société, total — trois mois clos le 30 septembre 2026 ; publié : 153.29 M $ sur 91 jours, ramené à l'année par le code — societe 2026-11-04 « Selling, general and administrative	153,294	52,763	364,759	128,354 »
+F14 = 3.70 Md $ — trésorerie, équivalents et titres négociables — société, exclut les 250 millions reçus en octobre 2026 (tranche A de dette) — au 30 septembre 2026 — societe 2026-11-04 « Cash, cash equivalents and marketable securities were $3.7 billion as of September 30, 2026. »
+F15 = 250.00 M $ — tranche A de dette tirée sous le Term Loan Facility — Royalty Pharma Development Funding, LLC, taux 3-month Term SOFR plancher 3.50% + 5.75%, échéance 8 octobre 2032 — 8 octobre 2026 — societe 2026-10-13 « the Lender advanced the Tranche A Loan in an aggregate principal amount of $250.0 million »
+F16 = 1.00 Md $ — capital additionnel disponible sous les arrangements Royalty Pharma — tranches optionnelles restantes, sous réserve de milestones — au 4 novembre 2026 — societe 2026-11-04 « Up to an additional $1 billion in committed capital remains available under the funding arrangement, subject to achievement of specified milestones. »
+F17 = 0.0455 (soit +4.5 %) sans unité — taux de royalties total si tranches 1 et 2 seules — RMC-6236 Products et RMC-9805 Products, paliers de ventes annuelles nettes mondiales — après tranche 2 de mai 2026 — societe 2026-11-04 « Royalty Pharma is entitled to receive total Royalty Payments equal to 4.55% of annual net sales up to $2.0 billion, 2.50% of annual net sales between $2.0 billion and $4.0 billion, 1.00% of annual net sales between $4.0 billion and $8.0 billion, and no Royalty »
+F18 = 264.32 M $/an — Chiffre d'affaires net produit RASONQUE (daraxonrasib) sur neuf mois — RASONQUE, ventes nettes, PDAC métastatique US et accès nommé patient international — neuf mois clos le 30 septembre 2026 ; publié : 197.56 M $ sur 273 jours, ramené à l'année par le code — societe 2026-11-04 « Product revenue, net	$197,559	$-	$197,559	$- »
+F19 = 0.4 (soit +40.0 %) sans unité — Hazard ratio OS daraxonrasib vs chimiothérapie, RASolute 302 — PDAC métastatique précédemment traité, population ITT — analyse intermédiaire — societe 2026-04-13 « In the overall (intent-to-treat) study population, daraxonrasib demonstrated a median OS of 13.2 months versus 6.7 months for chemotherapy, with a hazard ratio of 0.40 (p < 0.0001). »
+F20 = 1.20 M $/an — Coût des ventes au troisième trimestre 2026 — inclut stock fabriqué avant approbation FDA dont les coûts avaient été passés en R&D, base de coût zéro, non représentatif du coût normalisé — trois mois clos le 30 septembre 2026 ; publié : 3e+05 $ sur 91 jours, ramené à l'année par le code — societe 2026-11-04 « Cost of sales was $0.3 million for the quarter ended September 30, 2026. »
+F21 = 1.64 Md $/an — Perte nette au troisième trimestre 2026 — société entière, incluant charge non-cash de 40,7 M$ liée à la variation de juste valeur des warrants EQRx — trois mois clos le 30 septembre 2026 ; publié : 407.50 M $ sur 91 jours, ramené à l'année par le code — societe 2026-11-04 « Net loss was $407.5 million for the quarter ended September 30, 2026, compared to net loss of $305.2 million for the quarter ended September 30, 2025. »
+F22 = 0.71 (soit +71.0 %) sans unité — Deux clients représentant 71% et 28% du chiffre d'affaires net produit — RASONQUE, ventes nettes produit, deux clients individuels (pharmacies spécialisées) — trois et neuf mois clos le 30 septembre 2026 — societe 2026-11-04 « For each of the three and nine months ended September 30, 2026, two individual customers accounted for 71% and 28% of total net product revenue. »
+F23 = 142 $/unité — Prix public de l'offre d'actions d'avril 2026 — 12 147 887 actions ordinaires, offre publique, prix par action — avril 2026 — societe 2026-11-04 « In April 2026, the Company completed a public offering of 12,147,887 shares of its common stock at a public offering price of $142.00 per share »
+F24 = 1.15 Md $/an [PRÉVISION DE VENTES DE LA SOCIÉTÉ : n'entre dans aucune case] — Prévision de ventes de RASONQUE pour le quatrième trimestre 2026 — RASONQUE, total produit (non ventilé par ligne) — T4 2026 ; publié : 287.00 M $ sur 91 jours, ramené à l'année par le code — cabinet_cite Truist 2026-11-20 « Truist expects Rasonque to bring in $287 million in the fourth quarter, going on to $1.27 billion for full year 2027 »
+F25 = 1.27 Md $/an [PRÉVISION DE VENTES DE LA SOCIÉTÉ : n'entre dans aucune case] — Prévision de ventes de RASONQUE pour l'année 2027 — RASONQUE, total produit (non ventilé par ligne) — année 2027 ; publié : 1.27 Md $ sur 365 jours, ramené à l'année par le code — cabinet_cite Truist 2026-11-20 « Truist expects Rasonque to bring in $287 million in the fourth quarter, going on to $1.27 billion for full year 2027 »
+F26 = 14.51 Md $/an [PRÉVISION DE VENTES DE LA SOCIÉTÉ : n'entre dans aucune case] — Prévision de ventes de RASONQUE au pic — RASONQUE, total produit (non ventilé par ligne) — au pic (non daté) ; publié : 14.50 Md $ sur 365 jours, ramené à l'année par le code — cabinet_cite Truist Securities 2026-11-20 « The new data could help boost Revolution Medicines beyond the currently estimated $14.5 billion in peak sales for the recently approved RAS(ON) inhibitor, Truist Securities predicts. »
+F27 = 2.30 Md $/an [PRÉVISION DE VENTES DE LA SOCIÉTÉ : n'entre dans aucune case] — Prévision de ventes de RASONQUE en 2028 — RASONQUE, total produit, incluant expansion en première ligne — année 2028 ; publié : 2.30 Md $ sur 365 jours, ramené à l'année par le code — cabinet_cite Truist Securities 2026-11-20 « A future expansion of Rasonque into first-line pancreatic ductal adenocarcinoma could set Revolution Medicines up to hit $2.3 billion in sales by 2028, according to Truist Securities. »
+F28 = 5.504e+04 unités/an — Patients diagnostiqués PDAC aux États-Unis par an — PDAC, États-Unis, population diagnostiquée (ne reflète pas les patients éligibles ou devant recevoir RASONQUE) — chaque année ; publié : 5.5e+04 unités sur 365 jours, ramené à l'année par le code — tiers_publie  « Approximately
+55,000 people are diagnosed with PDAC in the U.S. each
+year. This does not reflect the number of patients eligible
+for or expected to receive RASONQUE. »
+F29 = 0.918 (soit +91.8 %) sans unité — Part des patients de l'essai RASolute 302 porteurs de mutations RAS G12 — population de l'essai RASolute 302, mutations RAS G12 (n = 459) — essai RASolute 302 — tiers_publie 2026-08-19 « Among the patients with RAS G12 mutations (91.8%), the median OS was 13.2 months for the daraxonrasib group and 6.6 months for those receiving chemotherapy. »
+F30 = 1.14 Md $/an [PRÉVISION DE VENTES DE LA SOCIÉTÉ : n'entre dans aucune case] — Prévision de ventes de RASONQUE pour le quatrième trimestre 2026 — RASONQUE, prévision d'analyste (Truist) — fourth quarter ; publié : 287.00 M $ sur 92 jours, ramené à l'année par le code — cabinet_cite Truist 2026-11-20 « Truist expects Rasonque to bring in $287 million in the fourth quarter, going on to $1.27 billion for full year 2027-after the therapy booked $198 million in sales for its first quarter on the market. »
+F31 = 1.99e+04 $/unité — Prix WAC à l'introduction de RASONQUE, flacon de 30 comprimés (100 mg et 150 mg) — RASONQUE 100 mg et 150 mg, flacon de 30 comprimés, WAC à l'introduction — 8/27/2026 — tiers_publie  « 8/27/2026 $ 19,900.00 »
+F32 = 7.929e+05 $/an — Chiffre d'affaires net produit de RASONQUE — RASONQUE, trimestre partiel de lancement, ligne des états financiers condensés — trois mois clos le 30 septembre 2026 ; publié : 1.976e+05 $ sur 91 jours, ramené à l'année par le code — societe 2026-11-04 « Product revenue, net	$197,559	$-	$197,559	$- »
+
+## 4. Estimation
+
+  ▶ clients_prix_duree : 321.63 M / 1.16 Md / 3.01 Md $/an — TIENT
+      part_servie : 0.05 / 0.15 / 0.35 [76 % de l'incertitude] JUGEMENT [0.15, 0.15, 0.35, 0.35, 0.15] — Lancement US le 26/08/2026 ; 5 000 patients uniques en ~5 semaines (F3) soit ~52 000/an en rythme, mais c'est un pic de lancement (EAP, canal, early adopters) ; en 2027 la ligne 2L+ PDAC ne représente qu'une fraction des patients RASONQUE (NSCLC, CRC, 1L à ven
+      part_concernee : 0.25 / 0.4 / 0.55 [12 % de l'incertitude] JUGEMENT [0.45, 0.45, 0.4, 0.4, 0.3] — La population de 56 000/an (F6) est l'incidence PDAC ; la ligne 2L+ ne concerne que les patients précédemment traités, soit une fraction (typiquement ~50-60% des patients métastatiques accèdent à une 2L), et ~92% sont RAS G12 (F29) ; la part concernée par la l
+      duree : 0.6 / 0.9 / 1.2 [10 % de l'incertitude] JUGEMENT [0.9, 0.9, 0.9, 0.7, 1.0] — F9 : survie globale médiane de 13,2 mois (1,1 an) sous daraxonrasib en 2L+ PDAC métastatique ; la durée de paiement est proche de la durée de traitement, légèrement inférieure à la médiane OS (arrêts précoces, progression), d'où un central autour de 0,9 an.
+      remise : 0.1 / 0.2 / 0.35 [2 % de l'incertitude] JUGEMENT [0.2, 0.15, 0.2, 0.15, 0.2] — WAC de 39 800 $/30 jours (F4) ; les ventes nettes (F1/F2) incluent des remises et rebates payeurs ; la couverture est >90% des vies (F10) mais les politiques formelles sont en développement, suggérant des remises modérées ; pas de donnée de remise explicite, f
+      population : 5.6e+04 / 5.6e+04 / 5.6e+04 [0 % de l'incertitude] faits F6 (plus_large)
+      prix : 4.776e+05 / 4.776e+05 / 4.776e+05 [0 % de l'incertitude] faits F4 (identique)
+      face aux repères : aucun repère ; signaux : aucun
+
+  ⇒ RETENU (1 chemin(s)) : 321.63 M / 1.16 Md / 3.01 Md $/an
+
+
+################ RVMD ('daraxonrasib', 'pdac 2l') A2 — PASSAGE 2
+
+QUESTION : Chiffre d'affaires de Revolution Medicines, Inc. sur la ligne « daraxonrasib × PDAC · 2L+ » (dans RAS(ON) Inhibitors), pour les douze mois clos le 2027-12-31, en $ par an. Nous sommes le 2026-12-23. La fenêtre va du 2027-01-01 au 2027-12-31 ; son milieu est le 2027-07-01. L'année civile 2027 convient pour cette fenêtre, l'année civile 2026 pour « l'année en cours ». Son milieu est à 6 mois d'aujourd'hui.
+   (comptes : première période de vente, durée réelle inconnue — laissée au carnet : 197.56 M $)
+  [lecture #30] 1458914 car. — 0.00186 $ (cumul 0.0217 $) — 32 s
+  [lecture #31] 1461112 car. — 0.00183 $ (cumul 0.0235 $) — 29 s
+   renvoi : 10 refusés, 9 récupérés
+
+## 1. Carnet après le dossier : 23 faits, 5 refus
+   refus : Patients servis via Expanded Access Program (EAP) daraxonrasib (RASONQUE, États-Unis, PDAC précédemment traité, programme EAP FDA-cleared) : un montant sur une période sans nombre de jours
+   refus : Position de RASONQUE dans les NCCN Guidelines — PDAC 2L+ (États-Unis, cancer du pancréas localement avancé ou métastatique, ou récidive après traitement systémique, option préférée de traitement ultérieur) : échelle « unite » incompatible avec l'unité « part »
+   refus : Durée de vente de l'inventaire RASONQUE à base de coût zéro (RASONQUE, inventaire fabriqué avant approbation, coût des ventes non représentatif) : la phrase ne dit pas « mois »
+   refus : Enrollment mondial attendu complété dans RASolute 303 (1L PDAC) (RASolute 303, daraxonrasib en monothérapie et en combinaison avec chimiothérapie, PDAC métastatique 1L) : la phrase ne dit pas « mois »
+   refus : Readout initial attendu de RASolve 301 (NSCLC précédemment traité) (RASolve 301, daraxonrasib, NSCLC RAS mutant précédemment traité) : une année n'est pas une durée
+  [lecture #32] 12511 car. — 0.00046 $ (cumul 0.0240 $) — 6 s
+   (tour 1, essai 1) refus du code : prolonger_les_ventes : case « croissances_observees » vide
+  [lecture #33] 15423 car. — 0.00031 $ (cumul 0.0243 $) — 6 s
+  [lecture #34] 11817 car. — 0.00042 $ (cumul 0.0247 $) — 6 s
+  [lecture #35] 11817 car. — 0.00012 $ (cumul 0.0249 $) — 5 s
+  [lecture #36] 11817 car. — 0.00011 $ (cumul 0.0250 $) — 5 s
+  [lecture #37] 11817 car. — 0.00013 $ (cumul 0.0251 $) — 5 s
+  [lecture #38] 11817 car. — 0.00013 $ (cumul 0.0252 $) — 5 s
+
+## 2. Tour 1 : 23 faits au carnet
+   clients_prix_duree → 2.86 Md / 6.00 Md / 9.75 Md $/an
+  [lecture #39] 9502 car. — 0.00030 $ (cumul 0.0255 $) — 4 s
+   manque : part des clients concernés que la société servira pendant la fenêtre = Part des patients PDAC métastatique 2L+ éligibles à RASONQUE aux États-Unis qui seront effectivement traités par daraxonrasib pendant l'année 2027 (taux de pénétration du → « daraxonrasib RASONQUE US patient penetration rate metastatic pancreatic cancer second-line 2027 forecast »
+   manque : part de la population visée par la ligne — indice d'un périmètre voisin : F7 (plus_large : = Part des patients atteints de PDAC métastatique déjà traités par au moins une ligne systémique (2L+) parmi l'ensemble des diagnostics de PDAC, aux États-Unis — pour passe → « metastatic pancreatic ductal adenocarcinoma second-line treatment rate proportion of patients receiving second-line therapy United States »
+   manque : croissances trimestrielles de la ligne daraxonrasib × PDAC 2L+ (RASONQUE) — un seul trimes = Croissance trimestrielle séquentielle des ventes nettes de RASONQUE (daraxonrasib) sur l'indication PDAC 2L+ aux États-Unis, d'un trimestre à l'autre (QoQ), une fois la c → « RASONQUE daraxonrasib net product revenue quarterly sequential growth QoQ US pancreatic cancer 2027 »
+  [lecture #40] 72614 car. — 0.00188 $ (cumul 0.0274 $) — 13 s
+  [lecture #41] 73594 car. — 0.00052 $ (cumul 0.0279 $) — 12 s
+   renvoi : 3 refusés, 0 récupérés
+   refus : Taux de réponse objective en première ligne PDAC (61 patients, première ligne de PDAC métastatique, RASONQUE en combinaison avec deux types de chimiothérapie, essai Phase 1/2 RMC-GI-102) : D3 n'est ni de la société ni d'
+   refus : Taux de réponse objective de RASONQUE en monothérapie chez patients KRAS G12D PDAC (patients KRAS G12D PDAC, RASONQUE seul) : D3 n'est ni de la société ni d'une autre société : un chiffre n'y compte que par le cabinet ou
+   refus : Taux de réponse objective de RASONQUE toutes mutations KRAS (toutes mutations KRAS, essai Phase 3 RASolute 302 ayant soutenu l'approbation) : D3 n'est ni de la société ni d'une autre société : un chiffre n'y compte que p
+   4 documents lus, 2 écartés, 5 faits nouveaux
+  [lecture #42] 14987 car. — 0.00032 $ (cumul 0.0282 $) — 7 s
+   (tour 2, essai 1) refus du code : prolonger_les_ventes : case « croissances_observees » vide
+  [lecture #43] 18370 car. — 0.00036 $ (cumul 0.0286 $) — 7 s
+  [lecture #44] 14335 car. — 0.00048 $ (cumul 0.0291 $) — 6 s
+  [lecture #45] 14335 car. — 0.00013 $ (cumul 0.0292 $) — 5 s
+  [lecture #46] 14335 car. — 0.00013 $ (cumul 0.0293 $) — 5 s
+  [lecture #47] 14335 car. — 0.00015 $ (cumul 0.0295 $) — 7 s
+  [lecture #48] 14335 car. — 0.00014 $ (cumul 0.0296 $) — 6 s
+
+## 2. Tour 2 : 28 faits au carnet
+   clients_prix_duree → 1.74 Md / 4.24 Md / 7.29 Md $/an
+  [lecture #49] 9460 car. — 0.00010 $ (cumul 0.0297 $) — 4 s
+   manque : durée de paiement d'un client, en ANNÉES = Délai moyen de règlement des créances clients de Revolution Medicines sur les ventes de RASONQUE aux centres de cancérologie et distributeurs spécialisés américains, expr → « Revolution Medicines days sales outstanding RASONQUE accounts receivable 2027 10-K »
+   manque : part de la population visée par la ligne — indice d'un périmètre voisin : F7 (plus_large : = Part des patients atteints de PDAC métastatique déjà traités par au moins une ligne systémique (2L+) parmi l'ensemble des diagnostics de PDAC, pour situer le périmètre ad → « metastatic pancreatic ductal adenocarcinoma second-line eligible proportion of patients previously treated systemic therapy US epidemiology »
+   manque : au moins deux trimestres consécutifs de ventes nettes de la ligne daraxonrasib × PDAC 2L+  = Ventes nettes trimestrielles de RASONQUE (daraxonrasib) aux États-Unis sur les trimestres suivant le lancement (T4 2026, T1 2027, T2 2027), permettant de calculer les cro → « Revolution Medicines RASONQUE daraxonrasib quarterly net product revenue Q4 2026 Q1 2027 Q2 2027 »
+  [lecture #50] 792579 car. — 0.01384 $ (cumul 0.0436 $) — 17 s
+  [lecture #51] 793418 car. — 0.00088 $ (cumul 0.0445 $) — 15 s
+   renvoi : 3 refusés, 0 récupérés
+   refus : Délai de règlement des créances (DSO) sur les ventes RASONQUE (RASONQUE, environ cinq semaines commerciales ; ratio jugé non meaningful par l'auteur, non publié) : le chiffre 'not meaningful' n'est pas écrit dans la phra
+   refus : Patients atteints de mPAC ayant initié une première ligne systémique (Cohorte américaine mPAC (Flatiron), patients ayant initié un traitement systémique 1L dans les 180 jours du diagnostic métastatique, sur 9 439 patient
+   refus : Patients traités en 2L et 3L de traitement (Cohorte américaine mPAC (Flatiron), patients traités en 2L (n = 2 460) et 3L (n = 814)) : un montant sur une période sans nombre de jours
+   6 documents lus, 4 écartés, 3 faits nouveaux
+  [lecture #52] 16242 car. — 0.00028 $ (cumul 0.0447 $) — 8 s
+   (tour 3, essai 1) refus du code : prolonger_les_ventes : case « croissances_observees » vide
+  [lecture #53] 19317 car. — 0.00033 $ (cumul 0.0451 $) — 7 s
+  [lecture #54] 15592 car. — 0.00045 $ (cumul 0.0455 $) — 5 s
+  [lecture #55] 15592 car. — 0.00014 $ (cumul 0.0457 $) — 14 s
+  [lecture #56] 15592 car. — 0.00015 $ (cumul 0.0458 $) — 8 s
+  [lecture #57] 15592 car. — 0.00017 $ (cumul 0.0460 $) — 7 s
+  [lecture #58] 15592 car. — 0.00016 $ (cumul 0.0461 $) — 7 s
+
+## 2. Tour 3 : 31 faits au carnet
+   clients_prix_duree → 1.44 Md / 3.47 Md / 6.17 Md $/an
+
+## 3. Carnet final
+F1 = 793.11 M $/an — Produit net RASONQUE (daraxonrasib) — ventes nettes — RASONQUE, États-Unis, indication approuvée PDAC métastatique 2L+, environ cinq semaines de disponibilité commerciale, incluant stock initial de canal — trimestre clos le 30 septembre 2026 ; publié : 197.60 M $ sur 91 jours, ramené à l'année par le code — societe 2026-11-04 « RASONQUE generated net product revenue of $197.6 million for the quarter ended September 30, 2026, reflecting approximately five weeks of commercial availability following FDA approval on August 26. »
+F2 = 5.073e+04 unités/an — Patients uniques ayant reçu RASONQUE commercial aux États-Unis — États-Unis, depuis approbation FDA jusqu'au 30 septembre 2026, patients uniques — du 26 août 2026 au 30 septembre 2026 ; publié : 5,000 unités sur 36 jours, ramené à l'année par le code — societe 2026-11-04 « From FDA approval through September 30, 2026, more than 5,000 unique patients received commercial RASONQUE in the U.S. »
+F3 = 4.776e+05 $/unité/an — Prix de gros (WAC) de RASONQUE — RASONQUE comprimés oraux une fois par jour, approvisionnement 30 jours, dose quotidienne recommandée, États-Unis, prix affiché brut — à l'approbation, 26 août 2026 — societe 2026-08-26 « The wholesale acquisition cost of RASONQUE is $39,800 for a 30-day supply, based on the recommended daily dose. »
+F4 = 8,027 unités/an — Patients ayant reçu daraxonrasib via l'Expanded Access Program américain — États-Unis, EAP FDA-cleared, académiques et communautaires, près de 50 États et Porto Rico, nombre de patients pour lesquels le produit a été distribué aux médecins — depuis ouverture de l'EAP en mai 2026 jusqu'au 5 août 2026 ; publié : 2,000 unités sur 91 jours, ramené à l'année par le code — societe 2026-08-05 « Since opening the EAP, daraxonrasib has been distributed to physicians on behalf of more than 2,000 patients through participating academic cancer centers and community oncology practices across nearly all 50 U.S. states and Puerto Rico. »
+F5 = 1.9e+05 unités/an — Nouveaux diagnostics de cancer mutants RAS par an aux États-Unis — États-Unis, tous cancers mutants RAS, base Foundation Medicine × incidence American Cancer Society — estimation annuelle (publiée 2026) — societe 2026-11-04 « there are an estimated more than 190,000 new RAS mutant cancer diagnoses each year in the U.S. »
+F6 = 5.6e+04 unités/an — Nouveaux diagnostics de PDAC par an aux États-Unis — États-Unis, PDAC, plus de 90% des diagnostics PDAC porteurs d'une mutation RAS — estimation annuelle (publiée 2026) — societe 2026-11-04 « approximately 56,000 patients with PDAC, representing more than 90% of PDAC diagnoses »
+F7 = 0.9 (soit +90.0 %) sans unité — Part des diagnostics PDAC porteurs d'une mutation RAS — États-Unis, PDAC, base : diagnostics PDAC — estimation annuelle (publiée 2026) — societe 2026-11-04 « approximately 56,000 patients with PDAC, representing more than 90% of PDAC diagnoses »
+F8 = 1.1 an — Survie globale médiane daraxonrasib vs chimiothérapie — RASolute 302 — PDAC métastatique précédemment traité (2L), population ITT, daraxonrasib vs chimiothérapie cytotoxique — analyse intermédiaire, résultats finaux PFS et OS (topline 13 avril 2026) — societe 2026-04-13 « daraxonrasib demonstrated a median OS of 13.2 months versus 6.7 months for chemotherapy, with a hazard ratio of 0.40 (p < 0.0001) »
+F9 = 0.5583 an — Survie globale médiane chimiothérapie — RASolute 302 — PDAC métastatique précédemment traité (2L), population ITT, bras chimiothérapie cytotoxique — analyse intermédiaire, résultats finaux (topline 13 avril 2026) — societe 2026-04-13 « daraxonrasib demonstrated a median OS of 13.2 months versus 6.7 months for chemotherapy, with a hazard ratio of 0.40 (p < 0.0001) »
+F10 = 7.22 M $/an — Coût des ventes qui aurait été comptabilisé si l'inventaire pré-approbation avait été capitalisé — RASONQUE, inventaire à base de coût zéro vendu au T3 2026, ajustement pro forma — trois et neuf mois clos le 30 septembre 2026 ; publié : 1.80 M $ sur 91 jours, ramené à l'année par le code — societe 2026-11-04 « Had the costs associated with this inventory been capitalized and recognized as cost of sales when the inventory was sold, cost of sales for the three and nine months ended September 30, 2026 would have been $1.8 million higher. »
+F11 = 2.15 Md $/an (de 2.10 Md à 2.20 Md) — Prévision de dépenses opérationnelles GAAP 2026 — Société entière, GAAP, incluant charge non-cash de stock-based compensation de 270 à 290 M$ — année 2026 (guidance réitérée le 4 novembre 2026) ; publié : 2.15 Md $ sur 365 jours, ramené à l'année par le code — cabinet_cite Revolution Medicines 2026-11-04 « Revolution Medicines is reiterating full-year 2026 GAAP operating expense guidance of $2.1 billion to $2.2 billion, including expected non-cash stock-based compensation expense of $270 million to $290 million. »
+F12 = 3.70 Md $ — Trésorerie, équivalents et titres négociables — Société entière, hors 250 M$ reçus en octobre 2026 (première tranche de dette Royalty Pharma) — au 30 septembre 2026 — societe 2026-11-04 « Cash, cash equivalents and marketable securities were $3.7 billion as of September 30, 2026. This balance excludes the $250 million in proceeds received in October associated with the first mandatory debt tranche »
+F13 = 4.40 Md $ — Déficit cumulé — Société entière — au 30 septembre 2026 — societe 2026-11-04 « As of September 30, 2026, the Company had an accumulated deficit of $4.4 billion. »
+F14 = 0.0455 (soit +4.5 %) sans unité — Royalties à verser à Royalty Pharma sur les ventes nettes annuelles de RMC-6236 Products — Mondial, ventes nettes annuelles, après deux premières tranches (250 M$ + 250 M$) ; taux par palier : 4,55% jusqu'à 2,0 Md$, 2,50% entre 2,0 et 4,0 Md$, 1,00% entre 4,0 et 8,0 Md$, 0 au-delà de 8,0 Md$ — en vigueur après mai 2026 (tranche 3 non tirée en octobre 2026) — societe 2026-11-04 « Royalty Pharma is entitled to receive total Royalty Payments equal to 4.55% of annual net sales up to $2.0 billion, 2.50% of annual net sales between $2.0 billion and $4.0 billion, 1.00% of annual net sales between $4.0 billion and $8.0 billion, and no Royalty »
+F15 = 2.06 Md $/an — Produit net RASONQUE (daraxonrasib) — ventes nettes — RASONQUE, États-Unis, indication approuvée PDAC métastatique 2L+ (au moins une ligne systémique préalable ou non candidats à une polythérapie), incluant transition EAP et stock initial de canal ; net — trois mois clos le 30 septembre 2026 (environ cinq semaines de disponibilité commerciale après approbation FDA du 26 août 2026) ; publié : 197.60 M $ sur 35 jours, ramené à l'année par le code — societe 2026-11-04 « RASONQUE generated net product revenue of $197.6 million for the quarter ended September 30, 2026, reflecting approximately five weeks of commercial availability following FDA approval on August 26. »
+F16 = 5.218e+04 unités/an — Patients uniques ayant reçu RASONQUE commercial aux États-Unis — RASONQUE, États-Unis, depuis approbation FDA jusqu'au 30 septembre 2026 — du 26 août 2026 au 30 septembre 2026 ; publié : 5,000 unités sur 35 jours, ramené à l'année par le code — societe 2026-11-04 « From FDA approval through September 30, 2026, more than 5,000 unique patients received commercial RASONQUE in the U.S. »
+F17 = 1.31 M $/an — Coût des ventes — RASONQUE, inventaire fabriqué avant approbation FDA et déjà passé en R&D (base de coût zéro), plus amortissement d'actifs incorporels RAS — trois mois et neuf mois clos le 30 septembre 2026 ; publié : 3.27e+05 $ sur 91 jours, ramené à l'année par le code — societe 2026-11-04 « Cost of sales	327	-	327	- »
+F18 = 6.04 Md $/an — Perte nette — Société entière — trois mois et neuf mois clos le 30 septembre 2026 ; publié : 1.51 Md $ sur 91 jours, ramené à l'année par le code — societe 2026-11-04 « Net loss	$(407,457)	$(305,206)	$(1,505,644)	$(766,409) »
+F19 = 1.67 Md $/an — Dépenses de R&D — Société entière, incluant coûts de fabrication pré-lancement passés en R&D — trois mois et neuf mois clos le 30 septembre 2026 ; publié : 417.09 M $ sur 91 jours, ramené à l'année par le code — societe 2026-11-04 « Research and development	417,087	262,506	1,155,976	692,389 »
+F20 = 487.00 M $/an — Dépenses de R&D — programme daraxonrasib (tiers) — RASONQUE (daraxonrasib), dépenses de R&D tierces uniquement — trois mois clos le 30 septembre 2026 ; publié : 121.33 M $ sur 91 jours, ramené à l'année par le code — societe 2026-11-04 « RASONQUE (daraxonrasib)	$121,334	$91,493	$29,841	$347,524	$235,875	$111,649 »
+F21 = 464.96 M $/an — Dépenses de R&D — programme daraxonrasib (tiers) — RASONQUE (daraxonrasib), dépenses de R&D tierces uniquement — neuf mois clos le 30 septembre 2026 ; publié : 347.52 M $ sur 273 jours, ramené à l'année par le code — societe 2026-11-04 « RASONQUE (daraxonrasib)	$121,334	$91,493	$29,841	$347,524	$235,875	$111,649 »
+F22 = 331.21 M $/an — Dépenses de R&D — programme daraxonrasib (tiers) — Daraxonrasib (RMC-6236), dépenses de R&D tierces uniquement — année 2025 ; publié : 330.98 M $ sur 365 jours, ramené à l'année par le code — societe 2026-02-25 « Daraxonrasib (RMC-6236)	$330,982	$168,911	$162,071 »
+F23 = 572.31 M $ — Passif lié à la vente de royalties futures — Société entière, deux tranches Royalty Pharma (250 M$ + 250 M$), coût amorti — au 30 septembre 2026 — societe 2026-11-04 « Liability related to the sale of future royalties	572,311	268,446 »
+F24 = 1.15 Md $/an [PRÉVISION DE VENTES DE LA SOCIÉTÉ : n'entre dans aucune case] — Prévision de ventes de RASONQUE au quatrième trimestre 2026 — RASONQUE, total (non ventilé par indication) — quatrième trimestre 2026 ; publié : 287.00 M $ sur 91 jours, ramené à l'année par le code — cabinet_cite Truist 2026-11-20 « Truist expects Rasonque to bring in $287 million in the fourth quarter, going on to $1.27 billion for full year 2027-after the therapy booked $198 million in sales for its first quarter on the market. »
+F25 = 1.27 Md $/an [PRÉVISION DE VENTES DE LA SOCIÉTÉ : n'entre dans aucune case] — Prévision de ventes de RASONQUE pour l'année 2027 — RASONQUE, total (non ventilé par indication) — année 2027 ; publié : 1.27 Md $ sur 365 jours, ramené à l'année par le code — cabinet_cite Truist 2026-11-20 « Truist expects Rasonque to bring in $287 million in the fourth quarter, going on to $1.27 billion for full year 2027-after the therapy booked $198 million in sales for its first quarter on the market. »
+F26 = 2.30 Md $/an [PRÉVISION DE VENTES DE LA SOCIÉTÉ : n'entre dans aucune case] — Prévision de ventes de RASONQUE en 2028 — RASONQUE, total, incluant expansion potentielle en première ligne PDAC — année 2028 ; publié : 2.30 Md $ sur 365 jours, ramené à l'année par le code — cabinet_cite Truist Securities 2026-11-20 « A future expansion of Rasonque into first-line pancreatic ductal adenocarcinoma could set Revolution Medicines up to hit $2.3 billion in sales by 2028, according to Truist Securities. »
+F27 = 14.51 Md $/an [PRÉVISION DE VENTES DE LA SOCIÉTÉ : n'entre dans aucune case] — Prévision de ventes de RASONQUE au pic — RASONQUE, total, toutes indications — au pic (non daté) ; publié : 14.50 Md $ sur 365 jours, ramené à l'année par le code — cabinet_cite Truist 2026-11-20 « The new data could help boost Revolution Medicines beyond the currently estimated $14.5 billion in peak sales for the recently approved RAS(ON) inhibitor, Truist Securities predicts. »
+F28 = 0.8 (soit +80.0 %) sans unité — Probabilité de lancement retenue en scénario central — daraxonrasib, Phase 3 en deuxième ligne du cancer du pancréas, scénario central de l'analyse de royalties — au 1er novembre 2025 — cabinet_cite lend-rx.com  « Given that daraxonrasib is currently in Phase 3 for second-line pancreatic cancer and is expected
+to initiate a first-line pancreatic cancer trial within the year, an 80% launch probability was
+applied in the base-case scenario. »
+F29 = 230.72 M $ — Créances clients (receivables) — Bilan, encours à la date, ventes RASONQUE environ cinq semaines seulement (DSO non meaningful selon l'auteur) — September 30, 2026 — cabinet_cite chargedalpha.com 2026-11-11 « Receivables reached $230.724M, exceeding recognized net product revenue, and inventory was $11.018M. »
+F30 = 0.335 (soit +33.5 %) sans unité — Part des patients avec PDAC métastatique n'ayant reçu aucun traitement systémique dans les 180 jours du diagnostic métastatique — Cohorte américaine mPAC (Flatiron, 9 439 patients), base non dite en % de l'ensemble des diagnostics de PDAC — 1 January 2019 – 1 August 2024 — tiers_publie 2026-07-20 « Of the 9,439 patients with mPAC included, 33.5% did not receive any systemic anticancer treatment within 180 days of metastatic diagnosis. »
+F31 = 2.00 Md $/an [PRÉVISION DE VENTES DE LA SOCIÉTÉ : n'entre dans aucune case] — Prévisions de revenus annuels moyens des analystes (consensus FMP) — Revenus totaux de la société, moyenne des analystes, nombre d'observateurs variable selon l'année — 2027 — cabinet_cite chargedalpha.com 2026-11-11 « Provider annual revenue averages are roughly $0.568B for 2026, $2.000B for 2027, $3.362B for 2028, $5.516B for 2029 and $8.662B for 2030. »
+
+## 4. Estimation
+
+  ▶ clients_prix_duree : 1.44 Md / 3.47 Md / 6.17 Md $/an — TIENT
+      part_servie : 0.25 / 0.45 / 0.65 [43 % de l'incertitude] JUGEMENT [0.35, 0.45, 0.6, 0.6, 0.45] — Le lancement a servi 5 000 patients en ~5 semaines (F2), soit ~9% d'une année de la population PDAC totale (56k), mais la ligne 2L+ métastatique est un sous-ensemble bien plus petit ; une année entière de commercialisation 2027 devrait pénétrer une part signif
+      part_concernee : 0.25 / 0.4 / 0.55 [29 % de l'incertitude] JUGEMENT [0.35, 0.5, 0.4, 0.4, 0.4] — F6=56k diagnostics PDAC tous stades ; la ligne est PDAC métastatique 2L+ (au moins une ligne préalable ou non candidats à polythérapie). F30 indique 33,5% des mPAC sans traitement systémique, et seule une fraction des diagnostiqués atteint la 2L ; le périmètre
+      duree : 0.6 / 0.9 / 1.2 [23 % de l'incertitude] JUGEMENT [0.7, 0.9, 0.9, 0.9, 0.9] — OS médiane daraxonrasib 13,2 mois (F8) en 2L PDAC, mais la durée de paiement est plus courte que la survie (arrêts, progression, décès) ; ~0,6-0,8 an de traitement payé est plausible pour une population 2L+.
+      remise : 0.1 / 0.2 / 0.35 [5 % de l'incertitude] JUGEMENT [0.2, 0.2, 0.2, 0.2, 0.15] — WAC 39 800$/mois (F3) vs produit net : F15 annualise 197,6M$ sur 35 jours (~2,06 Md$/an) pour 5 000 patients, soit ~412k$/patient/an, sous le WAC de 477,6k$ — écart cohérent avec remises/rebates et stock de canal ; les remises gross-to-net typiques en oncologi
+      population : 5.6e+04 / 5.6e+04 / 5.6e+04 [0 % de l'incertitude] faits F6 (plus_large)
+      prix : 4.776e+05 / 4.776e+05 / 4.776e+05 [0 % de l'incertitude] faits F3 (identique)
+      implique : 10,080 clients servis dans l'année, contre 5,000 déjà servis en 36 jours
+      face aux repères : aucun repère ; signaux : aucun
+
+  ⇒ RETENU (1 chemin(s)) : 1.44 Md / 3.47 Md / 6.17 Md $/an
+
+
+################ RVMD ('daraxonrasib', 'pdac 2l') A2 — PASSAGE 3
+
+QUESTION : Chiffre d'affaires de Revolution Medicines, Inc. sur la ligne « daraxonrasib × PDAC · 2L+ » (dans RAS(ON) Inhibitors), pour les douze mois clos le 2027-12-31, en $ par an. Nous sommes le 2026-12-23. La fenêtre va du 2027-01-01 au 2027-12-31 ; son milieu est le 2027-07-01. L'année civile 2027 convient pour cette fenêtre, l'année civile 2026 pour « l'année en cours ». Son milieu est à 6 mois d'aujourd'hui.
+   (comptes : première période de vente, durée réelle inconnue — laissée au carnet : 197.56 M $)
+  [lecture #59] 1458914 car. — 0.00180 $ (cumul 0.0479 $) — 43 s
+  [lecture #60] 1460757 car. — 0.00184 $ (cumul 0.0498 $) — 31 s
+   renvoi : 8 refusés, 10 récupérés
+
+## 1. Carnet après le dossier : 25 faits, 1 refus
+   refus : Patients ayant reçu daraxonrasib via le programme Expanded Access (EAP) américain (daraxonrasib, programme EAP FDA-cleared, États-Unis, académique et communautaire, près de 50 États et Porto Rico) : un montant sur une période sans nombre de jours
+  [lecture #61] 12017 car. — 0.00048 $ (cumul 0.0502 $) — 10 s
+  [lecture #62] 10795 car. — 0.00038 $ (cumul 0.0506 $) — 6 s
+  [lecture #63] 10795 car. — 0.00017 $ (cumul 0.0508 $) — 9 s
+  [lecture #64] 10795 car. — 0.00014 $ (cumul 0.0509 $) — 6 s
+  [lecture #65] 10795 car. — 0.00011 $ (cumul 0.0510 $) — 5 s
+  [lecture #66] 10795 car. — 0.00012 $ (cumul 0.0512 $) — 5 s
+
+## 2. Tour 1 : 25 faits au carnet
+   clients_prix_duree → 1.51 Md / 3.90 Md / 7.15 Md $/an
+  [lecture #67] 8106 car. — 0.00026 $ (cumul 0.0514 $) — 11 s
+   manque : part des clients concernés que la société servira pendant la fenêtre = Part des patients PDAC RAS-mutant éligibles en 2L+ aux États-Unis qui reçoivent effectivement daraxonrasib (taux de pénétration / part de marché du produit dans cette ind → « daraxonrasib PDAC second-line market penetration share of patients treated RAS mutant pancreatic cancer US launch uptake »
+   manque : part de la population visée par la ligne — indice d'un périmètre voisin : F7 (plus_large : = Part des patients atteints de PDAC qui sont en 2L+ (deuxième ligne ou plus, après échec d'une première ligne), c'est-à-dire la fraction des diagnostics PDAC qui progresse → « pancreatic ductal adenocarcinoma second-line or later treatment rate proportion of patients receiving subsequent therapy after first-line progression »
+   manque : ventes nettes de la seule ligne daraxonrasib × PDAC 2L+ (pas le total RASONQUE) sur le tri = Ventes nettes de daraxonrasib (RASONQUE) attribuables uniquement aux patients PDAC en 2L+ (et non le total toutes indications RASONQUE), sur le trimestre le plus récent p → « Revolution Medicines daraxonrasib RASONQUE net product revenue by indication pancreatic cancer PDAC second-line quarterly sales breakdown »
+  [lecture #68] 124042 car. — 0.00128 $ (cumul 0.0527 $) — 14 s
+  [lecture #69] 124574 car. — 0.00053 $ (cumul 0.0532 $) — 14 s
+   renvoi : 1 refusés, 1 récupérés
+   refus : Durée de disponibilité commerciale couverte par le chiffre d'affaires du trimestre (États-Unis, RASONQUE, depuis approbation FDA du 26 août 2026) : le chiffre 'five' n'est pas écrit dans la phrase citée
+   refus : Patients uniques ayant reçu RASONQUE commercial aux États-Unis (États-Unis, patients uniques, toutes indications approuvées, entre approbation et 30 septembre 2026) : « Revolution Medicines » n'est pas nommé dans la phra
+   refus : Taux de réponse objective, daraxonrasib vs chimiothérapie, population RAS G12 (PDAC métastatique préalablement traité, mutation RAS G12, essai de phase 3 RASolute 302) : unité « pourcent » hors de la liste
+   3 documents lus, 6 écartés, 4 faits nouveaux
+  [lecture #70] 13424 car. — 0.00030 $ (cumul 0.0535 $) — 8 s
+   (tour 2, essai 1) refus du code : prolonger_les_ventes : case « croissances_observees » vide
+  [lecture #71] 16930 car. — 0.00037 $ (cumul 0.0539 $) — 8 s
+  [lecture #72] 12260 car. — 0.00040 $ (cumul 0.0543 $) — 6 s
+  [lecture #73] 12260 car. — 0.00014 $ (cumul 0.0544 $) — 7 s
+  [lecture #74] 12260 car. — 0.00015 $ (cumul 0.0546 $) — 7 s
+  [lecture #75] 12260 car. — 0.00013 $ (cumul 0.0547 $) — 13 s
+  [lecture #76] 12260 car. — 0.00015 $ (cumul 0.0549 $) — 7 s
+
+## 2. Tour 2 : 29 faits au carnet
+   clients_prix_duree → 851.81 M / 2.70 Md / 5.26 Md $/an
+  [lecture #77] 8256 car. — 0.00010 $ (cumul 0.0550 $) — 3 s
+fontTools is required to fully parse the encoding of a CFF Type1 font in font dictionary {'/BaseFont': '/EEFEGM+MyriadPro-Regular', '/Encoding': IndirectObject(2927, 0, 138344499188256), '/FirstChar': 32, '/FontDescriptor': IndirectObject(2930, 0, 138344499188256), '/LastChar': 121, '/Subtype': '/Type1', '/ToUnicode': IndirectObject(4172, 0, 138344499188256), '/Type': '/Font', '/Widths': [212, 500, 500, 500, 500, 500, 500, 188, 500, 500, 500, 500, 500, 307, 207, 500, 513, 513, 513, 513, 513, 513, 513, 513, 513, 513, 207, 500, 500, 500, 500, 500, 500, 612, 542, 580, 666, 492, 487, 646, 652, 239, 370, 542, 472, 804, 658, 689, 532, 689, 538, 493, 497, 647, 558, 846, 500, 541, 553, 500, 500, 500, 500, 500, 500, 482, 569, 448, 564, 501, 292, 559, 555, 234, 500, 469, 236, 834, 555, 549, 569, 500, 327, 396, 331, 551, 500, 500, 500, 471]}, but is not installed. Consider installing fontTools if you encounter encoding problems.
+fontTools is required to fully parse the encoding of a CFF Type1 font in font dictionary {'/BaseFont': '/EEFEGM+MyriadPro-Regular', '/Encoding': IndirectObject(2927, 0, 138344499188256), '/FirstChar': 32, '/FontDescriptor': IndirectObject(2930, 0, 138344499188256), '/LastChar': 121, '/Subtype': '/Type1', '/ToUnicode': IndirectObject(4172, 0, 138344499188256), '/Type': '/Font', '/Widths': [212, 500, 500, 500, 500, 500, 500, 188, 500, 500, 500, 500, 500, 307, 207, 500, 513, 513, 513, 513, 513, 513, 513, 513, 513, 513, 207, 500, 500, 500, 500, 500, 500, 612, 542, 580, 666, 492, 487, 646, 652, 239, 370, 542, 472, 804, 658, 689, 532, 689, 538, 493, 497, 647, 558, 846, 500, 541, 553, 500, 500, 500, 500, 500, 500, 482, 569, 448, 564, 501, 292, 559, 555, 234, 500, 469, 236, 834, 555, 549, 569, 500, 327, 396, 331, 551, 500, 500, 500, 471]}, but is not installed. Consider installing fontTools if you encounter encoding problems.
+fontTools is required to fully parse the encoding of a CFF Type1 font in font dictionary {'/BaseFont': '/EEFEGM+MyriadPro-Regular', '/Encoding': IndirectObject(2927, 0, 138344499188256), '/FirstChar': 32, '/FontDescriptor': IndirectObject(2930, 0, 138344499188256), '/LastChar': 121, '/Subtype': '/Type1', '/ToUnicode': IndirectObject(4172, 0, 138344499188256), '/Type': '/Font', '/Widths': [212, 500, 500, 500, 500, 500, 500, 188, 500, 500, 500, 500, 500, 307, 207, 500, 513, 513, 513, 513, 513, 513, 513, 513, 513, 513, 207, 500, 500, 500, 500, 500, 500, 612, 542, 580, 666, 492, 487, 646, 652, 239, 370, 542, 472, 804, 658, 689, 532, 689, 538, 493, 497, 647, 558, 846, 500, 541, 553, 500, 500, 500, 500, 500, 500, 482, 569, 448, 564, 501, 292, 559, 555, 234, 500, 469, 236, 834, 555, 549, 569, 500, 327, 396, 331, 551, 500, 500, 500, 471]}, but is not installed. Consider installing fontTools if you encounter encoding problems.
+fontTools is required to fully parse the encoding of a CFF Type1 font in font dictionary {'/BaseFont': '/EEFEGM+MyriadPro-Regular', '/Encoding': IndirectObject(2927, 0, 138344499188256), '/FirstChar': 32, '/FontDescriptor': IndirectObject(2930, 0, 138344499188256), '/LastChar': 121, '/Subtype': '/Type1', '/ToUnicode': IndirectObject(4172, 0, 138344499188256), '/Type': '/Font', '/Widths': [212, 500, 500, 500, 500, 500, 500, 188, 500, 500, 500, 500, 500, 307, 207, 500, 513, 513, 513, 513, 513, 513, 513, 513, 513, 513, 207, 500, 500, 500, 500, 500, 500, 612, 542, 580, 666, 492, 487, 646, 652, 239, 370, 542, 472, 804, 658, 689, 532, 689, 538, 493, 497, 647, 558, 846, 500, 541, 553, 500, 500, 500, 500, 500, 500, 482, 569, 448, 564, 501, 292, 559, 555, 234, 500, 469, 236, 834, 555, 549, 569, 500, 327, 396, 331, 551, 500, 500, 500, 471]}, but is not installed. Consider installing fontTools if you encounter encoding problems.
+   manque : au moins deux trimestres consécutifs de ventes de la ligne daraxonrasib × PDAC 2L+ pour ca = Ventes trimestrielles nettes de daraxonrasib (RASONQUE) chez les patients atteints de cancer du pancréas (PDAC) en deuxième ligne et au-delà, publiées trimestre par trime → « Revolution Medicines daraxonrasib RASONQUE quarterly net product revenue pancreatic cancer PDAC second-line 2027 »
+   manque : nombre de patients actifs sous RASONQUE sur la ligne daraxonrasib × PDAC 2L+ (les 5 000 pa = Nombre de patients atteints de PDAC traités par daraxonrasib (RASONQUE) activement sous traitement à une date donnée (patients sous traitement en cours, pas le cumul de p → « Revolution Medicines daraxonrasib RASONQUE patients on treatment pancreatic cancer PDAC active patients persistency »
+   manque : budget des clients (patients/payeurs) pour la ligne daraxonrasib × PDAC 2L+ sur la fenêtre = Dépenses annuelles des payeurs (assureurs, Medicare/Medicaid) pour le traitement du PDAC en 2L+ par daraxonrasib, c'est-à-dire le coût par patient (WAC ~39 800 $/mois) mu → « daraxonrasib RASONQUE cost per patient pancreatic cancer PDAC second-line payer spending Medicare reimbursement annual »
+  [lecture #78] 781147 car. — 0.01895 $ (cumul 0.0739 $) — 17 s
+  [lecture #79] 782532 car. — 0.00106 $ (cumul 0.0750 $) — 18 s
+   renvoi : 5 refusés, 2 récupérés
+   refus : Patients atteints de PDAC métastatique nouvellement diagnostiqués ou récurrents par an aux États-Unis (New Metastatic PDAC Patients Per Year in U.S. (de novo or recurrent), Oracle CancerMPact Patient Metrics) : le chiffr
+   8 documents lus, 5 écartés, 3 faits nouveaux
+  [lecture #80] 14255 car. — 0.00028 $ (cumul 0.0753 $) — 8 s
+  [lecture #81] 12928 car. — 0.00040 $ (cumul 0.0757 $) — 5 s
+  [lecture #82] 12928 car. — 0.00011 $ (cumul 0.0758 $) — 19 s
+  [lecture #83] 12928 car. — 0.00009 $ (cumul 0.0759 $) — 4 s
+  [lecture #84] 12928 car. — 0.00009 $ (cumul 0.0760 $) — 4 s
+  [lecture #85] 12928 car. — 0.00012 $ (cumul 0.0761 $) — 5 s
+
+## 2. Tour 3 : 32 faits au carnet
+   clients_prix_duree → 1.14 Md / 2.15 Md / 3.16 Md $/an
+
+## 3. Carnet final
+F1 = 2.06 Md $/an — RASONQUE net product revenue — RASONQUE (daraxonrasib), ventes nettes, lancement commercial US du 26 août 2026, inclut transition EAP et stock initial de canal — trois mois clos le 30 septembre 2026 (environ cinq semaines de disponibilité commerciale) ; publié : 197.60 M $ sur 35 jours, ramené à l'année par le code — societe 2026-11-04 « RASONQUE generated net product revenue of $197.6 million for the quarter ended September 30, 2026, reflecting approximately five weeks of commercial availability following FDA approval on August 26. »
+F2 = 792.95 M $/an — RASONQUE net product revenue — RASONQUE, ventes nettes, total société (US + named patient access international) — trois et neuf mois clos le 30 septembre 2026 ; publié : 197.56 M $ sur 91 jours, ramené à l'année par le code — societe 2026-11-04 « Product revenue, net	$197,559	$-	$197,559	$- »
+F3 = 5.218e+04 unités/an — patients uniques ayant reçu RASONQUE commercial aux US — US, depuis approbation FDA jusqu'au 30 septembre 2026 — du 26 août 2026 au 30 septembre 2026 ; publié : 5,000 unités sur 35 jours, ramené à l'année par le code — societe 2026-11-04 « From FDA approval through September 30, 2026, more than 5,000 unique patients received commercial RASONQUE in the U.S. »
+F4 = 4.776e+05 $/unité/an — wholesale acquisition cost de RASONQUE — US, comprimé oral une fois par jour, base dose quotidienne recommandée, 30 jours d'approvisionnement — au 26 août 2026 — societe 2026-08-26 « The wholesale acquisition cost of RASONQUE is $39,800 for a 30-day supply, based on the recommended daily dose. »
+F5 = 1.9e+05 unités/an — nouveaux diagnostics de cancer RAS mutant par an aux US — US, tous cancers RAS mutants, base Foundation Medicine × American Cancer Society — estimation annuelle — societe 2026-11-04 « there are an estimated more than 190,000 new RAS mutant cancer diagnoses each year in the U.S. »
+F6 = 5.6e+04 unités/an — nouveaux diagnostics de PDAC par an aux US — US, PDAC, environ 90% des diagnostics PDAC sont RAS mutants — estimation annuelle — societe 2026-11-04 « approximately 56,000 patients with PDAC, representing more than 90% of PDAC diagnoses »
+F7 = 0.9 (soit +90.0 %) sans unité — part des diagnostics PDAC porteurs d'une mutation RAS — US, PDAC — estimation annuelle — societe 2026-11-04 « approximately 56,000 patients with PDAC, representing more than 90% of PDAC diagnoses »
+F8 = 1.1 an — médiane de survie globale daraxonrasib vs chimiothérapie, RASolute 302 — population ITT, PDAC métastatique précédemment traité (2L), daraxonrasib 13.2 mois vs 6.7 mois chimiothérapie, HR 0.40, p<0.0001 — analyse intermédiaire, résultats finaux PFS et OS — societe 2026-04-13 « daraxonrasib demonstrated a median OS of 13.2 months versus 6.7 months for chemotherapy, with a hazard ratio of 0.40 (p < 0.0001) »
+F9 = 0.5583 an — médiane de survie globale daraxonrasib vs chimiothérapie, RASolute 302 — population ITT, PDAC métastatique précédemment traité (2L), chimiothérapie 6.7 mois — analyse intermédiaire — societe 2026-04-13 « daraxonrasib demonstrated a median OS of 13.2 months versus 6.7 months for chemotherapy, with a hazard ratio of 0.40 (p < 0.0001) »
+F10 = 7.22 M $/an — coût des ventes (cost of sales) — RASONQUE, inventaire fabriqué avant approbation FDA, base de coût zéro — trois mois clos le 30 septembre 2026 ; publié : 1.80 M $ sur 91 jours, ramené à l'année par le code — societe 2026-11-04 « Had the costs associated with this inventory been capitalized and recognized as cost of sales when the inventory was sold, cost of sales for the three and nine months ended September 30, 2026 would have been $1.8 million higher. »
+F11 = 2.15 Md $/an (de 2.10 Md à 2.20 Md) — guidance 2026 des charges opérationnelles GAAP — société entière, inclut stock-based compensation non-cash de 270 à 290 millions — année 2026 ; publié : 2.15 Md $ sur 365 jours, ramené à l'année par le code — societe 2026-11-04 « Revolution Medicines is reiterating full-year 2026 GAAP operating expense guidance of $2.1 billion to $2.2 billion, including expected non-cash stock-based compensation expense of $270 million to $290 million. »
+F12 = 3.70 Md $ — trésorerie, équivalents et titres négociables — société, exclut 250 millions reçus en octobre 2026 (tranche A de dette Royalty Pharma) — au 30 septembre 2026 — societe 2026-11-04 « Cash, cash equivalents and marketable securities were $3.7 billion as of September 30, 2026. »
+F13 = 1.67 Md $/an — dépenses de R&D — société, inclut coûts de fabrication pré-lancement de RASONQUE, zoldonrasib et RMC-5127 — trois mois clos le 30 septembre 2026 ; publié : 417.10 M $ sur 91 jours, ramené à l'année par le code — societe 2026-11-04 « Research and development expenses were $417.1 million for the quarter ended September 30, 2026 compared to $262.5 million for the quarter ended September 30, 2025. »
+F14 = 615.31 M $/an — dépenses de SG&A — société, inclut dépenses commerciales du lancement RASONQUE — trois mois clos le 30 septembre 2026 ; publié : 153.30 M $ sur 91 jours, ramené à l'année par le code — societe 2026-11-04 « Selling, general and administrative expenses were $153.3 million for the quarter ended September 30, 2026, compared to $52.8 million for the quarter ended September 30, 2025. »
+F15 = 1.64 Md $/an — perte nette — société, inclut charge non-cash de 40.7 millions liée à la variation de juste valeur des warrants EQRx — trois mois clos le 30 septembre 2026 ; publié : 407.50 M $ sur 91 jours, ramené à l'année par le code — societe 2026-11-04 « Net loss was $407.5 million for the quarter ended September 30, 2026, compared to net loss of $305.2 million for the quarter ended September 30, 2025. »
+F16 = 0.4 (soit +40.0 %) sans unité — Hazard ratio de survie globale daraxonrasib versus chimiothérapie dans RASolute 302 — PDAC métastatique précédemment traité (2L), population globale intent-to-treat — analyse intermédiaire, résultats finaux — societe 2026-04-13 « In the overall (intent-to-treat) study population, daraxonrasib demonstrated a median OS of 13.2 months versus 6.7 months for chemotherapy, with a hazard ratio of 0.40 (p < 0.0001). »
+F17 = 6e+04 unités/an — Patients NSCLC par an aux États-Unis — États-Unis, NSCLC, environ 30% des diagnostics NSCLC — estimation annuelle — societe 2026-11-04 « approximately 60,000 patients with NSCLC, representing approximately 30% of NSCLC diagnoses »
+F18 = 7.5e+04 unités/an — Patients CRC par an aux États-Unis — États-Unis, cancer colorectal, environ 50% des diagnostics CRC — estimation annuelle — societe 2026-11-04 « approximately 75,000 patients with colorectal cancer (CRC), representing approximately 50% of CRC diagnoses »
+F19 = 4.40 Md $ — Déficit accumulé — société entière — au 30 septembre 2026 — societe 2026-11-04 « As of September 30, 2026, the Company had an accumulated deficit of $4.4 billion. »
+F20 = 1.31 M $/an — Coût des ventes — RASONQUE, inclut amortissement d'actifs incorporels RAS; inventaire vendu fabriqué avant approbation à base de coût zéro — trois mois clos le 30 septembre 2026 ; publié : 3.27e+05 $ sur 91 jours, ramené à l'année par le code — societe 2026-11-04 « Cost of sales	327	-	327	- »
+F21 = 0.71 (soit +71.0 %) sans unité — Deux clients représentant 71% et 28% du chiffre d'affaires net produit total — RASONQUE, ventes nettes de produit, deux clients individuels — trois et neuf mois clos le 30 septembre 2026 — societe 2026-11-04 « For each of the three and nine months ended September 30, 2026, two individual customers accounted for 71% and 28% of total net product revenue. »
+F22 = 230.72 M $ — Créances clients nettes — RASONQUE, deux clients représentant 72% et 28% du solde — au 30 septembre 2026 — societe 2026-11-04 « Accounts receivable, net	230,724	- »
+F23 = 11.02 M $ — Inventaire total (matières premières, en-cours, produits finis) — RASONQUE, capitalisation depuis approbation FDA d'août 2026 — au 30 septembre 2026 — societe 2026-11-04 « Total inventory	$11,018	$- »
+F24 = 0.63 (soit +63.0 %) sans unité — Taux de réponse objective (ORR) et taux de contrôle de la maladie (DCR) de zoldonrasib plus mFOLFIRINOX — PDAC 1L, 19 patients évaluables, zoldonrasib plus modified FOLFIRINOX — cutoff données 1er décembre 2025, suivi médian 3,9 mois — societe 2026-02-25 « We observed an objective response rate (ORR) and disease control rate (DCR) of 63% and 95%, respectively (Figure 1). »
+F25 = 0.35 (soit +35.0 %) sans unité — Taux de réponse objective (ORR) et DCR de daraxonrasib monothérapie en PDAC 2L RAS mutant — PDAC métastatique 2L, tumeurs RAS G12, daraxonrasib monothérapie — cutoff données 30 juin 2025 — societe 2026-02-25 « an ORR of 35% for patients with tumors harboring RAS G12 mutations and 29% for patients with tumors harboring RAS G12, G13, or Q61 mutations, and a DCR of 92% for patients with tumors harboring RAS G12 mutations and 95% for patients with tumors harboring RAS G »
+F26 = 0.918 (soit +91.8 %) sans unité — Part de la population de l'essai RASolute 302 portant la mutation RAS G12 — Patients PDAC métastatique précédemment traités (une ligne antérieure), essai de phase 3, base = 500 patients randomisés — essai RASolute 302 — tiers_publie 2026-09-25 « The RAS G12 mutation was detected in 91.8% of participants »
+F27 = 0.02 (soit +2.0 %) sans unité (de 0.01 à 0.03) — Répartition des variants RAS dans le cancer du pancréas (G12C vs G12D/G12V/G12R) — PDAC, mutations RAS, base non dite — non daté — tiers_publie 2026-09-25 « In pancreatic cancer, the G12C mutation occurs in only 1-3% of patients, whereas the predominant variants are G12D (44%), G12V (34%), and G12R (20%) »
+F28 = 0.6083 an — Durée médiane de survie sans progression avec daraxonrasib dans la population RAS G12 (essai de phase 3) — PDAC métastatique précédemment traité, population RAS G12, bras daraxonrasib 300 mg — essai RASolute 302 — tiers_publie 2026-09-25 « In the RAS G12 population, median PFS was 7.3 months with daraxonrasib compared with 3.5 months with chemotherapy »
+F29 = 264.32 M $/an — Ventes nettes de RASONQUE (produit) sur neuf mois — États-Unis, toutes indications approuvées (PDAC métastatique 2L+), nettes — Nine Months Ended September 30, 2026 ; publié : 197.56 M $ sur 273 jours, ramené à l'année par le code — societe 2026-11-04 « Product revenue, net	$197,559	$-	$197,559	$- »
+F30 = 0.5167 an — Durée médiane de traitement par daraxonrasib — patients PDAC métastatique précédemment traités, essai RASolute 302 (durée de traitement, pas survie) — essai pivot, cutoff 10 février 2026 — tiers_publie 2026-11-25 « Median treatment duration with daraxonrasib was 6.2 months. »
+F31 = 0.46 (soit +46.0 %) sans unité — Part des patients PDAC métastatique recevant un traitement de 2L aux États-Unis — received 2L treatment, patients atteints de PDAC métastatique, États-Unis, étude 2022 citée — 2022 study — societe  « 46%
+received 2L treatment2 »
+F32 = 0.74 (soit +74.0 %) sans unité — Part des patients PDAC métastatique recevant un traitement de 1L aux États-Unis — received 1L treatment, patients atteints de PDAC métastatique, États-Unis, étude 2022 citée — 2022 study — societe  « 74%
+received 1L treatment2 »
+
+## 4. Estimation
+
+  ▶ clients_prix_duree : 1.14 Md / 2.15 Md / 3.16 Md $/an — TIENT
+      part_servie : 0.25 / 0.45 / 0.65 [88 % de l'incertitude] JUGEMENT [0.55, 0.35, 0.45, 0.55, 0.15] — Population concernée ~25 760/an (56k × 46% 2L). Lancement US le 26 août 2026 ; >5 000 patients uniques en ~5 semaines (F3), soit un rythme annualisé très élevé (~52k/an) mais gonflé par transition EAP et stock de canal (F1). En 2027, la pénétration 2L+ devrait
+      remise : 0.15 / 0.25 / 0.4 [12 % de l'incertitude] JUGEMENT [0.25, 0.2, 0.3, 0.3, 0.25] — WAC 39 800 $/30 jours (F4) mais ventes nettes : le net product revenue de 197,6 M$ sur ~5 semaines (F1) rapporté aux >5 000 patients (F3) implique un net par patient bien inférieur au WAC annualisé (~477,6k$), cohérent avec remises payeurs, 340B, Medicaid et t
+      population : 5.6e+04 / 5.6e+04 / 5.6e+04 [0 % de l'incertitude] faits F6 (plus_large)
+      part_concernee : 0.46 / 0.46 / 0.46 [0 % de l'incertitude] faits F31 (identique)
+      prix : 4.776e+05 / 4.776e+05 / 4.776e+05 [0 % de l'incertitude] faits F4 (identique)
+      duree : 0.5167 / 0.5167 / 0.5167 [0 % de l'incertitude] faits F30 (identique)
+      face aux repères : aucun repère ; signaux : aucun
+
+  ⇒ RETENU (1 chemin(s)) : 1.14 Md / 2.15 Md / 3.16 Md $/an
+
+
+## Bilan des passages
+  passage 1 : 32 faits ; retenu 321.63 M / 1.16 Md / 3.01 Md
+  passage 2 : 31 faits ; retenu 1.44 Md / 3.47 Md / 6.17 Md
+  passage 3 : 32 faits ; retenu 1.14 Md / 2.15 Md / 3.16 Md
+  dépense : modèle 0.0761 $ ; web 0.2300 $ ; évaluation de sources 0.0581 $

@@ -1,0 +1,357 @@
+
+
+################ NVDA ('data center', 'hyperscale') A2 — PASSAGE 1
+
+QUESTION : Chiffre d'affaires de NVIDIA CORP sur la ligne « Hyperscale » (dans Data Center), pour les douze mois clos le 2028-01-25, en $ par an. Nous sommes le 2026-12-23. La fenêtre va du 2027-01-26 au 2028-01-25 ; son milieu est le 2027-07-26. L'année civile 2027 convient pour cette fenêtre, l'année civile 2026 pour « l'année en cours ». Le dernier trimestre publié va du 2026-07-27 au 2026-10-25 : son milieu précède celui de la fenêtre de 3.5 trimestres. Une évolution se juge sur cette distance.
+  [lecture #1] 1585883 car. — 0.00184 $ (cumul 0.0018 $) — 23 s
+  [lecture #2] 1587984 car. — 0.00159 $ (cumul 0.0034 $) — 20 s
+   renvoi : 14 refusés, 11 récupérés
+
+## 1. Carnet après le dossier : 26 faits, 1 refus
+   refus : Garanties de crédit maximales brutes (land/power/shell neoclouds, SB Energy (OpenAI), power and systems) : la phrase citée n'écrit pas l'échelle « milliard » (118.0)
+  [lecture #3] 9558 car. — 0.00037 $ (cumul 0.0038 $) — 20 s
+  [lecture #4] 7772 car. — 0.00021 $ (cumul 0.0040 $) — 4 s
+  [lecture #5] 7772 car. — 0.00006 $ (cumul 0.0041 $) — 3 s
+  [lecture #6] 7772 car. — 0.00006 $ (cumul 0.0041 $) — 3 s
+  [lecture #7] 7772 car. — 0.00007 $ (cumul 0.0042 $) — 3 s
+  [lecture #8] 7772 car. — 0.00005 $ (cumul 0.0042 $) — 2 s
+
+## 2. Tour 1 : 26 faits au carnet
+   prolonger_les_ventes → 315.84 Md / 369.95 Md / 456.39 Md $/an
+  [lecture #9] 5641 car. — 0.00018 $ (cumul 0.0044 $) — 3 s
+   manque : nombre de clients actifs Hyperscale (aucun fait : NVIDIA ne publie pas de base de clients) = Nombre de clients hyperscale (grands opérateurs de cloud et centres de données à l'échelle du web) achetant les GPU/accélérateurs Data Center de NVIDIA — typiquement une  → « NVIDIA hyperscale customers number data center GPU cloud service providers 2027 »
+   manque : nombre de nouveaux clients Hyperscale par an = Nombre de nouveaux clients hyperscale (nouveaux hyperscalers ou opérateurs cloud de grande échelle) ayant commencé à acheter les accélérateurs Data Center NVIDIA sur l'an → « NVIDIA new hyperscale customers added data center GPU 2027 cloud providers »
+   manque : budget des clients Hyperscale pour la fenêtre 2027-01-26 à 2028-01-25 = Dépenses d'investissement (capex) prévues par les hyperscalers — Microsoft, Amazon, Google, Meta, Oracle, etc. — en infrastructures de calcul/IA, qui déterminent leur bud → « hyperscaler capex 2027 AI data center spending forecast Microsoft Amazon Google Meta capital expenditures »
+  [lecture #10] 793131 car. — 0.01512 $ (cumul 0.0195 $) — 21 s
+   3 documents lus, 8 écartés, 10 faits nouveaux
+  [lecture #11] 13559 car. — 0.00024 $ (cumul 0.0198 $) — 5 s
+  [lecture #12] 11773 car. — 0.00016 $ (cumul 0.0199 $) — 3 s
+  [lecture #13] 11773 car. — 0.00007 $ (cumul 0.0200 $) — 3 s
+  [lecture #14] 11773 car. — 0.00006 $ (cumul 0.0201 $) — 3 s
+  [lecture #15] 11773 car. — 0.00007 $ (cumul 0.0201 $) — 3 s
+  [lecture #16] 11773 car. — 0.00007 $ (cumul 0.0202 $) — 4 s
+  [lecture #17] 12711 car. — 0.00040 $ (cumul 0.0206 $) — 5 s
+  [lecture #18] 12711 car. — 0.00010 $ (cumul 0.0207 $) — 4 s
+  [lecture #19] 12711 car. — 0.00008 $ (cumul 0.0208 $) — 4 s
+  [lecture #20] 12711 car. — 0.00012 $ (cumul 0.0209 $) — 5 s
+  [lecture #21] 12711 car. — 0.00013 $ (cumul 0.0210 $) — 6 s
+  [lecture #22] 12711 car. — 0.00009 $ (cumul 0.0211 $) — 4 s
+  [lecture #23] 12711 car. — 0.00012 $ (cumul 0.0212 $) — 7 s
+
+## 2. Tour 2 : 36 faits au carnet
+   prolonger_les_ventes → 315.84 Md / 369.95 Md / 456.39 Md $/an
+   depense_des_clients → 364.04 Md / 451.06 Md / 557.97 Md $/an
+  [lecture #24] 5806 car. — 0.00007 $ (cumul 0.0213 $) — 4 s
+   manque : nombre de clients actifs Hyperscale (aucun fait : NVIDIA ne publie pas de base de clients  = Nombre de clients hyperscale (grands opérateurs de datacenters cloud : Microsoft, Amazon, Google, Meta, Oracle, etc.) achetant les GPU/accélérateurs Data Center de NVIDIA → « NVIDIA hyperscale customers number Data Center GPU cloud service providers Microsoft Amazon Google Meta 10-K customer concentration »
+   manque : facteur par lequel multiplier « ventes_recentes » pour le ramener au périmètre voulu (les  = Rapport entre les ventes Hyperscale de NVIDIA sur l'année civile 2026 complète et celles du seul trimestre clos le 2026-10-25, pour annualiser le périmètre « ligne Hypers → « NVIDIA Hyperscale Data Center revenue full year 2026 quarterly segment revenue Q1 Q2 Q3 Q4 fiscal 2027 »
+  [lecture #25] 389520 car. — 0.00713 $ (cumul 0.0285 $) — 13 s
+   7 documents lus, 2 écartés, 5 faits nouveaux
+  [lecture #26] 15169 car. — 0.00017 $ (cumul 0.0286 $) — 15 s
+  [lecture #27] 13383 car. — 0.00011 $ (cumul 0.0287 $) — 3 s
+  [lecture #28] 13383 car. — 0.00007 $ (cumul 0.0288 $) — 4 s
+  [lecture #29] 13383 car. — 0.00007 $ (cumul 0.0289 $) — 4 s
+  [lecture #30] 13383 car. — 0.00007 $ (cumul 0.0289 $) — 4 s
+  [lecture #31] 13383 car. — 0.00008 $ (cumul 0.0290 $) — 5 s
+
+## 2. Tour 3 : 41 faits au carnet
+   prolonger_les_ventes → 315.84 Md / 369.95 Md / 443.24 Md $/an
+
+## 3. Carnet final
+F1 = 172.80 Md $/an — ventes de la ligne du 2026-01-26 au 2026-04-26 — publié : 43.05 Md $ sur 91 jours, ramené à l'année par le code — comptes de la société (classeur)
+F2 = 195.51 Md $/an — ventes de la ligne du 2026-04-27 au 2026-07-26 — publié : 48.71 Md $ sur 91 jours, ramené à l'année par le code — comptes de la société (classeur)
+F3 = 241.37 Md $/an — ventes de la ligne du 2026-07-27 au 2026-10-25 — publié : 60.14 Md $ sur 91 jours, ramené à l'année par le code — comptes de la société (classeur)
+F4 = 0.131 (soit +13.1 %) sans unité — croissance des ventes de la ligne d'un trimestre sur l'autre, trimestre clos le 2026-07-26, calculée par le code — comptes de la société (classeur)
+F5 = 0.235 (soit +23.5 %) sans unité — croissance des ventes de la ligne d'un trimestre sur l'autre, trimestre clos le 2026-10-25, calculée par le code — comptes de la société (classeur)
+F6 = 0.23 (soit +23.0 %) sans unité — Croissance trimestre sur trimestre du chiffre d'affaires Hyperscale — Data Center, sous-marché Hyperscale, base non dite — Q3 FY27 vs Q2 FY27 — societe 2026-11-17 « Hyperscale	60.1	48.7	35.1	23%	71% »
+F7 = 0.13 (soit +13.0 %) sans unité — Croissance trimestre sur trimestre du chiffre d'affaires Hyperscale — Data Center, sous-marché Hyperscale, base non dite — Q2 FY27 vs Q1 FY27 — societe 2026-08-26 « Hyperscale	48,710	43,050	24,168	13%	102% »
+F8 = 0.12 (soit +12.0 %) sans unité — Croissance trimestre sur trimestre du chiffre d'affaires Hyperscale — Data Center, sous-marché Hyperscale, base non dite — Q1 FY27 vs Q4 FY26 — societe 2026-05-20 « Hyperscale	37,869	33,814	17,599	12%	115% »
+F9 = 484.52 Md $/an [PRÉVISION DE VENTES DE LA SOCIÉTÉ : n'entre dans aucune case] — Prévision de chiffre d'affaires — NVIDIA consolidé, Q4 FY27, inclut une semaine supplémentaire, exclut tout Data Center compute de Chine — quatre mois/trimestre clos fin janvier 2027 (Q4 FY27) ; publié : 130.00 Md $ sur 98 jours, ramené à l'année par le code — societe 2026-11-17 « Revenue is expected to be $130.0 billion, plus or minus 3%. »
+F10 = 390.00 Md $ — Engagements d'approvisionnement et de capacité — supply and capacity commitments, principalement mémoire — au 25 octobre 2026 — societe 2026-12-09 « increasing supply commitments to $390 billion »
+F11 = 279.00 Md $ — Engagements d'approvisionnement et de capacité — supply and capacity commitments — au 26 juillet 2026 — societe 2026-08-26 « increasing supply commitments from $119 billion last quarter to $279 billion as of July 26, 2026 »
+F12 = 119.00 Md $ — Engagements d'approvisionnement et de capacité — supply and capacity commitments — au 26 avril 2026 — societe 2026-05-20 « As of April 26, 2026, these commitments were $119 billion »
+F13 = 518.00 Md $ — Engagements totaux par exercice futur — supply and capacity, cloud service agreements, data center leases non commencés, equity investments, capex — au 25 octobre 2026, total — societe 2026-12-09 « Total	$82	$222	$103	$22	$16	$73	$518 »
+F14 = 114.00 Md $ — Investissements en actions (equity investments) et engagements d'investissement — écosystème, frontier labs, infrastructure financiers, private companies — au 25 octobre 2026 — societe 2026-12-09 « These include equity investments of $114 billion and equity investment commitments of $20 billion as of October 25, 2026. »
+F15 = 9.63 Md $/an — Revenu Data Center Hopper vers la Chine — Data Center Hopper products to China — trois mois clos le 25 octobre 2026 ; publié : 2.40 Md $ sur 91 jours, ramené à l'année par le code — societe 2026-12-09 « Data Center Hopper products revenue to China during the quarter was $2.4 billion. »
+F16 = 203.22 Md $/an — Chiffre d'affaires Hyperscale — Data Center, sous-marché Hyperscale — Nine Months Ended Oct 25, 2026 ; publié : 151.90 Md $ sur 273 jours, ramené à l'année par le code — societe 2026-12-09 « Hyperscale	60,136	35,140	151,897	81,568 »
+F17 = 141.04 Md $/an — Chiffre d'affaires Hyperscale — Data Center, sous-marché Hyperscale — Three Months Ended Oct 26, 2025 ; publié : 35.14 Md $ sur 91 jours, ramené à l'année par le code — societe 2026-12-09 « Hyperscale	60,136	35,140	151,897	81,568 »
+F18 = 152.00 Md $/an — Chiffre d'affaires Hyperscale — Data Center, sous-marché Hyperscale — Q1 FY27 ; publié : 37.87 Md $ sur 91 jours, ramené à l'année par le code — societe 2026-05-20 « Hyperscale	37,869	33,814	17,599	12%	115% »
+F19 = 135.72 Md $/an — Chiffre d'affaires Hyperscale — Data Center, sous-marché Hyperscale — Q4 FY26 ; publié : 33.81 Md $ sur 91 jours, ramené à l'année par le code — societe 2026-05-20 « Hyperscale	37,869	33,814	17,599	12%	115% »
+F20 = 70.64 Md $/an — Chiffre d'affaires Hyperscale — Data Center, sous-marché Hyperscale — Q1 FY26 ; publié : 17.60 Md $ sur 91 jours, ramené à l'année par le code — societe 2026-05-20 « Hyperscale	37,869	33,814	17,599	12%	115% »
+F21 = 97.00 Md $/an — Chiffre d'affaires Hyperscale — Data Center, sous-marché Hyperscale — Q2 FY26 ; publié : 24.17 Md $ sur 91 jours, ramené à l'année par le code — societe 2026-08-26 « Hyperscale	48,710	43,050	24,168	13%	102% »
+F22 = 431.92 Md $/an — Chiffre d'affaires Data Center — Data Center total (Hyperscale + ACIE) — Three Months Ended Oct 25, 2026 ; publié : 107.61 Md $ sur 91 jours, ramené à l'année par le code — societe 2026-12-09 « Data Center	$107,610	$51,215	$271,879	$131,423 »
+F23 = 363.75 Md $/an — Chiffre d'affaires Data Center — Data Center total (Hyperscale + ACIE) — Nine Months Ended Oct 25, 2026 ; publié : 271.88 Md $ sur 273 jours, ramené à l'année par le code — societe 2026-12-09 « Data Center	$107,610	$51,215	$271,879	$131,423 »
+F24 = 190.55 Md $/an — Chiffre d'affaires AI Clouds, Industrial, & Enterprise (ACIE) — Data Center, sous-marché ACIE — Three Months Ended Oct 25, 2026 ; publié : 47.47 Md $ sur 91 jours, ramené à l'année par le code — societe 2026-12-09 « AI Clouds, Industrial, & Enterprise	47,474	16,075	119,982	49,855 »
+F25 = 464.97 Md $/an — Chiffre d'affaires total — NVIDIA consolidé — Three Months Ended Oct 25, 2026 ; publié : 115.84 Md $ sur 91 jours, ramené à l'année par le code — societe 2026-12-09 « Revenue	$115,844	$57,006	$293,681	$147,811 »
+F26 = 193.87 Md $/an — Chiffre d'affaires Data Center — Data Center total — Fiscal 2026 ; publié : 193.74 Md $ sur 365 jours, ramené à l'année par le code — societe 2026-02-25 « Data Center	$193,737	$115,186	$47,525 »
+F27 = 1,300.89 Md $/an — Capex des cinq premiers hyperscalers attendu — top-five hyperscalers (Microsoft, Amazon, Alphabet, Meta, Oracle) — capex data centers, puces et équipements — 2027 ; publié : 1,300.00 Md $ sur 365 jours, ramené à l'année par le code — cabinet_cite s201.q4cdn.com  « CapEx by the top-five hyperscalers is expected to reach nearly $800
+billion in 2026 and $1.3 trillion in 2027. »
+F28 = 800.55 Md $/an — Capex des cinq premiers hyperscalers attendu — top-five hyperscalers — capex data centers, puces et équipements — 2026 ; publié : 800.00 Md $ sur 365 jours, ramené à l'année par le code — cabinet_cite s201.q4cdn.com  « CapEx by the top-five hyperscalers is expected to reach nearly $800
+billion in 2026 and $1.3 trillion in 2027. »
+F29 = 830.84 Md $/an — Dépenses des quatre plus grands hyperscalers en data centers, puces et équipements — Amazon, Alphabet, Microsoft, Meta — dépenses réalisées — trimestre septembre 2026 ; publié : 207.00 Md $ sur 91 jours, ramené à l'année par le code — cabinet_cite useluminix.com 2026-11-19 « In the September 2026 quarter the four largest (Amazon, Alphabet, Microsoft, Meta) spent about $207 billion on data centers, chips, and equipment, nearly double the prior year's $112 billion: Amazon $75.9 billion, Alphabet $51.4 billion, Microsoft $45.2 billio »
+F30 = 449.54 Md $/an — Dépenses des quatre plus grands hyperscalers en data centers, puces et équipements — Amazon, Alphabet, Microsoft, Meta — dépenses réalisées — trimestre septembre 2025 ; publié : 112.00 Md $ sur 91 jours, ramené à l'année par le code — cabinet_cite useluminix.com 2026-11-19 « In the September 2026 quarter the four largest (Amazon, Alphabet, Microsoft, Meta) spent about $207 billion on data centers, chips, and equipment, nearly double the prior year's $112 billion: Amazon $75.9 billion, Alphabet $51.4 billion, Microsoft $45.2 billio »
+F31 = 304.64 Md $/an — Capex d'Amazon en data centers, puces et équipements — Amazon seul — dépenses réalisées — trimestre septembre 2026 ; publié : 75.90 Md $ sur 91 jours, ramené à l'année par le code — cabinet_cite useluminix.com 2026-11-19 « Amazon $75.9 billion, Alphabet $51.4 billion, Microsoft $45.2 billion, Meta $35 billion. »
+F32 = 206.31 Md $/an — Capex d'Alphabet en data centers, puces et équipements — Alphabet seul — dépenses réalisées — trimestre septembre 2026 ; publié : 51.40 Md $ sur 91 jours, ramené à l'année par le code — cabinet_cite useluminix.com 2026-11-19 « Amazon $75.9 billion, Alphabet $51.4 billion, Microsoft $45.2 billion, Meta $35 billion. »
+F33 = 181.42 Md $/an — Capex de Microsoft en data centers, puces et équipements — Microsoft seul — dépenses réalisées — trimestre septembre 2026 ; publié : 45.20 Md $ sur 91 jours, ramené à l'année par le code — cabinet_cite useluminix.com 2026-11-19 « Amazon $75.9 billion, Alphabet $51.4 billion, Microsoft $45.2 billion, Meta $35 billion. »
+F34 = 140.48 Md $/an — Capex de Meta en data centers, puces et équipements — Meta seul — dépenses réalisées — trimestre septembre 2026 ; publié : 35.00 Md $ sur 91 jours, ramené à l'année par le code — cabinet_cite useluminix.com 2026-11-19 « Amazon $75.9 billion, Alphabet $51.4 billion, Microsoft $45.2 billion, Meta $35 billion. »
+F35 = 730.50 Md $/an — Capex agrégé des hyperscalers (guidance) — top hyperscalers (Microsoft, Amazon, Google/Alphabet, Meta, plus Oracle) — guidance agrégée — 2026 ; publié : 730.00 Md $ sur 365 jours, ramené à l'année par le code — cabinet_cite useluminix.com 2026-11-19 « Their 2026 guidance aggregates ~$730B, with Nvidia CFO Colette Kress projecting the top five hyperscalers near $800B for the year and $1.3T in 2027. »
+F36 = 2,000.00 Md $ — Backlog de l'industrie cloud — cloud industry backlog (hyperscalers) — au trimestre clos août 2026 (Q2 FY2027) — cabinet_cite s201.q4cdn.com  « With cloud
+industry backlog now greater than $2 trillion, CapEx by the top-five hyperscalers is expected to reach nearly $800
+billion in 2026 and $1.3 trillion in 2027. »
+F37 = 184.15 Md $/an — Chiffre d'affaires Hyperscale — Data Center, sous-marché Hyperscale — 6 mois clos le 26 juillet 2026 ; publié : 91.76 Md $ sur 182 jours, ramené à l'année par le code — tiers_publie 2026-08-26 « Revenue	48,710	24,168	91,761	46,428 »
+F38 = 93.17 Md $/an — Chiffre d'affaires Hyperscale — Data Center, sous-marché Hyperscale — 6 mois clos le 27 juillet 2025 ; publié : 46.43 Md $ sur 182 jours, ramené à l'année par le code — tiers_publie 2026-08-26 « Revenue	48,710	24,168	91,761	46,428 »
+F39 = 357.31 Md $/an — Chiffre d'affaires Data Center total — Data Center, tous sous-marchés (Hyperscale, ACIE, Edge Computing) — 3 mois clos le 26 juillet 2026 ; publié : 89.02 Md $ sur 91 jours, ramené à l'année par le code — cabinet_cite s201.q4cdn.com  « Data Center $89,023 $75,246 $41,096 18 % 117 % »
+F40 = 329.67 Md $/an — Chiffre d'affaires Data Center total — Data Center, tous sous-marchés — 6 mois clos le 26 juillet 2026 ; publié : 164.27 Md $ sur 182 jours, ramené à l'année par le code — tiers_publie 2026-08-26 « Revenue	89,023	41,096	164,269	80,208 »
+F41 = 0.22 (soit +22.0 %) sans unité — Concentration de la clientèle directe : part du chiffre d'affaires total d'un client direct — un client direct, principalement segment Compute & Networking (base : chiffre d'affaires total de l'exercice) — exercice clos le 25 janvier 2026 — tiers_publie  « For fiscal year 2026, sales to one direct customer represented 22% of total revenue and sales to another direct customer represented 14% of total revenue, all of which were primarily attributable to the Compute & Networking segment. »
+
+## 4. Estimation
+
+  ▶ prolonger_les_ventes : 315.84 Md / 369.95 Md / 443.24 Md $/an — TIENT
+      croissance_par_trimestre : 0.08 / 0.13 / 0.19 [100 % de l'incertitude] JUGEMENT [0.11, 0.15, 0.13, 0.13, 0.15] — Croissances récentes de la ligne Hyperscale : +12% (Q1 FY27), +13% (Q2 FY27), +23,5% (Q3 FY27). Le +23% est un pic (base de comparaison faible, montée en charge) ; la tendance de fond est ~+12-13%/trimestre. Sur 3,5 trimestres, un rythme central de ~11%/trimes
+      ventes_recentes : 241.37 Md / 241.37 Md / 241.37 Md [0 % de l'incertitude] faits F3 (identique)
+      face aux repères : consensus des analystes pour TOUTE la société, A2 × 0.48, consensus × poids actuel de la ligne (52 %) × 0.98 ; signaux : aucun
+
+  ⇒ RETENU (1 chemin(s)) : 315.84 Md / 369.95 Md / 443.24 Md $/an
+
+
+################ NVDA ('data center', 'hyperscale') A2 — PASSAGE 2
+
+QUESTION : Chiffre d'affaires de NVIDIA CORP sur la ligne « Hyperscale » (dans Data Center), pour les douze mois clos le 2028-01-25, en $ par an. Nous sommes le 2026-12-23. La fenêtre va du 2027-01-26 au 2028-01-25 ; son milieu est le 2027-07-26. L'année civile 2027 convient pour cette fenêtre, l'année civile 2026 pour « l'année en cours ». Le dernier trimestre publié va du 2026-07-27 au 2026-10-25 : son milieu précède celui de la fenêtre de 3.5 trimestres. Une évolution se juge sur cette distance.
+  [lecture #32] 1585883 car. — 0.00175 $ (cumul 0.0308 $) — 25 s
+  [lecture #33] 1588080 car. — 0.00170 $ (cumul 0.0325 $) — 26 s
+   renvoi : 17 refusés, 14 récupérés
+
+## 1. Carnet après le dossier : 26 faits, 0 refus
+  [lecture #34] 9330 car. — 0.00026 $ (cumul 0.0327 $) — 17 s
+  [lecture #35] 7544 car. — 0.00020 $ (cumul 0.0329 $) — 3 s
+  [lecture #36] 7544 car. — 0.00006 $ (cumul 0.0330 $) — 3 s
+  [lecture #37] 7544 car. — 0.00007 $ (cumul 0.0331 $) — 4 s
+  [lecture #38] 7544 car. — 0.00006 $ (cumul 0.0331 $) — 3 s
+  [lecture #39] 7544 car. — 0.00006 $ (cumul 0.0332 $) — 10 s
+
+## 2. Tour 1 : 26 faits au carnet
+   prolonger_les_ventes → 315.84 Md / 381.51 Md / 483.53 Md $/an
+  [lecture #40] 5453 car. — 0.00019 $ (cumul 0.0334 $) — 22 s
+   manque : nombre de clients actifs Hyperscale (aucun fait : NVIDIA ne publie pas de base de clients  = Nombre d'opérateurs de centres de données à très grande échelle (hyperscalers : Microsoft, Amazon, Google, Meta, Oracle, etc.) achetant des GPU NVIDIA pour leurs clusters → « NVIDIA hyperscale customers number GPU cloud service providers list 2027 »
+   manque : nombre de nouveaux clients Hyperscale par an = Nombre de nouveaux hyperscalers ou opérateurs de cloud à grande échelle ayant commencé à déployer des GPU NVIDIA d'une année sur l'autre (nouveaux comptes Hyperscale gagn → « NVIDIA new hyperscale customers added per year GPU cloud adoption 2027 »
+   manque : budget des clients Hyperscale pour la fenêtre 2027-01-26 à 2028-01-25 = Dépenses d'investissement (capex) prévues par les hyperscalers — Microsoft, Amazon, Google, Meta, Oracle — en infrastructures d'IA et centres de données pour l'année 2027 → « hyperscaler AI data center capex 2027 Microsoft Amazon Google Meta spending forecast »
+  [lecture #41] 59859 car. — 0.00164 $ (cumul 0.0350 $) — 13 s
+  [lecture #42] 61037 car. — 0.00034 $ (cumul 0.0354 $) — 9 s
+   renvoi : 6 refusés, 0 récupérés
+   refus : Capex combiné (cash capex) prévu des cinq hyperscalers Alphabet, Amazon, Meta, Microsoft, Oracle (Alphabet, Amazon, Meta Platforms, Microsoft, Oracle — cash capex combiné) : « J.P. Morgan » n'est pas nommé dans la phrase
+   refus : Capex combiné (cash capex) des cinq hyperscalers, croissance d'une année sur l'autre (Alphabet, Amazon, Meta Platforms, Microsoft, Oracle — cash capex combiné) : « J.P. Morgan » n'est pas nommé dans la phrase citée (D3)
+   refus : Capex d'Alphabet prévu (cash capex) (Alphabet — cash capex) : « J.P. Morgan » n'est pas nommé dans la phrase citée (D3)
+   refus : Capex d'Alphabet de l'année en cours (cash capex) (Alphabet — cash capex) : « J.P. Morgan » n'est pas nommé dans la phrase citée (D3)
+   refus : Capex de Microsoft prévu (Microsoft — capex) : « J.P. Morgan » n'est pas nommé dans la phrase citée (D3)
+   refus : Capex IA cumulé prévu pour la période 2027-2031 (AI data center spending global) (AI data center spending global — cumul 2027-2031) : « J.P. Morgan » n'est pas nommé dans la phrase citée (D3)
+   3 documents lus, 8 écartés, 4 faits nouveaux
+  [lecture #43] 11392 car. — 0.00020 $ (cumul 0.0356 $) — 5 s
+  [lecture #44] 9853 car. — 0.00030 $ (cumul 0.0359 $) — 7 s
+  [lecture #45] 9853 car. — 0.00005 $ (cumul 0.0359 $) — 3 s
+  [lecture #46] 9853 car. — 0.00006 $ (cumul 0.0360 $) — 4 s
+  [lecture #47] 9853 car. — 0.00006 $ (cumul 0.0360 $) — 3 s
+  [lecture #48] 9853 car. — 0.00006 $ (cumul 0.0361 $) — 11 s
+  [lecture #49] 10539 car. — 0.00037 $ (cumul 0.0364 $) — 5 s
+  [lecture #50] 10539 car. — 0.00009 $ (cumul 0.0365 $) — 4 s
+  [lecture #51] 10539 car. — 0.00008 $ (cumul 0.0366 $) — 4 s
+  [lecture #52] 10539 car. — 0.00010 $ (cumul 0.0367 $) — 4 s
+  [lecture #53] 10539 car. — 0.00011 $ (cumul 0.0368 $) — 5 s
+
+## 2. Tour 2 : 30 faits au carnet
+   prolonger_les_ventes → 315.84 Md / 369.95 Md / 456.39 Md $/an
+   depense_des_clients → 378.90 Md / 462.83 Md / 561.93 Md $/an
+  [lecture #54] 5449 car. — 0.00006 $ (cumul 0.0369 $) — 13 s
+   manque : facteur par lequel multiplier « ventes_recentes » pour le ramener au périmètre voulu (les  = Le rapport entre le revenu Hyperscale de NVIDIA sur l'ensemble de l'année civile 2026 (quatre trimestres fiscaux FY26 Q4 à FY27 Q3) et le seul dernier trimestre publié (Q → « NVIDIA Hyperscale revenue Data Center full year 2026 quarterly results Q4 FY26 Q1 FY27 Q2 FY27 Q3 FY27 hyperscalers »
+  [lecture #55] 124844 car. — 0.00274 $ (cumul 0.0396 $) — 12 s
+   5 documents lus, 0 écartés, 3 faits nouveaux
+  [lecture #56] 12090 car. — 0.00016 $ (cumul 0.0398 $) — 21 s
+  [lecture #57] 10304 car. — 0.00014 $ (cumul 0.0399 $) — 4 s
+  [lecture #58] 10304 car. — 0.00007 $ (cumul 0.0400 $) — 4 s
+  [lecture #59] 10304 car. — 0.00006 $ (cumul 0.0401 $) — 12 s
+  [lecture #60] 10304 car. — 0.00007 $ (cumul 0.0401 $) — 4 s
+  [lecture #61] 10304 car. — 0.00007 $ (cumul 0.0402 $) — 4 s
+  [lecture #62] 11112 car. — 0.00037 $ (cumul 0.0406 $) — 5 s
+  [lecture #63] 11112 car. — 0.00011 $ (cumul 0.0407 $) — 6 s
+  [lecture #64] 11112 car. — 0.00008 $ (cumul 0.0408 $) — 5 s
+  [lecture #65] 11112 car. — 0.00011 $ (cumul 0.0409 $) — 25 s
+  [lecture #66] 11112 car. — 0.00010 $ (cumul 0.0410 $) — 4 s
+  [lecture #67] 11112 car. — 0.00009 $ (cumul 0.0411 $) — 5 s
+  [lecture #68] 11112 car. — 0.00042 $ (cumul 0.0415 $) — 10 s
+
+## 2. Tour 3 : 33 faits au carnet
+   prolonger_les_ventes → 315.84 Md / 369.95 Md / 443.24 Md $/an
+   depense_des_clients → 330.77 Md / 392.23 Md / 493.52 Md $/an
+
+## 3. Carnet final
+F1 = 172.80 Md $/an — ventes de la ligne du 2026-01-26 au 2026-04-26 — publié : 43.05 Md $ sur 91 jours, ramené à l'année par le code — comptes de la société (classeur)
+F2 = 195.51 Md $/an — ventes de la ligne du 2026-04-27 au 2026-07-26 — publié : 48.71 Md $ sur 91 jours, ramené à l'année par le code — comptes de la société (classeur)
+F3 = 241.37 Md $/an — ventes de la ligne du 2026-07-27 au 2026-10-25 — publié : 60.14 Md $ sur 91 jours, ramené à l'année par le code — comptes de la société (classeur)
+F4 = 0.131 (soit +13.1 %) sans unité — croissance des ventes de la ligne d'un trimestre sur l'autre, trimestre clos le 2026-07-26, calculée par le code — comptes de la société (classeur)
+F5 = 0.235 (soit +23.5 %) sans unité — croissance des ventes de la ligne d'un trimestre sur l'autre, trimestre clos le 2026-10-25, calculée par le code — comptes de la société (classeur)
+F6 = 0.23 (soit +23.0 %) sans unité — Croissance trimestre sur trimestre du revenu Hyperscale — Data Center, sous-marché Hyperscale — Q3 FY27 vs Q2 FY27 — societe 2026-11-17 « Hyperscale	60.1	48.7	35.1	23%	71% »
+F7 = 0.13 (soit +13.0 %) sans unité — Croissance trimestre sur trimestre du revenu Hyperscale — Data Center, sous-marché Hyperscale — Q2 FY27 vs Q1 FY27 — societe 2026-08-26 « Hyperscale	48,710	43,050	24,168	13%	102% »
+F8 = 0.12 (soit +12.0 %) sans unité — Croissance trimestre sur trimestre du revenu Hyperscale — Data Center, sous-marché Hyperscale — Q1 FY27 vs Q4 FY26 — societe 2026-05-20 « Hyperscale	37,869	33,814	17,599	12%	115% »
+F9 = 0.71 (soit +71.0 %) sans unité — Croissance annuelle du revenu Hyperscale — Data Center, sous-marché Hyperscale — Q3 FY27 vs Q3 FY26 — societe 2026-11-17 « Hyperscale	60.1	48.7	35.1	23%	71% »
+F10 = 484.52 Md $/an [PRÉVISION DE VENTES DE LA SOCIÉTÉ : n'entre dans aucune case] — Prévision de revenu total — NVIDIA consolidé, hors tout revenu Data Center compute de Chine — Q4 FY27 (trimestre de 14 semaines) ; publié : 130.00 Md $ sur 98 jours, ramené à l'année par le code — societe 2026-11-17 « Revenue is expected to be $130.0 billion, plus or minus 3%. »
+F11 = 390.00 Md $ — Engagements d'approvisionnement et de capacité — supply and capacity commitments — au Oct 25, 2026 — societe 2026-12-09 « increasing supply commitments to $390 billion »
+F12 = 0.5 (soit +50.0 %) sans unité — Revenu Hyperscale, part du revenu Data Center — Data Center, sous-marché Hyperscale — Q1 FY27 — societe 2026-05-20 « Hyperscale revenue increased sequentially and remained at approximately 50% of Data Center revenue »
+F13 = 203.22 Md $/an — Revenu Hyperscale — Data Center, sous-marché Hyperscale, cumul neuf mois — Nine Months Ended Oct 25, 2026 ; publié : 151.90 Md $ sur 273 jours, ramené à l'année par le code — societe 2026-12-09 « Hyperscale	60,136	35,140	151,897	81,568 »
+F14 = 141.04 Md $/an — Revenu Hyperscale — Data Center, sous-marché Hyperscale, trimestre comparable année précédente — Three Months Ended Oct 26, 2025 ; publié : 35.14 Md $ sur 91 jours, ramené à l'année par le code — societe 2026-12-09 « Hyperscale	60,136	35,140	151,897	81,568 »
+F15 = 109.13 Md $/an — Revenu Hyperscale — Data Center, sous-marché Hyperscale, cumul neuf mois année précédente — Nine Months Ended Oct 26, 2025 ; publié : 81.57 Md $ sur 273 jours, ramené à l'année par le code — societe 2026-12-09 « Hyperscale	60,136	35,140	151,897	81,568 »
+F16 = 97.00 Md $/an — Revenu Hyperscale — Data Center, sous-marché Hyperscale, trimestre comparable année précédente — Q2 FY26 ; publié : 24.17 Md $ sur 91 jours, ramené à l'année par le code — societe 2026-08-26 « Hyperscale	48,710	43,050	24,168	13%	102% »
+F17 = 152.00 Md $/an — Revenu Hyperscale — Data Center, sous-marché Hyperscale, trimestre — Q1 FY27 ; publié : 37.87 Md $ sur 91 jours, ramené à l'année par le code — societe 2026-05-20 « Hyperscale	37,869	33,814	17,599	12%	115% »
+F18 = 135.72 Md $/an — Revenu Hyperscale — Data Center, sous-marché Hyperscale, trimestre précédent — Q4 FY26 ; publié : 33.81 Md $ sur 91 jours, ramené à l'année par le code — societe 2026-05-20 « Hyperscale	37,869	33,814	17,599	12%	115% »
+F19 = 70.64 Md $/an — Revenu Hyperscale — Data Center, sous-marché Hyperscale, trimestre comparable année précédente — Q1 FY26 ; publié : 17.60 Md $ sur 91 jours, ramené à l'année par le code — societe 2026-05-20 « Hyperscale	37,869	33,814	17,599	12%	115% »
+F20 = 431.92 Md $/an — Revenu Data Center — Data Center total (Hyperscale + ACIE), trimestre — Three Months Ended Oct 25, 2026 ; publié : 107.61 Md $ sur 91 jours, ramené à l'année par le code — societe 2026-12-09 « Data Center	$107,610	$51,215	$271,879	$131,423 »
+F21 = 363.75 Md $/an — Revenu Data Center — Data Center total, cumul neuf mois — Nine Months Ended Oct 25, 2026 ; publié : 271.88 Md $ sur 273 jours, ramené à l'année par le code — societe 2026-12-09 « Data Center	$107,610	$51,215	$271,879	$131,423 »
+F22 = 190.55 Md $/an — Revenu AI Clouds, Industrial, & Enterprise (ACIE) — Data Center, sous-marché ACIE, trimestre — Three Months Ended Oct 25, 2026 ; publié : 47.47 Md $ sur 91 jours, ramené à l'année par le code — societe 2026-12-09 « AI Clouds, Industrial, & Enterprise	47,474	16,075	119,982	49,855 »
+F23 = 464.97 Md $/an — Revenu total — NVIDIA consolidé, trimestre — Three Months Ended Oct 25, 2026 ; publié : 115.84 Md $ sur 91 jours, ramené à l'année par le code — societe 2026-12-09 « Revenue	$115,844	$57,006	$293,681	$147,811 »
+F24 = 392.92 Md $/an — Revenu total — NVIDIA consolidé, cumul neuf mois — Nine Months Ended Oct 25, 2026 ; publié : 293.68 Md $ sur 273 jours, ramené à l'année par le code — societe 2026-12-09 « Revenue	$115,844	$57,006	$293,681	$147,811 »
+F25 = 193.87 Md $/an — Revenu Data Center — Data Center total, exercice fiscal 2026 — Year Ended Jan 25, 2026 ; publié : 193.74 Md $ sur 365 jours, ramené à l'année par le code — societe 2026-02-25 « Data Center	$193,737	$115,186	$47,525 »
+F26 = 216.09 Md $/an — Revenu total — NVIDIA consolidé, exercice fiscal 2026 — Year Ended Jan 25, 2026 ; publié : 215.94 Md $ sur 365 jours, ramené à l'année par le code — societe 2026-02-25 « Revenue	$215,938	$130,497	$60,922 »
+F27 = 830.84 Md $/an — Dépenses combinées en data centers, puces et équipements des quatre plus grands hyperscalers — Amazon, Alphabet, Microsoft, Meta — data centers, chips, equipment — trimestre septembre 2026 ; publié : 207.00 Md $ sur 91 jours, ramené à l'année par le code — cabinet_cite useluminix.com 2026-11-19 « In the September 2026 quarter the four largest (Amazon, Alphabet, Microsoft, Meta) spent about $207 billion on data centers, chips, and equipment, nearly double the prior year's $112 billion: Amazon $75.9 billion, Alphabet $51.4 billion, Microsoft $45.2 billio »
+F28 = 449.54 Md $/an — Dépenses combinées en data centers, puces et équipements des quatre plus grands hyperscalers, même trimestre de l'année précédente — Amazon, Alphabet, Microsoft, Meta — data centers, chips, equipment — trimestre septembre 2025 ; publié : 112.00 Md $ sur 91 jours, ramené à l'année par le code — cabinet_cite useluminix.com 2026-11-19 « In the September 2026 quarter the four largest (Amazon, Alphabet, Microsoft, Meta) spent about $207 billion on data centers, chips, and equipment, nearly double the prior year's $112 billion: Amazon $75.9 billion, Alphabet $51.4 billion, Microsoft $45.2 billio »
+F29 = 1,300.89 Md $/an — Dépenses des cinq premiers hyperscalers attendues par la direction de NVIDIA — top five hyperscalers — spending — calendar 2026 et 2027 ; publié : 1,300.00 Md $ sur 365 jours, ramené à l'année par le code — cabinet_cite Colette Kress 2026-11-19 « Colette Kress has said the top five hyperscalers are on a path toward nearly $800 billion of spending in calendar 2026 and about $1.3 trillion in 2027. »
+F30 = 800.55 Md $/an — Dépenses des cinq premiers hyperscalers attendues par la direction de NVIDIA, année en cours — top five hyperscalers — spending — calendar 2026 ; publié : 800.00 Md $ sur 365 jours, ramené à l'année par le code — cabinet_cite Colette Kress 2026-11-19 « Colette Kress has said the top five hyperscalers are on a path toward nearly $800 billion of spending in calendar 2026 and about $1.3 trillion in 2027. »
+F31 = 357.22 Md $/an — Revenu Data Center total — Data Center — Q2 FY27 (trimestre clos le 2026-07-26) ; publié : 89.00 Md $ sur 91 jours, ramené à l'année par le code — tiers_publie  « Data Center	$107.6	$89.0	$51.2	21%	110% »
+F32 = 205.50 Md $/an — Revenu Data Center total — Data Center — Q3 FY26 (trimestre clos le 2025-10-26) ; publié : 51.20 Md $ sur 91 jours, ramené à l'année par le code — tiers_publie  « Data Center	$107.6	$89.0	$51.2	21%	110% »
+F33 = 250.11 Md $/an — Revenu Data Center total — Data Center — Q4 FY26 (trimestre clos le 2026-01-25) ; publié : 62.31 Md $ sur 91 jours, ramené à l'année par le code — tiers_publie 2026-02-25 « Data Center	$62,314	$51,215	$35,580	22%	75% »
+
+## 4. Estimation
+
+  ▶ prolonger_les_ventes : 315.84 Md / 369.95 Md / 443.24 Md $/an — TIENT
+      croissance_par_trimestre : 0.08 / 0.13 / 0.19 [100 % de l'incertitude] JUGEMENT [0.13, 0.13, 0.13, 0.13, 0.13] — Deux derniers T/T observés : +13% puis +23% (F4, F5/F6), soit une accélération récente ; la moyenne des deux (~18%) est un point haut, mais la croissance séquentielle Hyperscale décélère typiquement après un pic (F8 +12%, F7 +13%, F6 +23%). Sur 3,5 trimestres 
+      ventes_recentes : 241.37 Md / 241.37 Md / 241.37 Md [0 % de l'incertitude] faits F3 (identique)
+      face aux repères : consensus des analystes pour TOUTE la société, A2 × 0.48, consensus × poids actuel de la ligne (52 %) × 0.98 ; signaux : aucun
+
+  ▶ depense_des_clients : 330.77 Md / 392.23 Md / 493.52 Md $/an — TIENT
+      evolution_de_la_part : 0.85 / 1 / 1.2 [77 % de l'incertitude] JUGEMENT [1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0] — Repère calculé : part actuelle 30 %, budget fenêtre ÷ budget récent ×1.62, à part inchangée la ligne ferait 392 Md$/an. Rien ne force une hausse de part ; la croissance de la ligne (+13 %, +23 % T/T) suit celle du budget hyperscalers (×1.62 sur la fenêtre). Ce
+      passage_ventes_recentes : 0.95 / 1 / 1.15 [23 % de l'incertitude] JUGEMENT [1.55, 1.0, 1.0, 1.0, 1.15] — ventes_recentes = 241.37 Md$/an est le trimestre clos 2026-10-25 annualisé ; le périmètre voulu est l'année civile 2026 (fenêtre glissante autour de mi-2026). Les trimestres FY27 connus (172.8, 195.5, 241.4) montrent une accélération ; l'année civile 2026 est 
+      depense_visee : 1,300.89 Md / 1,300.89 Md / 1,300.89 Md [0 % de l'incertitude] faits F29 (plus_large)
+      depense_recente : 800.55 Md / 800.55 Md / 800.55 Md [0 % de l'incertitude] faits F30 (plus_large)
+      ventes_recentes : 241.37 Md / 241.37 Md / 241.37 Md [0 % de l'incertitude] faits F3 (plus_etroit)
+      face aux repères : consensus des analystes pour TOUTE la société, A2 × 0.51, consensus × poids actuel de la ligne (52 %) × 1.04 ; signaux : aucun
+
+  ⇒ RETENU (2 chemin(s)) : 333.11 Md / 379.09 Md / 431.42 Md $/an ; les chemins s'écartent d'un facteur 1.1
+
+
+################ NVDA ('data center', 'hyperscale') A2 — PASSAGE 3
+
+QUESTION : Chiffre d'affaires de NVIDIA CORP sur la ligne « Hyperscale » (dans Data Center), pour les douze mois clos le 2028-01-25, en $ par an. Nous sommes le 2026-12-23. La fenêtre va du 2027-01-26 au 2028-01-25 ; son milieu est le 2027-07-26. L'année civile 2027 convient pour cette fenêtre, l'année civile 2026 pour « l'année en cours ». Le dernier trimestre publié va du 2026-07-27 au 2026-10-25 : son milieu précède celui de la fenêtre de 3.5 trimestres. Une évolution se juge sur cette distance.
+  [lecture #69] 1585883 car. — 0.00177 $ (cumul 0.0433 $) — 24 s
+  [lecture #70] 1586258 car. — 0.00181 $ (cumul 0.0451 $) — 24 s
+   renvoi : 1 refusés, 3 récupérés
+
+## 1. Carnet après le dossier : 29 faits, 8 refus
+   refus : Chiffre d'affaires Hyperscale (Data Center, sous-marché Hyperscale) : citation refusée par la base de connaissance (D12) — extrait introuvable dans le texte rapporté : 'Hyperscale\t60,136\t35,140\t151,897\t81,568'
+   refus : Chiffre d'affaires Hyperscale (Data Center, sous-marché Hyperscale) : citation refusée par la base de connaissance (D12) — extrait introuvable dans le texte rapporté : 'Hyperscale\t60,136\t35,140\t151,897\t81,568'
+   refus : Chiffre d'affaires Hyperscale (Data Center, sous-marché Hyperscale) : citation refusée par la base de connaissance (D12) — extrait introuvable dans le texte rapporté : 'Hyperscale\t60,136\t35,140\t151,897\t81,568'
+   refus : Chiffre d'affaires Hyperscale (Data Center, sous-marché Hyperscale) : citation refusée par la base de connaissance (D12) — extrait introuvable dans le texte rapporté : 'Hyperscale\t60,136\t35,140\t151,897\t81,568'
+   refus : Chiffre d'affaires Hyperscale (Data Center, sous-marché Hyperscale) : citation refusée par la base de connaissance (D11) — extrait introuvable dans le texte rapporté : 'Hyperscale\t60,136\t35,140\t151,897\t81,568'
+   refus : Chiffre d'affaires Hyperscale (Data Center, sous-marché Hyperscale) : citation refusée par la base de connaissance (D11) — extrait introuvable dans le texte rapporté : 'Hyperscale\t60,136\t35,140\t151,897\t81,568'
+   refus : Chiffre d'affaires Hyperscale (Data Center, sous-marché Hyperscale) : citation refusée par la base de connaissance (D11) — extrait introuvable dans le texte rapporté : 'Hyperscale\t60,136\t35,140\t151,897\t81,568'
+   refus : Chiffre d'affaires Hyperscale (Data Center, sous-marché Hyperscale) : citation refusée par la base de connaissance (D11) — extrait introuvable dans le texte rapporté : 'Hyperscale\t60,136\t35,140\t151,897\t81,568'
+  [lecture #71] 10153 car. — 0.00030 $ (cumul 0.0454 $) — 5 s
+  [lecture #72] 8420 car. — 0.00030 $ (cumul 0.0457 $) — 3 s
+  [lecture #73] 8420 car. — 0.00006 $ (cumul 0.0457 $) — 7 s
+  [lecture #74] 8420 car. — 0.00006 $ (cumul 0.0458 $) — 4 s
+  [lecture #75] 8420 car. — 0.00006 $ (cumul 0.0459 $) — 3 s
+  [lecture #76] 8420 car. — 0.00006 $ (cumul 0.0459 $) — 3 s
+
+## 2. Tour 1 : 29 faits au carnet
+   prolonger_les_ventes → 256.00 Md / 301.09 Md / 351.17 Md $/an
+  [lecture #77] 5409 car. — 0.00021 $ (cumul 0.0461 $) — 14 s
+   manque : nombre de clients actifs Hyperscale (aucun fait de base de clients dans le carnet) = Nombre de clients hyperscale (opérateurs de très grands centres de données : Microsoft, Amazon, Google, Meta, Oracle, etc.) achetant des GPU/accélérateurs NVIDIA pour leu → « NVIDIA hyperscale customers number data center GPU cloud service providers 2027 »
+   manque : nombre de nouveaux clients Hyperscale par an (aucun fait de population) = Nombre de nouveaux clients hyperscale (nouveaux opérateurs de cloud/centres de données de très grande taille) ayant commencé à acheter des accélérateurs NVIDIA pour leurs → « NVIDIA new hyperscale customers added per year data center GPU cloud providers 2027 »
+   manque : budget des clients Hyperscale pour la fenêtre 2027-01-26 à 2028-01-25 (aucun fait de budge = Dépenses d'investissement (capex) prévues par les grands opérateurs hyperscale (Microsoft, Amazon, Google, Meta, Oracle…) en infrastructures de centres de données et serv → « hyperscaler capex 2027 data center AI infrastructure spending Microsoft Amazon Google Meta forecast »
+  [lecture #78] 782837 car. — 0.01497 $ (cumul 0.0611 $) — 15 s
+   3 documents lus, 9 écartés, 8 faits nouveaux
+  [lecture #79] 13672 car. — 0.00022 $ (cumul 0.0613 $) — 5 s
+  [lecture #80] 11964 car. — 0.00037 $ (cumul 0.0617 $) — 5 s
+  [lecture #81] 11964 car. — 0.00006 $ (cumul 0.0617 $) — 4 s
+  [lecture #82] 11964 car. — 0.00006 $ (cumul 0.0618 $) — 3 s
+  [lecture #83] 11964 car. — 0.00007 $ (cumul 0.0619 $) — 4 s
+  [lecture #84] 11964 car. — 0.00006 $ (cumul 0.0619 $) — 3 s
+  [lecture #85] 12514 car. — 0.00041 $ (cumul 0.0623 $) — 20 s
+  [lecture #86] 12514 car. — 0.00006 $ (cumul 0.0624 $) — 3 s
+  [lecture #87] 12514 car. — 0.00007 $ (cumul 0.0625 $) — 4 s
+  [lecture #88] 12514 car. — 0.00006 $ (cumul 0.0625 $) — 3 s
+  [lecture #89] 12514 car. — 0.00006 $ (cumul 0.0626 $) — 3 s
+
+## 2. Tour 2 : 37 faits au carnet
+   prolonger_les_ventes → 256.00 Md / 293.23 Md / 351.17 Md $/an
+   depense_des_clients → 280.70 Md / 330.24 Md / 412.80 Md $/an
+  [lecture #90] 5270 car. — 0.00006 $ (cumul 0.0626 $) — 3 s
+   manque : nombre de clients actifs Hyperscale (aucun fait : NVIDIA ne publie pas de base de clients) = Nombre de clients hyperscale (opérateurs de datacenters à très grande échelle : Microsoft, Amazon, Google, Meta, Oracle, etc.) achetant des GPU NVIDIA pour leurs clusters → « NVIDIA hyperscale customers number cloud service providers Microsoft Amazon Google Meta GPU data center »
+   manque : nombre de nouveaux clients Hyperscale par an = Nombre de nouveaux clients hyperscale ayant commencé à acheter des GPU NVIDIA pour leurs datacenters d'IA au cours d'une année (nouveaux entrants dans la base Hyperscale, → « NVIDIA new hyperscale customers added per year neocloud sovereign AI data center GPU buyers »
+  [lecture #91] 160784 car. — 0.00286 $ (cumul 0.0655 $) — 13 s
+  [lecture #92] 162506 car. — 0.00051 $ (cumul 0.0660 $) — 11 s
+   renvoi : 6 refusés, 0 récupérés
+   refus : Revenu Hyperscale (sous-segment du Data Center) (Hyperscale, sous-segment du Data Center de NVIDIA) : D4 n'est ni de la société ni d'une autre société : un chiffre n'y compte que par le cabinet ou le fournisseur qu'il ci
+   refus : Revenu Hyperscale (sous-segment du Data Center) (Hyperscale, sous-segment du Data Center de NVIDIA) : D3 n'est ni de la société ni d'une autre société : un chiffre n'y compte que par le cabinet ou le fournisseur qu'il ci
+   refus : Croissance séquentielle du revenu Hyperscale (Hyperscale, sous-segment du Data Center de NVIDIA) : D3 n'est ni de la société ni d'une autre société : un chiffre n'y compte que par le cabinet ou le fournisseur qu'il cite,
+   refus : Part du revenu Data Center provenant des hyperscalers (Hyperscale en % du revenu Data Center de NVIDIA) : D3 n'est ni de la société ni d'une autre société : un chiffre n'y compte que par le cabinet ou le fournisseur qu'i
+   refus : Revenu Hyperscale (sous-segment du Data Center) (Hyperscale, sous-segment du Data Center de NVIDIA) : D5 n'est ni de la société ni d'une autre société : un chiffre n'y compte que par le cabinet ou le fournisseur qu'il ci
+   6 documents lus, 2 écartés, 0 faits nouveaux
+   (rien de neuf : arrêt)
+
+## 3. Carnet final
+F1 = 172.80 Md $/an — ventes de la ligne du 2026-01-26 au 2026-04-26 — publié : 43.05 Md $ sur 91 jours, ramené à l'année par le code — comptes de la société (classeur)
+F2 = 195.51 Md $/an — ventes de la ligne du 2026-04-27 au 2026-07-26 — publié : 48.71 Md $ sur 91 jours, ramené à l'année par le code — comptes de la société (classeur)
+F3 = 241.37 Md $/an — ventes de la ligne du 2026-07-27 au 2026-10-25 — publié : 60.14 Md $ sur 91 jours, ramené à l'année par le code — comptes de la société (classeur)
+F4 = 0.131 (soit +13.1 %) sans unité — croissance des ventes de la ligne d'un trimestre sur l'autre, trimestre clos le 2026-07-26, calculée par le code — comptes de la société (classeur)
+F5 = 0.235 (soit +23.5 %) sans unité — croissance des ventes de la ligne d'un trimestre sur l'autre, trimestre clos le 2026-10-25, calculée par le code — comptes de la société (classeur)
+F6 = 203.22 Md $/an — Chiffre d'affaires Hyperscale — Data Center, sous-marché Hyperscale — neuf mois clos Oct 25, 2026 ; publié : 151.90 Md $ sur 273 jours, ramené à l'année par le code — societe 2026-12-09 « Hyperscale	60,136	35,140	151,897	81,568 »
+F7 = 141.04 Md $/an — Chiffre d'affaires Hyperscale — Data Center, sous-marché Hyperscale — trois mois clos Oct 26, 2025 ; publié : 35.14 Md $ sur 91 jours, ramené à l'année par le code — societe 2026-12-09 « Hyperscale	60,136	35,140	151,897	81,568 »
+F8 = 152.00 Md $/an — Chiffre d'affaires Hyperscale — Data Center, sous-marché Hyperscale — trois mois clos Apr 26, 2026 ; publié : 37.87 Md $ sur 91 jours, ramené à l'année par le code — societe 2026-05-20 « Hyperscale	37,869	33,814	17,599	12%	115% »
+F9 = 135.72 Md $/an — Chiffre d'affaires Hyperscale — Data Center, sous-marché Hyperscale — trois mois clos Jan 25, 2026 ; publié : 33.81 Md $ sur 91 jours, ramené à l'année par le code — societe 2026-05-20 « Hyperscale	37,869	33,814	17,599	12%	115% »
+F10 = 70.64 Md $/an — Chiffre d'affaires Hyperscale — Data Center, sous-marché Hyperscale — trois mois clos Oct 26, 2025 ; publié : 17.60 Md $ sur 91 jours, ramené à l'année par le code — societe 2026-05-20 « Hyperscale	37,869	33,814	17,599	12%	115% »
+F11 = 97.00 Md $/an — Chiffre d'affaires Hyperscale — Data Center, sous-marché Hyperscale — trois mois clos Jul 27, 2025 ; publié : 24.17 Md $ sur 91 jours, ramené à l'année par le code — societe 2026-08-26 « Hyperscale	48,710	43,050	24,168	13%	102% »
+F12 = 431.92 Md $/an — Chiffre d'affaires Data Center — Data Center total — trois mois clos Oct 25, 2026 ; publié : 107.61 Md $ sur 91 jours, ramené à l'année par le code — societe 2026-12-09 « Data Center	$107,610	$51,215	$271,879	$131,423 »
+F13 = 363.75 Md $/an — Chiffre d'affaires Data Center — Data Center total — neuf mois clos Oct 25, 2026 ; publié : 271.88 Md $ sur 273 jours, ramené à l'année par le code — societe 2026-12-09 « Data Center	$107,610	$51,215	$271,879	$131,423 »
+F14 = 357.22 Md $/an — Chiffre d'affaires Data Center — Data Center total — trois mois clos Jul 26, 2026 ; publié : 89.00 Md $ sur 91 jours, ramené à l'année par le code — societe 2026-11-17 « Data Center	$107.6	$89.0	$51.2	21%	110% »
+F15 = 302.02 Md $/an — Chiffre d'affaires Data Center — Data Center total — trois mois clos Apr 26, 2026 ; publié : 75.25 Md $ sur 91 jours, ramené à l'année par le code — societe 2026-05-20 « Data Center	$75,246	$62,314	$39,112	21%	92% »
+F16 = 250.11 Md $/an — Chiffre d'affaires Data Center — Data Center total — trois mois clos Jan 25, 2026 ; publié : 62.31 Md $ sur 91 jours, ramené à l'année par le code — societe 2026-05-20 « Data Center	$75,246	$62,314	$39,112	21%	92% »
+F17 = 205.56 Md $/an — Chiffre d'affaires Data Center — Data Center total — trois mois clos Oct 26, 2025 ; publié : 51.22 Md $ sur 91 jours, ramené à l'année par le code — societe 2026-12-09 « Data Center	$107,610	$51,215	$271,879	$131,423 »
+F18 = 164.95 Md $/an — Chiffre d'affaires Data Center — Data Center total — trois mois clos Jul 27, 2025 ; publié : 41.10 Md $ sur 91 jours, ramené à l'année par le code — societe 2026-08-26 « Data Center	$89,023	$75,246	$41,096	18%	117% »
+F19 = 156.99 Md $/an — Chiffre d'affaires Data Center — Data Center total — trois mois clos Apr 27, 2025 ; publié : 39.11 Md $ sur 91 jours, ramené à l'année par le code — societe 2026-05-20 « Data Center	$75,246	$62,314	$39,112	21%	92% »
+F20 = 464.97 Md $/an — Chiffre d'affaires total — NVIDIA consolidé — trois mois clos Oct 25, 2026 ; publié : 115.84 Md $ sur 91 jours, ramené à l'année par le code — societe 2026-12-09 « Revenue	$115,844	$57,006	$293,681	$147,811 »
+F21 = 392.92 Md $/an — Chiffre d'affaires total — NVIDIA consolidé — neuf mois clos Oct 25, 2026 ; publié : 293.68 Md $ sur 273 jours, ramené à l'année par le code — societe 2026-12-09 « Revenue	$115,844	$57,006	$293,681	$147,811 »
+F22 = 216.09 Md $/an — Chiffre d'affaires total — NVIDIA consolidé — exercice clos Jan 25, 2026 ; publié : 215.94 Md $ sur 365 jours, ramené à l'année par le code — societe 2026-02-25 « Revenue	$215,938	$130,497	$60,922 »
+F23 = 484.52 Md $/an [PRÉVISION DE VENTES DE LA SOCIÉTÉ : n'entre dans aucune case] — Prévision de chiffre d'affaires total — NVIDIA consolidé, Q4 FY27, inclut une semaine supplémentaire, exclut tout Data Center compute de Chine — quatre mois clos Jan 31, 2027 (Q4 FY27) ; publié : 130.00 Md $ sur 98 jours, ramené à l'année par le code — societe 2026-11-17 « Revenue is expected to be $130.0 billion, plus or minus 3%. NVIDIA is not assuming any Data Center compute revenue from China in its outlook. »
+F24 = 0.23 (soit +23.0 %) sans unité — Croissance du chiffre d'affaires Hyperscale — Data Center, sous-marché Hyperscale, trimestre sur trimestre — Q3 FY27 vs Q2 FY27 — societe 2026-11-17 « Hyperscale	60.1	48.7	35.1	23%	71% »
+F25 = 0.71 (soit +71.0 %) sans unité — Croissance du chiffre d'affaires Hyperscale — Data Center, sous-marché Hyperscale, un an sur l'autre — Q3 FY27 vs Q3 FY26 — societe 2026-11-17 « Hyperscale	60.1	48.7	35.1	23%	71% »
+F26 = 0.13 (soit +13.0 %) sans unité — Croissance du chiffre d'affaires Hyperscale — Data Center, sous-marché Hyperscale, trimestre sur trimestre — Q2 FY27 vs Q1 FY27 — societe 2026-08-26 « Hyperscale	48,710	43,050	24,168	13%	102% »
+F27 = 109.13 Md $/an — Chiffre d'affaires Hyperscale — Data Center, sous-marché Hyperscale — neuf mois clos le 2025-10-26 ; publié : 81.57 Md $ sur 273 jours, ramené à l'année par le code — societe 2026-12-09 « Hyperscale	60,136	35,140	151,897	81,568 »
+F28 = 184.15 Md $/an — Chiffre d'affaires Hyperscale — Data Center, sous-marché Hyperscale — six mois clos le 2026-07-26 ; publié : 91.76 Md $ sur 182 jours, ramené à l'année par le code — societe 2026-08-26 « Hyperscale	48,710	24,168	91,761	46,428 »
+F29 = 93.17 Md $/an — Chiffre d'affaires Hyperscale — Data Center, sous-marché Hyperscale — six mois clos le 2025-07-27 ; publié : 46.43 Md $ sur 182 jours, ramené à l'année par le code — societe 2026-08-26 « Hyperscale	48,710	24,168	91,761	46,428 »
+F30 = 830.84 Md $/an — Dépenses combinées des quatre plus grands hyperscalers (Amazon, Alphabet, Microsoft, Meta) en centres de données, puces et équipements — Amazon, Alphabet, Microsoft, Meta — dépenses capex datacenters/puces/équipements, trimestre de septembre 2026 — September 2026 quarter ; publié : 207.00 Md $ sur 91 jours, ramené à l'année par le code — cabinet_cite useluminix.com 2026-11-19 « In the September 2026 quarter the four largest (Amazon, Alphabet, Microsoft, Meta) spent about $207 billion on data centers, chips, and equipment, nearly double the prior year's $112 billion: Amazon $75.9 billion, Alphabet $51.4 billion, Microsoft $45.2 billio »
+F31 = 304.64 Md $/an — Dépenses capex d'Amazon sur le trimestre de septembre 2026 — Amazon seul — data centers, chips, equipment — September 2026 quarter ; publié : 75.90 Md $ sur 91 jours, ramené à l'année par le code — cabinet_cite useluminix.com 2026-11-19 « Amazon $75.9 billion, Alphabet $51.4 billion, Microsoft $45.2 billion, Meta $35 billion. »
+F32 = 206.31 Md $/an — Dépenses capex d'Alphabet sur le trimestre de septembre 2026 — Alphabet seul — data centers, chips, equipment — September 2026 quarter ; publié : 51.40 Md $ sur 91 jours, ramené à l'année par le code — cabinet_cite useluminix.com 2026-11-19 « Amazon $75.9 billion, Alphabet $51.4 billion, Microsoft $45.2 billion, Meta $35 billion. »
+F33 = 181.42 Md $/an — Dépenses capex de Microsoft sur le trimestre de septembre 2026 — Microsoft seul — data centers, chips, equipment — September 2026 quarter ; publié : 45.20 Md $ sur 91 jours, ramené à l'année par le code — cabinet_cite useluminix.com 2026-11-19 « Amazon $75.9 billion, Alphabet $51.4 billion, Microsoft $45.2 billion, Meta $35 billion. »
+F34 = 140.48 Md $/an — Dépenses capex de Meta sur le trimestre de septembre 2026 — Meta seul — data centers, chips, equipment — September 2026 quarter ; publié : 35.00 Md $ sur 91 jours, ramené à l'année par le code — cabinet_cite useluminix.com 2026-11-19 « Amazon $75.9 billion, Alphabet $51.4 billion, Microsoft $45.2 billion, Meta $35 billion. »
+F35 = 800.55 Md $/an — Dépenses des cinq premiers hyperscalers attendues par la CFO Colette Kress pour l'année civile 2026 — top five hyperscalers (Microsoft, Amazon, Alphabet, Meta, Oracle) — dépenses capex — calendar 2026 ; publié : 800.00 Md $ sur 365 jours, ramené à l'année par le code — cabinet_cite Colette Kress 2026-11-19 « Colette Kress has said the top five hyperscalers are on a path toward nearly $800 billion of spending in calendar 2026 and about $1.3 trillion in 2027. »
+F36 = 1,300.89 Md $/an — Dépenses des cinq premiers hyperscalers attendues par la CFO Colette Kress pour l'année civile 2027 — top five hyperscalers (Microsoft, Amazon, Alphabet, Meta, Oracle) — dépenses capex — calendar 2027 ; publié : 1,300.00 Md $ sur 365 jours, ramené à l'année par le code — cabinet_cite Colette Kress 2026-11-19 « Colette Kress has said the top five hyperscalers are on a path toward nearly $800 billion of spending in calendar 2026 and about $1.3 trillion in 2027. »
+F37 = 730.50 Md $/an — Capex agrégé des hyperscalers pour 2026 selon les guidances agrégées — top hyperscalers (Microsoft, Amazon, Google/Alphabet, Meta, plus Oracle) — guidance agrégée — 2026 ; publié : 730.00 Md $ sur 365 jours, ramené à l'année par le code — cabinet_cite useluminix.com 2026-11-19 « Their 2026 guidance aggregates ~$730B, with Nvidia CFO Colette Kress projecting the top five hyperscalers near $800B for the year and $1.3T in 2027. »
+
+## 4. Estimation
+
+  ▶ prolonger_les_ventes : 256.00 Md / 293.23 Md / 351.17 Md $/an — TIENT
+      croissance_par_trimestre : 0.08 / 0.13 / 0.2 [100 % de l'incertitude] JUGEMENT [0.13, 0.11, 0.16, 0.13, 0.15] — Dernier T/T publié +23.5% (F5), précédent +13.1% (F4) ; la moyenne récente ~18% mais la croissance décélère probablement en se normalisant sur 3 trimestres (milieu de fenêtre ~3.5 trimestres après le dernier trimestre publié). Les capex hyperscalers 2027 (+~63
+      ventes_recentes : 203.22 Md / 203.22 Md / 203.22 Md [0 % de l'incertitude] faits F6 (identique)
+      face aux repères : consensus des analystes pour TOUTE la société, A2 × 0.38, consensus × poids actuel de la ligne (52 %) × 0.78 ; signaux : aucun
+
+  ▶ depense_des_clients : 280.70 Md / 330.24 Md / 412.80 Md $/an — TIENT
+      evolution_de_la_part : 0.85 / 1 / 1.25 [100 % de l'incertitude] JUGEMENT [1.05, 1.0, 1.05, 1.0, 1.0] — Repère : à part inchangée (25 % du capex top-5), la ligne ferait 330 Md $/an sur la fenêtre, soit ×1.62 vs 203 Md $/an récents. Mais la part de 25 % est déjà élevée et la croissance de la ligne ralentit (T/T +23,5 % puis +13,1 %), tandis que le capex client ac
+      depense_visee : 1,300.89 Md / 1,300.89 Md / 1,300.89 Md [0 % de l'incertitude] faits F36 (plus_large)
+      depense_recente : 800.55 Md / 800.55 Md / 800.55 Md [0 % de l'incertitude] faits F35 (plus_large)
+      ventes_recentes : 203.22 Md / 203.22 Md / 203.22 Md [0 % de l'incertitude] faits F6 (identique)
+      face aux repères : consensus des analystes pour TOUTE la société, A2 × 0.43, consensus × poids actuel de la ligne (52 %) × 0.87 ; signaux : aucun
+
+  ⇒ RETENU (2 chemin(s)) : 272.19 Md / 307.58 Md / 347.57 Md $/an ; les chemins s'écartent d'un facteur 1.1
+
+
+## Bilan des passages
+  passage 1 : 41 faits ; retenu 315.84 Md / 369.95 Md / 443.24 Md
+  passage 2 : 33 faits ; retenu 333.11 Md / 379.09 Md / 431.42 Md
+  passage 3 : 37 faits ; retenu 272.19 Md / 307.58 Md / 347.57 Md
+  dépense : modèle 0.0660 $ ; web 0.1880 $ ; évaluation de sources 0.0460 $
