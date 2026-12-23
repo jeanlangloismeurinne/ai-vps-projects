@@ -1,0 +1,90 @@
+
+######## RVMD essai 1
+* Marché adressable 2e ligne+ PDAC RAS par la voie épidémiologique | F2 * F4 * F5 * F6 * F8 * F9 | Dépense nette annuelle en dollars pour le traitement de 2e ligne et au-delà du PDAC muté RAS aux États-Unis (base : patients incidents annuels, un cycle de traitement de 6 mois)
+    bas 2,744,985,600
+    central 2,744,985,600
+    haut 2,744,985,600
+    H H1 La part F6 (46%) s'applique aux patients traités en 1re ligne (et non à l'ensemble des métastatiques), car F5 (74%) est déjà appliqué en amont ; sinon double comptage de l'attrition 0.46 0.46 0.46 — F6 est ambigu sur sa base ; le chemin le plus cohérent enchaîne F5 puis F6 sans réappliquer l'attrition de 1re ligne
+    H H2 Le prix net mensuel médian est F8 (30 000 $), appliqué sur la durée médiane de traitement F9 (6 mois) comme proxy de la durée en 2e ligne+ 28000 30000 32000 — F8 fourchette Jefferies ; F9 durée pivot, faute de durée spécifique 2e ligne
+    H H3 Chaque patient incident reçoit un seul cycle de 6 mois dans l'année (pas de renouvellement ni de chevauchement d'incidence) 0.8 1.0 1.2 — Hypothèse de modélisation ; non contredite par le carnet
+    écart : F2 (56 000) est la population RAS toutes lignes et tous stades ; on lui applique F4 (80% avancé/métastatique) puis F5/F6 pour restreindre à la 2e ligne+
+    écart : F4 (80%) et F3 (51%) mesurent des notions proches mais distinctes (avancé OU métastatique vs métastatique au diagnostic) : on retient F4 car il correspond au périmètre 'avancé et au-delà' de la question
+    écart : F9 (6 mois) provient de l'essai pivot, pas nécessairement de la 2e ligne en pratique réelle
+* Marché adressable par la voie de la pénétration observée (recoupement bottom-up) | F11 * (12 / 5) * F8 * F9 | Extrapolation annualisée des patients traités observés (5 000 en ~5 semaines) × prix net × durée, en dollars
+    bas 2,160,000,000
+    central 2,160,000,000
+    haut 2,160,000,000
+    H H4 Le rythme de 5 000 patients en 5 semaines (F11) se maintient sur 12 mois (52 semaines), soit un facteur 12/5 ≈ 2,4 2.0 2.4 3.0 — F11 et F10 (5 semaines de commercialisation) ; hypothèse de montée en charge non contredite
+    H H5 Le prix net mensuel est F8 (30 000 $) et la durée F9 (6 mois) 28000 30000 32000 — F8, F9
+    écart : F11 inclut des patients de toutes lignes (1re et 2e+) et des stocks initiaux ; le chiffre annualisé surestime donc le périmètre 2e ligne+ strict
+    écart : F10 (197,6 M$ sur 5 semaines) est cohérent avec F11 × F8 × ~1,3 mois, mais inclut les stocks initiaux : ne pas l'utiliser comme run-rate pur
+recoupement : {"formule": "F10 / 5 * 52  (annualisation des ventes nettes observées) comparé à F11 * (12/5) * F8 * F9", "attendu": "Ordre de grandeur ~2,0–2,1 Md$ annualisé ; à confronter à l'estimation épidémiologique (~1,4–1,5 Md$) pour situer le haut de fourchette"}
+manque : [{"quoi": "Base exacte de F6 (ensemble des métastatiques vs traités en 1re ligne) et taux de passage 2e→3e ligne", "ou_chercher": "Rapport de la société / publication SEER ou registre de pratique clinique sur les lignes de traitement PDAC"}, {"quoi": "Durée réelle de traitement en 2e ligne+ (vs 6 mois de l'essai pivot)", "ou_chercher": "Données de persistance/observance post-lancement, IQVIA, dossiers de remboursement"}, {"quoi": "Prix net réel après remises (vs fourchette Jefferies)", "ou_chercher": "États financiers 10-Q/10-K de la société, gross-to-net disclosures"}]
+écartés : [{"id": "F1", "pourquoi": "Tous types de cancer du pancréas, toutes mutations : périmètre plus large que le PDAC muté RAS (F2 le remplace)"}, {"id": "F3", "pourquoi": "Part métastatique au diagnostic (51%) ; F4 (80% avancé ou métastatique) couvre mieux le périmètre 'avancé et au-delà' demandé"}, {"id": "F7", "pourquoi": "Prix de liste avant remises ; la question demande les dollars nets encaissés, F8 est le prix net"}, {"id": "F12", "pourquoi": "Cancer du poumon : hors périmètre PDAC"}]
+
+######## RVMD essai 2
+* Chemin épidémiologique : patients RAS en 2e ligne et au-delà × prix net × durée | F2 * F4 * F5 * F6 * F8 * F9 | Marché annuel américain en dollars nets encaissés du traitement de 2e ligne et au-delà du PDAC à mutation RAS (USD/an)
+    bas 2,744,985,600
+    central 2,744,985,600
+    haut 2,744,985,600
+    H H1 F6 (0,46) est appliqué à la base des patients traités en 1re ligne (et non à l'ensemble des métastatiques), car la 2e ligne ne peut recruter que parmi les traités en 1re ligne ; c'est l'interprétation la plus cohérente avec F5 0.46 0.46 0.46 — F6 est ambigu sur sa base ; F5 = 0,74 fournit la base 'traités en 1re ligne'. Si F6 était déjà rapporté à l'ensemble des métastatiques, le chemin surestimerait d'un facteur ~1/0,74.
+    H H2 Le prix net mensuel central est F8 (30 000 $), appliqué uniformément sur toute la durée de traitement 28000 30000 32000 — F8 (Jefferies) ; F7 est un prix de liste avant remises, non net.
+    H H3 La durée médiane de traitement de l'essai pivot (6 mois) est représentative de la pratique réelle en 2e ligne et au-delà 4 6 8 — F9 ; hypothèse de transposition essai → pratique, non donnée par le carnet.
+    H H4 La part des patients RAS parmi les cas avancés/métastatiques est la même que dans l'ensemble des cas (F2/F1), et F4 s'applique à la population F2 0.8 0.8 0.8 — F2 et F4 ; aucune donnée ne suggère un enrichissement différentiel en RAS par stade.
+    écart : F3 (0,51, stade métastatique au diagnostic) et F4 (0,80, avancé OU métastatique) ne mesurent pas la même chose : utiliser F4 est cohérent avec '2e ligne et au-delà', mais F4 inclut le stade localement avancé, dont une partie seulement progresse vers le métasta
+    écart : F2 est un chiffre de société (10-Q) croisant ACS et Foundation Medicine ; il n'est pas un chiffre SEER et son périmètre exact (RAS toutes lignes, tous stades) doit être accepté tel quel.
+    écart : F6 ne précise pas sa base : le chemin l'applique aux traités en 1re ligne (H1), ce qui est un choix de périmètre explicite.
+    écart : Le prix net F8 est un prix mensuel 'milieu de fourchette' d'analyste, pas un prix contractuel par canal (Medicare/Commercial) ; le mix réel peut différer.
+* Chemin de contrôle par les ventes récentes annualisées (run-rate) | F10 / 5 * 52 | Extrapolation annualisée des ventes nettes observées sur ~5 semaines de lancement (USD/an), à comparer au chemin épidémiologique
+    bas 2,055,040,000
+    central 2,055,040,000
+    haut 2,055,040,000
+    H H5 Les 5 semaines de lancement (26 août–30 septembre) incluent des stocks initiaux de canal (F10) qui ne se répètent pas ; le run-rate brut surestime donc la demande sous-jacente, et le lancement est en phase de remplissage, pas encore en régime de croisière 0.5 0.7 1.0 — F10 mentionne explicitement 'stocks initiaux compris' ; F11 (≥5 000 patients en ~5 semaines) suggère une adoption rapide mais le run-rate n'est pas un régime stable.
+    écart : F10 couvre toutes les indications et toutes les lignes de RASONQUE au T3 2026, pas seulement la 2e ligne PDAC-RAS ; ce n'est donc pas un recoupement propre du marché cible, seulement un ordre de grandeur de la traction.
+    écart : F11 (≥5 000 patients) est un plancher déclaré par la société, non audité, et mélange indications/lignes.
+recoupement : {"formule": "F11 * F8 * F9", "attendu": "5 000 patients × 30 000 $/mois × 6 mois ≈ 900 M$ : ordre de grandeur cohérent avec le chemin épidémiologique (population 2e ligne+ × prix net × durée), ce qui valide l'échelle ; l'écart avec F10/5×52 s'explique par les stocks initiaux et le périmètre multi-indications."}
+manque : [{"quoi": "La base exacte de F6 (ensemble des métastatiques vs traités en 1re ligne) et le taux de passage 1re → 2e ligne", "ou chercher": "Études de parcours de soins PDAC (registres SEER-Medicare, Flatiron), publications d'essais de 2e ligne, ou le 10-Q/10-K de la société avec la définition exacte."}, {"quoi": "Le prix net réel par canal et le mix Medicare/commercial de RASONQUE", "ou chercher": "Rapports de politique de remboursement CMS, analyses de gross-to-net d'analystes (Jefferies, etc.), 10-Q (remises et rabais)."}, {"quoi": "La durée réelle de traitement en 2e ligne et au-delà en pratique (vs 6 mois d'essai)", "ou chercher": "Données de persistance/observance (IQVIA, Symphony), dos
+écartés : [{"id": "F1", "pourquoi": "Population tous types/toutes mutations ; F2 donne déjà la population RAS, plus proche du périmètre."}, {"id": "F3", "pourquoi": "Mesure le stade métastatique au diagnostic (0,51), pas la population avancée/métastatique traitée en 2e ligne ; F4 est le fait de périmètre approprié."}, {"id": "F7", "pourquoi": "Prix de liste avant remises ; la question demande des dollars nets, couverts par F8."}, {"id": "F12", "pourquoi": "Cancer du poumon, hors périmètre PDAC."}]
+
+######## NVDA essai 1
+* Extrapolation du run-rate Hyperscale par la croissance trimestrielle | F2 * (1 + F3) * 4 | Chiffre d'affaires Hyperscale annualisé de NVIDIA en dollars, base 2027 (run-rate du dernier trimestre clos fin octobre 2026, prolongé d'un an de croissance puis annualisé)
+    bas 411,330,240,000
+    central 411,330,240,000
+    haut 411,330,240,000
+    H H1 La croissance sur un an du dernier trimestre (F3) se maintient sur les quatre trimestres de 2027 (pas de décélération ni d'accélération) 0.3 0.71 1.0 — F3 = 0.71 est la seule mesure de croissance du périmètre Hyperscale ; aucun fait du carnet ne donne la croissance 2027, donc jugement explicite
+    H H2 Le trimestre annualisé (x4) est représentatif de l'année civile 2027, sans saisonnalité 3.6 4.0 4.4 — F2 est le dernier trimestre publié ; F1/F2 ≈ 3.0 trimestres suggère une montée en charge, d'où un multiplicateur annuel inférieur à 4 en bas de fourchette
+    écart : F1 (180,5 Md$) est le cumul des quatre derniers trimestres clos fin octobre 2026 : il sert de recoupement, pas de base 2027
+    écart : F3 est une croissance trimestrielle sur un an, pas une croissance annuelle moyenne 2027
+* Approche par les capex cloud 2027 et la part NVIDIA | F5 * 0.5 | Chiffre d'affaires Hyperscale de NVIDIA en dollars, dérivé des capex 2027 des grands opérateurs de cloud et d'une part NVIDIA de ces capex
+    bas 700,000,000,000
+    central 700,000,000,000
+    haut 700,000,000,000
+    H H3 Part du capex 2027 des grands opérateurs de cloud captée par NVIDIA (matériel accélérateur + réseau) 0.25 0.5 0.65 — Aucun fait du carnet ne donne cette part ; ordre de grandeur cohérent avec F1/F4 ≈ 0,24 en 2026 (180,5/750), en hausse avec la part GPU
+    H H4 Le périmètre de F5 (JPMorgan, 1 400 Md$) est proche de celui des grands opérateurs de cloud de F4 0.8 1.0 1.2 — F5 indique que le périmètre exact des sociétés n'est pas dit : incertitude de périmètre explicitement signalée
+    écart : F5 et F6 (JPMorgan, Morgan Stanley) n'ont pas de périmètre sociétés défini : ils peuvent inclure des acteurs non-Hyperscale
+    écart : F4 est une prévision 2026, pas 2027 : sert de point d'ancrage de la part NVIDIA, pas de base de calcul directe
+recoupement : {"formule": "F1 / F4", "attendu": "≈ 0,24 : part du capex cloud 2026 captée par NVIDIA (180,5/750), cohérente avec H3 (0,25–0,65) et avec le chemin 1 (F2*(1+F3)*4 ≈ 411 Md$, soit ~0,29 de F5)"}
+manque : [{"quoi": "Prévision de croissance du chiffre d'affaires Hyperscale de NVIDIA pour 2027 (guidance société ou consensus)", "ou_chercher": "Rapports trimestriels NVIDIA, consensus analystes, transcripts earnings"}, {"quoi": "Périmètre exact des sociétés couvertes par F5 et F6", "ou_chercher": "Notes de JPMorgan et Morgan Stanley citées par la presse"}]
+écartés : [{"id": "F6", "pourquoi": "Redondant avec F5 (même nature, périmètre non dit) ; un seul capex 2027 suffit et F5 est le plus proche de F4 en niveau"}, {"id": "F7", "pourquoi": "Dépense mondiale de serveurs tous clients, pas le périmètre Hyperscale de NVIDIA"}, {"id": "F8", "pourquoi": "Part GPU de la dépense serveurs mondiale, sans lien direct avec le CA Hyperscale de NVIDIA"}]
+
+######## NVDA essai 2
+* Extrapolation de la ligne Hyperscale par sa croissance trimestrielle observée | F1 * (1 + F3) ** 5 | Chiffre d'affaires Hyperscale de NVIDIA sur l'année civile 2027, en dollars (base TTM close fin octobre 2026, composée sur 5 trimestres à la croissance annuelle observée)
+    bas 2,639,535,628,203
+    central 2,639,535,628,203
+    haut 2,639,535,628,203
+    H H1 La croissance annuelle de 71% du dernier trimestre se maintient sur les 5 trimestres séparant la fin de la fenêtre TTM (fin octobre 2026) du 31 décembre 2027 0.35 0.71 1.0 — F3 est la seule mesure de dynamique propre à la ligne Hyperscale ; aucun fait du carnet ne donne la croissance future, donc H1 est un jugement déclaré. Le bas reflète une décélération usuelle d'une base déjà large, le ha
+    écart : F1 est un TTM clos fin octobre 2026 : la fenêtre 2027 (janv.–déc. 2027) est décalée de 2 mois, d'où 5 trimestres de composition et non 4.
+    écart : F3 est une croissance trimestrielle sur un an, appliquée ici comme taux de croissance annuel composé : approximation.
+* Approche par les capex cloud 2027 et la part de NVIDIA dans ces capex | ((F5 + F6) / 2) * H2 | Chiffre d'affaires Hyperscale de NVIDIA en 2027, en dollars (capex 2027 des grands opérateurs × part captée par NVIDIA)
+    bas 375,000,000,000
+    central 525,000,000,000
+    haut 675,000,000,000
+    H H2 Part des capex 2027 des grands opérateurs de cloud qui revient à NVIDIA (serveurs GPU, réseau, logiciels) 0.25 0.35 0.45 — Aucun fait du carnet ne donne cette part. Ordre de grandeur dérivé du rapport F1/F4 (180,5 Md$ de CA Hyperscale TTM pour 750 Md$ de capex 2026, soit ~24% en base décalée) majoré de la croissance de F3 ; H2 est un jugemen
+    écart : F5 et F6 n'ont pas de périmètre de sociétés explicite : ils peuvent inclure des opérateurs hors du périmètre « Hyperscale » de NVIDIA, ou des capex non-serveurs (immobilier, énergie).
+    écart : F4 est une prévision 2026, pas 2027 : utilisée seulement comme point d'ancrage du rapport F1/F4, pas dans la formule.
+    écart : Le capex n'est pas du CA NVIDIA : la conversion passe entièrement par H2.
+recoupement : {"formule": "F7 * F8 * H3, avec H3 = part de NVIDIA dans la dépense serveurs GPU", "attendu": "F7*F8 = 782,3 Md$ × 0,565 ≈ 442 Md$ de serveurs GPU tous clients en 2026 ; avec une part NVIDIA de 80–90% (H3, jugement), on obtient ~350–400 Md$ de CA data center NVIDIA tous clients 2026, à comparer à F1 = 180,5 Md$ pour la seule ligne Hyperscale : cohérent avec une part Hyperscale de l'ordre de 45–55% du data center, ordre de grandeur plausible."}
+manque : [{"quoi": "Croissance forward guidance ou consensus de la ligne Hyperscale de NVIDIA pour les trimestres 2027", "ou_chercher": "transcriptions des earnings calls NVIDIA (segments Data Center par type de client), consensus sell-side sur le CA data center 2027"}, {"quoi": "Périmètre exact des sociétés couvertes par F5 et F6 (quels hyperscalers, capex total ou serveurs seulement)", "ou_chercher": "notes JPMorgan et Morgan Stanley d'origine, définitions méthodologiques"}, {"quoi": "Part de NVIDIA dans les capex serveurs des hyperscalers (historique)", "ou_chercher": "IDC/Omdia parts de marché accélérateurs, rapports 10-K/10-Q NVIDIA"}]
+écartés : [{"id": "F2", "pourquoi": "Chiffre trimestriel déjà contenu dans F1 (TTM) ; l'utiliser en plus créerait un double comptage."}, {"id": "F4", "pourquoi": "Capex 2026, année de base et non 2027 ; ne sert qu'à ancrer le rapport F1/F4 dans H2, pas dans une formule."}, {"id": "F7", "pourquoi": "Dépense serveurs tous clients et tous usages, périmètre plus large que les grands opérateurs de cloud ; utilisé seulement en recoupement."}, {"id": "F8", "pourquoi": "Part GPU de la dépense serveurs mondiale, p
+
+DÉPENSE 0.0014 $

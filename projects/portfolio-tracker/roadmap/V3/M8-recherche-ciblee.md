@@ -817,3 +817,24 @@ Détail : `app/modules/recherche/ARCHITECTURE.md` § « Lot 4b-4 », `app/module
 4. **Arrêt** : complète, ou rien de neuf au tour, ou 3 tours, ou plafond. Les jugements sur l'avenir → comparables (4b-5).
 5. **Recherche dans les documents déjà collectés** : un geste de l'enquête, par les mots d'abord (`chercher` de M3, gratuit) ;
    en langage naturel (vecteurs) seulement si la mesure montre que les mots manquent des passages.
+
+### Prise de recul (demandée par l'utilisateur le 2026-12-23) — à valider ; suspend 4b-4b et la proposition ci-dessus
+
+**Constat** : neuf étapes (4b-1 à 4b-4 suite) sans qu'une seule estimation complète sorte. Les acceptations mesuraient la
+forme (unités, stabilité), pas le produit. Cause commune : l'ordre des gestes est inversé — le système découpe une case avant
+d'avoir lu, puis cherche chaque morceau seul ; un analyste lit, note, puis choisit le chemin que les faits permettent.
+- **La règle de circularité écarte les meilleurs faits** : « plus de 5 000 patients ont reçu RASONQUE » au 30 septembre et
+  197,6 M$ en cinq semaines (communiqué T3 de RVMD) n'ont jamais été cherchés ; pour NVDA, ses propres ventes Hyperscale
+  rapportées à la dépense de ses clients (180,5 / 750 Md$ ≈ 24 %). Est circulaire un résultat qui entre dans son propre
+  calcul, pas un fait publié par la société.
+- **Essai du maillon incertain** (`mesures/2026-12-23-m8-prise-de-recul/`, 0,0014 $, même modèle) : un carnet de faits
+  PRÉPARÉ À LA MAIN, une question, le modèle écrit la formule, le code calcule. RVMD 2ᵉ ligne : même chemin aux deux
+  passages, 2,74 Md$ ; prix net pris, prix de liste et poumon écartés, base ambiguë des 46 % signalée. **Fautes** : cinq
+  semaines annualisées comme cinq mois ; jugements déclarés mais absents de la formule (aucune fourchette) ; NVDA
+  2 640 Md$ à un passage (croissance annuelle composée cinq fois), 411 à l'autre. À fermer par le code : tout jugement déclaré
+  est dans la formule, durées typées, plafond (les ventes ne dépassent pas la dépense des clients), deux chemins confrontés.
+  L'essai ne prouve rien sur la constitution du carnet.
+- **Organisation proposée** : (1) carnet de faits par société, tenu à la lecture ; (2) cadrage : les 3 à 5 chiffres qui
+  décident ; (3) chemin de calcul depuis le carnet ; (4) recherche des seuls manques qui font bouger le résultat, 3 tours au
+  plus ; (5) recoupement (ventes réelles, prévisions de courtiers, second chemin) ; (6) votre validation des jugements.
+- **Prototype avant tout module** : RVMD PDAC 2ᵉ ligne et NVDA Hyperscale de bout en bout, puis une société jamais vue.
