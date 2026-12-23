@@ -1,5 +1,6 @@
 """PROTOTYPE (M8, prise de recul du 2026-12-23, validée) — l'enquête d'un analyste, de bout en bout, sur UNE ligne.
-Hors de tout module : il sert à juger la méthode, pas à alimenter le classeur. Transaction ANNULÉE.
+Hors de tout module : il sert à juger la méthode, pas à alimenter le classeur. Transaction ANNULÉE ; seul le
+carnet de faits (module `carnet`) est gardé d'un passage à l'autre, et en base avec --conserver.
 
     bash tools/prototype_enquete.sh NVDA "data center|hyperscale" A2 [--passages=2] [--tours=3] [--plafond=0.6]
     python3 tools/prototype_enquete.py --test          (hors ligne : le calculateur et ses gardes)
@@ -27,15 +28,13 @@ sys.path.insert(0, str(Path(__file__).resolve().parent))
 
 MODELE = "deepseek-ai/DeepSeek-V4.1-Flash-1017"
 # unité → (dimension, facteur vers l'unité canonique : $, unité, an)
-UNITES: dict[str, tuple[dict[str, int], float]] = {
-    "$": ({"$": 1}, 1), "unités": ({"u": 1}, 1), "$/unité": ({"$": 1, "u": -1}, 1),
-    "$/unité/mois": ({"$": 1, "u": -1, "an": -1}, 12), "$/unité/an": ({"$": 1, "u": -1, "an": -1}, 1),
-    "$/an": ({"$": 1, "an": -1}, 1), "unités/an": ({"u": 1, "an": -1}, 1), "part": ({}, 1), "croissance": ({}, 1),
-    "ratio": ({}, 1), "an": ({"an": 1}, 1), "mois": ({"an": 1}, 1 / 12), "semaine": ({"an": 1}, 7 / 365.25),
-    "jour": ({"an": 1}, 1 / 365.25)}
-CANONIQUE = {(): "sans unité", (("$", 1),): "$", (("u", 1),): "unités", (("an", 1),): "an",
-             (("$", 1), ("an", -1)): "$/an", (("an", -1), ("u", 1)): "unités/an", (("$", 1), ("u", -1)): "$/unité",
-             (("$", 1), ("an", -1), ("u", -1)): "$/unité/an"}
+from app.modules.carnet import contrat as CARNET  # noqa: E402
+
+UNITES: dict[str, tuple[dict[str, int], float]] = {u: (dict(x["dimension"]), float(x["facteur"]))
+                                                   for u, x in CARNET.referentiel()["unites"].items()}
+CANONIQUE = {(): "sans unité", (("$", 1),): "$", (("unite", 1),): "unités", (("an", 1),): "an",
+             (("$", 1), ("an", -1)): "$/an", (("an", -1), ("unite", 1)): "unités/an", (("$", 1), ("unite", -1)): "$/unité",
+             (("$", 1), ("an", -1), ("unite", -1)): "$/unité/an"}
 
 
 LOGIQUES = ("activite_deja_realisee", "demande_servie", "depense_des_clients", "offre_et_capacite")
@@ -57,6 +56,11 @@ class Terme:
     role: str = "ingredient"      # ingredient | meme_grandeur (recoupement seulement) | contexte
     jugement: bool = False
     cherchable: bool = False
+    debut: str = ""
+    fin: str = ""
+    comptes: bool = False         # établi par le code depuis les comptes de la société
+    base: bool = False            # la base de la ligne (carnet) : son point de départ, établi une fois
+    cle: str = ""
 
 
 class Refus(ValueError):
@@ -198,8 +202,8 @@ C_CARNET = """CONSIGNE. Vous êtes analyste dans un fonds et vous tenez un CARNE
 - puis ce qui dimensionne la demande : populations, dépenses des clients, parts, taux, durées d'usage ;
 - puis ce que d'autres prévoient ou pensent (prévisions de la direction, d'analystes nommés, concurrents).
 Notez le fait TEL QU'IL EST PUBLIÉ, avec son périmètre exact, même s'il n'est pas exactement ce qu'on cherche ; ne calculez rien, ne transposez rien. Brut et net, liste et encaissé, essai et pratique, au diagnostic et au total sont des périmètres différents : dites-le dans « perimetre », avec les restrictions dites par les phrases voisines ou le titre du tableau (« porteurs de telle mutation », « hors tel pays »). Si la base d'un pourcentage n'est pas dite, écrivez « base non dite ». Une fourchette publiée se rend par « bas » et « haut ».
-Chaque fait : "quoi" (la grandeur) ; "perimetre" (zone, population, produit, base du pourcentage, brut ou net) ; "periode" (ses mots) ; "unite" parmi {unites} ; "nature" : "sur_une_periode" (ventes, dépenses, investissements, clients servis pendant un temps — réalisés OU prévus) ou "a_une_date" (trésorerie, engagements, base installée, prix, taux) ; "jours_couverts" : si « sur_une_periode », le nombre de jours réellement couverts (une année, même à venir : 365 ; un trimestre : 91 ; depuis un lancement il y a cinq semaines : 35), sinon 0 ; "prevision_de_ventes_de_la_societe" : true si le fait PRÉVOIT des ventes de la société elle-même (par elle ou par un analyste), false sinon (la prévision du budget de ses clients : false) ; "role" : "meme_grandeur" si le fait est déjà une réponse à la question (une prévision de cette même ligne pour cette même année), "ingredient" sinon ; "publieur" : qui en répond, nommé comme dans la phrase, vide si c'est l'auteur du document ; "document" ; "phrase" recopiée mot pour mot, contenant le chiffre ; "ecrit" le chiffre tel qu'écrit (ou "ecrit_bas" et "ecrit_haut" pour une fourchette) ; "echelle" parmi unite, millier (thousand), million, milliard (billion), millier_de_milliards (trillion), pourcent.
-Répondez par un objet JSON : {"faits": [{"quoi": "…", "perimetre": "…", "periode": "…", "unite": "$", "nature": "sur_une_periode", "jours_couverts": 91, "prevision_de_ventes_de_la_societe": false, "role": "ingredient", "publieur": "", "document": "D3", "phrase": "…", "ecrit": "60.1", "echelle": "milliard"}]}"""
+Chaque fait : "quoi" (la grandeur) ; "perimetre" (zone, population, produit, base du pourcentage, brut ou net) ; "periode" (ses mots) ; "debut" et "fin" : ses dates (AAAA-MM-JJ) si le document les donne ou si elles se déduisent sans doute du calendrier de la société, sinon "" ; "statut" : "realise" ou "prevu" ; "portee" : "societe" (ce qu'elle vend, encaisse, sert) ou "monde" (une population, un marché, le budget de ses clients) ; "lignes" : les lignes de la société que ce fait éclaire, parmi {lignes} — toutes celles concernées, vide s'il les éclaire toutes ; "unite" parmi {unites} ; "nature" : "sur_une_periode" (ventes, dépenses, investissements, clients servis pendant un temps — réalisés OU prévus) ou "a_une_date" (trésorerie, engagements, base installée, prix, taux) ; "jours_couverts" : si « sur_une_periode », le nombre de jours réellement couverts (une année, même à venir : 365 ; un trimestre : 91 ; depuis un lancement il y a cinq semaines : 35), sinon 0 ; "prevision_de_ventes_de_la_societe" : true si le fait PRÉVOIT des ventes de la société elle-même (par elle ou par un analyste), false sinon (la prévision du budget de ses clients : false) ; "role" : "meme_grandeur" si le fait est déjà une réponse à la question (une prévision de cette même ligne pour cette même année), "ingredient" sinon ; "publieur" : qui en répond, nommé comme dans la phrase, vide si c'est l'auteur du document ; "document" ; "phrase" recopiée mot pour mot, contenant le chiffre ; "ecrit" le chiffre tel qu'écrit (ou "ecrit_bas" et "ecrit_haut" pour une fourchette) ; "echelle" parmi unite (jamais « unité »), millier (thousand), million, milliard (billion), millier_de_milliards (trillion), pourcent.
+Répondez par un objet JSON : {"faits": [{"quoi": "…", "perimetre": "…", "periode": "…", "debut": "2026-07-27", "fin": "2026-10-25", "statut": "realise", "portee": "societe", "lignes": ["L2"], "unite": "$", "nature": "sur_une_periode", "jours_couverts": 91, "prevision_de_ventes_de_la_societe": false, "role": "ingredient", "publieur": "", "document": "D3", "phrase": "…", "ecrit": "60.1", "echelle": "milliard"}]}"""
 C_CHEMIN = """Vous êtes analyste dans un fonds. On vous donne une QUESTION du modèle de prévision et un CARNET de faits vérifiés (F1, F2…), chacun avec son périmètre exact et sa valeur DÉJÀ RAMENÉE à des unités communes par le code : les durées en années, les prix et les ventes par an. Écrivez l'estimation comme un analyste la défendrait en comité : le chemin le plus court et le mieux sourcé, puis un second chemin INDÉPENDANT : aucun fait commun, une autre « logique » parmi activite_deja_realisee (prolonger ce qui se vend), demande_servie (combien de clients ou de patients × part × prix × durée), depense_des_clients (leur budget × la part qui revient à la société), offre_et_capacite (ce qui peut être produit). Si le carnet ne permet pas le second, rendez un seul chemin et demandez les faits qui le permettraient dans « faits_a_chercher ». Vous ne calculez pas : vous écrivez des formules, le code calcule.
 Règles :
 1. Formule : seulement F…, H…, + - * / et parenthèses. Aucun nombre écrit en dur (sauf 1, et 2 à 4 pour une moyenne). Un rythme annuel est déjà annuel : ne le multipliez pas par des mois.
@@ -210,6 +214,11 @@ Règles :
 6. « plafond » : une formule que la réponse ne peut pas dépasser (toute la dépense des clients, tous les patients traités au prix net), ou vide ; mêmes règles.
 Répondez par un objet JSON : {"chemins": [{"nom": "…", "logique": "demande_servie", "raisonnement": "deux phrases", "formule": "F2 * H1", "jugements": [{"id": "H1", "quoi": "…", "unite": "part", "bas": 0.2, "central": 0.3, "haut": 0.4, "genre": "fait_publiable", "appui": "…"}]}], "faits_a_chercher": [{"quoi": "…", "pourquoi": "…"}], "plafond": {"quoi": "…", "formule": "…"}, "retenu": {"nom": "le chemin que vous défendriez", "pourquoi": "…"}, "recoupement": "ce que les faits non utilisés disent du résultat", "faits_ecartes": [{"id": "F9", "pourquoi": "…"}]}"""
 C_RELECTURE = """Vous êtes directeur de la recherche dans un fonds. Un analyste vous remet l'estimation ci-dessous, déjà calculée. Vous ne la refaites pas : vous cherchez ce qui ne tient pas, à partir des FAITS du carnet. Vérifiez dans l'ordre : (a) le résultat face à ce que l'activité montre DÉJÀ (rythme de ventes, clients ou patients déjà servis, et en combien de temps) ; (b) chaque jugement, en convertissant ce qu'il implique (nombre de clients par an, part de la dépense) et en le comparant aux faits ; (c) la formule face au raisonnement écrit (le résultat dit-il la même chose que la phrase ?) ; (d) si deux chemins s'écartent de plus de moitié, lequel a tort et pourquoi ; (e) un fait du carnet plus direct que le jugement employé. Quatre objections au plus, les plus graves d'abord ; aucune si l'estimation tient. Répondez par un objet JSON : {"objections": [{"sur": "H3", "faits": ["F4"], "objection": "…", "ce_qu_il_faudrait": "…"}]}"""
+C_BASE = """Vous êtes analyste dans un fonds. Avant toute prévision, vous fixez le POINT DE DÉPART d'une ligne : ce qu'elle a vendu sur la dernière période publiée. La société ne le publie pas toujours sous ce nom ; vous l'encadrez avec des ventes qu'elle publie. On vous donne la LIGNE, les autres lignes de la société, et les VENTES PUBLIÉES de la période (V1, V2…).
+1. « contient » : la ou les ventes dont la SOMME contient toute la ligne, au plus juste. Si un total égale la somme de ses parties, prenez le total, jamais les deux.
+2. « retranche » : dans cette somme, ce qui n'est PAS la ligne et que la société publie ou borne. "tout": true si ce montant est étranger à la ligne en entier et compris en entier dans la somme ; false s'il ne fait que PLAFONNER la part étrangère (exemple : la ligne est un service vendu avec un appareil ; la société publie ses ventes d'appareils toutes activités confondues : la part à ôter est au plus ce montant).
+3. Ne retranchez rien qui fasse partie de la ligne. Si rien n'est étranger, laissez vide.
+Répondez par un objet JSON : {"raisonnement": "ce que la ligne comprend et ne comprend pas", "contient": ["V1"], "retranche": [{"id": "V4", "tout": false}], "motif": "une phrase"}"""
 C_MOTS = """Vous êtes documentaliste dans un fonds. On vous donne la QUESTION d'un modèle de prévision, ce qu'on SAIT déjà de l'activité, et des MANQUES écrits en termes généraux (« client », « combien de temps il paie », « budget des clients »). Pour chaque manque : 1. « traduction » : dites en une phrase ce que c'est DANS CE MÉTIER, pour ce produit et cette clientèle (exemples de traduction : pour un logiciel, la durée moyenne d'abonnement ; pour un avion, le nombre d'appareils livrés par an) ; 2. « mots » : la recherche web, en anglais, qui trouverait ce chiffre publié, avec le terme que les publications de ce métier emploient et le nom du produit, du marché ou des clients concernés. Jamais un terme comptable quand le manque porte sur l'usage. Répondez par un objet JSON : {"recherches": [{"id": "M1", "traduction": "…", "mots": "…"}]}"""
 
 
@@ -229,81 +238,84 @@ def carnet_texte(faits: Mapping[str, Terme]) -> str:
 
 
 # ── Le passage réel ─────────────────────────────────────────────────────────────────────────────────
-async def noter(objet: Any, *, faits: dict[str, Terme], depot: Any, docs: Any, r: Any, emetteur: str, le: str,
-                rangeur: Any) -> list[str]:
-    """Les faits proposés, vérifiés un à un, rangés dans le carnet ; rend les refus."""
+def contexte(lignes: list[str], phrase: str, autour: int = 2) -> str:
+    """Le passage du document autour de la phrase citée (elle peut courir sur plusieurs lignes)."""
+    def plat(x: str) -> str:
+        return " ".join(x.casefold().split())
+    cible = plat(phrase)
+    for n in range(1, 7):
+        for i in range(len(lignes) - n + 1):
+            if cible in plat(" ".join(lignes[i:i + n])):
+                return "\n".join(lignes[max(0, i - autour):i + n + autour])[:4000]
+    return phrase
+
+
+def en_terme(i: str, x: Any) -> Terme:
+    """Un fait du carnet → un terme du calcul."""
+    f = x.fait
+    note = f" ; publié : {md(brut_publie(f)[0])} {'$' if '$' in dict(f.dimension) else 'unités'} sur {brut_publie(f)[1]:g} jours, ramené à l'année par le code" \
+        if brut_publie(f) else ""
+    p = f.preuve
+    return Terme(i, f"{f.quoi} — {f.perimetre} — {f.periode or (f.debut + ' au ' + f.fin if f.fin else 'sans période')}"
+                    f"{' (PRÉVU)' if f.statut == 'prevu' else ''}{note}", f.bas, f.central, f.haut, dict(f.dimension),
+                 f"{p.rang}{' ' + p.publieur if p.publieur else ''} {p.publie_le} « {p.phrase[:240]} »"
+                 + (f" ; confirmé par {len(x.confirmations)} autre(s) source(s)" if x.confirmations else ""),
+                 role="contexte" if f.prevoit_ses_ventes else "ingredient", debut=f.debut, fin=f.fin, cle=f.cle)
+
+
+def brut_publie(f: Any) -> tuple[float, float] | None:
+    m = re.match(r"([-\d.e+]+)(?: à ([-\d.e+]+))? \S+ sur ([\d.]+) jours", f.publie)
+    return None if not m else ((float(m[1]) + float(m[2] or m[1])) / 2, float(m[3]))
+
+
+async def noter(objet: Any, *, carnet: Any, depot: Any, docs: Any, r: Any, emetteur: str, le: str, rangeur: Any,
+                index: Mapping[str, tuple[str, str]]) -> tuple[int, list[str]]:
+    """Les faits proposés, cités par M3, établis par le module carnet, rangés ; rend (nombre de nouveaux, refus)."""
+    from app.modules.connaissance import contrat as M3
     from app.modules.recherche import dossier as D
-    refus = []
+    refus, neufs = [], 0
     for f in (objet.get("faits") or ()) if isinstance(objet, Mapping) else ():
+        if not isinstance(f, Mapping):
+            continue
         quoi = f"{f.get('quoi')} ({f.get('perimetre')})"
-        u = str(f.get("unite") or "")
-        if u not in UNITES:
-            refus.append(f"{quoi} : unité « {u} » hors de la liste")
+        ech = "unite" if str(f.get("echelle")) in ("unité", "unités") else str(f.get("echelle") or "")
+        e0 = str(f.get("ecrit") or f.get("ecrit_bas") or "")
+        c = await D._citation(depot, {"document": f.get("document"), "phrase": f.get("phrase"), "ecrit": e0.lstrip("-−+"), "echelle": ech},
+                              unite="(0-1)" if ech == "pourcent" else "", docs=docs, r=r, emetteur=emetteur, auteur="prototype", le=le,
+                              periode=str(f.get("periode") or ""), rang="", cabinet=str(f.get("publieur") or ""), date_du_cabinet="",
+                              rangeur=rangeur)
+        if isinstance(c, str):
+            refus.append(f"{quoi} : {c}")
             continue
-        dim, k = dict(UNITES[u][0]), UNITES[u][1]
-        ecrits = [f.get("ecrit")] if f.get("ecrit") else [f.get("ecrit_bas"), f.get("ecrit_haut")]
-        vs, piece, faute = [], None, ""
-        ech = str(f.get("echelle") or "")
-        if (ech == "pourcent") != (u in ("part", "croissance", "ratio")) and u != "ratio":
-            refus.append(f"{quoi} : échelle « {ech} » incompatible avec l'unité « {u} »")
+        doc, piece = docs[str(f.get("document"))], c[1]
+        lignes = await M3.lire_lignes(depot, doc.empreinte, doc.lecteur)
+        try:
+            fait = CARNET.etablir({**f, "echelle": ech, "prevoit_ses_ventes": f.get("prevision_de_ventes_de_la_societe"),
+                                   "lignes": [list(index[x]) for x in f.get("lignes") or () if x in index]},
+                                  emetteur=emetteur, lignes_connues=tuple(index.values()), le=le,
+                                  preuve=CARNET.Preuve(document=doc.empreinte, adresse=doc.adresse, publie_le=doc.publie_le, rang=piece.rang,
+                                                       publieur=piece.cabinet, phrase=piece.extrait, passage=contexte(list(lignes), piece.extrait)))
+        except CARNET.FaitRefuse as exc:
+            refus.append(f"{quoi} : {exc}")
             continue
-        for e in ecrits:
-            c = await D._citation(depot, {"document": f.get("document"), "phrase": f.get("phrase"), "ecrit": str(e or ""),
-                                          "echelle": ech}, unite="(0-1)" if ech == "pourcent" else "", docs=docs, r=r,
-                                  emetteur=emetteur, auteur="prototype", le=le, periode=str(f.get("periode") or ""), rang="",
-                                  cabinet=str(f.get("publieur") or ""), date_du_cabinet="", rangeur=rangeur)
-            if isinstance(c, str):
-                faute = c
-                break
-            vs.append(c[0] * k)
-            piece = c[1]
-        if not faute and u in ("an", "mois", "semaine", "jour"):
-            mots = {"an": "year|yr|an", "mois": "month|mois", "semaine": "week|semaine", "jour": "day|jour"}[u]
-            if not re.search(rf"\b({mots})", piece.extrait, re.I):
-                faute = f"la phrase ne dit pas « {u} »"
-        if not faute and u == "part" and not all(0 <= v <= 1 for v in vs):
-            faute = "part hors de [0, 1]"
-        if faute:
-            refus.append(f"{quoi} : {faute}")
-            continue
-        j = float(f.get("jours_couverts") or 0)
-        if f.get("nature") == "sur_une_periode" and j <= 0 and "an" not in dim and dim:
-            refus.append(f"{quoi} : un montant sur une période sans nombre de jours")
-            continue
-        if u == "an" and any(v > 100 for v in vs):
-            refus.append(f"{quoi} : une année n'est pas une durée")
-            continue
-        note = ""
-        if j > 0 and "an" not in dim and dim:      # un flux sur une période → un rythme annuel, dit
-            note = f" ; publié : {md(sum(vs) / len(vs))} {nom_dim(dim)} sur {j:g} jours, ramené à l'année par le code"
-            vs = [v * 365.25 / j for v in vs]
-            dim["an"] = -1
-        t = Terme("", f"{f.get('quoi')} — {f.get('perimetre')} — {f.get('periode')}{note}", min(vs), sum(vs) / len(vs), max(vs), dim,
-                  f"{piece.rang}{' ' + piece.cabinet if piece.cabinet else ''} {piece.date} « {piece.extrait[:260]} »",
-                  role="meme_grandeur" if f.get("role") == "meme_grandeur" else
-                  "contexte" if f.get("prevision_de_ventes_de_la_societe") is True and "$" in dim else "ingredient")
-        if any(abs(x.central - t.central) <= 3e-3 * abs(t.central) and x.dim == t.dim for x in faits.values()):
-            continue                      # le même chiffre, déjà au carnet
-        t = replace(t, id=f"F{len(faits) + 1}")
-        faits[t.id] = t
-    return refus
+        neufs += await CARNET.noter(carnet, fait) is not None
+    return neufs, refus
 
 
-async def relever(modele: Any, message: str, **kw: Any) -> list[str]:
+async def relever(modele: Any, message: str, **kw: Any) -> tuple[int, list[str]]:
     """Lire, vérifier, renvoyer UNE fois les faits refusés avec leur motif ; rend les refus restants."""
     sys_ = "Vous êtes analyste financier. Vous répondez en JSON."
     o, _ = await modele.completer(modele=MODELE, consigne=sys_, message=message, temperature=0, max_jetons=16000)
-    refus = await noter(o, **kw)
+    n1, refus = await noter(o, **kw)
     if not refus:
-        return []
+        return n1, []
     o, _ = await modele.completer(modele=MODELE, consigne=sys_, temperature=0, max_jetons=16000, message=message
                                   + "\n\nCES FAITS ONT ÉTÉ REFUSÉS PAR LA VÉRIFICATION :\n- " + "\n- ".join(refus)
                                   + "\n\nRendez SEULEMENT ces faits, corrigés : la phrase (ou la ligne de tableau) recopiée telle quelle, qui contient "
                                     "le chiffre exactement comme il y est écrit. Abandonnez ceux que vous ne pouvez pas citer.")
-    n = len(kw["faits"])
-    reste = await noter(o, **kw)
-    print(f"   renvoi : {len(refus)} refusés, {len(kw['faits']) - n} récupérés")
-    return reste
+    n2, reste = await noter(o, **kw)
+    print(f"   {n1} notés ; renvoi : {len(refus)} refusés, {n2} récupérés")
+    return n1 + n2, reste
 
 
 async def enquete(conn: Any, emetteur: str, ligne: tuple[str, str], col: str, tours: int, modele: Any, *, partage: dict[str, Any]
@@ -342,14 +354,19 @@ async def enquete(conn: Any, emetteur: str, ligne: tuple[str, str], col: str, to
     else:
         question += f" Son milieu est à {(milieu - date.fromisoformat(le)).days / 30.4:.0f} mois d'aujourd'hui."
     print(f"\nQUESTION : {question}")
-    faits: dict[str, Terme] = {}
+    faits: dict[str, Terme] = {}          # d'abord les comptes établis, puis le carnet
+    carnet = partage["carnet"]
+    index = {f"L{n}": tuple(x.cle) for n, x in enumerate((x for x in k.lignes if x.genre == "revenu"), 1)}
+    noms = "; ".join(f"{i} = {D._nom(k, c_)}" for i, c_ in index.items())
     pub = {x.id: x for x in k.colonnes_publiees()}
+    lancement = False                     # la ligne vient de naître : un trimestre entier ne dit pas son rythme
     for x in k.cases:                       # les comptes déjà établis : au carnet, sans modèle
         if x.ligne == ligne and x.variable == "chiffre_affaires_de_la_ligne" and x.colonne in pub and x.central:
             q = pub[x.colonne]
             avant = [z.central for z in k.cases if z.ligne == ligne and z.variable == x.variable and z.colonne in pub
                      and pub[z.colonne].fin < q.debut]
             if any(z is not None for z in avant) and not any(avant):
+                lancement = True
                 print(f"   (comptes : première période de vente, durée réelle inconnue — laissée au carnet : {md(x.central)} $)")
                 continue
             from datetime import date
@@ -357,28 +374,109 @@ async def enquete(conn: Any, emetteur: str, ligne: tuple[str, str], col: str, to
             i = f"F{len(faits) + 1}"
             v = x.central * 365.25 / j
             faits[i] = Terme(i, f"ventes de la ligne du {q.debut} au {q.fin} — publié : {md(x.central)} $ sur {j} jours, ramené à "
-                                "l'année par le code", v, v, v, {"$": 1, "an": -1}, "comptes de la société (classeur)")
+                                "l'année par le code", v, v, v, {"$": 1, "an": -1}, "comptes de la société (classeur)",
+                             debut=q.debut, fin=q.fin, comptes=True)
     tr = sorted((x for x in k.cases if x.ligne == ligne and x.variable == "chiffre_affaires_de_la_ligne" and x.colonne in pub
                  and pub[x.colonne].genre == "trimestre" and x.central), key=lambda x: pub[x.colonne].fin)
     for x0, x1 in zip(tr, tr[1:]):          # la croissance d'un trimestre sur l'autre se calcule, elle ne se cherche pas
         g_, i = x1.central / x0.central - 1, f"F{len(faits) + 1}"
         faits[i] = Terme(i, f"croissance des ventes de la ligne d'un trimestre sur l'autre, trimestre clos le {pub[x1.colonne].fin}, "
-                            "calculée par le code", g_, g_, g_, {}, "comptes de la société (classeur)")
+                            "calculée par le code", g_, g_, g_, {}, "comptes de la société (classeur)",
+                         debut=pub[x1.colonne].debut, fin=pub[x1.colonne].fin, comptes=True)
     unites = ", ".join(UNITES)
     GB = __import__("prototype_gabarits")
     besoins = "\n".join(f"- {n} ({v['quand']}) : " + " ; ".join(x[1] for x in v["cases"].values()) for n, v in GB.GAB.items())
 
     def carnet_msg(texte: str) -> str:
-        return (f"SOCIÉTÉ : {fiche.raison_sociale}\n\n{texte}\n\n" + C_CARNET.replace("{max}", "25").replace("{unites}", unites)
+        return (f"SOCIÉTÉ : {fiche.raison_sociale}\n\n{texte}\n\n" + C_CARNET.replace("{max}", "25").replace("{unites}", unites).replace("{lignes}", noms)
                 + f"\n\nLE CALCUL AURA BESOIN, selon le chemin que les faits permettront, de :\n{besoins}\nTraduisez ces besoins dans les termes "
                   "du métier de cette société avant de chercher (un « client » peut être un patient, un abonné, un opérateur ; « combien de temps "
                   f"il paie » : une durée de traitement, d'abonnement, d'usage).\n\nQUESTION\n{question}")
+    comptes = dict(faits)
+    contestes: list[Any] = []
+    socle: list[Any] = [None]             # la base de la ligne, si les comptes n'en ont pas
+
+    async def relire() -> None:
+        """Le carnet de la ligne, tel qu'il est maintenant : comptes d'abord, puis faits, les plus récents d'abord."""
+        lu = await CARNET.lire(carnet, emetteur, le=le, ligne=ligne)
+        faits.clear()
+        faits.update(comptes)
+        if socle[0] is not None:
+            z = socle[0]
+            jz = (date.fromisoformat(z.fin) - date.fromisoformat(z.debut)).days + 1
+            faits["F1"] = Terme("F1", f"BASE DE LA LIGNE, du {z.debut} au {z.fin} : ce que la ligne exacte a vendu — publié : {md(z.central * jz / 365.25)} $ "
+                                      f"sur {jz} jours, ramené à l'année par le code", z.bas, z.central, z.haut, {"$": 1, "an": -1},
+                                f"établie une fois au carnet : {z.motif}", debut=z.debut, fin=z.fin, comptes=True, base=True)
+        for x in lu.faits[:90]:
+            i = f"F{len(faits) + 1}"
+            faits[i] = en_terme(i, x)
+        contestes[:] = [x for x in lu.faits if x.fait.prevoit_ses_ventes]
+
+    def deja() -> str:
+        return ("\n\nDÉJÀ AU CARNET (ne les relevez pas de nouveau ; cherchez ce qui manque)\n"
+                + "\n".join(f"- {x.quoi[:170]}" for x in faits.values())) if faits else ""
+    await relire()
+    herites = len(faits) - len(comptes)
     ch = partage.setdefault("dossier", await M8.chemise(depot, emetteur=emetteur, fiche_emetteur=fiche))
-    rf = await relever(modele, carnet_msg(ch.texte), faits=faits, depot=depot, docs={x.id: x for x in ch.documents}, r=r,
-                       emetteur=emetteur, le=le, rangeur=G._rangeur_du_dossier())
-    print(f"\n## 1. Carnet après le dossier : {len(faits)} faits, {len(rf)} refus")
+    import hashlib
+    signature = hashlib.sha256("|".join(sorted(x.empreinte for x in ch.documents)).encode()).hexdigest()[:12]
+    lectures = [n for n in await carnet.notes(emetteur) if n["genre"] == "recherche" and n["contenu"]["cherchait"] == f"dossier {signature} {ligne}"]
+    neufs, rf = 0, []
+    if len(lectures) < 2:              # une première lecture, puis une seconde pour ce qui a échappé ; ensuite le dossier est noté
+        neufs, rf = await relever(modele, carnet_msg(ch.texte) + deja(), carnet=carnet, depot=depot, docs={x.id: x for x in ch.documents}, r=r,
+                                  emetteur=emetteur, le=le, rangeur=G._rangeur_du_dossier(), index=index)
+        await CARNET.noter_recherche(carnet, emetteur, mots=f"dossier {signature} {ligne[0]} {ligne[1]} lecture {'un' if not lectures else 'deux'}",
+                                     cherchait=f"dossier {signature} {ligne}", documents=len(ch.documents), faits=neufs, le=le)
+    await relire()
+    print(f"\n## 1. Carnet : {herites} faits hérités, {neufs} nouveaux du dossier{' (déjà lu deux fois)' if len(lectures) >= 2 else ''}, {len(rf)} refus")
     for x in rf:
         print("   refus :", x[:260])
+
+    if not lancement and not any(x.comptes and x.dim == {"$": 1, "an": -1} for x in comptes.values()):
+        socle[0] = await CARNET.base_de(carnet, emetteur, ligne)
+        if socle[0] is None:
+            n_, _ = await relever(modele, carnet_msg(ch.texte) + "\n\nNE RELEVEZ QUE les ventes publiées du dernier TRIMESTRE complet (avec ses dates) qui "
+                                  f"contiennent, composent ou bornent la ligne « {lg.nom} » : le segment, ses sous-catégories, et la ventilation des ventes de "
+                                  "TOUTE la société par nature telle qu'au compte de résultat (produits, services), qui borne ce que la ligne n'est pas. Dix au plus.", carnet=carnet, depot=depot,
+                                  docs={x.id: x for x in ch.documents}, r=r, emetteur=emetteur, le=le, rangeur=G._rangeur_du_dossier(), index=index)
+            tout = await CARNET.lire(carnet, emetteur, le=le)
+            v_ = [x.fait for x in tout.faits if dict(x.fait.dimension) == {"$": 1, "an": -1} and x.fait.statut == "realise" and x.fait.debut
+                  and x.fait.portee == "societe"]
+            def jours_(f: Any) -> int:
+                return (date.fromisoformat(f.fin) - date.fromisoformat(f.debut)).days + 1
+            siens = [f for f in v_ if tuple(ligne) in f.lignes and jours_(f) >= 80]      # un trimestre au moins : ni un lancement, ni un rachat
+            derniere = max((f.fin for f in siens), default="")
+            debut_ = max((f.debut for f in siens if f.fin == derniere), default="")
+            vus: dict[str, Any] = {}
+            for f in v_:
+                if (f.debut, f.fin) == (debut_, derniere) and not any(abs(z.central - f.central) <= 1e-3 * f.central for z in vus.values()):
+                    vus[f"V{len(vus) + 1}"] = f
+            print(f"   base de la ligne à établir : {n_} faits relevés, {len(vus)} ventes publiées du {debut_} au {derniere}")
+            for i, f in vus.items():
+                print(f"      {i} = {f.publie} — {f.quoi[:80]} — {f.perimetre[:80]}")
+            msg_ = (f"LIGNE\n{lg.nom}\n\nAUTRES LIGNES DE LA SOCIÉTÉ\n{noms}\n\nVENTES PUBLIÉES DU {debut_} AU {derniere}\n"
+                    + "\n".join(f"{i} = {f.publie} — {f.quoi} — {f.perimetre} — « {f.preuve.phrase[:160]} »" for i, f in vus.items()))
+            bases: dict[Any, list[Any]] = {}
+            for rep in await asyncio.gather(*(modele.completer(modele=MODELE, consigne=C_BASE, message=msg_, temperature=0.3, max_jetons=6000) for _ in range(5))):
+                o_ = rep[0]
+                try:
+                    z = CARNET.etablir_base(tout, ligne=ligne, contient=[vus[i].cle for i in o_.get("contient") or ()],
+                                            retranche=[(vus[x["id"]].cle, bool(x.get("tout"))) for x in o_.get("retranche") or ()],
+                                            motif=str(o_.get("motif") or ""), auteur="systeme", le=le)
+                    bases.setdefault((frozenset(o_["contient"]), frozenset((x["id"], bool(x.get("tout"))) for x in o_.get("retranche") or ())), []).append(z)
+                except (CARNET.FaitRefuse, KeyError, TypeError) as exc:
+                    print("      base refusée :", str(exc)[:160])
+            for q_, zs in bases.items():
+                print(f"      {len(zs)} sur 5 : contient {sorted(q_[0])}, retranche {sorted(q_[1])} → {md(zs[0].bas)} à {md(zs[0].haut)} $/an — {zs[0].motif[:200]}")
+            mieux = max(bases.values(), key=len, default=[])
+            if len(mieux) >= 3:
+                await CARNET.noter_base(carnet, mieux[0])
+                socle[0] = mieux[0]
+            else:
+                print("      AUCUNE MAJORITÉ : base à trancher par vous")
+        if socle[0] is not None:
+            print(f"   base de la ligne : {md(socle[0].bas)} / {md(socle[0].central)} / {md(socle[0].haut)} $/an, du {socle[0].debut} au {socle[0].fin} — {socle[0].motif[:200]}")
+        await relire()
 
     cible = {"$": 1, "an": -1}
 
@@ -415,12 +513,20 @@ async def enquete(conn: Any, emetteur: str, ligne: tuple[str, str], col: str, to
             o = await appel(GB.C_CASES, msg + "\n\nVOTRE RÉPONSE\n" + json.dumps(o, ensure_ascii=False) + "\n\nREFUSÉ PAR LE CODE\n- "
                             + "\n- ".join(refus) + "\n\nCorrigez les cases, ou déclarez le gabarit non utilisable.")
         calculs = []
+        retire = GB.exclure(poses)
+        if retire:
+            print(f"   {retire} retiré : un parc de clients est publié, ses seules arrivées ne font pas le chiffre d'affaires")
         for n, (x, g) in poses.items():
-            try:
-                J, rp = await GB.juger(appel, question, n, x, faits, sys.modules[__name__], milieu, 5)
-            except GB.Non as exc:
-                print("  ", exc)
+            GB.par_les_comptes(n, x, faits, milieu.year - 1)
+        rendus = await asyncio.gather(*(GB.juger(appel, question, n, x, faits, sys.modules[__name__], milieu, 5)
+                                        for n, (x, _) in poses.items()), return_exceptions=True)
+        for (n, (x, g)), rendu_ in zip(poses.items(), rendus):
+            if isinstance(rendu_, GB.Non):
+                print("  ", rendu_)
                 continue
+            if isinstance(rendu_, BaseException):
+                raise rendu_
+            J, rp = rendu_
             lo, m, hi, w, t = GB.calculer(n, x, J)
             im = GB.implique(n, x, J, faits)
             calculs.append({"nom": n, "trio": (lo, m, hi), "poids": w, "termes": t, "J": J, "cases": x, "implique": im, "reperes": rp})
@@ -436,6 +542,7 @@ async def enquete(conn: Any, emetteur: str, ligne: tuple[str, str], col: str, to
         mo = await appel(C_MOTS, f"QUESTION DU MODÈLE\n{question}\n\nCE QU'ON SAIT\n{carnet_texte(dict(list(faits.items())[:20]))}\n\nMANQUES\n{json.dumps(q, ensure_ascii=False)}")
         rdep, edep = R.depot_base(conn), E.depot_base(conn)
         demandes = []
+        mots_du_tour: list[tuple[str, str]] = []
         for n, t in enumerate(manques, 1):
             rc = next((x for x in mo.get("recherches") or () if x.get("id") == f"M{n}"), {})
             mots = str(rc.get("mots") or "")
@@ -444,6 +551,11 @@ async def enquete(conn: Any, emetteur: str, ligne: tuple[str, str], col: str, to
             manques[n - 1] = replace(t, quoi=str(rc.get("traduction") or t.quoi))
             if DH.motif_sujet(mots, None):
                 continue
+            avant_ = await CARNET.deja_cherche(carnet, emetteur, mots, le=le)
+            if avant_:
+                print(f"      déjà cherché le {avant_['le']} ({avant_['documents']} documents, {avant_['faits']} faits) : pas repayé")
+                continue
+            mots_du_tour.append((mots, t.quoi))
             d = M8.DemandeAuDehors(genre="chiffres_de_marche", sujet=mots, depuis=DH.depuis(le, 18), hypotheses=(), origine="prototype")
             rep = await R.collecter(d.demande(emetteur), depot=rdep, emetteurs_depot=edep, outils=partage["outils"], le=le)
             partage["web"] += rep.depense.web_usd + rep.depense.modeles_usd
@@ -452,14 +564,18 @@ async def enquete(conn: Any, emetteur: str, ligne: tuple[str, str], col: str, to
         fiche = await E.lire_fiche(edep, emetteur)
         await M3.lire_documents(depot, recueil_depot=rdep, emetteur=emetteur, le=le)
         ch2, _ = await DH.chemise(depot, demandes, await R.lire_recueil(rdep, emetteur), emetteur=emetteur, fiche_emetteur=fiche)
-        avant = len(faits)
+        neufs = 0
         if ch2.documents:
-            for x in await relever(modele, carnet_msg(ch2.texte) + "\nNE RELEVEZ QUE les faits qui répondent à ceci, dix au plus : "
-                                   + " ; ".join(t.quoi for t in manques), faits=faits, depot=depot, docs={x.id: x for x in ch2.documents}, r=r,
-                                   emetteur=emetteur, le=le, rangeur=DH.rangeur(fiche)):
+            neufs, rf = await relever(modele, carnet_msg(ch2.texte) + deja() + "\n\nNE RELEVEZ QUE les faits qui répondent à ceci, dix au plus : "
+                                      + " ; ".join(t.quoi for t in manques), carnet=carnet, depot=depot, docs={x.id: x for x in ch2.documents}, r=r,
+                                      emetteur=emetteur, le=le, rangeur=DH.rangeur(fiche), index=index)
+            for x in rf:
                 print("   refus :", x[:220])
-        print(f"   {len(ch2.documents)} documents lus, {len(ch2.omis)} écartés, {len(faits) - avant} faits nouveaux")
-        if len(faits) == avant:
+        for mots, quoi in mots_du_tour:
+            await CARNET.noter_recherche(carnet, emetteur, mots=mots, cherchait=quoi, documents=len(ch2.documents), faits=neufs, le=le)
+        await relire()
+        print(f"   {len(ch2.documents)} documents lus, {len(ch2.omis)} écartés, {neufs} faits nouveaux")
+        if not neufs:
             print("   (rien de neuf : arrêt)")
             break
 
@@ -473,7 +589,18 @@ async def enquete(conn: Any, emetteur: str, ligne: tuple[str, str], col: str, to
         tot = next((x.total for x in k.raccords if x.colonne == pubs[-1].id), None) if pubs else None
         if lu is not None and lu.central and tot:
             reps.append(O.Borne(f"consensus × poids actuel de la ligne ({100 * lu.central / tot:.0f} %)", cs.central * lu.central / tot, O.REPERE))
-    reps += [O.Borne(f"{i} — {x.quoi[:90]}", x.central, O.REPERE) for i, x in faits.items() if x.role == "meme_grandeur" and x.dim == cible]
+    tiers = []
+    for x in contestes:
+        f = x.fait
+        if dict(f.dimension) == cible and f.fin[:4] == str(milieu.year):
+            if f.lignes == (tuple(ligne),):
+                tiers.append((f.central, f.preuve.publieur or f.preuve.adresse[:40]))
+            else:
+                print(f"   prévision d'un périmètre plus large : {md(f.central)} $/an — {f.quoi[:80]} — {f.perimetre[:80]} ({f.preuve.publieur})")
+    if tiers:                              # une seule borne : la médiane des prévisions de tiers pour cette ligne et cette année
+        import statistics
+        reps.append(O.Borne(f"médiane de {len(tiers)} prévision(s) de tiers pour cette ligne ({', '.join(sorted({q for _, q in tiers}))[:80]})",
+                            statistics.median(v for v, _ in tiers), O.REPERE))
     tenus = []
     for z in calculs:
         lo, m, hi = z["trio"]
@@ -502,7 +629,7 @@ async def enquete(conn: Any, emetteur: str, ligne: tuple[str, str], col: str, to
     return {"faits": faits, "bons": [Resultat("retenu", "", *fin_)] if fin_ else []}
 
 
-async def main(emetteur: str, ligne: tuple[str, str], col: str, passages: int, tours: int, plafond: float) -> None:
+async def main(emetteur: str, ligne: tuple[str, str], col: str, passages: int, tours: int, plafond: float, conserver: bool) -> None:
     import pickle
 
     import mesurer_recherche as T
@@ -524,6 +651,12 @@ async def main(emetteur: str, ligne: tuple[str, str], col: str, passages: int, t
         garde.write_bytes(pickle.dumps(e))
         return e, d
     partage["ev"] = ev
+    carnet = CARNET.DepotMemoire()
+    async with get_db_session() as conn:
+        for n in await CARNET.depot_base(conn).notes(emetteur):
+            await carnet.ranger({x: n[x] for x in ("emetteur", "genre", "cle", "le", "contenu")})
+    partage["carnet"], conserves = carnet, len(await carnet.notes(emetteur))
+    print(f"carnet de {emetteur} : {conserves} notes en base")
     modele = T._Plafonne(R.modele_reel(R.outils_reels(clef_moteur=""), clef_modele=os.environ["DEEPINFRA_API_KEY"]), plafond)
     fins = []
     try:
@@ -536,6 +669,13 @@ async def main(emetteur: str, ligne: tuple[str, str], col: str, passages: int, t
                         raise T._Annule
                 except T._Annule:
                     pass
+            notes = await carnet.notes(emetteur)
+            if conserver:
+                async with get_db_session() as conn, conn.transaction():
+                    for n in notes[conserves:]:
+                        await CARNET.depot_base(conn).ranger(n)
+            print(f"\n  carnet : {len(notes)} notes ({len(notes) - conserves} de ce passage{', conservées en base' if conserver else ', NON conservées'})")
+            conserves = len(notes)
         print("\n\n## Bilan des passages")
         for n, f in enumerate(fins, 1):
             print(f"  passage {n} : {len(f['faits'])} faits ; " + (" ; ".join(f"{b.nom} {md(b.bas)} / {md(b.central)} / {md(b.haut)}" for b in f["bons"]) or "AUCUNE ESTIMATION"))
@@ -545,7 +685,7 @@ async def main(emetteur: str, ligne: tuple[str, str], col: str, passages: int, t
 
 
 def test() -> None:
-    F = {"F1": Terme("F1", "patients", 100, 100, 100, {"u": 1, "an": -1}), "F2": Terme("F2", "prix", 9, 10, 11, {"$": 1, "u": -1, "an": -1}),
+    F = {"F1": Terme("F1", "patients", 100, 100, 100, {"unite": 1, "an": -1}), "F2": Terme("F2", "prix", 9, 10, 11, {"$": 1, "unite": -1, "an": -1}),
          "F3": Terme("F3", "durée", .5, .5, .5, {"an": 1}), "F4": Terme("F4", "prévision", 5, 5, 5, {"$": 1, "an": -1}, role="meme_grandeur")}
     cible = {"$": 1, "an": -1}
 
@@ -577,4 +717,5 @@ if __name__ == "__main__":
         print(__doc__)
         sys.exit(2)
     a, _, b = args[1].partition("|")
-    asyncio.run(main(args[0], (a, b), args[2], int(opts.get("passages", 2)), int(opts.get("tours", 3)), float(opts.get("plafond", 0.6))))
+    asyncio.run(main(args[0], (a, b), args[2], int(opts.get("passages", 2)), int(opts.get("tours", 3)), float(opts.get("plafond", 0.6)),
+                     "--conserver" in sys.argv))

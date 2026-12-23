@@ -1,0 +1,525 @@
+carnet de SpaceX : 154 notes en base
+
+
+################ SpaceX ('connectivity', 'broadband and mobile connectivity services provided through starlink') 2027 — PASSAGE 1
+
+QUESTION : Chiffre d'affaires de SPACE EXPLORATION TECHNOLOGIES CORP sur la ligne « broadband and mobile connectivity services provided through Starlink » (dans Connectivity), pour les douze mois clos le 2027-12-31, en $ par an. Nous sommes le 2026-12-23. La fenêtre va du 2027-01-01 au 2027-12-31 ; son milieu est le 2027-07-01. L'année civile 2027 convient pour cette fenêtre, l'année civile 2026 pour « l'année en cours ». Son milieu est à 6 mois d'aujourd'hui.
+
+## 1. Carnet : 59 faits hérités, 0 nouveaux du dossier (déjà lu deux fois), 0 refus
+  [lecture #1] 751861 car. — 0.00094 $ (cumul 0.0009 $) — 21 s
+   base de la ligne à établir : 1 faits relevés, 10 ventes publiées du 2026-07-01 au 2026-09-30
+      V1 = 5.248e+09 $ sur 92 jours — Revenus Connectivity (services broadband et mobile Starlink + kits) — segment Connectivity, total (services + produits)
+      V2 = 3.121e+09 $ sur 92 jours — Revenus consumer Connectivity (abonnés Starlink) — Connectivity, sous-catégorie Consumer
+      V3 = 2.127e+09 $ sur 92 jours — Revenus enterprise & government Connectivity (incl. Starlink Mobile) — Connectivity, Enterprise & Government, inclut Starlink Mobile
+      V4 = 7.022e+09 $ sur 92 jours — Revenus SI solutions & infrastructure — SI segment, SI solutions & infrastructure (cloud services, Cursor, Grok/X subscr
+      V5 = 5.38e+08 $ sur 92 jours — Revenus publicitaires X — SI segment, Advertising (plateforme X)
+      V6 = 1.767e+09 $ sur 92 jours — Revenus Space (Launch Services + Launch & Development) — Space segment, external customer launches only, no inter-segment revenue
+      V7 = 7.56e+09 $ sur 92 jours — Revenus SI segment total — SI segment, Advertising + SI Solutions & Infrastructure
+      V8 = 7.71e+08 $ sur 92 jours — Revenus produits (kits Starlink) dans le total des revenus — Products, tous attribués au segment Connectivity, en millions de dollars
+      V9 = 1.3804e+10 $ sur 92 jours — Revenus services (hors produits) réalisés — Services, total société (inclut Space, Connectivity services, SI)
+      V10 = 1.4575e+10 $ sur 92 jours — Revenus totaux consolidés — Total société
+  [lecture #6] 2437 car. — 0.00006 $ (cumul 0.0010 $) — 4 s
+  [lecture #6] 2437 car. — 0.00006 $ (cumul 0.0011 $) — 4 s
+  [lecture #6] 2437 car. — 0.00007 $ (cumul 0.0011 $) — 5 s
+  [lecture #6] 2437 car. — 0.00007 $ (cumul 0.0012 $) — 5 s
+  [lecture #6] 2437 car. — 0.00008 $ (cumul 0.0013 $) — 6 s
+      5 sur 5 : contient ['V1'], retranche [('V8', True)] → 17.77 Md à 17.77 Md $/an — V1 (Connectivity total) englobe les services Starlink et les kits ; V8 correspond aux kits (produits), étrangers à la ligne de services et entièrement inclus dans V1.
+   base de la ligne : 17.77 Md / 17.77 Md / 17.77 Md $/an, du 2026-07-01 au 2026-09-30 — V1 (Connectivity total) englobe les services Starlink et les kits ; V8 correspond aux kits (produits), étrangers à la ligne de services et entièrement inclus dans V1.
+  [lecture #7] 22622 car. — 0.00077 $ (cumul 0.0020 $) — 12 s
+   (tour 1, essai 1) refus du code : clients_prix_duree · clients_deja_servis : F19 est en « unités », il faut « unités/an »
+  [lecture #8] 26143 car. — 0.00037 $ (cumul 0.0024 $) — 10 s
+   clients_prix_duree retiré : un parc de clients est publié, ses seules arrivées ne font pas le chiffre d'affaires
+  [lecture #18] 21451 car. — 0.00063 $ (cumul 0.0030 $) — 5 s
+  [lecture #18] 21451 car. — 0.00010 $ (cumul 0.0031 $) — 6 s
+  [lecture #18] 21451 car. — 0.00012 $ (cumul 0.0033 $) — 6 s
+  [lecture #18] 21451 car. — 0.00010 $ (cumul 0.0034 $) — 6 s
+  [lecture #18] 20593 car. — 0.00061 $ (cumul 0.0040 $) — 6 s
+  [lecture #18] 21451 car. — 0.00011 $ (cumul 0.0041 $) — 7 s
+  [lecture #19] 20593 car. — 0.00010 $ (cumul 0.0042 $) — 10 s
+  [lecture #19] 20593 car. — 0.00011 $ (cumul 0.0043 $) — 12 s
+  [lecture #19] 20593 car. — 0.00009 $ (cumul 0.0044 $) — 15 s
+  [lecture #19] 20593 car. — 0.00010 $ (cumul 0.0045 $) — 20 s
+  [lecture #19] 21451 car. — 0.00011 $ (cumul 0.0046 $) — 19 s
+  [lecture #20] 21451 car. — 0.00011 $ (cumul 0.0047 $) — 5 s
+
+## 2. Tour 1 : 61 faits au carnet
+   prolonger_les_ventes → 26.39 Md / 32.46 Md / 41.88 Md $/an
+   abonnes_prix → 19.90 Md / 23.42 Md / 28.43 Md $/an
+  [lecture #21] 7790 car. — 0.00026 $ (cumul 0.0050 $) — 4 s
+   manque : budget des clients pour la ligne broadband/mobile Starlink sur l'année 2027 = Dépense annuelle moyenne par abonné Starlink (ARPU consumer, en $/abonné/an) attendue pour 2027, c'est-à-dire le budget que chaque client consumer consacre aux services b → « Starlink consumer ARPU 2027 forecast SpaceX revenue per subscriber broadband »
+   manque : facteur par lequel multiplier « ventes_recentes » pour le ramener au périmètre voulu (le r = Taux de croissance annuel des revenus de services Starlink (Connectivity services, hors kits) à appliquer au rythme trimestriel publié pour extrapoler le trimestre clos 2 → « Starlink revenue growth 2027 forecast SpaceX connectivity services annual growth rate »
+   manque : nombre moyen de clients pendant la fenêtre ÷ nombre actuel = Rapport entre le nombre moyen d'abonnés Starlink consumer attendu sur 2027 et le nombre d'abonnés actuel (13,6 M au 30 septembre 2026), c'est-à-dire la croissance du parc → « Starlink subscribers 2027 forecast SpaceX consumer subscriber growth million »
+  [lecture #22] 97042 car. — 0.00235 $ (cumul 0.0073 $) — 18 s
+  [lecture #23] 99354 car. — 0.00067 $ (cumul 0.0080 $) — 21 s
+   0 notés ; renvoi : 10 refusés, 1 récupérés
+   refus : ARPU consumer Starlink (revenu moyen par abonné consumer et par mois) (Starlink consumer ARPU, dollars par mois, abonnés consumer (hors enterprise/gouvernement)) : D1 n'est ni de la société ni d'une autre société : un ch
+   refus : Prévision d'abonnés Starlink broadband à fin 2026 (Starlink broadband subscribers/users, prévision Wells Fargo) : « Wells Fargo » n'est pas nommé dans la phrase citée (D3)
+   refus : Prévision de revenus Starlink (Connectivity) pour 2027 (Starlink revenues, prévision Wells Fargo) : « Wells Fargo » n'est pas nommé dans la phrase citée (D3)
+   refus : Prévision de revenus Starlink (Connectivity) pour 2026 (Starlink revenues, prévision Wells Fargo) : « Wells Fargo » n'est pas nommé dans la phrase citée (D3)
+   refus : Prévision de revenus Starlink (Connectivity) pour 2028 (Starlink revenues, prévision Wells Fargo) : « Wells Fargo » n'est pas nommé dans la phrase citée (D3)
+   refus : Prévision d'abonnés Starlink consumer à fin 2027 (Starlink subscribers, prévision de l'auteur (Daniel Sparks), tous abonnés consumer) : « Daniel Sparks » n'est pas nommé dans la phrase citée (D2)
+   refus : Rythme d'ajouts nets d'abonnés nécessaire pour atteindre 24 millions fin 2027 (Starlink subscribers, calcul de l'auteur sur six trimestres) : « Daniel Sparks » n'est pas nommé dans la phrase citée (D2)
+   refus : ARPU consumer Starlink (moyenne mensuelle) (Starlink average revenue per user, dollars par mois, premier semestre) : D2 n'est ni de la société ni d'une autre société : un chiffre n'y compte que par le cabinet ou le fourn
+   refus : ARPU consumer Starlink un an plus tôt (base de comparaison) (Starlink average revenue per user, dollars par mois) : D2 n'est ni de la société ni d'une autre société : un chiffre n'y compte que par le cabinet ou le fourni
+   3 documents lus, 10 écartés, 1 faits nouveaux
+  [lecture #24] 23058 car. — 0.00082 $ (cumul 0.0088 $) — 11 s
+   (tour 2, essai 1) refus du code : clients_prix_duree · clients_deja_servis : F20 est en « unités », il faut « unités/an »
+  [lecture #25] 27428 car. — 0.00045 $ (cumul 0.0092 $) — 9 s
+   clients_prix_duree retiré : un parc de clients est publié, ses seules arrivées ne font pas le chiffre d'affaires
+  [lecture #35] 21940 car. — 0.00066 $ (cumul 0.0099 $) — 8 s
+  [lecture #35] 21940 car. — 0.00012 $ (cumul 0.0100 $) — 8 s
+  [lecture #35] 21029 car. — 0.00058 $ (cumul 0.0106 $) — 12 s
+  [lecture #35] 21029 car. — 0.00011 $ (cumul 0.0107 $) — 13 s
+  [lecture #35] 21029 car. — 0.00009 $ (cumul 0.0108 $) — 16 s
+  [lecture #35] 21940 car. — 0.00012 $ (cumul 0.0109 $) — 17 s
+  [lecture #35] 21940 car. — 0.00012 $ (cumul 0.0110 $) — 17 s
+  [lecture #35] 21940 car. — 0.00013 $ (cumul 0.0112 $) — 17 s
+  [lecture #35] 21029 car. — 0.00012 $ (cumul 0.0113 $) — 18 s
+  [lecture #35] 21029 car. — 0.00010 $ (cumul 0.0114 $) — 18 s
+
+## 2. Tour 2 : 62 faits au carnet
+   prolonger_les_ventes → 26.39 Md / 32.46 Md / 43.96 Md $/an
+   abonnes_prix → 18.93 Md / 24.05 Md / 31.41 Md $/an
+  [lecture #36] 7677 car. — 0.00022 $ (cumul 0.0116 $) — 3 s
+   manque : budget total des clients pour la ligne broadband/mobile Starlink sur 2027 = Dépense annuelle totale des clients (abonnés consumer + enterprise/gouvernement) pour les services de connectivité Starlink broadband et mobile, c'est-à-dire le revenu de → « Starlink revenue forecast 2027 broadband mobile connectivity services subscribers SpaceX annual revenue projection »
+   manque : facteur par lequel multiplier « ventes_recentes » pour le ramener au périmètre voulu (le r = Taux de croissance annuel des revenus de services Starlink (hors kits) entre le rythme du T3 2026 et l'année 2027, pour passer du run-rate trimestriel publié au CA annuel → « Starlink service revenue growth 2027 forecast year over year subscribers ARPU SpaceX connectivity revenue outlook »
+  [lecture #37] 79569 car. — 0.00168 $ (cumul 0.0133 $) — 36 s
+  [lecture #38] 85533 car. — 0.00076 $ (cumul 0.0140 $) — 15 s
+   0 notés ; renvoi : 24 refusés, 0 récupérés
+   refus : Revenus Connectivity (services broadband et mobile Starlink + kits), total segment (segment Connectivity, total (services + produits), base non dite pour les pourcentages) : « Bret Johnsen » n'est pas nommé dans la phras
+   refus : Croissance annuelle des revenus Connectivity (segment, total services + produits) (segment Connectivity, total (services + produits), Q3 2026 vs Q3 2025, base non dite) : « Bret Johnsen » n'est pas nommé dans la phrase c
+   refus : Croissance séquentielle des revenus Connectivity (segment, total services + produits) (segment Connectivity, total (services + produits), Q3 2026 vs Q2 2026, base non dite) : « Bret Johnsen » n'est pas nommé dans la phra
+   refus : Revenus consumer Connectivity (abonnés Starlink) (Connectivity, sous-catégorie Consumer, base non dite pour les pourcentages) : « Bret Johnsen » n'est pas nommé dans la phrase citée (D1)
+   refus : Revenus enterprise & government Connectivity (incl. Starlink Mobile) (Connectivity, Enterprise & Government, inclut Starlink Mobile, base non dite pour les pourcentages) : « Bret Johnsen » n'est pas nommé dans la phrase 
+   refus : Revenus enterprise & government Connectivity (incl. Starlink Mobile), croissance séquentielle (Connectivity, Enterprise & Government, inclut Starlink Mobile, Q3 2026 vs Q2 2026, base non dite) : « Bret Johnsen » n'est pa
+   refus : Abonnés consumer Starlink (Starlink consumer subscribers, lignes de service uniques, hors enterprise/gouvernement) : « Bret Johnsen » n'est pas nommé dans la phrase citée (D1)
+   refus : Ajouts nets d'abonnés consumer Starlink sur le trimestre (Starlink consumer subscribers, lignes de service uniques, hors enterprise/gouvernement) : « Bret Johnsen » n'est pas nommé dans la phrase citée (D1)
+   refus : ARPU consumer Starlink (Starlink consumer ARPU, dollars par mois, base non dite) : « Bret Johnsen » n'est pas nommé dans la phrase citée (D1)
+   refus : Utilisateurs mensuels Starlink Mobile (Starlink Mobile users, base non dite) : « Gwynne Shotwell » n'est pas nommé dans la phrase citée (D1)
+   1 documents lus, 9 écartés, 0 faits nouveaux
+   (rien de neuf : arrêt)
+
+## 3. Carnet final
+F1 = 17.77 Md $/an — BASE DE LA LIGNE, du 2026-07-01 au 2026-09-30 : ce que la ligne exacte a vendu — publié : 4.48 Md $ sur 92 jours, ramené à l'année par le code — établie une fois au carnet : V1 (Connectivity total) englobe les services Starlink et les kits ; V8 correspond aux kits (produits), étrangers à la ligne de services et entièrement inclus dans V1.
+F2 = 40.03 Md $/an — Taille du marché de la connectivité satellite broadband — marché satellite broadband, prévision à 2030, marchés desservis par Starlink — by 2030 (PRÉVU) ; publié : 40.00 Md $ sur 365 jours, ramené à l'année par le code — cabinet_cite capitalgroup.com 2026-09-14 « Satellite broadband is already scaling rapidly and could become a roughly $40 billion market by 2030 »
+F3 = 46.70 M unités — Prévision d'abonnés Starlink broadband à fin 2028 — Starlink broadband subscribers/users, prévision Wells Fargo — by 2028 (PRÉVU) — cabinet_cite Wells Fargo 2026-09-24 « Investment bank Wells Fargo, in its latest forecast for SpaceX, suggests that the operator's Starlink broadband service will continue to expand. It suggests that subscriber/user numbers will grow from 17 million by the end of 2026 to 46.7 m »
+F4 = 30.80 Md $/an [PRÉVISION DE VENTES DE LA SOCIÉTÉ : n'entre dans aucune case] — Prévision de revenus Starlink (Connectivity) pour 2027 — Starlink revenue, scénario weekly-Starship (capacité), non guidance société — 2027 full year (PRÉVU) — cabinet_cite r40.io 2026-08-29 « Our weekly-Starship model produces $17.1 billion of Starlink revenue in 2026 and $30.8 billion in 2027. »
+F5 = 35.89 Md $/an [PRÉVISION DE VENTES DE LA SOCIÉTÉ : n'entre dans aucune case] — Revenus Starlink trimestriels modélisés 2027 Q4 — Starlink revenue, scénario weekly-Starship, un trimestre (pas un rythme annualisé) — 2027 Q4 (PRÉVU) ; publié : 9.04 Md $ sur 92 jours, ramené à l'année par le code — cabinet_cite r40.io 2026-08-29 « The capacity article ends at $9.04 billion in 2027 Q4. »
+F6 = 6.00 M unités — Prévision d'abonnés consumer Starlink aux États-Unis — US Starlink subscribers, modèle UBS — end of 2027 (PRÉVU) — cabinet_cite UBS 2026-08-17 « UBS currently models around 3 million US Starlink subscribers, rising to 6 million by the end of 2027 and 20 million by the end of 2031. »
+F7 = 25.34 Md $/an [PRÉVISION DE VENTES DE LA SOCIÉTÉ : n'entre dans aucune case] — Revenus Starlink trimestriels modélisés 2027 Q1 — Starlink revenue, scénario weekly-Starship, un trimestre — 2027 Q1 (PRÉVU) ; publié : 6.24 Md $ sur 90 jours, ramené à l'année par le code — cabinet_cite r40.io 2026-08-29 « 2027	$6.243B	$7.295B	$8.213B	$9.038B	$30.789B »
+F8 = 17.10 Md $/an [PRÉVISION DE VENTES DE LA SOCIÉTÉ : n'entre dans aucune case] — Revenus Starlink prévus pour 2026 (scénario weekly-Starship) — Starlink revenue, modèle weekly-Starship de R40 (scénario, non guidance) — 2026 full year (PRÉVU) — cabinet_cite r40.io 2026-08-29 « Our weekly-Starship model produces $17.1 billion of Starlink revenue in 2026 and $30.8 billion in 2027. »
+F9 = 1,600.00 Md $ — TAM Connectivity (Starlink Broadband + Starlink Mobile) — marché adressable total, Broadband $870B + Mobile $740B — near-term total addressable market (PRÉVU) — societe  « $1.6T TAM, split across Starlink Broadband
+($870B) and Starlink Mobile ($740B) »
+F10 = 20.84 Md $/an — Revenus Connectivity (services broadband et mobile Starlink + kits) — segment Connectivity, total (services + produits) — trois mois clos le 30 septembre 2026 ; publié : 5.25 Md $ sur 92 jours, ramené à l'année par le code — societe 2026-10-22 « Connectivity	5,248	3,097	12,796	8,159 » ; confirmé par 1 autre(s) source(s)
+F11 = 17.12 Md $/an — Revenus Connectivity (services broadband et mobile Starlink + kits) — segment Connectivity, total (services + produits) — neuf mois clos le 30 septembre 2026 ; publié : 12.80 Md $ sur 273 jours, ramené à l'année par le code — societe 2026-10-22 « Connectivity	5,248	3,097	12,796	8,159 » ; confirmé par 1 autre(s) source(s)
+F12 = 12.39 Md $/an — Revenus consumer Connectivity (abonnés Starlink) — Connectivity, sous-catégorie Consumer — trois mois clos le 30 septembre 2026 ; publié : 3.12 Md $ sur 92 jours, ramené à l'année par le code — societe 2026-10-20 « Consumer revenues	$3,121	$2,485	$1,986	$7,754	$5,198 »
+F13 = 10.37 Md $/an — Revenus consumer Connectivity (abonnés Starlink) — Connectivity, sous-catégorie Consumer — neuf mois clos le 30 septembre 2026 ; publié : 7.75 Md $ sur 273 jours, ramené à l'année par le code — societe 2026-10-20 « Consumer revenues	$3,121	$2,485	$1,986	$7,754	$5,198 »
+F14 = 8.44 Md $/an — Revenus enterprise & government Connectivity (incl. Starlink Mobile) — Connectivity, Enterprise & Government, inclut Starlink Mobile — trois mois clos le 30 septembre 2026 ; publié : 2.13 Md $ sur 92 jours, ramené à l'année par le code — societe 2026-10-20 « Enterprise & government revenues	2,127	1,806	1,111	5,042	2,961 »
+F15 = 6.75 Md $/an — Revenus enterprise & government Connectivity (incl. Starlink Mobile) — Connectivity, Enterprise & Government, inclut Starlink Mobile — neuf mois clos le 30 septembre 2026 ; publié : 5.04 Md $ sur 273 jours, ramené à l'année par le code — societe 2026-10-20 « Enterprise & government revenues	2,127	1,806	1,111	5,042	2,961 »
+F16 = 828 $/unité/an — ARPU consumer Starlink — revenus de service des abonnés consumer / abonnés moyens / mois — trois mois clos le 30 septembre 2026 — societe 2026-10-22 « Starlink consumer ARPU	$69	$83	$67	$84 » ; confirmé par 1 autre(s) source(s)
+F17 = 804 $/unité/an — ARPU consumer Starlink — revenus de service des abonnés consumer / abonnés moyens / mois — neuf mois clos le 30 septembre 2026 — societe 2026-10-22 « Starlink consumer ARPU	$69	$83	$67	$84 »
+F18 = 0.889 (soit +88.9 %) sans unité — Croissance des abonnés consumer Starlink — variation YoY des abonnés consumer — trois mois clos le 30 septembre 2026 vs 2025 — societe 2026-10-22 « driven by 88.9% growth in Starlink consumer subscribers and a 16.9% decline in Starlink consumer ARPU »
+F19 = -0.169 (soit -16.9 %) sans unité — Baisse de l'ARPU consumer Starlink — variation YoY de l'ARPU consumer — trois mois clos le 30 septembre 2026 vs 2025 — societe 2026-10-22 « driven by 88.9% growth in Starlink consumer subscribers and a 16.9% decline in Starlink consumer ARPU »
+F20 = 13.60 M unités — Abonnés consumer Starlink — lignes de service uniques, hors enterprise/gouvernement — as of September 30, 2026 — cabinet_cite s21.q4cdn.com  « As of September 30, 2026, reached 13.6 million Starlink consumer subscribers, up 1.6 million sequentially driven by growth
+in developed markets, and have hundreds of thousands of additional enterprise subscribers. »
+F21 = 1.60 M unités — Ajouts nets séquentiels d'abonnés consumer Starlink — Starlink consumer subscribers, lignes de service uniques, hors enterprise/gouvernement, 30 septembre 2026 vs 30 juin 2026 — as of September 30, 2026 vs June 30, 2026 — cabinet_cite s21.q4cdn.com  « As of September 30, 2026, reached 13.6 million Starlink consumer subscribers, up 1.6 million sequentially driven by growth
+in developed markets, and have hundreds of thousands of additional enterprise subscribers. »
+F22 = 12.39 Md $/an — Revenus consumer Connectivity (abonnés Starlink) — Connectivity, sous-catégorie Consumer — trois mois clos le 30 septembre 2026 ; publié : 3.12 Md $ sur 92 jours, ramené à l'année par le code — societe 2026-10-22 « Consumer	3,121	1,986	7,754	5,198 » ; confirmé par 2 autre(s) source(s)
+F23 = 10.37 Md $/an — Revenus consumer Connectivity (abonnés Starlink) — Connectivity, sous-catégorie Consumer — neuf mois clos le 30 septembre 2026 ; publié : 7.75 Md $ sur 273 jours, ramené à l'année par le code — societe 2026-10-22 « Consumer	3,121	1,986	7,754	5,198 » ; confirmé par 2 autre(s) source(s)
+F24 = 8.44 Md $/an — Revenus enterprise & government Connectivity (incl. Starlink Mobile) — Connectivity, Enterprise & Government, inclut Starlink Mobile — trois mois clos le 30 septembre 2026 ; publié : 2.13 Md $ sur 92 jours, ramené à l'année par le code — societe 2026-10-22 « Enterprise & Government(1)	2,127	1,111	5,042	2,961 » ; confirmé par 2 autre(s) source(s)
+F25 = 6.75 Md $/an — Revenus enterprise & government Connectivity (incl. Starlink Mobile) — Connectivity, Enterprise & Government, inclut Starlink Mobile — neuf mois clos le 30 septembre 2026 ; publié : 5.04 Md $ sur 273 jours, ramené à l'année par le code — societe 2026-10-22 « Enterprise & Government(1)	2,127	1,111	5,042	2,961 » ; confirmé par 2 autre(s) source(s)
+F26 = 6.35 M unités/an — Ajouts nets séquentiels d'abonnés consumer Starlink — Starlink consumer subscribers, lignes de service uniques, hors enterprise/gouvernement, 30 septembre 2026 vs 30 juin 2026 — as of September 30, 2026 vs June 30, 2026 ; publié : 1.60 M unités sur 92 jours, ramené à l'année par le code — societe 2026-10-20 « reached 13.6 million Starlink consumer subscribers, up 1.6 million sequentially »
+F27 = 0.889 (soit +88.9 %) sans unité — Croissance des abonnés consumer Starlink — variation YoY des abonnés consumer — trois mois clos le 30 septembre 2026 vs 2025 — societe 2026-10-22 « driven by 88.9% growth in Starlink consumer subscribers »
+F28 = 0.169 (soit +16.9 %) sans unité — Baisse de l'ARPU consumer Starlink — variation YoY de l'ARPU consumer — trois mois clos le 30 septembre 2026 vs 2025 — societe 2026-10-22 « a 16.9% decline in Starlink consumer ARPU as we expanded internationally and added lower-priced service plans »
+F29 = 0.22 (soit +22.0 %) sans unité — Croissance séquentielle des revenus Connectivity — segment Connectivity, total — Q3 2026 vs Q2 2026 — societe 2026-10-20 « Connectivity revenues were $5.2 billion, up 22% sequentially and 69% year-over-year »
+F30 = 54.80 Md $/an — Revenus services (hors produits) réalisés — Services, total société (inclut Space, Connectivity services, SI) — Three Months Ended September 30, 2026 ; publié : 13.80 Md $ sur 92 jours, ramené à l'année par le code — tiers_publie 2026-10-22 « Services	13,804	5,146	25,471	12,529 »
+F31 = 20.84 Md $/an — Revenus Connectivity (services broadband et mobile Starlink + kits) — segment Connectivity, total (services + produits) — Three Months Ended September 30, 2026 ; publié : 5.25 Md $ sur 92 jours, ramené à l'année par le code — tiers_publie 2026-10-22 « Total revenues	5,248	3,097	12,796	8,159 » ; confirmé par 1 autre(s) source(s)
+F32 = 17.12 Md $/an — Revenus Connectivity (services broadband et mobile Starlink + kits) — segment Connectivity, total (services + produits) — Nine Months Ended September 30, 2026 ; publié : 12.80 Md $ sur 273 jours, ramené à l'année par le code — tiers_publie 2026-10-22 « Total revenues	5,248	3,097	12,796	8,159 » ; confirmé par 1 autre(s) source(s)
+F33 = 13.60 M unités — Abonnés consumer Starlink — lignes de service uniques, hors enterprise/gouvernement — as of September 30, 2026 — cabinet_cite files-scs.pstatic.net  « Starlink consumer subscribers (# in millions, as of period
+end) 13.6 12.0 7.2 13.6 7.2 »
+F34 = 57.86 Md $/an — Revenus totaux consolidés — Total société — trois mois clos le 30 septembre 2026 ; publié : 14.57 Md $ sur 92 jours, ramené à l'année par le code — societe 2026-10-22 « Total revenues	$14,575	$5,576	$27,083	$13,714 »
+F35 = 17.22 Md $/an — Revenus Connectivity trimestriels (Q2 2026) — segment Connectivity, total — trois mois clos le 30 juin 2026 ; publié : 4.29 Md $ sur 91 jours, ramené à l'année par le code — societe 2026-10-20 « Connectivity	5,248	4,291	3,097	12,796	8,159 »
+F36 = 12.00 M unités — Abonnés consumer Starlink — lignes de service uniques, hors enterprise/gouvernement — au 30 juin 2026 — societe 2026-10-20 « Starlink consumer subscribers (# in millions, as of period end)	13.6	12.0	7.2	13.6	7.2 »
+F37 = 9.97 Md $/an — Revenus consumer Starlink — Consumer revenue, en millions de dollars, trimestre clos le 30 juin 2026 — Three Months Ended June 30, 2026 ; publié : 2.48 Md $ sur 91 jours, ramené à l'année par le code — societe 2026-10-20 « Consumer revenues	$3,121	$2,485	$1,986	$7,754	$5,198 »
+F38 = 7.25 Md $/an — Revenus enterprise & government Starlink — Enterprise & government revenue, en millions de dollars, trimestre clos le 30 juin 2026 — Three Months Ended June 30, 2026 ; publié : 1.81 Md $ sur 91 jours, ramené à l'année par le code — societe 2026-10-20 « Enterprise & government revenues	2,127	1,806	1,111	5,042	2,961 »
+F39 = 792 $/unité/an — ARPU consumer Starlink — Starlink consumer ARPU, dollars par mois, trimestre clos le 30 juin 2026 — Three Months Ended June 30, 2026 — societe 2026-10-20 « Starlink consumer ARPU ($ per month)	$69	$66	$83	$67	$84 » ; confirmé par 1 autre(s) source(s)
+F40 = 9.97 Md $/an — Revenus consumer Connectivity (abonnés Starlink) — Connectivity, sous-catégorie Consumer — Three Months Ended June 30, 2026 ; publié : 2.48 Md $ sur 91 jours, ramené à l'année par le code — cabinet_cite s21.q4cdn.com  « Consumer revenues $2,485 $2,148 $1,721 $4,633 $3,213 »
+F41 = 7.25 Md $/an — Revenus enterprise & government Connectivity (incl. Starlink Mobile) — Connectivity, Enterprise & Government — Three Months Ended June 30, 2026 ; publié : 1.81 Md $ sur 91 jours, ramené à l'année par le code — cabinet_cite s21.q4cdn.com  « Enterprise & government revenues 1,806 1,109 867 2,915 1,849 »
+F42 = 12.00 M unités — Abonnés consumer Starlink — lignes de service uniques, hors enterprise/gouvernement — as of June 30, 2026 — cabinet_cite s21.q4cdn.com  « Reached 12.0 million Starlink Subscribers as of the end of Q2 2026, doubling year-over-year and up 1.7 million sequentially,
+while maintaining ARPU at $66, in line with Q1 2026 »
+F43 = 1.70 M unités — Ajouts nets séquentiels d'abonnés consumer Starlink — Starlink Subscribers, 30 juin 2026 vs 31 mars 2026 — as of June 30, 2026 vs March 31, 2026 — cabinet_cite s21.q4cdn.com  « Reached 12.0 million Starlink Subscribers as of the end of Q2 2026, doubling year-over-year and up 1.7 million sequentially,
+while maintaining ARPU at $66, in line with Q1 2026 »
+F44 = 17.22 Md $/an — Revenus Connectivity (segment, total services + produits) — segment Connectivity, total (services + produits), en millions de dollars — Three Months Ended June 30, 2026 ; publié : 4.29 Md $ sur 91 jours, ramené à l'année par le code — tiers_publie 2026-08-04 « Total revenues	4,291	2,588	7,548	5,062 » ; confirmé par 1 autre(s) source(s)
+F45 = 15.23 Md $/an — Revenus Connectivity (segment, total services + produits) — segment Connectivity, total (services + produits), en millions de dollars — Six Months Ended June 30, 2026 ; publié : 7.55 Md $ sur 181 jours, ramené à l'année par le code — tiers_publie 2026-08-04 « Total revenues	4,291	2,588	7,548	5,062 » ; confirmé par 1 autre(s) source(s)
+F46 = 9.35 Md $/an — Revenus consumer Connectivity (abonnés Starlink) — Connectivity, sous-catégorie Consumer, en millions de dollars — Six Months Ended June 30, 2026 ; publié : 4.63 Md $ sur 181 jours, ramené à l'année par le code — cabinet_cite s21.q4cdn.com  « Consumer revenues $2,485 $2,148 $1,721 $4,633 $3,213 »
+F47 = 5.88 Md $/an — Revenus enterprise & government Connectivity (incl. Starlink Mobile) — Connectivity, Enterprise & Government, en millions de dollars — Six Months Ended June 30, 2026 ; publié : 2.92 Md $ sur 181 jours, ramené à l'année par le code — cabinet_cite s21.q4cdn.com  « Enterprise & government revenues 1,806 1,109 867 2,915 1,849 »
+F48 = 12.00 M unités — Abonnés consumer Starlink — lignes de service uniques, hors enterprise/gouvernement — as of June 30, 2026 — cabinet_cite s21.q4cdn.com  « Starlink Subscribers (#, in millions, as of period end) 12.0 10.3 6.0 12.0 6.0 »
+F49 = 1,610.00 Md $ — TAM Connectivity (Starlink Broadband + Starlink Mobile) — marché adressable total — near-term total addressable market estimé par la direction de SpaceX au 1 avril 2026 : Broadband $870B + Mobile $740B — as of 1 April 2026 (PRÉVU) — cabinet_cite capitalgroup.com 2026-09-14 « Current broadband and mobile connectivity revenue is approximately $14 billion, while the estimated TAM is approximately $1.61 trillion, including $870 billion from broadband and $740 billion from mobile services. »
+F50 = 3.30 Md unités — Personnes dans les marchés servis par Connectivity — population des marchés desservis — au 31 mars 2026 — societe  « 3.3B people in markets we serve »
+F51 = 13.22 Md $/an — Revenus Connectivity (segment, total services + produits) — segment Connectivity, total (services + produits), en millions de dollars — Three Months Ended March 31, 2026 ; publié : 3.26 Md $ sur 90 jours, ramené à l'année par le code — cabinet_cite s21.q4cdn.com  « Connectivity 4,291 3,257 2,588 7,548 5,062 »
+F52 = 11.40 Md $/an — Revenus Starlink 2025 (Connectivity) — Starlink Connectivity revenue, base de comparaison — 2025 — cabinet_cite r40.io 2026-08-29 « The chart making the rounds says Starlink's $11.4 billion of 2025 revenue was as large as seven leading satellite competitors combined. »
+F53 = 12.30 Md $/an — Revenus Connectivity trimestriels (Q3 2025) — segment Connectivity, total — trois mois clos le 30 septembre 2025 ; publié : 3.10 Md $ sur 92 jours, ramené à l'année par le code — societe 2026-10-20 « Connectivity	5,248	4,291	3,097	12,796	8,159 »
+F54 = 10.92 Md $/an — Revenus Connectivity neuf mois 2025 — segment Connectivity, total — neuf mois clos le 30 septembre 2025 ; publié : 8.16 Md $ sur 273 jours, ramené à l'année par le code — societe 2026-10-20 « Connectivity	5,248	4,291	3,097	12,796	8,159 »
+F55 = 996 $/unité/an — ARPU consumer Starlink — revenus de service des abonnés consumer / abonnés moyens / mois — trois mois clos le 30 septembre 2025 — societe 2026-10-22 « Starlink consumer ARPU	$69	$83	$67	$84 »
+F56 = 12.30 Md $/an — Revenus Connectivity (segment, total) — Connectivity segment revenue, en millions de dollars, trimestre clos le 30 septembre 2025 — Three Months Ended September 30, 2025 ; publié : 3.10 Md $ sur 92 jours, ramené à l'année par le code — societe 2026-10-22 « Connectivity	5,248	3,097	12,796	8,159 »
+F57 = 10.92 Md $/an — Revenus Connectivity (segment, total) — Connectivity segment revenue, en millions de dollars, neuf mois clos le 30 septembre 2025 — Nine Months Ended September 30, 2025 ; publié : 8.16 Md $ sur 273 jours, ramené à l'année par le code — societe 2026-10-22 « Connectivity	5,248	3,097	12,796	8,159 »
+F58 = 7.20 M unités — Abonnés consumer Starlink — lignes de service uniques, hors enterprise/gouvernement — as of September 30, 2025 — cabinet_cite s21.q4cdn.com  « Starlink consumer subscribers (# in millions, as of period
+end) 13.6 12.0 7.2 13.6 7.2 »
+F59 = 7.88 Md $/an — Revenus consumer Starlink — Consumer revenue, trimestre clos le 30 septembre 2025 — Three Months Ended September 30, 2025 ; publié : 1.99 Md $ sur 92 jours, ramené à l'année par le code — societe 2026-10-20 « Consumer revenues	$3,121	$2,485	$1,986	$7,754	$5,198 »
+F60 = 4.41 Md $/an — Revenus enterprise & government Starlink — Enterprise & government revenue, trimestre clos le 30 septembre 2025 — Three Months Ended September 30, 2025 ; publié : 1.11 Md $ sur 92 jours, ramené à l'année par le code — societe 2026-10-20 « Enterprise & government revenues	2,127	1,806	1,111	5,042	2,961 »
+F61 = 10.39 Md $/an — Revenus Connectivity (segment, total services + produits) — segment Connectivity, total (services + produits), en millions de dollars — Three Months Ended June 30, 2025 ; publié : 2.59 Md $ sur 91 jours, ramené à l'année par le code — tiers_publie 2026-08-04 « Total revenues	4,291	2,588	7,548	5,062 » ; confirmé par 1 autre(s) source(s)
+F62 = 10.21 Md $/an — Revenus Connectivity (segment, total services + produits) — segment Connectivity, total (services + produits), en millions de dollars — Six Months Ended June 30, 2025 ; publié : 5.06 Md $ sur 181 jours, ramené à l'année par le code — tiers_publie 2026-08-04 « Total revenues	4,291	2,588	7,548	5,062 » ; confirmé par 1 autre(s) source(s)
+
+## 4. Estimation
+   prévision d'un périmètre plus large : 35.89 Md $/an — Revenus Starlink trimestriels modélisés 2027 Q4 — Starlink revenue, scénario weekly-Starship, un trimestre (pas un rythme annualis (r40.io)
+   prévision d'un périmètre plus large : 25.34 Md $/an — Revenus Starlink trimestriels modélisés 2027 Q1 — Starlink revenue, scénario weekly-Starship, un trimestre (r40.io)
+
+  ▶ prolonger_les_ventes : 26.39 Md / 32.46 Md / 43.96 Md $/an — TIENT
+      passage_ventes_recentes : 1.15 / 1.35 / 1.75 [68 % de l'incertitude] JUGEMENT [1.35, 1.35, 1.35, 1.45, 1.55] — F1 = 17.77 Md annualisé sur Q3 2026 (4.48 Md sur 92 jours). Il faut passer du rythme Q3 2026 au rythme annuel 2027 de la même ligne : appliquer la croissance composée sur ~3.5 trimestres. Avec 9%/trim central → ×1.35. Les modèles tiers (F4 : 30.8 Md 2027 vs F8
+      croissance_par_trimestre : 0.05 / 0.09 / 0.14 [32 % de l'incertitude] JUGEMENT [0.09, 0.09, 0.1, 0.09, 0.1] — La ligne exacte (services broadband/mobile Starlink) croît vite : +88.9% YoY abonnés consumer, +22% séquentiel sur le segment Connectivity total (F29, plus large). La croissance séquentielle de la ligne seule est probablement un peu inférieure au +22% du segme
+      ventes_recentes : 17.77 Md / 17.77 Md / 17.77 Md [0 % de l'incertitude] faits F1 (plus_etroit)
+      face aux repères : médiane de 1 prévision(s) de tiers pour cette ligne (r40.io) × 1.05 ; signaux : aucun
+
+  ▶ abonnes_prix : 18.93 Md / 24.05 Md / 31.41 Md $/an — TIENT
+      evolution_de_la_base : 1.35 / 1.65 / 2.1 [76 % de l'incertitude] JUGEMENT [1.75, 1.65, 1.75, 1.65, 1.55] — 13,6 M au 30/09/2026, +1,6 M séquentiel (+88,9 % YoY). En extrapolant la croissance séquentielle qui décélère (1,7 M puis 1,6 M), on atteint ~20-24 M fin 2027 ; moyenne 2027 ~24 M vs 13,6 M actuels ⇒ ~1,75. Wells Fargo (46,7 M fin 2028) implique une trajectoir
+      evolution_du_prix : 0.72 / 0.82 / 0.92 [24 % de l'incertitude] JUGEMENT [0.82, 0.82, 0.82, 0.85, 0.88] — ARPU consumer en baisse de 16,9 % YoY (996→828 $/an) sous l'effet de l'internationalisation et des plans bas prix ; la tendance devrait se poursuivre mais se modérer à mesure que la base mature. Prix actuel 1 307 $/an (base ligne services, inclut enterprise) ;
+      base_de_clients : 13.60 M / 13.60 M / 13.60 M [0 % de l'incertitude] faits F20 (identique)
+      prix : 1,307 / 1,307 / 1,307 [0 % de l'incertitude] faits F1 (identique)
+      face aux repères : médiane de 1 prévision(s) de tiers pour cette ligne (r40.io) × 0.78 ; signaux : aucun
+
+  ⇒ RETENU (2 chemin(s)) : 23.31 Md / 27.90 Md / 33.40 Md $/an ; les chemins s'écartent d'un facteur 1.3
+
+  carnet : 162 notes (8 de ce passage, conservées en base)
+
+
+################ SpaceX ('connectivity', 'broadband and mobile connectivity services provided through starlink') 2027 — PASSAGE 2
+
+QUESTION : Chiffre d'affaires de SPACE EXPLORATION TECHNOLOGIES CORP sur la ligne « broadband and mobile connectivity services provided through Starlink » (dans Connectivity), pour les douze mois clos le 2027-12-31, en $ par an. Nous sommes le 2026-12-23. La fenêtre va du 2027-01-01 au 2027-12-31 ; son milieu est le 2027-07-01. L'année civile 2027 convient pour cette fenêtre, l'année civile 2026 pour « l'année en cours ». Son milieu est à 6 mois d'aujourd'hui.
+
+## 1. Carnet : 61 faits hérités, 0 nouveaux du dossier (déjà lu deux fois), 0 refus
+   base de la ligne : 17.77 Md / 17.77 Md / 17.77 Md $/an, du 2026-07-01 au 2026-09-30 — V1 (Connectivity total) englobe les services Starlink et les kits ; V8 correspond aux kits (produits), étrangers à la ligne de services et entièrement inclus dans V1.
+  [lecture #39] 23058 car. — 0.00034 $ (cumul 0.0144 $) — 11 s
+   (tour 1, essai 1) refus du code : clients_prix_duree · clients_deja_servis : F20 est en « unités », il faut « unités/an »
+  [lecture #40] 27467 car. — 0.00044 $ (cumul 0.0148 $) — 9 s
+   clients_prix_duree retiré : un parc de clients est publié, ses seules arrivées ne font pas le chiffre d'affaires
+  [lecture #50] 21029 car. — 0.00009 $ (cumul 0.0149 $) — 5 s
+  [lecture #50] 21867 car. — 0.00010 $ (cumul 0.0150 $) — 5 s
+  [lecture #50] 21867 car. — 0.00012 $ (cumul 0.0151 $) — 6 s
+  [lecture #50] 21867 car. — 0.00065 $ (cumul 0.0158 $) — 6 s
+  [lecture #50] 21867 car. — 0.00012 $ (cumul 0.0159 $) — 6 s
+  [lecture #50] 21029 car. — 0.00009 $ (cumul 0.0160 $) — 10 s
+  [lecture #50] 21029 car. — 0.00010 $ (cumul 0.0161 $) — 10 s
+  [lecture #50] 21029 car. — 0.00011 $ (cumul 0.0162 $) — 12 s
+  [lecture #50] 21867 car. — 0.00011 $ (cumul 0.0163 $) — 12 s
+  [lecture #51] 21029 car. — 0.00012 $ (cumul 0.0164 $) — 12 s
+  [lecture #51] 21867 car. — 0.00012 $ (cumul 0.0166 $) — 6 s
+  [lecture #52] 21867 car. — 0.00011 $ (cumul 0.0167 $) — 5 s
+
+## 2. Tour 1 : 62 faits au carnet
+   prolonger_les_ventes → 20.89 Md / 24.04 Md / 28.34 Md $/an
+   abonnes_prix → 18.69 Md / 22.59 Md / 27.90 Md $/an
+  [lecture #53] 7442 car. — 0.00009 $ (cumul 0.0168 $) — 3 s
+   manque : budget des clients pour la ligne broadband+mobile sur 2027 = Dépense annuelle totale des clients (ménages et entreprises) en services de connectivité internet par satellite haut débit et mobile, c'est-à-dire la taille du marché adr → « satellite broadband and mobile connectivity market size 2027 Starlink addressable market revenue forecast »
+   manque : nombre moyen de clients pendant la fenêtre ÷ nombre actuel = Nombre moyen d'abonnés Starlink (utilisateurs du service broadband) sur l'année 2027, à comparer aux 13,6 millions d'abonnés consumer de septembre 2026 — c'est-à-dire la  → « Starlink subscribers 2027 forecast average subscribers broadband users Wells Fargo UBS »
+   manque : prix moyen encaissé par client pendant la fenêtre ÷ prix actuel (1 = inchangé) = Revenu moyen par abonné Starlink (ARPU) prévu pour 2027, à comparer à l'ARPU consumer actuel de 69 $/mois — c'est-à-dire l'évolution du prix payé par abonné Starlink en 2 → « Starlink ARPU 2027 forecast average revenue per user subscriber pricing decline »
+  [lecture #54] 39344 car. — 0.00144 $ (cumul 0.0182 $) — 19 s
+  [lecture #55] 40940 car. — 0.00044 $ (cumul 0.0186 $) — 14 s
+   1 notés ; renvoi : 7 refusés, 0 récupérés
+   refus : Revenus Starlink prévus à fin 2027 (Starlink broadband service revenue, prévision de Wells Fargo pour SpaceX) : le chiffre '30.2' n'est pas écrit dans la phrase citée
+   refus : Revenus Starlink prévus à fin 2026 (Starlink broadband service revenue, prévision de Wells Fargo pour SpaceX) : « Wells Fargo » n'est pas nommé dans la phrase citée (D2)
+   refus : Revenus Starlink prévus à fin 2028 (Starlink broadband service revenue, prévision de Wells Fargo pour SpaceX) : « Wells Fargo » n'est pas nommé dans la phrase citée (D2)
+   refus : Abonnés/utilisateurs Starlink prévus à fin 2028 (Starlink broadband subscriber/user numbers, prévision de Wells Fargo pour SpaceX) : « Wells Fargo » n'est pas nommé dans la phrase citée (D2)
+   refus : Abonnés/utilisateurs Starlink prévus à fin 2026 (Starlink broadband subscriber/user numbers, prévision de Wells Fargo pour SpaceX) : « Wells Fargo » n'est pas nommé dans la phrase citée (D2)
+   refus : Lignes Starlink Mobile prévues en scénario de base à l'horizon 2030 (Starlink Mobile lines, base case Wells Fargo (projection, pas plan SpaceX)) : « Wells Fargo » n'est pas nommé dans la phrase citée (D3)
+   refus : Prix des offres Starlink Mobile (plans Starlink Mobile vendus sous ce prix, prix affiché) : D3 n'est ni de la société ni d'une autre société : un chiffre n'y compte que par le cabinet ou le fournisseur qu'il cite, et auc
+   3 documents lus, 10 écartés, 1 faits nouveaux
+  [lecture #56] 23501 car. — 0.00055 $ (cumul 0.0192 $) — 18 s
+   (tour 2, essai 1) refus du code : clients_prix_duree · clients_deja_servis : F20 est en « unités », il faut « unités/an »
+  [lecture #57] 27710 car. — 0.00042 $ (cumul 0.0196 $) — 10 s
+   clients_prix_duree retiré : un parc de clients est publié, ses seules arrivées ne font pas le chiffre d'affaires
+  [lecture #67] 22360 car. — 0.00065 $ (cumul 0.0203 $) — 4 s
+  [lecture #67] 22360 car. — 0.00066 $ (cumul 0.0209 $) — 5 s
+  [lecture #67] 21472 car. — 0.00034 $ (cumul 0.0213 $) — 5 s
+  [lecture #67] 22360 car. — 0.00066 $ (cumul 0.0219 $) — 5 s
+  [lecture #67] 22360 car. — 0.00067 $ (cumul 0.0226 $) — 6 s
+  [lecture #67] 22360 car. — 0.00013 $ (cumul 0.0227 $) — 7 s
+  [lecture #68] 21472 car. — 0.00009 $ (cumul 0.0228 $) — 9 s
+  [lecture #68] 22360 car. — 0.00010 $ (cumul 0.0229 $) — 11 s
+  [lecture #69] 21472 car. — 0.00010 $ (cumul 0.0230 $) — 21 s
+  [lecture #69] 21472 car. — 0.00011 $ (cumul 0.0231 $) — 22 s
+  [lecture #69] 21472 car. — 0.00011 $ (cumul 0.0232 $) — 22 s
+  [lecture #69] 22360 car. — 0.00011 $ (cumul 0.0233 $) — 5 s
+
+## 2. Tour 2 : 63 faits au carnet
+   prolonger_les_ventes → 29.26 Md / 35.36 Md / 43.98 Md $/an
+   abonnes_prix → 19.08 Md / 25.51 Md / 34.31 Md $/an
+  [lecture #70] 7660 car. — 0.00008 $ (cumul 0.0234 $) — 4 s
+   manque : budget total des clients pour la connectivité broadband/mobile en 2027 = Dépense annuelle totale des clients (ménages, entreprises, gouvernements) en services de connectivité internet par satellite large bande et mobile, c'est-à-dire la taille → « satellite broadband and mobile connectivity services market size 2027 spending revenue forecast Starlink »
+   manque : facteur par lequel multiplier « ventes_recentes » pour le ramener au périmètre voulu (le r = Taux de croissance annuel des revenus de services Starlink (ligne broadband and mobile connectivity services) entre le rythme annualisé du T3 2026 (17,77 Md $/an) et l'an → « Starlink service revenue growth forecast 2027 broadband mobile connectivity SpaceX annual revenue projection »
+  [lecture #71] 20027 car. — 0.00077 $ (cumul 0.0242 $) — 14 s
+  [lecture #72] 21522 car. — 0.00033 $ (cumul 0.0245 $) — 19 s
+   0 notés ; renvoi : 7 refusés, 0 récupérés
+   refus : Revenus Starlink prévus pour 2027 (Starlink revenue, prévision de Wells Fargo pour SpaceX, non guidance société) : « Wells Fargo » n'est pas nommé dans la phrase citée (D1)
+   refus : Revenus Starlink prévus pour 2026 (Starlink revenue, prévision de Wells Fargo pour SpaceX, non guidance société) : « Wells Fargo » n'est pas nommé dans la phrase citée (D1)
+   refus : Revenus Starlink prévus pour 2028 (Starlink revenue, prévision de Wells Fargo pour SpaceX, non guidance société) : « Wells Fargo » n'est pas nommé dans la phrase citée (D1)
+   refus : Abonnés/utilisateurs Starlink broadband prévus à fin 2028 (Starlink broadband subscribers/users, prévision de Wells Fargo pour SpaceX) : « Wells Fargo » n'est pas nommé dans la phrase citée (D1)
+   refus : Abonnés/utilisateurs Starlink broadband prévus à fin 2026 (Starlink broadband subscribers/users, prévision de Wells Fargo pour SpaceX) : « Wells Fargo » n'est pas nommé dans la phrase citée (D1)
+   1 documents lus, 6 écartés, 0 faits nouveaux
+   (rien de neuf : arrêt)
+
+## 3. Carnet final
+F1 = 17.77 Md $/an — BASE DE LA LIGNE, du 2026-07-01 au 2026-09-30 : ce que la ligne exacte a vendu — publié : 4.48 Md $ sur 92 jours, ramené à l'année par le code — établie une fois au carnet : V1 (Connectivity total) englobe les services Starlink et les kits ; V8 correspond aux kits (produits), étrangers à la ligne de services et entièrement inclus dans V1.
+F2 = 40.03 Md $/an — Taille du marché de la connectivité satellite broadband — marché satellite broadband, prévision à 2030, marchés desservis par Starlink — by 2030 (PRÉVU) ; publié : 40.00 Md $ sur 365 jours, ramené à l'année par le code — cabinet_cite capitalgroup.com 2026-09-14 « Satellite broadband is already scaling rapidly and could become a roughly $40 billion market by 2030 »
+F3 = 46.70 M unités — Prévision d'abonnés Starlink broadband à fin 2028 — Starlink broadband subscribers/users, prévision Wells Fargo — by 2028 (PRÉVU) — cabinet_cite Wells Fargo 2026-09-24 « Investment bank Wells Fargo, in its latest forecast for SpaceX, suggests that the operator's Starlink broadband service will continue to expand. It suggests that subscriber/user numbers will grow from 17 million by the end of 2026 to 46.7 m »
+F4 = 30.80 Md $/an [PRÉVISION DE VENTES DE LA SOCIÉTÉ : n'entre dans aucune case] — Prévision de revenus Starlink (Connectivity) pour 2027 — Starlink revenue, scénario weekly-Starship (capacité), non guidance société — 2027 full year (PRÉVU) — cabinet_cite r40.io 2026-08-29 « Our weekly-Starship model produces $17.1 billion of Starlink revenue in 2026 and $30.8 billion in 2027. »
+F5 = 35.89 Md $/an [PRÉVISION DE VENTES DE LA SOCIÉTÉ : n'entre dans aucune case] — Revenus Starlink trimestriels modélisés 2027 Q4 — Starlink revenue, scénario weekly-Starship, un trimestre (pas un rythme annualisé) — 2027 Q4 (PRÉVU) ; publié : 9.04 Md $ sur 92 jours, ramené à l'année par le code — cabinet_cite r40.io 2026-08-29 « The capacity article ends at $9.04 billion in 2027 Q4. »
+F6 = 6.00 M unités — Prévision d'abonnés consumer Starlink aux États-Unis — US Starlink subscribers, modèle UBS — end of 2027 (PRÉVU) — cabinet_cite UBS 2026-08-17 « UBS currently models around 3 million US Starlink subscribers, rising to 6 million by the end of 2027 and 20 million by the end of 2031. »
+F7 = 25.34 Md $/an [PRÉVISION DE VENTES DE LA SOCIÉTÉ : n'entre dans aucune case] — Revenus Starlink trimestriels modélisés 2027 Q1 — Starlink revenue, scénario weekly-Starship, un trimestre — 2027 Q1 (PRÉVU) ; publié : 6.24 Md $ sur 90 jours, ramené à l'année par le code — cabinet_cite r40.io 2026-08-29 « 2027	$6.243B	$7.295B	$8.213B	$9.038B	$30.789B »
+F8 = 17.10 Md $/an [PRÉVISION DE VENTES DE LA SOCIÉTÉ : n'entre dans aucune case] — Revenus Starlink prévus pour 2026 (scénario weekly-Starship) — Starlink revenue, modèle weekly-Starship de R40 (scénario, non guidance) — 2026 full year (PRÉVU) — cabinet_cite r40.io 2026-08-29 « Our weekly-Starship model produces $17.1 billion of Starlink revenue in 2026 and $30.8 billion in 2027. »
+F9 = 1,600.00 Md $ — TAM Connectivity (Starlink Broadband + Starlink Mobile) — marché adressable total, Broadband $870B + Mobile $740B — near-term total addressable market (PRÉVU) — societe  « $1.6T TAM, split across Starlink Broadband
+($870B) and Starlink Mobile ($740B) »
+F10 = 20.84 Md $/an — Revenus Connectivity (services broadband et mobile Starlink + kits) — segment Connectivity, total (services + produits) — trois mois clos le 30 septembre 2026 ; publié : 5.25 Md $ sur 92 jours, ramené à l'année par le code — societe 2026-10-22 « Connectivity	5,248	3,097	12,796	8,159 » ; confirmé par 1 autre(s) source(s)
+F11 = 17.12 Md $/an — Revenus Connectivity (services broadband et mobile Starlink + kits) — segment Connectivity, total (services + produits) — neuf mois clos le 30 septembre 2026 ; publié : 12.80 Md $ sur 273 jours, ramené à l'année par le code — societe 2026-10-22 « Connectivity	5,248	3,097	12,796	8,159 » ; confirmé par 1 autre(s) source(s)
+F12 = 12.39 Md $/an — Revenus consumer Connectivity (abonnés Starlink) — Connectivity, sous-catégorie Consumer — trois mois clos le 30 septembre 2026 ; publié : 3.12 Md $ sur 92 jours, ramené à l'année par le code — societe 2026-10-20 « Consumer revenues	$3,121	$2,485	$1,986	$7,754	$5,198 »
+F13 = 10.37 Md $/an — Revenus consumer Connectivity (abonnés Starlink) — Connectivity, sous-catégorie Consumer — neuf mois clos le 30 septembre 2026 ; publié : 7.75 Md $ sur 273 jours, ramené à l'année par le code — societe 2026-10-20 « Consumer revenues	$3,121	$2,485	$1,986	$7,754	$5,198 »
+F14 = 8.44 Md $/an — Revenus enterprise & government Connectivity (incl. Starlink Mobile) — Connectivity, Enterprise & Government, inclut Starlink Mobile — trois mois clos le 30 septembre 2026 ; publié : 2.13 Md $ sur 92 jours, ramené à l'année par le code — societe 2026-10-20 « Enterprise & government revenues	2,127	1,806	1,111	5,042	2,961 »
+F15 = 6.75 Md $/an — Revenus enterprise & government Connectivity (incl. Starlink Mobile) — Connectivity, Enterprise & Government, inclut Starlink Mobile — neuf mois clos le 30 septembre 2026 ; publié : 5.04 Md $ sur 273 jours, ramené à l'année par le code — societe 2026-10-20 « Enterprise & government revenues	2,127	1,806	1,111	5,042	2,961 »
+F16 = 828 $/unité/an — ARPU consumer Starlink — revenus de service des abonnés consumer / abonnés moyens / mois — trois mois clos le 30 septembre 2026 — societe 2026-10-22 « Starlink consumer ARPU	$69	$83	$67	$84 » ; confirmé par 1 autre(s) source(s)
+F17 = 804 $/unité/an — ARPU consumer Starlink — revenus de service des abonnés consumer / abonnés moyens / mois — neuf mois clos le 30 septembre 2026 — societe 2026-10-22 « Starlink consumer ARPU	$69	$83	$67	$84 »
+F18 = 0.889 (soit +88.9 %) sans unité — Croissance des abonnés consumer Starlink — variation YoY des abonnés consumer — trois mois clos le 30 septembre 2026 vs 2025 — societe 2026-10-22 « driven by 88.9% growth in Starlink consumer subscribers and a 16.9% decline in Starlink consumer ARPU »
+F19 = -0.169 (soit -16.9 %) sans unité — Baisse de l'ARPU consumer Starlink — variation YoY de l'ARPU consumer — trois mois clos le 30 septembre 2026 vs 2025 — societe 2026-10-22 « driven by 88.9% growth in Starlink consumer subscribers and a 16.9% decline in Starlink consumer ARPU »
+F20 = 13.60 M unités — Abonnés consumer Starlink — lignes de service uniques, hors enterprise/gouvernement — as of September 30, 2026 — cabinet_cite s21.q4cdn.com  « As of September 30, 2026, reached 13.6 million Starlink consumer subscribers, up 1.6 million sequentially driven by growth
+in developed markets, and have hundreds of thousands of additional enterprise subscribers. »
+F21 = 1.60 M unités — Ajouts nets séquentiels d'abonnés consumer Starlink — Starlink consumer subscribers, lignes de service uniques, hors enterprise/gouvernement, 30 septembre 2026 vs 30 juin 2026 — as of September 30, 2026 vs June 30, 2026 — cabinet_cite s21.q4cdn.com  « As of September 30, 2026, reached 13.6 million Starlink consumer subscribers, up 1.6 million sequentially driven by growth
+in developed markets, and have hundreds of thousands of additional enterprise subscribers. »
+F22 = 12.39 Md $/an — Revenus consumer Connectivity (abonnés Starlink) — Connectivity, sous-catégorie Consumer — trois mois clos le 30 septembre 2026 ; publié : 3.12 Md $ sur 92 jours, ramené à l'année par le code — societe 2026-10-22 « Consumer	3,121	1,986	7,754	5,198 » ; confirmé par 2 autre(s) source(s)
+F23 = 10.37 Md $/an — Revenus consumer Connectivity (abonnés Starlink) — Connectivity, sous-catégorie Consumer — neuf mois clos le 30 septembre 2026 ; publié : 7.75 Md $ sur 273 jours, ramené à l'année par le code — societe 2026-10-22 « Consumer	3,121	1,986	7,754	5,198 » ; confirmé par 2 autre(s) source(s)
+F24 = 8.44 Md $/an — Revenus enterprise & government Connectivity (incl. Starlink Mobile) — Connectivity, Enterprise & Government, inclut Starlink Mobile — trois mois clos le 30 septembre 2026 ; publié : 2.13 Md $ sur 92 jours, ramené à l'année par le code — societe 2026-10-22 « Enterprise & Government(1)	2,127	1,111	5,042	2,961 » ; confirmé par 2 autre(s) source(s)
+F25 = 6.75 Md $/an — Revenus enterprise & government Connectivity (incl. Starlink Mobile) — Connectivity, Enterprise & Government, inclut Starlink Mobile — neuf mois clos le 30 septembre 2026 ; publié : 5.04 Md $ sur 273 jours, ramené à l'année par le code — societe 2026-10-22 « Enterprise & Government(1)	2,127	1,111	5,042	2,961 » ; confirmé par 2 autre(s) source(s)
+F26 = 6.35 M unités/an — Ajouts nets séquentiels d'abonnés consumer Starlink — Starlink consumer subscribers, lignes de service uniques, hors enterprise/gouvernement, 30 septembre 2026 vs 30 juin 2026 — as of September 30, 2026 vs June 30, 2026 ; publié : 1.60 M unités sur 92 jours, ramené à l'année par le code — societe 2026-10-20 « reached 13.6 million Starlink consumer subscribers, up 1.6 million sequentially »
+F27 = 0.889 (soit +88.9 %) sans unité — Croissance des abonnés consumer Starlink — variation YoY des abonnés consumer — trois mois clos le 30 septembre 2026 vs 2025 — societe 2026-10-22 « driven by 88.9% growth in Starlink consumer subscribers »
+F28 = 0.169 (soit +16.9 %) sans unité — Baisse de l'ARPU consumer Starlink — variation YoY de l'ARPU consumer — trois mois clos le 30 septembre 2026 vs 2025 — societe 2026-10-22 « a 16.9% decline in Starlink consumer ARPU as we expanded internationally and added lower-priced service plans »
+F29 = 0.22 (soit +22.0 %) sans unité — Croissance séquentielle des revenus Connectivity — segment Connectivity, total — Q3 2026 vs Q2 2026 — societe 2026-10-20 « Connectivity revenues were $5.2 billion, up 22% sequentially and 69% year-over-year »
+F30 = 54.80 Md $/an — Revenus services (hors produits) réalisés — Services, total société (inclut Space, Connectivity services, SI) — Three Months Ended September 30, 2026 ; publié : 13.80 Md $ sur 92 jours, ramené à l'année par le code — tiers_publie 2026-10-22 « Services	13,804	5,146	25,471	12,529 »
+F31 = 20.84 Md $/an — Revenus Connectivity (services broadband et mobile Starlink + kits) — segment Connectivity, total (services + produits) — Three Months Ended September 30, 2026 ; publié : 5.25 Md $ sur 92 jours, ramené à l'année par le code — tiers_publie 2026-10-22 « Total revenues	5,248	3,097	12,796	8,159 » ; confirmé par 1 autre(s) source(s)
+F32 = 17.12 Md $/an — Revenus Connectivity (services broadband et mobile Starlink + kits) — segment Connectivity, total (services + produits) — Nine Months Ended September 30, 2026 ; publié : 12.80 Md $ sur 273 jours, ramené à l'année par le code — tiers_publie 2026-10-22 « Total revenues	5,248	3,097	12,796	8,159 » ; confirmé par 1 autre(s) source(s)
+F33 = 13.60 M unités — Abonnés consumer Starlink — lignes de service uniques, hors enterprise/gouvernement — as of September 30, 2026 — cabinet_cite files-scs.pstatic.net  « Starlink consumer subscribers (# in millions, as of period
+end) 13.6 12.0 7.2 13.6 7.2 »
+F34 = 57.86 Md $/an — Revenus totaux consolidés — Total société — trois mois clos le 30 septembre 2026 ; publié : 14.57 Md $ sur 92 jours, ramené à l'année par le code — societe 2026-10-22 « Total revenues	$14,575	$5,576	$27,083	$13,714 »
+F35 = 11.46 Md $/an — Revenus 2025 des sept rivaux satellite agrégés (dénominateur de comparaison Starlink) — Viasat, SES, EchoStar (Hughes), Eutelsat, Iridium, Globalstar, AST SpaceMobile ; exercices décalés, conversions EUR/USD ; périmètres d'activité hétérogènes — fiscal 2025 (latest fiscal year, périodes décalées) — cabinet_cite r40.io 2026-08-29 « Seven satellite rivals generated $11.457B in fiscal 2025, matching Starlink's $11.4B. »
+F36 = 17.22 Md $/an — Revenus Connectivity trimestriels (Q2 2026) — segment Connectivity, total — trois mois clos le 30 juin 2026 ; publié : 4.29 Md $ sur 91 jours, ramené à l'année par le code — societe 2026-10-20 « Connectivity	5,248	4,291	3,097	12,796	8,159 »
+F37 = 12.00 M unités — Abonnés consumer Starlink — lignes de service uniques, hors enterprise/gouvernement — au 30 juin 2026 — societe 2026-10-20 « Starlink consumer subscribers (# in millions, as of period end)	13.6	12.0	7.2	13.6	7.2 »
+F38 = 9.97 Md $/an — Revenus consumer Starlink — Consumer revenue, en millions de dollars, trimestre clos le 30 juin 2026 — Three Months Ended June 30, 2026 ; publié : 2.48 Md $ sur 91 jours, ramené à l'année par le code — societe 2026-10-20 « Consumer revenues	$3,121	$2,485	$1,986	$7,754	$5,198 »
+F39 = 7.25 Md $/an — Revenus enterprise & government Starlink — Enterprise & government revenue, en millions de dollars, trimestre clos le 30 juin 2026 — Three Months Ended June 30, 2026 ; publié : 1.81 Md $ sur 91 jours, ramené à l'année par le code — societe 2026-10-20 « Enterprise & government revenues	2,127	1,806	1,111	5,042	2,961 »
+F40 = 792 $/unité/an — ARPU consumer Starlink — Starlink consumer ARPU, dollars par mois, trimestre clos le 30 juin 2026 — Three Months Ended June 30, 2026 — societe 2026-10-20 « Starlink consumer ARPU ($ per month)	$69	$66	$83	$67	$84 » ; confirmé par 1 autre(s) source(s)
+F41 = 9.97 Md $/an — Revenus consumer Connectivity (abonnés Starlink) — Connectivity, sous-catégorie Consumer — Three Months Ended June 30, 2026 ; publié : 2.48 Md $ sur 91 jours, ramené à l'année par le code — cabinet_cite s21.q4cdn.com  « Consumer revenues $2,485 $2,148 $1,721 $4,633 $3,213 »
+F42 = 7.25 Md $/an — Revenus enterprise & government Connectivity (incl. Starlink Mobile) — Connectivity, Enterprise & Government — Three Months Ended June 30, 2026 ; publié : 1.81 Md $ sur 91 jours, ramené à l'année par le code — cabinet_cite s21.q4cdn.com  « Enterprise & government revenues 1,806 1,109 867 2,915 1,849 »
+F43 = 12.00 M unités — Abonnés consumer Starlink — lignes de service uniques, hors enterprise/gouvernement — as of June 30, 2026 — cabinet_cite s21.q4cdn.com  « Reached 12.0 million Starlink Subscribers as of the end of Q2 2026, doubling year-over-year and up 1.7 million sequentially,
+while maintaining ARPU at $66, in line with Q1 2026 »
+F44 = 1.70 M unités — Ajouts nets séquentiels d'abonnés consumer Starlink — Starlink Subscribers, 30 juin 2026 vs 31 mars 2026 — as of June 30, 2026 vs March 31, 2026 — cabinet_cite s21.q4cdn.com  « Reached 12.0 million Starlink Subscribers as of the end of Q2 2026, doubling year-over-year and up 1.7 million sequentially,
+while maintaining ARPU at $66, in line with Q1 2026 »
+F45 = 17.22 Md $/an — Revenus Connectivity (segment, total services + produits) — segment Connectivity, total (services + produits), en millions de dollars — Three Months Ended June 30, 2026 ; publié : 4.29 Md $ sur 91 jours, ramené à l'année par le code — tiers_publie 2026-08-04 « Total revenues	4,291	2,588	7,548	5,062 » ; confirmé par 1 autre(s) source(s)
+F46 = 15.23 Md $/an — Revenus Connectivity (segment, total services + produits) — segment Connectivity, total (services + produits), en millions de dollars — Six Months Ended June 30, 2026 ; publié : 7.55 Md $ sur 181 jours, ramené à l'année par le code — tiers_publie 2026-08-04 « Total revenues	4,291	2,588	7,548	5,062 » ; confirmé par 1 autre(s) source(s)
+F47 = 9.35 Md $/an — Revenus consumer Connectivity (abonnés Starlink) — Connectivity, sous-catégorie Consumer, en millions de dollars — Six Months Ended June 30, 2026 ; publié : 4.63 Md $ sur 181 jours, ramené à l'année par le code — cabinet_cite s21.q4cdn.com  « Consumer revenues $2,485 $2,148 $1,721 $4,633 $3,213 »
+F48 = 5.88 Md $/an — Revenus enterprise & government Connectivity (incl. Starlink Mobile) — Connectivity, Enterprise & Government, en millions de dollars — Six Months Ended June 30, 2026 ; publié : 2.92 Md $ sur 181 jours, ramené à l'année par le code — cabinet_cite s21.q4cdn.com  « Enterprise & government revenues 1,806 1,109 867 2,915 1,849 »
+F49 = 12.00 M unités — Abonnés consumer Starlink — lignes de service uniques, hors enterprise/gouvernement — as of June 30, 2026 — cabinet_cite s21.q4cdn.com  « Starlink Subscribers (#, in millions, as of period end) 12.0 10.3 6.0 12.0 6.0 »
+F50 = 1,610.00 Md $ — TAM Connectivity (Starlink Broadband + Starlink Mobile) — marché adressable total — near-term total addressable market estimé par la direction de SpaceX au 1 avril 2026 : Broadband $870B + Mobile $740B — as of 1 April 2026 (PRÉVU) — cabinet_cite capitalgroup.com 2026-09-14 « Current broadband and mobile connectivity revenue is approximately $14 billion, while the estimated TAM is approximately $1.61 trillion, including $870 billion from broadband and $740 billion from mobile services. »
+F51 = 3.30 Md unités — Personnes dans les marchés servis par Connectivity — population des marchés desservis — au 31 mars 2026 — societe  « 3.3B people in markets we serve »
+F52 = 13.22 Md $/an — Revenus Connectivity (segment, total services + produits) — segment Connectivity, total (services + produits), en millions de dollars — Three Months Ended March 31, 2026 ; publié : 3.26 Md $ sur 90 jours, ramené à l'année par le code — cabinet_cite s21.q4cdn.com  « Connectivity 4,291 3,257 2,588 7,548 5,062 »
+F53 = 11.40 Md $/an — Revenus Starlink 2025 (Connectivity) — Starlink Connectivity revenue, base de comparaison — 2025 — cabinet_cite r40.io 2026-08-29 « The chart making the rounds says Starlink's $11.4 billion of 2025 revenue was as large as seven leading satellite competitors combined. »
+F54 = 12.30 Md $/an — Revenus Connectivity trimestriels (Q3 2025) — segment Connectivity, total — trois mois clos le 30 septembre 2025 ; publié : 3.10 Md $ sur 92 jours, ramené à l'année par le code — societe 2026-10-20 « Connectivity	5,248	4,291	3,097	12,796	8,159 »
+F55 = 10.92 Md $/an — Revenus Connectivity neuf mois 2025 — segment Connectivity, total — neuf mois clos le 30 septembre 2025 ; publié : 8.16 Md $ sur 273 jours, ramené à l'année par le code — societe 2026-10-20 « Connectivity	5,248	4,291	3,097	12,796	8,159 »
+F56 = 996 $/unité/an — ARPU consumer Starlink — revenus de service des abonnés consumer / abonnés moyens / mois — trois mois clos le 30 septembre 2025 — societe 2026-10-22 « Starlink consumer ARPU	$69	$83	$67	$84 »
+F57 = 12.30 Md $/an — Revenus Connectivity (segment, total) — Connectivity segment revenue, en millions de dollars, trimestre clos le 30 septembre 2025 — Three Months Ended September 30, 2025 ; publié : 3.10 Md $ sur 92 jours, ramené à l'année par le code — societe 2026-10-22 « Connectivity	5,248	3,097	12,796	8,159 »
+F58 = 10.92 Md $/an — Revenus Connectivity (segment, total) — Connectivity segment revenue, en millions de dollars, neuf mois clos le 30 septembre 2025 — Nine Months Ended September 30, 2025 ; publié : 8.16 Md $ sur 273 jours, ramené à l'année par le code — societe 2026-10-22 « Connectivity	5,248	3,097	12,796	8,159 »
+F59 = 7.20 M unités — Abonnés consumer Starlink — lignes de service uniques, hors enterprise/gouvernement — as of September 30, 2025 — cabinet_cite s21.q4cdn.com  « Starlink consumer subscribers (# in millions, as of period
+end) 13.6 12.0 7.2 13.6 7.2 »
+F60 = 7.88 Md $/an — Revenus consumer Starlink — Consumer revenue, trimestre clos le 30 septembre 2025 — Three Months Ended September 30, 2025 ; publié : 1.99 Md $ sur 92 jours, ramené à l'année par le code — societe 2026-10-20 « Consumer revenues	$3,121	$2,485	$1,986	$7,754	$5,198 »
+F61 = 4.41 Md $/an — Revenus enterprise & government Starlink — Enterprise & government revenue, trimestre clos le 30 septembre 2025 — Three Months Ended September 30, 2025 ; publié : 1.11 Md $ sur 92 jours, ramené à l'année par le code — societe 2026-10-20 « Enterprise & government revenues	2,127	1,806	1,111	5,042	2,961 »
+F62 = 10.39 Md $/an — Revenus Connectivity (segment, total services + produits) — segment Connectivity, total (services + produits), en millions de dollars — Three Months Ended June 30, 2025 ; publié : 2.59 Md $ sur 91 jours, ramené à l'année par le code — tiers_publie 2026-08-04 « Total revenues	4,291	2,588	7,548	5,062 » ; confirmé par 1 autre(s) source(s)
+F63 = 10.21 Md $/an — Revenus Connectivity (segment, total services + produits) — segment Connectivity, total (services + produits), en millions de dollars — Six Months Ended June 30, 2025 ; publié : 5.06 Md $ sur 181 jours, ramené à l'année par le code — tiers_publie 2026-08-04 « Total revenues	4,291	2,588	7,548	5,062 » ; confirmé par 1 autre(s) source(s)
+
+## 4. Estimation
+   prévision d'un périmètre plus large : 35.89 Md $/an — Revenus Starlink trimestriels modélisés 2027 Q4 — Starlink revenue, scénario weekly-Starship, un trimestre (pas un rythme annualis (r40.io)
+   prévision d'un périmètre plus large : 25.34 Md $/an — Revenus Starlink trimestriels modélisés 2027 Q1 — Starlink revenue, scénario weekly-Starship, un trimestre (r40.io)
+
+  ▶ prolonger_les_ventes : 29.26 Md / 35.36 Md / 43.98 Md $/an — TIENT
+      croissance_par_trimestre : 0.06 / 0.11 / 0.17 [72 % de l'incertitude] JUGEMENT [0.09, 0.11, 0.16, 0.1, 0.11, 0.13, 0.11] — La ligne exacte (services broadband/mobile Starlink) vaut 4.48 Md$ au T3 2026. Le segment Connectivity total croît de +22% séquentiellement (F29), mais c'est un repère plus large (services + kits) et dopé par les kits ; la croissance de la seule ligne services
+      passage_ventes_recentes : 1.25 / 1.38 / 1.55 [28 % de l'incertitude] JUGEMENT [1.38, 1.0, 1.45] — F1 (17.77 Md$/an) est déjà le rythme annualisé de la ligne exacte au T3 2026 ; le facteur doit ramener ce rythme au milieu de 2027, soit ~3.5 trimestres d'extrapolation. Avec une croissance de ~9%/trimestre (central), ×1.09^3.5 ≈ 1.38. Fourchette basse ~5%/tri
+      ventes_recentes : 17.77 Md / 17.77 Md / 17.77 Md [0 % de l'incertitude] faits F1 (plus_etroit)
+      face aux repères : médiane de 1 prévision(s) de tiers pour cette ligne (r40.io) × 1.15 ; signaux : aucun
+
+  ▶ abonnes_prix : 19.08 Md / 25.51 Md / 34.31 Md $/an — TIENT
+      evolution_de_la_base : 1.35 / 1.75 / 2.3 [83 % de l'incertitude] JUGEMENT [1.75, 1.75, 1.75, 1.75, 1.95] — Base 13.6 M au 30/09/2026, +1.6 M séquentiel (F21/F26 ≈ 6.35 M/an), croissance YoY +88.9% (F18). Sur 15 mois jusqu'au milieu 2027, une poursuite même ralentie (décélération internationale, base qui grossit) donne ~24 M en moyenne de fenêtre, soit ~1.75x. Wells
+      evolution_du_prix : 0.72 / 0.82 / 0.92 [17 % de l'incertitude] JUGEMENT [0.82, 0.82, 0.72, 0.88, 0.82] — ARPU consumer en baisse: 996 $ (Q3 2025) → 828 $ (Q3 2026), -16.9% YoY (F19), mix international et plans bas prix. Poursuite de l'érosion attendue mais à rythme décélérant (F40 792 $ Q2 2026 vs 828 $ Q3 2026 montre stabilisation). Sur 2027, ~0.82x du prix actu
+      base_de_clients : 13.60 M / 13.60 M / 13.60 M [0 % de l'incertitude] faits F20 (identique)
+      prix : 1,307 / 1,307 / 1,307 [0 % de l'incertitude] faits F1 (identique)
+      face aux repères : médiane de 1 prévision(s) de tiers pour cette ligne (r40.io) × 0.83 ; signaux : aucun
+
+  ⇒ RETENU (2 chemin(s)) : 25.51 Md / 31.80 Md / 39.64 Md $/an ; les chemins s'écartent d'un facteur 1.4
+
+  carnet : 168 notes (6 de ce passage, conservées en base)
+
+
+################ SpaceX ('connectivity', 'broadband and mobile connectivity services provided through starlink') 2027 — PASSAGE 3
+
+QUESTION : Chiffre d'affaires de SPACE EXPLORATION TECHNOLOGIES CORP sur la ligne « broadband and mobile connectivity services provided through Starlink » (dans Connectivity), pour les douze mois clos le 2027-12-31, en $ par an. Nous sommes le 2026-12-23. La fenêtre va du 2027-01-01 au 2027-12-31 ; son milieu est le 2027-07-01. L'année civile 2027 convient pour cette fenêtre, l'année civile 2026 pour « l'année en cours ». Son milieu est à 6 mois d'aujourd'hui.
+
+## 1. Carnet : 62 faits hérités, 0 nouveaux du dossier (déjà lu deux fois), 0 refus
+   base de la ligne : 17.77 Md / 17.77 Md / 17.77 Md $/an, du 2026-07-01 au 2026-09-30 — V1 (Connectivity total) englobe les services Starlink et les kits ; V8 correspond aux kits (produits), étrangers à la ligne de services et entièrement inclus dans V1.
+  [lecture #73] 23501 car. — 0.00027 $ (cumul 0.0248 $) — 9 s
+   (tour 1, essai 1) refus du code : clients_prix_duree · clients_deja_servis : F20 est en « unités », il faut « unités/an »
+  [lecture #74] 26924 car. — 0.00036 $ (cumul 0.0252 $) — 8 s
+   clients_prix_duree retiré : un parc de clients est publié, ses seules arrivées ne font pas le chiffre d'affaires
+  [lecture #84] 22345 car. — 0.00066 $ (cumul 0.0258 $) — 12 s
+  [lecture #84] 21472 car. — 0.00012 $ (cumul 0.0259 $) — 12 s
+  [lecture #84] 22345 car. — 0.00013 $ (cumul 0.0261 $) — 13 s
+  [lecture #84] 22345 car. — 0.00071 $ (cumul 0.0268 $) — 14 s
+  [lecture #84] 22345 car. — 0.00066 $ (cumul 0.0274 $) — 16 s
+  [lecture #84] 22345 car. — 0.00011 $ (cumul 0.0275 $) — 16 s
+  [lecture #85] 21472 car. — 0.00008 $ (cumul 0.0276 $) — 17 s
+  [lecture #85] 21472 car. — 0.00011 $ (cumul 0.0277 $) — 18 s
+  [lecture #85] 21472 car. — 0.00013 $ (cumul 0.0279 $) — 19 s
+  [lecture #85] 21472 car. — 0.00011 $ (cumul 0.0280 $) — 20 s
+  [lecture #85] 22345 car. — 0.00013 $ (cumul 0.0281 $) — 7 s
+
+## 2. Tour 1 : 63 faits au carnet
+   prolonger_les_ventes → 27.46 Md / 34.75 Md / 45.62 Md $/an
+   abonnes_prix → 19.08 Md / 25.51 Md / 34.31 Md $/an
+  [lecture #86] 7733 car. — 0.00009 $ (cumul 0.0282 $) — 4 s
+   manque : nombre moyen de clients pendant la fenêtre ÷ nombre actuel = Nombre moyen d'abonnés Starlink broadband (consumer + enterprise) sur l'année 2027, à comparer au parc d'abonnés actuel (13,6 M consumer fin sept. 2026), pour estimer le  → « Starlink subscribers forecast 2027 average monthly subscribers broadband users SpaceX »
+   manque : budget des clients pour la ligne broadband/mobile Starlink en 2027 = Dépense annuelle totale des clients Starlink (abonnés consumer et enterprise/gouvernement) pour les services de connectivité broadband et mobile en 2027, c'est-à-dire le  → « Starlink service revenue forecast 2027 broadband mobile connectivity SpaceX subscribers ARPU »
+   manque : facteur par lequel multiplier « ventes_recentes » pour le ramener au périmètre voulu (le r = Taux de croissance des revenus de services Starlink (broadband/mobile) entre le trimestre clos sept. 2026 et l'année 2027, pour extrapoler le rythme annualisé F1 vers 202 → « Starlink revenue growth 2027 forecast year over year SpaceX connectivity services quarterly »
+  [lecture #87] 166423 car. — 0.00354 $ (cumul 0.0317 $) — 22 s
+  [lecture #88] 168729 car. — 0.00068 $ (cumul 0.0324 $) — 20 s
+   1 notés ; renvoi : 7 refusés, 0 récupérés
+   refus : Croissance séquentielle des revenus Connectivity (segment Connectivity, total (services + produits), Q3 2026 vs Q2 2026) : unité hors de la liste : 'pourcent'
+   refus : Croissance YoY des revenus Connectivity (segment Connectivity, total (services + produits), Q3 2026 vs Q3 2025) : unité hors de la liste : 'pourcent'
+   refus : Prévision d'abonnés consumer Starlink à fin 2027 (doublement à 24 millions) (Starlink consumer subscribers, prévision de l'auteur (Motley Fool), base 12,0 M au 30 juin 2026) : « Daniel Sparks » n'est pas nommé dans la ph
+   refus : Rythme d'ajouts nets d'abonnés nécessaire pour atteindre 24 millions fin 2027 (Starlink consumer subscribers, ajouts nets par trimestre requis, base 12,0 M au 30 juin 2026) : « Daniel Sparks » n'est pas nommé dans la phr
+   refus : Prévision d'abonnés consumer Starlink aux États-Unis (US Starlink subscribers, modèle UBS) : unité hors de la liste : 'million'
+   refus : Utilisateurs mensuels Starlink Mobile (Starlink Mobile, utilisateurs mensuels (hors abonnés consumer broadband)) : « Gwynne Shotwell » n'est pas nommé dans la phrase citée (D4)
+   5 documents lus, 9 écartés, 1 faits nouveaux
+  [lecture #89] 23896 car. — 0.00051 $ (cumul 0.0329 $) — 10 s
+   (tour 2, essai 1) refus du code : clients_prix_duree · clients_deja_servis : F20 est en « unités », il faut « unités/an »
+  [lecture #90] 27622 car. — 0.00039 $ (cumul 0.0333 $) — 9 s
+   clients_prix_duree retiré : un parc de clients est publié, ses seules arrivées ne font pas le chiffre d'affaires
+  [lecture #100] 21867 car. — 0.00033 $ (cumul 0.0336 $) — 5 s
+  [lecture #100] 23000 car. — 0.00066 $ (cumul 0.0343 $) — 5 s
+  [lecture #100] 23000 car. — 0.00012 $ (cumul 0.0344 $) — 6 s
+  [lecture #100] 23000 car. — 0.00068 $ (cumul 0.0351 $) — 6 s
+  [lecture #100] 23000 car. — 0.00068 $ (cumul 0.0358 $) — 7 s
+  [lecture #100] 23000 car. — 0.00069 $ (cumul 0.0365 $) — 7 s
+  [lecture #100] 21867 car. — 0.00011 $ (cumul 0.0366 $) — 11 s
+  [lecture #100] 21867 car. — 0.00011 $ (cumul 0.0367 $) — 11 s
+  [lecture #100] 21867 car. — 0.00009 $ (cumul 0.0368 $) — 12 s
+  [lecture #100] 21867 car. — 0.00012 $ (cumul 0.0369 $) — 12 s
+
+## 2. Tour 2 : 64 faits au carnet
+   prolonger_les_ventes → 21.65 Md / 24.76 Md / 29.18 Md $/an
+   abonnes_prix → 19.08 Md / 25.51 Md / 34.31 Md $/an
+  [lecture #101] 7268 car. — 0.00005 $ (cumul 0.0369 $) — 2 s
+   manque : budget des clients pour la ligne broadband/mobile services Starlink sur 2027 = Dépense annuelle totale des abonnés Starlink (consumer + enterprise/gouvernement) en services de connectivité broadband et mobile, c'est-à-dire le revenu de service Starl → « Starlink service revenue forecast 2027 subscribers ARPU broadband mobile connectivity SpaceX annual »
+   0 documents lus, 5 écartés, 0 faits nouveaux
+   (rien de neuf : arrêt)
+
+## 3. Carnet final
+F1 = 17.77 Md $/an — BASE DE LA LIGNE, du 2026-07-01 au 2026-09-30 : ce que la ligne exacte a vendu — publié : 4.48 Md $ sur 92 jours, ramené à l'année par le code — établie une fois au carnet : V1 (Connectivity total) englobe les services Starlink et les kits ; V8 correspond aux kits (produits), étrangers à la ligne de services et entièrement inclus dans V1.
+F2 = 40.03 Md $/an — Taille du marché de la connectivité satellite broadband — marché satellite broadband, prévision à 2030, marchés desservis par Starlink — by 2030 (PRÉVU) ; publié : 40.00 Md $ sur 365 jours, ramené à l'année par le code — cabinet_cite capitalgroup.com 2026-09-14 « Satellite broadband is already scaling rapidly and could become a roughly $40 billion market by 2030 »
+F3 = 46.70 M unités — Prévision d'abonnés Starlink broadband à fin 2028 — Starlink broadband subscribers/users, prévision Wells Fargo — by 2028 (PRÉVU) — cabinet_cite Wells Fargo 2026-09-24 « Investment bank Wells Fargo, in its latest forecast for SpaceX, suggests that the operator's Starlink broadband service will continue to expand. It suggests that subscriber/user numbers will grow from 17 million by the end of 2026 to 46.7 m »
+F4 = 30.80 Md $/an [PRÉVISION DE VENTES DE LA SOCIÉTÉ : n'entre dans aucune case] — Prévision de revenus Starlink (Connectivity) pour 2027 — Starlink revenue, scénario weekly-Starship (capacité), non guidance société — 2027 full year (PRÉVU) — cabinet_cite r40.io 2026-08-29 « Our weekly-Starship model produces $17.1 billion of Starlink revenue in 2026 and $30.8 billion in 2027. »
+F5 = 35.89 Md $/an [PRÉVISION DE VENTES DE LA SOCIÉTÉ : n'entre dans aucune case] — Revenus Starlink trimestriels modélisés 2027 Q4 — Starlink revenue, scénario weekly-Starship, un trimestre (pas un rythme annualisé) — 2027 Q4 (PRÉVU) ; publié : 9.04 Md $ sur 92 jours, ramené à l'année par le code — cabinet_cite r40.io 2026-08-29 « The capacity article ends at $9.04 billion in 2027 Q4. »
+F6 = 6.00 M unités — Prévision d'abonnés consumer Starlink aux États-Unis — US Starlink subscribers, modèle UBS — end of 2027 (PRÉVU) — cabinet_cite UBS 2026-08-17 « UBS currently models around 3 million US Starlink subscribers, rising to 6 million by the end of 2027 and 20 million by the end of 2031. »
+F7 = 25.34 Md $/an [PRÉVISION DE VENTES DE LA SOCIÉTÉ : n'entre dans aucune case] — Revenus Starlink trimestriels modélisés 2027 Q1 — Starlink revenue, scénario weekly-Starship, un trimestre — 2027 Q1 (PRÉVU) ; publié : 6.24 Md $ sur 90 jours, ramené à l'année par le code — cabinet_cite r40.io 2026-08-29 « 2027	$6.243B	$7.295B	$8.213B	$9.038B	$30.789B »
+F8 = 17.10 Md $/an [PRÉVISION DE VENTES DE LA SOCIÉTÉ : n'entre dans aucune case] — Revenus Starlink prévus pour 2026 (scénario weekly-Starship) — Starlink revenue, modèle weekly-Starship de R40 (scénario, non guidance) — 2026 full year (PRÉVU) — cabinet_cite r40.io 2026-08-29 « Our weekly-Starship model produces $17.1 billion of Starlink revenue in 2026 and $30.8 billion in 2027. »
+F9 = 1,600.00 Md $ — TAM Connectivity (Starlink Broadband + Starlink Mobile) — marché adressable total, Broadband $870B + Mobile $740B — near-term total addressable market (PRÉVU) — societe  « $1.6T TAM, split across Starlink Broadband
+($870B) and Starlink Mobile ($740B) »
+F10 = 20.84 Md $/an — Revenus Connectivity (services broadband et mobile Starlink + kits) — segment Connectivity, total (services + produits) — trois mois clos le 30 septembre 2026 ; publié : 5.25 Md $ sur 92 jours, ramené à l'année par le code — societe 2026-10-22 « Connectivity	5,248	3,097	12,796	8,159 » ; confirmé par 1 autre(s) source(s)
+F11 = 17.12 Md $/an — Revenus Connectivity (services broadband et mobile Starlink + kits) — segment Connectivity, total (services + produits) — neuf mois clos le 30 septembre 2026 ; publié : 12.80 Md $ sur 273 jours, ramené à l'année par le code — societe 2026-10-22 « Connectivity	5,248	3,097	12,796	8,159 » ; confirmé par 1 autre(s) source(s)
+F12 = 12.39 Md $/an — Revenus consumer Connectivity (abonnés Starlink) — Connectivity, sous-catégorie Consumer — trois mois clos le 30 septembre 2026 ; publié : 3.12 Md $ sur 92 jours, ramené à l'année par le code — societe 2026-10-20 « Consumer revenues	$3,121	$2,485	$1,986	$7,754	$5,198 »
+F13 = 10.37 Md $/an — Revenus consumer Connectivity (abonnés Starlink) — Connectivity, sous-catégorie Consumer — neuf mois clos le 30 septembre 2026 ; publié : 7.75 Md $ sur 273 jours, ramené à l'année par le code — societe 2026-10-20 « Consumer revenues	$3,121	$2,485	$1,986	$7,754	$5,198 »
+F14 = 8.44 Md $/an — Revenus enterprise & government Connectivity (incl. Starlink Mobile) — Connectivity, Enterprise & Government, inclut Starlink Mobile — trois mois clos le 30 septembre 2026 ; publié : 2.13 Md $ sur 92 jours, ramené à l'année par le code — societe 2026-10-20 « Enterprise & government revenues	2,127	1,806	1,111	5,042	2,961 »
+F15 = 6.75 Md $/an — Revenus enterprise & government Connectivity (incl. Starlink Mobile) — Connectivity, Enterprise & Government, inclut Starlink Mobile — neuf mois clos le 30 septembre 2026 ; publié : 5.04 Md $ sur 273 jours, ramené à l'année par le code — societe 2026-10-20 « Enterprise & government revenues	2,127	1,806	1,111	5,042	2,961 »
+F16 = 828 $/unité/an — ARPU consumer Starlink — revenus de service des abonnés consumer / abonnés moyens / mois — trois mois clos le 30 septembre 2026 — societe 2026-10-22 « Starlink consumer ARPU	$69	$83	$67	$84 » ; confirmé par 1 autre(s) source(s)
+F17 = 804 $/unité/an — ARPU consumer Starlink — revenus de service des abonnés consumer / abonnés moyens / mois — neuf mois clos le 30 septembre 2026 — societe 2026-10-22 « Starlink consumer ARPU	$69	$83	$67	$84 »
+F18 = 0.889 (soit +88.9 %) sans unité — Croissance des abonnés consumer Starlink — variation YoY des abonnés consumer — trois mois clos le 30 septembre 2026 vs 2025 — societe 2026-10-22 « driven by 88.9% growth in Starlink consumer subscribers and a 16.9% decline in Starlink consumer ARPU »
+F19 = -0.169 (soit -16.9 %) sans unité — Baisse de l'ARPU consumer Starlink — variation YoY de l'ARPU consumer — trois mois clos le 30 septembre 2026 vs 2025 — societe 2026-10-22 « driven by 88.9% growth in Starlink consumer subscribers and a 16.9% decline in Starlink consumer ARPU »
+F20 = 13.60 M unités — Abonnés consumer Starlink — lignes de service uniques, hors enterprise/gouvernement — as of September 30, 2026 — cabinet_cite s21.q4cdn.com  « As of September 30, 2026, reached 13.6 million Starlink consumer subscribers, up 1.6 million sequentially driven by growth
+in developed markets, and have hundreds of thousands of additional enterprise subscribers. »
+F21 = 1.60 M unités — Ajouts nets séquentiels d'abonnés consumer Starlink — Starlink consumer subscribers, lignes de service uniques, hors enterprise/gouvernement, 30 septembre 2026 vs 30 juin 2026 — as of September 30, 2026 vs June 30, 2026 — cabinet_cite s21.q4cdn.com  « As of September 30, 2026, reached 13.6 million Starlink consumer subscribers, up 1.6 million sequentially driven by growth
+in developed markets, and have hundreds of thousands of additional enterprise subscribers. »
+F22 = 12.39 Md $/an — Revenus consumer Connectivity (abonnés Starlink) — Connectivity, sous-catégorie Consumer — trois mois clos le 30 septembre 2026 ; publié : 3.12 Md $ sur 92 jours, ramené à l'année par le code — societe 2026-10-22 « Consumer	3,121	1,986	7,754	5,198 » ; confirmé par 2 autre(s) source(s)
+F23 = 10.37 Md $/an — Revenus consumer Connectivity (abonnés Starlink) — Connectivity, sous-catégorie Consumer — neuf mois clos le 30 septembre 2026 ; publié : 7.75 Md $ sur 273 jours, ramené à l'année par le code — societe 2026-10-22 « Consumer	3,121	1,986	7,754	5,198 » ; confirmé par 2 autre(s) source(s)
+F24 = 8.44 Md $/an — Revenus enterprise & government Connectivity (incl. Starlink Mobile) — Connectivity, Enterprise & Government, inclut Starlink Mobile — trois mois clos le 30 septembre 2026 ; publié : 2.13 Md $ sur 92 jours, ramené à l'année par le code — societe 2026-10-22 « Enterprise & Government(1)	2,127	1,111	5,042	2,961 » ; confirmé par 2 autre(s) source(s)
+F25 = 6.75 Md $/an — Revenus enterprise & government Connectivity (incl. Starlink Mobile) — Connectivity, Enterprise & Government, inclut Starlink Mobile — neuf mois clos le 30 septembre 2026 ; publié : 5.04 Md $ sur 273 jours, ramené à l'année par le code — societe 2026-10-22 « Enterprise & Government(1)	2,127	1,111	5,042	2,961 » ; confirmé par 2 autre(s) source(s)
+F26 = 6.35 M unités/an — Ajouts nets séquentiels d'abonnés consumer Starlink — Starlink consumer subscribers, lignes de service uniques, hors enterprise/gouvernement, 30 septembre 2026 vs 30 juin 2026 — as of September 30, 2026 vs June 30, 2026 ; publié : 1.60 M unités sur 92 jours, ramené à l'année par le code — societe 2026-10-20 « reached 13.6 million Starlink consumer subscribers, up 1.6 million sequentially »
+F27 = 0.889 (soit +88.9 %) sans unité — Croissance des abonnés consumer Starlink — variation YoY des abonnés consumer — trois mois clos le 30 septembre 2026 vs 2025 — societe 2026-10-22 « driven by 88.9% growth in Starlink consumer subscribers »
+F28 = 0.169 (soit +16.9 %) sans unité — Baisse de l'ARPU consumer Starlink — variation YoY de l'ARPU consumer — trois mois clos le 30 septembre 2026 vs 2025 — societe 2026-10-22 « a 16.9% decline in Starlink consumer ARPU as we expanded internationally and added lower-priced service plans »
+F29 = 0.22 (soit +22.0 %) sans unité — Croissance séquentielle des revenus Connectivity — segment Connectivity, total — Q3 2026 vs Q2 2026 — societe 2026-10-20 « Connectivity revenues were $5.2 billion, up 22% sequentially and 69% year-over-year »
+F30 = 54.80 Md $/an — Revenus services (hors produits) réalisés — Services, total société (inclut Space, Connectivity services, SI) — Three Months Ended September 30, 2026 ; publié : 13.80 Md $ sur 92 jours, ramené à l'année par le code — tiers_publie 2026-10-22 « Services	13,804	5,146	25,471	12,529 »
+F31 = 20.84 Md $/an — Revenus Connectivity (services broadband et mobile Starlink + kits) — segment Connectivity, total (services + produits) — Three Months Ended September 30, 2026 ; publié : 5.25 Md $ sur 92 jours, ramené à l'année par le code — tiers_publie 2026-10-22 « Total revenues	5,248	3,097	12,796	8,159 » ; confirmé par 1 autre(s) source(s)
+F32 = 17.12 Md $/an — Revenus Connectivity (services broadband et mobile Starlink + kits) — segment Connectivity, total (services + produits) — Nine Months Ended September 30, 2026 ; publié : 12.80 Md $ sur 273 jours, ramené à l'année par le code — tiers_publie 2026-10-22 « Total revenues	5,248	3,097	12,796	8,159 » ; confirmé par 1 autre(s) source(s)
+F33 = 13.60 M unités — Abonnés consumer Starlink — lignes de service uniques, hors enterprise/gouvernement — as of September 30, 2026 — cabinet_cite files-scs.pstatic.net  « Starlink consumer subscribers (# in millions, as of period
+end) 13.6 12.0 7.2 13.6 7.2 »
+F34 = 57.86 Md $/an — Revenus totaux consolidés — Total société — trois mois clos le 30 septembre 2026 ; publié : 14.57 Md $ sur 92 jours, ramené à l'année par le code — societe 2026-10-22 « Total revenues	$14,575	$5,576	$27,083	$13,714 »
+F35 = 11.46 Md $/an — Revenus 2025 des sept rivaux satellite agrégés (dénominateur de comparaison Starlink) — Viasat, SES, EchoStar (Hughes), Eutelsat, Iridium, Globalstar, AST SpaceMobile ; exercices décalés, conversions EUR/USD ; périmètres d'activité hétérogènes — fiscal 2025 (latest fiscal year, périodes décalées) — cabinet_cite r40.io 2026-08-29 « Seven satellite rivals generated $11.457B in fiscal 2025, matching Starlink's $11.4B. »
+F36 = 3.00 M unités — Prévision d'abonnés consumer Starlink aux États-Unis — US Starlink subscribers, modèle UBS (niveau actuel du modèle) — US Starlink subscribers, modèle UBS — niveau courant du modèle — currently (PRÉVU) — cabinet_cite UBS 2026-08-17 « UBS currently models around 3 million US Starlink subscribers, rising to 6 million by the end of 2027 and 20 million by the end of 2031. »
+F37 = 17.22 Md $/an — Revenus Connectivity trimestriels (Q2 2026) — segment Connectivity, total — trois mois clos le 30 juin 2026 ; publié : 4.29 Md $ sur 91 jours, ramené à l'année par le code — societe 2026-10-20 « Connectivity	5,248	4,291	3,097	12,796	8,159 »
+F38 = 12.00 M unités — Abonnés consumer Starlink — lignes de service uniques, hors enterprise/gouvernement — au 30 juin 2026 — societe 2026-10-20 « Starlink consumer subscribers (# in millions, as of period end)	13.6	12.0	7.2	13.6	7.2 »
+F39 = 9.97 Md $/an — Revenus consumer Starlink — Consumer revenue, en millions de dollars, trimestre clos le 30 juin 2026 — Three Months Ended June 30, 2026 ; publié : 2.48 Md $ sur 91 jours, ramené à l'année par le code — societe 2026-10-20 « Consumer revenues	$3,121	$2,485	$1,986	$7,754	$5,198 »
+F40 = 7.25 Md $/an — Revenus enterprise & government Starlink — Enterprise & government revenue, en millions de dollars, trimestre clos le 30 juin 2026 — Three Months Ended June 30, 2026 ; publié : 1.81 Md $ sur 91 jours, ramené à l'année par le code — societe 2026-10-20 « Enterprise & government revenues	2,127	1,806	1,111	5,042	2,961 »
+F41 = 792 $/unité/an — ARPU consumer Starlink — Starlink consumer ARPU, dollars par mois, trimestre clos le 30 juin 2026 — Three Months Ended June 30, 2026 — societe 2026-10-20 « Starlink consumer ARPU ($ per month)	$69	$66	$83	$67	$84 » ; confirmé par 1 autre(s) source(s)
+F42 = 9.97 Md $/an — Revenus consumer Connectivity (abonnés Starlink) — Connectivity, sous-catégorie Consumer — Three Months Ended June 30, 2026 ; publié : 2.48 Md $ sur 91 jours, ramené à l'année par le code — cabinet_cite s21.q4cdn.com  « Consumer revenues $2,485 $2,148 $1,721 $4,633 $3,213 »
+F43 = 7.25 Md $/an — Revenus enterprise & government Connectivity (incl. Starlink Mobile) — Connectivity, Enterprise & Government — Three Months Ended June 30, 2026 ; publié : 1.81 Md $ sur 91 jours, ramené à l'année par le code — cabinet_cite s21.q4cdn.com  « Enterprise & government revenues 1,806 1,109 867 2,915 1,849 »
+F44 = 12.00 M unités — Abonnés consumer Starlink — lignes de service uniques, hors enterprise/gouvernement — as of June 30, 2026 — cabinet_cite s21.q4cdn.com  « Reached 12.0 million Starlink Subscribers as of the end of Q2 2026, doubling year-over-year and up 1.7 million sequentially,
+while maintaining ARPU at $66, in line with Q1 2026 »
+F45 = 1.70 M unités — Ajouts nets séquentiels d'abonnés consumer Starlink — Starlink Subscribers, 30 juin 2026 vs 31 mars 2026 — as of June 30, 2026 vs March 31, 2026 — cabinet_cite s21.q4cdn.com  « Reached 12.0 million Starlink Subscribers as of the end of Q2 2026, doubling year-over-year and up 1.7 million sequentially,
+while maintaining ARPU at $66, in line with Q1 2026 »
+F46 = 17.22 Md $/an — Revenus Connectivity (segment, total services + produits) — segment Connectivity, total (services + produits), en millions de dollars — Three Months Ended June 30, 2026 ; publié : 4.29 Md $ sur 91 jours, ramené à l'année par le code — tiers_publie 2026-08-04 « Total revenues	4,291	2,588	7,548	5,062 » ; confirmé par 1 autre(s) source(s)
+F47 = 15.23 Md $/an — Revenus Connectivity (segment, total services + produits) — segment Connectivity, total (services + produits), en millions de dollars — Six Months Ended June 30, 2026 ; publié : 7.55 Md $ sur 181 jours, ramené à l'année par le code — tiers_publie 2026-08-04 « Total revenues	4,291	2,588	7,548	5,062 » ; confirmé par 1 autre(s) source(s)
+F48 = 9.35 Md $/an — Revenus consumer Connectivity (abonnés Starlink) — Connectivity, sous-catégorie Consumer, en millions de dollars — Six Months Ended June 30, 2026 ; publié : 4.63 Md $ sur 181 jours, ramené à l'année par le code — cabinet_cite s21.q4cdn.com  « Consumer revenues $2,485 $2,148 $1,721 $4,633 $3,213 »
+F49 = 5.88 Md $/an — Revenus enterprise & government Connectivity (incl. Starlink Mobile) — Connectivity, Enterprise & Government, en millions de dollars — Six Months Ended June 30, 2026 ; publié : 2.92 Md $ sur 181 jours, ramené à l'année par le code — cabinet_cite s21.q4cdn.com  « Enterprise & government revenues 1,806 1,109 867 2,915 1,849 »
+F50 = 12.00 M unités — Abonnés consumer Starlink — lignes de service uniques, hors enterprise/gouvernement — as of June 30, 2026 — cabinet_cite s21.q4cdn.com  « Starlink Subscribers (#, in millions, as of period end) 12.0 10.3 6.0 12.0 6.0 »
+F51 = 1,610.00 Md $ — TAM Connectivity (Starlink Broadband + Starlink Mobile) — marché adressable total — near-term total addressable market estimé par la direction de SpaceX au 1 avril 2026 : Broadband $870B + Mobile $740B — as of 1 April 2026 (PRÉVU) — cabinet_cite capitalgroup.com 2026-09-14 « Current broadband and mobile connectivity revenue is approximately $14 billion, while the estimated TAM is approximately $1.61 trillion, including $870 billion from broadband and $740 billion from mobile services. »
+F52 = 3.30 Md unités — Personnes dans les marchés servis par Connectivity — population des marchés desservis — au 31 mars 2026 — societe  « 3.3B people in markets we serve »
+F53 = 13.22 Md $/an — Revenus Connectivity (segment, total services + produits) — segment Connectivity, total (services + produits), en millions de dollars — Three Months Ended March 31, 2026 ; publié : 3.26 Md $ sur 90 jours, ramené à l'année par le code — cabinet_cite s21.q4cdn.com  « Connectivity 4,291 3,257 2,588 7,548 5,062 »
+F54 = 11.40 Md $/an — Revenus Starlink 2025 (Connectivity) — Starlink Connectivity revenue, base de comparaison — 2025 — cabinet_cite r40.io 2026-08-29 « The chart making the rounds says Starlink's $11.4 billion of 2025 revenue was as large as seven leading satellite competitors combined. »
+F55 = 12.30 Md $/an — Revenus Connectivity trimestriels (Q3 2025) — segment Connectivity, total — trois mois clos le 30 septembre 2025 ; publié : 3.10 Md $ sur 92 jours, ramené à l'année par le code — societe 2026-10-20 « Connectivity	5,248	4,291	3,097	12,796	8,159 »
+F56 = 10.92 Md $/an — Revenus Connectivity neuf mois 2025 — segment Connectivity, total — neuf mois clos le 30 septembre 2025 ; publié : 8.16 Md $ sur 273 jours, ramené à l'année par le code — societe 2026-10-20 « Connectivity	5,248	4,291	3,097	12,796	8,159 »
+F57 = 996 $/unité/an — ARPU consumer Starlink — revenus de service des abonnés consumer / abonnés moyens / mois — trois mois clos le 30 septembre 2025 — societe 2026-10-22 « Starlink consumer ARPU	$69	$83	$67	$84 »
+F58 = 12.30 Md $/an — Revenus Connectivity (segment, total) — Connectivity segment revenue, en millions de dollars, trimestre clos le 30 septembre 2025 — Three Months Ended September 30, 2025 ; publié : 3.10 Md $ sur 92 jours, ramené à l'année par le code — societe 2026-10-22 « Connectivity	5,248	3,097	12,796	8,159 »
+F59 = 10.92 Md $/an — Revenus Connectivity (segment, total) — Connectivity segment revenue, en millions de dollars, neuf mois clos le 30 septembre 2025 — Nine Months Ended September 30, 2025 ; publié : 8.16 Md $ sur 273 jours, ramené à l'année par le code — societe 2026-10-22 « Connectivity	5,248	3,097	12,796	8,159 »
+F60 = 7.20 M unités — Abonnés consumer Starlink — lignes de service uniques, hors enterprise/gouvernement — as of September 30, 2025 — cabinet_cite s21.q4cdn.com  « Starlink consumer subscribers (# in millions, as of period
+end) 13.6 12.0 7.2 13.6 7.2 »
+F61 = 7.88 Md $/an — Revenus consumer Starlink — Consumer revenue, trimestre clos le 30 septembre 2025 — Three Months Ended September 30, 2025 ; publié : 1.99 Md $ sur 92 jours, ramené à l'année par le code — societe 2026-10-20 « Consumer revenues	$3,121	$2,485	$1,986	$7,754	$5,198 »
+F62 = 4.41 Md $/an — Revenus enterprise & government Starlink — Enterprise & government revenue, trimestre clos le 30 septembre 2025 — Three Months Ended September 30, 2025 ; publié : 1.11 Md $ sur 92 jours, ramené à l'année par le code — societe 2026-10-20 « Enterprise & government revenues	2,127	1,806	1,111	5,042	2,961 »
+F63 = 10.39 Md $/an — Revenus Connectivity (segment, total services + produits) — segment Connectivity, total (services + produits), en millions de dollars — Three Months Ended June 30, 2025 ; publié : 2.59 Md $ sur 91 jours, ramené à l'année par le code — tiers_publie 2026-08-04 « Total revenues	4,291	2,588	7,548	5,062 » ; confirmé par 1 autre(s) source(s)
+F64 = 10.21 Md $/an — Revenus Connectivity (segment, total services + produits) — segment Connectivity, total (services + produits), en millions de dollars — Six Months Ended June 30, 2025 ; publié : 5.06 Md $ sur 181 jours, ramené à l'année par le code — tiers_publie 2026-08-04 « Total revenues	4,291	2,588	7,548	5,062 » ; confirmé par 1 autre(s) source(s)
+
+## 4. Estimation
+   prévision d'un périmètre plus large : 35.89 Md $/an — Revenus Starlink trimestriels modélisés 2027 Q4 — Starlink revenue, scénario weekly-Starship, un trimestre (pas un rythme annualis (r40.io)
+   prévision d'un périmètre plus large : 25.34 Md $/an — Revenus Starlink trimestriels modélisés 2027 Q1 — Starlink revenue, scénario weekly-Starship, un trimestre (r40.io)
+
+  ▶ prolonger_les_ventes : 21.65 Md / 24.76 Md / 29.18 Md $/an — TIENT
+      croissance_par_trimestre : 0.05 / 0.09 / 0.14 [93 % de l'incertitude] JUGEMENT [0.09, 0.09, 0.1, 0.08, 0.1] — La ligne exacte (services broadband/mobile Starlink, hors kits) vaut 17.77 Md$/an au T3 2026. Le segment Connectivity total croît de +22%/trimestre (F29), mais c'est un périmètre plus large (inclut kits et enterprise). La ligne services est tirée par les abonn
+      passage_ventes_recentes : 1 / 1.03 / 1.08 [7 % de l'incertitude] JUGEMENT [1.05, 1.02, 1.02, 1.03, 1.05] — F1 (17.77 Md$/an) est déjà la ligne exacte des services broadband/mobile Starlink, hors kits. Le périmètre demandé est cette même ligne de services ; les kits (produits, F10/F31 vs F1) sont explicitement étrangers à la ligne de services. L'écart de périmètre e
+      ventes_recentes : 17.77 Md / 17.77 Md / 17.77 Md [0 % de l'incertitude] faits F1 (plus_etroit)
+      face aux repères : médiane de 1 prévision(s) de tiers pour cette ligne (r40.io) × 0.80 ; signaux : aucun
+
+  ▶ abonnes_prix : 19.08 Md / 25.51 Md / 34.31 Md $/an — TIENT
+      evolution_de_la_base : 1.35 / 1.75 / 2.3 [83 % de l'incertitude] JUGEMENT [1.75, 1.75, 1.75, 2.0, 1.75] — 13.6 M au 30/09/2026, +1.6 M séquentiel (+88.9% YoY). Prolongé sur 2027 (milieu ~07/2027), la croissance ralentit mais reste forte : Wells Fargo voit 17 M fin 2026 et 46.7 M fin 2028, soit ~+65%/an. Moyenne 2027 vs 13.6 M ≈ 1.6-1.9x ; fourchette large car la t
+      evolution_du_prix : 0.72 / 0.82 / 0.92 [17 % de l'incertitude] JUGEMENT [0.88, 0.82, 0.82, 0.88, 0.82] — ARPU consumer en baisse : 996 $ (T3 2025) → 828 $ (T3 2026), -16.9% YoY, et 792 $ au T2 2026 ; expansion internationale et plans moins chers. La ligne 'broadband and mobile connectivity services' inclut aussi enterprise/mobile (ARPU plus élevé, moins érodé), d
+      base_de_clients : 13.60 M / 13.60 M / 13.60 M [0 % de l'incertitude] faits F20 (identique)
+      prix : 1,307 / 1,307 / 1,307 [0 % de l'incertitude] faits F1 (identique)
+      face aux repères : médiane de 1 prévision(s) de tiers pour cette ligne (r40.io) × 0.83 ; signaux : aucun
+
+  ⇒ RETENU (2 chemin(s)) : 21.81 Md / 24.91 Md / 28.46 Md $/an ; les chemins s'écartent d'un facteur 1.0
+
+  carnet : 173 notes (5 de ce passage, conservées en base)
+
+
+## Bilan des passages
+  passage 1 : 62 faits ; retenu 23.31 Md / 27.90 Md / 33.40 Md
+  passage 2 : 63 faits ; retenu 25.51 Md / 31.80 Md / 39.64 Md
+  passage 3 : 64 faits ; retenu 21.81 Md / 24.91 Md / 28.46 Md
+  dépense : modèle 0.0369 $ ; web 0.1060 $ ; évaluation de sources 0.0548 $

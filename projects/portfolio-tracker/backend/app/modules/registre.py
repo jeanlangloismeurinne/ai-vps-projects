@@ -145,6 +145,14 @@ MODULES: tuple[Module, ...] = (
         lit=("classeur", "connaissance", "recueil", "emetteurs", "ordres"),
     ),
     Module(
+        nom="carnet",
+        rend="Le carnet de faits d'une société, lu par ligne : chaque chiffre relevé avec son périmètre, sa période, sa "
+             "source et sa phrase, ramené à l'année par le code ; ses confirmations ; les faits périmés ou rayés à part ; "
+             "les recherches déjà payées.",
+        prefixe_tables="carnet_",   # 0 occurrence dans `app/` et `tools/` au 2026-12-23
+        lit=(),
+    ),
+    Module(
         nom="ordres",
         rend="Le verdict d'une estimation posée contre ce qu'on sait déjà (planchers, plafonds, repères de même "
              "périmètre) : refus, signaux et rapport à chaque borne ; pur, sans grandeur propre.",

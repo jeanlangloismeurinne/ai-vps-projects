@@ -1,0 +1,37 @@
+{
+  "version": "1.0.0",
+  "_role": "Le carnet de faits d'une société (arbitrage de l'utilisateur, 2026-12-23 : conservé par société, lu par ligne). *Ce que ferait un vrai fonds* : l'analyste ne jette pas ses notes ; chaque chiffre relevé y reste avec sa source, sa date et son périmètre, et sert à toutes les lignes qu'il éclaire.",
+  "unites": {
+    "$": {"dimension": {"$": 1}, "facteur": 1},
+    "$/an": {"dimension": {"$": 1, "an": -1}, "facteur": 1},
+    "$/unité": {"dimension": {"$": 1, "unite": -1}, "facteur": 1},
+    "$/unité/an": {"dimension": {"$": 1, "unite": -1, "an": -1}, "facteur": 1},
+    "$/unité/mois": {"dimension": {"$": 1, "unite": -1, "an": -1}, "facteur": 12},
+    "unités": {"dimension": {"unite": 1}, "facteur": 1},
+    "unités/an": {"dimension": {"unite": 1, "an": -1}, "facteur": 1},
+    "part": {"dimension": {}, "facteur": 1},
+    "croissance": {"dimension": {}, "facteur": 1},
+    "ratio": {"dimension": {}, "facteur": 1},
+    "an": {"dimension": {"an": 1}, "facteur": 1},
+    "mois": {"dimension": {"an": 1}, "facteur": 0.08333333333333333},
+    "semaine": {"dimension": {"an": 1}, "facteur": 0.019164955509924708},
+    "jour": {"dimension": {"an": 1}, "facteur": 0.0027378507871321013}
+  },
+  "_unites": "La valeur gardée est ramenée à l'année par le code ; celle publiée reste écrite à côté.",
+  "echelles": {"unite": 1, "millier": 1000, "million": 1000000, "milliard": 1000000000, "millier_de_milliards": 1000000000000, "pourcent": 0.01},
+  "mots_d_echelle": {
+    "millier": ["thousand", "thousands", "k", "millier", "milliers", "mille"],
+    "million": ["million", "millions", "m", "mn", "mm"],
+    "milliard": ["billion", "billions", "bn", "b", "milliard", "milliards", "md", "mds"],
+    "millier_de_milliards": ["trillion", "trillions", "tn", "t"]
+  },
+  "_mots_d_echelle": "Dans une phrase (elle finit par un point), l'échelle se lit dans la phrase ; une ligne de tableau la tient de son en-tête.",
+  "mots_de_duree": {"an": ["year", "years", "yr", "yrs", "an", "ans", "année", "années"], "mois": ["month", "months", "mois"], "semaine": ["week", "weeks", "semaine", "semaines"], "jour": ["day", "days", "jour", "jours"]},
+  "duree_max_ans": 100,
+  "age_max_mois": 24,
+  "_age_max_mois": "Un fait dont la source a plus de deux ans reste au carnet mais n'entre plus dans la lecture d'une ligne : il est rendu à part, « périmé ». L'âge se calcule à la lecture.",
+  "ecart_meme_valeur": 0.003,
+  "_ecart_meme_valeur": "Deux faits de même unité, même genre et même période, à moins de ce rapport : le même chiffre, une confirmation de plus.",
+  "recherche_valable_jours": 30,
+  "_recherche_valable_jours": "Une recherche déjà payée ne se relance pas avant ce délai."
+}

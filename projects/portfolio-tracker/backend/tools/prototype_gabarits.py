@@ -1,7 +1,7 @@
 """Trois gabarits de calcul généraux : le code tient la formule, les durées et les contrôles ; le modèle remplit les cases
 avec des faits du carnet et donne des jugements bornés (médiane de N réponses)."""
-import json, math, re, statistics as st
-from datetime import date
+import asyncio, json, math, re, statistics as st
+from datetime import date, timedelta
 FLUX={"$":1,"an":-1}
 GAB={
  "prolonger_les_ventes":{"quand":"l'activité se vend depuis au moins deux trimestres",
@@ -39,13 +39,38 @@ def brut(t):
     m=re.search(r"publié : ([-\d.,e+]+)( Md| M)? (\$|unités) sur ([\d.]+) jours",t.quoi)
     return None if not m else (float(m[1].replace(",",""))*{" Md":1e9," M":1e6,None:1}[m[2]],float(m[4]))
 def periode(t):
-    d=re.findall(r"\d{4}-\d{2}-\d{2}",t.quoi)
-    return (date.fromisoformat(d[0]),date.fromisoformat(d[1])) if len(d)>1 else None
+    return (date.fromisoformat(t.debut),date.fromisoformat(t.fin)) if t.debut and t.fin else None
+def dernieres_ventes(F):
+    """Les ventes de la ligne sur la période la plus récente de ses comptes (ou sa base) ; à fin égale, la plus courte."""
+    v=[(x.fin,x.debut,i) for i,x in F.items() if x.comptes and x.fin and x.debut and dict(x.dim)=={"$":1,"an":-1}]
+    return max(v)[2] if v else None
+def ventes_de_l_annee(F,annee):
+    """Les ventes de la ligne sur une année civile, par les comptes : chaque période pour ses jours dans l'année ; après la
+    dernière, son rythme (aucune croissance ajoutée) ; avant la première, rien n'est supposé. None sans comptes."""
+    a,b=date(annee,1,1),date(annee,12,31)
+    ps=sorted(((date.fromisoformat(x.debut),date.fromisoformat(x.fin),x.central,i) for i,x in F.items()
+               if x.comptes and x.debut and x.fin and dict(x.dim)=={"$":1,"an":-1}),key=lambda z:z[1])
+    j=v=0; ids=[]
+    for d,f,c,i in ps:
+        n=(min(f,b)-max(d,a)).days+1
+        if n>0: j+=n; v+=n*c; ids.append(i)
+    if not ids: return None
+    r=(b-max(ps[-1][1],a-timedelta(days=1))).days
+    if r>0: j+=r; v+=r*ps[-1][2]
+    return (v/j,ids) if j>=270 else None
+def exclure(poses):
+    """Un parc publié et ses arrivées ne se comptent pas par deux chemins : les seuls nouveaux clients oublient ceux qui sont là."""
+    if "abonnes_prix" in poses and "clients_prix_duree" in poses: poses.pop("clients_prix_duree"); return "clients_prix_duree"
+    return ""
 def poser(g,F,P):
     """Les cases remplies → {case: (bas, central, haut, dim, faits, écart)} ; lève Non si le gabarit ne peut pas servir."""
     n=g.get("gabarit")
     if n not in GAB: raise Non(f"gabarit inconnu {n!r}")
     out={}
+    # Le point de départ n'est pas un choix : la période la plus récente des comptes de la ligne, ou sa base conservée.
+    d=dernieres_ventes(F)
+    if d and "ventes_recentes" in GAB[n]["cases"]:
+        g={**g,"cases":{**(g.get("cases") or {}),"ventes_recentes":{"faits":[d],"combinaison":"","ecart":"identique","difference":"fixé par le code"}}}
     for c,(u,quoi,obl) in GAB[n]["cases"].items():
         x=(g.get("cases") or {}).get(c) or {}; fs=[f for f in x.get("faits") or []]
         if not fs:
@@ -64,10 +89,23 @@ def poser(g,F,P):
         if x["ecart"]!="identique" and not obl:      # un fait d'un autre périmètre éclaire un jugement, il ne le remplace pas
             out.setdefault("_indices",{})[c]=(fs,x); continue
         out[c]=(*v,ts[0].dim,fs,x)
+    if n=="abonnes_prix":
+        # Calé sur le publié : les ventes de la LIGNE ÷ ses clients, quel que soit le périmètre du prix affiché.
+        b=next((x for x in F.values() if x.base),None); c=out["base_de_clients"][1]
+        if b:
+            ec={"ecart":"identique","difference":"calé par le code : base de la ligne ÷ nombre de clients"}
+            out["prix"]=(b.bas/c,b.central/c,b.haut/c,{"$":1,"unite":-1,"an":-1},[b.id],ec)
+            out["base_de_clients"]=(*out["base_de_clients"][:5],{**out["base_de_clients"][5],"ecart":"identique"})
+            out.pop("remise",None); out.get("_indices",{}).pop("remise",None); out["_cale"]=True
     if n=="prolonger_les_ventes":
         f=F[out["ventes_recentes"][4][0]]; b=brut(f)
         if b and b[1]<80: raise Non(f"{n} : {b[1]:g} jours de ventes ne font pas une tendance")
     return n,out
+def par_les_comptes(n,o,F,annee):
+    """Le budget récent des clients est celui d'une année : les ventes en face aussi, calculées par le code sur les comptes."""
+    if n!="depense_des_clients" or not all(F[f].comptes or F[f].debut for f in o["ventes_recentes"][4]): return
+    c=ventes_de_l_annee(F,annee)
+    if c: o["ventes_recentes"]=(c[0],c[0],c[0],o["ventes_recentes"][3],c[1],{"ecart":"identique","difference":f"année {annee}, calculée sur les comptes"})
 def quoi_juger(n,x,o):
     if x.startswith("passage_"):
         c=x[8:]; return "ratio",f"facteur par lequel multiplier « {c} » pour le ramener au périmètre voulu ({GAB[n]['cases'][c][1]}) — différence relevée : {o[c][5].get('difference')}"
@@ -75,12 +113,14 @@ def quoi_juger(n,x,o):
     return u,q+(f" — indice d'un périmètre voisin : {', '.join(i[0])} ({i[1].get('ecart')} : {i[1].get('difference')})" if i else "")
 def a_juger(n,o):
     j=list(GAB[n]["jugements"])
+    if n=="abonnes_prix" and o.get("_cale"): return j
     if n=="clients_prix_duree":
         j=[x for x in j if x=="part_servie" or (x not in o and not(x=="duree" and "an" not in o["prix"][3]))]
     # Une restriction ne se compte qu'une fois : la part concernée EST le passage de la population ; un même budget large aux
     # deux dates ne sert que par son évolution.
     sans={"population"} if n=="clients_prix_duree" else set()
     if n=="depense_des_clients" and o["depense_visee"][5]["ecart"]==o["depense_recente"][5]["ecart"]: sans={"depense_visee","depense_recente"}
+    if o.get("_cale"): return j
     return j+[f"passage_{c}" for c,v in o.items() if c not in sans and not c.startswith("_") and c in GAB[n]["cases"] and v[5]["ecart"]!="identique"
               and c not in ("croissances_observees","clients_deja_servis")]
 def reperes(n,o,F,P,milieu):
@@ -135,9 +175,10 @@ async def juger(appel,question,n,o,F,P,milieu,N=5):
          +"\n\nJUGEMENTS À DONNER\n"+"\n".join(f"- {x} ({quoi_juger(n,x,o)[0]}) : {quoi_juger(n,x,o)[1]}" for x in noms)
          +"\n\nAUTRES FAITS DU CARNET\n"+P.carnet_texte(F))
     tous={x:[] for x in noms}; dits={x:[] for x in noms}
-    for _ in range(N+2):
+    lots=await asyncio.gather(*(appel(C_JUGE,msg,0.3) for _ in range(N)))
+    for rep in [*lots,None,None]:
         if all(len(v)>=N for v in tous.values()): break
-        r=(await appel(C_JUGE,msg,0.3)).get("jugements") or {}
+        r=((rep if rep is not None else await appel(C_JUGE,msg,0.3)) or {}).get("jugements") or {}
         for x in noms:
             try: b,c,h=(float(r[x][k]) for k in("bas","central","haut"))
             except Exception: continue

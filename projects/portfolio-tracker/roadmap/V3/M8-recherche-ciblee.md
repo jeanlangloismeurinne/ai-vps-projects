@@ -878,3 +878,21 @@ Objection fondée de l'utilisateur : une sandbox exécute exactement une formule
   non-régression : toute faute trouvée y entre.
 - **Carnet (arbitrage proposé)** : rangé par société, étiqueté par ligne, faits du monde partagés (#34). Ordre proposé : carnet ; bac ; LVMH et
   TotalEnergies ; Capgemini et Microsoft.
+
+### Le carnet de faits — CONSTRUIT et mesuré le 2026-12-23 (module `carnet` contrat 1.1.0 ; migrations 076 et 077 APPLIQUÉES ; utilisé par le prototype seul)
+
+Détail : `app/modules/carnet/ARCHITECTURE.md`. Arbitrage : conservé par société, lu par ligne. DeepSeek V4.1-Flash seul.
+- **Le carnet a ses propres tables** : la clé d'une carte validée dépend de toutes les lectures rangées d'une société ; y ranger les pages
+  du web aurait rouvert les cartes de NVDA, RVMD et SpaceX. Vérifié : aucune écriture dans les autres tables.
+- **La base d'une ligne** (077) : le point de départ, encadré par des ventes publiées, établi une fois (majorité de cinq réponses), conservé.
+  SpaceX services Starlink : 5 248 M$ (Connectivité) − 771 M$ (produits, « All products revenue is attributable to the Connectivity
+  segment ») = 4 477 M$ au T3 2026.
+- **Mesure** (centraux, $ par an) : RVMD 2,00 / 2,05 / 2,18 / 2,18 Md puis 2,18 en non-régression (Evercore 2,4 ; Truist ≈ 1,3) ; SpaceX 26,0 /
+  23,6 / 24,5 Md ; NVDA 365 puis 353 Md (Barclays 370 ; consensus × poids 377).
+- **Fautes trouvées et fermées par le code** : la croissance comptée deux fois dans un « facteur de passage » (NVDA puis SpaceX) → le point de
+  départ est fixé par le code ; un parc d'abonnés publié exclut le calcul par les seules arrivées ; le revenu par abonné est calé sur la base ;
+  une seule borne pour les prévisions de tiers (médiane) ; pas de base pour une ligne qui vient de naître.
+- **Temps** : ≈ 6 min par passage avant, 2,5 à 4 min avec les jugements en parallèle. **Dépense** du chantier carnet : ≈ 1,9 $.
+- **Reste ouvert** : deux faits faux entrés au carnet (total de la société noté comme celui d'un segment ; rayés à la main) → deux chiffres
+  différents pour la même grandeur et la même période doivent se signaler seuls ; dollars seulement ; RVMD n'a qu'un chemin de calcul ; le carnet n'a pas
+  d'écran ; partage des faits du monde entre sociétés.
