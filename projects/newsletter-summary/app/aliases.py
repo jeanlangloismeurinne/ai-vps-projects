@@ -107,13 +107,20 @@ def parse_recipients(value) -> list[str]:
 
 def destinations(alias: Alias, from_addr: str) -> list[str]:
     """À qui part le résumé : adresse fixe de l'alias par défaut, sinon la liste de l'alias, sinon
-    l'expéditeur. Liste vide = expéditeur illisible (le moteur échoue le mail en le nommant)."""
+    l'expéditeur — SEULEMENT s'il figure nommément dans la liste blanche. Un expéditeur tiers (newsletter
+    transférée par Gmail, alias ouvert) n'est jamais destinataire : repli sur RECIPIENT_EMAIL
+    (incident du 2026-12-23 : synthèses envoyées à Politico et à la Matinale européenne).
+    Liste vide = expéditeur illisible (le moteur échoue le mail en le nommant)."""
     if alias.recipient:
         return [alias.recipient]
     if alias.recipients:
         return list(alias.recipients)
     sender = normalize_sender(from_addr)
-    return [sender] if sender else []
+    if not sender:
+        return []
+    if sender in (alias.allowed_senders or []):
+        return [sender]
+    return [settings.RECIPIENT_EMAIL] if settings.RECIPIENT_EMAIL else []
 
 
 def recipient_local_parts(to_addr: str) -> list[str]:

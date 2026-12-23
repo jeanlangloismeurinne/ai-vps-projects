@@ -23,6 +23,7 @@ import httpx
 
 from _harness import add_email, fresh_db, get_email, make_alias  # noqa: F401  (chemin + doublures)
 from app import aliases as al
+from app.config import settings
 from app.database import AsyncSessionLocal
 from app.main import app
 from app.models import Email
@@ -129,6 +130,12 @@ async def main():
             continue
         raise AssertionError(f"liste de destinataires invalide acceptée : {bad[:30]!r}")
     assert al.destinations(summary, "Jean <JEAN@exemple.fr>") == ["jean@exemple.fr"], "sans liste : réponse à l'expéditeur"
+    # incident 2026-12-23 : un expéditeur tiers (newsletter transférée) n'est JAMAIS destinataire
+    assert al.destinations(summary, "playbook@politico.eu") == [settings.RECIPIENT_EMAIL], \
+        f"sans liste, expéditeur hors liste blanche : repli propriétaire, reçu {al.destinations(summary, 'playbook@politico.eu')}"
+    ouvert = await make_alias("ouvert", frequency="morning", open_senders=True)
+    assert al.destinations(ouvert, "lamatinaleeuropeenne@substack.com") == [settings.RECIPIENT_EMAIL], \
+        "alias ouvert sans liste : la synthèse ne part jamais chez l'expéditeur"
     async with AsyncSessionLocal() as db:
         upd = await al.update_alias(db, summary.id, recipients="x@liste.fr\ny@liste.fr")
         assert al.destinations(upd, "jean@exemple.fr") == ["x@liste.fr", "y@liste.fr"], "liste : remplace l'expéditeur"
