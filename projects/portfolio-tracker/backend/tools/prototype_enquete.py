@@ -394,6 +394,7 @@ async def enquete(conn: Any, emetteur: str, ligne: tuple[str, str], col: str, to
                   f"il paie » : une durée de traitement, d'abonnement, d'usage).\n\nQUESTION\n{question}")
     comptes = dict(faits)
     contestes: list[Any] = []
+    contredits: list[str] = []
     socle: list[Any] = [None]             # la base de la ligne, si les comptes n'en ont pas
 
     async def relire() -> None:
@@ -407,9 +408,16 @@ async def enquete(conn: Any, emetteur: str, ligne: tuple[str, str], col: str, to
             faits["F1"] = Terme("F1", f"BASE DE LA LIGNE, du {z.debut} au {z.fin} : ce que la ligne exacte a vendu — publié : {md(z.central * jz / 365.25)} $ "
                                       f"sur {jz} jours, ramené à l'année par le code", z.bas, z.central, z.haut, {"$": 1, "an": -1},
                                 f"établie une fois au carnet : {z.motif}", debut=z.debut, fin=z.fin, comptes=True, base=True)
+        ids = {}
         for x in lu.faits[:90]:
-            i = f"F{len(faits) + 1}"
+            i = ids[x.rang] = f"F{len(faits) + 1}"
             faits[i] = en_terme(i, x)
+        for z in lu.contradictions:         # le modèle voit le désaccord là où il lit le chiffre
+            for a, b in ((z.a, z.b), (z.b, z.a)):
+                if a in ids and b in ids:
+                    t = faits[ids[a]]
+                    faits[ids[a]] = replace(t, quoi=f"[CONTREDIT PAR {ids[b]}] {t.quoi}")
+        contredits[:] = [z.motif for z in lu.contradictions]
         contestes[:] = [x for x in lu.faits if x.fait.prevoit_ses_ventes]
 
     def deja() -> str:
@@ -580,6 +588,7 @@ async def enquete(conn: Any, emetteur: str, ligne: tuple[str, str], col: str, to
             break
 
     print("\n## 3. Carnet final\n" + carnet_texte(faits))
+    print(f"\n   {len(contredits)} contradiction(s) au carnet, à trancher par vous" + "".join(f"\n      - {x}" for x in contredits))
     print("\n## 4. Estimation")
     reps = []
     cs = k.case(tuple(r["repere"]["ligne"]), str(r["repere"]["consensus"]), col)

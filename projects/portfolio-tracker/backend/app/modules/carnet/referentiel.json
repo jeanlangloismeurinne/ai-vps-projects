@@ -1,5 +1,5 @@
 {
-  "version": "1.0.0",
+  "version": "1.1.0",
   "_role": "Le carnet de faits d'une société (arbitrage de l'utilisateur, 2026-12-23 : conservé par société, lu par ligne). *Ce que ferait un vrai fonds* : l'analyste ne jette pas ses notes ; chaque chiffre relevé y reste avec sa source, sa date et son périmètre, et sert à toutes les lignes qu'il éclaire.",
   "unites": {
     "$": {"dimension": {"$": 1}, "facteur": 1},
@@ -32,6 +32,14 @@
   "_age_max_mois": "Un fait dont la source a plus de deux ans reste au carnet mais n'entre plus dans la lecture d'une ligne : il est rendu à part, « périmé ». L'âge se calcule à la lecture.",
   "ecart_meme_valeur": 0.003,
   "_ecart_meme_valeur": "Deux faits de même unité, même genre et même période, à moins de ce rapport : le même chiffre, une confirmation de plus.",
+  "mots_sans_objet": ["le", "la", "les", "l", "un", "une", "des", "de", "du", "d", "au", "aux", "à", "en", "dans", "par", "pour", "sur", "et", "the", "of", "in", "for", "and",
+    "trimestre", "trimestriel", "trimestrielle", "semestre", "exercice", "fiscal", "fiscale", "année", "premier", "deuxième", "troisième", "quatrième", "clos", "quarter", "year", "fy", "q", "t",
+    "janvier", "février", "mars", "avril", "mai", "juin", "juillet", "août", "septembre", "octobre", "novembre", "décembre"],
+  "_mots_sans_objet": "Mots retirés avant de comparer ce que deux faits disent mesurer : mots de liaison, et mots de la période (les dates du fait la portent). Jamais un mot qui change la grandeur (hors, sans, net, brut, total, annuelle, séquentielle).",
+  "chiffres_significatifs": 3,
+  "_chiffres_significatifs": "Les mêmes chiffres à mille près, ou le même montant sur deux durées, se signalent quel que soit le libellé à partir de trois chiffres écrits ; en dessous, la coïncidence est possible.",
+  "ecart_de_duree": 0.1,
+  "_ecart_de_duree": "Le même montant rapporté à deux durées se signale si les rythmes annuels s'écartent de plus que ce rapport (91 et 92 jours : non).",
   "recherche_valable_jours": 30,
   "_recherche_valable_jours": "Une recherche déjà payée ne se relance pas avant ce délai."
 }

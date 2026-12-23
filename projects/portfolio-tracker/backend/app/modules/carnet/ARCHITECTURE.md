@@ -1,4 +1,4 @@
-# Module « Carnet de faits » (`carnet`, contrat 1.1.0, référentiel 1.0.0 ; 2026-12-23)
+# Module « Carnet de faits » (`carnet`, contrat 1.2.0, référentiel 1.1.0 ; 2026-12-23)
 
 *Ce que ferait un vrai fonds* : l'analyste ne jette pas ses notes. Un chiffre relevé pour une ligne reste au carnet et sert
 aux autres ; une note fausse se raye avec un motif ; une recherche payée ne se refait pas la semaine suivante.
@@ -12,6 +12,10 @@ Arbitrage de l'utilisateur (2026-12-23) : **conservé par société, lu par lign
 - **`noter_recherche`, `deja_cherche`** : ce qui a été payé, et ce que cela a rendu.
 - **`etablir_base`, `noter_base`, `base_de`** : ce que la ligne a vendu sur la dernière période publiée, encadré par des faits du carnet, établi
   une fois ; annulé si l'un de ses faits est rayé.
+- **Les contradictions** (rendues par `lire`, sans modèle ; un signalement, jamais un verdict : les deux faits restent lus, rayer le faux
+  l'éteint) : `chiffre`, même grandeur (mots du libellé et du périmètre, sans liaison ni période) et même période, deux valeurs au-delà
+  de l'arrondi publié ; `echelle`, mêmes chiffres à mille près ; `duree`, même montant rapporté à deux durées. Les deux dernières
+  ignorent le libellé dès trois chiffres écrits. Deux prévisionnistes différents ne se contredisent pas.
 - **Table** : `carnet_notes` (migrations 076 et 077), ajout seul.
 - **Pourquoi pas la base documentaire (M3)** : la clé d'une carte validée dépend de toutes les lectures rangées de la société ; y
   ranger des pages trouvées pour un calcul rouvrirait les cartes. Le carnet garde donc lui-même la phrase et son passage.
@@ -25,13 +29,16 @@ Arbitrage de l'utilisateur (2026-12-23) : **conservé par société, lu par lign
 | Lu par ligne, récents d'abord | [N3] |
 | Confirmé, périmé, rayé : jamais effacé | [N4] |
 | Une recherche payée ne se refait pas avant son délai | [N5] |
+| Deux faits incompatibles se signalent seuls ; ni arrondi, ni autre grandeur, ni autre prévisionniste | [N7] |
 | Base d'une ligne : une seule période, somme et retranchements par le code, la plus récente vaut | [N6] |
 | La base refuse ce que le contrat refuse ; ajout seul | `check_carnet_persist.py` [P0]-[P3], `negatif_carnet_persist.sh` |
 
 ## Limites
 
-- **Un fait faux peut entrer** si la lecture se trompe de périmètre (constaté : le total d'une société noté pour un segment) ; deux chiffres
-  contradictoires ne se signalent pas encore.
+- **Un fait faux peut entrer** si la lecture se trompe de périmètre ; il ne se signale que si un autre fait le contredit, et sous un libellé
+  équivalent pour `chiffre` : un synonyme (« revenu » / « chiffre d'affaires ») échappe.
+- **« Déjà cherché » compare les mots, pas le besoin** : une recherche reformulée est repayée (0 évitée sur 85, mesuré le 2026-12-23).
+- **Une ligne de tableau qui finit par un nombre décimal** (« 35.1 ») est prise pour une phrase finie et refusée faute d'échelle écrite.
 - **Dollars seulement** : une autre devise est refusée (pas encore gérée).
 - **Pas de remplacement automatique** : un chiffre plus récent passe devant, l'ancien reste lisible jusqu'à deux ans.
 - **Les faits du monde sont rangés chez la société qui les a cherchés** ; leur partage entre sociétés reste à faire.

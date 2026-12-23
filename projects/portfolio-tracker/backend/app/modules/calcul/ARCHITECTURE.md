@@ -1,0 +1,41 @@
+# Module « Calcul d'une estimation » (`calcul`, contrat 1.0.0, référentiel 1.0.0 ; 2026-12-23)
+
+*Ce que ferait un vrai fonds* : l'analyste ne réinvente pas son tableur à chaque ligne. Il a quelques calculs éprouvés ; il
+choisit les faits qui les remplissent, juge ce que personne ne publie, et confronte deux chemins quand il le peut.
+
+- **Les calculs types d'abord** (`gabarits.py`) : prolonger les ventes ; clients × prix × durée ; abonnés × prix ; budget des clients ×
+  part. Le modèle choisit les faits et donne des jugements (médiane de cinq) ; le code tient les formules, les distances, le point de
+  départ, les repères. **Portage mot pour mot du prototype réglé le 2026-12-23** : une consigne ne se change qu'avec sa mesure.
+- **La formule libre en secours** (`coeur.py`, `atelier.py`), quand aucun calcul type ne tient : le modèle écrit la formule, le code la
+  calcule avec ses unités et des briques (`prolonger`, `suivre`, `moyenne`, `net`), un évaluateur cherche la faute, fiche de méthode
+  en main ; sa preuve doit se retrouver mot pour mot. Une formule non acceptée ne sort pas.
+- **Bornes** : l'appelant les nomme (module `ordres`) ; un chemin contesté sort s'il en reste un qui ne l'est pas.
+- **Sortie** : `Estimation` (chemins retenus, trio, signaux, motifs, ce qui manque). Pur : le modèle est un appel reçu.
+
+## Mesure (carnet figé, aucune recherche web, un passage par société ; 0,015 $ les trois)
+
+| | Module | Prototype réglé, même jour |
+|---|---|---|
+| RVMD, pancréas 2ᵉ ligne, 2027 | 1,30 / 2,18 / 3,11 Md$ | 2,18 |
+| NVDA Hyperscale, FY2028 | 319 / 356 / 396 Md$ (2 chemins) | 353 |
+| SpaceX, services Starlink, 2027 | 21,1 / 23,8 / 26,9 Md$ (2 chemins) | 23,6 à 26,0 |
+
+**Essayé et ramené en secours** : la formule libre comme chemin principal, avec des consignes réécrites (RVMD 0,73 à 0,77 Md$ ou aucune
+formule ; NVDA et SpaceX à un seul chemin). RVMD y avait aussi donné 1,30 Md$, proche d'un courtier, par deux fautes qui se compensaient
+(aucune part de marché, une remise de 72 % prise à l'envers) : un chiffre stable et plausible ne prouve pas la formule.
+
+## Invariant → assert garant (`check_calcul.py`, `negatif_calcul.sh`)
+
+| Invariant | Assert |
+|---|---|
+| Unités composées, aucun nombre écrit, fourchette toujours | [K1] |
+| Distance, croissance, remise, volume du marché, budget des clients : tenus par le code | [K2] |
+| Une faute compte à la majorité, avec une preuve retrouvée ; le silence n'est pas un accord | [K3] |
+| Rien ne sort sans accord ; jugements à la médiane ; chemins indépendants | [K4] |
+| Calculs types d'abord ; point de départ imposé ; pas moins de clients que déjà servis | [K5] |
+
+## Limites
+
+- **Quatre calculs types** : un pétrolier, une banque, un avionneur passent par la formule libre, instable sur RVMD.
+- La formule libre n'a pas été mesurée sur un cas où aucun calcul type ne s'applique.
+- RVMD n'a qu'un chemin ; sa part servie (55 %) porte les trois quarts de l'incertitude.

@@ -6,7 +6,8 @@ fausse se raye avec un motif, elle ne s'efface pas. Une recherche déjà payée 
 
 - **Rangé par société, lu par ligne** (arbitrage du 2026-12-23) : `noter` range un fait étiqueté des lignes qu'il éclaire
   (aucune : toute la société) et de sa portée (la société, ou le monde : une population, le budget de ses clients) ;
-  `lire` rend ceux d'une ligne, les plus récents d'abord, avec leurs confirmations ; périmés et rayés à part.
+  `lire` rend ceux d'une ligne, les plus récents d'abord, avec leurs confirmations ; périmés et rayés à part ; et les
+  contradictions entre faits en vigueur, que personne n'a à chercher.
 - **Le code établit la valeur** (`etablir`) : le chiffre est écrit dans la phrase, la phrase est dans le passage du
   document, l'échelle et l'unité de durée s'y lisent, une part est entre 0 et 1 ; un montant sur une période devient un
   rythme annuel, la valeur publiée restant à côté. Un fait refusé l'est par son motif.
@@ -19,7 +20,7 @@ from __future__ import annotations
 from dataclasses import dataclass
 from typing import Any, Mapping, Protocol, Sequence
 
-VERSION_CONTRAT = "1.1.0"   # 1.1.0 (2026-12-23) : la base d'une ligne, établie une fois et conservée
+VERSION_CONTRAT = "1.2.0"   # 1.1.0 (2026-12-23) : la base d'une ligne ; 1.2.0 : les contradictions rendues par la lecture
 NOM_DU_MODULE = "carnet"
 
 FAIT, RECHERCHE, RATURE, BASE = "fait", "recherche", "rature", "base"
@@ -28,6 +29,8 @@ SOCIETE, MONDE = "societe", "monde"
 PORTEES = (SOCIETE, MONDE)
 REALISE, PREVU = "realise", "prevu"
 STATUTS = (REALISE, PREVU)
+CHIFFRE, ECHELLE, DUREE = "chiffre", "echelle", "duree"
+GENRES_DE_CONTRADICTION = (CHIFFRE, ECHELLE, DUREE)
 
 
 class FaitRefuse(ValueError):
@@ -82,6 +85,17 @@ class FaitLu:
 
 
 @dataclass(frozen=True)
+class Contradiction:
+    """Deux faits en vigueur qui ne peuvent pas être lus ensemble sans choisir : `chiffre`, la même grandeur sur la même
+    période a deux valeurs ; `echelle`, les mêmes chiffres à mille près ; `duree`, le même montant rapporté à deux durées.
+    Un signalement, pas un verdict : les deux faits restent lus ; rayer le faux la fait disparaître."""
+    genre: str
+    a: int
+    b: int
+    motif: str
+
+
+@dataclass(frozen=True)
 class CarnetLu:
     emetteur: str
     ligne: tuple[str, str] | None
@@ -89,6 +103,7 @@ class CarnetLu:
     perimes: tuple[FaitLu, ...]
     rayes: tuple[tuple[FaitLu, str], ...]
     version_referentiel: str = ""
+    contradictions: tuple[Contradiction, ...] = ()
 
 
 @dataclass(frozen=True)

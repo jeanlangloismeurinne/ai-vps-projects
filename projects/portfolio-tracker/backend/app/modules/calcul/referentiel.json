@@ -1,0 +1,35 @@
+{
+  "version": "1.0.0",
+  "_role": "Le calcul d'une estimation (#96, arbitrage du 2026-12-23) : le modèle écrit la formule, le code tient les briques et les unités, un évaluateur cherche la faute de construction avec sa preuve.",
+  "jours_min_d_un_rythme": 80,
+  "_jours_min_d_un_rythme": "Un flux observé sur moins de jours est un lancement ou un incident : il n'est pas le rythme d'une année.",
+  "jours_d_ecart_de_periode": 45,
+  "_jours_d_ecart_de_periode": "Deux périodes comparées (budget des clients, ventes de la ligne) se correspondent si leurs bornes s'écartent de moins (un exercice clos fin janvier vaut l'année civile).",
+  "jours_par_trimestre": 91.3125,
+  "tours_max": 4,
+  "avis": 3,
+  "_avis": "Nombre d'avis de l'évaluateur ; une faute compte à la majorité, chacune avec une preuve retrouvée par le code.",
+  "jugements": 5,
+  "_jugements": "Nombre de réponses par jugement ; la médiane est retenue.",
+  "unites_propres": {
+    "part_servie": {"dimension": {"marche": -1}, "facteur": 1, "definition": "part du marché, ou des clients possibles, que la société sert elle-même pendant la fenêtre"},
+    "remise": {"dimension": {}, "facteur": 1, "definition": "part du prix affiché qui n'est PAS encaissée (0.25 = 25 % de remise ; jamais la part encaissée)"}
+  },
+  "_unites_propres": "Constaté le 2026-12-23 (RVMD) : une « remise » de 72 % jugée comme part encaissée et l'oubli de la part de marché se compensaient. Un volume du marché porte l'unité « marché » ; seule la part servie, ou un autre volume du même marché, l'ôte. Une remise a un seul sens.",
+  "preuve_min": 6,
+  "ecart_a_trancher": 2.0,
+  "_ecart_a_trancher": "Deux chemins acceptés dont les centraux s'écartent de plus que ce facteur : signalé, à trancher par le gérant.",
+  "fiche_de_methode": [
+    "Arrivées, durée, prix : trois écritures justes, à ne pas confondre. (a) nouveaux clients par an × durée de paiement en années × prix par client et par an ; (b) parc déjà constitué × prix par client et par an, SANS durée ; (c) ventes à l'unité par an × prix unitaire, SANS durée. Dans (a) la durée est nécessaire. La faute est de mettre une durée dans (b) ou (c), de l'oublier dans (a), ou de prendre une autre durée que celle pendant laquelle le client paie.",
+    "Parc moyen : une année se facture sur le parc moyen de l'année, ni celui du début, ni celui de la fin.",
+    "Distance : un rythme observé se prolonge du MILIEU de sa période au MILIEU de la fenêtre. La brique prolonger le fait elle-même : quand elle est employée, la distance est juste.",
+    "Restriction : chaque filtre ne s'applique qu'une fois. Relire le libellé exact de la base : elle peut déjà le contenir.",
+    "Prix : le chiffre d'affaires est ce qui est encaissé ; un prix affiché demande sa remise.",
+    "Lancement : les premières semaines servent la demande en attente et remplissent les stocks ; ce rythme n'est pas celui d'une année.",
+    "Avenir : ce que la société vend, sert ou facture aujourd'hui n'est pas ce qu'elle fera pendant la fenêtre ; chaque volume ou prix d'aujourd'hui qui bouge porte son évolution.",
+    "Ratio : numérateur et dénominateur, base et cible portent sur le même périmètre et la même durée.",
+    "Croissance : publiée = organique + change + périmètre ; on n'ajoute pas une composante déjà comprise.",
+    "Carnet de commandes : une année ne facture que ses livraisons, pas le carnet entier.",
+    "Grandeur : la formule rend exactement ce que la question demande (chiffre d'affaires, marge, encaissement), pour cette ligne, sur la bonne période."
+  ]
+}

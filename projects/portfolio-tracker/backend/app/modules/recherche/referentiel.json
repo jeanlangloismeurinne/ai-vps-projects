@@ -568,5 +568,7 @@
       ]
     },
     "_mots_de_duree": "2026-12-23 : l'unité d'une durée se lit dans la phrase citée. Constaté sur RVMD : « Duration 2 years » rendu en « mois » → 2 mois, accepté."
-  }
+  },
+  "enquete": {"faits_max": 90, "jours_d_une_annee": 320},
+  "_enquete": "Nombre de faits du carnet montrés pour une ligne, les plus récents d'abord."
 }

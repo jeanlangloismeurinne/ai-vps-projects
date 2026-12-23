@@ -142,7 +142,8 @@ MODULES: tuple[Module, ...] = (
         # demande et le recueil de la recherche au dehors) ; M1 (la fiche : lieux de la société, pages de relations
         # investisseurs d'une autre société — le rang d'une source).
         # Lot 4b-4 (2026-12-23) : le contrôle des ordres de grandeur d'une estimation reconstruite.
-        lit=("classeur", "connaissance", "recueil", "emetteurs", "ordres"),
+        # Enquête (2026-12-23) : le carnet de faits de la société, et le calcul d'une estimation depuis ces faits.
+        lit=("classeur", "connaissance", "recueil", "emetteurs", "ordres", "carnet", "calcul"),
     ),
     Module(
         nom="carnet",
@@ -158,6 +159,13 @@ MODULES: tuple[Module, ...] = (
              "périmètre) : refus, signaux et rapport à chaque borne ; pur, sans grandeur propre.",
         prefixe_tables=None,
         lit=(),
+    ),
+    Module(
+        nom="calcul",
+        rend="Une estimation calculée depuis des faits : formule écrite par le modèle, briques et unités tenues par le code, "
+             "construction acceptée par un évaluateur à preuve citée, fourchette ; ou rien, avec les motifs ; pur.",
+        prefixe_tables=None,
+        lit=("ordres",),   # l'estimation posée contre les bornes que l'appelant nomme
     ),
 )
 

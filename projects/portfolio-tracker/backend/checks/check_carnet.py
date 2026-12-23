@@ -7,6 +7,8 @@
   [N4] confirmations : même chiffre, même période, autre document ; périmé et rayé sortent à part, jamais effacés
   [N6] la base d'une ligne : des faits d'une même période, somme et retranchements par le code ; un montant étranger « au plus »
        donne une fourchette ; la plus récente vaut ; un fait rayé l'annule
+  [N7] contradictions : même grandeur et même période à deux valeurs, mêmes chiffres à mille près, même montant sur deux durées ;
+       ni un arrondi, ni deux grandeurs, ni deux prévisionnistes ; rayer le faux la fait disparaître
   [N5] une recherche payée ne se refait pas avant son délai
 """
 from __future__ import annotations
@@ -187,7 +189,61 @@ chk(lambda: v1 == b1 and ba is None, "[N6] la base en vigueur est celle de la p�
 chk(lambda: v2 == b0, "[N6] un fait rayé annule la base qui s'appuyait sur lui")
 chk(lambda: ["périodes différentes" in mauvais[0], "vente réalisée" in mauvais[1], "une seule fois" in mauvais[2], "nulle ou négative" in mauvais[3],
              "motif" in mauvais[4]] == [True] * 5, "[N6] refusés : périodes mêlées, prévision, fait en double, base négative, sans motif")
-for quoi, chg in (("une durée sans mot", lambda r: r["mots_de_duree"].pop("mois")), ("une échelle sans mot", lambda r: r["mots_d_echelle"].pop("million")),
+
+
+# [N7] Les cas viennent du carnet réel (2026-12-23) : NVDA nᵒˢ 127 / 192, RVMD 23 / 77 / 421 et 39 / 68, SpaceX 235 / 273 et 300 / 304.
+async def contredits(*fs, raye=None, ligne=None):
+    d = C.DepotMemoire()
+    rangs = [await C.noter(d, f()) for f in fs]      # établis ici : un refus rougit son contrôle, il ne tue pas le script
+    assert None not in rangs
+    if raye is not None:
+        await C.rayer(d, E, rang=rangs[raye], motif="mauvais titre du tableau", auteur="g", le=LE)
+    return [(z.genre, z.a, z.b) for z in (await C.lire(d, E, le=LE, ligne=ligne)).contradictions]
+
+
+def ct(*fs, **kw):
+    return asyncio.run(contredits(*fs, **kw))
+
+
+def v_(phrase, ecrit, doc, **kw):
+    return lambda: et(p=preuve(phrase, doc), ecrit=ecrit, **kw)
+
+
+HY = v_("Hyperscale 60.1 48.7 35.1 23% 71%", "60.1", "h1", quoi="Chiffre d'affaires Hyperscale", perimetre="sous-marché Hyperscale dans Data Center, trimestre", echelle="milliard")
+AC = v_("Hyperscale\n$16.1B\n$47.5B\nQ3 FY26 Q3 FY27", "47.5", "h2", quoi="Chiffre d'affaires Hyperscale, sous-marché de Data Center", perimetre="sous-marché Hyperscale", echelle="milliard")
+chk(lambda: ct(HY, AC) == [("chiffre", 1, 2)], "[N7] la même grandeur, libellée autrement, à deux valeurs sur la même période")
+chk(lambda: ct(HY, AC, raye=1) == [], "[N7] rayer le faux fait disparaître la contradiction")
+CR = dict(perimetre="total", unite="croissance", nature="a_une_date", echelle="pourcent")
+chk(lambda: ct(v_("up 21% and 110%", "21", "c1", quoi="croissance séquentielle", **CR), v_("up 21% and 110%", "110", "c1", quoi="croissance annuelle", **CR)) == [],
+    "[N7] deux grandeurs différentes ne se contredisent pas")
+chk(lambda: ct(v_("a 16.9% decline", "-16.9", "s1", quoi="Baisse du revenu par abonné", **CR), v_("a 16.9% decline in it", "16.9", "s2", quoi="Baisse du revenu par abonné", **CR)) in ([("chiffre", 1, 2)],),
+    "[N7] le même chiffre au signe opposé")
+M1 = v_("Product revenue, net 197,559", "197,559", "r1", quoi="produit net", echelle="million")
+M2 = v_("Net product revenue was $197.6 million.", "197.6", "r2", quoi="ventes du médicament", lignes=[list(L2)])
+chk(lambda: ct(M1, M2) == [("echelle", 1, 2)], "[N7] les mêmes chiffres à mille près, quels que soient le libellé et la ligne")
+chk(lambda: ct(v_("Costs 3", "3", "e1", quoi="coûts", echelle="milliard"), v_("Fees 3", "3", "e2", quoi="frais", echelle="million")) == [],
+    "[N7] un seul chiffre écrit à mille près est une coïncidence possible")
+D1 = v_("Net product revenue was $197.6 million since approval.", "197.6", "r3", quoi="ventes depuis l'approbation", debut="2026-08-26")
+D2 = v_("Net product revenue was $197.6 million.", "197.6", "r2", quoi="ventes du trimestre")
+chk(lambda: ct(D1, D2) == [("duree", 1, 2)] and ct(D1, D2, ligne=L1) == [("duree", 1, 2)] and ct(D1, M2) == [], "[N7] le même montant rapporté à deux durées, sur une même ligne")
+chk(lambda: ct(D2, v_("It was $197.6 million, roughly.", "197.6", "r4", quoi="ventes du trimestre", debut="2026-07-02")) == [], "[N7] 91 et 92 jours ne sont pas deux durées")
+A1, A2 = v_("Cost of sales $0.3 million.", "0.3", "a1", quoi="coût des ventes"), v_("Cost of sales 327", "327", "a2", quoi="coût des ventes", echelle="millier")
+chk(lambda: ct(A1, A2) == [] and ct(A1, v_("Cost of sales 427", "427", "a3", quoi="coût des ventes", echelle="millier")) == [("chiffre", 1, 2)],
+    "[N7] un arrondi publié n'est pas une contradiction, au-delà si")
+AN = dict(quoi="ventes", statut="prevu", debut="2027-01-01", fin="2027-12-31")
+
+
+def prev(e, qui):
+    return lambda: C.etablir(rel(ecrit=e, **AN), emetteur=E, lignes_connues=(L1, L2), le=LE,
+                     preuve=C.Preuve("p" + e, "https://ex.test/p", "2026-11-04", "cabinet", qui, f"We expect ${e} million.", f"We expect ${e} million."))
+
+
+chk(lambda: ct(prev("900.0", "Banque A"), prev("700.0", "Banque B")) == [] and ct(prev("900.0", "Banque A"), prev("700.0", "Banque A")) == [("chiffre", 1, 2)],
+    "[N7] deux prévisionnistes ont le droit de ne pas être d'accord, un seul non")
+chk(lambda: ct(D2, v_("Net sales were $80.0 million.", "80.0", "q2", quoi="ventes du trimestre", debut="2026-07-01", fin="2026-07-31")) == [],
+    "[N7] deux périodes ne se contredisent pas")
+for quoi, chg in (("aucun mot sans objet", lambda r: r.__setitem__("mots_sans_objet", [])), ("un seul chiffre significatif", lambda r: r.__setitem__("chiffres_significatifs", 1)),
+                  ("une durée sans mot", lambda r: r["mots_de_duree"].pop("mois")), ("une échelle sans mot", lambda r: r["mots_d_echelle"].pop("million")),
                   ("un âge nul", lambda r: r.__setitem__("age_max_mois", 0))):
     x = copy.deepcopy(C.referentiel())
     chg(x)

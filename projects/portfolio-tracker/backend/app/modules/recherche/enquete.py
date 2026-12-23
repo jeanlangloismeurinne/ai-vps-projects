@@ -1,0 +1,179 @@
+"""L'enquête sur une ligne : ce qu'on sait d'elle (comptes, base, carnet) mis en forme pour le calcul (pur).
+
+*Ce que ferait un vrai fonds* : avant d'écrire une formule, l'analyste pose sur la table les ventes publiées de la ligne,
+leur croissance, puis ses notes. Les comptes viennent du classeur (M7), les notes du carnet ; le calcul est au module `calcul`.
+"""
+from __future__ import annotations
+
+import re
+import statistics
+from datetime import date, timedelta
+from typing import Any
+
+from app.modules.calcul import contrat as CA
+from app.modules.carnet import contrat as CN
+from app.modules.classeur import contrat as m7
+from app.modules.ordres import contrat as O
+
+from .coeur import referentiel
+from .dossier import _nom
+
+VENTES = "chiffre_affaires_de_la_ligne"
+FLUX = (("$", 1), ("an", -1))
+
+
+def question(k: m7.Classeur, ligne: tuple[str, str], fin: str, *, raison_sociale: str, le: str) -> CA.Question:
+    """Le chiffre d'affaires d'une ligne sur les douze mois clos `fin`."""
+    lg = k.ligne(ligne)
+    if lg is None:
+        raise ValueError(f"ligne absente du classeur : {ligne}")
+    f = date.fromisoformat(fin)
+    debut = (f - timedelta(days=364)).isoformat()
+    ou = f" (dans {_nom(k, lg.parent)})" if lg.parent else ""
+    milieu = f - timedelta(days=183)
+    texte = (f"Chiffre d'affaires de {raison_sociale} sur la ligne « {lg.nom} »{ou}, pour les douze mois clos le {fin}, en $ par an. Nous sommes le {le}. "
+             f"La fenêtre va du {debut} au {fin} ; son milieu est le {milieu}. L'année civile {milieu.year} convient pour cette fenêtre, l'année civile "
+             f"{milieu.year - 1} pour « l'année en cours ».")
+    pubs = sorted((x for x in k.colonnes_publiees() if x.genre == "trimestre"), key=lambda x: x.fin)
+    if pubs:
+        a, b = date.fromisoformat(pubs[-1].debut), date.fromisoformat(pubs[-1].fin)
+        texte += (f" Le dernier trimestre publié va du {a} au {b} : son milieu précède celui de la fenêtre de {(milieu - (a + (b - a) / 2)).days / 91.3:.1f} "
+                  "trimestres. Une évolution se juge sur cette distance.")
+    else:
+        texte += f" Son milieu est à {(milieu - date.fromisoformat(le)).days / 30.4:.0f} mois d'aujourd'hui."
+    return CA.Question(texte, FLUX, debut, fin)
+
+
+def _ventes(k: m7.Classeur, ligne: tuple[str, str]) -> tuple[list[tuple[m7.Colonne, float]], bool]:
+    """Les ventes publiées de la ligne, période par période ; vrai si elle vient de naître (la première période de vente ne dit
+    pas son rythme : sa durée réelle n'est pas aux comptes)."""
+    pub = {c.id: c for c in k.colonnes_publiees() if c.debut and c.fin}
+    xs = sorted(((pub[x.colonne], x.central) for x in k.cases if x.ligne == ligne and x.variable == VENTES and x.colonne in pub
+                 and x.central is not None), key=lambda z: (z[0].fin, z[0].debut))
+    out, naissance = [], False
+    for c, v in xs:
+        avant = [w for d, w in xs if d.fin < c.debut]
+        if v and avant and not any(avant):
+            naissance = True
+        elif v:
+            out.append((c, v))
+    return out, naissance
+
+
+def _jours(debut: str, fin: str) -> int:
+    return (date.fromisoformat(fin) - date.fromisoformat(debut)).days + 1
+
+
+def _annuel(v: float, debut: str, fin: str) -> float:
+    return v * 365.25 / _jours(debut, fin)
+
+
+def _md(x: float) -> str:
+    a = abs(x)
+    return f"{x / 1e9:,.2f} Md" if a >= 1e9 else f"{x / 1e6:,.2f} M" if a >= 1e6 else f"{x:,.4g}"
+
+
+def _publie(v: float, debut: str, fin: str) -> str:
+    return f"publié : {_md(v)} $ sur {_jours(debut, fin)} jours, ramené à l'année par le code"
+
+
+def _annee_en_cours(ventes: list[tuple[m7.Colonne, float]], annee: int) -> tuple[float, str] | None:
+    """Les ventes d'une année civile par les trimestres publiés, chacun pour ses jours ; la fin d'année au dernier rythme. Rend
+    le rythme annuel et le premier jour couvert (un exercice décalé commence rarement un 1er janvier)."""
+    a, b = date(annee, 1, 1), date(annee, 12, 31)
+    jours, somme, dernier, premier = 0, 0.0, None, b
+    for c, v in ventes:
+        if c.genre != "trimestre":
+            continue
+        d, f, r = date.fromisoformat(c.debut), date.fromisoformat(c.fin), _annuel(v, c.debut, c.fin)
+        n = (min(f, b) - max(d, a)).days + 1
+        if n > 0:
+            jours, somme, premier = jours + n, somme + n * r, min(premier, max(d, a))
+        dernier = (f, r)
+    if dernier is None or not jours:
+        return None
+    reste = (b - max(dernier[0], a - timedelta(days=1))).days
+    if reste > 0:
+        jours, somme = jours + reste, somme + reste * dernier[1]
+    return (somme / jours, premier.isoformat()) if jours >= int(referentiel()["enquete"]["jours_d_une_annee"]) else None
+
+
+def _brut(publie: str, dollars: bool) -> str:
+    """Ce qui a été publié, quand le code l'a ramené à l'année : le nombre et ses jours restent sous les yeux."""
+    m = re.match(r"([-\d.e+]+)(?: à ([-\d.e+]+))? \S+ sur ([\d.]+) jours", publie)
+    if not m:
+        return ""
+    v = (float(m[1]) + float(m[2] or m[1])) / 2
+    return f" ; publié : {_md(v)} {'$' if dollars else 'unités'} sur {float(m[3]):g} jours, ramené à l'année par le code"
+
+
+def grandeurs(k: m7.Classeur, carnet: CN.CarnetLu, base: CN.Base | None, ligne: tuple[str, str], *, le: str) -> tuple[CA.Grandeur, ...]:
+    """Ce qu'on sait de la ligne : ses ventes publiées (la plus récente est le point de départ), à défaut sa base ; leurs
+    croissances ; l'année en cours ; puis les faits du carnet, les contredits marqués, les prévisions de ses ventes à part."""
+    ventes, naissance = _ventes(k, ligne)
+    trimestres = [(c, v) for c, v in ventes if c.genre == "trimestre"]
+    out: list[CA.Grandeur] = []
+
+    def ajoute(quoi: str, b: float, c: float, h: float, dim: Any, **kw: Any) -> None:
+        out.append(CA.Grandeur(f"F{len(out) + 1}", quoi, b, c, h, tuple(dim), **kw))
+    comptes = "comptes de la société (classeur)"
+    depart = max(trimestres or ventes, key=lambda z: z[0].fin, default=None)
+    for c, v in ventes:
+        r = _annuel(v, c.debut, c.fin)
+        ajoute(f"ventes de la ligne du {c.debut} au {c.fin} — {_publie(v, c.debut, c.fin)}", r, r, r, FLUX, debut=c.debut, fin=c.fin, origine=comptes, source=CA.COMPTES,
+               depart=depart is not None and c.id == depart[0].id)
+    if depart is None and base is not None and not naissance:   # une ligne qui vient de naître n'a pas de rythme de départ
+        v = base.central * _jours(base.debut, base.fin) / 365.25
+        ajoute(f"BASE DE LA LIGNE, du {base.debut} au {base.fin} : ce que la ligne exacte a vendu — {_publie(v, base.debut, base.fin)}", base.bas, base.central,
+               base.haut, FLUX, debut=base.debut, fin=base.fin, origine=f"établie une fois au carnet : {base.motif}", depart=True, source=CA.BASE)
+    for (c0, v0), (c1, v1) in zip(trimestres, trimestres[1:]):
+        if 0 <= (date.fromisoformat(c1.debut) - date.fromisoformat(c0.fin)).days <= 7:
+            g = _annuel(v1, c1.debut, c1.fin) / _annuel(v0, c0.debut, c0.fin) - 1
+            ajoute(f"croissance des ventes de la ligne d'un trimestre sur l'autre, trimestre clos le {c1.fin}, calculée par le code", g, g, g, (),
+                   unite="croissance", debut=c1.debut, fin=c1.fin, origine=comptes, source=CA.COMPTES)
+    an = date.fromisoformat(le).year
+    x = _annee_en_cours(ventes, an)
+    if x is not None:
+        ajoute(f"ventes de la ligne exacte sur l'année {an} (du {x[1]} au {an}-12-31), fin d'année au rythme du dernier trimestre publié", x[0], x[0], x[0],
+               FLUX, debut=x[1], fin=f"{an}-12-31", origine="calculé par le code sur les comptes publiés",
+               source=CA.CALCULE)
+    contredits: dict[int, set[int]] = {}
+    for z in carnet.contradictions:
+        contredits.setdefault(z.a, set()).add(z.b)
+        contredits.setdefault(z.b, set()).add(z.a)
+    for y in carnet.faits[:int(referentiel()["enquete"]["faits_max"])]:
+        f = y.fait
+        p = f.preuve
+        dim = dict(f.dimension)
+        if f.portee == CN.MONDE and (dim.get("unite", 0) > 0 or dim.get("$", 0) > 0 and "unite" not in dim):
+            dim["marche"] = 1              # tout le marché : ce n'est pas ce que la société vend
+        ajoute((f"[CONTREDIT par un autre fait du carnet] " if y.rang in contredits else "")
+               + f"{f.quoi} — {f.perimetre} — {f.periode or (f.debut + ' au ' + f.fin if f.fin else 'sans période')}{' (PRÉVU)' if f.statut == CN.PREVU else ''}"
+               + _brut(f.publie, "$" in dim), f.bas, f.central, f.haut, sorted(dim.items()),
+               unite=f.genre_d_unite if f.genre_d_unite in ("part", "croissance", "ratio") else "", debut=f.debut, fin=f.fin,
+               genre=CA.PREVISION if f.prevoit_ses_ventes else CA.FAIT,
+               origine=f"{p.rang}{' ' + p.publieur if p.publieur else ''} {p.publie_le} « {p.phrase[:240]} »"
+                       + (f" ; confirmé par {len(y.confirmations)} autre(s) source(s)" if y.confirmations else ""))
+    return tuple(out)
+
+
+def bornes(k: m7.Classeur, carnet: CN.CarnetLu, ligne: tuple[str, str], colonne: str, fin: str) -> tuple[O.Borne, ...]:
+    """Ce qu'on sait déjà du résultat : le consensus de toute la société (plafond), et la médiane des prévisions de tiers
+    pour cette ligne exacte et cette année (repère)."""
+    out = []
+    r = referentiel()["repere"]
+    c = k.case(tuple(r["ligne"]), str(r["consensus"]), colonne)
+    if c is not None and c.haut:
+        out.append(O.Borne(f"consensus des analystes pour toute la société, {colonne}", c.haut, O.PLAFOND, ferme=True))
+        pubs = sorted((x for x in k.colonnes_publiees() if x.genre == "trimestre"), key=lambda x: x.fin)
+        lu = k.case(ligne, VENTES, pubs[-1].id) if pubs else None
+        tot = next((x.total for x in k.raccords if x.colonne == pubs[-1].id), None) if pubs else None
+        if lu is not None and lu.central and tot and c.central:
+            out.append(O.Borne(f"consensus × poids actuel de la ligne ({100 * lu.central / tot:.0f} %)", c.central * lu.central / tot, O.REPERE))
+    annee = str((date.fromisoformat(fin) - timedelta(days=183)).year)
+    tiers = [x.fait for x in carnet.faits if x.fait.prevoit_ses_ventes and x.fait.dimension == FLUX and x.fait.lignes == (tuple(ligne),)
+             and x.fait.fin[:4] == annee]
+    if tiers:
+        noms = ", ".join(sorted({f.preuve.publieur or f.preuve.adresse[:40] for f in tiers}))
+        out.append(O.Borne(f"médiane de {len(tiers)} prévision(s) de tiers pour cette ligne ({noms[:100]})", statistics.median(f.central for f in tiers), O.REPERE))
+    return tuple(out)

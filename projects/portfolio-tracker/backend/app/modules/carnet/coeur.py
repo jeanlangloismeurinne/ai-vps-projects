@@ -40,6 +40,8 @@ def valider(r: Mapping[str, Any]) -> None:
         raise ValueError("carnet : facteurs et échelles > 0")
     if not (int(r["age_max_mois"]) > 0 and int(r["recherche_valable_jours"]) > 0 and 0 < float(r["ecart_meme_valeur"]) < 0.1):
         raise ValueError("carnet : âge, délai de recherche > 0 ; écart de même valeur dans ]0, 0,1[")
+    if not r["mots_sans_objet"] or int(r["chiffres_significatifs"]) < 2 or not 0 < float(r["ecart_de_duree"]) < 1:
+        raise ValueError("carnet : mots_sans_objet non vide, chiffres_significatifs ≥ 2, ecart_de_duree dans ]0, 1[")
 
 
 # ── Établir un fait ─────────────────────────────────────────────────────────────────────────────────
@@ -223,7 +225,66 @@ async def lire(depot: C.Depot, emetteur: str, *, le: str, ligne: tuple[str, str]
         else:
             faits.append(x)
     return C.CarnetLu(emetteur=emetteur, ligne=ligne, faits=tuple(faits), perimes=tuple(perimes), rayes=tuple(rayes),
-                      version_referentiel=str(r["version"]))
+                      version_referentiel=str(r["version"]), contradictions=_contradictions(faits, r))
+
+
+# ── Les contradictions ──────────────────────────────────────────────────────────────────────────────
+def _grandeur(f: C.Fait, vides: set[str]) -> frozenset[str]:
+    """Ce que le fait dit mesurer (grandeur et périmètre), sans les mots vides ni ceux de la période, que ses dates portent."""
+    return frozenset(_mots(f"{f.quoi} {f.perimetre}") - vides)
+
+
+def _publies(f: C.Fait) -> list[float]:
+    return [float(x) for x in re.findall(r"-?\d+(?:\.\d+)?(?:e[+-]?\d+)?", f.publie.split(" sur ")[0])][:2 if f.bas != f.haut else 1]
+
+
+def _arrondi(f: C.Fait, v: float) -> tuple[float, int]:
+    """La demi-unité du dernier chiffre écrit dans la phrase pour la valeur publiée `v`, et le nombre de chiffres écrits."""
+    for m in _NOMBRE.findall(f.preuve.phrase):
+        n = m.replace(",", "")
+        if n.count(".") > 1 or not float(n) or not v:
+            continue
+        for e in (1.0, 1e3, 1e6, 1e9, 1e12, 0.01):
+            if abs(float(n) * e / abs(v) - 1) < 1e-5:
+                return 0.5 * 10 ** -len(n.partition(".")[2]) * e, len(n.replace(".", "").lstrip("0"))
+    return 0.0, 0
+
+
+def _contradictions(faits: Sequence[C.FaitLu], r: Mapping[str, Any]) -> tuple[C.Contradiction, ...]:
+    ecart, vides = float(r["ecart_meme_valeur"]), set(r["mots_sans_objet"])
+    vus = []
+    for x in faits:
+        p = _publies(x.fait)
+        v = sum(p) / len(p)
+        d, n = _arrondi(x.fait, p[0])
+        vus.append((x, _grandeur(x.fait, vides), v, d, n))
+    rendu = []
+
+    def egaux(v: float, d: float, w: float, e: float) -> bool:
+        return abs(v - w) <= max(ecart * max(abs(v), abs(w)), (d + e) * (1 + 1e-9))
+    for i, (x, gx, v, d, n) in enumerate(vus):
+        for y, gy, w, e, m in vus[i + 1:]:
+            f, g = x.fait, y.fait
+            if (f.dimension, f.genre_d_unite, f.statut, f.portee) != (g.dimension, g.genre_d_unite, g.statut, g.portee) \
+                    or f.prevoit_ses_ventes != g.prevoit_ses_ventes or f.fin != g.fin:
+                continue
+            if f.statut == C.PREVU and f.preuve.publieur != g.preuve.publieur:
+                continue                  # deux prévisionnistes ont le droit de ne pas être d'accord
+            lignes = not f.lignes and not g.lignes or bool(set(f.lignes) & set(g.lignes))
+            net, genre = min(n, m) >= int(r["chiffres_significatifs"]), ""    # assez de chiffres écrits pour que l'égalité ne soit pas un hasard
+            if f.debut == g.debut and v * w and net:
+                k = round(math.log10(abs(v / w)) / 3) if v * w > 0 else 0
+                if k and egaux(v / 1000.0 ** k, d / 1000.0 ** k, w, e):
+                    genre, motif = C.ECHELLE, "les mêmes chiffres à une échelle près"
+            if not genre and lignes and f.fin:
+                if f.debut == g.debut and gx == gy and not egaux(v, d, w, e):
+                    genre, motif = C.CHIFFRE, "la même grandeur sur la même période a deux valeurs"
+                elif net and " sur " in f.publie and " sur " in g.publie and egaux(v, d, w, e) \
+                        and abs(f.central / g.central - 1) > float(r["ecart_de_duree"]):
+                    genre, motif = C.DUREE, "le même montant est rapporté à deux durées"
+            if genre:
+                rendu.append(C.Contradiction(genre, x.rang, y.rang, f"{motif} : {f.publie} (n° {x.rang}) et {g.publie} (n° {y.rang})"))
+    return tuple(rendu)
 
 
 # ── Les recherches payées ───────────────────────────────────────────────────────────────────────────

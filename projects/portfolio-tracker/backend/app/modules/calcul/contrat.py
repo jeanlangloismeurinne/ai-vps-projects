@@ -1,0 +1,124 @@
+"""Contrat du module « Calcul d'une estimation » : UNE FORMULE JUSTE, DEPUIS DES FAITS DU CARNET, OU RIEN.
+
+*Ce que ferait un vrai fonds* : l'analyste écrit la mécanique de son estimation avec les faits qu'il a ; le tableur
+calcule ; le directeur de la recherche cherche la faute de construction et la montre du doigt dans le libellé ; tant
+qu'elle n'est pas corrigée, le chiffre ne sort pas du bureau. Une fourchette accompagne toujours le chiffre.
+
+- **Les calculs types d'abord** (`gabarits.py`) : quatre formules générales, réglées et mesurées ; le modèle choisit les faits et
+  juge, il n'écrit pas la formule. La formule libre ci-dessous n'est qu'un SECOURS, pour une ligne où aucun ne s'applique.
+- **Le modèle écrit la formule**, avec des faits (F…) et des jugements déclarés (J…) ; il n'écrit aucun nombre.
+- **Le code calcule** : unités composées jusqu'à la grandeur demandée, fourchette, poids de chaque terme. Les fautes
+  mécaniques n'ont pas de mots pour s'écrire : la distance d'une prolongation, la moyenne d'un parc, la remise sont des
+  BRIQUES ; une croissance n'existe que dans `prolonger` ; un rythme de lancement n'entre pas.
+- **L'évaluateur** cherche la faute de construction, fiche de méthode en main ; il doit citer les mots qui la prouvent,
+  et le code vérifie que ces mots existent. Une formule non acceptée ne sort pas : `Estimation.retenus` est vide.
+
+Ni base, ni réseau : le modèle est un appel reçu (`Appel`). Rien n'est propre à une société ni à un secteur.
+"""
+from __future__ import annotations
+
+from dataclasses import dataclass, field
+from typing import Any, Awaitable, Callable, Mapping, Sequence
+
+VERSION_CONTRAT = "1.0.0"
+NOM_DU_MODULE = "calcul"
+
+FAIT, PREVISION, JUGEMENT = "fait", "prevision", "jugement"
+GENRES = (FAIT, PREVISION, JUGEMENT)
+COMPTES, BASE, CALCULE = "comptes", "base", "calcule"   # d'où vient un fait établi hors du carnet
+
+# (consigne, message, température) → l'objet JSON rendu ; l'appelant tient le modèle, la dépense et le plafond.
+Appel = Callable[[str, str, float], Awaitable[Any]]
+
+
+class FormuleRefusee(ValueError):
+    """La formule ne se calcule pas ou écrit une faute mécanique ; le message dit quoi corriger."""
+
+
+@dataclass(frozen=True)
+class Grandeur:
+    """Un terme possible. `dimension` : ((base, exposant), …) trié ; `debut`, `fin` : la période observée (vides : aucune) ;
+    `genre` prevision : la réponse d'un tiers, jamais un ingrédient ; `depart` : LE point de départ des ventes de la ligne."""
+    id: str
+    quoi: str
+    bas: float
+    central: float
+    haut: float
+    dimension: tuple[tuple[str, int], ...]
+    unite: str = ""
+    debut: str = ""
+    fin: str = ""
+    origine: str = ""
+    genre: str = FAIT
+    depart: bool = False
+    source: str = ""
+
+
+@dataclass(frozen=True)
+class Question:
+    """Ce qu'on cherche : la grandeur, sa dimension, et la fenêtre sur laquelle elle porte."""
+    texte: str
+    dimension: tuple[tuple[str, int], ...]
+    debut: str
+    fin: str
+
+
+@dataclass(frozen=True)
+class Calcul:
+    """Une formule calculée. `poids` : la part de chaque terme dans l'incertitude ; `lectures` : ce que les briques ont fait."""
+    nom: str
+    formule: str
+    raisonnement: str
+    bas: float
+    central: float
+    haut: float
+    termes: tuple[Grandeur, ...]
+    poids: tuple[tuple[str, float], ...]
+    lectures: tuple[str, ...]
+
+
+@dataclass(frozen=True)
+class Avis:
+    """L'évaluation d'un calcul : `fautes` retenues (majorité), chacune avec sa preuve citée ; `ecartees` : sans preuve."""
+    accepte: bool
+    fautes: tuple[str, ...]
+    ecartees: tuple[str, ...]
+
+
+@dataclass(frozen=True)
+class Estimation:
+    """`retenus` vide : aucune formule acceptée, `motifs` dit pourquoi ; `trio` alors None. `a_chercher` : (besoin, unité)
+    des faits publiés qui changeraient le plus le résultat."""
+    retenus: tuple[Calcul, ...]
+    trio: tuple[float, float, float] | None
+    signaux: tuple[str, ...]
+    motifs: tuple[str, ...]
+    a_chercher: tuple[tuple[str, str], ...]
+    tours: int
+    version_referentiel: str = ""
+    version_contrat: str = VERSION_CONTRAT
+
+
+def referentiel() -> dict[str, Any]:
+    from . import coeur
+    return coeur.referentiel()
+
+
+def calculer(nom: str, formule: str, grandeurs: Mapping[str, Grandeur], question: Question, *, raisonnement: str = "") -> Calcul:
+    """La formule calculée, ou `FormuleRefusee`. Fourchette : chaque terme bougé seul, écarts composés en racine des carrés."""
+    from . import coeur
+    return coeur.calculer(nom, formule, grandeurs, question, raisonnement=raisonnement)
+
+
+async def evaluer(appel: Appel, question: Question, calcul: Calcul) -> Avis:
+    """Le directeur de la recherche : la construction est-elle juste ? Une faute sans preuve retrouvée ne compte pas."""
+    from . import atelier
+    return await atelier.evaluer(appel, question, calcul)
+
+
+async def estimer(appel: Appel, question: Question, faits: Sequence[Grandeur], unites: Mapping[str, Mapping[str, Any]],
+                  *, bornes: Sequence[Any] = ()) -> Estimation:
+    """Les calculs types ; si aucun ne tient, la formule libre : écrire, vérifier par le code, évaluer, corriger ; puis juger à la médiane et poser contre les `bornes` (module
+    `ordres`). `unites` : celles du carnet (unité → dimension, facteur)."""
+    from . import atelier
+    return await atelier.estimer(appel, question, faits, unites, bornes=bornes)

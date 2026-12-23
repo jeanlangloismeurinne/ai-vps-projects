@@ -1,0 +1,43 @@
+#!/usr/bin/env bash
+# TEST NÉGATIF de `check_calcul.py` — au moins une mutation par garde.   bash checks/negatif_calcul.sh
+set -u
+cd "$(dirname "$0")/.." || exit 1
+CHECK="checks/check_calcul.py"
+mutations=(
+"app/modules/calcul/coeur.py¦            if n.value != 1 or isinstance(n.value, bool):¦            if False:¦[K1] nombre écrit"
+"app/modules/calcul/coeur.py¦    if d != dict(question.dimension):¦    if False:¦[K1] une durée oubliée"
+"app/modules/calcul/coeur.py¦    if not any(t[k].genre == C.FAIT for k in util):¦    if False:¦[K1] une formule sans fait"
+"app/modules/calcul/coeur.py¦        if lo <= 0:¦        if False:¦[K1] une borne qui annule"
+"app/modules/calcul/coeur.py¦v * math.exp(-math.sqrt(moins)), v,¦v, v,¦[K1] la fourchette compose"
+"app/modules/calcul/coeur.py¦    return (_milieu(q.debut, q.fin) - _milieu(g.debut, g.fin))¦    return (date.fromisoformat(q.fin).toordinal() - date.fromisoformat(g.debut).toordinal())¦[K2] la distance va du milieu"
+"app/modules/calcul/coeur.py¦            if g.unite == \"croissance\":¦            if False:¦[K2] une croissance n'existe que"
+"app/modules/calcul/coeur.py¦            if g.genre != C.JUGEMENT or g.unite != \"croissance\":¦            if False:¦[K2] une croissance passée"
+"app/modules/calcul/coeur.py¦            if dep is not None and \"\$\" in dict(f.dimension) and f.id != dep.id:¦            if False:¦[K2] on part de la dernière"
+"app/modules/calcul/coeur.py¦            if nq <= 0:¦            if False:¦[K2] on ne prolonge pas depuis"
+"app/modules/calcul/coeur.py¦        if debut_d_activite(g):¦        if False:¦[K2] un lancement n'est pas"
+"app/modules/calcul/coeur.py¦        if g.genre == C.PREVISION:¦        if False:¦[K2] la prévision d'un tiers"
+"app/modules/calcul/coeur.py¦            if g.unite == \"remise\":¦            if False:¦[K2] une remise a un seul sens"
+"app/modules/calcul/coeur.py¦    if not any(t[k].genre == C.JUGEMENT for k in util):¦    if False:¦[K2] une fenêtre à venir"
+"app/modules/calcul/coeur.py¦    if d.get(\"marche\") and¦    if False and¦[K2] un volume du marché"
+"app/modules/calcul/coeur.py¦            if not memes(ventes):¦            if False:¦[K2] suivre refuse un trimestre"
+"app/modules/calcul/coeur.py¦                if db.get(\"marche\"):¦                if False:¦[K2] suivre refuse un trimestre"
+"app/modules/calcul/coeur.py¦            return val[vise.id] * part * val[j.id],¦            return val[vise.id] * part,¦[K2] suivre le budget"
+"app/modules/calcul/atelier.py¦        if f and len(p) >= int(r[\"preuve_min\"]) and p in cite:¦        if f:¦[K3] une faute dont la preuve"
+"app/modules/calcul/atelier.py¦    if rendus < majorite:¦    if False:¦[K3] le silence"
+"app/modules/calcul/atelier.py¦    return C.Avis(len(fautes) < majorite,¦    return C.Avis(not fautes,¦[K3] une voix seule"
+"app/modules/calcul/atelier.py¦    return C.Avis(len(fautes) < majorite,¦    return C.Avis(True,¦[K3] une faute prouvée"
+"app/modules/calcul/atelier.py¦        if len(vs) > n // 2:¦        if False:¦[K4] un jugement est la médiane"
+"app/modules/calcul/atelier.py¦            if absents:¦            if False:¦[K4] un jugement sans usage"
+"app/modules/calcul/atelier.py¦            if communs:¦            if False:¦[K4] un second chemin bâti"
+"app/modules/calcul/atelier.py¦            if ecart:                      # renvoyé¦            if False:                      # renvoyé¦[K4] ce qui est déjà servi"
+"app/modules/calcul/atelier.py¦        if len(acceptes) >= len(retenus):¦        if True:¦[K4] une correction manquée"
+"app/modules/calcul/atelier.py¦    if not sains:¦    if True:¦[K5] un calcul type qui tient suffit"
+"app/modules/calcul/atelier.py¦        v = O.controler(c.nom, c.bas, c.central, c.haut, bornes)¦        v = O.controler(c.nom, c.bas, c.central, c.haut, ())¦[K5] un calcul type au-dessus"
+"app/modules/calcul/gabarits.py¦    if d and \"ventes_recentes\" in GAB[n][\"cases\"]:¦    if False:¦[K5] le point de départ est imposé"
+"app/modules/calcul/gabarits.py¦        if mauvais:¦        if False:¦[K5] moins de clients"
+"app/modules/calcul/gabarits.py¦x[\"prix\"]*(1-x.get(\"remise\",0))*(x[\"duree\"]¦x[\"prix\"]*(x[\"duree\"]¦[K5] clients × part servie"
+"app/modules/calcul/gabarits.py¦            if not unites_ok(F[f].dim,u):¦            if False:¦[K5] une case refuse"
+"app/modules/calcul/referentiel.json¦\"avis\": 3,¦\"avis\": 1,¦[K3] une voix seule"
+)
+source "$(dirname "$0")/_negatif.sh"
+run_mutations

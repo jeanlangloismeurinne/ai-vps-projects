@@ -1,0 +1,22 @@
+#!/usr/bin/env bash
+# TEST NÉGATIF de `check_enquete.py` — au moins une mutation par garde.   bash checks/negatif_enquete.sh
+set -u
+cd "$(dirname "$0")/.." || exit 1
+CHECK="checks/check_enquete.py"
+mutations=(
+"app/modules/recherche/enquete.py¦for (c0, v0), (c1, v1) in zip(trimestres, trimestres[1:]):¦for (c0, v0), (c1, v1) in ():¦[Q1] les croissances"
+"app/modules/recherche/enquete.py¦depart=depart is not None and c.id == depart[0].id)¦depart=False)¦[Q1] on part du dernier"
+"app/modules/recherche/enquete.py¦ and not naissance:¦:¦[Q1] une ligne qui vient de naître"
+"app/modules/recherche/enquete.py¦            naissance = True¦            naissance = True; out.append((c, v))¦[Q1] une ligne qui vient de naître"
+"app/modules/recherche/enquete.py¦               FLUX, debut=x[1],¦               FLUX, debut=f\"{an}-01-01\",¦[Q1] l'année en cours"
+"app/modules/recherche/enquete.py¦    if depart is None and base¦    if False and base¦[Q1] sans ventes publiées"
+"app/modules/recherche/enquete.py¦            dim[\"marche\"] = 1 ¦            pass ¦[Q2] un volume du marché"
+"app/modules/recherche/enquete.py¦               + _brut(f.publie, \"\$\" in dim), f.bas¦               , f.bas¦[Q2] le publié et ses jours"
+"app/modules/recherche/enquete.py¦genre=CA.PREVISION if f.prevoit_ses_ventes else CA.FAIT¦genre=CA.FAIT¦[Q2] la prévision d'un tiers"
+"app/modules/recherche/enquete.py¦        contredits.setdefault(z.b, set()).add(z.a)¦        pass¦[Q2] deux faits contradictoires"
+"app/modules/recherche/enquete.py¦c.haut, O.PLAFOND, ferme=True)¦c.haut, O.PLAFOND)¦[Q3] consensus en plafond"
+"app/modules/recherche/enquete.py¦             and x.fait.fin[:4] == annee]¦             ]¦[Q3] la prévision d'une autre année"
+"app/modules/recherche/enquete.py¦c.central * lu.central / tot, O.REPERE)¦c.central, O.REPERE)¦[Q3] consensus en plafond"
+)
+source "$(dirname "$0")/_negatif.sh"
+run_mutations

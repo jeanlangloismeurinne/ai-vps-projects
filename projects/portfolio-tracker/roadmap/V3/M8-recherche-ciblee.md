@@ -896,3 +896,34 @@ Détail : `app/modules/carnet/ARCHITECTURE.md`. Arbitrage : conservé par socié
 - **Reste ouvert** : deux faits faux entrés au carnet (total de la société noté comme celui d'un segment ; rayés à la main) → deux chiffres
   différents pour la même grandeur et la même période doivent se signaler seuls ; dollars seulement ; RVMD n'a qu'un chemin de calcul ; le carnet n'a pas
   d'écran ; partage des faits du monde entre sociétés.
+
+### Ordre des travaux et coût (utilisateur, 2026-12-23)
+
+**Arbitrage** : l'essai sur des sociétés neuves (Schneider et TotalEnergies) ne se fait qu'une fois le système construit jusqu'au bout sur
+les cas existants (NVDA, RVMD, SpaceX). Remplace l'ordre « LVMH et TotalEnergies ; Capgemini et Microsoft » écrit plus haut.
+**Pourquoi les passages ont coûté cher** (10 sorties conservées du prototype et du carnet, 27 passages, 2,34 $) : recherche web 61 % (1,44 $),
+modèle 21 % (0,50 $), évaluation des sources 17 % (0,40 $) ; ≈ 0,09 $ le passage. Ce n'est pas le prix du passage, c'est leur nombre et leur
+répétition : 129 manques cherchés, dont 48 pour la seule ligne RVMD PDAC 2ᵉ ligne, qui reposent une demi-douzaine de questions sous d'autres mots. Le
+garde-fou « déjà cherché » compare les mots : il n'a servi aucune fois. Une partie demande des chiffres qui n'existent pas encore (ventes de 2027).
+**Leviers proposés (à valider)** : reconnaître le BESOIN (case du gabarit × ligne) et non les mots ; ne pas chercher un réalisé futur ; mettre au
+point sur un carnet figé, sans web, et garder un seul passage réel par société pour l'acceptation.
+
+### Les contradictions du carnet — CONSTRUIT le 2026-12-23 (contrat 1.2.0, référentiel 1.1.0 ; gratuit, sans modèle ni migration)
+
+`lire` rend les contradictions (`app/modules/carnet/ARCHITECTURE.md`) ; le prototype les imprime et marque « CONTREDIT PAR » sur le chiffre que
+lit le modèle. `check_carnet.py` 48/0 [N7], négatif 54/54. Carnet réel (lecture seule) : **5 signalements, 5 vrais, aucun faux** ; les deux faits
+SpaceX rayés à la main (nᵒˢ 300, 301) auraient été signalés seuls. **RAYÉS le 2026-12-23 avec l'accord de l'utilisateur** :
+- NVDA nᵒˢ 192, 193 : 47,5 et 16,1 Md$ sont ACIE, pas Hyperscale (titre mal rattaché dans le PDF ; + 195 % publié pour ACIE).
+- RVMD n° 421 : 197,6 milliards au lieu de millions ; nᵒˢ 48, 77, 410, 411 : ventes de 36 jours notées sur 92 (le n° 23 est juste) ; la base
+  n° 413 s'appuie sur cette erreur (784 M$ par an au lieu de ≈ 2 Md$ ; le prototype ne la lit pas pour une ligne qui vient de naître).
+- SpaceX n° 273 : baisse du revenu par abonné notée en hausse (le n° 235 est juste).
+
+### Le calcul d'une estimation — CONSTRUIT le 2026-12-23 (module `calcul` 1.0.0, `recherche/enquete.py`) ; rien de branché
+
+Détail et mesure : `app/modules/calcul/ARCHITECTURE.md`. Les calculs types réglés du prototype sont le chemin principal, portés mot pour mot ; la
+formule libre avec fiche de méthode, briques et évaluateur est le secours (**révise** « Obtenir une formule JUSTE », qui en faisait la règle).
+Outil : `tools/mesurer_calcul.sh` (carnet figé, lecture seule, sans web ; ≈ 0,005 $ par société, contre ≈ 0,09 $ un passage du prototype).
+Consigne de l'utilisateur : **un seul passage par société** tant qu'on met au point ; réutiliser les enseignements acquis, ne pas repartir de zéro.
+**Reste pour finir M8** : (1) l'enquête dans le module (lecture du dossier, recherche des manques, carnet), avec « déjà cherché » reconnu au BESOIN ;
+(2) ranger l'estimation et la porter au classeur par le geste de M7 ; (3) les autres hypothèses de la commande (coûts, valorisation : lots 2 et 2 bis)
+dans le même passage ; (4) la page de synthèse et vos gestes ; (5) un passage réel NVDA et RVMD, acceptation I1-I14.

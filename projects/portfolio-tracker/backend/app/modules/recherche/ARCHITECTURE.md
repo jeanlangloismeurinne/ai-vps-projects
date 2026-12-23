@@ -298,3 +298,9 @@ Contrôle : `checks/check_recherche.py` (hors ligne). Preuve qu'il rougit : `che
   citée par la presse (« Microsoft prévoit… ») passe pour un cabinet (écart − 35 % / + 15 %, prudent). Le même périmètre
   (marché de la ligne et non un voisin) est jugé par la lecture, pas par le code. Le moteur ne rend pas deux fois les
   mêmes pages (mesuré : NVDA, deux passages, deux jeux de sources différents).
+
+## L'enquête sur une ligne (`enquete.py`, 2026-12-23 ; pur)
+
+`question`, `grandeurs`, `bornes` : les comptes du classeur, la base et le carnet mis en forme pour le module `calcul` (même contexte que le
+prototype réglé). Point de départ = dernier trimestre publié, à défaut la base, jamais pour une ligne qui vient de naître ; volume du marché,
+prévision de tiers et faits contredits marqués. Contrôle : `check_enquete.py` [Q1]-[Q3], `negatif_enquete.sh`.
