@@ -1,0 +1,6 @@
+{
+  "version": "1.0.0",
+  "_role": "Le contrôle des ordres de grandeur (arbitrage de l'utilisateur, 2026-12-23, M8 Q10 : « un module de contrôle des ordres de grandeur »). *Ce que ferait un vrai fonds* : avant de croire une estimation, l'analyste la pose contre ce qu'il sait déjà — un marché ne peut pas être plus petit que les ventes d'un de ses acteurs (plancher), des ventes au pic pas plus grandes que leur marché (plafond), et une estimation qui s'écarte de plus de trois fois d'un chiffre publié au même périmètre se regarde (repère). Le module ne sait rien des grandeurs : l'appelant nomme ses bornes ; il dit seulement si elles tiennent.",
+  "facteur_d_ecart_au_repere": 3.0,
+  "_facteur_d_ecart_au_repere": "Une estimation dont le central s'écarte d'un repère de même périmètre de plus de ce facteur (dans un sens ou dans l'autre) est signalée — jamais refusée : deux chiffres justes d'un même marché diffèrent souvent par leur périmètre exact. Trois : l'écart d'une erreur d'échelle (× 1 000) ou d'unité (mois pour an, × 12) le dépasse ; l'écart ordinaire entre deux cabinets (± 50 %) reste dessous."
+}

@@ -1,0 +1,232 @@
+# NVDA — classeur rang 2480 ; périmètre 28 hypothèses + 2 en passe légère (couverture 92.9 %) ; lu ici : 30
+
+## Chemise : 40 documents, 1,580,853 caractères (≈ 395,213 jetons)
+  D1 presentation_aux_investisseurs  — 16 lignes, 893 car. — https://investor.nvidia.com/events-and-presentations/presentations/default.aspx
+  D2 annonces_importantes 2026-12-09 — 51 lignes, 5,550 car. — https://www.sec.gov/Archives/edgar/data/1045810/000104581026000100/0001045810-26-000100.txt
+  D3 comptes_intermediaires 2026-12-09 — 1202 lignes, 241,410 car. — https://www.sec.gov/Archives/edgar/data/1045810/000104581026000101/nvda-20261025.htm
+  D4 derniers_comptes_annuels 2026-02-25 — 1852 lignes, 351,084 car. — https://www.sec.gov/Archives/edgar/data/1045810/000104581026000021/nvda-20260125.htm
+  D5 liste_des_programmes_ou_produits  — 288 lignes, 18,775 car. — https://www.nvidia.com/en-us/networking/
+  D6 document_de_convocation 2026-05-12 — 1416 lignes, 263,237 car. — https://www.sec.gov/Archives/edgar/data/1045810/000104581026000036/nvda-20260512.htm
+  D7 presentation_aux_investisseurs  — 185 lignes, 10,920 car. — https://s201.q4cdn.com/141608511/files/doc_financials/2027/Q327/NVDA-F3Q27-Quarterly-Presentation.pdf
+  D8 presentation_aux_investisseurs  — 10 lignes, 777 car. — https://investor.nvidia.com/events-and-presentations/presentations/presentation-details/2026/Company-Overview-July/default.aspx
+  D9 annonces_importantes 2026-11-23 — 17 lignes, 3,521 car. — https://www.sec.gov/Archives/edgar/data/1045810/000104581026000090/0001045810-26-000090.txt
+  D10 annonces_importantes 2026-11-23 — 45 lignes, 3,537 car. — https://www.sec.gov/Archives/edgar/data/1045810/000104581026000090/0001045810-26-000090.txt
+  D11 annonces_importantes 2026-11-17 — 194 lignes, 13,158 car. — https://www.sec.gov/Archives/edgar/data/1045810/000104581026000088/0001045810-26-000088.txt
+  D12 annonces_importantes 2026-11-17 — 252 lignes, 26,701 car. — https://www.sec.gov/Archives/edgar/data/1045810/000104581026000088/0001045810-26-000088.txt
+  D13 annonces_importantes 2026-11-17 — 165 lignes, 21,877 car. — https://www.sec.gov/Archives/edgar/data/1045810/000104581026000088/0001045810-26-000088.txt
+  D14 annonces_importantes 2026-11-17 — 49 lignes, 4,721 car. — https://www.sec.gov/Archives/edgar/data/1045810/000104581026000088/0001045810-26-000088.txt
+  D15 annonces_importantes 2026-11-12 — 19 lignes, 3,631 car. — https://www.sec.gov/Archives/edgar/data/1045810/000104581026000082/0001045810-26-000082.txt
+  D16 annonces_importantes 2026-11-12 — 46 lignes, 4,231 car. — https://www.sec.gov/Archives/edgar/data/1045810/000104581026000082/0001045810-26-000082.txt
+  D17 annonces_importantes 2026-09-03 — 56 lignes, 8,428 car. — https://www.sec.gov/Archives/edgar/data/1045810/000104581026000078/0001045810-26-000078.txt
+  D18 annonces_importantes 2026-08-26 — 245 lignes, 23,619 car. — https://www.sec.gov/Archives/edgar/data/1045810/000104581026000073/0001045810-26-000073.txt
+  D19 annonces_importantes 2026-08-26 — 46 lignes, 4,288 car. — https://www.sec.gov/Archives/edgar/data/1045810/000104581026000073/0001045810-26-000073.txt
+  D20 annonces_importantes 2026-08-26 — 158 lignes, 20,479 car. — https://www.sec.gov/Archives/edgar/data/1045810/000104581026000073/0001045810-26-000073.txt
+  D21 annonces_importantes 2026-08-17 — 41 lignes, 10,142 car. — https://www.sec.gov/Archives/edgar/data/1045810/000104581026000069/0001045810-26-000069.txt
+  D22 annonces_importantes 2026-08-17 — 57 lignes, 9,849 car. — https://www.sec.gov/Archives/edgar/data/1045810/000104581026000069/0001045810-26-000069.txt
+  D23 annonces_importantes 2026-07-02 — 44 lignes, 5,649 car. — https://www.sec.gov/Archives/edgar/data/1045810/000104581026000060/0001045810-26-000060.txt
+  D24 annonces_importantes 2026-06-30 — 119 lignes, 7,604 car. — https://www.sec.gov/Archives/edgar/data/1045810/000104581026000056/0001045810-26-000056.txt
+  D25 annonces_importantes 2026-06-18 — 61 lignes, 7,115 car. — https://www.sec.gov/Archives/edgar/data/1045810/000119312526275783/0001193125-26-275783.txt
+  D26 annonces_importantes 2026-05-20 — 236 lignes, 22,071 car. — https://www.sec.gov/Archives/edgar/data/1045810/000104581026000051/0001045810-26-000051.txt
+  D27 annonces_importantes 2026-05-20 — 46 lignes, 4,276 car. — https://www.sec.gov/Archives/edgar/data/1045810/000104581026000051/0001045810-26-000051.txt
+  D28 annonces_importantes 2026-05-20 — 131 lignes, 16,302 car. — https://www.sec.gov/Archives/edgar/data/1045810/000104581026000051/0001045810-26-000051.txt
+  D29 annonces_importantes 2026-05-08 — 41 lignes, 4,166 car. — https://www.sec.gov/Archives/edgar/data/1045810/000104581026000028/0001045810-26-000028.txt
+  D30 annonces_importantes 2026-04-27 — 45 lignes, 5,304 car. — https://www.sec.gov/Archives/edgar/data/1045810/000104581026000026/0001045810-26-000026.txt
+  D31 annonces_importantes 2026-03-06 — 54 lignes, 5,228 car. — https://www.sec.gov/Archives/edgar/data/1045810/000104581026000024/0001045810-26-000024.txt
+  D32 annonces_importantes 2026-02-25 — 178 lignes, 19,387 car. — https://www.sec.gov/Archives/edgar/data/1045810/000104581026000019/0001045810-26-000019.txt
+  D33 annonces_importantes 2026-02-25 — 285 lignes, 27,559 car. — https://www.sec.gov/Archives/edgar/data/1045810/000104581026000019/0001045810-26-000019.txt
+  D34 annonces_importantes 2026-02-25 — 46 lignes, 4,310 car. — https://www.sec.gov/Archives/edgar/data/1045810/000104581026000019/0001045810-26-000019.txt
+  D35 comptes_intermediaires 2026-08-26 — 1037 lignes, 153,416 car. — https://www.sec.gov/Archives/edgar/data/1045810/000104581026000075/nvda-20260726.htm
+  D36 comptes_intermediaires 2026-05-20 — 973 lignes, 141,426 car. — https://www.sec.gov/Archives/edgar/data/1045810/000104581026000052/nvda-20260426.htm
+  D37 liste_des_programmes_ou_produits  — 372 lignes, 22,237 car. — https://www.nvidia.com/en-eu/data-center/dgx-cloud/
+  D38 liste_des_programmes_ou_produits  — 885 lignes, 48,515 car. — https://www.nvidia.com/en-eu/edge-computing/products/igx/
+  D39 liste_des_programmes_ou_produits  — 256 lignes, 15,617 car. — https://www.nvidia.com/en-eu/data-center/products/dsx/
+  D40 liste_des_programmes_ou_produits  — 358 lignes, 19,756 car. — https://www.nvidia.com/en-us/data-center/products/
+  OMIS https://www.nvidia.com/fi-fi/geforce/graphics-cards/ — plafond de 1600000 caractères atteint par des documents prioritaires
+
+## Lectures prévues : 13
+  #societe × reperes : prevision_de_la_direction
+  data center × hyperscale : chiffre_affaires_de_la_ligne, croissance_de_long_terme, croissance_du_marche, part_de_marche, taille_du_marche
+  data center × acie : chiffre_affaires_de_la_ligne, croissance_de_long_terme, croissance_du_marche, part_de_marche, taille_du_marche
+  #couts × cout_des_ventes : part_du_chiffre_affaires, part_normative
+  #couts × besoin_en_fonds_de_roulement : part_du_chiffre_affaires, part_normative
+  #couts × impot : part_normative, taux_d_impot
+  #couts × recherche_developpement : part_du_chiffre_affaires, part_normative
+  #couts × remuneration_en_actions : part_du_chiffre_affaires, part_normative
+  #couts × investissements_corporels : part_du_chiffre_affaires, part_normative
+  #couts × frais_commerciaux_administratifs : part_du_chiffre_affaires, part_normative
+  #couts × amortissements : part_du_chiffre_affaires, part_normative
+  #societe × actions : dilution_nette
+  hugging face : part_de_marche, taille_du_marche
+
+## Suites sans le modèle (27)
+  - #societe × reperes · prevision_de_la_direction : repere — repère : ce qu'un tiers publie se lit, il ne se reconstruit pas
+  - data center × hyperscale · chiffre_affaires_de_la_ligne : historique — se tire des derniers mois publiés (étape 2)
+  - data center × hyperscale · croissance_de_long_terme : comparables — s'ancre sur des cas comparables (étape 4)
+  - data center × hyperscale · croissance_du_marche : comparables — s'ancre sur des cas comparables (étape 4)
+  - data center × hyperscale · part_de_marche : historique — se tire des derniers mois publiés (étape 2)
+  - data center × acie · chiffre_affaires_de_la_ligne : historique — se tire des derniers mois publiés (étape 2)
+  - data center × acie · croissance_de_long_terme : comparables — s'ancre sur des cas comparables (étape 4)
+  - data center × acie · croissance_du_marche : comparables — s'ancre sur des cas comparables (étape 4)
+  - data center × acie · part_de_marche : historique — se tire des derniers mois publiés (étape 2)
+  - #couts × cout_des_ventes · part_du_chiffre_affaires : historique — se tire des derniers mois publiés (étape 2)
+  - #couts × cout_des_ventes · part_normative : comparables — s'ancre sur des cas comparables (étape 4)
+  - #couts × besoin_en_fonds_de_roulement · part_du_chiffre_affaires : historique — se tire des derniers mois publiés (étape 2)
+  - #couts × besoin_en_fonds_de_roulement · part_normative : comparables — s'ancre sur des cas comparables (étape 4)
+  - #couts × impot · part_normative : comparables — s'ancre sur des cas comparables (étape 4)
+  - #couts × impot · taux_d_impot : historique — se tire des derniers mois publiés (étape 2)
+  - #couts × recherche_developpement · part_du_chiffre_affaires : historique — se tire des derniers mois publiés (étape 2)
+  - #couts × recherche_developpement · part_normative : comparables — s'ancre sur des cas comparables (étape 4)
+  - #couts × remuneration_en_actions · part_du_chiffre_affaires : historique — se tire des derniers mois publiés (étape 2)
+  - #couts × remuneration_en_actions · part_normative : comparables — s'ancre sur des cas comparables (étape 4)
+  - #couts × investissements_corporels · part_du_chiffre_affaires : historique — se tire des derniers mois publiés (étape 2)
+  - #couts × investissements_corporels · part_normative : comparables — s'ancre sur des cas comparables (étape 4)
+  - #couts × frais_commerciaux_administratifs · part_du_chiffre_affaires : historique — se tire des derniers mois publiés (étape 2)
+  - #couts × frais_commerciaux_administratifs · part_normative : comparables — s'ancre sur des cas comparables (étape 4)
+  - #couts × amortissements · part_du_chiffre_affaires : historique — se tire des derniers mois publiés (étape 2)
+  - #couts × amortissements · part_normative : comparables — s'ancre sur des cas comparables (étape 4)
+  - #societe × actions · dilution_nette : historique — se tire des derniers mois publiés (étape 2)
+  - hugging face · part_de_marche : historique — se tire des derniers mois publiés (étape 2)
+
+## Lignes à décomposer (3, plafond restant 1.0000 $)
+  data center × hyperscale : ['taille_du_marche']
+  data center × acie : ['taille_du_marche']
+  hugging face : ['taille_du_marche']
+  [lecture #1] 1584382 car. — 0.02941 $ (cumul 0.0294 $) — 12 s
+  [lecture #2] 1586935 car. — 0.00110 $ (cumul 0.0305 $) — 9 s
+  [lecture #3] 1584377 car. — 0.00112 $ (cumul 0.0316 $) — 8 s
+  [lecture #4] 1587007 car. — 0.00109 $ (cumul 0.0327 $) — 7 s
+  [lecture #5] 1584570 car. — 0.00112 $ (cumul 0.0338 $) — 8 s
+
+## Modélisations gardées (2)
+- data center × acie · taille_du_marche = Nombre d'opérateurs de data centers et fournisseurs de cloud non-hyperscale actifs (néoclouds, clouds IA, opérateurs colocation, entreprises exploitant des AI factories) [clients] × Dépense annuelle moyenne en infrastructure de calcul IA par opérateur non-hyperscale [$/client/an] × Part de cette dépense consacrée aux accélérateurs et plateformes de calcul accéléré plutôt qu'au stockage, réseau ou facilities [(0-1)]
+    motif : La taille du marché adressable de la ligne ACIE (Data Center hors Hyperscale : néoclouds, clouds IA, industriels, entreprises, souverains) n'est publiée par personne sous ce périmètre exact ; on la reconstruit comme le nombre de clients servables multiplié par la dépense annuelle moyenne en infrastructure de calcul IA par client, puis ramenée à la part de cette dépense qui va aux accélérateurs et plateformes de calcul. Les trois grandeurs se publient : les registres et autorités publient le nombre d'opérateurs de data centers et de fournisseurs de cloud, les études de marché publient la dépense moyenne par opérateur et la part accélérateurs dans les dépenses d'infrastructure IA.
+    · Nombre d'opérateurs de data centers et fournisseurs de cloud non-hyperscale actifs (néoclouds, clouds IA, opérateurs colocation, entreprises exploitant des AI factories) [= nombre_de_clients] — Monde, opérateurs non-hyperscale exploitant des infrastructures de calcul IA, période de la ligne — registre ou autorité (registre ou autorité) — cherché par « number of data center operators cloud providers non-hyperscale neocloud AI factory operators registry » (13 mots)
+    · Dépense annuelle moyenne en infrastructure de calcul IA par opérateur non-hyperscale [= revenu_par_client] — Monde, opérateurs non-hyperscale, dépense annuelle moyenne par opérateur en infrastructure de calcul IA — étude de marché (étude de marché) — cherché par « average annual AI compute infrastructure spending per data center operator non-hyperscale » (11 mots)
+    · Part de cette dépense consacrée aux accélérateurs et plateformes de calcul accéléré plutôt qu'au stockage, réseau ou facilities [= part_consacree] — Monde, dépenses d'infrastructure IA des opérateurs non-hyperscale, part accélérateurs/plateformes — étude de marché (étude de marché) — cherché par « share of AI infrastructure spending on accelerators GPU systems versus storage networking facilities » (13 mots)
+    SIGNAUX DU CODE : aucune recherche nommée
+- hugging face · taille_du_marche = Nombre de développeurs de logiciels dans le monde (population de référence) [clients] × Part des développeurs qui utilisent des modèles ouverts et des plateformes de partage de modèles [(0-1)] × Dépense annuelle moyenne par développeur pour l'outillage et les services de modèles IA (hors matériel) [$/client/an]
+    motif : La taille du marché adressable de la ligne (dépense annuelle des clients qu'une plateforme de modèles ouverts, datasets et applications peut servir) n'est pas publiée par la société ; elle se reconstitue en partant d'une population mesurée par des tiers (développeurs de logiciels dans le monde, publiés par des organismes professionnels et des cabinets d'études), puis en appliquant les parts qui la ramènent au périmètre de la ligne : part des développeurs qui utilisent des modèles ouverts et des plateformes de partage, et dépense annuelle par utilisateur pour l'outillage et les services de modèles IA. Le produit population × taux d'adoption × dépense par utilisateur donne la dépense annuelle du marché servi.
+    · Nombre de développeurs de logiciels dans le monde (population de référence) [= population_observable] — Monde, développeurs professionnels et amateurs actifs, année de la période dite — étude de marché (étude de marché) — cherché par « global software developer population estimate number of developers worldwide » (9 mots)
+    · Part des développeurs qui utilisent des modèles ouverts et des plateformes de partage de modèles [= taux_de_penetration] — Monde, développeurs actifs, usage de modèles open source et de hubs de modèles, année de la période dite — étude de marché (étude de marché) — cherché par « share of developers using open source AI models model hub adoption survey » (12 mots)
+    · Dépense annuelle moyenne par développeur pour l'outillage et les services de modèles IA (hors matériel) [= depense_des_clients] — Monde, développeurs utilisateurs de modèles ouverts, dépense annuelle en outils, API et services, année de la période dite — étude de marché (étude de marché) — cherché par « average annual spend per developer AI model tooling API services market » (11 mots)
+    SIGNAUX DU CODE : aucune recherche nommée
+
+## Sans voie (0)
+
+## Refus (1)
+  - (renvoi) Hyperscale · taille_du_marche : modélisation refusée — « Hyperscale · taille du marché » : les unités ne se composent pas — {'$': 2, 'an': -2} ≠ {'$': 1, 'an': -1} [$/an × (0-1) × unités/an × $/unité]
+
+## Bilan de la proposition : 2 modélisations gardées, 27 suites sans le modèle, 1 refus, 0 sans voie ; 3 appels, 0.0338 $
+
+## Courses des grandeurs (6)
+  « number of data center operators cloud providers non-hyperscale neocloud AI factory operators registry » (13 mots) — proposés avec la décomposition — 1 grandeur(s)
+  « average annual AI compute infrastructure spending per data center operator non-hyperscale » (11 mots) — proposés avec la décomposition — 1 grandeur(s)
+  « share of AI infrastructure spending on accelerators GPU systems versus storage networking facilities » (13 mots) — proposés avec la décomposition — 1 grandeur(s)
+  « global software developer population estimate number of developers worldwide » (9 mots) — proposés avec la décomposition — 1 grandeur(s)
+  « share of developers using open source AI models model hub adoption survey » (12 mots) — proposés avec la décomposition — 1 grandeur(s)
+  « average annual spend per developer AI model tooling API services market » (11 mots) — proposés avec la décomposition — 1 grandeur(s)
+
+## Collecte (M2, moteur réel)
+  « number of data center operators cloud providers non-hyperscale neocloud AI factory operators registry » : 5 documents (0.0070 $)
+     - https://www.amcompute.com/blog/state-of-the-neoclouds-2026 · publié 2026-10-15 · NON ADMISE : aucune admission ne couvre amcompute.com
+     - https://registry.deploy.report/neoclouds · publié ? · NON ADMISE : aucune admission ne couvre registry.deploy.report
+     - https://www.amcompute.com/neoclouds · publié ? · NON ADMISE : aucune admission ne couvre amcompute.com
+     - https://coloprice.com/providers/ · publié ? · NON ADMISE : aucune admission ne couvre coloprice.com
+     - https://everyneo.com/neoclouds/ · publié ? · NON ADMISE : aucune admission ne couvre everyneo.com
+  « average annual AI compute infrastructure spending per data center operator non-hyperscale » : 5 documents (0.0070 $)
+     - https://www.dcmarketinsights.com/report/neocloud-data-center-market · publié 2026-11-27 · NON ADMISE : aucune admission ne couvre dcmarketinsights.com
+     - https://assets.zyrosite.com/Yg241ZlzVEIpp6Gy/northern-data-research-report-delphi-oct-6-CHapZ5uqtGg2QCIb.pdf · publié ? · NON ADMISE : aucune admission ne couvre assets.zyrosite.com
+     - https://www.elfaonline.org/getcontentasset/c58eff77-98ee-4e30-944e-52a61fa43d7c/141d77fc-2e06-49eb-b14c-2ff58f5ce730/elff_data_centers-2025.pdf?language=en-US · publié ? · NON ADMISE : aucune admission ne couvre elfaonline.org
+     - https://aicapextracker.com/ · publié ? · NON ADMISE : aucune admission ne couvre aicapextracker.com
+     - https://globalxetfs.co/en/data-center-operators-ais-underappreciated-winners/ · publié 2026-06-03 · NON ADMISE : aucune admission ne couvre globalxetfs.co
+  « share of AI infrastructure spending on accelerators GPU systems versus storage networking facilities » : 4 documents (0.0150 $)Ignoring wrong pointing object 7 0 (offset 0)
+
+     - https://goldmanmalka.com/infrastructure-bottleneck/ · publié 2026-05-21 · NON ADMISE : aucune admission ne couvre goldmanmalka.com
+     - https://www.deepedgeresearch.com/p/2026-outlook-ai-infrastructure-is-24e · publié 2026-01-29 · NON ADMISE : aucune admission ne couvre deepedgeresearch.com
+     - https://www.jpdata.co/blog/from-spend-to-component-demand/ · publié 2026-10-28 · NON ADMISE : aucune admission ne couvre jpdata.co
+     - https://www.thefastmode.com/technology-and-solution-trends/43812-delloro-ai-accelerators-to-command-one-third-of-data-center-spending/ · publié 2025-08-07 · NON ADMISE : aucune admission ne couvre thefastmode.com
+  « global software developer population estimate number of developers worldwide » : 4 documents (0.0070 $)
+     - https://www.slashdata.co/research/topic/developer-population · publié ? · NON ADMISE : aucune admission ne couvre slashdata.co
+     - https://www.slashdata.co/research/sizing-programming-language-communities-q1-2026 · publié 2026-04-17 · NON ADMISE : aucune admission ne couvre slashdata.co
+     - https://www.slashdata.co/blog/14-software-developer-trends-insights-you-need-to-know-in-q1-2026 · publié 2026-03-12 · NON ADMISE : aucune admission ne couvre slashdata.co
+     - https://www.jetbrains.com/lp/devecosystem-data-playground/ · publié ? · NON ADMISE : aucune admission ne couvre jetbrains.com
+  « share of developers using open source AI models model hub adoption survey » : 2 documents (0.0070 $)
+     - https://www.slashdata.co/blog/open-models-production-gap · publié 2026-09-07 · NON ADMISE : aucune admission ne couvre slashdata.co
+     - https://stateofopensource.ai/state-of-open-source-ai-v1-0-1.pdf · publié ? · NON ADMISE : aucune admission ne couvre stateofopensource.ai
+  « average annual spend per developer AI model tooling API services market » : 5 documents (0.0070 $)
+     - https://newsletter.getdx.com/p/planning-your-2026-ai-tooling-budget · publié 2025-10-17 · NON ADMISE : aucune admission ne couvre newsletter.getdx.com
+     - https://menlovc.com/wp-content/uploads/2025/11/menlo_ventures_mid-year_llm_report-2025.pdf · publié ? · NON ADMISE : aucune admission ne couvre menlovc.com
+     - https://www.useluminix.com/reports/industry-analysis/how-much-revenue-is-required-to-justify-the-ai-capex-buildout-and-avoid-a-bubble/source/4 · publié 2026-06-27 · NON ADMISE : aucune admission ne couvre useluminix.com
+     - https://getdx.com/blog/how-are-engineering-leaders-approaching-2026-ai-tooling-budget/ · publié 2025-10-15 · NON ADMISE : aucune admission ne couvre getdx.com
+     - https://www.intelevoresearch.com/reports/ai-powered-code-generation-tools-market/ · publié 2026-04-06 · NON ADMISE : aucune admission ne couvre intelevoresearch.com
+
+## Évaluation des sources rencontrées (21) — 0.1909 $
+
+## Lecture par M3 : 25 documents lus
+
+## Lecture des grandeurs (plafond restant 0.9662 $)
+  [lecture #6] 192379 car. — 0.00486 $ (cumul 0.0387 $) — 10 s
+  [lecture #7] ÉCHEC : réponse coupée à 8000 jetons — 0.00211 $
+  chemise du dehors : 6 documents, 186,477 car.
+    D1 chiffres_de_marche 2026-11-27 — 47,882 car. — https://www.dcmarketinsights.com/report/neocloud-data-center-market
+    D2 chiffres_de_marche  — 37,215 car. — https://aicapextracker.com/
+    D3 chiffres_de_marche 2025-08-07 — 5,856 car. — https://www.thefastmode.com/technology-and-solution-trends/43812-delloro-ai-accelerators-to-command-one-third-of-data-center-spending/
+    D4 chiffres_de_marche  — 68,744 car. — https://stateofopensource.ai/state-of-open-source-ai-v1-0-1.pdf
+    D5 chiffres_de_marche  — 10,858 car. — https://menlovc.com/wp-content/uploads/2025/11/menlo_ventures_mid-year_llm_report-2025.pdf
+    D6 chiffres_de_marche 2026-06-27 — 15,883 car. — https://www.useluminix.com/reports/industry-analysis/how-much-revenue-is-required-to-justify-the-ai-capex-buildout-and-avoid-a-bubble/source/4
+    OMIS https://www.slashdata.co/blog/open-models-production-gap — source non admise : slashdata.co en suspens depuis le 2026-12-23 (note 0.67 sous le seuil 0.80 ou non jugeable) : attend votre arbitrage
+    OMIS https://www.deepedgeresearch.com/p/2026-outlook-ai-infrastructure-is-24e — source non admise : deepedgeresearch.com en suspens depuis le 2026-12-23 (note 0.20 sous le seuil 0.80 ou non jugeable) : attend votre arbitrage
+    OMIS https://www.jpdata.co/blog/from-spend-to-component-demand/ — source non admise : jpdata.co en suspens depuis le 2026-12-23 (note 0.40 sous le seuil 0.80 ou non jugeable) : attend votre arbitrage
+    OMIS https://www.jetbrains.com/lp/devecosystem-data-playground/ — source non admise : jetbrains.com en suspens depuis le 2026-12-23 (note 0.47 sous le seuil 0.80 ou non jugeable) : attend votre arbitrage
+    OMIS https://www.slashdata.co/research/sizing-programming-language-communities-q1-2026 — source non admise : slashdata.co en suspens depuis le 2026-12-23 (note 0.67 sous le seuil 0.80 ou non jugeable) : attend votre arbitrage
+    OMIS https://everyneo.com/neoclouds/ — source non admise : everyneo.com en suspens depuis le 2026-12-23 (note 0.40 sous le seuil 0.80 ou non jugeable) : attend votre arbitrage
+    OMIS https://assets.zyrosite.com/Yg241ZlzVEIpp6Gy/northern-data-research-report-delphi-oct-6-CHapZ5uqtGg2QCIb.pdf — source non admise : aucune admission ne couvre assets.zyrosite.com
+    OMIS https://goldmanmalka.com/infrastructure-bottleneck/ — source non admise : goldmanmalka.com en suspens depuis le 2026-12-23 (note 0.60 sous le seuil 0.80 ou non jugeable) : attend votre arbitrage
+    OMIS https://www.slashdata.co/blog/14-software-developer-trends-insights-you-need-to-know-in-q1-2026 — source non admise : slashdata.co en suspens depuis le 2026-12-23 (note 0.67 sous le seuil 0.80 ou non jugeable) : attend votre arbitrage
+    OMIS https://globalxetfs.co/en/data-center-operators-ais-underappreciated-winners/ — source non admise : globalxetfs.co en suspens depuis le 2026-12-23 (note 0.67 sous le seuil 0.80 ou non jugeable) : attend votre arbitrage
+    OMIS https://www.intelevoresearch.com/reports/ai-powered-code-generation-tools-market/ — source non admise : intelevoresearch.com en suspens depuis le 2026-12-23 (note 0.13 sous le seuil 0.80 ou non jugeable) : attend votre arbitrage
+    OMIS https://getdx.com/blog/how-are-engineering-leaders-approaching-2026-ai-tooling-budget/ — source non admise : getdx.com en suspens depuis le 2026-12-23 (note 0.60 sous le seuil 0.80 ou non jugeable) : attend votre arbitrage
+    OMIS https://www.slashdata.co/research/topic/developer-population — source non admise : slashdata.co en suspens depuis le 2026-12-23 (note 0.67 sous le seuil 0.80 ou non jugeable) : attend votre arbitrage
+    OMIS https://www.elfaonline.org/getcontentasset/c58eff77-98ee-4e30-944e-52a61fa43d7c/141d77fc-2e06-49eb-b14c-2ff58f5ce730/elff_data_centers-2025.pdf?language=en-US — source non admise : aucune admission ne couvre elfaonline.org
+    OMIS https://www.amcompute.com/blog/state-of-the-neoclouds-2026 — source non admise : amcompute.com en suspens depuis le 2026-12-23 (note 0.73 sous le seuil 0.80 ou non jugeable) : attend votre arbitrage
+    OMIS https://registry.deploy.report/neoclouds — source non admise : registry.deploy.report en suspens depuis le 2026-12-23 (note 0.73 sous le seuil 0.80 ou non jugeable) : attend votre arbitrage
+    OMIS https://newsletter.getdx.com/p/planning-your-2026-ai-tooling-budget — source non admise : newsletter.getdx.com en suspens depuis le 2026-12-23 (note 0.60 sous le seuil 0.80 ou non jugeable) : attend votre arbitrage
+    OMIS https://coloprice.com/providers/ — source non admise : coloprice.com en suspens depuis le 2026-12-23 (note 0.60 sous le seuil 0.80 ou non jugeable) : attend votre arbitrage
+    OMIS https://www.amcompute.com/neoclouds — source non admise : amcompute.com en suspens depuis le 2026-12-23 (note 0.73 sous le seuil 0.80 ou non jugeable) : attend votre arbitrage
+
+## Grandeurs (6)
+- data center × acie · taille_du_marche › Nombre d'opérateurs de data centers et fournisseurs de cloud non-hyperscale actifs (néoclouds, clouds IA, opérateurs colocation, entreprises exploitant des AI factories) [clients] : introuvable — 0 doc. montrés — « number of data center operators cloud providers non-hyperscale neocloud AI factory operators registry »
+    cherché (dehors) : chiffres_de_marche « number of data center operators cloud providers non-hyperscale neocloud AI factory operators registry » depuis le 2025-06-23 (proposés avec → 5 document(s) rapporté(s), aucun montré (source non admise, non lu ou plafond)
+- data center × acie · taille_du_marche › Dépense annuelle moyenne en infrastructure de calcul IA par opérateur non-hyperscale [$/client/an] : introuvable — 2 doc. montrés — « average annual AI compute infrastructure spending per data center operator non-hyperscale »
+    cherché (dehors) : chiffres_de_marche « average annual AI compute infrastructure spending per data center operator non-hyperscale » depuis le 2025-06-23 (proposés avec la décompos → rien de retenu — D1 : dépense annuelle moyenne en infrastructure de calcul IA par opérateur non-hyperscale → D1 publie des tailles de marché agrégées (25,01 Md$ en 2025, 81,84 Md$ en 2026, 212,34 Md$ en 2035) et des coûts par MW (28,0 M$ de matériel IT par nouveau MW en 2025, 1,75 M$ de loyer par MW
+- data center × acie · taille_du_marche › Part de cette dépense consacrée aux accélérateurs et plateformes de calcul accéléré plutôt qu'au stockage, réseau ou facilities [(0-1)] : introuvable — 1 doc. montrés — « share of AI infrastructure spending on accelerators GPU systems versus storage networking facilities »
+    cherché (dehors) : chiffres_de_marche « share of AI infrastructure spending on accelerators GPU systems versus storage networking facilities » depuis le 2025-06-23 (proposés avec  → rien de retenu — D1 : part accélérateurs dans les dépenses d'infrastructure IA → D1 donne la part des GPU servers dans le marché néocloud (69,5 % en 2025), mais c'est un périmètre différent (marché néocloud, pas part accélérateurs dans le capex data center). ; D3 : part accélérateurs dans le capex d
+- hugging face · taille_du_marche › Nombre de développeurs de logiciels dans le monde (population de référence) [clients] : introuvable — 0 doc. montrés — « global software developer population estimate number of developers worldwide »
+    cherché (dehors) : chiffres_de_marche « global software developer population estimate number of developers worldwide » depuis le 2025-06-23 (proposés avec la décomposition) → 4 document(s) rapporté(s), aucun montré (source non admise, non lu ou plafond)
+- hugging face · taille_du_marche › Part des développeurs qui utilisent des modèles ouverts et des plateformes de partage de modèles [(0-1)] : introuvable — 1 doc. montrés — « share of developers using open source AI models model hub adoption survey »
+    cherché (dehors) : chiffres_de_marche « share of developers using open source AI models model hub adoption survey » depuis le 2025-06-23 (proposés avec la décomposition) → 2 document(s) rapporté(s), aucun montré (source non admise, non lu ou plafond)
+- hugging face · taille_du_marche › Dépense annuelle moyenne par développeur pour l'outillage et les services de modèles IA (hors matériel) [$/client/an] : introuvable — 2 doc. montrés — « average annual spend per developer AI model tooling API services market »
+    cherché (dehors) : chiffres_de_marche « average annual spend per developer AI model tooling API services market » depuis le 2025-06-23 (proposés avec la décomposition) → 5 document(s) rapporté(s), aucun montré (source non admise, non lu ou plafond)
+
+## Hypothèses recalculées (2)
+- data center × acie · taille_du_marche · introuvable
+    méthode : « ACIE · taille du marché » › « Nombre d'opérateurs de data centers et fournisseurs de cloud non-hyperscale actifs (néoclouds, clouds IA, opérateurs colocation, entreprises exploitant des AI factories) » : introuvable — à modéliser; « ACIE · taille du marché » › « Dépense annuelle moyenne en infrastructure de calcul IA par opérateur non-hyperscale » : introuvable — à modéliser; « ACIE · taille du marché » › « Part de cette dépense consacrée aux accélérateurs et plateformes de calcul accéléré plutôt qu'au stockage, réseau ou facilities » : introuvable — à modéliser
+    cherché (dehors) : chiffres_de_marche « number of data center operators cloud providers non-hyperscale neocloud AI factory operators registry » depuis le 2025-06-23 (proposés avec la décomposition) → 5 document(s) rapporté(s), aucun montré (source non admise, non lu ou plafond)
+    cherché (dehors) : chiffres_de_marche « average annual AI compute infrastructure spending per data center operator non-hyperscale » depuis le 2025-06-23 (proposés avec la décomposition) → rien de retenu — D1 : dépense annuelle moyenne en infrastructure de calcul IA par opérateur non-hyperscale → D1 publie des tailles de marché agrégées (25,01 Md$ en 2025, 81,84 Md$ en 2026, 212,34 Md$ 
+    cherché (dehors) : chiffres_de_marche « share of AI infrastructure spending on accelerators GPU systems versus storage networking facilities » depuis le 2025-06-23 (proposés avec la décomposition) → rien de retenu — D1 : part accélérateurs dans les dépenses d'infrastructure IA → D1 donne la part des GPU servers dans le marché néocloud (69,5 % en 2025), mais c'est un périmètre différent (marché né
+- hugging face · taille_du_marche · introuvable
+    méthode : « Hugging Face · taille du marché » › « Nombre de développeurs de logiciels dans le monde (population de référence) » : introuvable — à modéliser; « Hugging Face · taille du marché » › « Part des développeurs qui utilisent des modèles ouverts et des plateformes de partage de modèles » : introuvable — à modéliser; « Hugging Face · taille du marché » › « Dépense annuelle moyenne par développeur pour l'outillage et les services de modèles IA (hors matériel) » : introuvable — à modéliser
+    cherché (dehors) : chiffres_de_marche « global software developer population estimate number of developers worldwide » depuis le 2025-06-23 (proposés avec la décomposition) → 4 document(s) rapporté(s), aucun montré (source non admise, non lu ou plafond)
+    cherché (dehors) : chiffres_de_marche « share of developers using open source AI models model hub adoption survey » depuis le 2025-06-23 (proposés avec la décomposition) → 2 document(s) rapporté(s), aucun montré (source non admise, non lu ou plafond)
+    cherché (dehors) : chiffres_de_marche « average annual spend per developer AI model tooling API services market » depuis le 2025-06-23 (proposés avec la décomposition) → 5 document(s) rapporté(s), aucun montré (source non admise, non lu ou plafond)
+
+## Contrôles des ordres de grandeur (0)
+
+## Refus (1)
+  - data center × acie · taille_du_marche › « Part de cette dépense consacrée aux accélérateurs et plateformes de calcul accéléré plutôt qu'au stockage, réseau ou facilities » : unité écrite hors de la liste 'pourcent'
+  - non lue : (('hugging face', ''), 'taille_du_marche', 1) : lecture en échec : réponse coupée à 8000 jetons
+  - non lue : (('hugging face', ''), 'taille_du_marche', 2) : lecture en échec : réponse coupée à 8000 jetons
+
+## Bilan des grandeurs : 0/6 trouvées (0 %) {'introuvable': 6} ; hypothèses estimées 0/2 ; collecte 0.2409 $ ; lectures 0.0070 $ (2) ; modèle cumulé 0.0408 $
+
+(transaction annulée : rien n'est rangé)

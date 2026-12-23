@@ -26,6 +26,13 @@ disparaissent avec elle) ; la dépense n'est imprimée qu'ici.
                                                         --sans-lecture : aucune lecture du dossier, toute hypothèse
                                                         tenue pour introuvable (comme « suites ») ; --a-sec (avec
                                                         --sans-lecture) : modèle factice, la question imprimée, 0 $
+    bash tools/mesurer_recherche.sh grandeurs TICKER [--plafond=1.5] [--evaluer] [--a-sec]
+                                                        lot 4b-4 : toute hypothèse tenue pour introuvable, une
+                                                        proposition (décompositions gardées), puis les courses des
+                                                        grandeurs (--a-sec : imprimées, rien collecté) ; la durée lue
+                                                        au dossier, la collecte réelle (M2), M3, la lecture des
+                                                        grandeurs, le produit et le contrôle des ordres de grandeur ;
+                                                        bilan « ce qui se publie » (trouvées / cherchées)
     bash tools/mesurer_recherche.sh suites TICKER     lot 4b-2, gratuit : toute hypothèse du périmètre tenue pour
                                                         introuvable ; par ligne, son stade et sa méthode (fixée par le
                                                         code), puis la suite de chaque hypothèse à la carte de
@@ -187,6 +194,13 @@ async def _passage(conn: Any, mode: str, emetteur: str, plafond: float, n_lignes
     if mode == "suites":
         _suites(k, commandes)
         return
+    if mode == "grandeurs":
+        fiches = [M8.Fiche(ligne=c.ligne, variable=c.variable, sort=M8.INTROUVABLE) for c in commandes]
+        modele = _Plafonne(R.modele_reel(R.outils_reels(clef_moteur=""), clef_modele=os.environ["DEEPINFRA_API_KEY"]),
+                           plafond)
+        ap = await _approcher(k, fiches, ch, modele, plafond)
+        await _grandeurs(conn, k, ap, ch, fiche, emetteur, modele, plafond, evaluer, a_sec)
+        return
     if mode == "approcher" and sans_lecture:
         # Lot 4b-3 : toute hypothèse du périmètre tenue pour introuvable (comme « suites »), aucune lecture du
         # dossier ; --a-sec : un modèle factice qui imprime la question de la première ligne et ne coûte rien.
@@ -316,6 +330,103 @@ async def _dehors(conn: Any, k: CLASSEUR.Classeur, res: M8.LectureDuDossier, fic
     return M8.fiches_du_passage(res, lu)
 
 
+async def _grandeurs(conn: Any, k: CLASSEUR.Classeur, ap: Any, ch: M8.Chemise, fiche: Any, emetteur: str,
+                     modele: Any, plafond: float, evaluer: bool, a_sec: bool) -> None:
+    """Lot 4b-4 : les courses des grandeurs, la collecte réelle, la lecture des grandeurs, le contrôle."""
+    le = _le()
+    courses = M8.courses_des_grandeurs(k, ap.fiches, le=le)
+    print(f"\n## Courses des grandeurs ({len(courses)})")
+    for c in courses:
+        print(f"  « {c.sujet} » ({len(c.sujet.split())} mots) — {c.origine}{' — ÉCARTÉE : ' + c.ecartee if c.ecartee else ''}"
+              f" — {len(c.grandeurs)} grandeur(s)")
+    if a_sec:
+        return
+    rdepot, edepot, kdepot = R.depot_base(conn), E.depot_base(conn), M3.depot_base(conn)
+    outils = R.outils_reels(clef_moteur=os.environ.get("EXA_API_KEY", ""))
+    collecte = 0.0
+    print("\n## Collecte (M2, moteur réel)")
+    for c in courses:
+        if c.ecartee:
+            continue
+        rep = await R.collecter(c.demande(emetteur), depot=rdepot, emetteurs_depot=edepot, outils=outils, le=le)
+        collecte += rep.depense.web_usd + rep.depense.modeles_usd
+        if rep.documents:
+            print(f"  « {c.sujet} » : {len(rep.documents)} documents ({rep.depense.web_usd:.4f} $)")
+            for x in rep.documents:
+                print(f"     - {x.provenance.adresse} · publié {x.provenance.publie_le or '?'} · "
+                      f"{'admise' if x.qualification.admise else 'NON ADMISE : ' + x.qualification.motif[:80]}")
+        else:
+            i = rep.indisponibilite
+            print(f"  « {c.sujet} » : rien — {i.raison if i else '?'} {(i.detail[:200] if i else '')}")
+    if evaluer:
+        reel = R.evaluateur_reel(outils, clef_modele=os.environ["DEEPINFRA_API_KEY"])
+        paye = [0.0]
+
+        async def ev(source: str, adresses: list[str]) -> Any:
+            try:
+                evaluation, dep = await reel(source, adresses)
+            except Exception as exc:
+                d = getattr(exc, "depense", None)
+                paye[0] += (d.modeles_usd + d.web_usd) if d is not None else 0.0
+                raise
+            paye[0] += dep.modeles_usd + dep.web_usd
+            return evaluation, dep
+        jugees = await R.evaluer_les_sources_rencontrees(depot=rdepot, emetteurs_depot=edepot, evaluateur=ev, le=le,
+                                                         emetteur=emetteur)
+        collecte += paye[0]
+        print(f"\n## Évaluation des sources rencontrées ({len(jugees)}) — {paye[0]:.4f} $")
+        fiche = await E.lire_fiche(edepot, emetteur)
+    lus = await M3.lire_documents(kdepot, recueil_depot=rdepot, emetteur=emetteur, le=le)
+    print(f"\n## Lecture par M3 : {len(lus)} documents lus")
+    recueil = await R.lire_recueil(rdepot, emetteur)
+    reste = max(plafond - modele.total, 0.0)
+    print(f"\n## Lecture des grandeurs (plafond restant {reste:.4f} $)")
+    lu = await M8.lire_les_grandeurs(kdepot, k, ap, recueil, courses, modele=modele, le=le, auteur="m8-4b4-mesure",
+                                     raison_sociale=getattr(fiche, "raison_sociale", emetteur), chemise_dossier=ch,
+                                     fiche_emetteur=fiche, plafond_usd=reste)
+    print(f"  chemise du dehors : {len(lu.chemise.documents)} documents, {len(lu.chemise.texte):,} car.")
+    for x in lu.chemise.documents:
+        print(f"    {x.id} {x.genre} {x.publie_le} — {x.caracteres:,} car. — {x.adresse}")
+    for e, a, m in lu.chemise.omis:
+        print(f"    OMIS {a or e} — {m}")
+    print(f"\n## Grandeurs ({len(lu.grandeurs)})")
+    compte: dict[str, int] = {}
+    for g in lu.grandeurs:
+        compte[g.sort] = compte.get(g.sort, 0) + 1
+        print(f"- {' × '.join(y for y in g.ligne if y)} · {g.variable} › {'(CODE) ' if g.complete_par_le_code else ''}"
+              f"{g.nom} [{g.unite}] : {g.sort} — {g.documents} doc. montrés — « {g.sujet} »")
+        for v in g.valeurs:
+            print(f"    {v.colonne or 'sans période'} : {_md(v.bas)} / {_md(v.central)} / {_md(v.haut)}")
+        if g.methode:
+            print(f"    méthode : {g.methode}")
+        for p in g.pieces:
+            print(f"    pièce [{p.rang}{' ' + p.cabinet if p.cabinet else ''} {p.date}] « {p.extrait[:220]} »")
+        for rf in g.recherches:
+            print(f"    cherché ({rf.lieu}) : {rf.requete[:160]} → {rf.rendu[:300]}")
+    print(f"\n## Hypothèses recalculées ({len(lu.fiches)})")
+    for f in lu.fiches:
+        if f.modelisation is not None:
+            _imprimer_fiche(f)
+    print(f"\n## Contrôles des ordres de grandeur ({len(lu.controles)})")
+    for c in lu.controles:
+        print(f"  - {' × '.join(y for y in c.ligne if y)} · {c.variable} · {c.colonne or 'sans période'} : "
+              f"{'REFUS ' + ' | '.join(c.refus) if c.refus else 'tient'}"
+              f"{' ; signaux : ' + ' | '.join(c.signaux) if c.signaux else ''} ; rapports "
+              + ", ".join(f"{n} × {x:.3g}" for n, x in c.rapports))
+    print(f"\n## Refus ({len(lu.refus)})")
+    for x in lu.refus:
+        print(f"  - {x[:400]}")
+    for kk, m in lu.non_lues:
+        print(f"  - non lue : {kk} : {m}")
+    cherchees = len(lu.grandeurs)
+    trouvees = compte.get(M8.TROUVEE, 0)
+    estimees = sum(f.sort == M8.ESTIMEE for f in lu.fiches if f.modelisation is not None)
+    print(f"\n## Bilan des grandeurs : {trouvees}/{cherchees} trouvées ({100 * trouvees / max(cherchees, 1):.0f} %) "
+          f"{compte} ; hypothèses estimées {estimees}/{sum(f.modelisation is not None for f in lu.fiches)} ; "
+          f"collecte {collecte:.4f} $ ; lectures {lu.depense_usd:.4f} $ ({len(lu.appels)}) ; modèle cumulé "
+          f"{modele.total:.4f} $")
+
+
 def _suites(k: CLASSEUR.Classeur, commandes: Any) -> None:
     """Gratuit : toute hypothèse du périmètre tenue pour introuvable ; la trajectoire de chaque ligne (stade, méthode
     fixée par le code) et la suite de chaque hypothèse (étape 0)."""
@@ -399,7 +510,7 @@ def _concordance(a1: Any, a2: Any, demandees: int) -> None:
 if __name__ == "__main__":
     args = [a for a in sys.argv[1:] if not a.startswith("--")]
     opts = dict(a[2:].split("=", 1) for a in sys.argv[1:] if a.startswith("--") and "=" in a)
-    if len(args) != 2 or args[0] not in ("a-blanc", "lire", "dehors", "approcher", "suites"):
+    if len(args) != 2 or args[0] not in ("a-blanc", "lire", "dehors", "approcher", "suites", "grandeurs"):
         print(__doc__)
         sys.exit(2)
     asyncio.run(main(args[0], args[1], float(opts.get("plafond", "1.0")),

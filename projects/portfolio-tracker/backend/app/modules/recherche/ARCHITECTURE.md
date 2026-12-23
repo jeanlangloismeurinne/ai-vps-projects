@@ -215,6 +215,38 @@ Arbitrages Q1-Q3 du 2026-12-22 (M8 § « Lot 4b-3bis »).
   proposée est gardée telle quelle, `mots_a_raccourcir` est retiré, et les deux consignes (lecture du dossier,
   proposition) ne nomment plus de nombre de mots. `approche.genre_au_dehors` dit où une grandeur proposée se cherche.
 
+## Lot 4b-4 : chercher les grandeurs (`grandeurs.py`, contrat 1.12.0, référentiel 1.11.0 ; 2026-12-23)
+
+*Ce que ferait un vrai fonds* : la décomposition validée devient une liste de courses ; chaque grandeur se cherche
+chez qui la publie ; un chiffre ne se garde qu'avec sa phrase et son auteur ; le produit se pose contre ce qu'on sait
+déjà. Arbitrages Q7-Q10 du 2026-12-23 (M8 § « Lot 4b-4 »).
+
+- **Toute grandeur se cherche** (Q7 révisée) : « se publie-t-elle ? » est une mesure (`GrandeurLue.sort`), pas une
+  carte déclarée. `courses_des_grandeurs` : une course par phrase distincte (une grandeur commune à deux lignes une fois).
+- **La durée ajoutée par le code** (Q8) : celle pendant laquelle une unité paie ; mots formés par le code (nom de la
+  ligne + `grandeurs.duree.termes`), lue d'abord au dossier (le fournisseur publie la durée d'usage), puis au dehors.
+- **Une lecture par décomposition**, documents en tête (cache) ; la réponse rend par grandeur ses **sources** (cabinet,
+  unité écrite, valeurs datées et citées). Le code vérifie chaque chiffre avec `dossier._citation` (détenteur unique :
+  mot pour mot par M3, chiffre écrit, échelle accordée à l'unité) ; la période par `periode_accordee` ; le rang par
+  `dehors.rangeur` (au dossier : la société, sauf un cabinet nommé dans la phrase) ; l'unité écrite de la liste fermée
+  et de même dimension (le code convertit : mois → an, $/client/mois → $/client/an) ; une part dans [0, 1].
+- **Plusieurs sources** (Q9) : bas la plus basse, haut la plus haute, central la mieux rangée (`grandeurs.rang_prefere`,
+  à rang égal la plus récente) ; une seule : `dossier.ecart_d_un_chiffre_seul` de son rang. Une part sans période est
+  reconduite à toutes les colonnes (dit dans la méthode ; `sans_periode.parts_reconduites`, débrayable) ; un montant
+  sans colonne est refusé quand la commande en a.
+- **Le calcul** : `modelisation.modeliser`, rejoué par le code. **Changé par Q9** : une colonne qu'un ingrédient ne
+  couvre pas reste vide, nommée (`Evaluation.trous`, dans le motif de la fiche) — avant, toute la modélisation tombait ;
+  aucune colonne couverte reste un manque.
+- **Le contrôle des ordres de grandeur** (Q10) : module `ordres` (détenteur unique), bornes déclarées au référentiel
+  (`grandeurs.bornes` : marché ≥ ventes de la ligne, ventes au pic ≤ marché), lues à la même colonne (fermeté gardée)
+  ou, à défaut, la plus récente connue (souple). Une colonne refusée perd sa valeur ; plus aucune : introuvable, motif.
+- **Introuvable** : une grandeur sans rien de retenu porte ses recherches (dossier, course au dehors et ce qu'elle a
+  rendu). Sa modélisation un étage plus bas (Q7, « à défaut ») est le lot **4b-4b**.
+- **Mesure** : `tools/mesurer_recherche.sh grandeurs TICKER [--evaluer] [--a-sec]` (transaction annulée).
+- **Limites** : une erreur d'échelle vers le haut n'est vue que s'il existe un plafond ou un repère ; la devise n'est pas
+  vérifiée (un chiffre en euros lu en $ passe) ; « même périmètre » n'est jugé que par la lecture (`perimetre_lu` est
+  demandé, pas vérifié).
+
 ## Invariant → assert garant
 
 Contrôle : `checks/check_recherche.py` (hors ligne). Preuve qu'il rougit : `checks/negatif_recherche.sh`.

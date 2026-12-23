@@ -206,7 +206,7 @@ def perim(*a_, **k_):
 
 
 # ── [L1] référentiel ────────────────────────────────────────────────────────────────────────────────
-chk(lambda: REF["version"] == "1.10.0", "[L1] le référentiel se charge et se valide")
+chk(lambda: REF["version"] == "1.11.0", "[L1] le référentiel se charge et se valide")
 for chemin, valeur, quoi in ((("perimetre", "couverture"), 0, "couverture nulle"),
                              (("rupture", "facteur"), 1, "facteur de rupture ≤ 1"),
                              (("passe_legere", "par_methode"), {"inconnue": ["ventes_au_pic"]}, "méthode inconnue"),
@@ -1130,8 +1130,13 @@ chk(lambda: [v.colonne for v in e_col.valeurs] == list(A15) and abs(e_col.valeur
         "[L12] colonne par colonne : un ingrédient par année et un ingrédient constant")
 e_col2 = evaluer_(modele("x", ing("clients", "clients", 90, 100, 110, col=("A1", "A2")),
                         ing("dépense par client", "$/client/an", 2, 2, 2)), var="taille_du_marche", cols=A15)
-chk(lambda: a(e_col2.manques, "pas de valeur pour A3") and not e_col2.valeurs,
-        "[L12] une colonne qu'un ingrédient ne couvre pas est un manque nommé")
+chk(lambda: a(e_col2.trous, "pas de valeur pour A3") and not e_col2.manques
+    and [v.colonne for v in e_col2.valeurs] == ["A1", "A2"],
+        "[L12] une colonne qu'un ingrédient ne couvre pas reste vide, nommée ; les colonnes couvertes gardent leur valeur (Q9)")
+e_col3 = evaluer_(modele("x", ing("clients", "clients", 90, 100, 110, col=("B1",)),
+                        ing("dépense par client", "$/client/an", 2, 2, 2)), var="taille_du_marche", cols=A15)
+chk(lambda: a(e_col3.manques, "pas de valeur pour A1") and not e_col3.valeurs,
+        "[L12] aucune colonne couverte : un manque nommé, aucune valeur")
 
 # Classe de référence.
 def obs(n, v, doc="sha:cas"):
@@ -1708,5 +1713,302 @@ _, s18b = prop15(CG, [i13("nouveaux patients par an", "unités/an", mots="2026 /
                       i13("durée", "an"), i13("prix annuel net", "$/unité/an")])
 chk(lambda: any("mots de recherche refusés par la collecte (aucune lettre)" in x for x in s18b),
         "[L18] une phrase sans lettre reste refusée (seule la longueur est tolérée)")
+
+
+
+# ── [L19] le module « ordres de grandeur » (Q10, 2026-12-23 ; pur) ─────────────────────────────────
+from app.modules.ordres import contrat as OG  # noqa: E402
+
+def og_(*a_, **k_):
+    try:
+        return OG.controler(*a_, **k_)
+    except Exception as exc:  # noqa: BLE001
+        print(f"    (ordres levé : {type(exc).__name__} {exc})")
+        return None
+
+
+PL = OG.Borne("ventes de la ligne", 100.0, OG.PLANCHER, ferme=True)
+v_ok = og_("m", 120, 150, 200, (PL,))
+chk(lambda: v_ok.tient and not v_ok.signaux and v_ok.rapports == (("ventes de la ligne", 1.5),),
+    "[L19] une estimation au-dessus de son plancher tient ; le rapport à la borne est rendu")
+v_bas = og_("m", 50, 80, 90, (PL,))
+chk(lambda: not v_bas.tient and a(v_bas.refus, "toute la fourchette") and a(v_bas.refus, "ventes de la ligne"),
+    "[L19] toute la fourchette sous un plancher ferme : refus nommé (la borne nommée)")
+v_mi = og_("m", 50, 80, 120, (PL,))
+chk(lambda: v_mi.tient and a(v_mi.signaux, "le central"), "[L19] le central seul sous le plancher : un signal, pas un refus")
+v_souple = og_("m", 50, 80, 90, (OG.Borne("x", 100.0, OG.PLANCHER, ferme=False),))
+chk(lambda: v_souple.tient and a(v_souple.signaux, "toute la fourchette"), "[L19] une borne souple franchie : un signal")
+v_pf = og_("m", 300, 400, 500, (OG.Borne("marché", 250.0, OG.PLAFOND, ferme=True),))
+chk(lambda: not v_pf.tient and a(v_pf.refus, "au-dessus"), "[L19] toute la fourchette au-dessus d'un plafond ferme : refus")
+v_r = og_("m", 300, 400, 500, (OG.Borne("chiffre publié", 100.0, OG.REPERE, ferme=True),))
+v_r2 = og_("m", 200, 250, 300, (OG.Borne("chiffre publié", 100.0, OG.REPERE),))
+chk(lambda: v_r.tient and a(v_r.signaux, "plus de 3 fois") and not v_r2.signaux,
+    "[L19] un repère à plus de 3 fois : un signal, jamais un refus (même déclaré ferme) ; à 2,5 fois, rien")
+v_nan = og_("m", 1, float("nan"), 2, ())
+v_inv = og_("m", 3, 2, 1, ())
+v_vide = og_("m", 1, 2, 3, (OG.Borne("vide", 0.0, OG.PLANCHER, ferme=True),))
+chk(lambda: not v_nan.tient and not v_inv.tient and v_vide.tient and a(v_vide.signaux, "pas de valeur utilisable"),
+    "[L19] valeur non finie, fourchette inversée : refus ; une borne sans valeur : nommée, ignorée")
+chk(lambda: OG.referentiel()["facteur_d_ecart_au_repere"] == 3.0 and OG.VERSION_CONTRAT == "1.0.0",
+    "[L19] le facteur d'écart est au référentiel du module")
+
+
+def _og_refuse(r):
+    try:
+        OG.controler("m", 1, 2, 3, (), referentiel_=r)
+        return False
+    except ValueError:
+        return True
+
+
+chk(lambda: _og_refuse({"version": "x", "facteur_d_ecart_au_repere": 1.0}), "[L19] un facteur d'écart ≤ 1 est refusé")
+
+
+# ── [L20] lot 4b-4 : chercher les grandeurs d'une décomposition (société fictive, modèle simulé) ─────
+from app.modules.recherche import grandeurs as RG  # noqa: E402
+
+LE20 = "2026-12-23"
+
+
+def ach(nom, unite, mots, **kw):
+    return R.Ingredient(nom=nom, unite=unite, sort=R.A_CHERCHER, au_dehors=mots, perimetre="p", publieur="q",
+                        genre_du_publieur="étude de marché", correspond_a="aucune", **kw)
+
+
+DUREE = R.Ingredient(nom="durée de gamma", unite="an", sort=R.A_CHERCHER, perimetre="p", correspond_a="aucune",
+                     complete_par_le_code=True)
+M_GRAND = modele("grand · marché", ach("dépense des acheteurs", "$/an", "widget buyers annual spending"),
+                 ach("part consacrée", "(0-1)", "share spent on widgets"), motif="dépense × part")
+M_GAMMA = modele("gamma · pic", ach("nouveaux patients", "clients/an", "gamma disease new cases"), DUREE,
+                 ach("prix", "$/client/an", "gamma annual price"), motif="patients × durée × prix")
+M_BX = modele("bx · marché", ach("dépense des acheteurs", "$/an", "widget buyers annual spending"),
+              ach("part de x", "(0-1)", "beta x share nowhere"), motif="dépense × part")
+
+
+def af(cle, var, m, cols=A15):
+    return R.Fiche(ligne=cle, variable=var, sort=R.INTROUVABLE, modelisation=m, recherches=(DOS,))
+
+
+CA_A1 = fiche(GRAND, BASE, 1e9, 1e9, 1e9, cols=("A1",))
+AP20 = R.Approche(emetteur="Fictive", fiches=(af(GRAND, "taille_du_marche", M_GRAND),
+                                              af(GAMMA, "ventes_au_pic", M_GAMMA, cols=("",)),
+                                              af(BX, "taille_du_marche", M_BX)),
+                  suites=(), sans_voie=(), refus=(), non_lues=(), appels=(), depense_usd=0.0,
+                  version_referentiel=REF["version"])
+CO20 = R.courses_des_grandeurs(KF, AP20.fiches, le=LE20)
+par_s = {c.sujet: c for c in CO20}
+chk(lambda: len(CO20) == 6 and len(par_s["widget buyers annual spending"].grandeurs) == 2
+    and par_s["widget buyers annual spending"].genre == "chiffres_de_marche",
+    "[L20] une course par phrase distincte : une grandeur commune à deux lignes est cherchée une fois")
+chk(lambda: par_s["gamma average duration"].origine == R.ORIGINE_DUREE
+    and par_s["gamma average duration"].grandeurs == ((GAMMA, "ventes_au_pic", 1),),
+    "[L20] Q8 : la durée ajoutée par le code reçoit les mots du code (nom de la ligne + termes du référentiel)")
+chk(lambda: RG.mots_de_la_duree(KF, ("x × y (2L+)", ""), REF) == "x y 2L+ average duration",
+    "[L20] les signes qui ne sont ni lettre ni chiffre tombent des mots de la durée")
+chk(lambda: all(_acceptee(c) for c in CO20) and all(c.depuis == "2025-06-23" for c in CO20),
+    "[L20] chaque course est acceptée par la collecte (M2), ancienneté du dehors")
+
+W1 = "According to IDC, buyers spent $10.0 billion on widgets in 2026."
+W2 = "Gartner estimates buyers spent $12.0 billion on widgets in 2026."
+S1 = "IDC says 30% of that spending goes to widgets."
+S2 = "IDC says buyers grew their widget budgets by 130% over the decade."
+G1 = "The National Registry counts 5,000 new gamma cases each year."
+P1 = "According to Analysys, gamma is priced at $240,000 per year."
+DU = "Patients stayed on gamma therapy for a median of 18 months in the trial."
+DOCS20 = {"w-1": ("chiffres_de_marche", "https://news.test/w1", "2026-11-01", ["Widgets", W1, S1, S2]),
+          "w-2": ("chiffres_de_marche", "https://news.test/w2", "2026-10-01", ["Widgets", W2]),
+          "g-1": ("chiffres_de_marche", "https://news.test/g1", "2026-09-01", ["Registry", G1]),
+          "p-1": ("chiffres_de_marche", "https://news.test/p1", "2026-09-02", ["Pricing", P1]),
+          "own-d": ("annonces_importantes", "https://fictive.test/trial", "2026-08-01", ["Trial results", DU])}
+RAPPORTE = {"widget buyers annual spending": ("w-1", "w-2"), "share spent on widgets": ("w-1",),
+            "gamma disease new cases": ("g-1",), "gamma annual price": ("p-1",)}
+
+
+def _doc20(e):
+    genre, adr, publie, _ = DOCS20[e]
+    return M2.Document(empreinte=e, emetteur="Fictive", genre=genre,
+                       provenance=M2.Provenance(adaptateur="web", adresse=adr, publie_le=publie),
+                       type_media="text/html", taille=10,
+                       qualification=M2.Qualification(admise=True, niveau="B", motif=""), collecte_le=LE20)
+
+
+def recueil20(courses):
+    reps = []
+    for c in courses:
+        if c.sujet in RAPPORTE:
+            reps.append(M2.Reponse(demande=c.demande("Fictive"), documents=tuple(_doc20(e) for e in RAPPORTE[c.sujet]),
+                                   indisponibilite=None, depense=Depense(), collecte_le=LE20))
+        elif c.sujet == "beta x share nowhere":
+            reps.append(M2.Reponse(demande=c.demande("Fictive"), documents=(), depense=Depense(), collecte_le=LE20,
+                                   indisponibilite=M2.Indisponibilite(genre=c.genre, emetteur="Fictive",
+                                                                      raison="rien_publie", detail="aucun résultat")))
+    return M2.Recueil(emetteur="Fictive", reponses=tuple(reps))   # la durée : pas collectée (trouvée au dossier)
+
+
+async def monde20():
+    d = M3.DepotMemoire()
+    for e, (genre, adr, publie, lignes) in DOCS20.items():
+        lec, _ = lecture_m3(e, genre, publie, lignes)
+        await d.ranger_lecture({**lec, "adresse": adr}, lignes)
+    ed = EM.DepotMemoire()
+    await EM.etablir_fiche(ed, "Fictive", raison_sociale="Fictive Corp", auteur=EM.UTILISATEUR, motif="ouverture",
+                           le=LE20, lieux=[("site", "fictive.test")])
+    await EM.admettre_source(ed, source="news.test", portee=EM.PORTEE_GENERALE, natures=["interpretation"],
+                             niveau="B", auteur=EM.UTILISATEUR, motif="presse admise", le=LE20)
+    return d, await EM.lire_fiche(ed, "Fictive")
+
+
+class Simule20:
+    """Le modèle simulé de la lecture des grandeurs : documents en tête, puis la consigne, puis les grandeurs.
+    `faute` : une erreur injectée (« echelle » : les montants lus en millions ; « part » : 30 lu « 30 » en unités ;
+    « unite » : le prix rendu en $/an ; « sans_colonne » : la dépense rendue sans colonne)."""
+
+    def __init__(self, faute=""):
+        self.messages, self.faute = [], faute
+
+    async def completer(self, *, modele, consigne, message, temperature, max_jetons):
+        self.messages.append(message)
+        q = json.loads(message.split("GRANDEURS À CHERCHER\n", 1)[1])
+        ids = dict(re.findall(r"^=== (D\d+) · \S+ · publié le \S+ · (\S+) ===$", message, re.M))
+        D_ = {v.rsplit("/", 1)[1]: k for k, v in ids.items()}
+        f = self.faute
+        out = []
+        for g in q["grandeurs"]:
+            n, h = g["nom"], {"id": g["id"], "sort": "trouvee"}
+            mont = "million" if f == "echelle" else "milliard"
+            if n == "dépense des acheteurs" and "w1" in D_:
+                col = {"colonne": ""} if f == "sans_colonne" else per("A1")
+                h["sources"] = [
+                    {"cabinet": "IDC", "date_du_cabinet": "2026-10", "unite": "$/an", "valeurs": [
+                        {**col, "periode": "2026", "citation": cit(D_["w1"], 2, W1, "10.0", mont)}]},
+                    {"cabinet": "Gartner", "date_du_cabinet": "2026-09", "unite": "$/an", "valeurs": [
+                        {**per("A1", fin="2027-12-31" if f == "periode" else None), "periode": "2026",
+                     "citation": cit(D_["w2"], 2, W2, "12.0", mont)}]}]
+            elif n == "part consacrée" and "w1" in D_:
+                h["sources"] = [{"cabinet": "IDC", "unite": "pourcent", "valeurs": [
+                    {"colonne": "", "periode": "2026", "citation": cit(D_["w1"], 3, S1, "30",
+                                                                       "unite" if f == "part" else "pourcent")}]}]
+                if f == "part130":
+                    h["sources"][0]["valeurs"][0]["citation"] = cit(D_["w1"], 4, S2, "130", "pourcent")
+            elif n == "nouveaux patients" and "g1" in D_:
+                h["sources"] = [{"cabinet": "National Registry", "unite": "clients/an", "valeurs": [
+                    {"colonne": "", "periode": "chaque année", "citation": cit(D_["g1"], 2, G1, "5,000", "unite")}]}]
+            elif n == "prix" and "p1" in D_:
+                h["sources"] = [{"cabinet": "Analysys", "unite": "$/an" if f == "unite" else "$/client/an",
+                                 "valeurs": [{"colonne": "", "periode": "2026",
+                                              "citation": cit(D_["p1"], 2, P1, "240,000", "unite")}]}]
+            elif n == "durée de gamma" and "trial" in D_:
+                h["sources"] = [{"cabinet": "", "unite": "mois", "valeurs": [
+                    {"colonne": "", "periode": "essai", "citation": cit(D_["trial"], 2, DU, "18", "unite")}]}]
+            else:
+                h = {"id": g["id"], "sort": "pas_trouvee", "recherches": [{"ou": "D1", "cherche": n, "trouve": "rien"}]}
+            out.append(h)
+        return {"grandeurs": out}, Depense(modeles_usd=0.01)
+
+
+async def _l20(faute="", fiches_en_plus=(CA_A1,), sans_dossier=False):
+    d, fe = await monde20()
+    m = Simule20(faute)
+    chd = None if sans_dossier else await R.chemise(d, emetteur="Fictive", fiche_emetteur=fe)
+    ap = R.Approche(**{**AP20.__dict__, "fiches": AP20.fiches + tuple(fiches_en_plus)})
+    lu = await R.lire_les_grandeurs(d, KF, ap, recueil20(CO20), CO20, modele=m, le=LE20, auteur="m8-4b4",
+                                    raison_sociale="Fictive Corp", chemise_dossier=chd, fiche_emetteur=fe)
+    return lu, m
+
+
+L20 = run(_l20())
+lu20, m20 = L20 if L20 else (None, None)
+fi20 = {(tuple(f.ligne), f.variable): f for f in (lu20.fiches if lu20 else ())}
+gl20 = {(g.ligne, g.nom): g for g in (lu20.grandeurs if lu20 else ())}
+fg = fi20.get((GRAND, "taille_du_marche"))
+chk(lambda: fg.sort == R.ESTIMEE and [v.colonne for v in fg.valeurs] == ["A1"]
+    and abs(fg.valeurs[0].central - 3e9) < 1 and "colonnes sans valeur" in fg.motif and "A2" in fg.motif,
+    "[L20] le produit recalculé par le code (10 Md × 30 %) ; un montant ne vaut que pour sa colonne, les autres "
+    "restent vides, nommées (Q9)")
+dep = gl20.get((GRAND, "dépense des acheteurs"))
+chk(lambda: dep.sort == R.TROUVEE and (dep.valeurs[0].bas, dep.valeurs[0].central, dep.valeurs[0].haut) == (10e9, 10e9, 12e9)
+    and "2 sources" in dep.methode and "IDC" in dep.methode and len(dep.pieces) == 2,
+    "[L20] Q9 : deux sources — bas la plus basse, haut la plus haute, central la mieux rangée (à rang égal, la plus récente)")
+pt20 = gl20.get((GRAND, "part consacrée"))
+chk(lambda: abs(pt20.valeurs[0].central - 0.3) < 1e-12 and pt20.valeurs[0].colonne == ""
+    and "reconduite" in pt20.methode and "− 35 %" in pt20.methode,
+    "[L20] une part sans période reconduite à toutes les colonnes, dite ; une seule source : l'écart de son rang ; "
+    "l'unité écrite « pourcent » ramenée à « (0-1) » (mesuré NVDA 2026-12-23)")
+fgm = fi20.get((GAMMA, "ventes_au_pic"))
+du20 = gl20.get((GAMMA, "durée de gamma"))
+chk(lambda: fgm.sort == R.ESTIMEE and abs(fgm.valeurs[0].central - 5000 * 1.5 * 240000) < 1,
+    "[L20] le code convertit l'unité écrite (18 mois → 1,5 an) : 5 000 × 1,5 an × 240 000 $")
+chk(lambda: du20.sort == R.TROUVEE and du20.pieces[0].rang == R.SOCIETE
+    and [x.lieu for x in du20.recherches] == [R.DOSSIER] and du20.documents == 0,
+    "[L20] Q8 : la durée trouvée au dossier de la société (rang société), sans course au dehors")
+chk(lambda: m20 and "fictive.test/trial" in m20.messages[0].split("GRANDEURS À CHERCHER", 1)[0]
+    and "news.test" not in m20.messages[0]
+    and '"durée de gamma"' in m20.messages[0] and '"prix"' not in m20.messages[0],
+    "[L20] la lecture du dossier ne demande que la durée ajoutée par le code")
+fbx = fi20.get((BX, "taille_du_marche"))
+nul = gl20.get((BX, "part de x"))
+chk(lambda: fbx.sort == R.INTROUVABLE and nul.sort == R.INTROUVABLE
+    and "rien rapporté : rien_publie" in nul.recherches[-1].rendu and nul.recherches[-1].lieu == R.DEHORS
+    and gl20[(BX, "dépense des acheteurs")].sort == R.TROUVEE,
+    "[L20] I5 : une grandeur sans rien rapporté est introuvable, recherche nommée ; la décomposition reste sans valeur")
+chk(lambda: len(lu20.appels) == 4 and all(x.startswith("SOCIÉTÉ : Fictive Corp") for x in m20.messages)
+    and len({x.split("GRANDEURS À CHERCHER", 1)[0] for x in m20.messages[1:]}) == 1
+    and all(x.index("=== D1") < x.index("CONSIGNE.") < x.index("GRANDEURS À CHERCHER") for x in m20.messages),
+    "[L20] une lecture par décomposition ; au dehors, le même début pour toutes (cache), documents puis consigne")
+chk(lambda: all("{provenance}" not in x and "{jours_d_ecart}" not in x for x in m20.messages)
+    and "AU DEHORS" in m20.messages[1] and "dossier de la société (ses dépôts" in m20.messages[0],
+    "[L20] la consigne dit d'où viennent les documents et l'écart de dates accepté")
+ct20 = [c for c in lu20.controles if c.ligne == GRAND] if lu20 else []
+chk(lambda: len(ct20) == 1 and not ct20[0].refus and ct20[0].rapports and abs(ct20[0].rapports[0][1] - 3.0) < 1e-9,
+    "[L20] Q10 : le marché estimé posé contre les ventes de la ligne à la même colonne (rapport 3)")
+L20e = run(_l20("echelle"))
+fe20 = {(tuple(f.ligne), f.variable): f for f in L20e[0].fiches} if L20e else {}
+chk(lambda: fe20[(GRAND, "taille_du_marche")].sort == R.INTROUVABLE
+    and "ordre de grandeur refusé" in fe20[(GRAND, "taille_du_marche")].motif
+    and any(c.refus for c in L20e[0].controles),
+    "[L20] erreur injectée (montants lus en millions) : le marché sous les ventes de la ligne est refusé, nommé")
+L20s = run(_l20("echelle", fiches_en_plus=()))
+fs20 = {(tuple(f.ligne), f.variable): f for f in L20s[0].fiches} if L20s else {}
+chk(lambda: fs20[(GRAND, "taille_du_marche")].sort == R.ESTIMEE
+    and any("FY2025 (autre période : souple)" in n for c in L20s[0].controles if c.ligne == GRAND for n, _ in c.rapports),
+    "[L20] sans ventes à la même colonne, la dernière publiée sert de borne souple : un signal, pas un refus")
+L20p = run(_l20("part"))
+chk(lambda: L20p and "« part consacrée » · sans période : échelle 'unite' incompatible" in " | ".join(L20p[0].refus)
+    and {(tuple(f.ligne), f.variable): f for f in L20p[0].fiches}[(GRAND, "taille_du_marche")].sort == R.INTROUVABLE,
+    "[L20] erreur injectée (une part écrite 30 lue en unités) : refusée, nommée")
+L20q = run(_l20("part130"))
+chk(lambda: L20q and "part hors de [0, 1] (1.3)" in " | ".join(L20q[0].refus),
+    "[L20] une part publiée au-delà de 100 % est refusée, nommée")
+L20t = run(_l20("periode"))
+g20t = {(g.ligne, g.nom): g for g in L20t[0].grandeurs} if L20t else {}
+chk(lambda: "période du chiffre close le 2027-12-31" in " | ".join(L20t[0].refus)
+    and g20t[(GRAND, "dépense des acheteurs")].valeurs[0].haut < 12e9,
+    "[L20] un chiffre d'une autre période que sa colonne est refusé, nommé ; l'autre source reste")
+L20u = run(_l20("unite"))
+chk(lambda: L20u and "d'une autre dimension" in " | ".join(L20u[0].refus),
+    "[L20] une unité écrite d'une autre dimension que la grandeur : refusée, nommée")
+L20c = run(_l20("sans_colonne"))
+g20c = {(g.ligne, g.nom): g for g in L20c[0].grandeurs} if L20c else {}
+chk(lambda: "un montant sans colonne" in " | ".join(L20c[0].refus)
+    and g20c[(GRAND, "dépense des acheteurs")].valeurs[0].central == 12e9,
+    "[L20] un montant rendu sans colonne est refusé ; l'autre source reste")
+L20d = run(_l20(sans_dossier=True))
+g20d = {(g.ligne, g.nom): g for g in L20d[0].grandeurs} if L20d else {}
+chk(lambda: g20d[(GAMMA, "durée de gamma")].sort == R.INTROUVABLE
+    and "pas encore collectée" in g20d[(GAMMA, "durée de gamma")].recherches[-1].rendu,
+    "[L20] sans chemise du dossier, la durée part au dehors ; rien collecté : introuvable, nommé")
+r_dur = copy.deepcopy(REF)
+r_dur["grandeurs"]["duree"]["termes"] = "  "
+chk(lambda: _refuse(r_dur), "[L1] refusé : grandeurs — termes de la durée sans lettre")
+r_bo = copy.deepcopy(REF)
+r_bo["grandeurs"]["bornes"]["taille_du_marche"][0]["variable"] = "taille_du_marche"
+chk(lambda: _refuse(r_bo), "[L1] refusé : grandeurs — une hypothèse bornée par elle-même")
+r_rg = copy.deepcopy(REF)
+r_rg["grandeurs"]["rang_prefere"] = ["societe", "societe", "cabinet_cite"]
+chk(lambda: _refuse(r_rg), "[L1] refusé : grandeurs — un ordre des rangs incomplet")
+r_ue = copy.deepcopy(REF)
+r_ue["grandeurs"]["unites_ecrites"]["%"] = "pour-mille"
+chk(lambda: _refuse(r_ue), "[L1] refusé : grandeurs — un nom d'unité ramené hors de la liste fermée")
+
 
 sys.exit(B.summary())

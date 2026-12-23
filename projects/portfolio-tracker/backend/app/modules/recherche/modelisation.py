@@ -212,6 +212,7 @@ def _evaluer(m: C.Modelisation, cible: dict[str, int], colonnes: Sequence[str], 
                        + " [" + " × ".join(i.unite for i in m.ingredients) + "]")
         manques.append(f"{ou} : unités incompatibles, aucune valeur calculée")
     valeurs: list[C.Valeur] = []
+    trous: list[str] = []
     if not manques and all(x is not None for x in par_ingredient) and len(facteurs) == len(m.ingredients):
         for col in (colonnes or ("",)):
             trio = [1.0, 1.0, 1.0]
@@ -219,16 +220,20 @@ def _evaluer(m: C.Modelisation, cible: dict[str, int], colonnes: Sequence[str], 
             for ing, vals, f in zip(m.ingredients, par_ingredient, facteurs):
                 v = vals.get(col) or vals.get("")
                 if v is None:
-                    manques.append(f"{ou} › « {ing.nom} » : pas de valeur pour {col or 'sans période'}")
+                    # Lot 4b-4 (Q9, 2026-12-23) : une colonne qu'un ingrédient ne couvre pas reste vide, nommée ; les
+                    # colonnes couvertes gardent leur valeur (avant : toute la modélisation tombait).
+                    trous.append(f"{ou} › « {ing.nom} » : pas de valeur pour {col or 'sans période'}")
                     ok = False
                     break
                 trio = [trio[0] * v.bas * f, trio[1] * v.central * f, trio[2] * v.haut * f]
             if ok:
                 lo, mi, hi = sorted(trio) if trio[0] > trio[2] else trio
                 valeurs.append(C.Valeur(colonne=col, bas=lo, central=mi, haut=hi))
-        if manques:
-            valeurs = []
-    return C.Evaluation(tuple(valeurs), tuple(pieces), tuple(recherches), tuple(signaux), tuple(manques), profondeur)
+        if not valeurs:
+            manques += trous     # aucune colonne couverte : un manque
+            trous = []
+    return C.Evaluation(tuple(valeurs), tuple(pieces), tuple(recherches), tuple(signaux), tuple(manques), profondeur,
+                        tuple(trous))
 
 
 def evaluer(m: C.Modelisation, *, variable: str, colonnes: Sequence[str],
@@ -255,8 +260,9 @@ def modeliser(fiche: C.Fiche, m: C.Modelisation, classeur: m7.Classeur, *,
     if ev.manques or not ev.valeurs:
         return replace(fiche, sort=C.INTROUVABLE, valeurs=(), modelisation=m, recherches=recherches,
                        motif="; ".join(ev.manques + ev.signaux))
+    motif = m.motif + (" — colonnes sans valeur : " + " ; ".join(ev.trous) if ev.trous else "")
     return replace(fiche, sort=C.ESTIMEE, valeurs=ev.valeurs, pieces=ev.pieces, methode=C.METHODE_MODELISATION,
-                   modelisation=m, recherches=recherches, motif=m.motif)
+                   modelisation=m, recherches=recherches, motif=motif)
 
 
 def signaux_de_modelisation(fiche: C.Fiche, classeur: m7.Classeur, r: Mapping[str, Any]) -> tuple[str, ...]:

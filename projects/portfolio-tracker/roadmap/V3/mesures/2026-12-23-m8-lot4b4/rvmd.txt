@@ -1,0 +1,572 @@
+# RVMD — classeur rang 2595 ; périmètre 29 hypothèses + 4 en passe légère (couverture 100.0 %) ; lu ici : 33
+
+## Chemise : 23 documents, 1,453,954 caractères (≈ 363,488 jetons)
+  D1 presentation_aux_investisseurs  — 38 lignes, 884 car. — https://www.revmed.com/publications/
+  D2 annonces_importantes 2026-12-07 — 36 lignes, 3,652 car. — https://www.sec.gov/Archives/edgar/data/1628171/000119312526489708/0001193125-26-489708.txt
+  D3 comptes_intermediaires 2026-11-04 — 2033 lignes, 505,588 car. — https://www.sec.gov/Archives/edgar/data/1628171/000119312526447253/rvmd-20260930.htm
+  D4 derniers_comptes_annuels 2026-02-25 — 2444 lignes, 601,172 car. — https://www.sec.gov/Archives/edgar/data/1628171/000119312526071563/rvmd-20251231.htm
+  D5 liste_des_programmes_ou_produits  — 42 lignes, 1,000 car. — https://www.revmed.com/pipeline/
+  D6 document_de_convocation 2026-04-27 — 960 lignes, 182,779 car. — https://www.sec.gov/Archives/edgar/data/1628171/000119312526182453/d111313ddef14a.htm
+  D7 presentation_aux_investisseurs  — 83 lignes, 3,632 car. — https://ir.revmed.com/events-and-presentations
+  D8 annonces_importantes 2026-11-04 — 39 lignes, 3,760 car. — https://www.sec.gov/Archives/edgar/data/1628171/000119312526447193/0001193125-26-447193.txt
+  D9 annonces_importantes 2026-11-04 — 136 lignes, 27,489 car. — https://www.sec.gov/Archives/edgar/data/1628171/000119312526447193/0001193125-26-447193.txt
+  D10 annonces_importantes 2026-10-13 — 44 lignes, 6,631 car. — https://www.sec.gov/Archives/edgar/data/1628171/000162817126000004/0001628171-26-000004.txt
+  D11 annonces_importantes 2026-09-01 — 44 lignes, 7,599 car. — https://www.sec.gov/Archives/edgar/data/1628171/000119312526377362/0001193125-26-377362.txt
+  D12 annonces_importantes 2026-08-26 — 36 lignes, 3,474 car. — https://www.sec.gov/Archives/edgar/data/1628171/000119312526366931/0001193125-26-366931.txt
+  D13 annonces_importantes 2026-08-05 — 39 lignes, 3,737 car. — https://www.sec.gov/Archives/edgar/data/1628171/000119312526335039/0001193125-26-335039.txt
+  D14 annonces_importantes 2026-08-05 — 114 lignes, 21,772 car. — https://www.sec.gov/Archives/edgar/data/1628171/000119312526335039/0001193125-26-335039.txt
+  D15 annonces_importantes 2026-06-22 — 55 lignes, 7,491 car. — https://www.sec.gov/Archives/edgar/data/1628171/000119312526276718/0001193125-26-276718.txt
+  D16 annonces_importantes 2026-05-06 — 39 lignes, 3,726 car. — https://www.sec.gov/Archives/edgar/data/1628171/000119312526208918/0001193125-26-208918.txt
+  D17 annonces_importantes 2026-05-06 — 119 lignes, 19,586 car. — https://www.sec.gov/Archives/edgar/data/1628171/000119312526208918/0001193125-26-208918.txt
+  D18 annonces_importantes 2026-04-17 — 59 lignes, 12,892 car. — https://www.sec.gov/Archives/edgar/data/1628171/000119312526161800/0001193125-26-161800.txt
+  D19 annonces_importantes 2026-04-16 — 52 lignes, 7,310 car. — https://www.sec.gov/Archives/edgar/data/1628171/000119312526159289/0001193125-26-159289.txt
+  D20 annonces_importantes 2026-04-13 — 37 lignes, 6,258 car. — https://www.sec.gov/Archives/edgar/data/1628171/000119312526152039/0001193125-26-152039.txt
+  D21 annonces_importantes 2026-02-25 — 39 lignes, 3,749 car. — https://www.sec.gov/Archives/edgar/data/1628171/000119312526071517/0001193125-26-071517.txt
+  D22 annonces_importantes 2026-02-25 — 133 lignes, 18,719 car. — https://www.sec.gov/Archives/edgar/data/1628171/000119312526071517/0001193125-26-071517.txt
+  D23 liste_des_programmes_ou_produits  — 42 lignes, 1,001 car. — https://www.revmed.com/pipeline/
+  OMIS https://www.sec.gov/Archives/edgar/data/1628171/000119312526335104/rvmd-20260630.htm — plafond de 1600000 caractères atteint par des documents prioritaires
+  OMIS https://www.sec.gov/Archives/edgar/data/1628171/000119312526208969/rvmd-20260331.htm — plafond de 1600000 caractères atteint par des documents prioritaires
+
+## Lectures prévues : 17
+  #societe × reperes : consensus_des_analystes, prevision_de_la_direction
+  daraxonrasib × pdac 2l : croissance_de_long_terme, croissance_du_marche, part_de_marche, taille_du_marche
+  #couts × recherche_developpement : croissance_de_long_terme, montant_annuel
+  #couts × frais_commerciaux_administratifs : croissance_de_long_terme, montant_annuel
+  #couts × remuneration_en_actions : croissance_de_long_terme, montant_annuel
+  #couts × besoin_en_fonds_de_roulement : croissance_de_long_terme, montant_annuel
+  #couts × investissements_corporels : croissance_de_long_terme, montant_annuel
+  #couts × amortissements : croissance_de_long_terme, montant_annuel
+  #couts × cout_des_ventes : croissance_de_long_terme, montant_annuel
+  #couts × impot : croissance_de_long_terme, montant_annuel
+  zoldonrasib × crc 1l : annee_de_lancement, annee_du_pic, fin_d_exclusivite, probabilite_de_succes, ventes_au_pic
+  #societe × actions : dilution_nette
+  ras on inhibitors × #plateformes : depense_de_developpement
+  daraxonrasib × nsclc 2l : ventes_au_pic
+  daraxonrasib × pdac 1l : ventes_au_pic
+  daraxonrasib × pdac adjuvant : ventes_au_pic
+  zoldonrasib × pdac 1l : ventes_au_pic
+
+## Suites sans le modèle (27)
+  - #societe × reperes · consensus_des_analystes : repere — repère : ce qu'un tiers publie se lit, il ne se reconstruit pas
+  - #societe × reperes · prevision_de_la_direction : repere — repère : ce qu'un tiers publie se lit, il ne se reconstruit pas
+  - daraxonrasib × pdac 2l · croissance_de_long_terme : comparables — s'ancre sur des cas comparables (étape 4)
+  - daraxonrasib × pdac 2l · croissance_du_marche : comparables — s'ancre sur des cas comparables (étape 4)
+  - daraxonrasib × pdac 2l · part_de_marche : historique — se tire des derniers mois publiés (étape 2)
+  - #couts × recherche_developpement · croissance_de_long_terme : comparables — s'ancre sur des cas comparables (étape 4)
+  - #couts × recherche_developpement · montant_annuel : historique — se tire des derniers mois publiés (étape 2)
+  - #couts × frais_commerciaux_administratifs · croissance_de_long_terme : comparables — s'ancre sur des cas comparables (étape 4)
+  - #couts × frais_commerciaux_administratifs · montant_annuel : historique — se tire des derniers mois publiés (étape 2)
+  - #couts × remuneration_en_actions · croissance_de_long_terme : comparables — s'ancre sur des cas comparables (étape 4)
+  - #couts × remuneration_en_actions · montant_annuel : historique — se tire des derniers mois publiés (étape 2)
+  - #couts × besoin_en_fonds_de_roulement · croissance_de_long_terme : comparables — s'ancre sur des cas comparables (étape 4)
+  - #couts × besoin_en_fonds_de_roulement · montant_annuel : historique — se tire des derniers mois publiés (étape 2)
+  - #couts × investissements_corporels · croissance_de_long_terme : comparables — s'ancre sur des cas comparables (étape 4)
+  - #couts × investissements_corporels · montant_annuel : historique — se tire des derniers mois publiés (étape 2)
+  - #couts × amortissements · croissance_de_long_terme : comparables — s'ancre sur des cas comparables (étape 4)
+  - #couts × amortissements · montant_annuel : historique — se tire des derniers mois publiés (étape 2)
+  - #couts × cout_des_ventes · croissance_de_long_terme : comparables — s'ancre sur des cas comparables (étape 4)
+  - #couts × cout_des_ventes · montant_annuel : historique — se tire des derniers mois publiés (étape 2)
+  - #couts × impot · croissance_de_long_terme : comparables — s'ancre sur des cas comparables (étape 4)
+  - #couts × impot · montant_annuel : historique — se tire des derniers mois publiés (étape 2)
+  - zoldonrasib × crc 1l · annee_de_lancement : comparables — s'ancre sur des cas comparables (étape 4)
+  - zoldonrasib × crc 1l · annee_du_pic : comparables — s'ancre sur des cas comparables (étape 4)
+  - zoldonrasib × crc 1l · fin_d_exclusivite : comparables — s'ancre sur des cas comparables (étape 4)
+  - zoldonrasib × crc 1l · probabilite_de_succes : comparables — s'ancre sur des cas comparables (étape 4)
+  - #societe × actions · dilution_nette : historique — se tire des derniers mois publiés (étape 2)
+  - ras on inhibitors × #plateformes · depense_de_developpement : historique — se tire des derniers mois publiés (étape 2)
+
+## Lignes à décomposer (6, plafond restant 1.0000 $)
+  daraxonrasib × pdac 2l : ['taille_du_marche']
+  zoldonrasib × crc 1l : ['ventes_au_pic']
+  daraxonrasib × nsclc 2l : ['ventes_au_pic']
+  daraxonrasib × pdac 1l : ['ventes_au_pic']
+  daraxonrasib × pdac adjuvant : ['ventes_au_pic']
+  zoldonrasib × pdac 1l : ['ventes_au_pic']
+  [lecture #1] 1457364 car. — 0.02419 $ (cumul 0.0242 $) — 13 s
+  [lecture #2] 1457449 car. — 0.00097 $ (cumul 0.0252 $) — 12 s
+  [lecture #3] 1457464 car. — 0.00105 $ (cumul 0.0262 $) — 18 s
+  [lecture #4] 1457439 car. — 0.00098 $ (cumul 0.0272 $) — 9 s
+  [lecture #5] 1457445 car. — 0.00101 $ (cumul 0.0282 $) — 10 s
+  [lecture #6] 1457438 car. — 0.00100 $ (cumul 0.0292 $) — 8 s
+
+## Modélisations gardées (6)
+- daraxonrasib × pdac 2l · taille_du_marche = Nouveaux cas de cancer du pancréas diagnostiqués par an aux États-Unis [clients/an] × Durée moyenne pendant laquelle chacun des « Nouveaux cas de cancer du pancréas diagnostiqués par an aux États-Unis » reste payant [an] × Part des cas de cancer du pancréas diagnostiqués au stade métastatique (stade IV) [(0-1)] × Part des patients métastatiques atteignant la deuxième ligne de traitement systémique (et au-delà) [(0-1)] × Prix de liste (WAC) annuel du daraxonrasib par patient [$/client/an] × Part du prix de liste effectivement encaissée après remises, ristournes et co-paiements (gross-to-net) [(0-1)]
+    motif : La taille du marché de la ligne (dépense annuelle des payeurs américains pour le traitement de 2L+ PDAC métastatique, au prix net encaissé par le vendeur) n'est publiée par personne telle quelle : elle se reconstitue en partant d'une population de patients mesurée par des registres/statistiques publiques, en la ramenant au périmètre 2L+ métastatique par des parts de stade et de ligne publiées par des registres et sociétés de conseil, puis en la valorisant par un prix net par patient et par an issu des prix publiés (WAC) corrigé des remises publiées par les autorités et les payeurs.
+    · Nouveaux cas de cancer du pancréas diagnostiqués par an aux États-Unis [= population_observable] — États-Unis, tous stades, cancer du pancréas (adénocarcinome canalaire), année de la période — registre ou autorité (registre ou autorité) — cherché par « American Cancer Society Cancer Facts and Figures pancreatic cancer estimated new cases » (12 mots)
+    · (AJOUTÉE PAR LE CODE) Durée moyenne pendant laquelle chacun des « Nouveaux cas de cancer du pancréas diagnostiqués par an aux États-Unis » reste payant [= aucune] — États-Unis, tous stades, cancer du pancréas (adénocarcinome canalaire), année de la période —  () — cherché par «  » (0 mots)
+    · Part des cas de cancer du pancréas diagnostiqués au stade métastatique (stade IV) [= taux_de_penetration] — États-Unis, cancer du pancréas, tous âges, année de la période — registre ou autorité (registre ou autorité) — cherché par « SEER cancer stat facts pancreas distant stage percent » (8 mots)
+    · Part des patients métastatiques atteignant la deuxième ligne de traitement systémique (et au-delà) [= taux_de_penetration] — États-Unis, adénocarcinome canalaire du pancréas métastatique, patients traités en 1L puis éligibles à une 2L+ — étude de marché (étude de marché) — cherché par « metastatic pancreatic cancer second line treatment rate real world » (9 mots)
+    · Prix de liste (WAC) annuel du daraxonrasib par patient [= prix_unitaire] — États-Unis, RASONQUE 30 jours d'approvisionnement à la dose quotidienne recommandée, 12 mois — prix publié (prix publié) — cherché par « RASONQUE daraxonrasib wholesale acquisition cost 30-day supply » (7 mots)
+    · Part du prix de liste effectivement encaissée après remises, ristournes et co-paiements (gross-to-net) [= part_consacree] — États-Unis, médicaments oncologiques oraux sous bénéfice pharmacie, Medicare Part D et assurances commerciales, année de la période — statistique publique (statistique publique) — cherché par « Medicare Part D oncology drug gross-to-net discount rebate percentage » (9 mots)
+    SIGNAUX DU CODE : aucune recherche nommée
+- zoldonrasib × crc 1l · ventes_au_pic = Nouveaux cas annuels de cancer colorectal aux États-Unis [clients/an] × Durée moyenne pendant laquelle chacun des « Nouveaux cas annuels de cancer colorectal aux États-Unis » reste payant [an] × Part des tumeurs colorectales porteuses d'une mutation KRAS G12D [(0-1)] × Taux d'adoption de zoldonrasib en 1L chez les patients KRAS G12D CRC (part des patients éligibles traités) [(0-1)] × Prix annuel de traitement encaissé par le vendeur (net de remises) [$/client/an]
+    motif : Les ventes au pic d'une ligne en développement ne se publient pas ; on les reconstitue en partant de la population de patients atteints de la maladie dans le périmètre (incidence publiée par les registres du cancer), en la restreignant par la part des tumeurs portant la mutation ciblée (fréquence mutationnelle publiée par les registres/génomique), puis en appliquant le taux d'adoption de l'offre et le prix annuel de traitement encaissé par le vendeur (prix publié).
+    · Nouveaux cas annuels de cancer colorectal aux États-Unis [= population_observable] — États-Unis, cancer colorectal, incidence annuelle, 1L — registre ou autorité (registre ou autorité) — cherché par « American Cancer Society Cancer Facts and Figures colorectal cancer new cases incidence » (12 mots)
+    · (AJOUTÉE PAR LE CODE) Durée moyenne pendant laquelle chacun des « Nouveaux cas annuels de cancer colorectal aux États-Unis » reste payant [= aucune] — États-Unis, cancer colorectal, incidence annuelle, 1L —  () — cherché par «  » (0 mots)
+    · Part des tumeurs colorectales porteuses d'une mutation KRAS G12D [= aucune] — États-Unis, cancer colorectal, patients avec mutation KRAS G12D — registre ou autorité (registre ou autorité) — cherché par « KRAS G12D mutation frequency colorectal cancer Foundation Medicine prevalence » (9 mots)
+    · Taux d'adoption de zoldonrasib en 1L chez les patients KRAS G12D CRC (part des patients éligibles traités) [= taux_de_penetration] — États-Unis, 1L métastatique KRAS G12D CRC, part de marché de la ligne — étude de marché (étude de marché) — cherché par « zoldonrasib market share first-line KRAS G12D colorectal cancer analyst forecast » (10 mots)
+    · Prix annuel de traitement encaissé par le vendeur (net de remises) [= prix_unitaire] — États-Unis, traitement annuel zoldonrasib en 1L CRC, prix net au fabricant — prix publié (prix publié) — cherché par « zoldonrasib annual net price WAC gross-to-net colorectal cancer » (8 mots)
+    SIGNAUX DU CODE : aucune recherche nommée
+- daraxonrasib × nsclc 2l · ventes_au_pic = Nouveaux cas de cancer du poumon (CBNPC) diagnostiqués par an aux États-Unis [unités/an] × Durée moyenne pendant laquelle chacun des « Nouveaux cas de cancer du poumon (CBNPC) diagnostiqués par an aux États-Unis » reste payant [an] × Part des CBNPC diagnostiqués au stade métastatique (ou devenant métastatiques) [(0-1)] × Part des CBNPC métastatiques porteurs d'une mutation RAS (G12/G13/Q61, hors G12C si périmètre) [(0-1)] × Part des patients RAS mutant 2L+ effectivement traités par une thérapie ciblée orale à ce stade [(0-1)] × Prix net annuel encaissé par le laboratoire par patient traité (après remises et intermédiaires) [$/client/an]
+    motif : Les ventes au pic d'une ligne en développement ne se publient pas ; on les reconstitue en partant de la population de patients atteints (incidence publiée par les registres du cancer), en la restreignant au périmètre de la ligne (NSCLC métastatique, 2L+, mutant RAS), puis en appliquant l'adoption et le prix net encaissé par le vendeur. Chaque étage se publie sous la responsabilité d'un tiers : incidence par les registres, mix mutationnel par la littérature/génomique, calendrier de traitement par les registres et sociétés comparables, prix par les prix publiés.
+    · Nouveaux cas de cancer du poumon (CBNPC) diagnostiqués par an aux États-Unis [= population_observable] — États-Unis, CBNPC, tous stades, année du pic — registre ou autorité (registre ou autorité) — cherché par « SEER cancer statistics lung and bronchus incidence new cases per year » (11 mots)
+    · (AJOUTÉE PAR LE CODE) Durée moyenne pendant laquelle chacun des « Nouveaux cas de cancer du poumon (CBNPC) diagnostiqués par an aux États-Unis » reste payant [= aucune] — États-Unis, CBNPC, tous stades, année du pic —  () — cherché par «  » (0 mots)
+    · Part des CBNPC diagnostiqués au stade métastatique (ou devenant métastatiques) [= taux_de_penetration] — États-Unis, CBNPC, stade IV / métastatique — registre ou autorité (registre ou autorité) — cherché par « SEER stage distribution distant metastatic non-small cell lung cancer percent » (10 mots)
+    · Part des CBNPC métastatiques porteurs d'une mutation RAS (G12/G13/Q61, hors G12C si périmètre) [= taux_de_penetration] — États-Unis, CBNPC métastatique, mutations KRAS/RAS — étude de marché (étude de marché) — cherché par « KRAS mutation prevalence non-small cell lung cancer Foundation Medicine frequency » (10 mots)
+    · Part des patients RAS mutant 2L+ effectivement traités par une thérapie ciblée orale à ce stade [= part_de_marche] — États-Unis, CBNPC métastatique RAS mutant, après 1L (immunothérapie + platine) — société comparable ou concurrente (société comparable ou concurrente) — cherché par « KRAS G12C inhibitor second line uptake share of treated patients NSCLC » (11 mots)
+    · Prix net annuel encaissé par le laboratoire par patient traité (après remises et intermédiaires) [= prix_unitaire] — États-Unis, CBNPC 2L+, tarif annuel net au fabricant — prix publié (prix publié) — cherché par « annual net price oral oncology drug US WAC gross-to-net discount » (10 mots)
+    SIGNAUX DU CODE : aucune recherche nommée
+- daraxonrasib × pdac 1l · ventes_au_pic = Nouveaux cas de cancer du pancréas diagnostiqués par an aux États-Unis (incidence) [clients/an] × Durée moyenne pendant laquelle chacun des « Nouveaux cas de cancer du pancréas diagnostiqués par an aux États-Unis (incidence) » reste payant [an] × Part des cas de cancer du pancréas diagnostiqués au stade métastatique et recevant une première ligne de traitement systémique [(0-1)] × Part des patients éligibles traités par daraxonrasib en 1L PDAC au pic (adoption du prescripteur) [(0-1)] × Prix net annuel encaissé par le laboratoire par patient traité (après remises, rebates et ristournes) [$/client/an]
+    motif : Les ventes au pic d'une ligne en développement ne se publient pas ; on les reconstitue en partant de la population de patients éligibles au libellé (PDAC métastatique, 1L) publiée par les registres de cancer, en la réduisant par la part réellement traitée et adoptant le produit, puis en valorisant chaque patient-année au prix net encaissé par le vendeur. Chaque étage se publie sous la responsabilité d'un tiers : incidence et survie par les registres, adoption par les études de marché, prix par les bases de prix de vente et les publications de remboursement.
+    · Nouveaux cas de cancer du pancréas diagnostiqués par an aux États-Unis (incidence) [= population_observable] — États-Unis, adénocarcinome pancréatique, tous stades, année du pic — registre ou autorité (registre ou autorité) — cherché par « SEER cancer stat facts pancreas incidence new cases per year » (10 mots)
+    · (AJOUTÉE PAR LE CODE) Durée moyenne pendant laquelle chacun des « Nouveaux cas de cancer du pancréas diagnostiqués par an aux États-Unis (incidence) » reste payant [= aucune] — États-Unis, adénocarcinome pancréatique, tous stades, année du pic —  () — cherché par «  » (0 mots)
+    · Part des cas de cancer du pancréas diagnostiqués au stade métastatique et recevant une première ligne de traitement systémique [= taux_de_penetration] — États-Unis, PDAC métastatique, 1L, année du pic — étude de marché (étude de marché) — cherché par « metastatic pancreatic cancer first-line treatment rate real-world » (7 mots)
+    · Part des patients éligibles traités par daraxonrasib en 1L PDAC au pic (adoption du prescripteur) [= part_de_marche] — États-Unis, PDAC métastatique 1L, RAS mutant, année du pic — étude de marché (étude de marché) — cherché par « daraxonrasib pancreatic cancer market share forecast analyst » (7 mots)
+    · Prix net annuel encaissé par le laboratoire par patient traité (après remises, rebates et ristournes) [= valeur_par_unite] — États-Unis, daraxonrasib, PDAC métastatique, prix de gros moins remises, année du pic — prix publié (prix publié) — cherché par « daraxonrasib wholesale acquisition cost annual net price pancreatic cancer » (9 mots)
+    SIGNAUX DU CODE : aucune recherche nommée
+- daraxonrasib × pdac adjuvant · ventes_au_pic = Nouveaux cas de cancer du pancréas diagnostiqués par an (incidence) [clients/an] × Part des cas de cancer du pancréas opérés (résécables) et éligibles à un traitement adjuvant [(0-1)] × Part des patients adjuvants traités par un inhibiteur RAS(ON) plutôt que chimiothérapie seule [(0-1)] × Durée moyenne du traitement adjuvant (mois de traitement par patient) [mois] × Prix net mensuel encaissé par le laboratoire (après remises et ristournes) [$/unité/mois]
+    motif : Les ventes au pic d'un daraxonrasib en adjuvant PDAC se décomposent en population annuelle de patients éligibles (incidence PDAC réséqué, États-Unis et marchés couverts), taux de pénétration de l'adjuvant RAS(ON) chez ces patients, durée de traitement adjuvant et prix net encaissé par le laboratoire. L'incidence du cancer du pancréas se publie (registres du cancer, statistiques nationales) ; la part réséquée et la durée de traitement adjuvant se publient dans les recommandations et la littérature clinique ; le prix net se déduit du prix de liste publié et des remises publiées par les autorités de remboursement.
+    · Nouveaux cas de cancer du pancréas diagnostiqués par an (incidence) [= population_observable] — États-Unis, population adulte, cancer du pancréas invasif, année de référence — registre ou autorité (registre ou autorité) — cherché par « SEER cancer stat facts pancreas incidence new cases per year » (10 mots)
+    · Part des cas de cancer du pancréas opérés (résécables) et éligibles à un traitement adjuvant [= taux_de_penetration] — PDAC non métastatique réséqué, patients adultes, pratique américaine — registre ou autorité (registre ou autorité) — cherché par « pancreatic cancer resection rate adjuvant eligible proportion » (7 mots)
+    · Part des patients adjuvants traités par un inhibiteur RAS(ON) plutôt que chimiothérapie seule [= part_de_marche] — PDAC réséqué adjuvant, États-Unis, années de pic de la ligne — étude de marché (étude de marché) — cherché par « adjuvant pancreatic cancer RAS inhibitor market share forecast » (8 mots)
+    · Durée moyenne du traitement adjuvant (mois de traitement par patient) [= aucune] — PDAC réséqué, schéma adjuvant daraxonrasib, durée de traitement prévue — registre ou autorité (registre ou autorité) — cherché par « adjuvant pancreatic cancer treatment duration months daraxonrasib » (7 mots)
+    · Prix net mensuel encaissé par le laboratoire (après remises et ristournes) [= prix_unitaire] — États-Unis, daraxonrasib, prix de liste mensuel moins remises publiées (Medicare, 340B, co-pay) — prix publié (prix publié) — cherché par « daraxonrasib wholesale acquisition cost monthly net price gross-to-net » (8 mots)
+    SIGNAUX DU CODE : aucune recherche nommée
+- zoldonrasib × pdac 1l · ventes_au_pic = Nouveaux cas de cancer du pancréas diagnostiqués par an aux États-Unis [clients/an] × Durée moyenne pendant laquelle chacun des « Nouveaux cas de cancer du pancréas diagnostiqués par an aux États-Unis » reste payant [an] × Part des cancers du pancréas porteurs d'une mutation RAS G12D [(0-1)] × Part des patients atteints de PDAC métastatique traités en première ligne [(0-1)] × Part de marché attendue de zoldonrasib dans le PDAC 1L RAS G12D [(0-1)] × Prix annuel de traitement par zoldonrasib (liste ou net attendu) [$/client/an]
+    motif : Les ventes au pic d'une ligne en développement ne se publient pas ; on les reconstitue en partant de la population de patients atteints de la maladie dans la zone (registres et statistiques publiques), en la ramenant au périmètre de l'indication et de la ligne de traitement par des parts épidémiologiques publiées (taux de mutation, proportion traitée en 1L), puis en appliquant un taux de pénétration et un prix annuel par patient issus de sources externes (études de marché, prix publiés).
+    · Nouveaux cas de cancer du pancréas diagnostiqués par an aux États-Unis [= population_observable] — États-Unis, cancer du pancréas, incidence annuelle, tous stades — registre ou autorité (registre ou autorité) — cherché par « American Cancer Society Cancer Facts and Figures pancreatic cancer estimated new cases » (12 mots)
+    · (AJOUTÉE PAR LE CODE) Durée moyenne pendant laquelle chacun des « Nouveaux cas de cancer du pancréas diagnostiqués par an aux États-Unis » reste payant [= aucune] — États-Unis, cancer du pancréas, incidence annuelle, tous stades —  () — cherché par «  » (0 mots)
+    · Part des cancers du pancréas porteurs d'une mutation RAS G12D [= taux_de_penetration] — PDAC, patients avec mutation KRAS G12D identifiée, États-Unis — étude de marché (étude de marché) — cherché par « KRAS G12D mutation frequency pancreatic ductal adenocarcinoma Foundation Medicine » (9 mots)
+    · Part des patients atteints de PDAC métastatique traités en première ligne [= taux_de_penetration] — PDAC métastatique, première ligne de traitement systémique, États-Unis — étude de marché (étude de marché) — cherché par « metastatic pancreatic cancer first-line treatment rate real-world » (7 mots)
+    · Part de marché attendue de zoldonrasib dans le PDAC 1L RAS G12D [= part_de_marche] — PDAC métastatique 1L, mutation RAS G12D, États-Unis, au pic — étude de marché (étude de marché) — cherché par « zoldonrasib market share forecast pancreatic cancer G12D » (7 mots)
+    · Prix annuel de traitement par zoldonrasib (liste ou net attendu) [= prix_unitaire] — PDAC, traitement oral en monothérapie ou combinaison, États-Unis, prix annuel par patient — prix publié (prix publié) — cherché par « zoldonrasib annual cost of therapy price pancreatic cancer » (8 mots)
+    SIGNAUX DU CODE : aucune recherche nommée
+
+## Sans voie (0)
+
+## Refus (1)
+  - daraxonrasib × NSCLC · 2L+ [RAS G12 / RAS mutant] : hypothèse inconnue 'H2' dans la réponse
+
+## Bilan de la proposition : 6 modélisations gardées, 27 suites sans le modèle, 1 refus, 0 sans voie ; 6 appels, 0.0292 $
+
+## Courses des grandeurs (30)
+  « American Cancer Society Cancer Facts and Figures pancreatic cancer estimated new cases » (12 mots) — proposés avec la décomposition — 2 grandeur(s)
+  « daraxonrasib PDAC 2L+ average duration » (5 mots) — durée ajoutée par le code : nom de la ligne et termes du référentiel — 1 grandeur(s)
+  « SEER cancer stat facts pancreas distant stage percent » (8 mots) — proposés avec la décomposition — 1 grandeur(s)
+  « metastatic pancreatic cancer second line treatment rate real world » (9 mots) — proposés avec la décomposition — 1 grandeur(s)
+  « RASONQUE daraxonrasib wholesale acquisition cost 30-day supply » (7 mots) — proposés avec la décomposition — 1 grandeur(s)
+  « Medicare Part D oncology drug gross-to-net discount rebate percentage » (9 mots) — proposés avec la décomposition — 1 grandeur(s)
+  « American Cancer Society Cancer Facts and Figures colorectal cancer new cases incidence » (12 mots) — proposés avec la décomposition — 1 grandeur(s)
+  « zoldonrasib CRC 1L KRAS G12D average duration » (7 mots) — durée ajoutée par le code : nom de la ligne et termes du référentiel — 1 grandeur(s)
+  « KRAS G12D mutation frequency colorectal cancer Foundation Medicine prevalence » (9 mots) — proposés avec la décomposition — 1 grandeur(s)
+  « zoldonrasib market share first-line KRAS G12D colorectal cancer analyst forecast » (10 mots) — proposés avec la décomposition — 1 grandeur(s)
+  « zoldonrasib annual net price WAC gross-to-net colorectal cancer » (8 mots) — proposés avec la décomposition — 1 grandeur(s)
+  « SEER cancer statistics lung and bronchus incidence new cases per year » (11 mots) — proposés avec la décomposition — 1 grandeur(s)
+  « daraxonrasib NSCLC 2L+ RAS G12 RAS mutant average duration » (9 mots) — durée ajoutée par le code : nom de la ligne et termes du référentiel — 1 grandeur(s)
+  « SEER stage distribution distant metastatic non-small cell lung cancer percent » (10 mots) — proposés avec la décomposition — 1 grandeur(s)
+  « KRAS mutation prevalence non-small cell lung cancer Foundation Medicine frequency » (10 mots) — proposés avec la décomposition — 1 grandeur(s)
+  « KRAS G12C inhibitor second line uptake share of treated patients NSCLC » (11 mots) — proposés avec la décomposition — 1 grandeur(s)
+  « annual net price oral oncology drug US WAC gross-to-net discount » (10 mots) — proposés avec la décomposition — 1 grandeur(s)
+  « SEER cancer stat facts pancreas incidence new cases per year » (10 mots) — proposés avec la décomposition — 2 grandeur(s)
+  « daraxonrasib PDAC 1L average duration » (5 mots) — durée ajoutée par le code : nom de la ligne et termes du référentiel — 1 grandeur(s)
+  « metastatic pancreatic cancer first-line treatment rate real-world » (7 mots) — proposés avec la décomposition — 2 grandeur(s)
+  « daraxonrasib pancreatic cancer market share forecast analyst » (7 mots) — proposés avec la décomposition — 1 grandeur(s)
+  « daraxonrasib wholesale acquisition cost annual net price pancreatic cancer » (9 mots) — proposés avec la décomposition — 1 grandeur(s)
+  « pancreatic cancer resection rate adjuvant eligible proportion » (7 mots) — proposés avec la décomposition — 1 grandeur(s)
+  « adjuvant pancreatic cancer RAS inhibitor market share forecast » (8 mots) — proposés avec la décomposition — 1 grandeur(s)
+  « adjuvant pancreatic cancer treatment duration months daraxonrasib » (7 mots) — proposés avec la décomposition — 1 grandeur(s)
+  « daraxonrasib wholesale acquisition cost monthly net price gross-to-net » (8 mots) — proposés avec la décomposition — 1 grandeur(s)
+  « zoldonrasib PDAC 1L average duration » (5 mots) — durée ajoutée par le code : nom de la ligne et termes du référentiel — 1 grandeur(s)
+  « KRAS G12D mutation frequency pancreatic ductal adenocarcinoma Foundation Medicine » (9 mots) — proposés avec la décomposition — 1 grandeur(s)
+  « zoldonrasib market share forecast pancreatic cancer G12D » (7 mots) — proposés avec la décomposition — 1 grandeur(s)
+  « zoldonrasib annual cost of therapy price pancreatic cancer » (8 mots) — proposés avec la décomposition — 1 grandeur(s)
+
+## Collecte (M2, moteur réel)
+  « American Cancer Society Cancer Facts and Figures pancreatic cancer estimated new cases » : 4 documents (0.0150 $)
+     - https://www.cancer.org/content/dam/cancer-org/research/cancer-facts-and-statistics/annual-cancer-facts-and-figures/2026/2026-cancer-facts-and-figures.pdf · publié ? · NON ADMISE : aucune admission ne couvre cancer.org
+     - https://www.cancer.org/cancer/types/pancreatic-cancer/about/key-statistics.html · publié 2026-01-13 · NON ADMISE : aucune admission ne couvre cancer.org
+     - https://www.cancer.org/content/dam/cancer-org/research/cancer-facts-and-statistics/annual-cancer-facts-and-figures/2026/mr6-leading-sites-2026-branded.pdf · publié ? · NON ADMISE : aucune admission ne couvre cancer.org
+     - https://www.cancer.org/research/cancer-facts-statistics/all-cancer-facts-figures/2026-cancer-facts-figures.html · publié ? · NON ADMISE : aucune admission ne couvre cancer.org
+  « daraxonrasib PDAC 2L+ average duration » : 3 documents (0.0230 $)
+     - https://ir.revmed.com/node/12996/pdf · publié ? · admise
+     - https://pmc.ncbi.nlm.nih.gov/articles/PMC13539521/ · publié 2026-08-04 · NON ADMISE : aucune admission ne couvre pmc.ncbi.nlm.nih.gov
+     - https://ir.revmed.com/node/12001/html · publié 2025-09-10 · admise
+  « SEER cancer stat facts pancreas distant stage percent » : 3 documents (0.0150 $)
+     - https://seer.cancer.gov/statfacts/html/pancreas.html · publié ? · NON ADMISE : aucune admission ne couvre seer.cancer.gov
+     - https://www.cancer.gov/types/pancreatic/survival · publié 2026-07-30 · NON ADMISE : aucune admission ne couvre cancer.gov
+     - https://www.cancer.org/cancer/types/pancreatic-cancer/detection-diagnosis-staging/survival-rates.html · publié 2026-01-13 · NON ADMISE : aucune admission ne couvre cancer.org
+  « metastatic pancreatic cancer second line treatment rate real world » : 1 documents (0.0070 $)
+     - https://pmc.ncbi.nlm.nih.gov/articles/PMC5553956/ · publié ? · NON ADMISE : aucune admission ne couvre pmc.ncbi.nlm.nih.gov
+  « RASONQUE daraxonrasib wholesale acquisition cost 30-day supply » : 5 documents (0.0070 $)
+     - https://ir.revmed.com/static-files/753db790-37e5-4532-8991-242986510878 · publié ? · admise
+     - https://www.managedhealthcareexecutive.com/view/fda-approves-first-in-class-therapy-for-metastatic-pancreatic-cancer · publié 2026-08-26 · NON ADMISE : aucune admission ne couvre managedhealthcareexecutive.com
+     - https://www.newsweek.com/rasonque-fda-approval-pancreatic-cancer-cost-availability-12371530 · publié ? · NON ADMISE : aucune admission ne couvre newsweek.com
+     - https://insights.citeline.com/scrip/therapeutic-category/anticancer/revolution-ready-to-market-rasonque-as-pancreatic-cancer-standard-of-care-6UUSCCTERZAIVFULYDOVK5PVSM/ · publié 2026-08-26 · NON ADMISE : aucune admission ne couvre insights.citeline.com
+     - https://finance.yahoo.com/personal-finance/banking/article/new-pancreatic-cancer-drug-carries-a-39800-monthly-list-price-what-to-know-190556221.html · publié 2026-08-28 · NON ADMISE : aucune admission ne couvre finance.yahoo.com
+  « Medicare Part D oncology drug gross-to-net discount rebate percentage » : 3 documents (0.0150 $)
+     - https://www.lek.com/sites/default/files/insights/pdf-attachments/refining-gross-to-net.pdf · publié ? · NON ADMISE : aucune admission ne couvre lek.com
+     - https://insights.citeline.com/pink-sheet/market-access/government-payers/medicare/real-savings-medicare-negotiated-discounts-on-cancer-drugs-range-from-40-60-V3H5FERZ7VFGRC6PX2S56U7XJ4/ · publié 2025-11-28 · NON ADMISE : aucune admission ne couvre insights.citeline.com
+     - https://offlabel.emmadurr.com/cost/drug-prices/ · publié ? · NON ADMISE : aucune admission ne couvre offlabel.emmadurr.com
+  « American Cancer Society Cancer Facts and Figures colorectal cancer new cases incidence » : 5 documents (0.0150 $)
+     - https://www.cancer.org/research/cancer-facts-statistics/colorectal-cancer-facts-figures.html · publié ? · NON ADMISE : aucune admission ne couvre cancer.org
+     - https://acsjournals.onlinelibrary.wiley.com/doi/full/10.3322/caac.70067 · publié 2026-03-01 · NON ADMISE : aucune admission ne couvre acsjournals.onlinelibrary.wiley.com
+     - https://www.cancer.org/cancer/types/colon-rectal-cancer/about/key-statistics.html · publié 2026-01-14 · NON ADMISE : aucune admission ne couvre cancer.org
+     - https://www.cancer.org/content/dam/cancer-org/research/cancer-facts-and-statistics/colorectal-cancer-facts-and-figures/crc-2026/crc-2026-fast-facts.pdf · publié ? · NON ADMISE : aucune admission ne couvre cancer.org
+     - https://www.cancer.org/research/cancer-facts-statistics/all-cancer-facts-figures/2026-cancer-facts-figures.html · publié ? · NON ADMISE : aucune admission ne couvre cancer.org
+  « zoldonrasib CRC 1L KRAS G12D average duration » : 5 documents (0.0150 $)
+     - https://clinicaltrials.gov/study/NCT07989293 · publié 2026-12-11 · NON ADMISE : aucune admission ne couvre clinicaltrials.gov
+     - https://revmed.gcs-web.com/static-files/9a8ae7df-d9c5-45d5-9d68-e0b0ebbe5973 · publié ? · NON ADMISE : aucune admission ne couvre revmed.gcs-web.com
+     - https://revmed.gcs-web.com/static-files/9a8ae7df-d9c5-45d5-9d68-e0b0ebbe5973 · publié ? · NON ADMISE : aucune admission ne couvre revmed.gcs-web.com
+     - https://www.revmed.com/wp-content/uploads/2026/07/ESMO-GI_Zoldon-Chemo_11-FINAL.pdf · publié ? · admise
+     - https://www.revmed.com/wp-content/uploads/2026/07/ESMO-GI_Zoldon-Chemo_11-FINAL.pdf · publié ? · admise
+  « KRAS G12D mutation frequency colorectal cancer Foundation Medicine prevalence » : rien — apercu Seul un aperçu d'article payant a été trouvé : ni la pièce d'origine ni une reprise sous licence n'ont été reconnues ; un aperçu n'est jamais rangé comme pièce. — web → apercu : apercu https://www.ann
+  « zoldonrasib market share first-line KRAS G12D colorectal cancer analyst forecast » : 3 documents (0.0230 $)
+     - https://www.apexonco.com/revolution-flying-start · publié 2026-11-05 · NON ADMISE : aucune admission ne couvre apexonco.com
+     - https://revmed.gcs-web.com/static-files/9a8ae7df-d9c5-45d5-9d68-e0b0ebbe5973 · publié ? · NON ADMISE : aucune admission ne couvre revmed.gcs-web.com
+     - https://ir.revmed.com/news-releases/news-release-details/revolution-medicines-reports-third-quarter-2026-financial/ · publié 2026-11-04 · admise
+  « zoldonrasib annual net price WAC gross-to-net colorectal cancer » : 4 documents (0.0070 $)
+     - https://www.fool.com/earnings/call-transcripts/2026/11/05/revolution-medicines-rvmd-q3-2026-earnings-call-transcript/ · publié 2026-11-05 · admise
+     - https://www.stocktitan.net/sec-filings/RVMD/10-k-revolution-medicines-inc-files-annual-report-45daedeb0869.html · publié 2026-02-25 · NON ADMISE : aucune admission ne couvre stocktitan.net
+     - https://www.curecurrent.com/trials/a-study-of-zoldonrasib-cetuximab-chemotherapy-compared-to-chemotherapy-with-or-without-bevacizumab-as-first-line-treatme-166827 · publié ? · NON ADMISE : aucune admission ne couvre curecurrent.com
+     - https://intickers.com/reports/rvmd/ · publié 2026-11-07 · NON ADMISE : aucune admission ne couvre intickers.com
+  « SEER cancer statistics lung and bronchus incidence new cases per year » : 4 documents (0.0150 $)
+     - https://seer.cancer.gov/statfacts/html/lungb.html · publié ? · NON ADMISE : aucune admission ne couvre seer.cancer.gov
+     - https://www.training.seer.cancer.gov/lung/incidence-and-mortality.html · publié ? · NON ADMISE : aucune admission ne couvre training.seer.cancer.gov
+     - https://seer.cancer.gov/statistics/preliminary-estimates/preliminary.html · publié ? · NON ADMISE : aucune admission ne couvre seer.cancer.gov
+     - https://seer.cancer.gov/statistics-network/explorer/overview.html · publié ? · NON ADMISE : aucune admission ne couvre seer.cancer.gov
+  « daraxonrasib NSCLC 2L+ RAS G12 RAS mutant average duration » : 4 documents (0.0150 $)
+     - https://ir.revmed.com/news-releases/news-release-details/new-england-journal-medicine-publishes-phase-12-clinical-data/ · publié 2026-09-02 · admise
+     - https://www.revmed.com/wp-content/uploads/2025/03/2025-ELCC-daraxon_-Final_Ed_4.pdf · publié ? · admise
+     - https://www.accessdata.fda.gov/drugsatfda%5Fdocs/nda/2026/220910Orig1s000MultidisciplineR.pdf · publié ? · NON ADMISE : aucune admission ne couvre accessdata.fda.gov
+     - https://www.revmed.com/wp-content/uploads/2025/04/AACR-2025-daraxon-NSCLC-Poster_FINAL_ed_HR_8Apr_Update-1.pdf · publié ? · admise
+  « SEER stage distribution distant metastatic non-small cell lung cancer percent » : 4 documents (0.0070 $)
+     - https://seer.cancer.gov/statfacts/html/lungb.html · publié ? · NON ADMISE : aucune admission ne couvre seer.cancer.gov
+     - https://progressreport.cancer.gov/diagnosis/stage · publié ? · NON ADMISE : aucune admission ne couvre progressreport.cancer.gov
+     - https://seer.cancer.gov/archive/csr/1975_2012/browse_csr.php?pageSEL=sect_15_table.14&sectionSEL=15 · publié ? · NON ADMISE : aucune admission ne couvre seer.cancer.gov
+     - https://seer.cancer.gov/archive/csr/1975_2014/browse_csr.php?pageSEL=sect_15_table.12.html&sectionSEL=15 · publié ? · NON ADMISE : aucune admission ne couvre seer.cancer.gov
+  « KRAS mutation prevalence non-small cell lung cancer Foundation Medicine frequency » : 2 documents (0.0070 $)
+     - https://www.nature.com/articles/s41698-022-00334-z/figures/1 · publié ? · NON ADMISE : aucune admission ne couvre nature.com
+     - https://pmc.ncbi.nlm.nih.gov/articles/PMC12687587/ · publié 2025-11-20 · NON ADMISE : aucune admission ne couvre pmc.ncbi.nlm.nih.gov
+  « KRAS G12C inhibitor second line uptake share of treated patients NSCLC » : 3 documents (0.0070 $)
+     - https://pmc.ncbi.nlm.nih.gov/articles/PMC13565047/ · publié 2026-09-04 · NON ADMISE : aucune admission ne couvre pmc.ncbi.nlm.nih.gov
+     - https://www.nice.org.uk/guidance/ta1076/documents/1 · publié ? · NON ADMISE : aucune admission ne couvre nice.org.uk
+     - https://pmc.ncbi.nlm.nih.gov/articles/PMC12794216/ · publié 2025-08-22 · NON ADMISE : aucune admission ne couvre pmc.ncbi.nlm.nih.gov
+  « annual net price oral oncology drug US WAC gross-to-net discount » : 3 documents (0.0070 $)
+     - https://icer.org/wp-content/uploads/2026/10/ICER_2026_Launch-Price-and-Access-Final-Report_ForPublication-1.pdf · publié ? · NON ADMISE : aucune admission ne couvre icer.org
+     - https://www.ajmc.com/view/understanding-the-complexity-of-oncology-drug-pricing · publié ? · NON ADMISE : aucune admission ne couvre ajmc.com
+     - https://icer.org/wp-content/uploads/2025/10/ICER_2025_Launch-Price-and-Access-Final-Report_For-Publication.pdf · publié ? · NON ADMISE : aucune admission ne couvre icer.org
+  « SEER cancer stat facts pancreas incidence new cases per year » : 4 documents (0.0070 $)
+     - https://seer.cancer.gov/statfacts/html/pancreas.html · publié ? · NON ADMISE : aucune admission ne couvre seer.cancer.gov
+     - https://seer.cancer.gov/statfacts/html/common.html · publié ? · NON ADMISE : aucune admission ne couvre seer.cancer.gov
+     - https://pmc.ncbi.nlm.nih.gov/articles/PMC12798275/ · publié 2026-01-13 · NON ADMISE : aucune admission ne couvre pmc.ncbi.nlm.nih.gov
+     - https://seer.cancer.gov/statfacts/ · publié ? · NON ADMISE : aucune admission ne couvre seer.cancer.gov
+  « daraxonrasib PDAC 1L average duration » : 4 documents (0.0230 $)
+     - https://www.revmed.com/wp-content/uploads/2026/04/Daraxonrasib-Monotherapy-as-First-Line-1L-Treatment-for-Patients-With-Metastatic-Pancreatic-Adenocarcinoma-mPDAC.pdf · publié ? · admise
+     - https://www.revmed.com/wp-content/uploads/2026/04/Daraxonrasib-Monotherapy-as-First-Line-1L-Treatment-for-Patients-With-Metastatic-Pancreatic-Adenocarcinoma-mPDAC.pdf · publié ? · admise
+     - https://www.revmed.com/wp-content/uploads/2026/11/2026-ENA-Daraxon-GnP-_-ORAL-_Nov-17-2026-1.pdf · publié ? · admise
+     - https://www.revmed.com/wp-content/uploads/2026/04/Daraxonrasib-plus-Chemotherapy-CT-as-First-Line-1L-Treatment-for-Patients-Pts-with-Metastatic-Pancreatic-Adenocarcinoma-mPDAC.pdf · publié ? · admise
+  « metastatic pancreatic cancer first-line treatment rate real-world » : 2 documents (0.0070 $)
+     - https://www.frontiersin.org/journals/oncology/articles/10.3389/fonc.2026.1844261/full · publié 2026-07-20 · NON ADMISE : aucune admission ne couvre frontiersin.org
+     - https://www.mdpi.com/2072-6694/16/18/3173 · publié ? · NON ADMISE : aucune admission ne couvre mdpi.com
+  « daraxonrasib pancreatic cancer market share forecast analyst » : 3 documents (0.0070 $)
+     - https://www.pharmaceutical-technology.com/analyst-comment/asco26-revmeds-daraxonrasib-presents-a-turning-point-for-pancreatic-cancer/ · publié 2026-06-01 · NON ADMISE : aucune admission ne couvre pharmaceutical-technology.com
+     - https://www.inflectionlabs.bio/reports/daraxonrasib-pdac-peak-sales · publié ? · NON ADMISE : aucune admission ne couvre inflectionlabs.bio
+     - https://www.biospace.com/business/revmed-could-become-next-oncology-titan-with-rasonque-nod · publié 2026-08-27 · NON ADMISE : aucune admission ne couvre biospace.com
+  « daraxonrasib wholesale acquisition cost annual net price pancreatic cancer » : 4 documents (0.0150 $)
+     - https://www.biopharmabusinessintelligenceunit.com/medicinepharma/fdadaraxonrasib-and-the-expansion-of-ras-targeted-therapy · publié 2026-09-03 · NON ADMISE : aucune admission ne couvre biopharmabusinessintelligenceunit.com
+     - https://www.medicaldaily.com/rasonque-daraxonrasib-price-cost-medicare-out-pocket-478452 · publié 2026-09-10 · NON ADMISE : aucune admission ne couvre medicaldaily.com
+     - https://www.forbes.com/sites/joshuacohen/2026/09/04/pancreatic-cancer-drug-rasonques-price-indicates-sustainability-issue/ · publié 2026-09-04 · NON ADMISE : aucune admission ne couvre forbes.com
+     - https://finance.yahoo.com/personal-finance/banking/article/new-pancreatic-cancer-drug-carries-a-39800-monthly-list-price-what-to-know-190556221.html · publié 2026-08-28 · NON ADMISE : aucune admission ne couvre finance.yahoo.com
+  « pancreatic cancer resection rate adjuvant eligible proportion » : rien — apercu Seul un aperçu d'article payant a été trouvé : ni la pièce d'origine ni une reprise sous licence n'ont été reconnues ; un aperçu n'est jamais rangé comme pièce. — web → apercu : injoignable https://pu
+  « adjuvant pancreatic cancer RAS inhibitor market share forecast » : 5 documents (0.0070 $)
+     - https://thebiotechreview.com/industry-radar/daraxonrasib-early-pancreatic-cancer-aacr-2026-analysis · publié 2026-04-23 · NON ADMISE : aucune admission ne couvre thebiotechreview.com
+     - https://www.researchandmarkets.com/reports/6182049/pancreatic-cancer-eight-market-drug-forecast · publié ? · NON ADMISE : aucune admission ne couvre researchandmarkets.com
+     - https://www.inflectionlabs.bio/reports/daraxonrasib-pdac-peak-sales · publié ? · NON ADMISE : aucune admission ne couvre inflectionlabs.bio
+     - https://www.meticulousresearch.com/meticulous-next/ras-inhibitors-outlook-2026-2035 · publié 2026-11-23 · NON ADMISE : aucune admission ne couvre meticulousresearch.com
+     - https://dataintelo.com/report/kras-g12d-inhibitors-market · publié ? · NON ADMISE : aucune admission ne couvre dataintelo.com
+  « adjuvant pancreatic cancer treatment duration months daraxonrasib » : 4 documents (0.0150 $)
+     - https://clinicaltrials.gov/study/NCT07989293 · publié 2026-12-11 · NON ADMISE : aucune admission ne couvre clinicaltrials.gov
+     - https://clinicaltrials.gov/study/NCT07898813 · publié 2026-10-27 · NON ADMISE : aucune admission ne couvre clinicaltrials.gov
+     - https://www.hra.nhs.uk/planning-and-improving-research/application-summaries/research-summaries/rasolute-304/ · publié ? · NON ADMISE : aucune admission ne couvre hra.nhs.uk
+     - https://clinical-trials-search.canada.ca/en/clinical-trial/302912-pancreatic-ductal-adenocarcinoma · publié 2026-01-25 · NON ADMISE : aucune admission ne couvre clinical-trials-search.canada.ca
+  « daraxonrasib wholesale acquisition cost monthly net price gross-to-net » : 3 documents (0.0230 $)
+     - https://www.fool.com/earnings/call-transcripts/2026/11/05/revolution-medicines-rvmd-q3-2026-earnings-call-transcript/ · publié 2026-11-05 · admise
+     - https://www.chaotropy.com/a-blue-sky-estimate-for-daraxonrasib-rasonque-us-sales-in-pancreatic-cancer/ · publié 2026-11-23 · NON ADMISE : aucune admission ne couvre chaotropy.com
+     - https://www.apoapenews.com/articles/revolution-rasonque-q3-197-million-first-five-weeks/ · publié 2026-11-05 · NON ADMISE : aucune admission ne couvre apoapenews.com
+  « zoldonrasib PDAC 1L average duration » : 3 documents (0.0230 $)
+     - https://www.revmed.com/wp-content/uploads/2026/07/ESMO-GI_Zoldon-Chemo_11-FINAL.pdf · publié ? · admise
+     - https://www.revmed.com/wp-content/uploads/2026/07/ESMO-GI_zoldon-daraxon_vF.pdf · publié ? · admise
+     - https://oncodaily.com/gastrointestinal-oncology/esmo-gi-2026-2 · publié 2026-07-02 · NON ADMISE : aucune admission ne couvre oncodaily.com
+  « KRAS G12D mutation frequency pancreatic ductal adenocarcinoma Foundation Medicine » : rien — rien_publie La source a été consultée : elle ne contient aucun document de ce genre pour la période demandée. — web → rien_publie : aucun résultat dans la période demandée
+  « zoldonrasib market share forecast pancreatic cancer G12D » : 4 documents (0.0150 $)
+     - https://www.biospace.com/drug-development/emso-2026-incyte-a-firm-contender-in-g12d-pancreatic-cancer-race-as-early-candidate-shines · publié 2026-10-27 · NON ADMISE : aucune admission ne couvre biospace.com
+     - https://www.datamintelligence.com/research-report/kras-g12d-inhibitor-therapy-market · publié ? · NON ADMISE : aucune admission ne couvre datamintelligence.com
+     - https://www.meticulousresearch.com/meticulous-next/ras-inhibitors-outlook-2026-2035 · publié 2026-11-23 · NON ADMISE : aucune admission ne couvre meticulousresearch.com
+     - https://chaotropy.substack.com/p/a-blue-sky-estimate-for-daraxonrasib · publié 2026-11-23 · NON ADMISE : aucune admission ne couvre chaotropy.substack.comfontTools is required to fully parse the encoding of a CFF Type1 font in font dictionary {'/BaseFont': '/EEFEGM+MyriadPro-Regular', '/Encoding': IndirectObject(2927, 0, 129752070131392), '/FirstChar': 32, '/FontDescriptor': IndirectObject(2930, 0, 129752070131392), '/LastChar': 121, '/Subtype': '/Type1', '/ToUnicode': IndirectObject(4172, 0, 129752070131392), '/Type': '/Font', '/Widths': [212, 500, 500, 500, 500, 500, 500, 188, 500, 500, 500, 500, 500, 307, 207, 500, 513, 513, 513, 513, 513, 513, 513, 513, 513, 513, 207, 500, 500, 500, 500, 500, 500, 612, 542, 580, 666, 492, 487, 646, 652, 239, 370, 542, 472, 804, 658, 689, 532, 689, 538, 493, 497, 647, 558, 846, 500, 541, 553, 500, 500, 500, 500, 500, 500, 482, 569, 448, 564, 501, 292, 559, 555, 234, 500, 469, 236, 834, 555, 549, 569, 500, 327, 396, 331, 551, 500, 500, 500, 471]}, but is not installed. Consider installing fontTools if you encounter encoding problems.
+fontTools is required to fully parse the encoding of a CFF Type1 font in font dictionary {'/BaseFont': '/EEFEGM+MyriadPro-Regular', '/Encoding': IndirectObject(2927, 0, 129752070131392), '/FirstChar': 32, '/FontDescriptor': IndirectObject(2930, 0, 129752070131392), '/LastChar': 121, '/Subtype': '/Type1', '/ToUnicode': IndirectObject(4172, 0, 129752070131392), '/Type': '/Font', '/Widths': [212, 500, 500, 500, 500, 500, 500, 188, 500, 500, 500, 500, 500, 307, 207, 500, 513, 513, 513, 513, 513, 513, 513, 513, 513, 513, 207, 500, 500, 500, 500, 500, 500, 612, 542, 580, 666, 492, 487, 646, 652, 239, 370, 542, 472, 804, 658, 689, 532, 689, 538, 493, 497, 647, 558, 846, 500, 541, 553, 500, 500, 500, 500, 500, 500, 482, 569, 448, 564, 501, 292, 559, 555, 234, 500, 469, 236, 834, 555, 549, 569, 500, 327, 396, 331, 551, 500, 500, 500, 471]}, but is not installed. Consider installing fontTools if you encounter encoding problems.
+fontTools is required to fully parse the encoding of a CFF Type1 font in font dictionary {'/BaseFont': '/EEFEGM+MyriadPro-Regular', '/Encoding': IndirectObject(2927, 0, 129752070131392), '/FirstChar': 32, '/FontDescriptor': IndirectObject(2930, 0, 129752070131392), '/LastChar': 121, '/Subtype': '/Type1', '/ToUnicode': IndirectObject(4172, 0, 129752070131392), '/Type': '/Font', '/Widths': [212, 500, 500, 500, 500, 500, 500, 188, 500, 500, 500, 500, 500, 307, 207, 500, 513, 513, 513, 513, 513, 513, 513, 513, 513, 513, 207, 500, 500, 500, 500, 500, 500, 612, 542, 580, 666, 492, 487, 646, 652, 239, 370, 542, 472, 804, 658, 689, 532, 689, 538, 493, 497, 647, 558, 846, 500, 541, 553, 500, 500, 500, 500, 500, 500, 482, 569, 448, 564, 501, 292, 559, 555, 234, 500, 469, 236, 834, 555, 549, 569, 500, 327, 396, 331, 551, 500, 500, 500, 471]}, but is not installed. Consider installing fontTools if you encounter encoding problems.
+fontTools is required to fully parse the encoding of a CFF Type1 font in font dictionary {'/BaseFont': '/EEFEGM+MyriadPro-Regular', '/Encoding': IndirectObject(2927, 0, 129752070131392), '/FirstChar': 32, '/FontDescriptor': IndirectObject(2930, 0, 129752070131392), '/LastChar': 121, '/Subtype': '/Type1', '/ToUnicode': IndirectObject(4172, 0, 129752070131392), '/Type': '/Font', '/Widths': [212, 500, 500, 500, 500, 500, 500, 188, 500, 500, 500, 500, 500, 307, 207, 500, 513, 513, 513, 513, 513, 513, 513, 513, 513, 513, 207, 500, 500, 500, 500, 500, 500, 612, 542, 580, 666, 492, 487, 646, 652, 239, 370, 542, 472, 804, 658, 689, 532, 689, 538, 493, 497, 647, 558, 846, 500, 541, 553, 500, 500, 500, 500, 500, 500, 482, 569, 448, 564, 501, 292, 559, 555, 234, 500, 469, 236, 834, 555, 549, 569, 500, 327, 396, 331, 551, 500, 500, 500, 471]}, but is not installed. Consider installing fontTools if you encounter encoding problems.
+
+  « zoldonrasib annual cost of therapy price pancreatic cancer » : 5 documents (0.0150 $)
+     - https://www.esmo.org/insights-by-esmo/all-news/zoldonrasib-combinations-show-encouraging-response-rates-in-kras-g12d-mutant-pancreatic-cancer · publié 2026-07-02 · NON ADMISE : aucune admission ne couvre esmo.org
+     - https://vicc.org/clinical-trials/viccgi26032 · publié ? · NON ADMISE : aucune admission ne couvre vicc.org
+     - https://www.nasdaq.com/press-release/revolution-medicines-begins-treating-patients-rasolute-305-phase-3-clinical-trial · publié 2026-06-23 · NON ADMISE : aucune admission ne couvre nasdaq.com
+     - https://www.medrxiv.org/content/10.64898/2026.09.16.26363246v1 · publié 2026-09-17 · NON ADMISE : aucune admission ne couvre medrxiv.org
+     - https://www.bloomberg.com/news/articles/2026-08-26/fda-approves-revmed-s-breakthrough-pill-for-pancreatic-cancer · publié 2026-08-26 · admise
+
+## Évaluation des sources rencontrées (47) — 0.4163 $
+
+## Lecture par M3 : 84 documents lus
+
+## Lecture des grandeurs (plafond restant 0.9708 $)
+  [lecture #7] 1458622 car. — 0.02417 $ (cumul 0.0534 $) — 34 s
+  [lecture #8] 1457778 car. — 0.02410 $ (cumul 0.0775 $) — 38 s
+  [lecture #9] 1457901 car. — 0.00092 $ (cumul 0.0784 $) — 21 s
+  [lecture #10] 1457901 car. — 0.00093 $ (cumul 0.0793 $) — 45 s
+  [lecture #11] 1457814 car. — 0.00090 $ (cumul 0.0802 $) — 26 s
+  [lecture #12] 804774 car. — 0.01885 $ (cumul 0.0991 $) — 47 s
+  [lecture #13] 801795 car. — 0.00082 $ (cumul 0.0999 $) — 32 s
+  [lecture #14] 802355 car. — 0.00104 $ (cumul 0.1009 $) — 36 s
+  [lecture #15] 800617 car. — 0.00075 $ (cumul 0.1017 $) — 28 s
+  [lecture #16] 801545 car. — 0.00089 $ (cumul 0.1026 $) — 26 s
+  [lecture #17] 800561 car. — 0.00073 $ (cumul 0.1033 $) — 19 s
+  chemise du dehors : 27 documents, 796,655 car.
+    D1 chiffres_de_marche  — 9,685 car. — https://ir.revmed.com/node/12996/pdf
+    D2 chiffres_de_marche 2025-09-10 — 17,512 car. — https://ir.revmed.com/node/12001/html
+    D3 chiffres_de_marche  — 19,226 car. — https://seer.cancer.gov/statfacts/html/pancreas.html
+    D4 chiffres_de_marche  — 3,543 car. — https://ir.revmed.com/static-files/753db790-37e5-4532-8991-242986510878
+    D5 chiffres_de_marche 2026-08-26 — 9,905 car. — https://www.managedhealthcareexecutive.com/view/fda-approves-first-in-class-therapy-for-metastatic-pancreatic-cancer
+    D6 chiffres_de_marche 2026-08-26 — 7,060 car. — https://insights.citeline.com/scrip/therapeutic-category/anticancer/revolution-ready-to-market-rasonque-as-pancreatic-cancer-standard-of-care-6UUSCCTERZAIVFULYDOVK5PVSM/
+    D7 chiffres_de_marche 2025-11-28 — 7,183 car. — https://insights.citeline.com/pink-sheet/market-access/government-payers/medicare/real-savings-medicare-negotiated-discounts-on-cancer-drugs-range-from-40-60-V3H5FERZ7VFGRC6PX2S56U7XJ4/
+    D8 chiffres_de_marche 2026-03-01 — 112,029 car. — https://acsjournals.onlinelibrary.wiley.com/doi/full/10.3322/caac.70067
+    D9 chiffres_de_marche 2026-12-11 — 274 car. — https://clinicaltrials.gov/study/NCT07989293
+    D10 chiffres_de_marche  — 20,050 car. — https://www.revmed.com/wp-content/uploads/2026/07/ESMO-GI_Zoldon-Chemo_11-FINAL.pdf
+    D11 chiffres_de_marche 2026-11-05 — 4,719 car. — https://www.apexonco.com/revolution-flying-start
+    D12 chiffres_de_marche 2026-11-04 — 30,561 car. — https://ir.revmed.com/news-releases/news-release-details/revolution-medicines-reports-third-quarter-2026-financial/
+    D13 chiffres_de_marche 2026-11-05 — 66,156 car. — https://www.fool.com/earnings/call-transcripts/2026/11/05/revolution-medicines-rvmd-q3-2026-earnings-call-transcript/
+    D14 chiffres_de_marche  — 20,017 car. — https://seer.cancer.gov/statfacts/html/lungb.html
+    D15 chiffres_de_marche  — 3,932 car. — https://www.training.seer.cancer.gov/lung/incidence-and-mortality.html
+    D16 chiffres_de_marche  — 14,509 car. — https://seer.cancer.gov/statistics/preliminary-estimates/preliminary.html
+    D17 chiffres_de_marche  — 5,054 car. — https://seer.cancer.gov/statistics-network/explorer/overview.html
+    D18 chiffres_de_marche 2026-09-02 — 18,068 car. — https://ir.revmed.com/news-releases/news-release-details/new-england-journal-medicine-publishes-phase-12-clinical-data/
+    D19 chiffres_de_marche  — 11,966 car. — https://www.revmed.com/wp-content/uploads/2025/03/2025-ELCC-daraxon_-Final_Ed_4.pdf
+    D20 chiffres_de_marche  — 13,698 car. — https://www.revmed.com/wp-content/uploads/2025/04/AACR-2025-daraxon-NSCLC-Poster_FINAL_ed_HR_8Apr_Update-1.pdf
+    D21 chiffres_de_marche  — 10,307 car. — https://seer.cancer.gov/archive/csr/1975_2012/browse_csr.php?pageSEL=sect_15_table.14&sectionSEL=15
+    D22 chiffres_de_marche  — 10,059 car. — https://seer.cancer.gov/archive/csr/1975_2014/browse_csr.php?pageSEL=sect_15_table.12.html&sectionSEL=15
+    D23 chiffres_de_marche  — 56,639 car. — https://www.nice.org.uk/guidance/ta1076/documents/1
+    D24 chiffres_de_marche  — 313,556 car. — https://icer.org/wp-content/uploads/2026/10/ICER_2026_Launch-Price-and-Access-Final-Report_ForPublication-1.pdf
+    D25 chiffres_de_marche  — 6,098 car. — https://seer.cancer.gov/statfacts/
+    D26 chiffres_de_marche 2026-10-27 — 240 car. — https://clinicaltrials.gov/study/NCT07898813
+    D27 chiffres_de_marche  — 4,528 car. — https://www.hra.nhs.uk/planning-and-improving-research/application-summaries/research-summaries/rasolute-304/
+    OMIS https://www.cancer.org/content/dam/cancer-org/research/cancer-facts-and-statistics/annual-cancer-facts-and-figures/2026/mr6-leading-sites-2026-branded.pdf — source non admise : aucune admission ne couvre cancer.org
+    OMIS https://www.esmo.org/insights-by-esmo/all-news/zoldonrasib-combinations-show-encouraging-response-rates-in-kras-g12d-mutant-pancreatic-cancer — source non admise : aucune admission ne couvre esmo.org
+    OMIS https://www.newsweek.com/rasonque-fda-approval-pancreatic-cancer-cost-availability-12371530 — source non admise : newsweek.com en suspens depuis le 2026-12-23 (note 0.60 sous le seuil 0.80 ou non jugeable) : attend votre arbitrage
+    OMIS https://www.cancer.org/content/dam/cancer-org/research/cancer-facts-and-statistics/annual-cancer-facts-and-figures/2026/2026-cancer-facts-and-figures.pdf — source non admise : aucune admission ne couvre cancer.org
+    OMIS https://pmc.ncbi.nlm.nih.gov/articles/PMC13565047/ — source non admise : pmc.ncbi.nlm.nih.gov en suspens depuis le 2026-12-23 (note 1.00 sous le seuil 0.80 ou non jugeable) : attend votre arbitrage
+    OMIS https://www.cancer.org/content/dam/cancer-org/research/cancer-facts-and-statistics/colorectal-cancer-facts-and-figures/crc-2026/crc-2026-fast-facts.pdf — source non admise : aucune admission ne couvre cancer.org
+    OMIS https://www.cancer.gov/types/pancreatic/survival — source non admise : aucune admission ne couvre cancer.gov
+    OMIS https://finance.yahoo.com/personal-finance/banking/article/new-pancreatic-cancer-drug-carries-a-39800-monthly-list-price-what-to-know-190556221.html — source non admise : finance.yahoo.com en suspens depuis le 2026-12-23 (note 0.53 sous le seuil 0.80 ou non jugeable) : attend votre arbitrage
+    OMIS https://www.cancer.org/research/cancer-facts-statistics/all-cancer-facts-figures/2026-cancer-facts-figures.html — source non admise : aucune admission ne couvre cancer.org
+    OMIS https://www.chaotropy.com/a-blue-sky-estimate-for-daraxonrasib-rasonque-us-sales-in-pancreatic-cancer/ — source non admise : chaotropy.com en suspens depuis le 2026-12-23 (note 0.60 sous le seuil 0.80 ou non jugeable) : attend votre arbitrage
+    OMIS https://dataintelo.com/report/kras-g12d-inhibitors-market — source non admise : dataintelo.com en suspens depuis le 2026-12-23 (note 0.60 sous le seuil 0.80 ou non jugeable) : attend votre arbitrage
+    OMIS https://www.ajmc.com/view/understanding-the-complexity-of-oncology-drug-pricing — source non admise : ajmc.com en suspens depuis le 2026-12-23 (note 0.73 sous le seuil 0.80 ou non jugeable) : attend votre arbitrage
+    OMIS https://offlabel.emmadurr.com/cost/drug-prices/ — source non admise : offlabel.emmadurr.com en suspens depuis le 2026-12-23 (note 0.60 sous le seuil 0.80 ou non jugeable) : attend votre arbitrage
+    OMIS https://www.nature.com/articles/s41698-022-00334-z/figures/1 — source non admise : aucune admission ne couvre nature.com
+    OMIS https://www.cancer.org/cancer/types/colon-rectal-cancer/about/key-statistics.html — source non admise : aucune admission ne couvre cancer.org
+    OMIS https://www.datamintelligence.com/research-report/kras-g12d-inhibitor-therapy-market — source non admise : datamintelligence.com en suspens depuis le 2026-12-23 (note 0.60 sous le seuil 0.80 ou non jugeable) : attend votre arbitrage
+    OMIS https://www.cancer.org/cancer/types/pancreatic-cancer/about/key-statistics.html — source non admise : aucune admission ne couvre cancer.org
+    OMIS https://www.frontiersin.org/journals/oncology/articles/10.3389/fonc.2026.1844261/full — source non admise : aucune admission ne couvre frontiersin.org
+    OMIS https://www.nasdaq.com/press-release/revolution-medicines-begins-treating-patients-rasolute-305-phase-3-clinical-trial — source non admise : nasdaq.com en suspens depuis le 2026-12-23 (note 0.73 sous le seuil 0.80 ou non jugeable) : attend votre arbitrage
+    OMIS https://pmc.ncbi.nlm.nih.gov/articles/PMC12798275/ — source non admise : pmc.ncbi.nlm.nih.gov en suspens depuis le 2026-12-23 (note 1.00 sous le seuil 0.80 ou non jugeable) : attend votre arbitrage
+    OMIS https://oncodaily.com/gastrointestinal-oncology/esmo-gi-2026-2 — source non admise : oncodaily.com en suspens depuis le 2026-12-23 (note 0.60 sous le seuil 0.80 ou non jugeable) : attend votre arbitrage
+    OMIS https://www.lek.com/sites/default/files/insights/pdf-attachments/refining-gross-to-net.pdf — source non admise : lek.com en suspens depuis le 2026-12-23 (note 0.47 sous le seuil 0.80 ou non jugeable) : attend votre arbitrage
+    OMIS https://pmc.ncbi.nlm.nih.gov/articles/PMC13539521/ — source non admise : pmc.ncbi.nlm.nih.gov en suspens depuis le 2026-12-23 (note 1.00 sous le seuil 0.80 ou non jugeable) : attend votre arbitrage
+    OMIS https://www.inflectionlabs.bio/reports/daraxonrasib-pdac-peak-sales — source non admise : inflectionlabs.bio en suspens depuis le 2026-12-23 (note 0.60 sous le seuil 0.80 ou non jugeable) : attend votre arbitrage
+    OMIS https://progressreport.cancer.gov/diagnosis/stage — source non admise : progressreport.cancer.gov en suspens depuis le 2026-12-23 (note 0.60 sous le seuil 0.80 ou non jugeable) : attend votre arbitrage
+    OMIS https://www.apoapenews.com/articles/revolution-rasonque-q3-197-million-first-five-weeks/ — source non admise : apoapenews.com en suspens depuis le 2026-12-23 (note 0.73 sous le seuil 0.80 ou non jugeable) : attend votre arbitrage
+    OMIS https://www.meticulousresearch.com/meticulous-next/ras-inhibitors-outlook-2026-2035 — source non admise : meticulousresearch.com en suspens depuis le 2026-12-23 (note 0.40 sous le seuil 0.80 ou non jugeable) : attend votre arbitrage
+    OMIS https://www.curecurrent.com/trials/a-study-of-zoldonrasib-cetuximab-chemotherapy-compared-to-chemotherapy-with-or-without-bevacizumab-as-first-line-treatme-166827 — source non admise : curecurrent.com en suspens depuis le 2026-12-23 (note 0.53 sous le seuil 0.80 ou non jugeable) : attend votre arbitrage
+    OMIS https://chaotropy.substack.com/p/a-blue-sky-estimate-for-daraxonrasib — source non admise : chaotropy.substack.com en suspens depuis le 2026-12-23 (note 0.53 sous le seuil 0.80 ou non jugeable) : attend votre arbitrage
+    OMIS https://www.stocktitan.net/sec-filings/RVMD/10-k-revolution-medicines-inc-files-annual-report-45daedeb0869.html — source non admise : stocktitan.net en suspens depuis le 2026-12-23 (note 0.20 sous le seuil 0.80 ou non jugeable) : attend votre arbitrage
+    OMIS https://pmc.ncbi.nlm.nih.gov/articles/PMC5553956/ — source non admise : pmc.ncbi.nlm.nih.gov en suspens depuis le 2026-12-23 (note 1.00 sous le seuil 0.80 ou non jugeable) : attend votre arbitrage
+    OMIS https://pmc.ncbi.nlm.nih.gov/articles/PMC12687587/ — source non admise : pmc.ncbi.nlm.nih.gov en suspens depuis le 2026-12-23 (note 1.00 sous le seuil 0.80 ou non jugeable) : attend votre arbitrage
+    OMIS https://www.pharmaceutical-technology.com/analyst-comment/asco26-revmeds-daraxonrasib-presents-a-turning-point-for-pancreatic-cancer/ — source non admise : pharmaceutical-technology.com en suspens depuis le 2026-12-23 (note 0.60 sous le seuil 0.80 ou non jugeable) : attend votre arbitrage
+    OMIS https://www.researchandmarkets.com/reports/6182049/pancreatic-cancer-eight-market-drug-forecast — source non admise : aucune admission ne couvre researchandmarkets.com
+    OMIS https://www.cancer.org/research/cancer-facts-statistics/colorectal-cancer-facts-figures.html — source non admise : aucune admission ne couvre cancer.org
+    OMIS https://www.forbes.com/sites/joshuacohen/2026/09/04/pancreatic-cancer-drug-rasonques-price-indicates-sustainability-issue/ — source non admise : aucune admission ne couvre forbes.com
+    OMIS https://revmed.gcs-web.com/static-files/9a8ae7df-d9c5-45d5-9d68-e0b0ebbe5973 — source non admise : revmed.gcs-web.com en suspens depuis le 2026-12-23 (note 0.67 sous le seuil 0.80 ou non jugeable) : attend votre arbitrage
+    OMIS https://www.mdpi.com/2072-6694/16/18/3173 — source non admise : mdpi.com en suspens depuis le 2026-12-23 (note 1.00 sous le seuil 0.80 ou non jugeable) : attend votre arbitrage
+    OMIS https://pmc.ncbi.nlm.nih.gov/articles/PMC12794216/ — source non admise : pmc.ncbi.nlm.nih.gov en suspens depuis le 2026-12-23 (note 1.00 sous le seuil 0.80 ou non jugeable) : attend votre arbitrage
+    OMIS https://www.cancer.org/cancer/types/pancreatic-cancer/detection-diagnosis-staging/survival-rates.html — source non admise : aucune admission ne couvre cancer.org
+    OMIS https://vicc.org/clinical-trials/viccgi26032 — source non admise : aucune admission ne couvre vicc.org
+    OMIS https://intickers.com/reports/rvmd/ — source non admise : intickers.com en suspens depuis le 2026-12-23 (note 0.27 sous le seuil 0.80 ou non jugeable) : attend votre arbitrage
+    OMIS https://thebiotechreview.com/industry-radar/daraxonrasib-early-pancreatic-cancer-aacr-2026-analysis — source non admise : thebiotechreview.com en suspens depuis le 2026-12-23 (note 0.40 sous le seuil 0.80 ou non jugeable) : attend votre arbitrage
+    OMIS https://www.accessdata.fda.gov/drugsatfda%5Fdocs/nda/2026/220910Orig1s000MultidisciplineR.pdf — plafond de 800000 caractères atteint par des documents de recherches plus lourdes
+    OMIS https://icer.org/wp-content/uploads/2025/10/ICER_2025_Launch-Price-and-Access-Final-Report_For-Publication.pdf — plafond de 800000 caractères atteint par des documents de recherches plus lourdes
+    OMIS https://seer.cancer.gov/statfacts/html/common.html — plafond de 800000 caractères atteint par des documents de recherches plus lourdes
+    OMIS https://www.revmed.com/wp-content/uploads/2026/04/Daraxonrasib-Monotherapy-as-First-Line-1L-Treatment-for-Patients-With-Metastatic-Pancreatic-Adenocarcinoma-mPDAC.pdf — plafond de 800000 caractères atteint par des documents de recherches plus lourdes
+    OMIS https://www.revmed.com/wp-content/uploads/2026/11/2026-ENA-Daraxon-GnP-_-ORAL-_Nov-17-2026-1.pdf — plafond de 800000 caractères atteint par des documents de recherches plus lourdes
+    OMIS https://www.revmed.com/wp-content/uploads/2026/04/Daraxonrasib-plus-Chemotherapy-CT-as-First-Line-1L-Treatment-for-Patients-Pts-with-Metastatic-Pancreatic-Adenocarcinoma-mPDAC.pdf — plafond de 800000 caractères atteint par des documents de recherches plus lourdes
+    OMIS https://www.biospace.com/business/revmed-could-become-next-oncology-titan-with-rasonque-nod — plafond de 800000 caractères atteint par des documents de recherches plus lourdes
+    OMIS https://www.biopharmabusinessintelligenceunit.com/medicinepharma/fdadaraxonrasib-and-the-expansion-of-ras-targeted-therapy — plafond de 800000 caractères atteint par des documents de recherches plus lourdes
+    OMIS https://www.medicaldaily.com/rasonque-daraxonrasib-price-cost-medicare-out-pocket-478452 — plafond de 800000 caractères atteint par des documents de recherches plus lourdes
+    OMIS https://clinical-trials-search.canada.ca/en/clinical-trial/302912-pancreatic-ductal-adenocarcinoma — plafond de 800000 caractères atteint par des documents de recherches plus lourdes
+    OMIS https://www.revmed.com/wp-content/uploads/2026/07/ESMO-GI_zoldon-daraxon_vF.pdf — plafond de 800000 caractères atteint par des documents de recherches plus lourdes
+    OMIS https://www.biospace.com/drug-development/emso-2026-incyte-a-firm-contender-in-g12d-pancreatic-cancer-race-as-early-candidate-shines — plafond de 800000 caractères atteint par des documents de recherches plus lourdes
+    OMIS https://www.medrxiv.org/content/10.64898/2026.09.16.26363246v1 — plafond de 800000 caractères atteint par des documents de recherches plus lourdes
+    OMIS https://www.bloomberg.com/news/articles/2026-08-26/fda-approves-revmed-s-breakthrough-pill-for-pancreatic-cancer — plafond de 800000 caractères atteint par des documents de recherches plus lourdes
+
+## Grandeurs (33)
+- daraxonrasib × pdac 2l · taille_du_marche › Nouveaux cas de cancer du pancréas diagnostiqués par an aux États-Unis [clients/an] : introuvable — 0 doc. montrés — « American Cancer Society Cancer Facts and Figures pancreatic cancer estimated new cases »
+    cherché (dehors) : chiffres_de_marche « American Cancer Society Cancer Facts and Figures pancreatic cancer estimated new cases » depuis le 2025-06-23 (proposés avec la décompositi → 4 document(s) rapporté(s), aucun montré (source non admise, non lu ou plafond)
+- daraxonrasib × pdac 2l · taille_du_marche › (CODE) Durée moyenne pendant laquelle chacun des « Nouveaux cas de cancer du pancréas diagnostiqués par an aux États-Unis » reste payant [an] : introuvable — 2 doc. montrés — « daraxonrasib PDAC 2L+ average duration »
+    cherché (dossier) : dossier « daraxonrasib PDAC 2L+ average duration » → rien de retenu — D3 (10-Q T3 2026) : durée moyenne de traitement / survie des patients PDAC 2L+ (médiane OS ou PFS) attribuée à un organisme public ou registre → Aucune durée de traitement payant publiée par un registre. On trouve seulement des médianes de survie issues de l'essai RASolute 302 (mOS 
+    cherché (dehors) : chiffres_de_marche « daraxonrasib PDAC 2L+ average duration » depuis le 2025-06-23 (durée ajoutée par le code : nom de la ligne et termes du référentiel) → rien de retenu — D3 (SEER Cancer Stat Facts: Pancreatic Cancer) : durée moyenne de survie / durée pendant laquelle un patient reste payant (survie relative, survie médiane) → Survie relative à 5 ans 13,7 % (2016–2022) ; survie par stade (localisé 43,6 %, régional 17,0 %, distant 3,4 %) ; âge médian 
+- daraxonrasib × pdac 2l · taille_du_marche › Part des cas de cancer du pancréas diagnostiqués au stade métastatique (stade IV) [(0-1)] : introuvable — 1 doc. montrés — « SEER cancer stat facts pancreas distant stage percent »
+    cherché (dehors) : chiffres_de_marche « SEER cancer stat facts pancreas distant stage percent » depuis le 2025-06-23 (proposés avec la décomposition) → rien de retenu — D3 : part des cas diagnostiqués au stade métastatique → Distant (métastasé) : 51 % des cas ; 5 % inconnu ; localisé 15 %, régional 28 % ; D1 : part diagnostiquée à un stade avancé/métastatique → « approximately 80% of patients are diagnosed with PDAC at an advanced or metastatic sta
+- daraxonrasib × pdac 2l · taille_du_marche › Part des patients métastatiques atteignant la deuxième ligne de traitement systémique (et au-delà) [(0-1)] : introuvable — 0 doc. montrés — « metastatic pancreatic cancer second line treatment rate real world »
+    cherché (dehors) : chiffres_de_marche « metastatic pancreatic cancer second line treatment rate real world » depuis le 2025-06-23 (proposés avec la décomposition) → 1 document(s) rapporté(s), aucun montré (source non admise, non lu ou plafond)
+- daraxonrasib × pdac 2l · taille_du_marche › Prix de liste (WAC) annuel du daraxonrasib par patient [$/client/an] : trouvee — 3 doc. montrés — « RASONQUE daraxonrasib wholesale acquisition cost 30-day supply »
+    A1 : 4.298e+05 / 4.776e+05 / 5.254e+05
+    méthode : A1 : chiffre seul : − 10 % / + 10 % (source societe)
+    pièce [societe ] « The wholesale acquisition cost
+of RASONQUE is $39,800 for a 30-day supply, based on the recommended daily dose. »
+    cherché (dehors) : chiffres_de_marche « RASONQUE daraxonrasib wholesale acquisition cost 30-day supply » depuis le 2025-06-23 (proposés avec la décomposition) → cité : A1 ← The wholesale acquisition cost
+of RASONQUE is $39,800 for a 30-day supply, based
+- daraxonrasib × pdac 2l · taille_du_marche › Part du prix de liste effectivement encaissée après remises, ristournes et co-paiements (gross-to-net) [(0-1)] : introuvable — 1 doc. montrés — « Medicare Part D oncology drug gross-to-net discount rebate percentage »
+    cherché (dehors) : chiffres_de_marche « Medicare Part D oncology drug gross-to-net discount rebate percentage » depuis le 2025-06-23 (proposés avec la décomposition) → rien de retenu — D13 (transcription de la conférence T3 2026) : gross-to-net → « The gross to net discount for the quarter came in at the lower end of our anticipated 20% to 30% range » — fourchette qualitative, pas de part chiffrée ; et périmètre RASONQUE, pas oncologie orale en général ; D5 : remi
+- zoldonrasib × crc 1l · ventes_au_pic › Nouveaux cas annuels de cancer colorectal aux États-Unis [clients/an] : introuvable — 1 doc. montrés — « American Cancer Society Cancer Facts and Figures colorectal cancer new cases incidence »
+    cherché (dehors) : chiffres_de_marche « American Cancer Society Cancer Facts and Figures colorectal cancer new cases incidence » depuis le 2025-06-23 (proposés avec la décompositi → rien de retenu — D3 : nouveaux cas annuels cancer colorectal → D3 porte sur le pancréas (67,530 cas en 2026), pas le colorectal ; D14 : nouveaux cas annuels cancer colorectal → D14 porte sur le poumon (229,410 cas en 2026), pas le colorectal ; D16 : nouveaux cas annuels cancer colorectal → page de s
+- zoldonrasib × crc 1l · ventes_au_pic › (CODE) Durée moyenne pendant laquelle chacun des « Nouveaux cas annuels de cancer colorectal aux États-Unis » reste payant [an] : introuvable — 3 doc. montrés — « zoldonrasib CRC 1L KRAS G12D average duration »
+    cherché (dossier) : dossier « zoldonrasib CRC 1L KRAS G12D average duration » → rien de retenu — D3 (10-Q T3 2026) : durée moyenne de traitement / durée de traitement payant en 1L cancer colorectal → Aucune durée de traitement payant. Le document donne l'épidémiologie RAS (L774 : ~75 000 nouveaux cas de CRC/an aux États-Unis, ~50 % des diagnostics CRC) mais aucune durée de trai
+    cherché (dehors) : chiffres_de_marche « zoldonrasib CRC 1L KRAS G12D average duration » depuis le 2025-06-23 (durée ajoutée par le code : nom de la ligne et termes du référentiel) → rien de retenu — D8 : durée moyenne de traitement payant en 1L colorectal → survie relative à 5 ans (65%) et médianes de survie par stade, mais aucune durée de traitement payant ; D11 : durée de traitement zoldonrasib CRC → design des essais RASonate-312, aucune durée de traitement ; D12 : durée de 
+- zoldonrasib × crc 1l · ventes_au_pic › Part des tumeurs colorectales porteuses d'une mutation KRAS G12D [(0-1)] : introuvable — 0 doc. montrés — « KRAS G12D mutation frequency colorectal cancer Foundation Medicine prevalence »
+    cherché (dehors) : chiffres_de_marche « KRAS G12D mutation frequency colorectal cancer Foundation Medicine prevalence » depuis le 2025-06-23 (proposés avec la décomposition) → rien rapporté : apercu — Seul un aperçu d'article payant a été trouvé : ni la pièce d'origine ni une reprise sous licence n'ont été reconnues ; un aperçu n'est jamais rangé comme pièce. — web → apercu : apercu https://www.annalsofoncology.org/article/S0923-7534(25)05015-X/pdf : 5 résultat(s) pour « 
+- zoldonrasib × crc 1l · ventes_au_pic › Taux d'adoption de zoldonrasib en 1L chez les patients KRAS G12D CRC (part des patients éligibles traités) [(0-1)] : introuvable — 2 doc. montrés — « zoldonrasib market share first-line KRAS G12D colorectal cancer analyst forecast »
+    cherché (dehors) : chiffres_de_marche « zoldonrasib market share first-line KRAS G12D colorectal cancer analyst forecast » depuis le 2025-06-23 (proposés avec la décomposition) → rien de retenu — D11 : part de marché / taux d'adoption zoldonrasib 1L CRC → aucun taux d'adoption ; seulement le design de RASonate-312 ; D12 : taux d'adoption zoldonrasib 1L CRC → ORR/DCR préliminaires mentionnés sans chiffre, aucun taux d'adoption ; D13 : taux d'adoption zoldonrasib CRC → comment
+- zoldonrasib × crc 1l · ventes_au_pic › Prix annuel de traitement encaissé par le vendeur (net de remises) [$/client/an] : introuvable — 1 doc. montrés — « zoldonrasib annual net price WAC gross-to-net colorectal cancer »
+    cherché (dehors) : chiffres_de_marche « zoldonrasib annual net price WAC gross-to-net colorectal cancer » depuis le 2025-06-23 (proposés avec la décomposition) → rien de retenu — D4 : prix annuel zoldonrasib → prix de RASONQUE (daraxonrasib) : 39,800 $ pour 30 jours, pas zoldonrasib ; D5 : prix annuel zoldonrasib → prix de Rasonque (daraxonrasib) 39,800 $/30 jours, pas zoldonrasib ; D24 : prix annuel zoldonrasib → prix de Rasonque (daraxonrasib) ~480,000 $/a
+- daraxonrasib × nsclc 2l · ventes_au_pic › Nouveaux cas de cancer du poumon (CBNPC) diagnostiqués par an aux États-Unis [unités/an] : introuvable — 4 doc. montrés — « SEER cancer statistics lung and bronchus incidence new cases per year »
+    cherché (dehors) : chiffres_de_marche « SEER cancer statistics lung and bronchus incidence new cases per year » depuis le 2025-06-23 (proposés avec la décomposition) → rien de retenu — D14 : nouveaux cas de cancer du poumon aux États-Unis → 229,410 nouveaux cas estimés en 2026 (SEER/NCI) ; D15 : nouveaux cas de cancer du poumon aux États-Unis → 226,650 nouveaux cas estimés pour 2025 (SEER Training Modules) ; D18 : incidence CBNPC États-Unis → « more than 229,000 p
+- daraxonrasib × nsclc 2l · ventes_au_pic › (CODE) Durée moyenne pendant laquelle chacun des « Nouveaux cas de cancer du poumon (CBNPC) diagnostiqués par an aux États-Unis » reste payant [an] : introuvable — 3 doc. montrés — « daraxonrasib NSCLC 2L+ RAS G12 RAS mutant average duration »
+    cherché (dossier) : dossier « daraxonrasib NSCLC 2L+ RAS G12 RAS mutant average duration » → rien de retenu — D3 (10-Q T3 2026) : durée moyenne de traitement / durée de traitement / persistance / durée de la thérapie pour le CBNPC → Aucune durée de traitement publiée. Le document donne l'épidémiologie RAS (L774 : environ 60 000 patients CBNPC par an aux États-Unis, ~30 % des diagnostics de 
+    cherché (dehors) : chiffres_de_marche « daraxonrasib NSCLC 2L+ RAS G12 RAS mutant average duration » depuis le 2025-06-23 (durée ajoutée par le code : nom de la ligne et termes du → rien de retenu — D14 : durée moyenne de prise en charge payante par patient CBNPC → survie relative à 5 ans (29,5 %) et survie par stade, mais aucune durée de traitement/temps payant par patient ; D15 : durée moyenne de prise en charge payante → taux de survie à 5 ans (27 %) uniquement ; D19 : durée
+- daraxonrasib × nsclc 2l · ventes_au_pic › Part des CBNPC diagnostiqués au stade métastatique (ou devenant métastatiques) [(0-1)] : introuvable — 3 doc. montrés — « SEER stage distribution distant metastatic non-small cell lung cancer percent »
+    cherché (dehors) : chiffres_de_marche « SEER stage distribution distant metastatic non-small cell lung cancer percent » depuis le 2025-06-23 (proposés avec la décomposition) → rien de retenu — D14 : part des CBNPC diagnostiqués au stade métastatique → 51 % au stade distant (SEER 2016-2022) ; D21 : part stade distant CBNPC → 55 % au stade distant (SEER 2005-2011, archive) ; D22 : part stade distant CBNPC → 57 % au stade distant (SEER 2007-2013, archive) ; refus : daraxonra
+- daraxonrasib × nsclc 2l · ventes_au_pic › Part des CBNPC métastatiques porteurs d'une mutation RAS (G12/G13/Q61, hors G12C si périmètre) [(0-1)] : introuvable — 0 doc. montrés — « KRAS mutation prevalence non-small cell lung cancer Foundation Medicine frequency »
+    cherché (dehors) : chiffres_de_marche « KRAS mutation prevalence non-small cell lung cancer Foundation Medicine frequency » depuis le 2025-06-23 (proposés avec la décomposition) → 2 document(s) rapporté(s), aucun montré (source non admise, non lu ou plafond)
+- daraxonrasib × nsclc 2l · ventes_au_pic › Part des patients RAS mutant 2L+ effectivement traités par une thérapie ciblée orale à ce stade [(0-1)] : introuvable — 1 doc. montrés — « KRAS G12C inhibitor second line uptake share of treated patients NSCLC »
+    cherché (dehors) : chiffres_de_marche « KRAS G12C inhibitor second line uptake share of treated patients NSCLC » depuis le 2025-06-23 (proposés avec la décomposition) → rien de retenu — D18 : part des patients RAS mutant 2L+ traités par thérapie ciblée orale → « there are no targeted therapies for patients with other RAS tumor mutations » ; aucun taux d'adoption publié ; D19 : part traitée par thérapie ciblée orale en 2L+ → ORR 38 %, PFS 9,8 mois, OS 17,7 mois ; pa
+- daraxonrasib × nsclc 2l · ventes_au_pic › Prix net annuel encaissé par le laboratoire par patient traité (après remises et intermédiaires) [$/client/an] : introuvable — 1 doc. montrés — « annual net price oral oncology drug US WAC gross-to-net discount »
+    cherché (dehors) : chiffres_de_marche « annual net price oral oncology drug US WAC gross-to-net discount » depuis le 2025-06-23 (proposés avec la décomposition) → rien de retenu — D18 : prix net annuel daraxonrasib en CBNPC → aucun prix ; seulement l'indication et les données cliniques ; D4 : prix de RASONQUE → WAC de 39 800 $ pour 30 jours (≈ 478 000 $/an) mais pour le cancer du pancréas métastatique, pas le CBNPC 2L+ ; D5 : prix net annuel → WAC 39 800 $/30
+- daraxonrasib × pdac 1l · ventes_au_pic › Nouveaux cas de cancer du pancréas diagnostiqués par an aux États-Unis (incidence) [clients/an] : trouvee — 2 doc. montrés — « SEER cancer stat facts pancreas incidence new cases per year »
+    sans période : 4.389e+04 / 6.753e+04 / 7.766e+04
+    méthode : sans période : chiffre seul : − 35 % / + 15 % (source cabinet_cite)
+    pièce [cabinet_cite National Cancer Institute's Surveillance, Epidemiology and End Results Program (SEER) 2026-08-26] « This year, there will be an estimated 67,530 new cases of pancreatic cancer and about 52,740 deaths from this cancer, according to the National Cancer Institute's Surveillance, Epidemiology and End Results Program (SEER) »
+    cherché (dehors) : chiffres_de_marche « SEER cancer stat facts pancreas incidence new cases per year » depuis le 2025-06-23 (proposés avec la décomposition) → cité : sans période ← This year, there will be an estimated 67,530 new cases of pancreatic cancer and 
+- daraxonrasib × pdac 1l · ventes_au_pic › (CODE) Durée moyenne pendant laquelle chacun des « Nouveaux cas de cancer du pancréas diagnostiqués par an aux États-Unis (incidence) » reste payant [an] : introuvable — 0 doc. montrés — « daraxonrasib PDAC 1L average duration »
+    cherché (dossier) : dossier « daraxonrasib PDAC 1L average duration » → rien de retenu — D3 (10-Q T3 2026) : durée moyenne de traitement / survie médiane des patients PDAC sous daraxonrasib (mois payants par patient) → Aucune durée de traitement ou survie médiane par patient n'est publiée. On y trouve seulement l'épidémiologie (L774 : ~56 000 nouveaux cas de PDAC/an aux
+    cherché (dehors) : chiffres_de_marche « daraxonrasib PDAC 1L average duration » depuis le 2025-06-23 (durée ajoutée par le code : nom de la ligne et termes du référentiel) → 4 document(s) rapporté(s), aucun montré (source non admise, non lu ou plafond)
+- daraxonrasib × pdac 1l · ventes_au_pic › Part des cas de cancer du pancréas diagnostiqués au stade métastatique et recevant une première ligne de traitement systémique [(0-1)] : introuvable — 0 doc. montrés — « metastatic pancreatic cancer first-line treatment rate real-world »
+    cherché (dehors) : chiffres_de_marche « metastatic pancreatic cancer first-line treatment rate real-world » depuis le 2025-06-23 (proposés avec la décomposition) → 2 document(s) rapporté(s), aucun montré (source non admise, non lu ou plafond)
+- daraxonrasib × pdac 1l · ventes_au_pic › Part des patients éligibles traités par daraxonrasib en 1L PDAC au pic (adoption du prescripteur) [(0-1)] : introuvable — 0 doc. montrés — « daraxonrasib pancreatic cancer market share forecast analyst »
+    cherché (dehors) : chiffres_de_marche « daraxonrasib pancreatic cancer market share forecast analyst » depuis le 2025-06-23 (proposés avec la décomposition) → 3 document(s) rapporté(s), aucun montré (source non admise, non lu ou plafond)
+- daraxonrasib × pdac 1l · ventes_au_pic › Prix net annuel encaissé par le laboratoire par patient traité (après remises, rebates et ristournes) [$/client/an] : introuvable — 0 doc. montrés — « daraxonrasib wholesale acquisition cost annual net price pancreatic cancer »
+    cherché (dehors) : chiffres_de_marche « daraxonrasib wholesale acquisition cost annual net price pancreatic cancer » depuis le 2025-06-23 (proposés avec la décomposition) → 4 document(s) rapporté(s), aucun montré (source non admise, non lu ou plafond)
+- daraxonrasib × pdac adjuvant · ventes_au_pic › Nouveaux cas de cancer du pancréas diagnostiqués par an (incidence) [clients/an] : trouvee — 2 doc. montrés — « SEER cancer stat facts pancreas incidence new cases per year »
+    sans période : 4.389e+04 / 6.753e+04 / 7.766e+04
+    méthode : sans période : chiffre seul : − 35 % / + 15 % (source cabinet_cite)
+    pièce [cabinet_cite National Cancer Institute's Surveillance, Epidemiology and End Results Program (SEER) 2026-08-26] « This year, there will be an estimated 67,530 new cases of pancreatic cancer and about 52,740 deaths from this cancer, according to the National Cancer Institute's Surveillance, Epidemiology and End Results Program (SEER) »
+    cherché (dehors) : chiffres_de_marche « SEER cancer stat facts pancreas incidence new cases per year » depuis le 2025-06-23 (proposés avec la décomposition) → cité : sans période ← This year, there will be an estimated 67,530 new cases of pancreatic cancer and 
+- daraxonrasib × pdac adjuvant · ventes_au_pic › Part des cas de cancer du pancréas opérés (résécables) et éligibles à un traitement adjuvant [(0-1)] : introuvable — 0 doc. montrés — « pancreatic cancer resection rate adjuvant eligible proportion »
+    cherché (dehors) : chiffres_de_marche « pancreatic cancer resection rate adjuvant eligible proportion » depuis le 2025-06-23 (proposés avec la décomposition) → rien rapporté : apercu — Seul un aperçu d'article payant a été trouvé : ni la pièce d'origine ni une reprise sous licence n'ont été reconnues ; un aperçu n'est jamais rangé comme pièce. — web → apercu : injoignable https://pubmed.ncbi.nlm.nih.gov/26262591/?from=pancreatic+cancer&i=1 (203) ; apercu h
+- daraxonrasib × pdac adjuvant · ventes_au_pic › Part des patients adjuvants traités par un inhibiteur RAS(ON) plutôt que chimiothérapie seule [(0-1)] : introuvable — 0 doc. montrés — « adjuvant pancreatic cancer RAS inhibitor market share forecast »
+    cherché (dehors) : chiffres_de_marche « adjuvant pancreatic cancer RAS inhibitor market share forecast » depuis le 2025-06-23 (proposés avec la décomposition) → 5 document(s) rapporté(s), aucun montré (source non admise, non lu ou plafond)
+- daraxonrasib × pdac adjuvant · ventes_au_pic › Durée moyenne du traitement adjuvant (mois de traitement par patient) [mois] : introuvable — 3 doc. montrés — « adjuvant pancreatic cancer treatment duration months daraxonrasib »
+    cherché (dehors) : chiffres_de_marche « adjuvant pancreatic cancer treatment duration months daraxonrasib » depuis le 2025-06-23 (proposés avec la décomposition) → rien de retenu — D27 : durée du traitement adjuvant daraxonrasib → « daraxonrasib for a maximum of 2 years » (durée maximale, pas moyenne) ; D12 : RASolute 304 adjuvant → mention de l'étude sans durée de traitement ; D1 : durée de traitement adjuvant → rien ; refus : daraxonrasib × pdac adjuvant · v
+- daraxonrasib × pdac adjuvant · ventes_au_pic › Prix net mensuel encaissé par le laboratoire (après remises et ristournes) [$/unité/mois] : introuvable — 1 doc. montrés — « daraxonrasib wholesale acquisition cost monthly net price gross-to-net »
+    cherché (dehors) : chiffres_de_marche « daraxonrasib wholesale acquisition cost monthly net price gross-to-net » depuis le 2025-06-23 (proposés avec la décomposition) → rien de retenu — D4 : prix net mensuel daraxonrasib → prix de liste seulement : « wholesale acquisition cost of RASONQUE is $39,800 for a 30-day supply » (WAC, pas net) ; D5 : remises / prix net → « anticipate insurer discounts to be about 20% to 30% » (anticipation d'analystes en call investisseurs
+- zoldonrasib × pdac 1l · ventes_au_pic › Nouveaux cas de cancer du pancréas diagnostiqués par an aux États-Unis [clients/an] : introuvable — 0 doc. montrés — « American Cancer Society Cancer Facts and Figures pancreatic cancer estimated new cases »
+    cherché (dehors) : chiffres_de_marche « American Cancer Society Cancer Facts and Figures pancreatic cancer estimated new cases » depuis le 2025-06-23 (proposés avec la décompositi → 4 document(s) rapporté(s), aucun montré (source non admise, non lu ou plafond)
+- zoldonrasib × pdac 1l · ventes_au_pic › (CODE) Durée moyenne pendant laquelle chacun des « Nouveaux cas de cancer du pancréas diagnostiqués par an aux États-Unis » reste payant [an] : introuvable — 1 doc. montrés — « zoldonrasib PDAC 1L average duration »
+    cherché (dossier) : dossier « zoldonrasib PDAC 1L average duration » → rien de retenu — D3 (10-Q T3 2026) : durée moyenne de traitement / durée de traitement payant par patient dans le cancer du pancréas → Aucune durée de traitement par patient. On trouve seulement l'épidémiologie RAS (L774 : environ 56 000 patients PDAC/an aux États-Unis, >90 % des PDAC), le prix de v
+    cherché (dehors) : chiffres_de_marche « zoldonrasib PDAC 1L average duration » depuis le 2025-06-23 (durée ajoutée par le code : nom de la ligne et termes du référentiel) → rien de retenu — D3 : durée moyenne de traitement / durée de survie des patients atteints de cancer du pancréas (tous stades) → Statistiques d'incidence, de mortalité et de survie à 5 ans (13,7 % ; 3,4 % au stade distant), mais aucune durée moyenne pendant laquelle un patient reste payant (durée de 
+- zoldonrasib × pdac 1l · ventes_au_pic › Part des cancers du pancréas porteurs d'une mutation RAS G12D [(0-1)] : introuvable — 0 doc. montrés — « KRAS G12D mutation frequency pancreatic ductal adenocarcinoma Foundation Medicine »
+    cherché (dehors) : chiffres_de_marche « KRAS G12D mutation frequency pancreatic ductal adenocarcinoma Foundation Medicine » depuis le 2025-06-23 (proposés avec la décomposition) → rien rapporté : rien_publie — La source a été consultée : elle ne contient aucun document de ce genre pour la période demandée. — web → rien_publie : aucun résultat dans la période demandée
+- zoldonrasib × pdac 1l · ventes_au_pic › Part des patients atteints de PDAC métastatique traités en première ligne [(0-1)] : introuvable — 0 doc. montrés — « metastatic pancreatic cancer first-line treatment rate real-world »
+    cherché (dehors) : chiffres_de_marche « metastatic pancreatic cancer first-line treatment rate real-world » depuis le 2025-06-23 (proposés avec la décomposition) → 2 document(s) rapporté(s), aucun montré (source non admise, non lu ou plafond)
+- zoldonrasib × pdac 1l · ventes_au_pic › Part de marché attendue de zoldonrasib dans le PDAC 1L RAS G12D [(0-1)] : introuvable — 0 doc. montrés — « zoldonrasib market share forecast pancreatic cancer G12D »
+    cherché (dehors) : chiffres_de_marche « zoldonrasib market share forecast pancreatic cancer G12D » depuis le 2025-06-23 (proposés avec la décomposition) → 4 document(s) rapporté(s), aucun montré (source non admise, non lu ou plafond)
+- zoldonrasib × pdac 1l · ventes_au_pic › Prix annuel de traitement par zoldonrasib (liste ou net attendu) [$/client/an] : introuvable — 0 doc. montrés — « zoldonrasib annual cost of therapy price pancreatic cancer »
+    cherché (dehors) : chiffres_de_marche « zoldonrasib annual cost of therapy price pancreatic cancer » depuis le 2025-06-23 (proposés avec la décomposition) → 5 document(s) rapporté(s), aucun montré (source non admise, non lu ou plafond)
+
+## Hypothèses recalculées (6)
+- daraxonrasib × pdac 2l · taille_du_marche · introuvable
+    méthode : « daraxonrasib × PDAC · 2L+ · taille du marché » › « Nouveaux cas de cancer du pancréas diagnostiqués par an aux États-Unis » : introuvable — à modéliser; « daraxonrasib × PDAC · 2L+ · taille du marché » › « Durée moyenne pendant laquelle chacun des « Nouveaux cas de cancer du pancréas diagnostiqués par an aux États-Unis » reste payant » : introuvable — à modéliser; « daraxonrasib × PDAC · 2L+ · taille du marché » › « Part des cas de cancer du pancréas diagnostiqués au stade métastatique (stade IV) » : introuvable — à modéliser; « daraxonrasib × PDAC · 2L+ · taille du marché » › « Part des patients métastatiques atteignant la deuxième ligne de traitement systémique (et au-delà) » : introuvable — à modéliser; « daraxonrasib × PDAC · 2L+ · taille du marché » › « Part du prix de liste effectivement encaissée après remises, ristournes et co-paiements (gross-to-net) » : introuvable — à modéliser
+    cherché (dehors) : chiffres_de_marche « American Cancer Society Cancer Facts and Figures pancreatic cancer estimated new cases » depuis le 2025-06-23 (proposés avec la décomposition) → 4 document(s) rapporté(s), aucun montré (source non admise, non lu ou plafond)
+    cherché (dossier) : dossier « daraxonrasib PDAC 2L+ average duration » → rien de retenu — D3 (10-Q T3 2026) : durée moyenne de traitement / survie des patients PDAC 2L+ (médiane OS ou PFS) attribuée à un organisme public ou registre → Aucune durée de traitement payant publ
+    cherché (dehors) : chiffres_de_marche « daraxonrasib PDAC 2L+ average duration » depuis le 2025-06-23 (durée ajoutée par le code : nom de la ligne et termes du référentiel) → rien de retenu — D3 (SEER Cancer Stat Facts: Pancreatic Cancer) : durée moyenne de survie / durée pendant laquelle un patient reste payant (survie relative, survie médiane) → Survie relative à 5 ans 1
+    cherché (dehors) : chiffres_de_marche « SEER cancer stat facts pancreas distant stage percent » depuis le 2025-06-23 (proposés avec la décomposition) → rien de retenu — D3 : part des cas diagnostiqués au stade métastatique → Distant (métastasé) : 51 % des cas ; 5 % inconnu ; localisé 15 %, régional 28 % ; D1 : part diagnostiquée à un stade avancé/mét
+    cherché (dehors) : chiffres_de_marche « metastatic pancreatic cancer second line treatment rate real world » depuis le 2025-06-23 (proposés avec la décomposition) → 1 document(s) rapporté(s), aucun montré (source non admise, non lu ou plafond)
+    cherché (dehors) : chiffres_de_marche « RASONQUE daraxonrasib wholesale acquisition cost 30-day supply » depuis le 2025-06-23 (proposés avec la décomposition) → cité : A1 ← The wholesale acquisition cost
+of RASONQUE is $39,800 for a 30-day supply, based
+    cherché (dehors) : chiffres_de_marche « Medicare Part D oncology drug gross-to-net discount rebate percentage » depuis le 2025-06-23 (proposés avec la décomposition) → rien de retenu — D13 (transcription de la conférence T3 2026) : gross-to-net → « The gross to net discount for the quarter came in at the lower end of our anticipated 20% to 30% range » — fourchette q
+- zoldonrasib × crc 1l · ventes_au_pic · introuvable
+    méthode : « zoldonrasib × CRC · 1L [KRAS G12D] · ventes au pic » › « Nouveaux cas annuels de cancer colorectal aux États-Unis » : introuvable — à modéliser; « zoldonrasib × CRC · 1L [KRAS G12D] · ventes au pic » › « Durée moyenne pendant laquelle chacun des « Nouveaux cas annuels de cancer colorectal aux États-Unis » reste payant » : introuvable — à modéliser; « zoldonrasib × CRC · 1L [KRAS G12D] · ventes au pic » › « Part des tumeurs colorectales porteuses d'une mutation KRAS G12D » : introuvable — à modéliser; « zoldonrasib × CRC · 1L [KRAS G12D] · ventes au pic » › « Taux d'adoption de zoldonrasib en 1L chez les patients KRAS G12D CRC (part des patients éligibles traités) » : introuvable — à modéliser; « zoldonrasib × CRC · 1L [KRAS G12D] · ventes au pic » › « Prix annuel de traitement encaissé par le vendeur (net de remises) » : introuvable — à modéliser
+    cherché (dehors) : chiffres_de_marche « American Cancer Society Cancer Facts and Figures colorectal cancer new cases incidence » depuis le 2025-06-23 (proposés avec la décomposition) → rien de retenu — D3 : nouveaux cas annuels cancer colorectal → D3 porte sur le pancréas (67,530 cas en 2026), pas le colorectal ; D14 : nouveaux cas annuels cancer colorectal → D14 porte sur le poumon
+    cherché (dossier) : dossier « zoldonrasib CRC 1L KRAS G12D average duration » → rien de retenu — D3 (10-Q T3 2026) : durée moyenne de traitement / durée de traitement payant en 1L cancer colorectal → Aucune durée de traitement payant. Le document donne l'épidémiologie RAS (L774 :
+    cherché (dehors) : chiffres_de_marche « zoldonrasib CRC 1L KRAS G12D average duration » depuis le 2025-06-23 (durée ajoutée par le code : nom de la ligne et termes du référentiel) → rien de retenu — D8 : durée moyenne de traitement payant en 1L colorectal → survie relative à 5 ans (65%) et médianes de survie par stade, mais aucune durée de traitement payant ; D11 : durée de trait
+    cherché (dehors) : chiffres_de_marche « KRAS G12D mutation frequency colorectal cancer Foundation Medicine prevalence » depuis le 2025-06-23 (proposés avec la décomposition) → rien rapporté : apercu — Seul un aperçu d'article payant a été trouvé : ni la pièce d'origine ni une reprise sous licence n'ont été reconnues ; un aperçu n'est jamais rangé comme pièce. — web → apercu
+    cherché (dehors) : chiffres_de_marche « zoldonrasib market share first-line KRAS G12D colorectal cancer analyst forecast » depuis le 2025-06-23 (proposés avec la décomposition) → rien de retenu — D11 : part de marché / taux d'adoption zoldonrasib 1L CRC → aucun taux d'adoption ; seulement le design de RASonate-312 ; D12 : taux d'adoption zoldonrasib 1L CRC → ORR/DCR préliminai
+    cherché (dehors) : chiffres_de_marche « zoldonrasib annual net price WAC gross-to-net colorectal cancer » depuis le 2025-06-23 (proposés avec la décomposition) → rien de retenu — D4 : prix annuel zoldonrasib → prix de RASONQUE (daraxonrasib) : 39,800 $ pour 30 jours, pas zoldonrasib ; D5 : prix annuel zoldonrasib → prix de Rasonque (daraxonrasib) 39,800 $/30 j
+- daraxonrasib × nsclc 2l · ventes_au_pic · introuvable
+    méthode : « daraxonrasib × NSCLC · 2L+ [RAS G12 / RAS mutant] · ventes au pic » › « Nouveaux cas de cancer du poumon (CBNPC) diagnostiqués par an aux États-Unis » : introuvable — à modéliser; « daraxonrasib × NSCLC · 2L+ [RAS G12 / RAS mutant] · ventes au pic » › « Durée moyenne pendant laquelle chacun des « Nouveaux cas de cancer du poumon (CBNPC) diagnostiqués par an aux États-Unis » reste payant » : introuvable — à modéliser; « daraxonrasib × NSCLC · 2L+ [RAS G12 / RAS mutant] · ventes au pic » › « Part des CBNPC diagnostiqués au stade métastatique (ou devenant métastatiques) » : introuvable — à modéliser; « daraxonrasib × NSCLC · 2L+ [RAS G12 / RAS mutant] · ventes au pic » › « Part des CBNPC métastatiques porteurs d'une mutation RAS (G12/G13/Q61, hors G12C si périmètre) » : introuvable — à modéliser; « daraxonrasib × NSCLC · 2L+ [RAS G12 / RAS mutant] · ventes au pic » › « Part des patients RAS mutant 2L+ effectivement traités par une thérapie ciblée orale à ce stade » : introuvable — à modéliser; « daraxonrasib × NSCLC · 2L+ [RAS G12 / RAS mutant] · ventes au pic » › « Prix net annuel encaissé par le laboratoire par patient traité (après remises et intermédiaires) » : introuvable — à modéliser
+    cherché (dehors) : chiffres_de_marche « SEER cancer statistics lung and bronchus incidence new cases per year » depuis le 2025-06-23 (proposés avec la décomposition) → rien de retenu — D14 : nouveaux cas de cancer du poumon aux États-Unis → 229,410 nouveaux cas estimés en 2026 (SEER/NCI) ; D15 : nouveaux cas de cancer du poumon aux États-Unis → 226,650 nouveaux cas 
+    cherché (dossier) : dossier « daraxonrasib NSCLC 2L+ RAS G12 RAS mutant average duration » → rien de retenu — D3 (10-Q T3 2026) : durée moyenne de traitement / durée de traitement / persistance / durée de la thérapie pour le CBNPC → Aucune durée de traitement publiée. Le document donne l'épid
+    cherché (dehors) : chiffres_de_marche « daraxonrasib NSCLC 2L+ RAS G12 RAS mutant average duration » depuis le 2025-06-23 (durée ajoutée par le code : nom de la ligne et termes du référentiel) → rien de retenu — D14 : durée moyenne de prise en charge payante par patient CBNPC → survie relative à 5 ans (29,5 %) et survie par stade, mais aucune durée de traitement/temps payant par patient ; D15
+    cherché (dehors) : chiffres_de_marche « SEER stage distribution distant metastatic non-small cell lung cancer percent » depuis le 2025-06-23 (proposés avec la décomposition) → rien de retenu — D14 : part des CBNPC diagnostiqués au stade métastatique → 51 % au stade distant (SEER 2016-2022) ; D21 : part stade distant CBNPC → 55 % au stade distant (SEER 2005-2011, archive) ; 
+    cherché (dehors) : chiffres_de_marche « KRAS mutation prevalence non-small cell lung cancer Foundation Medicine frequency » depuis le 2025-06-23 (proposés avec la décomposition) → 2 document(s) rapporté(s), aucun montré (source non admise, non lu ou plafond)
+    cherché (dehors) : chiffres_de_marche « KRAS G12C inhibitor second line uptake share of treated patients NSCLC » depuis le 2025-06-23 (proposés avec la décomposition) → rien de retenu — D18 : part des patients RAS mutant 2L+ traités par thérapie ciblée orale → « there are no targeted therapies for patients with other RAS tumor mutations » ; aucun taux d'adoption publ
+    cherché (dehors) : chiffres_de_marche « annual net price oral oncology drug US WAC gross-to-net discount » depuis le 2025-06-23 (proposés avec la décomposition) → rien de retenu — D18 : prix net annuel daraxonrasib en CBNPC → aucun prix ; seulement l'indication et les données cliniques ; D4 : prix de RASONQUE → WAC de 39 800 $ pour 30 jours (≈ 478 000 $/an) mai
+- daraxonrasib × pdac 1l · ventes_au_pic · introuvable
+    méthode : « daraxonrasib × PDAC · 1L · ventes au pic » › « Durée moyenne pendant laquelle chacun des « Nouveaux cas de cancer du pancréas diagnostiqués par an aux États-Unis (incidence) » reste payant » : introuvable — à modéliser; « daraxonrasib × PDAC · 1L · ventes au pic » › « Part des cas de cancer du pancréas diagnostiqués au stade métastatique et recevant une première ligne de traitement systémique » : introuvable — à modéliser; « daraxonrasib × PDAC · 1L · ventes au pic » › « Part des patients éligibles traités par daraxonrasib en 1L PDAC au pic (adoption du prescripteur) » : introuvable — à modéliser; « daraxonrasib × PDAC · 1L · ventes au pic » › « Prix net annuel encaissé par le laboratoire par patient traité (après remises, rebates et ristournes) » : introuvable — à modéliser
+    cherché (dehors) : chiffres_de_marche « SEER cancer stat facts pancreas incidence new cases per year » depuis le 2025-06-23 (proposés avec la décomposition) → cité : sans période ← This year, there will be an estimated 67,530 new cases of pancreatic cancer and 
+    cherché (dossier) : dossier « daraxonrasib PDAC 1L average duration » → rien de retenu — D3 (10-Q T3 2026) : durée moyenne de traitement / survie médiane des patients PDAC sous daraxonrasib (mois payants par patient) → Aucune durée de traitement ou survie médiane par pati
+    cherché (dehors) : chiffres_de_marche « daraxonrasib PDAC 1L average duration » depuis le 2025-06-23 (durée ajoutée par le code : nom de la ligne et termes du référentiel) → 4 document(s) rapporté(s), aucun montré (source non admise, non lu ou plafond)
+    cherché (dehors) : chiffres_de_marche « metastatic pancreatic cancer first-line treatment rate real-world » depuis le 2025-06-23 (proposés avec la décomposition) → 2 document(s) rapporté(s), aucun montré (source non admise, non lu ou plafond)
+    cherché (dehors) : chiffres_de_marche « daraxonrasib pancreatic cancer market share forecast analyst » depuis le 2025-06-23 (proposés avec la décomposition) → 3 document(s) rapporté(s), aucun montré (source non admise, non lu ou plafond)
+    cherché (dehors) : chiffres_de_marche « daraxonrasib wholesale acquisition cost annual net price pancreatic cancer » depuis le 2025-06-23 (proposés avec la décomposition) → 4 document(s) rapporté(s), aucun montré (source non admise, non lu ou plafond)
+- daraxonrasib × pdac adjuvant · ventes_au_pic · introuvable
+    méthode : « daraxonrasib × PDAC · adjuvant · ventes au pic » › « Part des cas de cancer du pancréas opérés (résécables) et éligibles à un traitement adjuvant » : introuvable — à modéliser; « daraxonrasib × PDAC · adjuvant · ventes au pic » › « Part des patients adjuvants traités par un inhibiteur RAS(ON) plutôt que chimiothérapie seule » : introuvable — à modéliser; « daraxonrasib × PDAC · adjuvant · ventes au pic » › « Durée moyenne du traitement adjuvant (mois de traitement par patient) » : introuvable — à modéliser; « daraxonrasib × PDAC · adjuvant · ventes au pic » › « Prix net mensuel encaissé par le laboratoire (après remises et ristournes) » : introuvable — à modéliser
+    cherché (dehors) : chiffres_de_marche « SEER cancer stat facts pancreas incidence new cases per year » depuis le 2025-06-23 (proposés avec la décomposition) → cité : sans période ← This year, there will be an estimated 67,530 new cases of pancreatic cancer and 
+    cherché (dehors) : chiffres_de_marche « pancreatic cancer resection rate adjuvant eligible proportion » depuis le 2025-06-23 (proposés avec la décomposition) → rien rapporté : apercu — Seul un aperçu d'article payant a été trouvé : ni la pièce d'origine ni une reprise sous licence n'ont été reconnues ; un aperçu n'est jamais rangé comme pièce. — web → apercu
+    cherché (dehors) : chiffres_de_marche « adjuvant pancreatic cancer RAS inhibitor market share forecast » depuis le 2025-06-23 (proposés avec la décomposition) → 5 document(s) rapporté(s), aucun montré (source non admise, non lu ou plafond)
+    cherché (dehors) : chiffres_de_marche « adjuvant pancreatic cancer treatment duration months daraxonrasib » depuis le 2025-06-23 (proposés avec la décomposition) → rien de retenu — D27 : durée du traitement adjuvant daraxonrasib → « daraxonrasib for a maximum of 2 years » (durée maximale, pas moyenne) ; D12 : RASolute 304 adjuvant → mention de l'étude sans durée
+    cherché (dehors) : chiffres_de_marche « daraxonrasib wholesale acquisition cost monthly net price gross-to-net » depuis le 2025-06-23 (proposés avec la décomposition) → rien de retenu — D4 : prix net mensuel daraxonrasib → prix de liste seulement : « wholesale acquisition cost of RASONQUE is $39,800 for a 30-day supply » (WAC, pas net) ; D5 : remises / prix net → « a
+- zoldonrasib × pdac 1l · ventes_au_pic · introuvable
+    méthode : « zoldonrasib × PDAC · 1L · ventes au pic » › « Nouveaux cas de cancer du pancréas diagnostiqués par an aux États-Unis » : introuvable — à modéliser; « zoldonrasib × PDAC · 1L · ventes au pic » › « Durée moyenne pendant laquelle chacun des « Nouveaux cas de cancer du pancréas diagnostiqués par an aux États-Unis » reste payant » : introuvable — à modéliser; « zoldonrasib × PDAC · 1L · ventes au pic » › « Part des cancers du pancréas porteurs d'une mutation RAS G12D » : introuvable — à modéliser; « zoldonrasib × PDAC · 1L · ventes au pic » › « Part des patients atteints de PDAC métastatique traités en première ligne » : introuvable — à modéliser; « zoldonrasib × PDAC · 1L · ventes au pic » › « Part de marché attendue de zoldonrasib dans le PDAC 1L RAS G12D » : introuvable — à modéliser; « zoldonrasib × PDAC · 1L · ventes au pic » › « Prix annuel de traitement par zoldonrasib (liste ou net attendu) » : introuvable — à modéliser
+    cherché (dehors) : chiffres_de_marche « American Cancer Society Cancer Facts and Figures pancreatic cancer estimated new cases » depuis le 2025-06-23 (proposés avec la décomposition) → 4 document(s) rapporté(s), aucun montré (source non admise, non lu ou plafond)
+    cherché (dossier) : dossier « zoldonrasib PDAC 1L average duration » → rien de retenu — D3 (10-Q T3 2026) : durée moyenne de traitement / durée de traitement payant par patient dans le cancer du pancréas → Aucune durée de traitement par patient. On trouve seulement l'épi
+    cherché (dehors) : chiffres_de_marche « zoldonrasib PDAC 1L average duration » depuis le 2025-06-23 (durée ajoutée par le code : nom de la ligne et termes du référentiel) → rien de retenu — D3 : durée moyenne de traitement / durée de survie des patients atteints de cancer du pancréas (tous stades) → Statistiques d'incidence, de mortalité et de survie à 5 ans (13,7 % ; 3,
+    cherché (dehors) : chiffres_de_marche « KRAS G12D mutation frequency pancreatic ductal adenocarcinoma Foundation Medicine » depuis le 2025-06-23 (proposés avec la décomposition) → rien rapporté : rien_publie — La source a été consultée : elle ne contient aucun document de ce genre pour la période demandée. — web → rien_publie : aucun résultat dans la période demandée
+    cherché (dehors) : chiffres_de_marche « metastatic pancreatic cancer first-line treatment rate real-world » depuis le 2025-06-23 (proposés avec la décomposition) → 2 document(s) rapporté(s), aucun montré (source non admise, non lu ou plafond)
+    cherché (dehors) : chiffres_de_marche « zoldonrasib market share forecast pancreatic cancer G12D » depuis le 2025-06-23 (proposés avec la décomposition) → 4 document(s) rapporté(s), aucun montré (source non admise, non lu ou plafond)
+    cherché (dehors) : chiffres_de_marche « zoldonrasib annual cost of therapy price pancreatic cancer » depuis le 2025-06-23 (proposés avec la décomposition) → 5 document(s) rapporté(s), aucun montré (source non admise, non lu ou plafond)
+
+## Contrôles des ordres de grandeur (0)
+
+## Refus (10)
+  - daraxonrasib × pdac 2l · taille_du_marche › « Part des cas de cancer du pancréas diagnostiqués au stade métastatique (stade IV) » · A1 : « National Cancer Institute (SEER) » n'est pas nommé dans la phrase citée (D3)
+  - daraxonrasib × pdac 2l · taille_du_marche › « Prix de liste (WAC) annuel du daraxonrasib par patient » · A1 : « Managed Healthcare Executive » n'est pas nommé dans la phrase citée (D5)
+  - daraxonrasib × pdac 2l · taille_du_marche › « Prix de liste (WAC) annuel du daraxonrasib par patient » · A1 : « Scrip (Citeline) » n'est pas nommé dans la phrase citée (D6)
+  - zoldonrasib × crc 1l · ventes_au_pic › « Nouveaux cas annuels de cancer colorectal aux États-Unis » · sans période : « American Cancer Society » n'est pas nommé dans la phrase citée (D8)
+  - daraxonrasib × nsclc 2l · ventes_au_pic › « Nouveaux cas de cancer du poumon (CBNPC) diagnostiqués par an aux États-Unis » · sans période : « National Cancer Institute's Surveillance, Epidemiology and End Results Program (SEER) » n'est pas nommé dans la phrase citée (D14)
+  - daraxonrasib × nsclc 2l · ventes_au_pic › « Nouveaux cas de cancer du poumon (CBNPC) diagnostiqués par an aux États-Unis » · sans période : « American Cancer Society » n'est pas nommé dans la phrase citée (D15)
+  - daraxonrasib × nsclc 2l · ventes_au_pic › « Part des CBNPC diagnostiqués au stade métastatique (ou devenant métastatiques) » · sans période : « SEER » n'est pas nommé dans la phrase citée (D14)
+  - daraxonrasib × pdac 1l · ventes_au_pic › « Nouveaux cas de cancer du pancréas diagnostiqués par an aux États-Unis (incidence) » · sans période : « American Cancer Society (ACS) » n'est pas nommé dans la phrase citée (D3)
+  - daraxonrasib × pdac adjuvant · ventes_au_pic › « Nouveaux cas de cancer du pancréas diagnostiqués par an (incidence) » · sans période : « American Cancer Society (ACS), projections reprises par le SEER » n'est pas nommé dans la phrase citée (D3)
+  - daraxonrasib × pdac adjuvant · ventes_au_pic › « Durée moyenne du traitement adjuvant (mois de traitement par patient) » · sans période : « Revolution Medicines Inc. (sponsor, résumé de recherche HRA) » n'est pas nommé dans la phrase citée (D27)
+
+## Bilan des grandeurs : 3/33 trouvées (9 %) {'introuvable': 30, 'trouvee': 3} ; hypothèses estimées 0/6 ; collecte 0.8103 $ ; lectures 0.0741 $ (11) ; modèle cumulé 0.1033 $
+
+(transaction annulée : rien n'est rangé)

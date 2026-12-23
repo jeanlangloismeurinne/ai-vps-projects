@@ -20,7 +20,7 @@ from typing import Any, Mapping, Sequence
 from app.modules.classeur import contrat as m7
 from app.modules.recueil import contrat as m2
 
-VERSION_CONTRAT = "1.11.0"   # 1.11.0 (2026-12-22) : plus de plafond de mots pour une recherche au web ouvert (contrat M2 1.3.0 : le plafond est propre au genre) — `mots_a_raccourcir` retiré ; 1.10.0 (lot 4b-3quater) : une phrase de recherche trop longue ne refuse plus, elle est à raccourcir (4b-4) ; 1.9.0 (lot 4b-3ter) : un seul compte (unités = clients), la durée ajoutée hors plafond ; 1.8.0 (lot 4b-3bis) : la durée complétée par le code (un flux × un prix par période), stabilité = gardée aux deux passages ; 1.7.0 (lot 4b-3) : étape 3 en champs fixes (périmètre, publieur et son genre), circularité et plafond d'ingrédients par le code, concordance de deux passages ; 1.6.0 (lot 4b-2) : étape 0, la suite d'un introuvable par la carte de publiabilité, rechange retirée de la proposition ; 1.2.0 : pente des coûts, calendrier propre, écart d'un chiffre seul ; 1.3.0 (lot 3) : le dehors ;
+VERSION_CONTRAT = "1.12.0"   # 1.12.0 (lot 4b-4, 2026-12-23) : la recherche des grandeurs d'une décomposition gardée (courses au dehors, durée lue au dossier d'abord, sources combinées, colonnes non couvertes vides et nommées, contrôle des ordres de grandeur par le module `ordres`) ; 1.11.0 (2026-12-22) : plus de plafond de mots pour une recherche au web ouvert (contrat M2 1.3.0 : le plafond est propre au genre) — `mots_a_raccourcir` retiré ; 1.10.0 (lot 4b-3quater) : une phrase de recherche trop longue ne refuse plus, elle est à raccourcir (4b-4) ; 1.9.0 (lot 4b-3ter) : un seul compte (unités = clients), la durée ajoutée hors plafond ; 1.8.0 (lot 4b-3bis) : la durée complétée par le code (un flux × un prix par période), stabilité = gardée aux deux passages ; 1.7.0 (lot 4b-3) : étape 3 en champs fixes (périmètre, publieur et son genre), circularité et plafond d'ingrédients par le code, concordance de deux passages ; 1.6.0 (lot 4b-2) : étape 0, la suite d'un introuvable par la carte de publiabilité, rechange retirée de la proposition ; 1.2.0 : pente des coûts, calendrier propre, écart d'un chiffre seul ; 1.3.0 (lot 3) : le dehors ;
 #                             1.4.0 (lot 4) : modélisation, classe de référence, clé de répartition, consensus reconstitué, rechange ;
 #                             1.5.0 (lot 4b-1) : la proposition par le modèle (méthode de rechange, ingrédients à chercher)
 NOM_DU_MODULE = "recherche"
@@ -415,6 +415,7 @@ class Evaluation:
     signaux: tuple[str, ...]
     manques: tuple[str, ...]
     profondeur: int
+    trous: tuple[str, ...] = ()   # lot 4b-4 (Q9) : les colonnes qu'un ingrédient ne couvre pas, vides et nommées
 
 
 @dataclass(frozen=True)
@@ -632,3 +633,97 @@ async def approcher(classeur: m7.Classeur, fiches: Sequence[Fiche], *, modele: A
     from app.modules.recherche import approche
     return await approche.approcher(classeur, fiches, modele=modele, chemise_=chemise_, plafond_usd=plafond_usd,
                                     ref=referentiel_)
+
+
+# ── Lot 4b-4 : chercher les grandeurs d'une décomposition gardée (arbitrages Q7-Q10 du 2026-12-23) ─────
+ORIGINE_PROPOSITION = "proposés avec la décomposition"
+ORIGINE_DUREE = "durée ajoutée par le code : nom de la ligne et termes du référentiel"
+
+
+@dataclass(frozen=True)
+class Course:
+    """Une recherche d'une ou plusieurs grandeurs (une par phrase distincte) : où, le genre et les mots, la date
+    au-delà de laquelle une publication est trop ancienne, d'où viennent les mots, les grandeurs servies (ligne,
+    variable, rang de la grandeur dans la décomposition) ; `ecartee` : le motif si la collecte la refuserait (alors
+    jamais envoyée)."""
+    lieu: str
+    genre: str
+    sujet: str
+    depuis: str
+    origine: str
+    grandeurs: tuple[tuple[tuple[str, str], str, int], ...]
+    ecartee: str = ""
+
+    def demande(self, emetteur: str) -> m2.Demande:
+        return m2.Demande(genre=self.genre, emetteur=emetteur, depuis=self.depuis, sujet=self.sujet)
+
+
+@dataclass(frozen=True)
+class GrandeurLue:
+    """Le sort d'une grandeur au bout du passage (la mesure de « ce qui se publie ») : trouvée (valeurs, pièces), ou
+    introuvable (recherches nommées) ; les documents montrés pour sa course."""
+    ligne: tuple[str, str]
+    variable: str
+    nom: str
+    unite: str
+    complete_par_le_code: bool
+    sort: str
+    sujet: str
+    documents: int
+    recherches: tuple[RechercheFaite, ...] = ()
+    valeurs: tuple[Valeur, ...] = ()
+    pieces: tuple[Piece, ...] = ()
+    methode: str = ""
+
+
+@dataclass(frozen=True)
+class ControleDOrdre:
+    """Le verdict du module `ordres` pour une colonne d'une hypothèse estimée par décomposition."""
+    ligne: tuple[str, str]
+    variable: str
+    colonne: str
+    refus: tuple[str, ...]
+    signaux: tuple[str, ...]
+    rapports: tuple[tuple[str, float], ...]
+
+
+@dataclass(frozen=True)
+class LectureDesGrandeurs:
+    """Ce que rend la recherche des grandeurs : les courses, la chemise du dehors, les fiches recalculées (estimées,
+    colonnes non couvertes nommées ; ou introuvables), le sort de chaque grandeur, les contrôles des ordres de grandeur,
+    les refus nommés, les non lues, les appels et la dépense des lectures (la collecte est déclarée par M2)."""
+    emetteur: str
+    courses: tuple[Course, ...]
+    chemise: Chemise
+    fiches: tuple[Fiche, ...]
+    grandeurs: tuple[GrandeurLue, ...]
+    controles: tuple[ControleDOrdre, ...]
+    refus: tuple[str, ...]
+    non_lues: tuple[tuple[tuple[tuple[str, str], str, int], str], ...]
+    appels: tuple[Appel, ...]
+    depense_usd: float
+    version_referentiel: str
+    version_contrat: str = VERSION_CONTRAT
+
+
+def courses_des_grandeurs(classeur: m7.Classeur, fiches: Sequence[Fiche], *, le: str,
+                          referentiel_: Mapping[str, Any] | None = None) -> tuple[Course, ...]:
+    """Lot 4b-4 (gratuit) : une course au dehors par phrase distincte, pour chaque grandeur « à chercher » des
+    décompositions gardées (toute grandeur se cherche : Q7) ; la durée ajoutée par le code reçoit les mots du code."""
+    from app.modules.recherche import grandeurs
+    return grandeurs.courses_au_dehors(classeur, fiches, le=le, ref=referentiel_)
+
+
+async def lire_les_grandeurs(depot_connaissance: Any, classeur: m7.Classeur, approche_: "Approche",
+                             recueil: m2.Recueil, courses: Sequence[Course], *, modele: Any, le: str, auteur: str,
+                             raison_sociale: str, chemise_dossier: Chemise | None = None, fiche_emetteur: Any = None,
+                             plafond_usd: float | None = None,
+                             referentiel_: Mapping[str, Any] | None = None) -> LectureDesGrandeurs:
+    """Lot 4b-4 : la durée ajoutée par le code lue d'abord au dossier (Q8), puis chaque grandeur lue dans les documents
+    rapportés par la collecte pour sa course ; chaque chiffre vérifié par le code ; plusieurs sources combinées (Q9) ;
+    le produit recalculé par le code, colonne par colonne ; puis le contrôle des ordres de grandeur (module `ordres`,
+    Q10)."""
+    from app.modules.recherche import grandeurs
+    return await grandeurs.lire(depot_connaissance, classeur, approche_, recueil, courses, modele=modele, le=le,
+                                auteur=auteur, raison_sociale=raison_sociale, chemise_dossier=chemise_dossier,
+                                fiche_emetteur=fiche_emetteur, plafond_usd=plafond_usd, ref=referentiel_)

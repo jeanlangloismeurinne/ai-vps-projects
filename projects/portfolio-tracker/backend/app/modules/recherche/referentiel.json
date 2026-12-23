@@ -1,5 +1,5 @@
 {
-  "version": "1.10.0",
+  "version": "1.11.0",
   "_role": "Le référentiel de la recherche ciblée (M8) : ce que le code tient pour vrai sans modèle. Arbitrages du 2026-12-22 (`roadmap/V3/M8-recherche-ciblee.md` §4). Changer un seuil ici ne touche aucun fichier de code.",
   "perimetre": {
     "_role": "Arbitrage n° 1 : par poids jusqu'à couvrir `couverture` du chiffre d'affaires (une part non publiée compte par son parent, une seule fois), plus les hypothèses touchées par un débat ; toujours, quel que soit leur poids, les lignes de coûts et de la société et les lignes de dépense (plateformes, `statuts_toujours`) (ce que la valorisation lira du classeur). Le reste reçoit la tendance passée publiée, marquée comme telle.",
@@ -465,5 +465,54 @@
       "société étudiée": true
     },
     "_publieurs": "Lot 4b-3 : le genre du publieur d'une grandeur, liste fermée ; vrai = circulaire (un chiffre de la société étudiée est une hypothèse de son classeur ou ce que le dossier n'a pas rendu, jamais un sous-jacent) : la grandeur est refusée, nommée."
+  },
+  "grandeurs": {
+    "_role": "Lot 4b-4 (arbitrages du 2026-12-23). *Ce que ferait un vrai fonds* : la décomposition validée devient une liste de courses ; chaque grandeur se cherche chez qui la publie, un chiffre ne se garde qu'avec sa phrase et son auteur ; le produit se pose contre ce qu'on sait déjà (module `ordres`). Toute grandeur se cherche (Q7 révisée : on ne sait pas d'avance ce qui se publie ; la mesure le dira) ; une par phrase distincte.",
+    "duree": {
+      "termes": "average duration",
+      "_termes": "Q8 (2026-12-23) : la durée ajoutée par le code est celle pendant laquelle une unité PAIE (un traitement, un abonnement, un contrat) ; ses mots sont formés par le code — le nom de la ligne et ces termes, jamais un vocabulaire de secteur. Elle se cherche d'abord au dossier de la société (le fournisseur publie la durée d'usage de ce qu'il vend), puis au dehors.",
+      "au_dossier_d_abord": true
+    },
+    "sans_periode": {
+      "parts_reconduites": true,
+      "_parts_reconduites": "Q9 (2026-12-23) : une part (sans dimension) publiée pour une année vaut pour les colonnes suivantes, reconduite et signalée dans la méthode de la grandeur ; un montant ne vaut que pour la colonne dont la période s'accorde (ou une grandeur commandée sans période). Coupé (règle simple) : chaque valeur à sa colonne."
+    },
+    "rang_prefere": [
+      "societe",
+      "tiers_publie",
+      "cabinet_cite"
+    ],
+    "_rang_prefere": "Q9 : plusieurs sources pour la même grandeur et la même colonne — bas = la plus basse, haut = la plus haute, central = la mieux rangée dans cet ordre ; à rang égal, la plus récente. Une seule source : l'écart du référentiel selon son rang (`dossier.ecart_d_un_chiffre_seul`).",
+    "bornes": {
+      "taille_du_marche": [
+        {
+          "sens": "plancher",
+          "variable": "chiffre_affaires_de_la_ligne",
+          "ferme": true
+        }
+      ],
+      "ventes_au_pic": [
+        {
+          "sens": "plafond",
+          "variable": "taille_du_marche",
+          "ferme": true
+        }
+      ]
+    },
+    "_bornes": "Q10 : ce qu'on sait déjà d'une ligne, posé contre son estimation par le module `ordres`. Une hypothèse estimée × la variable de la même ligne qui la borne : à la même colonne (publiée au classeur ou trouvée pendant le passage), la borne garde sa fermeté ; à défaut, la plus récente valeur connue de la ligne sert de borne souple (signal). Un marché ne peut pas être plus petit que les ventes de la ligne ; des ventes au pic pas plus grandes que leur marché.",
+    "systeme": "Vous êtes analyste financier. Vous répondez en JSON, en suivant la consigne donnée après les documents.",
+    "consigne": "CONSIGNE. Les documents ci-dessus {provenance} (D1, D2…, lignes numérotées L1, L2…, datés). Voici des GRANDEURS (G1, G2…) qui servent à reconstruire une hypothèse du modèle de prévision de la société nommée en tête : chacune a son nom, ce qu'elle couvre (« perimetre »), l'unité dans laquelle elle se calcule, qui la publie probablement et les périodes du modèle. Pour chaque grandeur, cherchez un chiffre ÉCRIT dans les documents, au même périmètre. Ne calculez rien, n'estimez rien, ne déduisez rien d'autres chiffres : un chiffre se recopie tel qu'il est écrit. Un chiffre ne compte que s'il est attribué, dans la phrase même, à qui le publie sous sa responsabilité (un organisme public, un registre, un cabinet d'études, une société) : nommez-le dans « cabinet » exactement comme il est écrit dans la phrase, et sa date dans « date_du_cabinet » si elle est écrite. L'estimation d'un journaliste ou d'un auteur qui ne cite personne ne compte pas. Plusieurs documents donnent la même grandeur : rendez chaque source, le code les compare. Pour chaque chiffre : « unite » est l'unité dans laquelle il est exprimé, prise dans la liste UNITÉS (une durée en mois : « mois » ; un prix par mois : « $/unité/mois ») — le code convertit ; une part a l'unité « (0-1) » et son chiffre s'écrit avec l'échelle pourcent ; la citation donne le document, la phrase recopiée mot pour mot, le chiffre tel qu'écrit (« ecrit », sans l'unité monétaire) et son échelle parmi unite, millier, million, milliard, pourcent. Chaque valeur dit la période que la source attribue au chiffre : « fin » (AAAA-MM-JJ), « mois » (12 pour une année) et « periode » (ses mots). « colonne » est la période du modèle dont la fin s'accorde à moins de {jours_d_ecart} jours avec celle du chiffre ; « colonne » vide pour une grandeur dont le modèle ne demande pas de période, ou pour une part (elle vaut aussi pour les années suivantes). Si aucun document ne donne la grandeur : sort « pas_trouvee », et dites quels documents vous avez lus et ce que vous y avez trouvé à la place. Répondez en JSON : {\"grandeurs\": [{\"id\": \"G1\", \"sort\": \"trouvee|pas_trouvee\", \"sources\": [{\"cabinet\": \"\", \"date_du_cabinet\": \"\", \"unite\": \"$/an\", \"perimetre_lu\": \"ce que couvre le chiffre publié\", \"valeurs\": [{\"colonne\": \"A1\", \"fin\": \"2027-12-31\", \"mois\": 12, \"periode\": \"2027\", \"citation\": {\"document\": \"D1\", \"phrase\": \"...\", \"ecrit\": \"65.0\", \"echelle\": \"milliard\"}}]}], \"recherches\": [{\"ou\": \"D2\", \"cherche\": \"...\", \"trouve\": \"...\"}]}]}.",
+    "provenance": {
+      "dossier": "sont ceux du dossier de la société (ses dépôts, présentations et annonces)",
+      "dehors": "ont été trouvés AU DEHORS du dossier de la société : publications d'organismes, d'autres sociétés, études citées, presse"
+    },
+    "unites_ecrites": {
+      "%": "(0-1)",
+      "pourcent": "(0-1)",
+      "part": "(0-1)"
+    },
+    "_unites_ecrites": "Mesuré le 2026-12-23 (NVDA) : une part rendue avec l'unité « pourcent » (son échelle) au lieu de « (0-1) » était refusée. Les noms qu'une lecture donne naturellement à une unité de la liste fermée, ramenés à elle par le code.",
+    "max_jetons": 16000,
+    "_max_jetons": "Mesuré le 2026-12-23 (NVDA, Hugging Face) : une lecture de trois grandeurs coupée à 8 000 jetons (les recherches dites par grandeur sont longues)."
   }
 }

@@ -154,6 +154,33 @@ def valider(r: Mapping[str, Any]) -> None:
     exige(int(ap.get("max_jetons", 0)) > 0 and 0 <= float(ap.get("temperature", -1)) <= 2,
           "approche : max_jetons > 0, température dans [0, 2]")
     exige(isinstance(ap.get("renvoi"), bool), "approche.renvoi : vrai ou faux")
+    # Lot 4b-4 : la recherche des grandeurs (arbitrages Q7-Q10 du 2026-12-23).
+    exige("grandeurs" in r, "section absente : grandeurs")
+    gr = r["grandeurs"]
+    du = gr.get("duree") or {}
+    exige(isinstance(du.get("termes"), str) and any(ch.isalpha() for ch in du["termes"])
+          and isinstance(du.get("au_dossier_d_abord"), bool),
+          "grandeurs.duree : termes (une lettre au moins) et au_dossier_d_abord (vrai ou faux)")
+    exige(isinstance((gr.get("sans_periode") or {}).get("parts_reconduites"), bool),
+          "grandeurs.sans_periode.parts_reconduites : vrai ou faux")
+    exige(sorted(gr.get("rang_prefere") or ()) == sorted(C.RANGS_DE_SOURCE),
+          f"grandeurs.rang_prefere : un ordre des rangs {C.RANGS_DE_SOURCE}, chacun une fois")
+    bo = gr.get("bornes")
+    exige(isinstance(bo, Mapping) and all(
+        v in variables and isinstance(xs, list) and all(
+            isinstance(x, Mapping) and x.get("sens") in ("plancher", "plafond", "repere")
+            and x.get("variable") in variables and x.get("variable") != v and isinstance(x.get("ferme"), bool)
+            for x in xs) for v, xs in bo.items()),
+          "grandeurs.bornes : variable de M7 → [{sens plancher|plafond|repere, variable de M7 (une autre), ferme}]")
+    exige(isinstance(gr.get("unites_ecrites"), Mapping) and all(
+        v in (r.get("modelisation") or {}).get("unites", {}) for v in gr["unites_ecrites"].values())
+        and int(gr.get("max_jetons", 0)) > 0,
+          "grandeurs.unites_ecrites : noms → unités de la liste fermée ; max_jetons > 0")
+    exige(all(str(gr.get(k, "")).strip() for k in ("systeme", "consigne"))
+          and all(str((gr.get("provenance") or {}).get(k, "")).strip() for k in (C.DOSSIER, C.DEHORS)),
+          "grandeurs : système, consigne et provenance (dossier, dehors) requis")
+    exige("{provenance}" in str(gr.get("consigne", "")) and "{jours_d_ecart}" in str(gr.get("consigne", "")),
+          "grandeurs.consigne : {provenance} et {jours_d_ecart} attendus")
     # Lot 4b-3 : le genre du publieur (liste fermée ; vrai = circulaire).
     pu = ap.get("publieurs")
     exige(isinstance(pu, Mapping) and len(pu) > 0 and all(isinstance(v, bool) for v in pu.values())

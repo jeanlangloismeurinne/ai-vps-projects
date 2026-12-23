@@ -141,7 +141,15 @@ MODULES: tuple[Module, ...] = (
         # documents lus (en entier) et la citation vérifiée mot pour mot. Lot 3 : M2 (les genres de la collecte, la
         # demande et le recueil de la recherche au dehors) ; M1 (la fiche : lieux de la société, pages de relations
         # investisseurs d'une autre société — le rang d'une source).
-        lit=("classeur", "connaissance", "recueil", "emetteurs"),
+        # Lot 4b-4 (2026-12-23) : le contrôle des ordres de grandeur d'une estimation reconstruite.
+        lit=("classeur", "connaissance", "recueil", "emetteurs", "ordres"),
+    ),
+    Module(
+        nom="ordres",
+        rend="Le verdict d'une estimation posée contre ce qu'on sait déjà (planchers, plafonds, repères de même "
+             "périmètre) : refus, signaux et rapport à chaque borne ; pur, sans grandeur propre.",
+        prefixe_tables=None,
+        lit=(),
     ),
 )
 

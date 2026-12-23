@@ -667,3 +667,105 @@ envoyées au **web ouvert**, où le moteur lit une phrase entière. Aucune mesur
   durée ajoutée par le code, dont les mots restent à formuler (4b-4).
 - **Lot 4b-4 allégé** : plus de raccourcissement. Reste : formuler les mots de la durée ajoutée, contrôle des ordres
   de grandeur ; et **mesurer si une phrase longue trouve bien** (qualité des résultats du moteur, non mesurée ici).
+
+### Lot 4b-4 — proposé le 2026-12-22 (à valider avant construction)
+
+*Ce que ferait un vrai fonds* : la décomposition validée devient une liste de courses ; l'analyste va chercher chaque
+grandeur chez celui qui la publie, garde le chiffre seulement s'il a la phrase et l'auteur, multiplie, puis regarde
+si le résultat tient debout (un marché plus petit que les ventes de la ligne est faux). Une grandeur qui est un
+jugement sur l'avenir (la part que prendra le produit, le prix d'un médicament pas encore vendu) ne s'achète pas :
+elle s'ancre sur des cas comparables.
+
+Lu gratuitement sur les sorties du lot « plafond par genre » : NVDA 3 décompositions / 10 grandeurs, RVMD 6 / ≈ 33
+grandeurs ; parmi celles de RVMD, plusieurs ne se publient pas — « part de marché attendue de zoldonrasib »
+(`part_de_marche`), « prix annuel de zoldonrasib » (non approuvé) — et 7 durées ajoutées par le code sans mots.
+
+- **(a) Le tri des grandeurs par la carte de l'étape 0** (code, gratuit) : chaque grandeur passe par la carte de
+  publiabilité selon son `correspond_a` ; se cherche → part au dehors ; comparables, historique, repère → ne part pas,
+  attend sa suite (historique : tiré du classeur ; comparables : lot 4b-5) ; `aucune` → se cherche.
+- **(b) Les demandes** : une par phrase distincte (une grandeur commune à deux lignes est cherchée une fois),
+  genre `chiffres_de_marche`, collecte M2, évaluation des sources, lecture M3 — la chaîne du lot 3 telle quelle.
+  **Durée ajoutée par le code** : mots formés par le code (nom de la ligne + termes de durée au référentiel), cherchée
+  d'abord au dossier (une société publie la durée de traitement de ses essais), puis au dehors.
+- **(c) La lecture** : une par décomposition (documents en tête : cache), rend par grandeur la valeur, l'unité écrite,
+  la période, la phrase, le publieur cité ; le code vérifie (mot pour mot, échelle, période, rang de la source par
+  `rangeur`, conversion dans l'unité de la grandeur, part dans [0, 1]).
+- **(d) Le calcul** : produit par colonne (`Evaluation` existante : bas = produit des bas, haut = produit des hauts) ;
+  une grandeur trouvée chez plusieurs sources : bas = la plus basse, haut = la plus haute, central = la mieux rangée.
+  Périodes : une part publiée pour une année se reconduit aux colonnes suivantes (signalée) ; un montant ne vaut que
+  pour sa période ou celles d'une prévision publiée ; les autres colonnes restent vides, nommées (trajectoire, 4b-5).
+- **(e) Le contrôle des ordres de grandeur** (code) : une estimation de taille de marché plus petite que le chiffre
+  d'affaires publié de la ligne (part implicite > 100 %) → refusée, nommée ; écart de plus de ×3 avec un repère de
+  même périmètre trouvé au dehors, ou au-dessus d'un repère de périmètre plus large → signal à l'aperçu.
+- **(f) La mesure des phrases longues** : par grandeur, documents rapportés / admis / lus / valeur trouvée ; publiée.
+- **Hors du lot** : les acteurs de chaque ligne (concurrents, dossiers légers) → lot **4b-4bis** séparé.
+- **Acceptation (écrite avant)** — NVDA et RVMD, transaction annulée, ≈ 0,30 $ :
+  - A1 aucune grandeur « comparables / historique / repère » envoyée au dehors (contrôle, à sec, 0 $) ;
+  - A2 toute valeur de grandeur a sa pièce mot pour mot et son rang ; aucun chiffre sans auteur cité ;
+  - A3 erreurs injectées (échelle × 1000, part écrite 35 pour 0,35, marché < ventes de la ligne) → refus nommés ;
+  - A4 au moins une estimation complète par société sur une colonne, contrôle passé, lue en texte par l'utilisateur ;
+  - A5 taux de grandeurs trouvées publié ; sous un tiers, la longueur des phrases est remise en cause (rejeu raccourci
+    des non-trouvées) avant 4b-5.
+- **Questions pour l'utilisateur** : Q7 le tri (a) ; Q8 la durée (b) ; Q9 les périodes et plusieurs sources (d) ;
+  Q10 refus ou signal (e).
+
+**Réponse de l'utilisateur (2026-12-22)** : concurrents reportés (4b-4bis) — OK. **Q7 révisée** : « il n'est pas
+facile de savoir si une grandeur se publie ou non » ; les grandeurs qui ne se publient pas s'approximent par des
+méthodes construites par le modèle. Relu : la carte de l'étape 0 ne dit pas *s'il faut chercher*, elle dit *quoi faire
+à défaut* — le tri (a) la durcissait sans mesure. Révision proposée :
+- **(a) révisé** : toute grandeur d'une décomposition gardée est cherchée (sauf circulaire, déjà refusée au 4b-3) ;
+  le « se publie-t-il ? » devient une **mesure** (trouvée / introuvable par grandeur), que la bibliothèque (4b-6)
+  apprend — la carte d'une grandeur s'apprend, elle ne se déclare pas.
+- **(a') à défaut** : une grandeur introuvable repart chez le modèle, qui construit sa méthode (décomposition un
+  étage plus bas, même consigne, mêmes gardes) — profondeur 2 sous la ligne (validé au lot 4), puis classe de
+  référence ; une valeur ainsi construite est marquée **estimée par méthode**, jamais confondue avec une publiée.
+- **Coût revu** : ≈ 40 recherches au lieu de ≈ 15 (Exa ≈ 0,015 $ chacune), évaluation des sources nouvelles au
+  premier passage, lectures, puis les propositions d'un étage plus bas : **≈ 1 $ pour NVDA + RVMD** (au lieu de 0,30 $).
+- **A1 remplacé** : chaque grandeur a un sort (trouvée avec pièce / construite par méthode / introuvable nommée) ;
+  aucune ne reste sans sort.
+
+**Arbitrages Q8-Q10 (utilisateur, 2026-12-23) — proposition révisée VALIDÉE** :
+- **Q8** : oui, avec des règles généralisables. Une durée n'a d'importance que pour ce qui **paie dans la durée**
+  (un traitement, un abonnement, un contrat : le stock de payeurs = arrivées × durée) ; un produit **vendu une fois**
+  n'en a pas besoin (flux × prix par unité, les unités le disent déjà) ; un produit **acheté pour investir** en a une
+  (son renouvellement), mais elle se trouve dans les données du fournisseur. Donc : les mots de la durée sont formés
+  par le code depuis la grandeur qu'elle complète (« durée pendant laquelle X paie »), jamais un vocabulaire de
+  secteur ; elle se cherche d'abord au dossier de la société (le fournisseur), puis au dehors.
+- **Q9** : validée (part reconduite signalée ; montant à sa période ; central = la source la mieux rangée).
+- **Q10** : validée, sous la forme d'un **module de contrôle des ordres de grandeur** (un détenteur unique, réutilisable
+  au-delà de M8).
+
+### Lot 4b-4 CONSTRUIT et mesuré le 2026-12-23 (contrat 1.12.0, référentiel 1.11.0 ; module `ordres` 1.0.0 ; aucune migration, rien de branché)
+
+Détail : `app/modules/recherche/ARCHITECTURE.md` § « Lot 4b-4 », `app/modules/ordres/ARCHITECTURE.md`.
+- **Construit** : `grandeurs.py` (courses par phrase distincte ; durée ajoutée lue au dossier d'abord, mots formés par le
+  code ; une lecture par décomposition ; sources vérifiées par le code et combinées ; unité écrite convertie ; part sans
+  période reconduite ; bornes déclarées au référentiel) ; **module `ordres`** (plancher, plafond, repère ; pur) ;
+  `Evaluation.trous` (Q9 : une colonne non couverte reste vide, nommée — l'assert [L12] d'avant est changé en ce sens).
+  `check_recherche` [L19] [L20] 300/0, négatif 286 + 13 rejouées après correction, toutes détectées ; suite 8780 (seul
+  rouge connu). Mode de mesure : `tools/mesurer_recherche.sh grandeurs TICKER [--evaluer] [--a-sec]`.
+- **Corrigé à la mesure NVDA** (avant RVMD) : une part rendue en « pourcent » comme unité (alias au référentiel,
+  `grandeurs.unites_ecrites`) ; une lecture coupée à 8 000 jetons (`grandeurs.max_jetons` 16 000).
+- **Mesure réelle** (`mesures/2026-12-23-m8-lot4b4/`, transaction annulée ; NVDA ≈ 0,28 $, RVMD ≈ 0,91 $ dont 0,61 $
+  d'évaluation de 68 sources nouvelles, payée une fois) :
+  - **NVDA 0/6 grandeurs trouvées** (2 décompositions gardées ; Hyperscale refusée cette fois par ses unités) ;
+    **RVMD 3/33** (prix de liste de RASONQUE 39 800 $ / 30 jours → 477 600 $/an, cité par la société ; 67 530
+    nouveaux cas de cancer du pancréas, SEER cité) ; **aucune hypothèse complète** (A4 non atteinte), aucun contrôle
+    d'ordre de grandeur n'a donc joué en réel.
+  - **Les phrases longues trouvent** : la collecte rapporte des documents pertinents pour presque toutes les courses
+    (SEER, ACS, ICER, NICE, communiqués de la société, études de marché) — A5 (« sous un tiers, remettre en cause la
+    longueur des phrases ») est sous le tiers, **mais la cause n'est pas la phrase**.
+- **Causes, lues dans la trace** :
+  1. **Le rang d'un organisme sur sa propre page** (RVMD : 8 refus sur 10) : un chiffre de SEER lu sur seer.cancer.gov,
+     de l'ACS dans sa revue, ne nomme pas son auteur dans la phrase (« an estimated 67,530 new cases ») ; le code exige
+     le cabinet nommé dans la phrase pour tout document qui n'est ni de la société ni une page investisseurs.
+  2. **Les sources non admises** : NVDA 21 sources nouvelles évaluées, toutes en suspens sous le seuil 0,80 (SlashData
+     0,67, cabinets de niche) → 6 documents lus sur 25 ; RVMD 47 évaluées, dont pmc.ncbi.nlm.nih.gov (articles
+     scientifiques) non admis.
+  3. **Le plafond de la chemise du dehors** (800 000 caractères, RVMD) : 14 documents omis, une seule chemise pour
+     toutes les décompositions (le rapport ICER fait 313 000 caractères).
+  4. **La durée** : 0/5 trouvée ; au dossier, les comptes ne la publient pas ; au dehors, « average duration » ne vise
+     pas la publication (les essais publient une « durée médiane de traitement »).
+  5. NVDA : le dehors publie l'agrégat (marché « neocloud » 25 / 82 / 212 Md$) plutôt que ses facteurs.
+- **Questions pour l'utilisateur (Q11-Q14)** : voir la conversation du 2026-12-23 ; la modélisation un étage plus bas
+  (« à défaut », 4b-4b) attend leurs réponses.
