@@ -525,8 +525,9 @@ def calendrier_propre(classeur: m7.Classeur, cle: Cle, moteur: str, r: Mapping[s
     debats = sorted({d for c in classeur.commande if _cle(c.ligne) == cle for d in c.debats})
     if debats:
         return f"touchée par un débat de la carte ({', '.join(debats)})"
-    publiees = {c.id for c in classeur.colonnes_publiees()}
-    passe = [x.central for x in classeur.cases if x.ligne == cle and x.variable == moteur and x.colonne in publiees
+    # Tout l'historique : les exercices antérieurs sont aux cases sans être des colonnes du classeur (constaté le 2026-12-23).
+    a_venir = {c.id for c in classeur.colonnes if c.genre == m7.PROJECTION} | {""}
+    passe = [x.central for x in classeur.cases if x.ligne == cle and x.variable == moteur and x.colonne not in a_venir
              and x.central is not None and x.central > 0]
     f = float(r["pente"]["cassure"])
     if len(passe) >= 2 and max(passe) >= f * min(passe):

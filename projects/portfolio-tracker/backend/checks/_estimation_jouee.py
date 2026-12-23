@@ -17,9 +17,9 @@ FIX = Path(__file__).resolve().parent / "fixtures" / "classeur"
 FLUX = (("$", 1), ("an", -1))
 
 
-def classeur() -> K.Classeur:
-    cj = json.loads((FIX / "carte_NVDA.json").read_text(encoding="utf-8"))
-    kj = json.loads((FIX / "comptes_NVDA.json").read_text(encoding="utf-8"))
+def classeur(t: str = "NVDA") -> K.Classeur:
+    cj = json.loads((FIX / f"carte_{t}.json").read_text(encoding="utf-8"))
+    kj = json.loads((FIX / f"comptes_{t}.json").read_text(encoding="utf-8"))
     cj["carte"]["emetteur"] = kj["comptes"]["emetteur"] = E
     return K.etablir(KS.depuis_dict(m6.Carte, cj["carte"], tolerant=True), (), CS.depuis_dict(kj["comptes"]))
 

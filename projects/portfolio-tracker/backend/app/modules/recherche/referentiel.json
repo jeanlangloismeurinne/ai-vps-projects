@@ -578,8 +578,17 @@
     "facteur_d_une_annee_a_l_autre": 2,
     "manques_par_tour": 3,
     "lignes_autour_du_nom": 6,
+    "lignes_jusqu_a_l_echelle": 80,
     "tours_de_recherche": 2,
     "plafond_usd": 0.6
+  },
+  "societe": {
+    "reponses": 5,
+    "bornes": {
+      "part_du_chiffre_affaires": [-0.5, 3], "part_normative": [-0.5, 1.5], "taux_d_impot": [0, 0.5], "dilution_nette": [-0.1, 0.5],
+      "croissance_de_long_terme": [-0.05, 0.06]
+    },
+    "_bornes": "Ce qu'une réponse peut être, en fraction ; un montant n'a pas de borne ici. Croissance de long terme : au plus celle, nominale, de l'économie mondiale."
   },
   "_enquete": "Nombre de faits du carnet montrés pour une ligne, les plus récents d'abord."
 }

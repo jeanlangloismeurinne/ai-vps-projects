@@ -22,7 +22,7 @@ role: >
 `roadmap/archive/V3-M8-recherche-ciblee-lots-1-4b.md`). L'analyste note d'abord, puis choisit son calcul ; le classeur commande un chiffre d'affaires.
 **Fait** : carnet de faits (contrat 1.3.0, contradictions, besoin jamais repayé), calcul (1.2.0, calculs types réglés, formule libre en secours), enquête de bout en
 bout et trajectoire sur cinq ans (recherche 1.14.0), classeur adapté (référentiel 1.6.0). NVDA Hyperscale 219 / 355 / 474 / 521 / 466 Md$, RVMD PDAC 2ᵉ ligne 0,71 puis 2,00 Md$.
-Rien n'est déployé. **Étape 2b CONSTRUITE** (estimations rangées, périmées, acceptées) : migration 078 éprouvée, APPLIQUÉE le 2026-12-23. **Prochain : étape 3, les coûts, la société et la croissance de long terme ; prochaine migration : 079.**
+Rien n'est déployé. **Étape 2b CONSTRUITE** (estimations rangées, périmées, acceptées) : migration 078 éprouvée, APPLIQUÉE le 2026-12-23. **Étape 3 CONSTRUITE** (coûts, société, long terme jugés ensemble) : migration 079 APPLIQUÉE le 2026-12-23. **Prochain : étape 4, les lignes pas encore vendues (un essai sur une molécule de RVMD) ; prochaine migration : 080.**
 Consignes fermes : DeepSeek V4.1-Flash UNIQUEMENT ; un seul passage par société en mise au point ; porter le réglage, jamais le réécrire ; Schneider et TotalEnergies
 seulement quand tout est construit. Outils : `tools/mesurer_enquete.sh`, `tools/mesurer_calcul.sh` (carnet figé, sans web).
 Réserve M7 : votre regard sur l'écran du classeur (H12), puis archivage.

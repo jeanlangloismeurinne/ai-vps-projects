@@ -324,3 +324,13 @@ calcul. Consignes copiées du prototype réglé. Le dehors passe par `Moyens` (r
 - **`gestes_d_une_estimation`** (aperçu) et **`accepter_estimation`** (votre accord) : un geste « saisir » de M7 par année, dans la transaction de l'appelant ; auteur
   humain exigé ; un refus de M7 annule tout. M8 n'écrit aucune table d'un autre module.
 - Contrôles : `check_estimations.py` [R1]-[R3], `check_estimations_persist.py` [P0]-[P3] ; négatifs du même nom.
+
+### Les coûts, la société et le long terme (`societe.py`, contrat 1.16.0, migration 079)
+
+- **`demandes`** : les lignes de coût et de société commandées, avec tout leur historique, et la croissance de long terme de chaque ligne vendue. Ratio régulier : année 1 et niveau
+  normal, pente par le code ; montant, ou historique cassé (le plus haut au moins 2 fois le plus bas) : chaque année se juge.
+- **`juger_la_societe`** : une lecture du dossier par version (prévisions de la direction, exercice en cours), puis TOUTES les hypothèses jugées ensemble, avec les ventes estimées
+  sous les yeux ; médiane de cinq, majorité exigée, bornes au référentiel.
+- **L'échelle d'un tableau se lit dans son en-tête**, au-dessus de la ligne citée, par le code (constaté : des milliers lus en millions, RVMD, deux fois).
+- **Corrigé** : `calendrier_propre` ne regardait que l'exercice du classeur ; la cassure d'un historique ne pouvait jamais se voir.
+- Rangement, péremption (fait rayé, historique nouveau, ventes réestimées) et accord : comme les estimations. Contrôles : `check_hypotheses.py`, `check_hypotheses_persist.py`.

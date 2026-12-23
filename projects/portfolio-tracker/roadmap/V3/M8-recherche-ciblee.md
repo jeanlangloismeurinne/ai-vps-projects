@@ -1,6 +1,6 @@
 ---
 id: m8-recherche-ciblee
-status: SPEC VALIDÉE par l'utilisateur le 2026-12-23 (réécrite après la prise de recul) ; étapes 1, 2a et 2b construites, le reste à construire
+status: SPEC VALIDÉE par l'utilisateur le 2026-12-23 (réécrite après la prise de recul) ; étapes 1, 2 et 3 construites, le reste à construire
 created: 2026-12-22
 updated: 2026-12-23
 project: portfolio-tracker
@@ -71,9 +71,9 @@ classeurs de NVDA, RVMD et SpaceX se referont sous le référentiel 1.6.0 (gratu
 | **Déjà vendue** | NVDA Hyperscale | l'enquête du § 2 ; l'année entamée = le publié + le reste estimé | construit |
 | **Déjà vendue, non publiée à cette maille** | Starlink | la base de la ligne d'abord, encadrée par des ventes publiées | construit |
 | **Pas encore vendue** | zoldonrasib | même enquête sur l'année du pic (malades × part × durée × prix) ; date de lancement et fin d'exclusivité lues au dossier ; probabilité de succès sur une classe de cas comparables | à essayer d'abord sur un cas |
-| **Coûts et société** | R&D, impôt, dilution | l'historique publié et la prévision de la direction, puis deux jugements : l'année 1 et le niveau normal ; pente régulière entre les deux (déjà construite) | à construire |
+| **Coûts et société** | R&D, impôt, dilution | l'historique publié, l'exercice en cours et la prévision de la direction, puis deux jugements : l'année 1 et le niveau normal, avec une pente ; **chaque année se juge** là où l'historique est cassé (lancement de RVMD) | construit |
 | **Repères** | consensus, prévision de la direction | lus, jamais estimés ; sans consensus publié (RVMD), la médiane des prévisions de courtiers du carnet sert de repère | en partie |
-| **Croissance de long terme** | toute ligne vendue | un jugement borné par ligne ; les années 6 à 10 y convergent dans M10 | à construire |
+| **Croissance de long terme** | toute ligne vendue | un jugement borné par ligne (au plus 6 %), donné avec les coûts ; les années 6 à 10 y convergent dans M10 | construit |
 | **Petites lignes** (au-delà de 90 % des ventes) | Edge de NVDA | tendance passée, marquée comme telle | à construire |
 
 **Périmètre d'un passage, mesuré** : NVDA, deux lignes vendues (93 % des ventes), dix lignes de coûts et de société ; RVMD, une ligne vendue, cinq molécules, neuf lignes de coûts et de société.
@@ -133,7 +133,9 @@ Aucun retrait avant que ce qui le remplace soit accepté ; `prototype_enquete` e
 1. ~~L'enquête dans le module~~ — fait le 2026-12-23. 2a. ~~Le classeur commande un chiffre d'affaires, cinq ans~~ — fait le 2026-12-23.
 2. **2b — Ranger et porter au classeur** : CONSTRUIT le 2026-12-23 (`recherche/rangement.py`, contrat 1.15.0) ; **migration 078 APPLIQUÉE** ; estimations de NVDA
    Hyperscale et RVMD PDAC 2ᵉ ligne rangées, en attente de votre accord. Péremption : fait rayé, ventes publiées nouvelles, ligne disparue. Votre accord joue un geste « saisir » de M7 par année ; un humain seul accepte.
-3. **Coûts, société, croissance de long terme.**
+3. **Coûts, société, croissance de long terme** : CONSTRUIT le 2026-12-23 (`recherche/societe.py`, contrat 1.16.0) ; **migration 079 APPLIQUÉE** ; hypothèses de NVDA (n° 17)
+   et RVMD (n° 18) rangées, en attente de votre accord. Une lecture du dossier (exercice en cours, prévisions de la direction), puis toutes les hypothèses jugées ensemble, médiane de cinq. Essai (`tools/mesurer_societe.sh`,
+   ≈ 0,03 $ NVDA, 0,007 $ RVMD) : NVDA impôt 17 % (direction : 16 à 18), coût des ventes 28,5 % ; RVMD R&D 1,60 + frais commerciaux 0,52 = 2,12 Md$ (direction : 2,1 à 2,2).
 4. **Lignes pas encore vendues** : un essai sur une molécule de RVMD, puis le module.
 5. **La page de synthèse** et vos gestes ; le pas de M8 dans le passage de fond.
 6. **Passage d'acceptation** NVDA et RVMD, tri du code, puis société jamais vue.

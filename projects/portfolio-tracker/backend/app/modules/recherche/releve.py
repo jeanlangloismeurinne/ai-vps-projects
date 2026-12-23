@@ -9,6 +9,7 @@ from __future__ import annotations
 import asyncio
 import hashlib
 import json
+import re
 from dataclasses import dataclass
 from datetime import date
 from typing import Any, Callable, Mapping, Protocol, Sequence
@@ -90,6 +91,25 @@ def _contexte(lignes: Sequence[str], phrase: str, autour: int = 2) -> str:
     return phrase
 
 
+_ECHELLE_DU_TABLEAU = re.compile(r"\b(?:in|en)\s+(thousands|millions|billions|milliers|millions|milliards)\b", re.I)
+_ECHELLES = {"thousands": "millier", "milliers": "millier", "millions": "million", "billions": "milliard", "milliards": "milliard"}
+
+
+def echelle_du_tableau(lignes: Sequence[str], phrase: str, portee: int) -> str:
+    """L'échelle écrite en tête du tableau d'où vient la ligne citée : la plus proche au-dessus, à `portee` lignes au plus. Vide si aucune."""
+    def plat(x: str) -> str:
+        return " ".join(x.casefold().split())
+    cible = plat(phrase)
+    i = next((n for n, x in enumerate(lignes) if cible and cible in plat(x)), None)
+    if i is None:
+        return ""
+    for x in reversed(lignes[max(0, i - portee):i + 1]):
+        m = _ECHELLE_DU_TABLEAU.findall(x)
+        if m:
+            return _ECHELLES[m[-1].lower()]
+    return ""
+
+
 class _Passage:
     def __init__(self, k: m7.Classeur, emetteur: str, ligne: tuple[str, str], colonne: str, raison_sociale: str, moyens: Moyens, carnet: CN.Depot, le: str,
                  plafond: float) -> None:
@@ -146,6 +166,11 @@ class _Passage:
             quoi = f"{f.get('quoi')} ({f.get('perimetre')})"
             ech = "unite" if str(f.get("echelle")) in ("unité", "unités") else str(f.get("echelle") or "")
             e0 = str(f.get("ecrit") or f.get("ecrit_bas") or "")
+            if str(f.get("unite") or "").startswith("$") and str(f.get("document")) in docs and D.sans_mot_d_echelle(str(f.get("phrase") or "")):
+                tete = echelle_du_tableau(list(await self.moyens.lignes(docs[str(f.get("document"))])), str(f.get("phrase") or ""), int(self.r["lignes_jusqu_a_l_echelle"]))
+                if tete and tete != ech:
+                    refus.append(f"{quoi} : le tableau est écrit en « {tete} » (dit au-dessus de la ligne citée), pas en « {ech} »")
+                    continue
             qui = rangeur
             if au_dehors and str(f.get("document")) in docs:
                 # Une transcription nomme celui qui parle au-dessus de sa phrase : son nom se cherche dans le passage, pas dans la seule phrase.
@@ -426,3 +451,71 @@ class MoyensReels:
 
     async def lignes(self, doc: C.DocumentMontre) -> Sequence[str]:
         return await M3.lire_lignes(self.m3, doc.empreinte, doc.lecteur)
+
+
+# ── Les coûts et la société ─────────────────────────────────────────────────────────────────────────
+@dataclass(frozen=True)
+class Societe:
+    """Les hypothèses de société jugées ensemble, ce qu'on avait sous les yeux, et ce que cela a coûté."""
+    jugees: tuple[Any, ...]
+    manques: tuple[str, ...]
+    refus: tuple[str, ...]
+    ventes: str
+    faits: str
+    usd: float
+    cles: tuple[str, ...] = ()                   # les faits du carnet montrés
+    estimations: tuple[int, ...] = ()            # les estimations de ventes montrées
+
+
+class _PassageSociete(_Passage):
+    """La même lecture et le même carnet, pour les lignes de coût et de société."""
+
+    def __init__(self, k: m7.Classeur, emetteur: str, raison_sociale: str, moyens: Moyens, carnet: CN.Depot, le: str, plafond: float) -> None:
+        self.k, self.emetteur, self.ligne, self.moyens, self.carnet, self.le, self.plafond = k, emetteur, ("#couts", ""), moyens, carnet, le, plafond
+        self.raison, self.r, self.modeles, self.web, self.refus, self.neufs = raison_sociale, referentiel()["enquete"], 0.0, 0.0, [], 0
+        self.index = {f"L{n}": tuple(x.cle) for n, x in enumerate((x for x in k.lignes if x.cle[0] in ("#couts", "#societe") and x.cle[1] != "reperes"), 1)}
+        self.noms = "; ".join(f"{i} = {D._nom(k, c)}" for i, c in self.index.items())
+
+    async def connus(self) -> list[CN.Fait]:
+        siennes = set(self.index.values())
+        return [x.fait for x in (await CN.lire(self.carnet, self.emetteur, le=self.le)).faits if siennes & set(x.fait.lignes)]
+
+    async def lire_les_couts(self) -> None:
+        ch = await self.moyens.dossier()
+        if not ch.documents:
+            return
+        signature = hashlib.sha256("|".join(sorted(x.empreinte for x in ch.documents)).encode()).hexdigest()[:12]
+        cherchait = f"dossier {signature} coûts et société"
+        if any(n["genre"] == CN.RECHERCHE and n["contenu"]["cherchait"] == cherchait for n in await self.carnet.notes(self.emetteur)):
+            return
+        connus = await self.connus()
+        consigne = (T.C_CARNET.replace("{max}", str(self.r["faits_par_lecture"])).replace("{unites}", ", ".join(CN.referentiel()["unites"])).replace("{lignes}", self.noms))
+        neufs = await self.relever(
+            f"SOCIÉTÉ : {self.raison}\n\n{ch.texte}\n\n{consigne}\n\nQUESTION\nQue coûteront l'activité et la société cet exercice, l'an prochain et à long terme ?"
+            "\n\nNE RELEVEZ QUE ce qui éclaire les coûts et la société : (a) ce que la direction PRÉVOIT (marge brute, dépenses d'exploitation, taux d'impôt, investissements, "
+            "rémunération en actions, rachats ou émissions d'actions) ; (b) le RÉALISÉ de l'exercice en cours, ligne par ligne, avec ses dates : les ventes et chaque coût du dernier "
+            "trimestre et du cumul de l'exercice. Chaque fait nomme sa ligne ; un montant qui réunit plusieurs coûts nomme chacune."
+            + ("\n\nDÉJÀ AU CARNET (ne les relevez pas de nouveau)\n" + "\n".join(f"- {f.quoi[:170]}" for f in connus) if connus else ""), ch, G._rangeur_du_dossier())
+        await CN.noter_recherche(self.carnet, self.emetteur, mots=f"dossier {signature} coûts société", cherchait=cherchait, documents=len(ch.documents), faits=neufs, le=self.le)
+
+
+def _dire(f: CN.Fait) -> str:
+    return f"- {f.quoi} — {f.perimetre} — {f.periode or (f.debut + ' au ' + f.fin if f.fin else 'sans période')}{' (PRÉVU)' if f.statut == CN.PREVU else ''} : {f.publie} — « {' '.join(f.preuve.phrase.split())[:200]} »"
+
+
+async def juger_la_societe(k: m7.Classeur, *, emetteur: str, raison_sociale: str, moyens: Moyens, carnet: CN.Depot, le: str, estimations: Sequence[Any] = (),
+                           plafond_usd: float | None = None, lire_le_dossier: bool = True) -> Societe:
+    from . import societe as SO
+    p = _PassageSociete(k, emetteur, raison_sociale, moyens, carnet, le, float(referentiel()["enquete"]["plafond_usd"]) if plafond_usd is None else plafond_usd)
+    if lire_le_dossier:
+        await p.lire_les_couts()
+    ventes = [f"{D._nom(k, e.ligne)} : " + " ; ".join(f"{a['colonne']} {a['central'] / 1e9:,.2f} Md$" for a in e.contenu["annees"]) for e in estimations if e.etat == "en_vigueur"]
+    r = referentiel()["repere"]
+    cons = [(c.colonne, c.central) for c in k.cases if c.ligne == tuple(r["ligne"]) and c.variable == r["consensus"] and c.central]
+    if cons:
+        ventes.append("toute la société, consensus des analystes : " + " ; ".join(f"{c} {v / 1e9:,.2f} Md$" for c, v in cons))
+    connus = await p.connus()
+    faits = "\n".join(_dire(f) for f in connus)
+    jugees, manques = await SO.juger(p.appel, k, raison=raison_sociale, le=le, ventes="\n".join(ventes) or "aucune", faits=faits)
+    return Societe(jugees, manques, tuple(p.refus), "\n".join(ventes), faits, round(p.modeles, 6), tuple(f.cle for f in connus),
+                   tuple(e.rang for e in estimations if e.etat == "en_vigueur"))

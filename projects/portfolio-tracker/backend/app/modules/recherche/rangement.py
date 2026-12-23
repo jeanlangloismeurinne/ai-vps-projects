@@ -19,6 +19,7 @@ from app.modules.classeur import contrat as m7
 from .enquete import VENTES
 
 ESTIME = "chiffre_affaires_estime"      # la case du classeur que l'enquête remplit
+TABLES = ("enquete_estimations", "enquete_hypotheses")
 EN_VIGUEUR, PERIMEE = "en_vigueur", "perimee"
 
 
@@ -46,7 +47,7 @@ class Depot(Protocol):
 
 
 class DepotMemoire:
-    def __init__(self) -> None:
+    def __init__(self, table: str = "enquete_estimations") -> None:
         self._l: list[dict[str, Any]] = []
 
     async def ranger(self, note: Mapping[str, Any]) -> int | None:
@@ -61,17 +62,19 @@ class DepotMemoire:
 
 
 class DepotBase:
-    def __init__(self, connexion: Any) -> None:
-        self._c = connexion
+    def __init__(self, connexion: Any, table: str = "enquete_estimations") -> None:
+        if table not in TABLES:
+            raise ValueError(f"table inconnue : {table}")
+        self._c, self._t = connexion, table
 
     async def ranger(self, note: Mapping[str, Any]) -> int | None:
         return await self._c.fetchval(
-            "INSERT INTO enquete_estimations (emetteur, cle, le, contenu) VALUES ($1, $2, $3, $4::text::jsonb) "
+            f"INSERT INTO {self._t} (emetteur, cle, le, contenu) VALUES ($1, $2, $3, $4::text::jsonb) "
             "ON CONFLICT (emetteur, cle) DO NOTHING RETURNING rang",
             note["emetteur"], note["cle"], note["le"], json.dumps(note["contenu"], ensure_ascii=False, allow_nan=False))
 
     async def estimations(self, emetteur: str) -> Sequence[Mapping[str, Any]]:
-        ls = await self._c.fetch("SELECT rang, emetteur, cle, le, contenu::text AS contenu FROM enquete_estimations WHERE emetteur = $1 ORDER BY rang", emetteur)
+        ls = await self._c.fetch(f"SELECT rang, emetteur, cle, le, contenu::text AS contenu FROM {self._t} WHERE emetteur = $1 ORDER BY rang", emetteur)
         return [{**dict(x), "contenu": json.loads(x["contenu"])} for x in ls]
 
 
@@ -106,6 +109,49 @@ async def ranger(depot: Depot, k: m7.Classeur, trajectoire: Any, *, emetteur: st
     return await depot.ranger({"emetteur": emetteur, "cle": _empreinte(fond), "le": le, "contenu": {**fond, "usd": trajectoire.usd}})
 
 
+@dataclass(frozen=True)
+class HypothesesRangees:
+    """Le dernier jugement d'ensemble d'une société : coûts, impôt, dilution, long terme."""
+    rang: int
+    emetteur: str
+    le: str
+    contenu: Mapping[str, Any]
+    etat: str = EN_VIGUEUR
+    motif: str = ""
+
+
+def _vu(k: m7.Classeur) -> str:
+    """L'empreinte de ce que le jugement a vu : les lignes demandées, leurs périodes et leur historique publié."""
+    from . import societe
+    return _empreinte([[list(d.ligne), d.moteur, d.horizon, list(d.periodes), [list(x) for x in d.historique]] for d in societe.demandes(k)]
+                      + [[c.id, c.fin] for c in k.colonnes if c.genre == m7.PROJECTION])
+
+
+async def ranger_hypotheses(depot: Depot, k: m7.Classeur, s: Any, *, emetteur: str, le: str) -> int | None:
+    """Range le jugement d'ensemble (`releve.Societe`) ; None si le même est déjà rangé."""
+    if not s.jugees:
+        raise EstimationRefusee("aucune hypothèse jugée, rien à ranger")
+    hs = [{"ligne": list(j.demande.ligne), "nom": j.demande.nom, "variable": v, "appui": j.appui or "sans appui rendu", "voix": j.voix,
+           "calculees": list(j.calculees) if v == j.demande.moteur else [],
+           "valeurs": [{"colonne": c, "bas": t[0], "central": t[1], "haut": t[2]} for c, t in cs.items()]} for j in s.jugees for v, cs in j.valeurs.items()]
+    fond = {"emetteur": emetteur, "vu": _vu(k), "hypotheses": hs, "manques": list(s.manques), "faits": sorted(s.cles), "estimations": sorted(s.estimations)}
+    return await depot.ranger({"emetteur": emetteur, "cle": _empreinte(fond), "le": le, "contenu": {**fond, "usd": s.usd}})
+
+
+async def lire_hypotheses(depot: Depot, carnet: CN.Depot, k: m7.Classeur, emetteur: str, estimations: Sequence[EstimationRangee] = ()) -> HypothesesRangees | None:
+    """Le dernier jugement et son état : périmé si un fait montré est rayé, si l'historique publié a changé, ou si les ventes ont été estimées de nouveau."""
+    ns = list(await depot.estimations(emetteur))
+    if not ns:
+        return None
+    n = ns[-1]
+    x = n["contenu"]
+    rayes = {r["cle"]: str(r["contenu"].get("motif")) for r in await carnet.notes(emetteur) if r["genre"] == CN.RATURE}
+    touches = [rayes[f] for f in x["faits"] if f in rayes]
+    motif = (f"un fait montré a été rayé : {touches[0]}" if touches else "l'historique publié ou le classeur a changé" if x["vu"] != _vu(k)
+             else "les ventes ont été estimées de nouveau" if estimations and sorted(e.rang for e in estimations if e.etat == EN_VIGUEUR) != x["estimations"] else "")
+    return HypothesesRangees(int(n["rang"]), emetteur, n["le"], x, PERIMEE if motif else EN_VIGUEUR, motif)
+
+
 def _perime(x: Mapping[str, Any], k: m7.Classeur, rayes: Mapping[str, str]) -> str:
     ligne = tuple(x["ligne"])
     if k.ligne(ligne) is None:
@@ -133,24 +179,27 @@ async def lire(depot: Depot, carnet: CN.Depot, k: m7.Classeur, emetteur: str) ->
     return tuple(out)
 
 
-def gestes(e: EstimationRangee) -> list[dict[str, Any]]:
+def gestes(e: "EstimationRangee | HypothesesRangees") -> list[dict[str, Any]]:
     """Les gestes « saisir » de M7 que votre accord jouerait, une année chacun : à montrer en aperçu (`classeur.apercu`) avant."""
     if e.etat != EN_VIGUEUR:
-        raise EstimationRefusee(f"l'estimation n° {e.rang} est périmée : {e.motif}")
+        raise EstimationRefusee(f"n° {e.rang} périmée : {e.motif}")
+    if isinstance(e, HypothesesRangees):
+        return [{"genre": m7.SAISIR, "ligne": list(h["ligne"]), "variable": h["variable"], "colonne": v["colonne"], "bas": v["bas"], "central": v["central"], "haut": v["haut"],
+                 "motif": f"hypothèses n° {e.rang} de l'enquête, acceptées : {h['appui'][:160]}"} for h in e.contenu["hypotheses"] for v in h["valeurs"]]
     noms = {a["colonne"]: " et ".join(c["nom"].replace("_", " ") for c in a["calculs"]) for a in e.contenu["annees"]}
     return [{"genre": m7.SAISIR, "ligne": list(e.ligne), "variable": ESTIME, "colonne": a["colonne"], "bas": a["bas"], "central": a["central"], "haut": a["haut"],
              "motif": f"estimation n° {e.rang} de l'enquête, acceptée : {noms[a['colonne']]}"} for a in e.contenu["annees"]]
 
 
-async def accepter(e: EstimationRangee, *, classeurs: m7.Depot, vue: m7.VueClasseur, classeur: str, auteur: str, le: str) -> tuple[m7.GesteRange, ...]:
+async def accepter(e: "EstimationRangee | HypothesesRangees", *, classeurs: m7.Depot, vue: m7.VueClasseur, classeur: str, auteur: str, le: str) -> tuple[m7.GesteRange, ...]:
     """VOTRE accord : chaque année entre au classeur par le geste de M7. À appeler dans une transaction : un refus de M7 annule tout."""
     if not str(auteur or "").strip() or str(auteur).startswith("systeme"):
         raise EstimationRefusee("accepter une estimation est votre geste : un auteur humain est exigé")
     if vue.rangee is not None:              # la même estimation déjà en place : dit une fois, sans rejouer cinq refus
         retenu, _ = m7.retenir(vue.rangee.classeur, [i.geste for i in m7.gestes_en_vigueur(await m7.journal(classeurs, e.emetteur))])
-        a_faire = [g for g in gestes(e) if (c := retenu.case(e.ligne, ESTIME, g["colonne"])) is None or (c.bas, c.central, c.haut) != (g["bas"], g["central"], g["haut"])]
+        a_faire = [g for g in gestes(e) if (c := retenu.case(tuple(g["ligne"]), g["variable"], g["colonne"])) is None or (c.bas, c.central, c.haut) != (g["bas"], g["central"], g["haut"])]
         if not a_faire:
-            raise EstimationRefusee(f"l'estimation n° {e.rang} est déjà au classeur")
+            raise EstimationRefusee(f"n° {e.rang} : déjà au classeur")
     else:
         a_faire = gestes(e)
     return tuple([await m7.ranger_geste(classeurs, vue, classeur=classeur, geste=g, qualification=m7.QUALIFICATIONS[0], auteur=auteur, le=le) for g in a_faire])

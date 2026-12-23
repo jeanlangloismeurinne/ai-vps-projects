@@ -32,7 +32,7 @@ _PAR_EMETTEUR = (
     "comptes_corrections",
     "emetteurs_fiches", "filtres_lectures", "filtres_declarations", "filtres_versions", "filtres_gestes",
     "recueil_documents", "recueil_reponses", "recueil_travaux", "recueil_sources_rencontrees",
-    "connaissance_lectures", "connaissance_pieces", "carnet_notes", "enquete_estimations",
+    "connaissance_lectures", "connaissance_pieces", "carnet_notes", "enquete_estimations", "enquete_hypotheses",
 )
 
 

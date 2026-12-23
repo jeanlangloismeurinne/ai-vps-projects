@@ -196,6 +196,13 @@ def _mots(texte: str) -> set[str]:
     return set(re.findall(r"[^\W\d_]+", texte.casefold()))
 
 
+def sans_mot_d_echelle(phrase: str) -> bool:
+    """La phrase citée n'écrit aucune échelle (« million », « bn ») : si c'est une ligne de tableau, l'en-tête la dit."""
+    from . import coeur
+    tous = {m for ms in coeur.referentiel()["dossier"]["mots_d_echelle"].values() for m in ms}
+    return not _mots(phrase) & tous
+
+
 def echelle_non_ecrite(phrase: str, echelle: str, r: Mapping[str, Any]) -> bool:
     """Une phrase (pas une ligne de tableau) qui n'écrit nulle part l'échelle qu'on lui prête."""
     mots = r["dossier"]["mots_d_echelle"].get(echelle)
