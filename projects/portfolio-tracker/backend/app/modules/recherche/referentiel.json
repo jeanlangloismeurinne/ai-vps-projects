@@ -569,6 +569,16 @@
     },
     "_mots_de_duree": "2026-12-23 : l'unité d'une durée se lit dans la phrase citée. Constaté sur RVMD : « Duration 2 years » rendu en « mois » → 2 mois, accepté."
   },
-  "enquete": {"faits_max": 90, "jours_d_une_annee": 320},
+  "enquete": {
+    "modele": "deepseek-ai/DeepSeek-V4.1-Flash-1017",
+    "max_jetons": 16000,
+    "faits_max": 90,
+    "faits_par_lecture": 25,
+    "jours_d_une_annee": 320,
+    "manques_par_tour": 3,
+    "lignes_autour_du_nom": 6,
+    "tours_de_recherche": 2,
+    "plafond_usd": 0.6
+  },
   "_enquete": "Nombre de faits du carnet montrés pour une ligne, les plus récents d'abord."
 }

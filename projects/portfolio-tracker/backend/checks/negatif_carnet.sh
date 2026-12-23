@@ -39,7 +39,7 @@ mutations=(
 "$CO¦    if len(_net(motif)) < 5 or not _net(auteur):¦    if False:¦[N4] rayer exige un motif"
 "$CO¦    if vise is None:¦    if vise is None and rang < 0:¦[N4] rayer exige un motif"
 "$CO¦    return \" \".join(sorted(_plat(mots).split()))¦    return mots¦[N5] la même recherche est reconnue"
-"$CO¦.days <= delai:¦.days >= 0:¦[N5] la même recherche est reconnue"
+"$CO¦.days > delai:¦.days < 0:¦[N5] la même recherche est reconnue"
 "$CO¦    bas = haut - sum(par[k].central for k, tout in ote if not tout)¦    bas = haut¦[N6] un montant étranger « au plus »"
 "$CO¦    haut -= sum(par[k].central for k, tout in ote if tout)¦    pass¦[N6] un montant étranger en entier"
 "$CO¦    return max(ok, key=lambda z: z[:2])[2] if ok else None¦    return min(ok, key=lambda z: z[:2])[2] if ok else None¦[N6] la base en vigueur"
@@ -61,6 +61,9 @@ mutations=(
 "$CO¦            if f.statut == C.PREVU and f.preuve.publieur != g.preuve.publieur:¦            if f.statut == C.PREVU:¦[N7] deux prévisionnistes"
 "$CO¦ or f.fin != g.fin:¦:¦[N7] deux périodes"
 "$CO¦    if not r[\"mots_sans_objet\"] or int(r[\"chiffres_significatifs\"]) < 2 or¦    if¦[N1] référentiel refusé : aucun mot"
+"$CO¦ and x.get(\"ligne\") == list(ligne):¦:¦[N5] une question déjà posée"
+"$CO¦        cle += f\" ¤{_net(besoin)}¤{ligne[0]}¤{ligne[1]}\"¦        pass¦[N5] une question déjà posée"
+"$CO¦    if bool(_net(besoin)) != (ligne is not None):¦    if False:¦[N5] un besoin sans ligne"
 )
 source "$(dirname "$0")/_negatif.sh"
 run_mutations

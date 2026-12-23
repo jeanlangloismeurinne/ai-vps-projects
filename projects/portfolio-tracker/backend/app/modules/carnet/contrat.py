@@ -20,7 +20,8 @@ from __future__ import annotations
 from dataclasses import dataclass
 from typing import Any, Mapping, Protocol, Sequence
 
-VERSION_CONTRAT = "1.2.0"   # 1.1.0 (2026-12-23) : la base d'une ligne ; 1.2.0 : les contradictions rendues par la lecture
+VERSION_CONTRAT = "1.3.0"   # 1.1.0 (2026-12-23) : la base d'une ligne ; 1.2.0 : les contradictions rendues par la lecture ;
+# 1.3.0 : une recherche payée se reconnaît à son besoin, pas seulement à ses mots
 NOM_DU_MODULE = "carnet"
 
 FAIT, RECHERCHE, RATURE, BASE = "fait", "recherche", "rature", "base"
@@ -187,18 +188,20 @@ async def lire(depot: Depot, emetteur: str, *, le: str, ligne: tuple[str, str] |
     return await coeur.lire(depot, emetteur, le=le, ligne=ligne)
 
 
-async def noter_recherche(depot: Depot, emetteur: str, *, mots: str, cherchait: str, documents: int, faits: int, le: str
-                          ) -> int | None:
-    """Garde trace d'une recherche payée et de ce qu'elle a rendu."""
+async def noter_recherche(depot: Depot, emetteur: str, *, mots: str, cherchait: str, documents: int, faits: int, le: str,
+                          besoin: str = "", ligne: tuple[str, str] | None = None) -> int | None:
+    """Garde trace d'une recherche payée et de ce qu'elle a rendu. `besoin` : ce qu'il fallait savoir, nommé de façon stable
+    (la case d'un calcul), pour cette `ligne`."""
     from . import coeur
     return await coeur.noter_recherche(depot, emetteur, mots=mots, cherchait=cherchait, documents=documents, faits=faits,
-                                       le=le)
+                                       le=le, besoin=besoin, ligne=ligne)
 
 
-async def deja_cherche(depot: Depot, emetteur: str, mots: str, *, le: str) -> Mapping[str, Any] | None:
-    """La dernière recherche des mêmes mots encore valable, ou None."""
+async def deja_cherche(depot: Depot, emetteur: str, mots: str = "", *, le: str, besoin: str = "", ligne: tuple[str, str] | None = None
+                       ) -> Mapping[str, Any] | None:
+    """La dernière recherche encore valable des mêmes mots, ou du même besoin pour la même ligne ; None sinon."""
     from . import coeur
-    return await coeur.deja_cherche(depot, emetteur, mots, le=le)
+    return await coeur.deja_cherche(depot, emetteur, mots, le=le, besoin=besoin, ligne=ligne)
 
 
 def etablir_base(carnet: CarnetLu, *, ligne: tuple[str, str], contient: Sequence[str], retranche: Sequence[tuple[str, bool]],

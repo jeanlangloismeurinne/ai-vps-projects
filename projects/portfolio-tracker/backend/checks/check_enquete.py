@@ -2,6 +2,7 @@
 
   [Q1] le point de départ : dernier trimestre publié ; à défaut la base ; aucune base pour une ligne qui vient de naître
   [Q2] ce que le modèle lit : le publié et ses jours, volume du marché distingué, prévision de tiers et contradiction marquées
+  [Q4] l'enquête de bout en bout, jouée : dossier lu deux fois au plus, manque cherché une fois par besoin, faits vérifiés, plafond
   [Q3] les bornes : consensus en plafond, consensus × poids de la ligne et médiane des tiers en repères
 """
 from __future__ import annotations
@@ -84,4 +85,124 @@ chk(lambda: [(b.sens, b.ferme, round(b.valeur / 1e9, 1)) for b in b1] == [("plaf
 chk(lambda: [b.sens for b in Q.bornes(classeur([1e9] * 3, 700e9, 120e9), CR, L, "A2", "2026-12-31")] == ["plafond", "repere"], "[Q3] la prévision d'une autre année n'est pas un repère")
 q = Q.question(classeur([1e9] * 3), L, "2028-01-25", raison_sociale="X", le=LE)
 chk(lambda: (q.debut, q.fin) == ("2027-01-26", "2028-01-25") and "3.5 trimestres" in q.texte, "[Q1] la question dit sa fenêtre et la distance à couvrir")
+
+
+# [Q4] Une société jouée : une biotech dont le dossier donne population et prix ; la durée se cherche au dehors.
+from app.modules.recherche import contrat as C  # noqa: E402
+from app.modules.recherche import releve as RV  # noqa: E402
+
+DOSSIER = ["41,000 new patients per year.", "The net price is $360,000 per year.", "Beta sales were $5.0 million."]
+WEB = ["Median time on treatment was 6.2 months.", "About 67,530 new cases of cancer.", "Jack Anders, CFO", "Thank you.", "Gross-to-net was 20% this quarter."]
+
+
+def rel(doc, phrase, ecrit, quoi, unite, portee, ech="unite", nature="a_une_date"):
+    return {"quoi": quoi, "perimetre": "États-Unis", "periode": "", "debut": "", "fin": "", "statut": "realise", "portee": portee, "lignes": ["L1"], "unite": unite, "nature": nature,
+            "jours_couverts": 0, "document": doc, "phrase": phrase, "ecrit": ecrit, "echelle": ech}
+
+
+class Joues:
+    def __init__(self, web=True, prix=1e-3, faux=False, trouve=None):
+        self.appels, self.demandes, self.web, self.prix, self.faux, self.trouve, self.vus = [], [], web, prix, faux, trouve, []
+
+    async def completer(self, *, consigne, message, temperature, max_jetons):
+        def dit(nom): self.appels.append(nom)
+        if consigne.startswith("Vous êtes documentaliste"):
+            dit("mots")
+            return {"recherches": [{"id": f"M{n}", "traduction": "durée du traitement", "mots": f"median time on treatment {len(self.appels)} {n}"} for n in (1, 2, 3)]}, self.prix
+        if "des GABARITS de calcul" in consigne:
+            dit("cases")
+            f = {("population" if "malades" in x else "prix" if "prix net" in x else "duree"): x.split(" = ")[0] for x in message.split("CARNET\n")[1].splitlines()
+                 if x.startswith("F") and any(m in x for m in ("malades", "prix net", "durée médiane"))}
+            return {"gabarits": [{"gabarit": "clients_prix_duree", "utilisable": True, "cases": {k: {"faits": [v], "combinaison": "", "ecart": "identique", "difference": ""} for k, v in f.items()}}]}, self.prix
+        if "Partez des REPÈRES CALCULÉS" in consigne:
+            dit("juge")
+            t = {"appui": "carnet"}
+            return {"jugements": {"part_servie": {"bas": .45, "central": .5, "haut": .55, **t}, "part_concernee": {"bas": .4, "central": .46, "haut": .5, **t},
+                                  "remise": {"bas": .1, "central": .15, "haut": .2, **t}, "duree": {"bas": .2, "central": .6, "haut": 2.0, **t}}}, self.prix
+        if "CES FAITS ONT ÉTÉ REFUSÉS" in message:
+            dit("renvoi")
+            self.vus.append(message.split("PAR LA VÉRIFICATION")[1])
+            return {"faits": []}, self.prix
+        dit("web" if "NE RELEVEZ QUE les faits" in message else "dossier")
+        if self.appels[-1] == "web" and self.trouve:
+            return {"faits": self.trouve}, self.prix
+        if self.appels[-1] == "web":
+            return {"faits": [rel("D1", WEB[0], "6.2", "durée médiane de traitement", "mois", "monde")]}, self.prix
+        fs = [rel("D1", DOSSIER[0], "41,000", "malades", "unités/an", "monde"), rel("D1", DOSSIER[1], "360,000", "prix net", "$/unité/an", "societe")]
+        return {"faits": fs + ([rel("D1", DOSSIER[1], "999,000", "prix inventé", "$/unité/an", "societe")] if self.faux else [])}, self.prix
+
+    def _ch(self, e, ls):
+        return C.Chemise(documents=(C.DocumentMontre(id="D1", empreinte=e, lecteur="l", genre="g", publie_le="2026-11-04", adresse=f"https://ex.test/{e}", lignes=len(ls), caracteres=9),), omis=(), texte="\n".join(ls))
+
+    async def dossier(self):
+        return self._ch("dos", DOSSIER)
+
+    async def au_dehors(self, demandes):
+        self.demandes += [d.sujet for d in demandes]
+        nomme = lambda d, phrase, cab, jour: ("cabinet_cite", cab, "") if not cab or cab in phrase else f"« {cab} » n'est pas nommé"  # noqa: E731
+        return RV.Trouve(self._ch("web", WEB) if self.web else C.Chemise((), (), ""), nomme, .02)
+
+    async def citer(self, x, *, unite, docs, rangeur, periode):
+        ls = DOSSIER if docs["D1"].empreinte == "dos" else WEB
+        if rangeur is not None and docs["D1"].empreinte == "web":
+            q = rangeur(docs["D1"], x["phrase"], x["cabinet"], "")
+            if isinstance(q, str):
+                return q
+        if not any(x["phrase"] in z and x["ecrit"] in z for z in ls):
+            return "chiffre absent de la phrase"
+        return 0.0, C.Piece(document=docs["D1"].empreinte, extrait=x["phrase"], rang="societe", date="2026-11-04", cabinet="", periode="")
+
+    async def lignes(self, doc):
+        return DOSSIER if doc.empreinte == "dos" else WEB
+
+
+def biotech():
+    k = classeur([0, 0, 198e6])
+    lg = N(cle=L, nom="Alpha un", parent=None, genre="revenu")
+    k.lignes, k.ligne = [lg], lambda x: lg if x == L else None
+    return k
+
+
+def mener(m, d, **kw):
+    return asyncio.run(C.enqueter(biotech(), emetteur="X", ligne=L, colonne="2027", raison_sociale="X Inc.", moyens=m, carnet=d, le=LE, **kw))
+
+
+d1, m1 = CN.DepotMemoire(), Joues()
+r1 = mener(m1, d1)
+chk(lambda: r1.estimation.trio is not None and abs(r1.estimation.trio[1] / (41000 * .46 * .5 * 6.2 / 12 * 360000 * .85) - 1) < .01, "[Q4] dossier, manque cherché, calcul refait avec le fait trouvé")
+chk(lambda: list(r1.recherches) == m1.demandes and m1.demandes and r1.web_usd > 0 and abs(r1.web_usd / .02 % 1) < 1e-9 and abs(r1.modeles_usd - len(m1.appels) * 1e-3) < 1e-9
+    and m1.appels.count("dossier") == 1, "[Q4] ce qui manque est cherché ; la dépense comptée appel par appel")
+m2_ = Joues()
+r2 = mener(m2_, d1)
+m3_ = Joues()
+r3 = mener(m3_, d1)
+chk(lambda: m2_.appels.count("dossier") == 1 and m3_.appels.count("dossier") == 0, "[Q4] le même dossier se lit deux fois au plus")
+BES = [n["contenu"]["besoin"] for n in asyncio.run(d1.notes("X")) if n["contenu"].get("besoin")]
+chk(lambda: len(BES) == len(set(BES)) == len(m1.demandes + m2_.demandes + m3_.demandes) and "clients_prix_duree.duree" in BES and m3_.demandes == [] and r3.web_usd == 0
+    and r3.estimation.trio == r1.estimation.trio, "[Q4] aucun besoin n'est payé deux fois, et le chiffre ne bouge pas")
+d4, m4 = CN.DepotMemoire(), Joues(web=False)
+r4 = mener(m4, d4)
+r5 = mener(Joues(web=False), d4)
+chk(lambda: r4.arret == "rien de neuf" and r4.estimation.trio is not None and len(r4.recherches) >= 1 and r5.recherches == () and any("déjà cherché" in x for x in r5.evitees), "[Q4] une recherche vaine se reconnaît à son besoin, même sous d'autres mots")
+def r6_():
+    return mener(Joues(faux=True), CN.DepotMemoire())
+chk(lambda: (r6 := r6_()).faits_nouveaux == 3 and r6.estimation.trio == r1.estimation.trio, "[Q4] un chiffre absent de son document n'entre pas au carnet")
+m7_ = Joues(prix=.05)
+r7 = mener(m7_, CN.DepotMemoire(), plafond_usd=.12)
+chk(lambda: "plafond" in r7.arret and r7.modeles_usd <= .5 and m7_.demandes == [], "[Q4] le plafond arrête l'enquête, sans recherche de plus")
+m8_ = Joues()
+r8 = mener(m8_, CN.DepotMemoire(), au_dehors=False)
+chk(lambda: m8_.demandes == [] and r8.estimation.trio is not None and "coupée" in r8.arret, "[Q4] sans recherche au dehors, l'estimation sort de ce qu'on sait")
+COPIE = {**rel("D1", WEB[1], "67,530", "malades", "unités/an", "monde")}
+r9 = mener((m9 := Joues(trouve=[COPIE])), (d9 := CN.DepotMemoire()))
+chk(lambda: any("libellé recopié" in x for x in m9.vus) and not any("67530" in n["contenu"].get("publie", "") for n in asyncio.run(d9.notes("X"))),
+    "[Q4] le libellé d'un fait du carnet recopié sur un autre chiffre est refusé")
+JUSTE = {**COPIE, "quoi": "nouveaux cancers, toutes formes"}
+r10 = mener(Joues(trouve=[JUSTE]), (d10 := CN.DepotMemoire()))
+chk(lambda: any("67530" in n["contenu"].get("publie", "") for n in asyncio.run(d10.notes("X"))), "[Q4] le même chiffre, dit pour ce qu'il est, entre")
+REM = {**rel("D1", WEB[4], "20", "remise brute à nette", "part", "societe", ech="pourcent"), "publieur": "Jack Anders"}
+r11 = mener(Joues(trouve=[REM]), (d11 := CN.DepotMemoire()))
+m12 = Joues(trouve=[{**REM, "publieur": "Jane Doe"}])
+chk(lambda: mener(m12, CN.DepotMemoire()) and any(n["contenu"].get("preuve", {}).get("phrase") == WEB[4] for n in asyncio.run(d11.notes("X"))) and any("Jane Doe" in x for x in m12.vus),
+    "[Q4] celui qui parle est nommé au-dessus de sa phrase ; un nom absent du passage reste refusé")
 sys.exit(B.summary())

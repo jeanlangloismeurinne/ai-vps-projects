@@ -38,6 +38,9 @@ mutations=(
 "app/modules/calcul/gabarits.py¦x[\"prix\"]*(1-x.get(\"remise\",0))*(x[\"duree\"]¦x[\"prix\"]*(x[\"duree\"]¦[K5] clients × part servie"
 "app/modules/calcul/gabarits.py¦            if not unites_ok(F[f].dim,u):¦            if False:¦[K5] une case refuse"
 "app/modules/calcul/referentiel.json¦\"avis\": 3,¦\"avis\": 1,¦[K3] une voix seule"
+"app/modules/calcul/gabarits.py¦ and x.get(\"case\") not in PAR_LES_COMPTES¦¦[K5] on ne cherche ni"
+"app/modules/calcul/atelier.py¦    elif len(xs) > 1: ¦    elif False: ¦[K5] deux chemins qui concordent"
+"app/modules/calcul/gabarits.py¦ and (p >= 0.25 or c in GAB[n][\"cases\"])]¦ and p >= 0.25]¦[K5] clients × part servie"
 )
 source "$(dirname "$0")/_negatif.sh"
 run_mutations

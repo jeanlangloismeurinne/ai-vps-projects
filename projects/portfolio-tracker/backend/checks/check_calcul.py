@@ -176,7 +176,7 @@ def est(a, d=(), j=(), bornes=(), faits=FS):
 
 e1, m1 = est([{"chemins": [ch("prolonger(F1, J1)", [jg()])], "a_chercher": [{"quoi": "durée de traitement", "unite": "an"}]}], j=JS)
 chk(lambda: abs(e1.trio[1] / (241e9 * 1.09 ** (320 / 91.3125)) - 1) < 1e-9 and "médiane de 5" in e1.retenus[0].termes[1].origine and e1.tours == 1, "[K4] un jugement est la médiane de cinq réponses")
-chk(lambda: e1.a_chercher == (("durée de traitement", "an"),), "[K4] ce qui manque est rendu")
+chk(lambda: [(z.besoin, z.quoi, z.unite) for z in e1.a_chercher] == [("", "durée de traitement", "an")], "[K4] ce qui manque est rendu")
 chk(lambda: all("+11.0 %" not in msg for c, msg in m1.vus if "Vous êtes analyste dans un fonds. Un calcul" in c + " " or "JUGEMENTS À DONNER" in msg), "[K4] la valeur de l'analyste n'est pas montrée à ceux qui jugent")
 e2, m2 = est([{"chemins": [ch("F1 * (1 + J1)", [jg()])]}, {"chemins": [ch("prolonger(F1, J1)", [jg()])]}], j=JS)
 chk(lambda: e2.tours == 2 and e2.trio is not None and "que dans prolonger" in m2.vus[1][1], "[K4] un refus du code revient à l'analyste, qui corrige")
@@ -230,11 +230,21 @@ MED = [g("F1", 41000, (("an", -1), ("unite", 1), ("marche", 1)), "malades par an
        g("F4", 6.2 / 12, (("an", 1),), "durée"), g("F5", 5000 * 365.25 / 36, (("an", -1), ("unite", 1)), "patients ; publié : 5,000 unités sur 36 jours, ramené à l'année par le code", debut="2026-08-26", fin="2026-09-30")]
 CPD = {"gabarit": "clients_prix_duree", "utilisable": True, "cases": cas(population=["F1"], part_concernee=["F2"], prix=["F3"], duree=["F4"], clients_deja_servis=["F5"])}
 t2, _ = types([CPD], {"part_servie": tr(.35, .55, .75), "remise": tr(.05, .15, .3)}, MED)
-chk(lambda: abs(t2.trio[1] / 2.18e9 - 1) < .01 and any("part des clients concernés" in x for x, _ in t2.a_chercher), "[K5] clients × part servie × durée × prix net : le cas réglé rend 2,18 Md$")
+chk(lambda: abs(t2.trio[1] / 2.18e9 - 1) < .01 and [z.besoin for z in t2.a_chercher] == ["clients_prix_duree.part_servie", "clients_prix_duree.remise"], "[K5] clients × part servie × durée × prix net : le cas réglé rend 2,18 Md$ ; une case qu'un fait remplirait se cherche")
 t3, m3_ = types([CPD], {"part_servie": tr(.1, .2, .3), "remise": tr(.05, .15, .3)}, MED)
 chk(lambda: t3.trio is None and any("déjà servis en 36 jours" in x for x in t3.motifs) and len(m3_.vus) > 0, "[K5] moins de clients en un an que déjà servis : refusé, puis formule libre")
 t4, _ = types([PROL], {"croissance_par_trimestre": tr(.08, .13, .2)}, [N1, N0, F["F3"]], bornes=[O.Borne("consensus", 1e9, O.PLAFOND, ferme=True)])
 chk(lambda: t4.trio is None and any("formule libre" in x for x in t4.motifs), "[K5] un calcul type au-dessus du plafond ne sort pas")
+t7, _ = types([PROL, {"gabarit": "clients_prix_duree", "utilisable": False, "manque": [{"case": "duree", "chercher": "x"}, {"case": "prix", "chercher": "prix net"}]},
+              {"gabarit": "depense_des_clients", "utilisable": False, "manque": [{"case": "ventes_recentes", "chercher": "ventes 2027"}]}], {"croissance_par_trimestre": tr(.08, .13, .2)}, [N1, N0, F["F3"]])
+chk(lambda: [z.besoin for z in t7.a_chercher] == ["clients_prix_duree.prix"], "[K5] on ne cherche ni les ventes de la ligne, que ses comptes disent, ni une croissance à venir")
+DEP = {"gabarit": "depense_des_clients", "utilisable": True, "cases": cas(depense_visee=["M2"], depense_recente=["M1"])}
+ABO = {"gabarit": "abonnes_prix", "utilisable": False, "manque": [{"case": "base_de_clients", "chercher": "nombre de clients"}]}
+JD = {"croissance_par_trimestre": tr(.08, .13, .2), "evolution_de_la_part": tr(.85, 1, 1.15)}
+BUD = [g("M1", 8e11, FLUX, "budget 2026", debut="2026-01-01", fin="2026-12-31"), g("M2", 13e11, FLUX, "budget 2027", debut="2027-01-01", fin="2027-12-31")]
+t8, _ = types([PROL, DEP, ABO], JD, [N1, N0, F["F3"], *BUD])
+t9, _ = types([PROL, ABO], JD, [N1, N0, F["F3"]])
+chk(lambda: len(t8.retenus) == 2 and t8.a_chercher == () and [z.besoin for z in t9.a_chercher] == ["abonnes_prix.base_de_clients"], "[K5] deux chemins qui concordent suffisent : on n'en cherche pas un troisième")
 t5, _ = types([{"gabarit": "prolonger_les_ventes", "utilisable": True, "cases": cas(ventes_recentes=["F1"], croissances_observees=["F7"])}], {}, [N1, F["F7"]])
 t6, _ = types([{"gabarit": "prolonger_les_ventes", "utilisable": True, "cases": cas(ventes_recentes=["F1"], croissances_observees=["F9"])}], {"croissance_par_trimestre": tr(.08, .13, .2)}, [N1, F["F9"]])
 chk(lambda: t5.trio is None and any("prévision des ventes" in x for x in t5.motifs) and t6.trio is None and any("il faut « croissance »" in x for x in t6.motifs),

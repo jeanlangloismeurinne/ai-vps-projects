@@ -292,21 +292,29 @@ def _cle_de_recherche(mots: str) -> str:
     return " ".join(sorted(_plat(mots).split()))
 
 
-async def noter_recherche(depot: C.Depot, emetteur: str, *, mots: str, cherchait: str, documents: int, faits: int, le: str
-                          ) -> int | None:
+async def noter_recherche(depot: C.Depot, emetteur: str, *, mots: str, cherchait: str, documents: int, faits: int, le: str,
+                          besoin: str = "", ligne: tuple[str, str] | None = None) -> int | None:
     if not _mots(mots):
         raise C.FaitRefuse("une recherche a des mots")
-    return await depot.ranger({"emetteur": emetteur, "genre": C.RECHERCHE, "cle": f"{_cle_de_recherche(mots)} @{_jour(le, 'le')}", "le": le,
-                               "contenu": {"mots": _net(mots), "cherchait": _net(cherchait), "documents": int(documents),
-                                           "faits": int(faits)}})
+    if bool(_net(besoin)) != (ligne is not None):
+        raise C.FaitRefuse("un besoin se dit pour une ligne, et l'un ne va pas sans l'autre")
+    contenu: dict[str, Any] = {"mots": _net(mots), "cherchait": _net(cherchait), "documents": int(documents), "faits": int(faits)}
+    cle = _cle_de_recherche(mots)
+    if ligne is not None:
+        contenu |= {"besoin": _net(besoin), "ligne": list(ligne)}
+        cle += f" ¤{_net(besoin)}¤{ligne[0]}¤{ligne[1]}"
+    return await depot.ranger({"emetteur": emetteur, "genre": C.RECHERCHE, "cle": f"{cle} @{_jour(le, 'le')}", "le": le, "contenu": contenu})
 
 
-async def deja_cherche(depot: C.Depot, emetteur: str, mots: str, *, le: str) -> Mapping[str, Any] | None:
+async def deja_cherche(depot: C.Depot, emetteur: str, mots: str, *, le: str, besoin: str = "", ligne: tuple[str, str] | None = None
+                       ) -> Mapping[str, Any] | None:
     k, delai = _cle_de_recherche(mots), int(referentiel()["recherche_valable_jours"])
     for n in reversed(list(await depot.notes(emetteur))):
-        if n["genre"] == C.RECHERCHE and n["cle"].rsplit(" @", 1)[0] == k \
-                and (date.fromisoformat(le) - date.fromisoformat(n["le"])).days <= delai:
-            return {"le": n["le"], **n["contenu"]}
+        if n["genre"] != C.RECHERCHE or (date.fromisoformat(le) - date.fromisoformat(n["le"])).days > delai:
+            continue
+        x = n["contenu"]
+        if k and _cle_de_recherche(x["mots"]) == k or besoin and ligne is not None and x.get("besoin") == _net(besoin) and x.get("ligne") == list(ligne):
+            return {"le": n["le"], **x}
     return None
 
 

@@ -924,6 +924,14 @@ Détail et mesure : `app/modules/calcul/ARCHITECTURE.md`. Les calculs types rég
 formule libre avec fiche de méthode, briques et évaluateur est le secours (**révise** « Obtenir une formule JUSTE », qui en faisait la règle).
 Outil : `tools/mesurer_calcul.sh` (carnet figé, lecture seule, sans web ; ≈ 0,005 $ par société, contre ≈ 0,09 $ un passage du prototype).
 Consigne de l'utilisateur : **un seul passage par société** tant qu'on met au point ; réutiliser les enseignements acquis, ne pas repartir de zéro.
-**Reste pour finir M8** : (1) l'enquête dans le module (lecture du dossier, recherche des manques, carnet), avec « déjà cherché » reconnu au BESOIN ;
-(2) ranger l'estimation et la porter au classeur par le geste de M7 ; (3) les autres hypothèses de la commande (coûts, valorisation : lots 2 et 2 bis)
-dans le même passage ; (4) la page de synthèse et vos gestes ; (5) un passage réel NVDA et RVMD, acceptation I1-I14.
+**Reste pour finir M8** : (2) ranger l'estimation et la porter au classeur par le geste de M7 ; (3) les autres hypothèses de la commande (coûts,
+valorisation : lots 2 et 2 bis) dans le même passage ; (4) la page de synthèse et vos gestes ; (5) un passage réel NVDA et RVMD, acceptation I1-I14.
+
+### (1) L'enquête dans le module — CONSTRUIT le 2026-12-23 (`recherche/releve.py`, contrat 1.14.0 ; carnet 1.3.0, calcul 1.1.0 ; aucune migration)
+
+Détail : `app/modules/recherche/ARCHITECTURE.md`. Passages réels, notes rangées au carnet : NVDA 313 / 355 / 403 Md$ (0,029 $) ; RVMD 1,52 / 2,43 / 3,34 Md$ (0,058 $)
+puis, après corrections, 1,25 / 2,05 / 2,85 Md$ (0,070 $). SpaceX non repassée par l'enquête.
+- **Trouvé en relisant les faits** : 4 des 9 faits du premier passage RVMD portaient un libellé recopié d'un autre fait (nᵒˢ 511, 512, 513, 516, rayés) → refus par le code.
+- **La remise de RASONQUE** (20 à 30 % attendus par la direction, bas de fourchette au T3) est lue mais pas encore entrée au carnet : refusée faute de publieur nommé ;
+  le jugement (20 %) la rejoint. Le message de refus dit maintenant qui nommer. La part servie (55 %) porte 85 % de l'incertitude.
+- Contradiction ouverte, sans effet sur le calcul : taux de réponse 30 % (n° 99) ou 31,6 % (n° 518, comité indépendant de la FDA).

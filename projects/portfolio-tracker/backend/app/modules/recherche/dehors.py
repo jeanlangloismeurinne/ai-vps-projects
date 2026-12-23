@@ -133,7 +133,8 @@ def rangeur(fiche_emetteur: Any, ref: Mapping[str, Any] | None = None) -> Callab
             return C.CABINET_CITE, E.domaine(doc.adresse) or doc.adresse, doc.publie_le
         if not any(ch.isalpha() for ch in cab):
             return (f"{doc.id} n'est ni de la société ni d'une autre société : un chiffre n'y compte que par le cabinet "
-                    "ou le fournisseur qu'il cite, et aucun n'est nommé")
+                    "ou le fournisseur qu'il cite, et aucun n'est nommé : écrivez dans « publieur » qui l'affirme (la personne, le cabinet ou la société), "
+                    "tel que le passage le nomme")
         if _plat(cab) not in _plat(phrase):
             return f"« {cab} » n'est pas nommé dans la phrase citée ({doc.id})"
         return C.CABINET_CITE, cab, str(date_ or "").strip() or doc.publie_le

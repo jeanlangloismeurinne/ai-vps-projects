@@ -17,6 +17,14 @@ mutations=(
 "app/modules/recherche/enquete.py¦c.haut, O.PLAFOND, ferme=True)¦c.haut, O.PLAFOND)¦[Q3] consensus en plafond"
 "app/modules/recherche/enquete.py¦             and x.fait.fin[:4] == annee]¦             ]¦[Q3] la prévision d'une autre année"
 "app/modules/recherche/enquete.py¦c.central * lu.central / tot, O.REPERE)¦c.central, O.REPERE)¦[Q3] consensus en plafond"
+"app/modules/recherche/releve.py¦        if len(faites) < 2:¦        if True:¦[Q4] le même dossier"
+"app/modules/recherche/releve.py¦            if isinstance(c, str):¦            if False:¦[Q4] un chiffre absent"
+"app/modules/recherche/releve.py¦        self.modeles += usd¦        self.modeles += 0¦[Q4] ce qui manque est cherché"
+"app/modules/recherche/releve.py¦        self.web += t.usd¦        self.web += 0¦[Q4] ce qui manque est cherché"
+"app/modules/recherche/releve.py¦            if not au_dehors or not e.a_chercher:¦            if not e.a_chercher:¦[Q4] sans recherche au dehors"
+"app/modules/recherche/releve.py¦                                     besoin=m.besoin, ligne=self.ligne if m.besoin else None)¦                                     )¦[Q4] aucun besoin"
+"app/modules/recherche/releve.py¦            if copie:¦            if False:¦[Q4] le libellé d'un fait"
+"app/modules/recherche/releve.py¦            if au_dehors and str(f.get(\"document\")) in docs:¦            if False:¦[Q4] celui qui parle"
 )
 source "$(dirname "$0")/_negatif.sh"
 run_mutations

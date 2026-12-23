@@ -246,6 +246,8 @@ async def juger(appel,question,n,o,F,milieu,N=5):
     if any(not v for v in tous.values()): raise Non(f"{n} : jugement non rendu ({[k for k,v in tous.items() if not v]})")
     return {x:(*(st.median(z[i] for z in v) for i in range(3)),[z[1] for z in v],dits[x]) for x,v in tous.items()},rp
 
+# Ce que seuls les comptes de la ligne disent, ou qui est à venir : jamais une recherche.
+PAR_LES_COMPTES = ("ventes_recentes", "croissances_observees", "croissance_par_trimestre", "evolution_de_la_part")
 FORMULES = {"prolonger_les_ventes": "ventes récentes × (1 + croissance par trimestre) ^ distance", "abonnes_prix": "clients × évolution × prix × évolution du prix",
             "clients_prix_duree": "clients possibles × part concernée × part servie × durée × prix net",
             "depense_des_clients": "budget des clients × (ventes récentes ÷ budget récent) × évolution de cette part"}
@@ -268,7 +270,8 @@ async def par_calculs_types(appel, q, faits):
             if not isinstance(g, dict):
                 continue
             if g.get("utilisable") is False:
-                manques += [(str(x.get("chercher")), GAB[g["gabarit"]]["cases"][x["case"]][0]) for x in g.get("manque") or () if isinstance(x, dict) and x.get("chercher")
+                manques += [C.Manque(f"{g['gabarit']}.{x['case']}", str(x.get("chercher")), GAB[g["gabarit"]]["cases"][x["case"]][0], 0.5) for x in g.get("manque") or ()
+                            if isinstance(x, dict) and x.get("chercher") and x.get("case") not in PAR_LES_COMPTES
                             and GAB.get(g.get("gabarit"), {"cases": {}})["cases"].get(x.get("case"), (0, 0, False))[2]][:1]
                 continue
             try:
@@ -308,5 +311,6 @@ async def par_calculs_types(appel, q, faits):
             else:
                 termes.append(C.Grandeur(c, " ; ".join(F[f].quoi for f in x[c][4]), b, v, h, tuple(sorted(x[c][3].items())), origine=", ".join(x[c][4])))
         calculs.append(C.Calcul(n, FORMULES[n], "calcul type", lo, m, hi, tuple(termes), tuple(w), tuple(z for _, z in implique(n, x, J, F)) + tuple(rp)))
-        manques += [(quoi_juger(n, c, x)[1], quoi_juger(n, c, x)[0]) for c, p in w if c in J and p >= 0.25 and c not in ("croissance_par_trimestre", "evolution_de_la_part")]
-    return calculs, motifs, list(dict.fromkeys(manques))
+        manques += [C.Manque(f"{n}.{c}", quoi_juger(n, c, x)[1], quoi_juger(n, c, x)[0], p * (hi / lo - 1)) for c, p in w
+                    if c in J and c not in PAR_LES_COMPTES and (p >= 0.25 or c in GAB[n]["cases"])]   # une case qu'un fait publié remplirait se cherche, même légère
+    return calculs, motifs, list({z.besoin: z for z in sorted(manques, key=lambda z: z.poids)}.values())[::-1]

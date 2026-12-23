@@ -60,6 +60,12 @@ def _ventes(k: m7.Classeur, ligne: tuple[str, str]) -> tuple[list[tuple[m7.Colon
     return out, naissance
 
 
+def sans_ventes_publiees(k: m7.Classeur, ligne: tuple[str, str]) -> bool:
+    """Ni ventes publiées, ni naissance récente : la ligne vend, mais la société ne la chiffre pas — sa base s'établit."""
+    ventes, naissance = _ventes(k, ligne)
+    return not ventes and not naissance
+
+
 def _jours(debut: str, fin: str) -> int:
     return (date.fromisoformat(fin) - date.fromisoformat(debut)).days + 1
 

@@ -1,4 +1,4 @@
-# Module « Calcul d'une estimation » (`calcul`, contrat 1.0.0, référentiel 1.0.0 ; 2026-12-23)
+# Module « Calcul d'une estimation » (`calcul`, contrat 1.1.0, référentiel 1.0.0 ; 2026-12-23)
 
 *Ce que ferait un vrai fonds* : l'analyste ne réinvente pas son tableur à chaque ligne. Il a quelques calculs éprouvés ; il
 choisit les faits qui les remplissent, juge ce que personne ne publie, et confronte deux chemins quand il le peut.
@@ -10,6 +10,8 @@ choisit les faits qui les remplissent, juge ce que personne ne publie, et confro
   calcule avec ses unités et des briques (`prolonger`, `suivre`, `moyenne`, `net`), un évaluateur cherche la faute, fiche de méthode
   en main ; sa preuve doit se retrouver mot pour mot. Une formule non acceptée ne sort pas.
 - **Bornes** : l'appelant les nomme (module `ordres`) ; un chemin contesté sort s'il en reste un qui ne l'est pas.
+- **Ce qui manque** (`Manque`, 1.1.0) : la case à remplir, triée par ce qu'elle changerait ; jamais les ventes de la ligne (ses comptes) ni une
+  croissance à venir ; deux chemins qui concordent : on n'en cherche pas un troisième.
 - **Sortie** : `Estimation` (chemins retenus, trio, signaux, motifs, ce qui manque). Pur : le modèle est un appel reçu.
 
 ## Mesure (carnet figé, aucune recherche web, un passage par société ; 0,015 $ les trois)

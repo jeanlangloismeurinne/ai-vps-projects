@@ -1,0 +1,382 @@
+"""L'enquête de bout en bout sur une ligne : lire le dossier, noter, estimer, chercher ce qui manque, noter, estimer.
+
+*Ce que ferait un vrai fonds* : l'analyste lit le dossier une fois et garde ses notes ; il pose son calcul ; il n'envoie la
+documentation chercher que ce qui changerait le chiffre, et jamais deux fois la même question ; il s'arrête quand plus rien de
+neuf n'arrive. Portage de `tools/prototype_enquete.py` (réglé et mesuré le 2026-12-23) : consignes dans `consignes_enquete.py`.
+"""
+from __future__ import annotations
+
+import asyncio
+import hashlib
+import json
+from dataclasses import dataclass
+from datetime import date
+from typing import Any, Callable, Mapping, Protocol, Sequence
+
+from app.modules.calcul import contrat as CA
+from app.modules.carnet import contrat as CN
+from app.modules.classeur import contrat as m7
+from app.modules.connaissance import contrat as M3
+from app.modules.emetteurs import contrat as E
+from app.modules.recueil import contrat as m2
+
+from . import consignes_enquete as T
+from . import contrat as C
+from . import dehors as DH
+from . import dossier as D
+from . import enquete as Q
+from . import grandeurs as G
+from .coeur import referentiel
+
+Rangeur = Callable[[C.DocumentMontre, str, str, str], Any]
+
+
+class PlafondAtteint(Exception):
+    """La dépense autorisée pour ce passage est atteinte : on s'arrête sur ce qu'on a."""
+
+
+@dataclass(frozen=True)
+class Trouve:
+    """Ce qu'une collecte a rapporté : les documents montrés, qui répond de chacun, ce qu'elle a coûté."""
+    chemise: C.Chemise
+    rangeur: Rangeur
+    usd: float
+
+
+class Moyens(Protocol):
+    """Ce que l'enquête emprunte au dehors : le modèle, les documents, la collecte. Réel : `MoyensReels` ; joué dans les contrôles."""
+
+    async def completer(self, *, consigne: str, message: str, temperature: float, max_jetons: int) -> tuple[Any, float]: ...
+
+    async def dossier(self) -> C.Chemise: ...
+
+    async def au_dehors(self, demandes: Sequence[C.DemandeAuDehors]) -> Trouve: ...
+
+    async def citer(self, x: Mapping[str, Any], *, unite: str, docs: Mapping[str, C.DocumentMontre], rangeur: Rangeur, periode: str) -> Any: ...
+
+    async def lignes(self, doc: C.DocumentMontre) -> Sequence[str]: ...
+
+
+@dataclass(frozen=True)
+class Enquete:
+    """Le résultat : l'estimation (module `calcul`), ce qui a été appris, cherché et dépensé ; `arret` dit pourquoi on s'est arrêté."""
+    emetteur: str
+    ligne: tuple[str, str]
+    colonne: str
+    question: CA.Question
+    estimation: CA.Estimation | None
+    signaux: tuple[str, ...]
+    faits_nouveaux: int
+    recherches: tuple[str, ...]
+    evitees: tuple[str, ...]
+    refus: tuple[str, ...]
+    contradictions: tuple[str, ...]
+    arret: str
+    modeles_usd: float
+    web_usd: float
+
+
+def _contexte(lignes: Sequence[str], phrase: str, autour: int = 2) -> str:
+    """Le passage du document autour de la phrase citée (elle peut courir sur plusieurs lignes)."""
+    def plat(x: str) -> str:
+        return " ".join(x.casefold().split())
+    cible = plat(phrase)
+    for n in range(1, 7):
+        for i in range(len(lignes) - n + 1):
+            if cible in plat(" ".join(lignes[i:i + n])):
+                return "\n".join(lignes[max(0, i - autour):i + n + autour])[:4000]
+    return phrase
+
+
+class _Passage:
+    def __init__(self, k: m7.Classeur, emetteur: str, ligne: tuple[str, str], colonne: str, raison_sociale: str, moyens: Moyens, carnet: CN.Depot, le: str,
+                 plafond: float) -> None:
+        self.k, self.emetteur, self.ligne, self.moyens, self.carnet, self.le, self.plafond = k, emetteur, tuple(ligne), moyens, carnet, le, plafond
+        self.colonne, self.raison = colonne, raison_sociale
+        self.fin = next((c.fin for c in k.colonnes if c.id == colonne), "") or f"{int(colonne)}-12-31"
+        self.question = Q.question(k, self.ligne, self.fin, raison_sociale=raison_sociale, le=le)
+        self.r = referentiel()["enquete"]
+        self.modeles = self.web = 0.0
+        self.refus: list[str] = []
+        self.index = {f"L{n}": tuple(x.cle) for n, x in enumerate((x for x in k.lignes if x.genre == "revenu"), 1)}
+        self.noms = "; ".join(f"{i} = {D._nom(k, c)}" for i, c in self.index.items())
+        self.neufs = 0
+
+    # ── le modèle, sous plafond
+    async def appel(self, consigne: str, message: str, temperature: float = 0.0, max_jetons: int = 0) -> Any:
+        if self.modeles + self.web >= self.plafond:
+            raise PlafondAtteint
+        objet, usd = await self.moyens.completer(consigne=consigne, message=message, temperature=temperature, max_jetons=max_jetons or int(self.r["max_jetons"]))
+        self.modeles += usd
+        return objet
+
+    # ── le carnet
+    async def lu(self) -> CN.CarnetLu:
+        return await CN.lire(self.carnet, self.emetteur, le=self.le, ligne=self.ligne)
+
+    async def faits(self) -> tuple[CA.Grandeur, ...]:
+        return Q.grandeurs(self.k, await self.lu(), await CN.base_de(self.carnet, self.emetteur, self.ligne), self.ligne, le=self.le)
+
+    def _libelle_recopie(self, fait: CN.Fait, connus: Sequence[CN.FaitLu]) -> str:
+        """Un libellé du carnet recopié mot pour mot sur un AUTRE chiffre de la même période : le relevé ne dit pas ce que sa phrase
+        mesure (constaté le 2026-12-23 : 67 530 cancers du pancréas notés « nouveaux patients métastatiques »)."""
+        def dit(f: CN.Fait) -> str:
+            return " ".join(f"{f.quoi} | {f.perimetre}".casefold().split())
+        for x in connus:
+            y = x.fait
+            if dit(y) == dit(fait) and (y.debut, y.fin, y.dimension) == (fait.debut, fait.fin, fait.dimension) \
+                    and abs(y.central - fait.central) > 0.02 * max(abs(y.central), abs(fait.central)):
+                return (f"libellé recopié d'un fait du carnet qui vaut {y.publie}, pour un autre chiffre ({fait.publie}) : dites ce que CETTE phrase mesure, "
+                        "avec son propre périmètre")
+        return ""
+
+    async def noter(self, objet: Any, docs: Mapping[str, C.DocumentMontre], rangeur: Rangeur, au_dehors: bool = False) -> tuple[int, list[str]]:
+        """Les faits proposés, cités par M3, établis par le carnet, rangés ; rend (nombre de nouveaux, refus)."""
+        refus, neufs = [], 0
+        connus = (await CN.lire(self.carnet, self.emetteur, le=self.le)).faits
+        faits = objet.get("faits") if isinstance(objet, Mapping) else None
+        for f in faits if isinstance(faits, list) else ():
+            if not isinstance(f, Mapping):
+                continue
+            quoi = f"{f.get('quoi')} ({f.get('perimetre')})"
+            ech = "unite" if str(f.get("echelle")) in ("unité", "unités") else str(f.get("echelle") or "")
+            e0 = str(f.get("ecrit") or f.get("ecrit_bas") or "")
+            qui = rangeur
+            if au_dehors and str(f.get("document")) in docs:
+                # Une transcription nomme celui qui parle au-dessus de sa phrase : son nom se cherche dans le passage, pas dans la seule phrase.
+                autour = _contexte(list(await self.moyens.lignes(docs[str(f.get("document"))])), str(f.get("phrase") or ""), int(self.r["lignes_autour_du_nom"]))
+
+                def qui(d: C.DocumentMontre, phrase: str, cab: str, jour: str, autour: str = autour) -> Any:
+                    return rangeur(d, f"{autour}\n{phrase}", cab, jour)
+            c = await self.moyens.citer({"document": f.get("document"), "phrase": f.get("phrase"), "ecrit": e0.lstrip("-−+"), "echelle": ech,
+                                         "cabinet": str(f.get("publieur") or "")}, unite="(0-1)" if ech == "pourcent" else "", docs=docs, rangeur=qui,
+                                        periode=str(f.get("periode") or ""))
+            if isinstance(c, str):
+                refus.append(f"{quoi} : {c}")
+                continue
+            doc, piece = docs[str(f.get("document"))], c[1]
+            try:
+                fait = CN.etablir({**f, "echelle": ech, "prevoit_ses_ventes": f.get("prevision_de_ventes_de_la_societe"),
+                                   "lignes": [list(self.index[x]) for x in f.get("lignes") or () if x in self.index]},
+                                  emetteur=self.emetteur, lignes_connues=tuple(self.index.values()), le=self.le,
+                                  preuve=CN.Preuve(document=doc.empreinte, adresse=doc.adresse, publie_le=doc.publie_le, rang=piece.rang, publieur=piece.cabinet,
+                                                   phrase=piece.extrait, passage=_contexte(list(await self.moyens.lignes(doc)), piece.extrait)))
+            except CN.FaitRefuse as exc:
+                refus.append(f"{quoi} : {exc}")
+                continue
+            copie = self._libelle_recopie(fait, connus)
+            if copie:
+                refus.append(f"{quoi} : {copie}")
+                continue
+            neufs += await CN.noter(self.carnet, fait) is not None
+        self.neufs += neufs
+        return neufs, refus
+
+    async def relever(self, message: str, chemise: C.Chemise, rangeur: Rangeur, au_dehors: bool = False) -> int:
+        """Lire, vérifier, renvoyer UNE fois les faits refusés avec leur motif."""
+        docs = {x.id: x for x in chemise.documents}
+        n1, refus = await self.noter(await self.appel(T.ANALYSTE, message), docs, rangeur, au_dehors)
+        if not refus:
+            return n1
+        o = await self.appel(T.ANALYSTE, message + "\n\nCES FAITS ONT ÉTÉ REFUSÉS PAR LA VÉRIFICATION :\n- " + "\n- ".join(refus)
+                             + "\n\nRendez SEULEMENT ces faits, corrigés : la phrase (ou la ligne de tableau) recopiée telle quelle, qui contient "
+                               "le chiffre exactement comme il y est écrit. Abandonnez ceux que vous ne pouvez pas citer.")
+        n2, reste = await self.noter(o, docs, rangeur, au_dehors)
+        self.refus += reste
+        return n1 + n2
+
+    def message(self, texte: str, faits: Sequence[CA.Grandeur]) -> str:
+        unites = ", ".join(CN.referentiel()["unites"])
+        return (f"SOCIÉTÉ : {self.raison}\n\n{texte}\n\n" + T.C_CARNET.replace("{max}", str(self.r["faits_par_lecture"])).replace("{unites}", unites).replace("{lignes}", self.noms)
+                + f"\n\nLE CALCUL AURA BESOIN, selon le chemin que les faits permettront, de :\n{CA.cases_a_remplir()}\nTraduisez ces besoins dans les termes "
+                  "du métier de cette société avant de chercher (un « client » peut être un patient, un abonné, un opérateur ; « combien de temps "
+                  f"il paie » : une durée de traitement, d'abonnement, d'usage).\n\nQUESTION\n{self.question.texte}"
+                + ("\n\nDÉJÀ AU CARNET (ne les relevez pas de nouveau ; cherchez ce qui manque)\n" + "\n".join(f"- {x.quoi[:170]}" for x in faits) if faits else ""))
+
+    # ── 1. le dossier
+    async def lire_le_dossier(self) -> C.Chemise | None:
+        """Une première lecture, puis une seconde pour ce qui a échappé ; ensuite le même dossier ne se relit plus."""
+        ch = await self.moyens.dossier()
+        if not ch.documents:
+            return None
+        signature = hashlib.sha256("|".join(sorted(x.empreinte for x in ch.documents)).encode()).hexdigest()[:12]
+        cherchait = f"dossier {signature} {self.ligne}"
+        faites = [n for n in await self.carnet.notes(self.emetteur) if n["genre"] == CN.RECHERCHE and n["contenu"]["cherchait"] == cherchait]
+        if len(faites) < 2:
+            neufs = await self.relever(self.message(ch.texte, await self.faits()), ch, G._rangeur_du_dossier())
+            await CN.noter_recherche(self.carnet, self.emetteur, mots=f"dossier {signature} {self.ligne[0]} {self.ligne[1]} lecture {'deux' if faites else 'un'}",
+                                     cherchait=cherchait, documents=len(ch.documents), faits=neufs, le=self.le)
+        return ch
+
+    # ── 2. la base
+    async def etablir_la_base(self, ch: C.Chemise | None) -> None:
+        """Le point de départ d'une ligne que les comptes ne publient pas, encadré par des ventes publiées ; une fois."""
+        if ch is None or not Q.sans_ventes_publiees(self.k, self.ligne) or await CN.base_de(self.carnet, self.emetteur, self.ligne) is not None:
+            return
+        lg = self.k.ligne(self.ligne)
+        await self.relever(self.message(ch.texte, ()) + "\n\nNE RELEVEZ QUE les ventes publiées du dernier TRIMESTRE complet (avec ses dates) qui "
+                           f"contiennent, composent ou bornent la ligne « {lg.nom} » : le segment, ses sous-catégories, et la ventilation des ventes de "
+                           "TOUTE la société par nature telle qu'au compte de résultat (produits, services), qui borne ce que la ligne n'est pas. Dix au plus.",
+                           ch, G._rangeur_du_dossier())
+        tout = await CN.lire(self.carnet, self.emetteur, le=self.le)
+
+        def jours(f: CN.Fait) -> int:
+            return (date.fromisoformat(f.fin) - date.fromisoformat(f.debut)).days + 1
+        ventes = [x.fait for x in tout.faits if x.fait.dimension == Q.FLUX and x.fait.statut == CN.REALISE and x.fait.debut and x.fait.fin and x.fait.portee == CN.SOCIETE]
+        siens = [f for f in ventes if self.ligne in f.lignes and jours(f) >= 80]      # un trimestre au moins : ni un lancement, ni un rachat
+        if not siens:
+            return
+        fin = max(f.fin for f in siens)
+        debut = max(f.debut for f in siens if f.fin == fin)
+        vus: dict[str, CN.Fait] = {}
+        for f in ventes:
+            if (f.debut, f.fin) == (debut, fin) and not any(abs(z.central - f.central) <= 1e-3 * f.central for z in vus.values()):
+                vus[f"V{len(vus) + 1}"] = f
+        msg = (f"LIGNE\n{lg.nom}\n\nAUTRES LIGNES DE LA SOCIÉTÉ\n{self.noms}\n\nVENTES PUBLIÉES DU {debut} AU {fin}\n"
+               + "\n".join(f"{i} = {f.publie} — {f.quoi} — {f.perimetre} — « {f.preuve.phrase[:160]} »" for i, f in vus.items()))
+        voix: dict[Any, list[CN.Base]] = {}
+        for o in await asyncio.gather(*(self.appel(T.C_BASE, msg, 0.3, 6000) for _ in range(5))):
+            try:
+                ote = [(vus[x["id"]].cle, bool(x.get("tout"))) for x in o.get("retranche") or ()]
+                b = CN.etablir_base(tout, ligne=self.ligne, contient=[vus[i].cle for i in o.get("contient") or ()], retranche=ote, motif=str(o.get("motif") or ""),
+                                    auteur="systeme", le=self.le)
+                voix.setdefault((frozenset(b.contient), frozenset(b.retranche)), []).append(b)
+            except (CN.FaitRefuse, AttributeError, KeyError, TypeError) as exc:
+                self.refus.append(f"base de la ligne : {exc}")
+        mieux = max(voix.values(), key=len, default=[])
+        if len(mieux) >= 3:
+            await CN.noter_base(self.carnet, mieux[0])
+        else:
+            self.refus.append("base de la ligne : aucune majorité, à trancher par vous")
+
+    # ── 3. l'estimation
+    async def estimer(self) -> CA.Estimation:
+        lu = await self.lu()
+
+        async def appel(consigne: str, message: str, temperature: float) -> Any:
+            return await self.appel(consigne, message, temperature)
+        return await CA.estimer(appel, self.question, await self.faits(), CN.referentiel()["unites"], bornes=Q.bornes(self.k, lu, self.ligne, self.colonne, self.fin))
+
+    # ── 4. ce qui manque
+    async def chercher(self, manques: Sequence[CA.Manque], faites: list[str], evitees: list[str]) -> int:
+        """Les manques traduits en mots du métier, cherchés au dehors, lus et notés. Rend le nombre de faits neufs."""
+        a_faire = []
+        for m in manques:
+            avant = await CN.deja_cherche(self.carnet, self.emetteur, le=self.le, besoin=m.besoin, ligne=self.ligne) if m.besoin else None
+            if avant:
+                evitees.append(f"{m.quoi[:120]} : déjà cherché le {avant['le']} « {avant['mots']} » ({avant['faits']} faits)")
+            else:
+                a_faire.append(m)
+        a_faire = a_faire[:int(self.r["manques_par_tour"])]
+        if not a_faire:
+            return 0
+        faits = await self.faits()
+        o = await self.appel(T.C_MOTS, f"QUESTION DU MODÈLE\n{self.question.texte}\n\nCE QU'ON SAIT\n{CA.texte(faits[:20])}\n\nMANQUES\n"
+                             + json.dumps([{"id": f"M{n}", "manque": m.quoi} for n, m in enumerate(a_faire, 1)], ensure_ascii=False))
+        rs = {x.get("id"): x for x in (o.get("recherches") or () if isinstance(o, Mapping) else ()) if isinstance(x, Mapping)}
+        demandes, quoi, notes = [], [], []
+        for n, m in enumerate(a_faire, 1):
+            x = rs.get(f"M{n}") or {}
+            mots = " ".join(str(x.get("mots") or "").split())
+            if DH.motif_sujet(mots, None):
+                self.refus.append(f"recherche écartée « {mots} » : {DH.motif_sujet(mots, None)}")
+                continue
+            avant = await CN.deja_cherche(self.carnet, self.emetteur, mots, le=self.le)
+            if avant:
+                evitees.append(f"{m.quoi[:120]} : mêmes mots déjà cherchés le {avant['le']}")
+                continue
+            demandes.append(C.DemandeAuDehors(genre="chiffres_de_marche", sujet=mots, depuis=DH.depuis(self.le, 18), hypotheses=(), origine="enquete"))
+            quoi.append(str(x.get("traduction") or m.quoi))
+            notes.append((m, mots))
+        if not demandes:
+            return 0
+        if self.modeles + self.web >= self.plafond:
+            raise PlafondAtteint
+        t = await self.moyens.au_dehors(demandes)
+        self.web += t.usd
+        faites += [mots for _, mots in notes]
+        neufs = 0
+        if t.chemise.documents:                # si le plafond coupe ici, la recherche n'est pas notée faite : ses documents n'ont pas été lus
+            neufs = await self.relever(self.message(t.chemise.texte, faits) + "\n\nNE RELEVEZ QUE les faits qui répondent à ceci, dix au plus : " + " ; ".join(quoi),
+                                       t.chemise, t.rangeur, au_dehors=True)
+        for m, mots in notes:
+            await CN.noter_recherche(self.carnet, self.emetteur, mots=mots, cherchait=m.quoi, documents=len(t.chemise.documents), faits=neufs, le=self.le,
+                                     besoin=m.besoin, ligne=self.ligne if m.besoin else None)
+        return neufs
+
+
+async def enqueter(k: m7.Classeur, *, emetteur: str, ligne: tuple[str, str], colonne: str, raison_sociale: str, moyens: Moyens, carnet: CN.Depot, le: str,
+                   plafond_usd: float | None = None, au_dehors: bool = True) -> Enquete:
+    r = referentiel()["enquete"]
+    p = _Passage(k, emetteur, ligne, colonne, raison_sociale, moyens, carnet, le, float(r["plafond_usd"]) if plafond_usd is None else plafond_usd)
+    e: CA.Estimation | None = None
+    faites: list[str] = []
+    evitees: list[str] = []
+    arret = "nombre de tours atteint"
+    try:
+        ch = await p.lire_le_dossier()
+        await p.etablir_la_base(ch)
+        e = await p.estimer()
+        for _ in range(int(r["tours_de_recherche"])):
+            if not au_dehors or not e.a_chercher:
+                arret = "rien à chercher" if au_dehors else "recherche au dehors coupée"
+                break
+            if not await p.chercher(e.a_chercher, faites, evitees):
+                arret = "rien de neuf"
+                break
+            e = await p.estimer()
+    except PlafondAtteint:
+        arret = f"plafond de {p.plafond:.2f} $ atteint"
+    lu = await p.lu()
+    signaux = list(e.signaux) if e else ["aucune estimation : arrêt avant le calcul"]
+    if e:
+        signaux += [f"« {c.nom} » s'appuie sur un fait contredit : {g.quoi[:160]}" for c in e.retenus for g in c.termes if "[CONTREDIT" in g.quoi]
+    return Enquete(emetteur=emetteur, ligne=p.ligne, colonne=colonne, question=p.question, estimation=e, signaux=tuple(signaux), faits_nouveaux=p.neufs,
+                   recherches=tuple(faites), evitees=tuple(evitees), refus=tuple(p.refus), contradictions=tuple(z.motif for z in lu.contradictions), arret=arret,
+                   modeles_usd=round(p.modeles, 6), web_usd=round(p.web, 6))
+
+
+class MoyensReels:
+    """Le modèle par M2, le dossier et les citations par M3, la collecte par M2, le rang des sources par M1. La connexion est celle de
+    l'appelant : c'est lui qui valide ou annule la transaction."""
+
+    def __init__(self, *, emetteur: str, connaissance: Any, recueil: Any, emetteurs: Any, modele: Any, outils: Any, evaluateur: Any, le: str) -> None:
+        self.emetteur, self.m3, self.m2, self.m1, self.modele, self.outils, self.evaluateur, self.le = (
+            emetteur, connaissance, recueil, emetteurs, modele, outils, evaluateur, le)
+        self._r = referentiel()
+
+    async def completer(self, *, consigne: str, message: str, temperature: float, max_jetons: int) -> tuple[Any, float]:
+        try:
+            o, d = await self.modele.completer(modele=self._r["enquete"]["modele"], consigne=consigne, message=message, temperature=temperature, max_jetons=max_jetons)
+        except Exception as exc:  # noqa: BLE001 — un appel en échec est payé et rend « rien » ; toute autre erreur remonte
+            if getattr(exc, "depense", None) is None:
+                raise
+            return None, exc.depense.total_usd
+        return o, d.total_usd
+
+    async def dossier(self) -> C.Chemise:
+        return await C.chemise(self.m3, emetteur=self.emetteur, fiche_emetteur=await E.lire_fiche(self.m1, self.emetteur))
+
+    async def au_dehors(self, demandes: Sequence[C.DemandeAuDehors]) -> Trouve:
+        usd = 0.0
+        for d in demandes:
+            rep = await m2.collecter(d.demande(self.emetteur), depot=self.m2, emetteurs_depot=self.m1, outils=self.outils, le=self.le)
+            usd += rep.depense.total_usd
+
+        async def evaluer(source: str, adresses: list[str]) -> Any:
+            nonlocal usd
+            avis, dep = await self.evaluateur(source, adresses)
+            usd += dep.total_usd
+            return avis, dep
+        await m2.evaluer_les_sources_rencontrees(depot=self.m2, emetteurs_depot=self.m1, evaluateur=evaluer, le=self.le, emetteur=self.emetteur)
+        fiche = await E.lire_fiche(self.m1, self.emetteur)
+        await M3.lire_documents(self.m3, recueil_depot=self.m2, emetteur=self.emetteur, le=self.le)
+        ch, _ = await DH.chemise(self.m3, demandes, await m2.lire_recueil(self.m2, self.emetteur), emetteur=self.emetteur, fiche_emetteur=fiche)
+        return Trouve(ch, DH.rangeur(fiche), usd)
+
+    async def citer(self, x: Mapping[str, Any], *, unite: str, docs: Mapping[str, C.DocumentMontre], rangeur: Rangeur, periode: str) -> Any:
+        return await D._citation(self.m3, x, unite=unite, docs=docs, r=self._r, emetteur=self.emetteur, auteur="enquete", le=self.le, periode=periode, rang="",
+                                 cabinet=str(x.get("cabinet") or ""), date_du_cabinet="", rangeur=rangeur)
+
+    async def lignes(self, doc: C.DocumentMontre) -> Sequence[str]:
+        return await M3.lire_lignes(self.m3, doc.empreinte, doc.lecteur)

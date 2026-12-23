@@ -236,7 +236,7 @@ async def _libre(appel: C.Appel, q: C.Question, faits: Sequence[C.Grandeur], uni
         if isinstance(objet, Mapping):
             for x in objet.get("a_chercher") or ():
                 if isinstance(x, Mapping) and x.get("quoi"):
-                    cherche.setdefault(_plat(x["quoi"]), (str(x["quoi"])[:200], str(x.get("unite") or "")))
+                    cherche.setdefault(_plat(x["quoi"]), C.Manque("", str(x["quoi"])[:200], str(x.get("unite") or "")))
         bons, refus = lire_proposition(objet, par, unites, q)
         avis = await asyncio.gather(*(evaluer(appel, q, c) for c in bons))
         acceptes = [c for c, a in zip(bons, avis) if a.accepte]
@@ -301,4 +301,6 @@ async def estimer(appel: C.Appel, q: C.Question, faits: Sequence[C.Grandeur], un
     e = max(c.central for c in xs) / min(c.central for c in xs)
     if e > float(r["ecart_a_trancher"]):
         signaux.append(f"les chemins s'écartent d'un facteur {e:.1f} : à trancher")
+    elif len(xs) > 1:                  # deux chemins concordent : on affine ceux-là, on ne paie pas pour en ouvrir un troisième
+        manques = [z for z in manques if z.besoin.partition(".")[0] in {c.nom for c in xs}]
     return C.Estimation(tuple(xs), K.concilier([(c.bas, c.central, c.haut) for c in xs]), tuple(signaux), tuple(motifs), tuple(manques), 1, str(r["version"]))

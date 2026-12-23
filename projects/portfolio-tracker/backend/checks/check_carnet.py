@@ -158,6 +158,17 @@ async def cherche():
 Q = asyncio.run(cherche())
 chk(lambda: Q[0]["documents"] == 3 and Q[1] is None and Q[2] is None, "[N5] la même recherche est reconnue, d'autres mots ou trop tard non")
 
+async def besoins():
+    d = C.DepotMemoire()
+    for b in ("clients.duree", "clients.prix"):       # les mêmes mots pour deux besoins : deux notes
+        await C.noter_recherche(d, E, mots="therapy duration cost", cherchait="x", documents=2, faits=1, le="2026-12-01", besoin=b, ligne=L1)
+    r = [await C.deja_cherche(d, E, le=j, besoin=b, ligne=li) is not None for b, li, j in (("clients.duree", L1, LE), ("clients.prix", L1, LE), ("clients.duree", L2, LE),
+                                                                                           ("clients.remise", L1, LE), ("clients.duree", L1, "2027-03-01"))]
+    return r, await C.deja_cherche(d, E, "duration therapy cost", le=LE) is not None, await C.deja_cherche(d, E, le=LE)
+BS = asyncio.run(besoins())
+chk(lambda: BS == ([True, True, False, False, False], True, None), "[N5] une question déjà posée se reconnaît à son besoin, pour sa ligne, pendant son délai")
+chk(lambda: leve(C.noter_recherche(D, E, mots="x", cherchait="x", documents=0, faits=0, le=LE, besoin="a"), "un besoin se dit"), "[N5] un besoin sans ligne est refusé")
+
 async def bases():
     d = C.DepotMemoire()
     fs = {}

@@ -20,7 +20,7 @@ from typing import Any, Mapping, Sequence
 from app.modules.classeur import contrat as m7
 from app.modules.recueil import contrat as m2
 
-VERSION_CONTRAT = "1.13.0"   # 1.13.0 (lot 4b-4 suite, Q11-Q14, 2026-12-23) : toute grandeur lue au dossier avant de partir au dehors, une chemise du dehors par décomposition, un organisme sur sa propre page répond de ses chiffres, mots de la durée donnés par la proposition ; 1.12.0 (lot 4b-4, 2026-12-23) : la recherche des grandeurs d'une décomposition gardée (courses au dehors, durée lue au dossier d'abord, sources combinées, colonnes non couvertes vides et nommées, contrôle des ordres de grandeur par le module `ordres`) ; 1.11.0 (2026-12-22) : plus de plafond de mots pour une recherche au web ouvert (contrat M2 1.3.0 : le plafond est propre au genre) — `mots_a_raccourcir` retiré ; 1.10.0 (lot 4b-3quater) : une phrase de recherche trop longue ne refuse plus, elle est à raccourcir (4b-4) ; 1.9.0 (lot 4b-3ter) : un seul compte (unités = clients), la durée ajoutée hors plafond ; 1.8.0 (lot 4b-3bis) : la durée complétée par le code (un flux × un prix par période), stabilité = gardée aux deux passages ; 1.7.0 (lot 4b-3) : étape 3 en champs fixes (périmètre, publieur et son genre), circularité et plafond d'ingrédients par le code, concordance de deux passages ; 1.6.0 (lot 4b-2) : étape 0, la suite d'un introuvable par la carte de publiabilité, rechange retirée de la proposition ; 1.2.0 : pente des coûts, calendrier propre, écart d'un chiffre seul ; 1.3.0 (lot 3) : le dehors ;
+VERSION_CONTRAT = "1.14.0"   # 1.14.0 (2026-12-23) : `enqueter`, l'enquête de bout en bout sur une ligne. 1.13.0 (lot 4b-4 suite, Q11-Q14, 2026-12-23) : toute grandeur lue au dossier avant de partir au dehors, une chemise du dehors par décomposition, un organisme sur sa propre page répond de ses chiffres, mots de la durée donnés par la proposition ; 1.12.0 (lot 4b-4, 2026-12-23) : la recherche des grandeurs d'une décomposition gardée (courses au dehors, durée lue au dossier d'abord, sources combinées, colonnes non couvertes vides et nommées, contrôle des ordres de grandeur par le module `ordres`) ; 1.11.0 (2026-12-22) : plus de plafond de mots pour une recherche au web ouvert (contrat M2 1.3.0 : le plafond est propre au genre) — `mots_a_raccourcir` retiré ; 1.10.0 (lot 4b-3quater) : une phrase de recherche trop longue ne refuse plus, elle est à raccourcir (4b-4) ; 1.9.0 (lot 4b-3ter) : un seul compte (unités = clients), la durée ajoutée hors plafond ; 1.8.0 (lot 4b-3bis) : la durée complétée par le code (un flux × un prix par période), stabilité = gardée aux deux passages ; 1.7.0 (lot 4b-3) : étape 3 en champs fixes (périmètre, publieur et son genre), circularité et plafond d'ingrédients par le code, concordance de deux passages ; 1.6.0 (lot 4b-2) : étape 0, la suite d'un introuvable par la carte de publiabilité, rechange retirée de la proposition ; 1.2.0 : pente des coûts, calendrier propre, écart d'un chiffre seul ; 1.3.0 (lot 3) : le dehors ;
 #                             1.4.0 (lot 4) : modélisation, classe de référence, clé de répartition, consensus reconstitué, rechange ;
 #                             1.5.0 (lot 4b-1) : la proposition par le modèle (méthode de rechange, ingrédients à chercher)
 NOM_DU_MODULE = "recherche"
@@ -749,3 +749,19 @@ async def lire_les_grandeurs(depot_connaissance: Any, classeur: m7.Classeur, app
     return await grandeurs.lire(depot_connaissance, classeur, approche_, recueil, courses, modele=modele, le=le,
                                 auteur=auteur, raison_sociale=raison_sociale, fiche_emetteur=fiche_emetteur,
                                 plafond_usd=plafond_usd, ref=referentiel_)
+
+
+# ── L'enquête sur une ligne (2026-12-23) ────────────────────────────────────────────────────────────
+def moyens_reels(**kw: Any) -> Any:
+    """Le modèle, les documents et la collecte réels (dépôts de M1, M2, M3 sur la connexion de l'appelant, qui valide ou annule)."""
+    from app.modules.recherche import releve
+    return releve.MoyensReels(**kw)
+
+
+async def enqueter(classeur: m7.Classeur, *, emetteur: str, ligne: tuple[str, str], colonne: str, raison_sociale: str, moyens: Any, carnet: Any, le: str,
+                   plafond_usd: float | None = None, au_dehors: bool = True) -> Any:
+    """Le chiffre d'affaires d'une ligne sur une année à venir : dossier, carnet, calcul, recherche de ce qui manque ; rend une
+    `Enquete` (estimation ou motifs, signaux, recherches faites et évitées, dépense). `au_dehors` faux : aucune recherche payée."""
+    from app.modules.recherche import releve
+    return await releve.enqueter(classeur, emetteur=emetteur, ligne=ligne, colonne=colonne, raison_sociale=raison_sociale, moyens=moyens, carnet=carnet,
+                                 le=le, plafond_usd=plafond_usd, au_dehors=au_dehors)

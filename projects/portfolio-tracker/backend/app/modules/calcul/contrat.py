@@ -20,7 +20,7 @@ from __future__ import annotations
 from dataclasses import dataclass, field
 from typing import Any, Awaitable, Callable, Mapping, Sequence
 
-VERSION_CONTRAT = "1.0.0"
+VERSION_CONTRAT = "1.1.0"   # 1.1.0 (2026-12-23) : un manque porte un besoin stable, trié par ce qu'il changerait
 NOM_DU_MODULE = "calcul"
 
 FAIT, PREVISION, JUGEMENT = "fait", "prevision", "jugement"
@@ -86,14 +86,24 @@ class Avis:
 
 
 @dataclass(frozen=True)
+class Manque:
+    """Ce qui manque au calcul. `besoin` : la case (« clients_prix_duree.duree »), stable d'un passage à l'autre, vide pour une
+    formule libre ; `poids` : ce que le savoir changerait au résultat."""
+    besoin: str
+    quoi: str
+    unite: str
+    poids: float = 0.0
+
+
+@dataclass(frozen=True)
 class Estimation:
-    """`retenus` vide : aucune formule acceptée, `motifs` dit pourquoi ; `trio` alors None. `a_chercher` : (besoin, unité)
-    des faits publiés qui changeraient le plus le résultat."""
+    """`retenus` vide : aucune formule acceptée, `motifs` dit pourquoi ; `trio` alors None. `a_chercher` : les faits
+    publiés qui changeraient le plus le résultat, du plus au moins lourd ; jamais les ventes de la ligne, que ses comptes disent."""
     retenus: tuple[Calcul, ...]
     trio: tuple[float, float, float] | None
     signaux: tuple[str, ...]
     motifs: tuple[str, ...]
-    a_chercher: tuple[tuple[str, str], ...]
+    a_chercher: tuple[Manque, ...]
     tours: int
     version_referentiel: str = ""
     version_contrat: str = VERSION_CONTRAT
@@ -102,6 +112,18 @@ class Estimation:
 def referentiel() -> dict[str, Any]:
     from . import coeur
     return coeur.referentiel()
+
+
+def cases_a_remplir() -> str:
+    """Ce dont les calculs types ont besoin, pour qui lit des documents."""
+    from . import gabarits
+    return "\n".join(f"- {n} ({v['quand']}) : " + " ; ".join(x[1] for x in v["cases"].values()) for n, v in gabarits.GAB.items())
+
+
+def texte(faits: Sequence[Grandeur]) -> str:
+    """Le carnet tel que le modèle le lit."""
+    from . import gabarits
+    return gabarits.carnet_texte({g.id: gabarits._vers(g) for g in faits})
 
 
 def calculer(nom: str, formule: str, grandeurs: Mapping[str, Grandeur], question: Question, *, raisonnement: str = "") -> Calcul:

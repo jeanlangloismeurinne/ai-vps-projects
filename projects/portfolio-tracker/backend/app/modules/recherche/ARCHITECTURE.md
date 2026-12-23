@@ -304,3 +304,14 @@ Contrôle : `checks/check_recherche.py` (hors ligne). Preuve qu'il rougit : `che
 `question`, `grandeurs`, `bornes` : les comptes du classeur, la base et le carnet mis en forme pour le module `calcul` (même contexte que le
 prototype réglé). Point de départ = dernier trimestre publié, à défaut la base, jamais pour une ligne qui vient de naître ; volume du marché,
 prévision de tiers et faits contredits marqués. Contrôle : `check_enquete.py` [Q1]-[Q3], `negatif_enquete.sh`.
+
+### L'enquête de bout en bout (`releve.py`, `consignes_enquete.py`, contrat 1.14.0 ; `enqueter`)
+
+Dossier (deux lectures au plus par version du dossier) → base de la ligne → calcul → ce qui manque, cherché au dehors (trois par tour, deux tours) →
+calcul. Consignes copiées du prototype réglé. Le dehors passe par `Moyens` (réel : `MoyensReels`, sur la connexion de l'appelant).
+- **Aucun besoin n'est payé deux fois** en 30 jours, même sous d'autres mots ; plafond par passage au référentiel.
+- **Un libellé du carnet recopié sur un autre chiffre est refusé** (constaté : 4 faits sur 9 au premier passage réel).
+- **Celui qui parle se cherche dans le passage**, pas dans la seule phrase : une transcription le nomme au-dessus.
+- Contrôle : `check_enquete.py` [Q4]. Outil : `tools/mesurer_enquete.sh TICKER "groupe|ligne" COLONNE [--conserver] [--sans-web]`.
+- **Limites** : un fait refusé pour sa forme est perdu jusqu'à la prochaine recherche de ce besoin ; un libellé faux mais original n'est pas vu.
+
