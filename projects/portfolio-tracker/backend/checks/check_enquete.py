@@ -221,6 +221,14 @@ TR = asyncio.run(C.trajectoire(KT, emetteur="X", ligne=L, colonnes=("2027", "202
 BT = [n["contenu"]["besoin"] for n in asyncio.run(DT.notes("X")) if n["contenu"].get("besoin")]
 chk(lambda: [e.colonne for e in TR.annees] == ["2027", "2028", "2029"] and len(BT) == len(set(BT)) and all(e.trio for e in TR.annees) and TR.signaux == ()
     and abs(TR.usd - sum(e.modeles_usd + e.web_usd for e in TR.annees)) < 1e-9, "[Q4] une trajectoire : chaque année, sans repayer un besoin")
+ET = C.depot_des_estimations()
+KE = biotech()
+KE.colonnes = [*KE.colonnes, N(id="2027", genre="projection", debut="", fin="2027-12-31")]
+TE = asyncio.run(C.trajectoire(KE, emetteur="X", ligne=L, colonnes=("2027",), plafond_usd=1.0, raison_sociale="X Inc.", moyens=Joues(), carnet=DT, le=LE))
+asyncio.run(C.ranger_estimation(ET, KE, TE, emetteur="X", ligne=L, le=LE))
+XE = asyncio.run(C.estimations(ET, DT, KE, "X"))[0]
+CLES = {n["cle"] for n in asyncio.run(DT.notes("X")) if n["genre"] == "fait"}
+chk(lambda: len(XE.contenu["faits"]) == 3 and set(XE.contenu["faits"]) <= CLES and XE.etat == "en_vigueur", "[Q4] l'estimation rangée nomme les faits du carnet qu'elle emploie")
 MR = Joues()
 asyncio.run(C.trajectoire(KT, emetteur="X", ligne=L, colonnes=("2027", "2028", "2029"), plafond_usd=1.0, raison_sociale="X Inc.", moyens=MR, carnet=DT, le=LE))
 chk(lambda: MR.appels.count("cases") == 1, "[Q4] le modèle de la ligne se monte une fois, puis se déroule d'année en année")

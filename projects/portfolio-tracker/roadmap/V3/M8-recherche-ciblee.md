@@ -1,6 +1,6 @@
 ---
 id: m8-recherche-ciblee
-status: SPEC VALIDÉE par l'utilisateur le 2026-12-23 (réécrite après la prise de recul) ; étapes 1 et 2a construites, le reste à construire
+status: SPEC VALIDÉE par l'utilisateur le 2026-12-23 (réécrite après la prise de recul) ; étapes 1, 2a et 2b construites, le reste à construire
 created: 2026-12-22
 updated: 2026-12-23
 project: portfolio-tracker
@@ -98,7 +98,7 @@ société ; vous corrigez un jugement, le code recalcule et montre l'aperçu. Un
 ## 7. Ce qui est rangé
 
 - **Le carnet** (`carnet_notes`) : faits, ratures, recherches payées, bases. Existe.
-- **Les estimations** (`enquete_estimations`, migration 078, **à montrer avant de l'appliquer**) : une ligne par trajectoire — société, ligne, classeur vu, modèle de la ligne, cinq années (trio, calculs,
+- **Les estimations** (`enquete_estimations`, migration 078, appliquée le 2026-12-23) : une ligne par trajectoire — société, ligne, classeur vu, modèle de la ligne, cinq années (trio, calculs,
   faits employés, jugements), signaux, dépense. Ajout seul ; une estimation dont un fait est rayé est périmée et le dit.
 - **Vos décisions** : les gestes du classeur (`chiffrage_gestes`), inchangés ; chaque saisie nomme l'estimation dont elle vient.
 
@@ -131,7 +131,8 @@ Aucun retrait avant que ce qui le remplace soit accepté ; `prototype_enquete` e
 ## 10. Ce qui reste à construire
 
 1. ~~L'enquête dans le module~~ — fait le 2026-12-23. 2a. ~~Le classeur commande un chiffre d'affaires, cinq ans~~ — fait le 2026-12-23.
-2. **2b — Ranger et porter au classeur** : table des estimations, geste « accepter », péremption.
+2. **2b — Ranger et porter au classeur** : CONSTRUIT le 2026-12-23 (`recherche/rangement.py`, contrat 1.15.0) ; **migration 078 APPLIQUÉE** ; estimations de NVDA
+   Hyperscale et RVMD PDAC 2ᵉ ligne rangées, en attente de votre accord. Péremption : fait rayé, ventes publiées nouvelles, ligne disparue. Votre accord joue un geste « saisir » de M7 par année ; un humain seul accepte.
 3. **Coûts, société, croissance de long terme.**
 4. **Lignes pas encore vendues** : un essai sur une molécule de RVMD, puis le module.
 5. **La page de synthèse** et vos gestes ; le pas de M8 dans le passage de fond.

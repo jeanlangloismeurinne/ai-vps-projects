@@ -37,11 +37,12 @@ class _T:
     fin: str
     comptes: bool
     base: bool
+    cles: tuple = ()
 
 
 def _vers(g):
     return _T(g.id, g.quoi, g.bas, g.central, g.haut, {k: v for k, v in g.dimension if k != "marche"}, g.origine, "contexte" if g.genre == C.PREVISION else "ingredient",
-              g.debut, g.fin, g.source in (C.COMPTES, C.BASE), g.source == C.BASE)
+              g.debut, g.fin, g.source in (C.COMPTES, C.BASE), g.source == C.BASE, g.cles)
 
 
 def nom(d): return K.nom_dim(dict(d))
@@ -369,7 +370,8 @@ async def par_calculs_types(appel, q, faits, choix=(), precedent=None):
             if c in J:
                 termes.append(C.Grandeur(c, quoi_juger(n, c, x)[1], b, v, h, (), unite=quoi_juger(n, c, x)[0], genre=C.JUGEMENT, origine=J[c][4][0] if J[c][4] else ""))
             else:
-                termes.append(C.Grandeur(c, " ; ".join(F[f].quoi for f in x[c][4]), b, v, h, tuple(sorted(x[c][3].items())), origine=", ".join(x[c][4])))
+                termes.append(C.Grandeur(c, " ; ".join(F[f].quoi for f in x[c][4]), b, v, h, tuple(sorted(x[c][3].items())), origine=", ".join(x[c][4]),
+                                          cles=tuple(dict.fromkeys(z for f in x[c][4] for z in F[f].cles))))
         calculs.append(C.Calcul(n, FORMULES[n], "calcul type", lo, m, hi, tuple(termes), tuple(w), tuple(z for _, z in implique(n, x, J, F)) + tuple(rp)))
         manques += [C.Manque(f"{n}.{c}", quoi_juger(n, c, x)[1], quoi_juger(n, c, x)[0], p * (hi / lo - 1)) for c, p in w
                     if c in J and c not in PAR_LES_COMPTES and (p >= 0.25 or c in GAB[n]["cases"])]   # une case qu'un fait publié remplirait se cherche, même légère

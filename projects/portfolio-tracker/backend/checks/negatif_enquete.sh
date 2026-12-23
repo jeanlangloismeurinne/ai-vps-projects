@@ -30,6 +30,7 @@ mutations=(
 "app/modules/recherche/enquete.py¦valeur=(b.valeur - deja[0]) / j)¦valeur=b.valeur)¦[Q5] les bornes"
 "app/modules/recherche/enquete.py¦    return (total, dernier) if dernier > debut else None¦    return (total, dernier)¦[Q5] une année à venir"
 "app/modules/recherche/releve.py¦            modele = modele or e.estimation.choix¦            modele = ()¦[Q4] le modèle de la ligne"
+"app/modules/recherche/enquete.py¦ cles=(f.cle,),¦¦[Q4] l'estimation rangée"
 )
 source "$(dirname "$0")/_negatif.sh"
 run_mutations

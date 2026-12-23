@@ -316,3 +316,11 @@ calcul. Consignes copiées du prototype réglé. Le dehors passe par `Moyens` (r
 - **Limites** : un fait refusé pour sa forme est perdu jusqu'à la prochaine recherche de ce besoin ; un libellé faux mais original n'est pas vu.
 - **`trajectoire`** : les années détaillées d'une ligne, même carnet, même modèle, plafond commun ; l'année entamée = le publié + le reste estimé ; une baisse ou plus d'un
   doublement d'une année sur l'autre se signale.
+
+### Ranger, périmer, accepter (`rangement.py`, contrat 1.15.0, migration 078)
+
+- **`ranger_estimation`** : la trajectoire d'une ligne avec ses calculs, ses jugements et la clé des faits du carnet employés ; la même deux fois : une ligne.
+- **`estimations`** : la dernière de chaque ligne ; `perimee`, calculé à la lecture : fait employé rayé, ventes publiées ou années du classeur changées, ligne disparue.
+- **`gestes_d_une_estimation`** (aperçu) et **`accepter_estimation`** (votre accord) : un geste « saisir » de M7 par année, dans la transaction de l'appelant ; auteur
+  humain exigé ; un refus de M7 annule tout. M8 n'écrit aucune table d'un autre module.
+- Contrôles : `check_estimations.py` [R1]-[R3], `check_estimations_persist.py` [P0]-[P3] ; négatifs du même nom.

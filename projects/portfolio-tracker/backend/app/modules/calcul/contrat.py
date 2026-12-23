@@ -20,7 +20,7 @@ from __future__ import annotations
 from dataclasses import dataclass, field
 from typing import Any, Awaitable, Callable, Mapping, Sequence
 
-VERSION_CONTRAT = "1.2.0"   # 1.2.0 (2026-12-23) : un seul modèle par ligne, déroulé d'année en année (`choix`, `precedent`) ; 1.1.0 (2026-12-23) : un manque porte un besoin stable, trié par ce qu'il changerait
+VERSION_CONTRAT = "1.3.0"   # 1.3.0 : un terme garde la clé des faits du carnet dont il vient (`cles`) ; 1.2.0 (2026-12-23) : un seul modèle par ligne, déroulé d'année en année (`choix`, `precedent`) ; 1.1.0 (2026-12-23) : un manque porte un besoin stable, trié par ce qu'il changerait
 NOM_DU_MODULE = "calcul"
 
 FAIT, PREVISION, JUGEMENT = "fait", "prevision", "jugement"
@@ -52,6 +52,7 @@ class Grandeur:
     genre: str = FAIT
     depart: bool = False
     source: str = ""
+    cles: tuple[str, ...] = ()
 
 
 @dataclass(frozen=True)

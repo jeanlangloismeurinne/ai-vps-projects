@@ -4,6 +4,7 @@
         [--conserver] [--sans-web] [--plafond=0.4]
 
 Tout se fait dans une transaction ANNULÉE. `--conserver` : les notes neuves du carnet (faits, recherches payées) sont rangées en base.
+`--ranger` : la trajectoire est rangée aux estimations (migration 078). Rien n'entre au classeur : c'est votre accord.
 """
 from __future__ import annotations
 
@@ -24,7 +25,7 @@ def md(x: float) -> str:
     return f"{x / 1e9:,.2f} Md" if abs(x) >= 1e9 else f"{x / 1e6:,.1f} M" if abs(x) >= 1e6 else f"{x:,.4g}"
 
 
-async def main(emetteur: str, ligne: tuple[str, str], col: str, conserver: bool, web: bool, plafond: float | None) -> None:
+async def main(emetteur: str, ligne: tuple[str, str], col: str, conserver: bool, web: bool, plafond: float | None, ranger: bool) -> None:
     import mesurer_recherche as T
     from app.db.database import close_pool, get_db_session, init_pool
     from app.modules.carnet import contrat as CN
@@ -70,6 +71,10 @@ async def main(emetteur: str, ligne: tuple[str, str], col: str, conserver: bool,
             async with get_db_session() as conn, conn.transaction():
                 for n in notes[avant:]:
                     await CN.depot_base(conn).ranger(n)
+        if ranger:
+            async with get_db_session() as conn, conn.transaction():
+                n = await M8.ranger_estimation(M8.depot_des_estimations(conn), k, tr, emetteur=emetteur, ligne=ligne, le=le)
+            print(f"estimation rangée : n° {n}" if n else "estimation déjà rangée à l'identique")
         for e in tr.annees:
             montrer(e, numeros)
         print(f"\n## {emetteur} {ligne} — classeur {rang}, carnet {avant} → {len(notes)} notes{' (rangées)' if conserver else ' (non rangées)'}")
@@ -99,4 +104,4 @@ if __name__ == "__main__":
     a = [x for x in sys.argv[1:] if not x.startswith("--")]
     o = dict(x[2:].partition("=")[::2] for x in sys.argv[1:] if x.startswith("--"))
     g, _, d = a[1].partition("|")
-    asyncio.run(main(a[0], (g, d), a[2], "conserver" in o, "sans-web" not in o, float(o["plafond"]) if "plafond" in o else None))
+    asyncio.run(main(a[0], (g, d), a[2], "conserver" in o, "sans-web" not in o, float(o["plafond"]) if "plafond" in o else None, "ranger" in o))

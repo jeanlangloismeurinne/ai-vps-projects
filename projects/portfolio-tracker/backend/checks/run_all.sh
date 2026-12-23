@@ -60,6 +60,7 @@ BASE="
   check_classeur_persist
   check_classeur_gestes_persist
   check_carnet_persist
+  check_estimations_persist
   check_residu_persist
 "
 est_base() { [[ "$BASE" == *$'\n'"  $1"$'\n'* ]]; }

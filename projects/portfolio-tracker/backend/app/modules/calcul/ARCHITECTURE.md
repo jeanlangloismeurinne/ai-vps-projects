@@ -1,4 +1,4 @@
-# Module « Calcul d'une estimation » (`calcul`, contrat 1.2.0, référentiel 1.0.0 ; 2026-12-23)
+# Module « Calcul d'une estimation » (`calcul`, contrat 1.3.0, référentiel 1.0.0 ; 2026-12-23)
 
 *Ce que ferait un vrai fonds* : l'analyste ne réinvente pas son tableur à chaque ligne. Il a quelques calculs éprouvés ; il
 choisit les faits qui les remplissent, juge ce que personne ne publie, et confronte deux chemins quand il le peut.

@@ -173,7 +173,8 @@ def grandeurs(k: m7.Classeur, carnet: CN.CarnetLu, base: CN.Base | None, ligne: 
     if depart is None and base is not None and not naissance:   # une ligne qui vient de naître n'a pas de rythme de départ
         v = base.central * _jours(base.debut, base.fin) / 365.25
         ajoute(f"BASE DE LA LIGNE, du {base.debut} au {base.fin} : ce que la ligne exacte a vendu — {_publie(v, base.debut, base.fin)}", base.bas, base.central,
-               base.haut, FLUX, debut=base.debut, fin=base.fin, origine=f"établie une fois au carnet : {base.motif}", depart=True, source=CA.BASE)
+               base.haut, FLUX, debut=base.debut, fin=base.fin, origine=f"établie une fois au carnet : {base.motif}", depart=True, source=CA.BASE,
+               cles=(*base.contient, *(c for c, _ in base.retranche)))
     for (c0, v0), (c1, v1) in zip(trimestres, trimestres[1:]):
         if 0 <= (date.fromisoformat(c1.debut) - date.fromisoformat(c0.fin)).days <= 7:
             g = _annuel(v1, c1.debut, c1.fin) / _annuel(v0, c0.debut, c0.fin) - 1
@@ -199,7 +200,7 @@ def grandeurs(k: m7.Classeur, carnet: CN.CarnetLu, base: CN.Base | None, ligne: 
                + f"{f.quoi} — {f.perimetre} — {f.periode or (f.debut + ' au ' + f.fin if f.fin else 'sans période')}{' (PRÉVU)' if f.statut == CN.PREVU else ''}"
                + _brut(f.publie, "$" in dim), f.bas, f.central, f.haut, sorted(dim.items()),
                unite=f.genre_d_unite if f.genre_d_unite in ("part", "croissance", "ratio") else "", debut=f.debut, fin=f.fin,
-               genre=CA.PREVISION if f.prevoit_ses_ventes else CA.FAIT,
+               genre=CA.PREVISION if f.prevoit_ses_ventes else CA.FAIT, cles=(f.cle,),
                origine=f"{p.rang}{' ' + p.publieur if p.publieur else ''} {p.publie_le} « {p.phrase[:240]} »"
                        + (f" ; confirmé par {len(y.confirmations)} autre(s) source(s)" if y.confirmations else ""))
     return tuple(out)
