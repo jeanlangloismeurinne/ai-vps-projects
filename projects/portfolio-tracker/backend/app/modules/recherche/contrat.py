@@ -759,9 +759,15 @@ def moyens_reels(**kw: Any) -> Any:
 
 
 async def enqueter(classeur: m7.Classeur, *, emetteur: str, ligne: tuple[str, str], colonne: str, raison_sociale: str, moyens: Any, carnet: Any, le: str,
-                   plafond_usd: float | None = None, au_dehors: bool = True) -> Any:
+                   plafond_usd: float | None = None, au_dehors: bool = True, choix: Sequence[Any] = (), precedent: Any = None) -> Any:
     """Le chiffre d'affaires d'une ligne sur une année à venir : dossier, carnet, calcul, recherche de ce qui manque ; rend une
     `Enquete` (estimation ou motifs, signaux, recherches faites et évitées, dépense). `au_dehors` faux : aucune recherche payée."""
     from app.modules.recherche import releve
     return await releve.enqueter(classeur, emetteur=emetteur, ligne=ligne, colonne=colonne, raison_sociale=raison_sociale, moyens=moyens, carnet=carnet,
-                                 le=le, plafond_usd=plafond_usd, au_dehors=au_dehors)
+                                 le=le, plafond_usd=plafond_usd, au_dehors=au_dehors, choix=choix, precedent=precedent)
+
+
+async def trajectoire(classeur: m7.Classeur, *, emetteur: str, ligne: tuple[str, str], colonnes: Sequence[str], plafond_usd: float, **kw: Any) -> Any:
+    """Le chiffre d'affaires d'une ligne pour chaque année détaillée du classeur (`enqueter`, année par année, même carnet, plafond commun)."""
+    from app.modules.recherche import releve
+    return await releve.trajectoire(classeur, emetteur=emetteur, ligne=ligne, colonnes=colonnes, plafond_usd=plafond_usd, **kw)

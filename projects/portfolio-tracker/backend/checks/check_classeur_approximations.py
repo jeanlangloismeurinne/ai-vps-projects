@@ -151,7 +151,12 @@ CARTE = m6.Carte(emetteur="FICTIVE-LOT5", elements=(), listes=(), refus=(), sign
 ROB, DRO = METIERS[0].cles_sous_marches()
 INS, CON = METIERS[0].cle(), METIERS[1].cle()
 
-k, ek = essai(K.etablir, CARTE, (), comptes())
+# L'approximation de départ est COUPÉE au référentiel depuis le 2026-12-23 (l'enquête établit la base d'une ligne non publiée) :
+# le mécanisme reste, éprouvé ici interrupteur allumé, avec la méthode générique d'alors.
+RA = copy.deepcopy(REF)
+RA["methode_de_depart"]["approximation_de_depart"] = "population_penetration_valeur"
+RA["methode_de_depart"]["generique"]["vendu"] = "marche_et_part"
+k, ek = essai(K.etablir, CARTE, (), comptes(), referentiel_=RA)
 if k is None:
     b.check(False, "[P2] fictif : le classeur s'établit", repr(ek))
     sys.exit(b.summary())
@@ -165,7 +170,7 @@ def case_de(cl, cle, var, col=""):
 
 # ── [P2] l'approximation de départ ─────────────────────────────────────────────────────────────────
 rob = k.ligne(ROB)
-check(rob is not None and rob.methode.id == REF["methode_de_depart"]["approximation_de_depart"] and rob.methode.motif,
+check(rob is not None and rob.methode.id == RA["methode_de_depart"]["approximation_de_depart"] and rob.methode.motif,
       "[P2] fictif : un sous-marché sans aucun chiffre publié reconstruit son marché (approximation de départ, motivée)",
       str(rob.methode if rob else None))
 check(k.ligne(CON).methode.id == "marche_et_part",
@@ -175,27 +180,33 @@ CARTE2 = m6.Carte(**{**CARTE.__dict__, "metiers": (
     m6.Metier(nom="Instruments", statut=m6.METIER_VENDU, origine=m6.DE_LA_SYNTHESE, decoupage=m6.EN_BLOC, piece=PIECE),
     m6.Metier(nom="Services", statut=m6.METIER_VENDU, origine=m6.DE_LA_SYNTHESE, decoupage=m6.PAR_SOUS_MARCHES,
               sous_marches=tuple(m6.SousMarche(nom=x, piece=PIECE) for x in ("field", "remote")), piece=PIECE))})
-k2, _ = essai(K.etablir, CARTE2, (), comptes())
+k2, _ = essai(K.etablir, CARTE2, (), comptes(), referentiel_=RA)
 sv = k2.ligne(CARTE2.metiers[1].cle()) if k2 else None
 fi = k2.ligne(CARTE2.metiers[1].cles_sous_marches()[0]) if k2 else None
 check(sv is not None and sv.methode.id == "somme_des_sous_lignes" and fi is not None
-      and fi.methode.id == REF["methode_de_depart"]["approximation_de_depart"],
+      and fi.methode.id == RA["methode_de_depart"]["approximation_de_depart"],
       "[P2] fictif : une ligne somme de ses sous-lignes n'est jamais approximée (ses sous-lignes le sont)",
       f"{sv.methode if sv else None} / {fi.methode if fi else None}")
 pop = [c for c in k.cases if c.ligne == ROB and c.variable == "population_observable"]
 check(len(pop) == REF["horizon"]["annees_detaillees"] and all(c.origine == K.VIDE for c in pop)
       and any(c.ligne == ROB and c.variable == "population_observable" for c in k.commande),
       "[P2] fictif : les feuilles de l'approximation sont des cases vides de la commande de M8", str(pop[:1]))
-rk = copy.deepcopy(REF)
+rk = copy.deepcopy(RA)
 rk["methode_de_depart"]["kits"]["robotique"] = {"vendu": "volumes_et_prix"}
 kk, _ = essai(K.etablir, CARTE, (), comptes(), specialite="robotique", referentiel_=rk)
 check(kk is not None and kk.ligne(ROB).methode.id == "volumes_et_prix" and kk.ligne(ROB).methode.origine == "kit:robotique",
       "[P2] fictif : le kit passe avant l'approximation de départ", str(kk.ligne(ROB).methode if kk else None))
-rd = copy.deepcopy(REF)
+rd = copy.deepcopy(RA)
 del rd["methode_de_depart"]["approximation_de_depart"]
 kd, _ = essai(K.etablir, CARTE, (), comptes(), referentiel_=rd)
 check(kd is not None and kd.ligne(ROB).methode.id == "marche_et_part",
       "[P2] fictif : sans approximation de départ au référentiel, la règle simple (débrayable)")
+
+k0, _ = essai(K.etablir, CARTE, (), comptes())
+check(k0 is not None and k0.ligne(ROB).methode.id == k0.ligne(CON).methode.id == "estimation_de_la_ligne"
+      and {c.variable for c in k0.commande if c.ligne == CON} >= {"chiffre_affaires_estime", "croissance_de_long_terme"},
+      "[P2] fictif : au référentiel en vigueur, une ligne vendue commande son chiffre d'affaires, publiée ou non",
+      str(k0.ligne(ROB).methode if k0 else None))
 
 # ── [P3] les lignes de la société ─────────────────────────────────────────────────────────────────
 imp = case_de(k, ("#couts", "impot"), "taux_d_impot", FY)
@@ -372,18 +383,23 @@ check(SER.depuis_dict(K.Classeur, SER.vers_dict(k)) == k, "[P9] fictif : le clas
 # ── Réel (fixtures copiées de la base) ─────────────────────────────────────────────────────────────
 
 
-def reel(t, comptes_=""):
+def reel(t, comptes_="", ref=None):
     cj = json.loads((FIXTURES / f"carte_{t}.json").read_text(encoding="utf-8"))
     kj = json.loads((FIXTURES / (comptes_ or f"comptes_{t}.json")).read_text(encoding="utf-8"))
-    return K.etablir(KS.depuis_dict(m6.Carte, cj["carte"], tolerant=True), (), CS.depuis_dict(kj["comptes"]))
+    return K.etablir(KS.depuis_dict(m6.Carte, cj["carte"], tolerant=True), (), CS.depuis_dict(kj["comptes"]),
+                     referentiel_=ref)
 
 
 n, en_ = essai(reel, "NVDA", "comptes_NVDA_refaits.json")
+na, _ = essai(reel, "NVDA", "comptes_NVDA_refaits.json", RA)
+check(na is not None and all(x.methode.id == "population_penetration_valeur" for x in na.lignes if x.parent == ("edge computing", ""))
+      and na.ligne(("data center", "hyperscale")).methode.id == "marche_et_part",
+      "[P2] NVDA réel, interrupteur allumé : les six sous-marchés d'Edge reconstruisent leur marché, Hyperscale (publié) non")
 if n is not None:
     edge = [x for x in n.lignes if x.parent == ("edge computing", "")]
-    check(len(edge) == 6 and all(x.methode.id == "population_penetration_valeur" for x in edge)
-          and n.ligne(("data center", "hyperscale")).methode.id == "marche_et_part",
-          "[P2] NVDA réel : les six sous-marchés d'Edge reconstruisent leur marché, Hyperscale (publié) non",
+    check(len(edge) == 6 and all(x.methode.id == "estimation_de_la_ligne" for x in edge)
+          and n.ligne(("data center", "hyperscale")).methode.id == "estimation_de_la_ligne",
+          "[P2] NVDA réel : Hyperscale et les six sous-marchés d'Edge commandent leur chiffre d'affaires",
           str([(x.nom, x.methode.id) for x in edge]))
     ti = n.case(("#couts", "impot"), "taux_d_impot", "FY2026-01-25")
     check(ti is not None and abs(ti.central - 21_383 / 141_450) < 1e-9, "[P3] NVDA réel : impôt 15,1 % du résultat avant impôt",

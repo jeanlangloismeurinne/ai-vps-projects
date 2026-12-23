@@ -290,7 +290,7 @@ check(not d6, "[H6] fictif : chaque case a son origine, trois valeurs ou aucune"
 
 # ── [H7] ───────────────────────────────────────────────────────────────────────────────────────────
 mid = {x.cle: x.methode.id for x in k.lignes}
-check(mid[HL] == "marche_et_part" and mid[CLE["alphamab|disease B"]] == "lancement_et_pic"
+check(mid[HL] == "estimation_de_la_ligne" and mid[CLE["alphamab|disease B"]] == "lancement_et_pic"
       and mid[OM] == "accord_a_conclure" and plat and mid[plat[0].cle] == "depense_de_plateforme",
       "[H7] fictif : méthode de départ par statut, lue au référentiel", str(mid))
 check(mid[I] == "somme_des_sous_lignes" and mid[T] == "somme_des_sous_lignes",
@@ -306,7 +306,7 @@ ref3 = copy.deepcopy(ref)
 ref3["methode_de_depart"]["generique"]["vendu"] = "methode_inconnue"
 _, e3 = essai(K.etablir, CARTE, (), comptes_fictifs(), referentiel_=ref3)
 check(isinstance(e3, K.ReferentielInvalide), "[H7] un référentiel incohérent est refusé (méthode inconnue)", repr(e3))
-moteurs_ex = {c.colonne for c in k.cases if c.ligne == HL and c.variable == "taille_du_marche"}
+moteurs_ex = {c.colonne for c in k.cases if c.ligne == HL and c.variable == "chiffre_affaires_estime"}
 check(moteurs_ex == {f"A{i}" for i in range(1, 6)}, "[H7] fictif : un moteur annuel a une case par année détaillée",
       str(moteurs_ex))
 cdv = k.ligne(("#couts", "cout_des_ventes"))

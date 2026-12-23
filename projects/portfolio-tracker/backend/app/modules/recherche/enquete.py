@@ -7,6 +7,7 @@ from __future__ import annotations
 
 import re
 import statistics
+from dataclasses import replace
 from datetime import date, timedelta
 from typing import Any
 
@@ -20,6 +21,47 @@ from .dossier import _nom
 
 VENTES = "chiffre_affaires_de_la_ligne"
 FLUX = (("$", 1), ("an", -1))
+
+
+def acquis(k: m7.Classeur, ligne: tuple[str, str], fin: str) -> tuple[float, str] | None:
+    """Ce que la ligne a DÉJÀ vendu dans les douze mois clos `fin`, et jusqu'à quand : les périodes publiées bout à bout depuis le
+    début de la fenêtre. None si rien n'y est publié."""
+    debut = (date.fromisoformat(fin) - timedelta(days=364)).isoformat()
+    pub = {c.id: c for c in k.colonnes_publiees() if c.debut and c.fin}
+    xs = [(pub[x.colonne], x.central) for x in k.cases if x.ligne == tuple(ligne) and x.variable == VENTES and x.colonne in pub and x.central is not None]
+    total, ou = 0.0, date.fromisoformat(debut)
+    while True:
+        suite = [(c, v) for c, v in xs if abs((date.fromisoformat(c.debut) - ou).days) <= 7 and c.fin < fin]
+        if not suite:
+            break
+        c, v = max(suite, key=lambda z: z[0].fin)
+        total, ou = total + v, date.fromisoformat(c.fin) + timedelta(days=1)
+    dernier = (ou - timedelta(days=1)).isoformat()
+    return (total, dernier) if dernier > debut else None
+
+
+def reste(q: CA.Question, deja: tuple[float, str]) -> CA.Question:
+    """La question d'une année entamée : seulement les jours qui restent, au rythme annuel."""
+    debut = (date.fromisoformat(deja[1]) + timedelta(days=1)).isoformat()
+    return CA.Question(f"{q.texte} ATTENTION : l'année est entamée. Les ventes du {q.debut} au {deja[1]} sont publiées ({_md(deja[0])} $) et déjà comptées. Estimez "
+                       f"SEULEMENT la période qui reste, du {debut} au {q.fin}, exprimée au rythme annuel ; cette période est désormais la fenêtre.", q.dimension, debut, q.fin)
+
+
+def total(trio: tuple[float, float, float], q: CA.Question, deja: tuple[float, str] | None) -> tuple[float, float, float]:
+    """L'année entière : ce qui est publié, plus le reste au rythme estimé."""
+    if deja is None:
+        return trio
+    j = _jours(q.debut, q.fin) / 365.25
+    b, c, h = (deja[0] + v * j for v in trio)
+    return b, c, h
+
+
+def bornes_du_reste(bs: tuple[O.Borne, ...], q: CA.Question, deja: tuple[float, str] | None) -> tuple[O.Borne, ...]:
+    """Les mêmes bornes, une fois ôté ce qui est publié, au rythme annuel du reste ; une borne déjà dépassée par le publié est périmée."""
+    if deja is None:
+        return bs
+    j = _jours(q.debut, q.fin) / 365.25
+    return tuple(replace(b, valeur=(b.valeur - deja[0]) / j) for b in bs if b.valeur > deja[0])
 
 
 def question(k: m7.Classeur, ligne: tuple[str, str], fin: str, *, raison_sociale: str, le: str) -> CA.Question:

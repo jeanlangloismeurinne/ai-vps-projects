@@ -280,9 +280,10 @@ async def _libre(appel: C.Appel, q: C.Question, faits: Sequence[C.Grandeur], uni
 
 
 async def estimer(appel: C.Appel, q: C.Question, faits: Sequence[C.Grandeur], unites: Mapping[str, Mapping[str, Any]],
-                  *, bornes: Sequence[O.Borne] = ()) -> C.Estimation:
+                  *, bornes: Sequence[O.Borne] = (), choix: Sequence[Mapping[str, Any]] = (),
+                  precedent: Mapping[str, tuple[float, float, float]] | None = None) -> C.Estimation:
     r = K.referentiel()
-    calculs, motifs, manques = await G.par_calculs_types(appel, q, faits)
+    calculs, motifs, manques, choix, juges = await G.par_calculs_types(appel, q, faits, choix, precedent)
     tenus, signaux = [], []
     for c in calculs:
         v = O.controler(c.nom, c.bas, c.central, c.haut, bornes)
@@ -303,4 +304,4 @@ async def estimer(appel: C.Appel, q: C.Question, faits: Sequence[C.Grandeur], un
         signaux.append(f"les chemins s'écartent d'un facteur {e:.1f} : à trancher")
     elif len(xs) > 1:                  # deux chemins concordent : on affine ceux-là, on ne paie pas pour en ouvrir un troisième
         manques = [z for z in manques if z.besoin.partition(".")[0] in {c.nom for c in xs}]
-    return C.Estimation(tuple(xs), K.concilier([(c.bas, c.central, c.haut) for c in xs]), tuple(signaux), tuple(motifs), tuple(manques), 1, str(r["version"]))
+    return C.Estimation(tuple(xs), K.concilier([(c.bas, c.central, c.haut) for c in xs]), tuple(signaux), tuple(motifs), tuple(manques), 1, str(r["version"]), choix=choix, juges=juges)

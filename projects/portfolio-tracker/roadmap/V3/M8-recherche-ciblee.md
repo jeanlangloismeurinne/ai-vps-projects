@@ -935,3 +935,18 @@ puis, après corrections, 1,25 / 2,05 / 2,85 Md$ (0,070 $). SpaceX non repassée
 - **La remise de RASONQUE** (20 à 30 % attendus par la direction, bas de fourchette au T3) est lue mais pas encore entrée au carnet : refusée faute de publieur nommé ;
   le jugement (20 %) la rejoint. Le message de refus dit maintenant qui nommer. La part servie (55 %) porte 85 % de l'incertitude.
 - Contradiction ouverte, sans effet sur le calcul : taux de réponse 30 % (n° 99) ou 31,6 % (n° 518, comité indépendant de la FDA).
+
+### (2a) Le classeur commande un chiffre d'affaires, le moteur le chiffre pour cinq ans — CONSTRUIT le 2026-12-23
+
+**Arbitrage de l'utilisateur** : le moteur chiffre un chiffre d'affaires futur, c'est ce dont le classeur a besoin ; un analyste ne remplit pas d'abord un marché puis une
+part. Écarté : ma proposition de passer les années 3 à 5 par marché × part, qui repartait des cases dessinées avant la prise de recul.
+- **Classeur** (référentiel 1.6.0) : méthode `estimation_de_la_ligne`, départ de toute ligne vendue ; elle commande `chiffre_affaires_estime` (A1 à A5) et la croissance
+  de long terme. Les autres méthodes restent au catalogue ; `approximation_de_depart` coupé (une ligne non publiée part de sa base).
+- **Année entamée** : le publié est compté, seuls les jours restants s'estiment (NVDA A1 : 219 Md$, 52 % du consensus, le poids actuel de la ligne).
+- **Années lointaines** : un rythme trimestriel ne se prolonge pas au-delà de 8 trimestres (constaté : NVDA 1 057 Md$ en A5) ; le budget d'une autre année demande son évolution.
+- **Un seul modèle par ligne**, monté sur la première année entière puis déroulé, chaque année partant des jugements de la précédente (constaté : RVMD changeait de
+  modèle chaque année, 2027 de 2,05 à 1,10 Md$).
+- **Passage réel** (centraux, A1 à A5 ; `mesures/2026-12-23-m8-trajectoires/`) : NVDA Hyperscale 219 / 355 / 474 / 521 / 466 Md$ (0,013 $) ; RVMD PDAC 2ᵉ ligne
+  0,71 / 2,00 / 2,00 / 2,00 / 2,00 Md$ (0,009 $).
+- **À regarder** : la baisse de NVDA en A5 (part jugée à 0,85 de l'actuelle : concurrence) ; le plat de RVMD (aucun fait sur l'évolution de sa part). Ce sont des jugements.
+**Reste de (2)** : ranger l'estimation (migration 078, à montrer avant de l'appliquer) et la porter au classeur ; un classeur neuf se rangera sous le référentiel 1.6.0.

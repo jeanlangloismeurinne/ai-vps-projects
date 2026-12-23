@@ -1,6 +1,7 @@
 """Mener l'enquête du module `recherche` sur une ligne, contre le réel.
 
-    bash tools/mesurer_enquete.sh RVMD "daraxonrasib|pdac 2l" A2 [--conserver] [--sans-web] [--plafond=0.4]
+    bash tools/mesurer_enquete.sh RVMD "daraxonrasib|pdac 2l" A2      une année ; A1,A2,A3,A4,A5 : la trajectoire
+        [--conserver] [--sans-web] [--plafond=0.4]
 
 Tout se fait dans une transaction ANNULÉE. `--conserver` : les notes neuves du carnet (faits, recherches payées) sont rangées en base.
 """
@@ -59,8 +60,8 @@ async def main(emetteur: str, ligne: tuple[str, str], col: str, conserver: bool,
                     m1 = E.depot_base(conn)
                     moyens = M8.moyens_reels(emetteur=emetteur, connaissance=M3.depot_base(conn), recueil=R.depot_base(conn), emetteurs=m1, outils=outils, evaluateur=evaluateur,
                                              modele=R.modele_reel(R.outils_reels(clef_moteur=""), clef_modele=os.environ["DEEPINFRA_API_KEY"]), le=le)
-                    e = await M8.enqueter(k, emetteur=emetteur, ligne=ligne, colonne=col, raison_sociale=(await E.lire_fiche(m1, emetteur)).raison_sociale,
-                                          moyens=moyens, carnet=memoire, le=le, plafond_usd=plafond, au_dehors=web)
+                    tr = await M8.trajectoire(k, emetteur=emetteur, ligne=ligne, colonnes=col.split(","), raison_sociale=(await E.lire_fiche(m1, emetteur)).raison_sociale,
+                                          moyens=moyens, carnet=memoire, le=le, plafond_usd=plafond or 0.4, au_dehors=web)
                     raise T._Annule
             except T._Annule:
                 pass
@@ -69,7 +70,18 @@ async def main(emetteur: str, ligne: tuple[str, str], col: str, conserver: bool,
             async with get_db_session() as conn, conn.transaction():
                 for n in notes[avant:]:
                     await CN.depot_base(conn).ranger(n)
-        print(f"## {emetteur} {ligne} {col} — classeur {rang}\n{e.question.texte}")
+        for e in tr.annees:
+            montrer(e, numeros)
+        print(f"\n## {emetteur} {ligne} — classeur {rang}, carnet {avant} → {len(notes)} notes{' (rangées)' if conserver else ' (non rangées)'}")
+        for e in tr.annees:
+            print(f"  {e.colonne:5} " + (" / ".join(md(v) for v in e.trio) if e.trio else "AUCUNE") + "   " + ", ".join(c.nom for c in e.estimation.retenus if e.estimation))
+        print("  signaux :", tr.signaux or "aucun", f"; dépense {tr.usd:.4f} $")
+    finally:
+        await close_pool()
+
+
+def montrer(e: Any, numeros: dict[int, str]) -> None:
+        print(f"## {e.emetteur} {e.ligne} {e.colonne}\n{e.question.texte}")
         x = e.estimation
         for c in x.retenus if x else ():
             print(f"  ▶ {c.nom} : {md(c.bas)} / {md(c.central)} / {md(c.haut)}   [{c.formule}]")
@@ -79,10 +91,8 @@ async def main(emetteur: str, ligne: tuple[str, str], col: str, conserver: bool,
                        ("à chercher", tuple(f"{z.besoin} : {z.quoi[:120]}" for z in x.a_chercher) if x else ())):
             for z in v:
                 print(f"  {nom} : " + re.sub(r"n° (\d+)", lambda m: f"n° {numeros.get(int(m[1]), 'neuf')}", z)[:300])
-        print("  ⇒ " + (" / ".join(md(v) for v in x.trio) if x and x.trio else "AUCUNE ESTIMATION") + f" ; arrêt : {e.arret} ; {e.faits_nouveaux} faits neufs ; modèle {e.modeles_usd:.4f} $, "
-              f"web et sources {e.web_usd:.4f} $ ; carnet {avant} → {len(notes)} notes{' (rangées)' if conserver else ' (non rangées)'}")
-    finally:
-        await close_pool()
+        print("  ⇒ " + (" / ".join(md(v) for v in e.trio) if e.trio else "AUCUNE ESTIMATION") + f" ; arrêt : {e.arret} ; {e.faits_nouveaux} faits neufs ; modèle {e.modeles_usd:.4f} $, "
+              f"web et sources {e.web_usd:.4f} $")
 
 
 if __name__ == "__main__":

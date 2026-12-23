@@ -47,7 +47,9 @@ async def main(emetteur: str, ligne: tuple[str, str], col: str, passages: int, r
     lu, base = await CN.lire(memoire, emetteur, le=le, ligne=ligne), await CN.base_de(memoire, emetteur, ligne)
     fin = next((c.fin for c in k.colonnes if c.id == col), None) or f"{int(col)}-12-31"
     q = Q.question(k, ligne, fin, raison_sociale=fiche.raison_sociale, le=le)
-    faits, bornes = Q.grandeurs(k, lu, base, ligne, le=le), Q.bornes(k, lu, ligne, col, fin)
+    deja = Q.acquis(k, ligne, fin)
+    q = Q.reste(q, deja) if deja else q
+    faits, bornes = Q.grandeurs(k, lu, base, ligne, le=le), Q.bornes_du_reste(Q.bornes(k, lu, ligne, col, fin), q, deja)
     unites = CN.referentiel()["unites"]
     print(f"{emetteur} {ligne} {col} — classeur {rang}, {len(notes)} notes, {len(faits)} faits, {len(lu.contradictions)} contradictions, base : {base is not None}\n{q}\nbornes : {bornes}")
     from app.modules.calcul import atelier as AT
@@ -76,7 +78,7 @@ async def main(emetteur: str, ligne: tuple[str, str], col: str, passages: int, r
                 print(f"      {100 * dict(c.poids)[g.id]:3.0f} % {AT._ligne(g)[:300]}")
             print("     ", " ; ".join(c.lectures))
         print("  signaux :", e.signaux or "aucun", "\n  à chercher :", e.a_chercher)
-        bilan.append(" / ".join(AT._md(v) for v in e.trio) if e.trio else "AUCUNE")
+        bilan.append(" / ".join(AT._md(v) for v in Q.total(e.trio, q, deja)) if e.trio else "AUCUNE")
         print("  ⇒", bilan[-1])
     print(f"\n## Bilan {emetteur} : " + " | ".join(bilan) + f" ; dépense {modele.total:.4f} $ en {modele.appels} appels, web 0 $")
 

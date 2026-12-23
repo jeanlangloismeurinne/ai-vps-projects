@@ -21,7 +21,7 @@ mutations=(
 # [P2] plus d'approximation de départ.
 "$C¦                and origines.get(x.cle) == {C.PART_A_ESTIMER}):¦                and False):¦[P2] fictif : un sous-marché sans aucun chiffre publié reconstruit son marché"
 # [P2] une seule colonne à estimer suffit (Hyperscale, publié aux trimestres, serait approximé).
-"$C¦                and origines.get(x.cle) == {C.PART_A_ESTIMER}):¦                and C.PART_A_ESTIMER in origines.get(x.cle, set())):¦[P2] NVDA réel : les six sous-marchés d'Edge reconstruisent leur marché, Hyperscale (publié) non"
+"$C¦                and origines.get(x.cle) == {C.PART_A_ESTIMER}):¦                and C.PART_A_ESTIMER in origines.get(x.cle, set())):¦[P2] NVDA réel, interrupteur allumé : les six sous-marchés d'Edge reconstruisent leur marché, Hyperscale (publié) non"
 # [P2] le kit ne passe plus avant.
 "$C¦        if (x.genre == C.REVENU and x.methode.origine == \"gabarit\" and x.methode.id != \"somme_des_sous_lignes\"¦        if (x.genre == C.REVENU and x.methode.id != \"somme_des_sous_lignes\"¦[P2] fictif : le kit passe avant l'approximation de départ"
 # [P2] une ligne somme de ses sous-lignes est approximée.
@@ -53,7 +53,7 @@ mutations=(
 # [P4] les repères à trianguler.
 "$C¦                              trianguler=p is not None and p >= seuil and cle != (\"#societe\", \"reperes\")))¦                              trianguler=p is not None and p >= seuil))¦[P4] fictif : prévision de la direction et consensus"
 # [P4] le consensus sur toutes les années.
-"$C¦              for c in proj[:int(ref[\"reperes\"][\"annees_du_consensus\"])]]¦              for c in proj]¦[P4] fictif : prévision de la direction et consensus"
+"$C¦proj[:int(ref[\"reperes\"][\"annees_du_consensus\"])], consensus, ref)¦proj, consensus, ref)¦[P4] fictif : prévision de la direction et consensus"
 # [P5] la triangulation ignore le seuil du référentiel.
 "$C¦                              trianguler=p is not None and p >= seuil and¦                              trianguler=p is not None and p >= 0.10 and¦[P5] fictif : le seuil de triangulation est lu au référentiel"
 # [P5] plus rien à trianguler.

@@ -41,6 +41,13 @@ mutations=(
 "app/modules/calcul/gabarits.py¦ and x.get(\"case\") not in PAR_LES_COMPTES¦¦[K5] on ne cherche ni"
 "app/modules/calcul/atelier.py¦    elif len(xs) > 1: ¦    elif False: ¦[K5] deux chemins qui concordent"
 "app/modules/calcul/gabarits.py¦ and (p >= 0.25 or c in GAB[n][\"cases\"])]¦ and p >= 0.25]¦[K5] clients × part servie"
+"app/modules/calcul/gabarits.py¦        if nq>loin:¦        if False:¦[K5] un rythme trimestriel"
+"app/modules/calcul/gabarits.py¦        if v is not None and v!=milieu.year:¦        if False:¦[K5] un budget d'une autre année"
+"app/modules/calcul/gabarits.py¦        if v is not None and v==r:¦        if False:¦[K5] deux budgets"
+"app/modules/calcul/gabarits.py¦        if not refus and not poses:¦        if False:¦[K5] aucun calcul proposé"
+"app/modules/calcul/coeur.py¦            if nq > float(referentiel()[\"trimestres_max_de_prolongation\"]):¦            if False:¦[K2] la formule libre non plus"
+"app/modules/calcul/gabarits.py¦    if choix:  ¦    if False:  ¦[K5] le modèle d'une ligne"
+"app/modules/calcul/gabarits.py¦    if precedent:¦    if False:¦[K5] le jugement de l'année d'avant"
 )
 source "$(dirname "$0")/_negatif.sh"
 run_mutations

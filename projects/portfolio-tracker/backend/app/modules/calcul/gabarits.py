@@ -159,9 +159,30 @@ def poser(g,F):
         f=F[out["ventes_recentes"][4][0]]; b=brut(f)
         if b and b[1]<80: raise Non(f"{n} : {b[1]:g} jours de ventes ne font pas une tendance")
     return n,out
+def _annee(F,ids):
+    """L'année d'un budget daté sur une année entière ; None s'il ne l'est pas."""
+    ps=[periode(F[f]) for f in ids]
+    if not ps or any(p is None or (p[1]-p[0]).days<300 for p in ps): return None
+    ans={(p[0]+(p[1]-p[0])/2).year for p in ps}
+    return ans.pop() if len(ans)==1 else None
+def a_la_fenetre(n,o,F,q):
+    """Ce qu'une année lointaine ou entamée interdit : un rythme trimestriel prolongé trop loin, un budget d'une autre année pris pour le sien."""
+    milieu=date.fromisoformat(q.debut)+(date.fromisoformat(q.fin)-date.fromisoformat(q.debut))/2
+    if n=="prolonger_les_ventes":
+        p=periode(F[o["ventes_recentes"][4][0]]); loin=float(K.referentiel()["trimestres_max_de_prolongation"])
+        nq=(milieu-(p[0]+(p[1]-p[0])/2)).days/91.3 if p else 0
+        if nq>loin: raise Non(f"{n} : {nq:.0f} trimestres séparent le dernier rythme de la fenêtre ; au-delà de {loin:g}, un rythme trimestriel ne se prolonge plus")
+        if nq<=0: raise Non(f"{n} : la fenêtre n'est pas postérieure au dernier rythme publié")
+    if n=="depense_des_clients":
+        v,r=(_annee(F,o[c][4]) for c in ("depense_visee","depense_recente"))
+        if v is not None and v==r: raise Non(f"{n} : les deux budgets sont ceux de la même année {v}")
+        if v is not None and v!=milieu.year:
+            x=o["depense_visee"]; o["_autre_annee"]=True
+            o["depense_visee"]=(*x[:5],{**x[5],"difference":f"ce budget est celui de {v} ; il faut celui de {milieu.year} : son évolution d'ici là, plafonnée par ce que ces clients peuvent payer"})
 def par_les_comptes(n,o,F,annee):
     """Le budget récent des clients est celui d'une année : les ventes en face aussi, calculées par le code sur les comptes."""
     if n!="depense_des_clients" or not all(F[f].comptes or F[f].debut for f in o["ventes_recentes"][4]): return
+    annee=_annee(F,o["depense_recente"][4]) or annee          # les ventes de l'année du budget, quelle que soit la fenêtre
     c=ventes_de_l_annee(F,annee)
     if c: o["ventes_recentes"]=(c[0],c[0],c[0],o["ventes_recentes"][3],c[1],{"ecart":"identique","difference":f"année {annee}, calculée sur les comptes"})
 def quoi_juger(n,x,o):
@@ -179,6 +200,7 @@ def a_juger(n,o):
     sans={"population"} if n=="clients_prix_duree" else set()
     if n=="depense_des_clients" and o["depense_visee"][5]["ecart"]==o["depense_recente"][5]["ecart"]: sans={"depense_visee","depense_recente"}
     if o.get("_cale"): return j
+    if o.get("_autre_annee"): j=j+["passage_depense_visee"]; sans=sans|{"depense_visee"}
     return j+[f"passage_{c}" for c,v in o.items() if c not in sans and not c.startswith("_") and c in GAB[n]["cases"] and v[5]["ecart"]!="identique"
               and c not in ("croissances_observees","clients_deja_servis")]
 def reperes(n,o,F,milieu):
@@ -226,8 +248,13 @@ def implique(n,o,J,F):
         an=o["population"][1]*pc*J["part_servie"][1]
         if b: s.append((an>=b[0],f"{an:,.0f} clients servis dans l'année, contre {b[0]:,.0f} déjà servis en {b[1]:g} jours"))
     return s
-async def juger(appel,question,n,o,F,milieu,N=5):
+async def juger(appel,question,n,o,F,milieu,N=5,precedent=None):
     noms=a_juger(n,o); rp=reperes(n,o,F,milieu)
+    if precedent:
+        for x in noms:
+            v=precedent.get(f"{n}.{x}")
+            if v and x!="croissance_par_trimestre":
+                rp.append(f"retenu pour l'année d'avant : {x} = {v[0]:.3g} / {v[1]:.3g} / {v[2]:.3g} ; dites ce qui change d'une année à l'autre, sinon gardez")
     def l(c,v): return f"- {c} : {md(v[0])} / {md(v[1])} / {md(v[2])} {nom(v[3])} — "+" ; ".join(F[f].quoi for f in v[4])+("" if v[5].get("ecart")=="identique" else f" [{v[5].get('ecart')} : {v[5].get('difference')}]")
     msg=(f"QUESTION\n{question}\n\nCALCUL ({n})\n"+"\n".join(l(c,v) for c,v in o.items() if not c.startswith("_"))+"\n\nREPÈRES CALCULÉS\n- "+"\n- ".join(rp)
          +"\n\nJUGEMENTS À DONNER\n"+"\n".join(f"- {x} ({quoi_juger(n,x,o)[0]}) : {quoi_juger(n,x,o)[1]}" for x in noms)
@@ -253,18 +280,47 @@ FORMULES = {"prolonger_les_ventes": "ventes récentes × (1 + croissance par tri
             "depense_des_clients": "budget des clients × (ventes récentes ÷ budget récent) × évolution de cette part"}
 
 
-async def par_calculs_types(appel, q, faits):
-    """Remplir les cases (deux renvois au plus), juger à la médiane, calculer. Rend (calculs, motifs, manques)."""
+def _marque(x): return f"{x.quoi} | {x.origine}"
+
+
+def _memoriser(o, F):
+    """Les cases remplies, chaque fait par ce qu'il dit : son numéro change quand le carnet s'enrichit."""
+    out = []
+    for g in (o.get("gabarits") or ()) if isinstance(o, dict) else ():
+        if isinstance(g, dict) and g.get("utilisable") is not False:
+            out.append({**g, "cases": {c: {**x, "faits": [_marque(F[f]) for f in x.get("faits") or () if f in F]} for c, x in (g.get("cases") or {}).items() if isinstance(x, dict)}})
+    return tuple(out)
+
+
+def _reprendre(choix, F):
+    ids = {_marque(x): i for i, x in F.items()}
+    return {"gabarits": [{**g, "cases": {c: {**x, "faits": [ids[m] for m in x["faits"] if m in ids]} for c, x in g["cases"].items()}} for g in choix]}
+
+
+async def par_calculs_types(appel, q, faits, choix=(), precedent=None):
+    """Remplir les cases (deux renvois au plus), juger à la médiane, calculer. Rend (calculs, motifs, manques, choix, jugements)."""
     r = K.referentiel()
     # L'année en cours est recalculée ici sur les comptes (`par_les_comptes`) : la montrer changerait le contexte réglé.
     F = {g.id: _vers(g) for g in faits if g.source != C.CALCULE}
-    milieu = date.fromisoformat(q.fin) - timedelta(days=183)
+    milieu = date.fromisoformat(q.debut) + (date.fromisoformat(q.fin) - date.fromisoformat(q.debut)) / 2
     gab = json.dumps({n: {"quand": v["quand"], "cases": {c: {"unite": x[0], "quoi": x[1], "obligatoire": x[2]} for c, x in v["cases"].items()}}
                       for n, v in GAB.items()}, ensure_ascii=False, indent=1)
     msg = f"QUESTION\n{q.texte}\n\nGABARITS\n{gab}\n\nCARNET\n{carnet_texte(F)}"
     motifs, manques, poses = [], [], {}
-    o = await appel(C_CASES, msg, 0.0)
-    for essai in range(3):
+    o = None
+    if choix:                              # le modèle de la ligne est monté : on le déroule ; un calcul que cette année interdit sort
+        o = _reprendre(choix, F)
+        for g in o["gabarits"]:
+            try:
+                n, x = poser(g, F)
+                a_la_fenetre(n, x, F, q)
+                poses[n] = x
+            except Non as exc:
+                motifs.append(f"modèle de la ligne : {exc}")
+    repris = bool(poses)
+    if not repris:
+        o = await appel(C_CASES, msg, 0.0)
+    for essai in range(0 if repris else 3):
         refus, poses, manques = [], {}, []
         for g in (o.get("gabarits") or ()) if isinstance(o, dict) else ():
             if not isinstance(g, dict):
@@ -276,9 +332,12 @@ async def par_calculs_types(appel, q, faits):
                 continue
             try:
                 n, x = poser(g, F)
+                a_la_fenetre(n, x, F, q)
                 poses[n] = x
             except Non as exc:
                 refus.append(str(exc))
+        if not refus and not poses:
+            refus = ["aucun gabarit retenu : au moins un doit servir, avec les faits les plus proches et leur écart de périmètre"]
         motifs += [f"essai {essai + 1}, code : {x}" for x in refus]
         if not refus or essai == 2:
             break
@@ -289,8 +348,8 @@ async def par_calculs_types(appel, q, faits):
         motifs.append(f"{ote} retiré : un parc de clients est publié, ses seules arrivées ne font pas le chiffre d'affaires")
     for n, x in poses.items():
         par_les_comptes(n, x, F, milieu.year - 1)
-    rendus = await asyncio.gather(*(juger(appel, q.texte, n, x, F, milieu, int(r["jugements"])) for n, x in poses.items()), return_exceptions=True)
-    calculs = []
+    rendus = await asyncio.gather(*(juger(appel, q.texte, n, x, F, milieu, int(r["jugements"]), precedent) for n, x in poses.items()), return_exceptions=True)
+    calculs, juges = [], {}
     for (n, x), rendu in zip(poses.items(), rendus):
         if isinstance(rendu, Non):
             motifs.append(str(rendu))
@@ -298,6 +357,7 @@ async def par_calculs_types(appel, q, faits):
         if isinstance(rendu, BaseException):
             raise rendu
         J, rp = rendu
+        juges |= {f"{n}.{c}": tuple(v[:3]) for c, v in J.items()}
         lo, m, hi, w, t = calculer(n, x, J)
         mauvais = [z for ok, z in implique(n, x, J, F) if not ok]
         if mauvais:
@@ -313,4 +373,4 @@ async def par_calculs_types(appel, q, faits):
         calculs.append(C.Calcul(n, FORMULES[n], "calcul type", lo, m, hi, tuple(termes), tuple(w), tuple(z for _, z in implique(n, x, J, F)) + tuple(rp)))
         manques += [C.Manque(f"{n}.{c}", quoi_juger(n, c, x)[1], quoi_juger(n, c, x)[0], p * (hi / lo - 1)) for c, p in w
                     if c in J and c not in PAR_LES_COMPTES and (p >= 0.25 or c in GAB[n]["cases"])]   # une case qu'un fait publié remplirait se cherche, même légère
-    return calculs, motifs, list({z.besoin: z for z in sorted(manques, key=lambda z: z.poids)}.values())[::-1]
+    return calculs, motifs, list({z.besoin: z for z in sorted(manques, key=lambda z: z.poids)}.values())[::-1], (tuple(choix) if repris else _memoriser(o, F)), juges

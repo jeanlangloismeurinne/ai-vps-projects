@@ -3,6 +3,8 @@
   "_role": "Le calcul d'une estimation (#96, arbitrage du 2026-12-23) : le modèle écrit la formule, le code tient les briques et les unités, un évaluateur cherche la faute de construction avec sa preuve.",
   "jours_min_d_un_rythme": 80,
   "_jours_min_d_un_rythme": "Un flux observé sur moins de jours est un lancement ou un incident : il n'est pas le rythme d'une année.",
+  "trimestres_max_de_prolongation": 8,
+  "_trimestres_max_de_prolongation": "Constaté le 2026-12-23 : +10 % par trimestre sur 15 trimestres menait NVDA Hyperscale à 1 057 Md$. Au-delà de deux ans, on compte des clients ou un budget.",
   "jours_d_ecart_de_periode": 45,
   "_jours_d_ecart_de_periode": "Deux périodes comparées (budget des clients, ventes de la ligne) se correspondent si leurs bornes s'écartent de moins (un exercice clos fin janvier vaut l'année civile).",
   "jours_par_trimestre": 91.3125,

@@ -314,4 +314,5 @@ calcul. Consignes copiées du prototype réglé. Le dehors passe par `Moyens` (r
 - **Celui qui parle se cherche dans le passage**, pas dans la seule phrase : une transcription le nomme au-dessus.
 - Contrôle : `check_enquete.py` [Q4]. Outil : `tools/mesurer_enquete.sh TICKER "groupe|ligne" COLONNE [--conserver] [--sans-web]`.
 - **Limites** : un fait refusé pour sa forme est perdu jusqu'à la prochaine recherche de ce besoin ; un libellé faux mais original n'est pas vu.
-
+- **`trajectoire`** : les années détaillées d'une ligne, même carnet, même modèle, plafond commun ; l'année entamée = le publié + le reste estimé ; une baisse ou plus d'un
+  doublement d'une année sur l'autre se signale.

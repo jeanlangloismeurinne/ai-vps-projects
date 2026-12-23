@@ -25,6 +25,11 @@ mutations=(
 "app/modules/recherche/releve.py¦                                     besoin=m.besoin, ligne=self.ligne if m.besoin else None)¦                                     )¦[Q4] aucun besoin"
 "app/modules/recherche/releve.py¦            if copie:¦            if False:¦[Q4] le libellé d'un fait"
 "app/modules/recherche/releve.py¦            if au_dehors and str(f.get(\"document\")) in docs:¦            if False:¦[Q4] celui qui parle"
+"app/modules/recherche/enquete.py¦        total, ou = total + v,¦        total, ou = total,¦[Q5] seuls les jours"
+"app/modules/recherche/enquete.py¦    b, c, h = (deja[0] + v * j for v in trio)¦    b, c, h = (v * j for v in trio)¦[Q5] l'année entière"
+"app/modules/recherche/enquete.py¦valeur=(b.valeur - deja[0]) / j)¦valeur=b.valeur)¦[Q5] les bornes"
+"app/modules/recherche/enquete.py¦    return (total, dernier) if dernier > debut else None¦    return (total, dernier)¦[Q5] une année à venir"
+"app/modules/recherche/releve.py¦            modele = modele or e.estimation.choix¦            modele = ()¦[Q4] le modèle de la ligne"
 )
 source "$(dirname "$0")/_negatif.sh"
 run_mutations

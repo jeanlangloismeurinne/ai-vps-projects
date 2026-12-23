@@ -20,7 +20,7 @@ from __future__ import annotations
 from dataclasses import dataclass, field
 from typing import Any, Awaitable, Callable, Mapping, Sequence
 
-VERSION_CONTRAT = "1.1.0"   # 1.1.0 (2026-12-23) : un manque porte un besoin stable, trié par ce qu'il changerait
+VERSION_CONTRAT = "1.2.0"   # 1.2.0 (2026-12-23) : un seul modèle par ligne, déroulé d'année en année (`choix`, `precedent`) ; 1.1.0 (2026-12-23) : un manque porte un besoin stable, trié par ce qu'il changerait
 NOM_DU_MODULE = "calcul"
 
 FAIT, PREVISION, JUGEMENT = "fait", "prevision", "jugement"
@@ -107,6 +107,8 @@ class Estimation:
     tours: int
     version_referentiel: str = ""
     version_contrat: str = VERSION_CONTRAT
+    choix: tuple[Mapping[str, Any], ...] = ()                          # quels faits remplissent quelles cases, repris pour une autre année
+    juges: Mapping[str, tuple[float, float, float]] = field(default_factory=dict)   # besoin → jugement retenu
 
 
 def referentiel() -> dict[str, Any]:
@@ -139,8 +141,10 @@ async def evaluer(appel: Appel, question: Question, calcul: Calcul) -> Avis:
 
 
 async def estimer(appel: Appel, question: Question, faits: Sequence[Grandeur], unites: Mapping[str, Mapping[str, Any]],
-                  *, bornes: Sequence[Any] = ()) -> Estimation:
+                  *, bornes: Sequence[Any] = (), choix: Sequence[Mapping[str, Any]] = (),
+                  precedent: Mapping[str, tuple[float, float, float]] | None = None) -> Estimation:
     """Les calculs types ; si aucun ne tient, la formule libre : écrire, vérifier par le code, évaluer, corriger ; puis juger à la médiane et poser contre les `bornes` (module
-    `ordres`). `unites` : celles du carnet (unité → dimension, facteur)."""
+    `ordres`). `choix` : le modèle de la ligne déjà monté pour une autre année, repris tel quel (les faits et leurs cases ne se
+    rediscutent pas chaque année) ; `precedent` : les jugements de l'année d'avant, montrés à ceux qui jugent. `unites` : celles du carnet (unité → dimension, facteur)."""
     from . import atelier
-    return await atelier.estimer(appel, question, faits, unites, bornes=bornes)
+    return await atelier.estimer(appel, question, faits, unites, bornes=bornes, choix=choix, precedent=precedent)

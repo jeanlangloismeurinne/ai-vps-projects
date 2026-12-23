@@ -106,6 +106,9 @@ def _valeur(formule: str, t: Mapping[str, C.Grandeur], val: Mapping[str, float],
             nq = distance(f, q)
             if nq <= 0:
                 raise C.FormuleRefusee(f"prolonger : « {f.id} » n'est pas antérieur à la fenêtre")
+            if nq > float(referentiel()["trimestres_max_de_prolongation"]):
+                raise C.FormuleRefusee(f"prolonger : {nq:.0f} trimestres séparent « {f.id} » de la fenêtre ; un rythme trimestriel ne se prolonge pas si loin : comptez des "
+                                       "clients ou un budget")
             if val[g.id] <= -1:
                 raise C.FormuleRefusee(f"prolonger : « {g.id} » fait tomber l'activité à zéro")
             lectures.append(f"{f.id} × (1 + {g.id}) ^ {nq:.1f} : la croissance PAR TRIMESTRE composée sur {nq:.1f} trimestres, du milieu de la période observée "

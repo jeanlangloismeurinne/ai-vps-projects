@@ -3,6 +3,7 @@
   [Q1] le point de départ : dernier trimestre publié ; à défaut la base ; aucune base pour une ligne qui vient de naître
   [Q2] ce que le modèle lit : le publié et ses jours, volume du marché distingué, prévision de tiers et contradiction marquées
   [Q4] l'enquête de bout en bout, jouée : dossier lu deux fois au plus, manque cherché une fois par besoin, faits vérifiés, plafond
+  [Q5] l'année entamée : le publié, plus le reste estimé
   [Q3] les bornes : consensus en plafond, consensus × poids de la ligne et médiane des tiers en repères
 """
 from __future__ import annotations
@@ -86,6 +87,16 @@ chk(lambda: [b.sens for b in Q.bornes(classeur([1e9] * 3, 700e9, 120e9), CR, L, 
 q = Q.question(classeur([1e9] * 3), L, "2028-01-25", raison_sociale="X", le=LE)
 chk(lambda: (q.debut, q.fin) == ("2027-01-26", "2028-01-25") and "3.5 trimestres" in q.texte, "[Q1] la question dit sa fenêtre et la distance à couvrir")
 
+# [Q5] L'année entamée : ce qui est publié ne s'estime pas.
+K5 = classeur([43.05e9, 48.7e9, 60.14e9], 420e9, 116e9)
+DJ = Q.acquis(K5, L, "2027-01-25")
+Q5 = Q.reste(Q.question(K5, L, "2027-01-25", raison_sociale="X", le=LE), DJ)
+T5 = Q.total((250e9, 272.7e9, 290e9), Q5, DJ)
+chk(lambda: abs(DJ[0] - 151.89e9) < 1e6 and DJ[1] == "2026-10-25" and (Q5.debut, Q5.fin) == ("2026-10-26", "2027-01-25"), "[Q5] seuls les jours qui restent s'estiment")
+chk(lambda: abs(T5[1] / 1e9 - (151.89 + 272.7 * 92 / 365.25)) < .01 and T5[0] < T5[1] < T5[2], "[Q5] l'année entière = le publié, plus le reste")
+chk(lambda: Q.acquis(K5, L, "2028-01-25") is None and Q.total((1, 2, 3), Q5, None) == (1, 2, 3), "[Q5] une année à venir n'a rien d'acquis")
+B5 = Q.bornes_du_reste(Q.bornes(K5, VIDE, L, "A2", "2027-01-25"), Q5, DJ)
+chk(lambda: abs(B5[0].valeur - (462e9 - 151.89e9) * 365.25 / 92) < 1e6, "[Q5] les bornes portent sur le reste, elles aussi")
 
 # [Q4] Une société jouée : une biotech dont le dossier donne population et prix ; la durée se cherche au dehors.
 from app.modules.recherche import contrat as C  # noqa: E402
@@ -205,4 +216,14 @@ r11 = mener(Joues(trouve=[REM]), (d11 := CN.DepotMemoire()))
 m12 = Joues(trouve=[{**REM, "publieur": "Jane Doe"}])
 chk(lambda: mener(m12, CN.DepotMemoire()) and any(n["contenu"].get("preuve", {}).get("phrase") == WEB[4] for n in asyncio.run(d11.notes("X"))) and any("Jane Doe" in x for x in m12.vus),
     "[Q4] celui qui parle est nommé au-dessus de sa phrase ; un nom absent du passage reste refusé")
+KT, MT, DT = biotech(), Joues(), CN.DepotMemoire()
+TR = asyncio.run(C.trajectoire(KT, emetteur="X", ligne=L, colonnes=("2027", "2028", "2029"), plafond_usd=1.0, raison_sociale="X Inc.", moyens=MT, carnet=DT, le=LE))
+BT = [n["contenu"]["besoin"] for n in asyncio.run(DT.notes("X")) if n["contenu"].get("besoin")]
+chk(lambda: [e.colonne for e in TR.annees] == ["2027", "2028", "2029"] and len(BT) == len(set(BT)) and all(e.trio for e in TR.annees) and TR.signaux == ()
+    and abs(TR.usd - sum(e.modeles_usd + e.web_usd for e in TR.annees)) < 1e-9, "[Q4] une trajectoire : chaque année, sans repayer un besoin")
+MR = Joues()
+asyncio.run(C.trajectoire(KT, emetteur="X", ligne=L, colonnes=("2027", "2028", "2029"), plafond_usd=1.0, raison_sociale="X Inc.", moyens=MR, carnet=DT, le=LE))
+chk(lambda: MR.appels.count("cases") == 1, "[Q4] le modèle de la ligne se monte une fois, puis se déroule d'année en année")
+TP = asyncio.run(C.trajectoire(KT, emetteur="X", ligne=L, colonnes=("2027", "2028"), plafond_usd=.004, raison_sociale="X Inc.", moyens=Joues(), carnet=CN.DepotMemoire(), le=LE))
+chk(lambda: any("2028" in x and "plafond" in x for x in TP.signaux), "[Q4] une année que le plafond empêche est nommée")
 sys.exit(B.summary())

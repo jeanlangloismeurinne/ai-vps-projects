@@ -65,6 +65,8 @@ class Enquete:
     colonne: str
     question: CA.Question
     estimation: CA.Estimation | None
+    trio: tuple[float, float, float] | None      # l'année entière : le publié (`deja`) plus le reste estimé
+    deja: tuple[float, str] | None
     signaux: tuple[str, ...]
     faits_nouveaux: int
     recherches: tuple[str, ...]
@@ -95,6 +97,9 @@ class _Passage:
         self.colonne, self.raison = colonne, raison_sociale
         self.fin = next((c.fin for c in k.colonnes if c.id == colonne), "") or f"{int(colonne)}-12-31"
         self.question = Q.question(k, self.ligne, self.fin, raison_sociale=raison_sociale, le=le)
+        self.deja = Q.acquis(k, self.ligne, self.fin)
+        if self.deja:
+            self.question = Q.reste(self.question, self.deja)
         self.r = referentiel()["enquete"]
         self.modeles = self.web = 0.0
         self.refus: list[str] = []
@@ -250,12 +255,13 @@ class _Passage:
             self.refus.append("base de la ligne : aucune majorité, à trancher par vous")
 
     # ── 3. l'estimation
-    async def estimer(self) -> CA.Estimation:
+    async def estimer(self, choix: Sequence[Mapping[str, Any]] = (), precedent: Mapping[str, Any] | None = None) -> CA.Estimation:
         lu = await self.lu()
 
         async def appel(consigne: str, message: str, temperature: float) -> Any:
             return await self.appel(consigne, message, temperature)
-        return await CA.estimer(appel, self.question, await self.faits(), CN.referentiel()["unites"], bornes=Q.bornes(self.k, lu, self.ligne, self.colonne, self.fin))
+        return await CA.estimer(appel, self.question, await self.faits(), CN.referentiel()["unites"], 
+                                 bornes=Q.bornes_du_reste(Q.bornes(self.k, lu, self.ligne, self.colonne, self.fin), self.question, self.deja), choix=choix, precedent=precedent)
 
     # ── 4. ce qui manque
     async def chercher(self, manques: Sequence[CA.Manque], faites: list[str], evitees: list[str]) -> int:
@@ -306,7 +312,7 @@ class _Passage:
 
 
 async def enqueter(k: m7.Classeur, *, emetteur: str, ligne: tuple[str, str], colonne: str, raison_sociale: str, moyens: Moyens, carnet: CN.Depot, le: str,
-                   plafond_usd: float | None = None, au_dehors: bool = True) -> Enquete:
+                   plafond_usd: float | None = None, au_dehors: bool = True, choix: Sequence[Mapping[str, Any]] = (), precedent: Mapping[str, Any] | None = None) -> Enquete:
     r = referentiel()["enquete"]
     p = _Passage(k, emetteur, ligne, colonne, raison_sociale, moyens, carnet, le, float(r["plafond_usd"]) if plafond_usd is None else plafond_usd)
     e: CA.Estimation | None = None
@@ -316,7 +322,7 @@ async def enqueter(k: m7.Classeur, *, emetteur: str, ligne: tuple[str, str], col
     try:
         ch = await p.lire_le_dossier()
         await p.etablir_la_base(ch)
-        e = await p.estimer()
+        e = await p.estimer(choix, precedent)
         for _ in range(int(r["tours_de_recherche"])):
             if not au_dehors or not e.a_chercher:
                 arret = "rien à chercher" if au_dehors else "recherche au dehors coupée"
@@ -324,16 +330,56 @@ async def enqueter(k: m7.Classeur, *, emetteur: str, ligne: tuple[str, str], col
             if not await p.chercher(e.a_chercher, faites, evitees):
                 arret = "rien de neuf"
                 break
-            e = await p.estimer()
+            e = await p.estimer(precedent=precedent)      # des faits neufs : les cases se remplissent de nouveau
     except PlafondAtteint:
         arret = f"plafond de {p.plafond:.2f} $ atteint"
     lu = await p.lu()
     signaux = list(e.signaux) if e else ["aucune estimation : arrêt avant le calcul"]
     if e:
         signaux += [f"« {c.nom} » s'appuie sur un fait contredit : {g.quoi[:160]}" for c in e.retenus for g in c.termes if "[CONTREDIT" in g.quoi]
-    return Enquete(emetteur=emetteur, ligne=p.ligne, colonne=colonne, question=p.question, estimation=e, signaux=tuple(signaux), faits_nouveaux=p.neufs,
+    return Enquete(emetteur=emetteur, ligne=p.ligne, colonne=colonne, question=p.question, estimation=e,
+                   trio=Q.total(e.trio, p.question, p.deja) if e and e.trio else None, deja=p.deja, signaux=tuple(signaux), faits_nouveaux=p.neufs,
                    recherches=tuple(faites), evitees=tuple(evitees), refus=tuple(p.refus), contradictions=tuple(z.motif for z in lu.contradictions), arret=arret,
                    modeles_usd=round(p.modeles, 6), web_usd=round(p.web, 6))
+
+
+@dataclass(frozen=True)
+class Trajectoire:
+    """Le chiffre d'affaires d'une ligne, année détaillée par année détaillée ; `signaux` : ce qui se lit d'une année sur l'autre."""
+    annees: tuple[Enquete, ...]
+    signaux: tuple[str, ...]
+
+    @property
+    def usd(self) -> float:
+        return round(sum(e.modeles_usd + e.web_usd for e in self.annees), 6)
+
+
+async def trajectoire(k: m7.Classeur, *, emetteur: str, ligne: tuple[str, str], colonnes: Sequence[str], plafond_usd: float, **kw: Any) -> Trajectoire:
+    """Chaque année par la même enquête, sur le même carnet : ce qu'une année a fait chercher sert aux suivantes. Le plafond est commun."""
+    par: dict[str, Enquete] = {}
+    # Le modèle de la ligne se monte sur la première année entière à venir ; les autres le déroulent, chacune depuis celle d'avant.
+    entamees = [c for c in colonnes if Q.acquis(k, tuple(ligne), next((x.fin for x in k.colonnes if x.id == c), "") or f"{int(c) if c.isdigit() else 1}-12-31")]
+    ordre = [c for c in colonnes if c not in entamees] + entamees
+    modele: Sequence[Mapping[str, Any]] = ()
+    avant: Mapping[str, Any] | None = None
+    for col in ordre:
+        reste = plafond_usd - sum(e.modeles_usd + e.web_usd for e in par.values())
+        if reste <= 0:
+            break
+        par[col] = e = await enqueter(k, emetteur=emetteur, ligne=ligne, colonne=col, plafond_usd=reste, choix=modele, precedent=None if col in entamees else avant, **kw)
+        if e.estimation is not None and e.estimation.juges:
+            modele = modele or e.estimation.choix
+            avant = {**(avant or {}), **e.estimation.juges}
+    annees = [par[c] for c in colonnes if c in par]
+    signaux = [f"{c} : non estimée, plafond de {plafond_usd:.2f} $ atteint" for c in colonnes if c not in par]
+    signaux += [f"{e.colonne} : aucune estimation" for e in annees if e.trio is None]
+    f = float(referentiel()["enquete"]["facteur_d_une_annee_a_l_autre"])
+    for a, b in zip(annees, annees[1:]):
+        if a.trio and b.trio:
+            x = b.trio[1] / a.trio[1]
+            if x < 1 or x > f:
+                signaux.append(f"{a.colonne} → {b.colonne} : {'baisse' if x < 1 else 'multiplié'} ({'×' if x >= 1 else ''}{x:.2f}) : à regarder")
+    return Trajectoire(tuple(annees), tuple(signaux))
 
 
 class MoyensReels:

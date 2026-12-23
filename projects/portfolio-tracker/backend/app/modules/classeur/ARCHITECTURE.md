@@ -163,3 +163,9 @@ qui ne vend pas encore (M8). Passage réel NVDA, RVMD et tri soldé : lot 4.
 `checks/negatif_classeur_gestes.sh` ; `checks/check_classeur_gestes_persist.py` (base, transaction annulée) et
 `checks/negatif_classeur_gestes_persist.sh` (mutations du dépôt ET de la migration 072). Affichage en texte, gratuit :
 `tools/montrer_classeur.py carte.json comptes.json`.
+
+## Une ligne vendue commande son chiffre d'affaires (référentiel 1.6.0, 2026-12-23)
+
+Arbitrage de l'utilisateur : méthode de départ `estimation_de_la_ligne` (moteur `chiffre_affaires_estime`, une case par année détaillée, puis la croissance de long terme),
+remplie par l'enquête de M8 (`recherche.trajectoire`). `marche_et_part` et les approximations restent au catalogue, par le geste « changer de méthode » ;
+`approximation_de_depart` est coupé. Contrôles : `check_classeur.py` [H7], `check_classeur_approximations.py` [P2].

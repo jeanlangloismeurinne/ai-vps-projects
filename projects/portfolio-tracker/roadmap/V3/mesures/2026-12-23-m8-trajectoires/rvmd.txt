@@ -1,0 +1,87 @@
+## RVMD ('daraxonrasib', 'pdac 2l') A1
+Chiffre d'affaires de Revolution Medicines, Inc. sur la ligne « daraxonrasib × PDAC · 2L+ » (dans RAS(ON) Inhibitors), pour les douze mois clos le 2026-12-31, en $ par an. Nous sommes le 2026-12-23. La fenêtre va du 2026-01-01 au 2026-12-31 ; son milieu est le 2026-07-01. L'année civile 2026 convient pour cette fenêtre, l'année civile 2025 pour « l'année en cours ». Son milieu est à -6 mois d'aujourd'hui. ATTENTION : l'année est entamée. Les ventes du 2026-01-01 au 2026-09-30 sont publiées (197.56 M $) et déjà comptées. Estimez SEULEMENT la période qui reste, du 2026-10-01 au 2026-12-31, exprimée au rythme annuel ; cette période est désormais la fenêtre.
+  ▶ clients_prix_duree : 1.25 Md / 2.05 Md / 2.85 Md   [clients possibles × part concernée × part servie × durée × prix net]
+       85 % part_servie = 0.35 / 0.55 / 0.75 — part des clients concernés que la société servira pendant la fenêtre — Le lancement a déjà servi >5 000 patients uniques en ~5 semaines (F22), soit ~50 000/an en rythme, contre ~18 900 patients 2L/an (repère population×part_concernee). Le pool 2L est largement pénétré ; 
+       15 % remise = 0.1 / 0.2 / 0.35 — remise entre prix affiché et encaissé — WAC 39 800 $/30 j (F39) ; les ventes nettes T3 (197,6 M$ pour ~5 semaines, F21) impliquent un net par patient bien inférieur au WAC annualisé (~477,6 k$), cohérent avec remises/rebates et mix de durée
+        0 % population = 4.1e+04 / 4.1e+04 / 4.1e+04 — Nouveaux patients PDAC métastatique par an aux États-Unis — États-Unis, PDAC métastatique (de novo ou récurren — F9
+        0 % part_concernee = 0.46 / 0.46 / 0.46 — Taux de réception d'un traitement de 2e ligne — États-Unis, patients PDAC métastatique, base non dite — réel,  — F10
+        0 % prix = 4.776e+05 / 4.776e+05 / 4.776e+05 — Prix de gros acquisition (WAC) de RASONQUE — RASONQUE, 30 jours d'approvisionnement à la dose quotidienne reco — F38, F39
+        0 % duree = 0.5167 / 0.5167 / 0.5167 — Durée médiane de traitement par RASONQUE — RASolute 302, patients PDAC métastatique traités par RASONQUE 300 m — F50
+  évitée : part des clients concernés que la société servira pendant la fenêtre : déjà cherché le 2026-12-23 « daraxonrasib RMC-6236 pancreatic ductal adenocarcinoma second-line market share penetration forecast 2027 » (9 faits)
+  évitée : remise entre prix affiché et encaissé : déjà cherché le 2026-12-23 « daraxonrasib net price gross-to-net discount WAC pancreatic cancer payer rebate » (2 faits)
+  contradiction : la même grandeur sur la même période a deux valeurs : 0.3 part (n° 99) et 0.316 part (n° 518)
+  à chercher : clients_prix_duree.part_servie : part des clients concernés que la société servira pendant la fenêtre
+  à chercher : clients_prix_duree.remise : remise entre prix affiché et encaissé
+  ⇒ 511.2 M / 713.3 M / 916.3 M ; arrêt : rien de neuf ; 0 faits neufs ; modèle 0.0005 $, web et sources 0.0000 $
+## RVMD ('daraxonrasib', 'pdac 2l') A2
+Chiffre d'affaires de Revolution Medicines, Inc. sur la ligne « daraxonrasib × PDAC · 2L+ » (dans RAS(ON) Inhibitors), pour les douze mois clos le 2027-12-31, en $ par an. Nous sommes le 2026-12-23. La fenêtre va du 2027-01-01 au 2027-12-31 ; son milieu est le 2027-07-01. L'année civile 2027 convient pour cette fenêtre, l'année civile 2026 pour « l'année en cours ». Son milieu est à 6 mois d'aujourd'hui.
+  ▶ clients_prix_duree : 1.23 Md / 2.00 Md / 2.81 Md   [clients possibles × part concernée × part servie × durée × prix net]
+       85 % part_servie = 0.35 / 0.55 / 0.75 — part des clients concernés que la société servira pendant la fenêtre — Population concernée = 41 000 × 0,46 ≈ 18 860 patients/an en 2L. RASONQUE n'est approuvé qu'en 2L+ PDAC (ligne daraxonrasib × PDAC · 2L+), donc la part servie dépend de la pénétration en 2L. Repères :
+       15 % remise = 0.1 / 0.22 / 0.35 — remise entre prix affiché et encaissé — Le prix WAC de 477,6 k$/an-patient (F38/F39) est le prix affiché avant remises. Les remises typiques en oncologie aux États-Unis (rebates PBM, 340B, Medicaid, co-pay) vont de ~10% à ~40%, avec un cent
+        0 % population = 4.1e+04 / 4.1e+04 / 4.1e+04 — Nouveaux patients PDAC métastatique par an aux États-Unis — États-Unis, PDAC métastatique (de novo ou récurren — F9
+        0 % part_concernee = 0.46 / 0.46 / 0.46 — Taux de réception d'un traitement de 2e ligne — États-Unis, patients PDAC métastatique, base non dite — réel,  — F10
+        0 % prix = 4.776e+05 / 4.776e+05 / 4.776e+05 — Prix de gros acquisition (WAC) de RASONQUE — RASONQUE, 30 jours d'approvisionnement à la dose quotidienne reco — F38, F39
+        0 % duree = 0.5167 / 0.5167 / 0.5167 — Durée médiane de traitement par RASONQUE — RASolute 302, patients PDAC métastatique traités par RASONQUE 300 m — F50
+  évitée : part des clients concernés que la société servira pendant la fenêtre : déjà cherché le 2026-12-23 « daraxonrasib RMC-6236 pancreatic ductal adenocarcinoma second-line market share penetration forecast 2027 » (9 faits)
+  évitée : budget des clients (patients/payeurs) pour la ligne daraxonrasib × PDAC 2L+ sur 2027 : déjà cherché le 2026-12-23 « metastatic pancreatic ductal adenocarcinoma second-line treatment cost per patient United States 2027 spending » (9 faits)
+  évitée : nombre de clients/patients actifs payants sur la ligne daraxonrasib × PDAC 2L+ (le modèle n'est pas un abonnement ; F22  : déjà cherché le 2026-12-23 « daraxonrasib RMC-6236 pancreatic cancer patients on treatment active patients 2027 » (9 faits)
+  évitée : remise entre prix affiché et encaissé : déjà cherché le 2026-12-23 « daraxonrasib net price gross-to-net discount WAC pancreatic cancer payer rebate » (2 faits)
+  contradiction : la même grandeur sur la même période a deux valeurs : 0.3 part (n° 99) et 0.316 part (n° 518)
+  à chercher : clients_prix_duree.part_servie : part des clients concernés que la société servira pendant la fenêtre
+  à chercher : depense_des_clients.depense_visee : budget des clients (patients/payeurs) pour la ligne daraxonrasib × PDAC 2L+ sur 2027
+  à chercher : abonnes_prix.base_de_clients : nombre de clients/patients actifs payants sur la ligne daraxonrasib × PDAC 2L+ (le modèle n'est pas un abonnement ; F22 
+  à chercher : clients_prix_duree.remise : remise entre prix affiché et encaissé
+  ⇒ 1.23 Md / 2.00 Md / 2.81 Md ; arrêt : rien de neuf ; 0 faits neufs ; modèle 0.0009 $, web et sources 0.0000 $
+## RVMD ('daraxonrasib', 'pdac 2l') A3
+Chiffre d'affaires de Revolution Medicines, Inc. sur la ligne « daraxonrasib × PDAC · 2L+ » (dans RAS(ON) Inhibitors), pour les douze mois clos le 2028-12-31, en $ par an. Nous sommes le 2026-12-23. La fenêtre va du 2028-01-02 au 2028-12-31 ; son milieu est le 2028-07-01. L'année civile 2028 convient pour cette fenêtre, l'année civile 2027 pour « l'année en cours ». Son milieu est à 18 mois d'aujourd'hui.
+  ▶ clients_prix_duree : 1.23 Md / 2.00 Md / 2.81 Md   [clients possibles × part concernée × part servie × durée × prix net]
+       85 % part_servie = 0.35 / 0.55 / 0.75 — part des clients concernés que la société servira pendant la fenêtre — Repère de l'année d'avant conservé : rien dans le carnet n'indique un changement de dynamique de pénétration entre 2027 et 2028 (accès déjà >90% des vies couvertes PDAC, F15/F34 ; population 2L ~18,9k
+       15 % remise = 0.1 / 0.22 / 0.35 — remise entre prix affiché et encaissé — Repère de l'année d'avant conservé : aucune donnée nouvelle sur les remises/rebates 2028 ; le WAC de 477,6k$/an (F38/F39) est un prix affiché avant remises, et l'accès via exceptions médicales (F15) n
+        0 % population = 4.1e+04 / 4.1e+04 / 4.1e+04 — Nouveaux patients PDAC métastatique par an aux États-Unis — États-Unis, PDAC métastatique (de novo ou récurren — F9
+        0 % part_concernee = 0.46 / 0.46 / 0.46 — Taux de réception d'un traitement de 2e ligne — États-Unis, patients PDAC métastatique, base non dite — réel,  — F10
+        0 % prix = 4.776e+05 / 4.776e+05 / 4.776e+05 — Prix de gros acquisition (WAC) de RASONQUE — RASONQUE, 30 jours d'approvisionnement à la dose quotidienne reco — F38, F39
+        0 % duree = 0.5167 / 0.5167 / 0.5167 — Durée médiane de traitement par RASONQUE — RASolute 302, patients PDAC métastatique traités par RASONQUE 300 m — F50
+  évitée : part des clients concernés que la société servira pendant la fenêtre : déjà cherché le 2026-12-23 « daraxonrasib RMC-6236 pancreatic ductal adenocarcinoma second-line market share penetration forecast 2027 » (9 faits)
+  évitée : remise entre prix affiché et encaissé : déjà cherché le 2026-12-23 « daraxonrasib net price gross-to-net discount WAC pancreatic cancer payer rebate » (2 faits)
+  contradiction : la même grandeur sur la même période a deux valeurs : 0.3 part (n° 99) et 0.316 part (n° 518)
+  à chercher : clients_prix_duree.part_servie : part des clients concernés que la société servira pendant la fenêtre
+  à chercher : clients_prix_duree.remise : remise entre prix affiché et encaissé
+  ⇒ 1.23 Md / 2.00 Md / 2.81 Md ; arrêt : rien de neuf ; 0 faits neufs ; modèle 0.0017 $, web et sources 0.0000 $
+## RVMD ('daraxonrasib', 'pdac 2l') A4
+Chiffre d'affaires de Revolution Medicines, Inc. sur la ligne « daraxonrasib × PDAC · 2L+ » (dans RAS(ON) Inhibitors), pour les douze mois clos le 2029-12-31, en $ par an. Nous sommes le 2026-12-23. La fenêtre va du 2029-01-01 au 2029-12-31 ; son milieu est le 2029-07-01. L'année civile 2029 convient pour cette fenêtre, l'année civile 2028 pour « l'année en cours ». Son milieu est à 30 mois d'aujourd'hui.
+  ▶ clients_prix_duree : 1.23 Md / 2.00 Md / 2.81 Md   [clients possibles × part concernée × part servie × durée × prix net]
+       85 % part_servie = 0.35 / 0.55 / 0.75 — part des clients concernés que la société servira pendant la fenêtre — Repère conservé de l'année d'avant (0.35/0.55/0.75) ; aucun fait ne justifie de le changer : la population 2L (41k × 46% ≈ 18.9k) et la durée (0.52 an) sont stables, et le lancement 2026 montre déjà >
+       15 % remise = 0.1 / 0.22 / 0.35 — remise entre prix affiché et encaissé — Repère conservé (0.1/0.22/0.35) ; le WAC de 477,6k$/an est le prix affiché avant remises, et aucun fait du carnet (remboursement >90% des vies couvertes, accès fonctionnel) ne suggère un changement st
+        0 % population = 4.1e+04 / 4.1e+04 / 4.1e+04 — Nouveaux patients PDAC métastatique par an aux États-Unis — États-Unis, PDAC métastatique (de novo ou récurren — F9
+        0 % part_concernee = 0.46 / 0.46 / 0.46 — Taux de réception d'un traitement de 2e ligne — États-Unis, patients PDAC métastatique, base non dite — réel,  — F10
+        0 % prix = 4.776e+05 / 4.776e+05 / 4.776e+05 — Prix de gros acquisition (WAC) de RASONQUE — RASONQUE, 30 jours d'approvisionnement à la dose quotidienne reco — F38, F39
+        0 % duree = 0.5167 / 0.5167 / 0.5167 — Durée médiane de traitement par RASONQUE — RASolute 302, patients PDAC métastatique traités par RASONQUE 300 m — F50
+  évitée : part des clients concernés que la société servira pendant la fenêtre : déjà cherché le 2026-12-23 « daraxonrasib RMC-6236 pancreatic ductal adenocarcinoma second-line market share penetration forecast 2027 » (9 faits)
+  évitée : remise entre prix affiché et encaissé : déjà cherché le 2026-12-23 « daraxonrasib net price gross-to-net discount WAC pancreatic cancer payer rebate » (2 faits)
+  contradiction : la même grandeur sur la même période a deux valeurs : 0.3 part (n° 99) et 0.316 part (n° 518)
+  à chercher : clients_prix_duree.part_servie : part des clients concernés que la société servira pendant la fenêtre
+  à chercher : clients_prix_duree.remise : remise entre prix affiché et encaissé
+  ⇒ 1.23 Md / 2.00 Md / 2.81 Md ; arrêt : rien de neuf ; 0 faits neufs ; modèle 0.0033 $, web et sources 0.0000 $
+## RVMD ('daraxonrasib', 'pdac 2l') A5
+Chiffre d'affaires de Revolution Medicines, Inc. sur la ligne « daraxonrasib × PDAC · 2L+ » (dans RAS(ON) Inhibitors), pour les douze mois clos le 2030-12-31, en $ par an. Nous sommes le 2026-12-23. La fenêtre va du 2030-01-01 au 2030-12-31 ; son milieu est le 2030-07-01. L'année civile 2030 convient pour cette fenêtre, l'année civile 2029 pour « l'année en cours ». Son milieu est à 42 mois d'aujourd'hui.
+  ▶ clients_prix_duree : 1.23 Md / 2.00 Md / 2.81 Md   [clients possibles × part concernée × part servie × durée × prix net]
+       85 % part_servie = 0.35 / 0.55 / 0.75 — part des clients concernés que la société servira pendant la fenêtre — Aucun fait nouveau ne justifie de s'écarter du repère de l'année d'avant : RASONQUE est déjà remboursé auprès de >90% des vies couvertes PDAC (F15/F34) et >5 000 patients uniques traités en ~5 semaine
+       15 % remise = 0.1 / 0.22 / 0.35 — remise entre prix affiché et encaissé — Pas d'élément nouveau sur les remises ; le WAC de 477 600 $/an (F38/F39) est le prix affiché avant remises, et les remboursements passent par des exceptions médicales (F15) sans indication de rabais a
+        0 % population = 4.1e+04 / 4.1e+04 / 4.1e+04 — Nouveaux patients PDAC métastatique par an aux États-Unis — États-Unis, PDAC métastatique (de novo ou récurren — F9
+        0 % part_concernee = 0.46 / 0.46 / 0.46 — Taux de réception d'un traitement de 2e ligne — États-Unis, patients PDAC métastatique, base non dite — réel,  — F10
+        0 % prix = 4.776e+05 / 4.776e+05 / 4.776e+05 — Prix de gros acquisition (WAC) de RASONQUE — RASONQUE, 30 jours d'approvisionnement à la dose quotidienne reco — F38, F39
+        0 % duree = 0.5167 / 0.5167 / 0.5167 — Durée médiane de traitement par RASONQUE — RASolute 302, patients PDAC métastatique traités par RASONQUE 300 m — F50
+  évitée : part des clients concernés que la société servira pendant la fenêtre : déjà cherché le 2026-12-23 « daraxonrasib RMC-6236 pancreatic ductal adenocarcinoma second-line market share penetration forecast 2027 » (9 faits)
+  évitée : remise entre prix affiché et encaissé : déjà cherché le 2026-12-23 « daraxonrasib net price gross-to-net discount WAC pancreatic cancer payer rebate » (2 faits)
+  contradiction : la même grandeur sur la même période a deux valeurs : 0.3 part (n° 99) et 0.316 part (n° 518)
+  à chercher : clients_prix_duree.part_servie : part des clients concernés que la société servira pendant la fenêtre
+  à chercher : clients_prix_duree.remise : remise entre prix affiché et encaissé
+  ⇒ 1.23 Md / 2.00 Md / 2.81 Md ; arrêt : rien de neuf ; 0 faits neufs ; modèle 0.0022 $, web et sources 0.0000 $
+
+## RVMD ('daraxonrasib', 'pdac 2l') — classeur 2595, carnet 129 → 129 notes (rangées)
+  A1    511.2 M / 713.3 M / 916.3 M   clients_prix_duree
+  A2    1.23 Md / 2.00 Md / 2.81 Md   clients_prix_duree
+  A3    1.23 Md / 2.00 Md / 2.81 Md   clients_prix_duree
+  A4    1.23 Md / 2.00 Md / 2.81 Md   clients_prix_duree
+  A5    1.23 Md / 2.00 Md / 2.81 Md   clients_prix_duree
+  signaux : ('A1 → A2 : multiplié (×2.80) : à regarder',) ; dépense 0.0086 $

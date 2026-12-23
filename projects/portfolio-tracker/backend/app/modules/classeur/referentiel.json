@@ -1,5 +1,5 @@
 {
-  "version": "1.5.0",
+  "version": "1.6.0",
   "_role": "Référentiel du classeur (M7) : ce que le fonds décide, jamais écrit dans le code. Dossier : roadmap/V3/M7-modele-entreprise.md (arbitrages du 2026-12-19).",
   "horizon": {
     "_role": "Dix ans en deux étages : détaillé ligne par ligne, puis convergence vers un état normatif ; au-delà, la valeur terminale (M10).",
@@ -20,6 +20,16 @@
       "unite": "$",
       "periode": "exercice",
       "definition": "Ce que la ligne vend sur la période : publié quand la société le publie à cette maille, sinon part à estimer sous le total publié qui la contient.",
+      "dimension": {
+        "$": 1,
+        "an": -1
+      }
+    },
+    "chiffre_affaires_estime": {
+      "libelle": "chiffre d'affaires estimé",
+      "unite": "$",
+      "periode": "exercice",
+      "definition": "Ce que la ligne vendra sur l'exercice : estimé par l'enquête de M8 avec le calcul que les faits permettent (ventes prolongées, clients et prix, budget des clients) ; l'exercice entamé compte ce qui est déjà publié.",
       "dimension": {
         "$": 1,
         "an": -1
@@ -311,6 +321,19 @@
     }
   },
   "methodes": {
+    "estimation_de_la_ligne": {
+      "libelle": "estimation directe du chiffre d'affaires",
+      "moteurs": [
+        "chiffre_affaires_estime"
+      ],
+      "formule": "chiffre d'affaires = l'estimation de l'enquête pour l'exercice, avec son calcul et ses faits",
+      "convergence": [
+        "croissance_de_long_terme"
+      ],
+      "produit": [
+        "chiffre_affaires_estime"
+      ]
+    },
     "_role": "Une méthode = ses moteurs (variables à remplir) et la formule qui les combine. `produit` : les moteurs dont le produit donne le chiffre d'affaires de la ligne — leurs dimensions se composent jusqu'à celle du chiffre d'affaires, vérifié à la lecture du référentiel. `approximation` : le marché est reconstruit depuis des grandeurs observables (arbitrage du 2026-12-21 : méthode de départ quand la grandeur visée est réputée introuvable). M8 en propose une autre pour une ligne quand une donnée reste introuvable (arbitrage du 2026-12-19).",
     "marche_et_part": {
       "libelle": "marché × part prise",
@@ -471,7 +494,7 @@
   "methode_de_depart": {
     "_role": "La méthode de départ d'une ligne : le kit de sa spécialité s'il en prévoit une pour son statut ; sinon, une ligne qui vend sans chiffre publié à sa maille dans AUCUNE colonne (son marché est réputé introuvable) prend `approximation_de_depart` ; sinon le gabarit générique par statut.",
     "generique": {
-      "vendu": "marche_et_part",
+      "vendu": "estimation_de_la_ligne",
       "en_construction": "accord_a_conclure",
       "candidat": "marche_et_part",
       "en_developpement": "lancement_et_pic",
@@ -479,7 +502,8 @@
       "plateforme": "depense_de_plateforme"
     },
     "kits": {},
-    "approximation_de_depart": "population_penetration_valeur"
+    "_vendu": "Arbitrage de l'utilisateur du 2026-12-23 : un analyste estime le chiffre d'affaires de la ligne avec le calcul que ses faits permettent ; il ne remplit pas d'abord un marché puis une part. Les autres méthodes restent au catalogue (geste « changer de méthode »). `approximation_de_depart` coupé : une ligne sans chiffre publié part de sa base, que l'enquête établit.",
+    "approximation_de_depart": null
   },
   "statuts_qui_vendent": [
     "vendu"

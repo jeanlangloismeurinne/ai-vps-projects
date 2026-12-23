@@ -97,7 +97,10 @@ def fixture(t: str):
 
 cjN, comptesN, EN = fixture("NVDA")
 carteN = KS.depuis_dict(m6.Carte, cjN["carte"], tolerant=True)
-kN = K.etablir(carteN, (), comptesN)
+# Les gestes s'éprouvent sur une méthode à plusieurs moteurs (marché × part), qui n'est plus celle de départ depuis le 2026-12-23.
+RM = copy.deepcopy(K.referentiel())
+RM["methode_de_depart"]["generique"]["vendu"] = "marche_et_part"
+kN = K.etablir(carteN, (), comptesN, referentiel_=RM)
 kN_copie = copy.deepcopy(kN)
 cjR, comptesR, ER = fixture("RVMD")
 kR = K.etablir(KS.depuis_dict(m6.Carte, cjR["carte"], tolerant=True), (), comptesR)
@@ -325,7 +328,7 @@ for m in cj2["metiers"]:
     if m["nom"] == "Data Center":
         m["sous_marches"] = [x for x in m["sous_marches"] if x["nom"] != "ACIE"]
 carte_sans_acie = KS.depuis_dict(m6.Carte, cj2, tolerant=True)
-k2 = K.etablir(carte_sans_acie, (), comptesN)
+k2 = K.etablir(carte_sans_acie, (), comptesN, referentiel_=RM)
 gestes6 = [G(genre=K.SAISIR, ligne=ACIE, variable="part_de_marche", colonne=PROJ[0], bas=0.1, central=0.2, haut=0.3),
            g_part]
 ck(kN.ligne(ACIE) is not None and k2.ligne(ACIE) is None, "[J6] le classeur refait n'a plus la ligne ACIE")

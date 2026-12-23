@@ -245,6 +245,39 @@ BUD = [g("M1", 8e11, FLUX, "budget 2026", debut="2026-01-01", fin="2026-12-31"),
 t8, _ = types([PROL, DEP, ABO], JD, [N1, N0, F["F3"], *BUD])
 t9, _ = types([PROL, ABO], JD, [N1, N0, F["F3"]])
 chk(lambda: len(t8.retenus) == 2 and t8.a_chercher == () and [z.besoin for z in t9.a_chercher] == ["abonnes_prix.base_de_clients"], "[K5] deux chemins qui concordent suffisent : on n'en cherche pas un troisième")
+def loin(fin, cas_, jug, faits):
+    q = C.Question("ligne", FLUX, f"{fin - 1}-01-26", f"{fin}-01-25")
+    m = Joue([], [], [], {"gabarits": cas_}, {"jugements": jug})
+    return asyncio.run(C.estimer(m, q, faits, UNITES))
+BUDS = [N1, N0, F["F3"], *BUD]
+l1 = loin(2031, [PROL], JD, BUDS)
+chk(lambda: l1.trio is None and any("ne se prolonge plus" in x for x in l1.motifs) and loin(2028, [PROL], JD, BUDS).trio is not None, "[K5] un rythme trimestriel ne se prolonge pas au-delà de deux ans")
+chk(lambda: any("aucun gabarit retenu" in x for x in loin(2028, [], JD, BUDS).motifs), "[K5] aucun calcul proposé : renvoyé, au moins un doit servir")
+QL = C.Question("ligne", FLUX, "2030-01-26", "2031-01-25")
+def trop_loin():
+    try:
+        C.calculer("x", "prolonger(F1, J1)", {**F, **J}, QL)
+    except C.FormuleRefusee as exc:
+        return "si loin" in str(exc)
+chk(trop_loin, "[K2] la formule libre non plus ne prolonge pas au-delà de deux ans")
+l2 = loin(2031, [DEP], {**JD, "passage_depense_visee": tr(1.2, 1.5, 1.8)}, BUDS)
+l3 = loin(2028, [DEP], JD, BUDS)
+chk(lambda: abs(l2.trio[1] / l3.trio[1] - 1.5) < 1e-6 and any("celui de 2030" in x.quoi for x in l2.a_chercher), "[K5] un budget d'une autre année demande son évolution, et se cherche")
+l4 = loin(2028, [{**DEP, "cases": cas(depense_visee=["M1"], depense_recente=["M1"])}], JD, BUDS)
+chk(lambda: any("même année" in x for x in l4.motifs), "[K5] deux budgets de la même année ne disent aucune évolution")
+def suite(prec=None, choix=None, faits=(N0, F["F3"], N1)):
+    m = Joue([], [], [], None, {"jugements": {"croissance_par_trimestre": tr(.08, .13, .2), "evolution_de_la_part": tr(.8, .9, 1.1)}})
+    m.recus = []
+    vrai = m.__call__
+    async def ap(c, msg, t):
+        m.recus.append(msg)
+        return await vrai(c, msg, t)
+    return asyncio.run(C.estimer(ap, Q, list(faits), UNITES, choix=choix, precedent=prec)), m
+FN = g("F9", 1.0, UN, "fait neuf", unite="part")
+R1 = [C.Grandeur(**{**x.__dict__, "id": f"F{i}"}) for i, x in enumerate((FN, N1, N0, F["F3"], *BUD), 1)]       # le carnet s'est enrichi : tous les numéros bougent
+s8, ms8 = suite({"depense_des_clients.evolution_de_la_part": (.9, 1.234, 1.3)}, t8.choix, R1)
+chk(lambda: {c.nom for c in s8.retenus} == {"prolonger_les_ventes", "depense_des_clients"} and not any("GABARITS" in x for x in ms8.recus), "[K5] le modèle d'une ligne se reprend sans être rediscuté, même si les faits changent de numéro")
+chk(lambda: any("1.23 / 1.3" in x for x in ms8.recus) and s8.juges["depense_des_clients.evolution_de_la_part"][1] == .9, "[K5] le jugement de l'année d'avant est montré, celui de l'année est rendu")
 t5, _ = types([{"gabarit": "prolonger_les_ventes", "utilisable": True, "cases": cas(ventes_recentes=["F1"], croissances_observees=["F7"])}], {}, [N1, F["F7"]])
 t6, _ = types([{"gabarit": "prolonger_les_ventes", "utilisable": True, "cases": cas(ventes_recentes=["F1"], croissances_observees=["F9"])}], {"croissance_par_trimestre": tr(.08, .13, .2)}, [N1, F["F9"]])
 chk(lambda: t5.trio is None and any("prévision des ventes" in x for x in t5.motifs) and t6.trio is None and any("il faut « croissance »" in x for x in t6.motifs),

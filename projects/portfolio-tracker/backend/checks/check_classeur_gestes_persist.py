@@ -79,7 +79,7 @@ async def _jouer(depot) -> dict:
     vue = K.VueClasseur(E, rangee=rangee, a_jour=True)
     q = K.QUALIFICATIONS
     g1 = await K.ranger_geste(depot, vue, classeur=rangee.cle, qualification=q[0], auteur="gerant", le=JOUR, geste={
-        "genre": K.SAISIR, "ligne": HYPER, "variable": "part_de_marche", "colonne": PROJ0, "bas": 0.1, "central": 0.2,
+        "genre": K.SAISIR, "ligne": HYPER, "variable": "chiffre_affaires_estime", "colonne": PROJ0, "bas": 0.1, "central": 0.2,
         "haut": 0.3, "motif": "part estimée sur les rapports de marché"})
     await K.ranger_geste(depot, vue, classeur=rangee.cle, qualification=q[1], auteur="gerant", le=JOUR, geste={
         "genre": K.CHANGER_METHODE, "ligne": HYPER, "methode": "accord_a_conclure", "motif": "essai de la méthode"})
@@ -131,7 +131,7 @@ async def _contraintes(conn, etiquette: str) -> None:
     F, GA = f"{TABLE}_forme", f"{TABLE}_geste_ou_annulation"
     geste = {"emetteur": "FICTIVE-CTR", "le": JOUR, "auteur": "gerant", "qualification": "propre_au_dossier", "annule": 0,
              "motif_annulation": "", "geste": {"genre": "saisir", "ligne": HYPER, "motif": "motif suffisant",
-                                               "variable": "part_de_marche", "colonne": PROJ0, "methode": "",
+                                               "variable": "chiffre_affaires_estime", "colonne": PROJ0, "methode": "",
                                                "bas": 0.1, "central": 0.2, "haut": 0.3}}
     methode = _m(_m(_m(geste, ("geste", "genre"), "changer_methode"), ("geste", "methode"), "accord_a_conclure"),
                  ("geste", "variable"), "")

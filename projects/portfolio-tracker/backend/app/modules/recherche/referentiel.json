@@ -575,6 +575,7 @@
     "faits_max": 90,
     "faits_par_lecture": 25,
     "jours_d_une_annee": 320,
+    "facteur_d_une_annee_a_l_autre": 2,
     "manques_par_tour": 3,
     "lignes_autour_du_nom": 6,
     "tours_de_recherche": 2,
