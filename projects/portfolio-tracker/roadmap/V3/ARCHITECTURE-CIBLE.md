@@ -26,7 +26,7 @@ flowchart TB
   D["M5 Filtres<br/>alerte au gérant"]
   E["M6 Carte des sources de profit<br/>+ débats de la thèse"]
   F["M7 Modèle de l'entreprise<br/>squelette par le code"]
-  G["M8 Recherche ciblée<br/>par cellule, par poids"]
+  G["M8 Enquête<br/>par ligne, par poids"]
   H["M9 Jugements<br/>effets sur les hypothèses"]
   I["M10 Valorisation<br/>calculée"]
   J["M11 Mémo et comité<br/>décision au procès-verbal"]
@@ -55,7 +55,7 @@ flowchart TB
 | M5 | Filtres | Comptes, quelques pièces | Alertes motivées ; continuer ou arrêter reste au gérant | Gérant |
 | M6 | Carte des sources de profit | Collecte dédiée | Inventaire élément × marché, classé, contrôlé ; débats de la thèse proposés | Directeur de la recherche (valide) |
 | M7 | Modèle de l'entreprise | Carte, segments, catalogue | Classeur : lignes, moteurs, cellules avec origine ; cellules vides | Modélisateur |
-| M8 | Recherche ciblée | Une cellule vide, son poids | Valeur, fourchette, pièce ou méthode | Analyste |
+| M8 | L'enquête | Une ligne du classeur, son poids, le dossier | Le chiffre d'affaires de cinq ans, son calcul, ses faits, ses jugements | Analyste |
 | M9 | Jugements | Classeur rempli, pièces | Pour chaque jugement : l'hypothèse déplacée, le sens, la pièce | Analyste |
 | M10 | Valorisation | Classeur, cours daté | Valeur centrale, fourchette, ce que le prix suppose, marge de sécurité | Personne : calculé |
 | M11 | Mémo et comité | Classeur, jugements, valorisation | **Décision du comité** au procès-verbal | Comité |
@@ -97,7 +97,7 @@ de chaque module.
 | `filtres` (M5, lot 1 construit hors ligne le 2026-12-06) | Les filtres d'un émetteur remontés au gérant avant la dépense (autonomie, dette, clauses, qui décide, hors compétence), chacun avec niveau, mesure, motifs et pièces ; jamais un arrêt | `check_filtres.py` | `app/modules/filtres/ARCHITECTURE.md` |
 | `carte` (M6, lot 1 construit hors ligne le 2026-12-12) | La carte des sources de profit d'un émetteur : chaque élément × marché cité mot pour mot, rattaché aux segments publiés, et le contrôle qu'aucun élément des listes de la société n'est oublié | `check_carte.py` | `app/modules/carte/ARCHITECTURE.md` |
 | `classeur` (M7, lot 1 construit hors ligne le 2026-12-19) | Le classeur d'un émetteur : une ligne par source de profit de la carte retenue, sa méthode de départ, les colonnes publiées raccordées au chiffre d'affaires publié, parts à estimer sous contrainte, coûts de la société, hypothèses à remplir avec leur poids | `check_classeur.py` | `app/modules/classeur/ARCHITECTURE.md` |
-| `recherche` (M8, lot 1 construit hors ligne le 2026-12-22) | La recherche ciblée d'un émetteur : périmètre d'un passage (90 % du CA, coûts et société toujours, passe légère), vérifications du code sur chaque fiche, année 1 face au consensus, synthèse de pilotage (moteurs, exceptions, sondage) | `check_recherche.py` | `app/modules/recherche/ARCHITECTURE.md` |
+| `recherche` (M8, spec réécrite le 2026-12-23) | L'enquête d'une ligne : lire et noter, calculer, chercher ce qui manque, dérouler cinq ans ; périmètre d'un passage, année 1 face au consensus, synthèse (les lectures case par case des lots 1 à 4b partiront au tri) | `check_enquete.py`, `check_recherche.py` | `app/modules/recherche/ARCHITECTURE.md` |
 | `calcul` (2026-12-23) | Une estimation calculée depuis des faits : quatre calculs types tenus par le code, formule libre évaluée en secours ; chemins, fourchette, signaux, manques | `check_calcul.py`, `check_enquete.py` | `app/modules/calcul/ARCHITECTURE.md` |
 | `carnet` (2026-12-23) | Le carnet de faits d'une société, conservé et lu par ligne : chiffres avec preuve, confirmations, ratures, recherches payées | `check_carnet.py`, `check_carnet_persist.py` | `app/modules/carnet/ARCHITECTURE.md` |
 | `ordres` (2026-12-23, M8 lot 4b-4) | Le contrôle des ordres de grandeur : une estimation posée contre des planchers, plafonds et repères de même périmètre nommés par l'appelant (refus, signaux, rapports) ; pur, sans grandeur propre | `check_recherche.py` [L19] | `app/modules/ordres/ARCHITECTURE.md` |
