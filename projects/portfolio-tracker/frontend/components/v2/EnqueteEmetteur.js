@@ -167,6 +167,7 @@ function Oublis({ o, onLancer, occupe }) {
           <p className="text-gray-500">« {x.phrase} » <a className={LIEN} href={x.adresse} target="_blank" rel="noreferrer">source</a></p>
         </div>
       ))}
+      {(o.ecartes || []).map(x => <p key={x.fait + x.variable} className="text-xs text-gray-500">Non retenu pour {x.nom} — {x.dit} : {x.publie}. {x.ecarte}.</p>)}
       {o.liens.length > o.montres && <button type="button" className={LIEN} onClick={() => setTous(!tous)}>{tous ? 'n’en montrer que les premiers' : `voir les ${o.liens.length}`}</button>}
       {o.echec && !tourne && <p className="text-xs text-red-400">Le dernier passage a échoué : {o.echec}</p>}
       <div className="flex flex-wrap items-center gap-3">

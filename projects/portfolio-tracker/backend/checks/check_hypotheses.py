@@ -82,7 +82,7 @@ class Lit:
 
     async def completer(self, *, consigne, message, temperature, max_jetons):
         if consigne == SO.CONSIGNE:
-            return rep(SO.demandes(KR_), lambda d, p: .02 if p == "long_terme" else .05 if d.moteur == "dilution_nette" else 1e9), .001
+            return rep(SO.demandes(KR_), lambda d, p: .02 if p == "long_terme" else .05 if d.moteur in ("dilution_nette", "part_du_chiffre_affaires") or p == "normal" else 1e9), .001
         if "REFUSÉS" in message:
             self.vus.append(message.split("PAR LA VÉRIFICATION")[1])
             return {"faits": []}, .001

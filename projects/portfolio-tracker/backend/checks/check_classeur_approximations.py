@@ -130,7 +130,8 @@ def comptes(rai=200.0, fcf=-120.0):
           case("fournisseurs", "B2025-12-31", 50),
           case("tresorerie", "B2026-06-30", 300), case("placements_court_terme", "B2026-06-30", 100),
           case("placements_long_terme", "B2026-06-30", None, etat="compte_zero"),
-          case("dette_financiere_courante", "B2026-06-30", 20), case("dette_financiere_non_courante", "B2026-06-30", 80),
+          case("dette_financiere_courante", "B2026-06-30", 20), case("dette_financiere_non_courante", "B2026-06-30", 50),
+          case("autres_financements_portant_interet", "B2026-06-30", 30),
           case("flux_de_tresorerie_disponible", FY, fcf, etat="calcule"),
           case("emissions_d_actions", FY, 50), case("rachats_d_actions", FY, 10)]
     return m4.Comptes(emetteur="FICTIVE-LOT5", etat="reconstitues", famille=FAM, document="doc-fictif",
@@ -217,6 +218,18 @@ kp, _ = essai(K.etablir, CARTE, (), comptes(rai=-100.0))
 li = kp.ligne(("#couts", "impot")) if kp else None
 check(li is not None and li.methode.id == "montant_annuel" and "resultat_avant_impot" in li.methode.motif,
       "[P3] fictif : résultat avant impôt négatif → l'impôt en montant, motivé", str(li.methode if li else None))
+mince = comptes()
+mince = replace(mince, cases=tuple(replace(c, valeur=1e6) if c.ligne == "chiffre_affaires" and c.periode == FY else c for c in mince.cases))
+km, _ = essai(K.etablir, CARTE, (), mince)
+cdv = km.ligne(("#couts", "cout_des_ventes")) if km else None
+check(cdv is not None and cdv.methode.id == "part_du_chiffre_affaires" and "naît avec les ventes" in cdv.methode.motif
+      and not [c for c in km.cases if c.ligne == cdv.cle and c.colonne.startswith("FY")]
+      and not [x for c in km.commande if c.ligne == cdv.cle for x in c.colonnes if x.startswith("FY")],
+      "[P3] fictif : presque rien n'est encore vendu → le coût des ventes reste une part, sans passé trompeur",
+      str(cdv.methode if cdv else None))
+FI = json.loads((BACKEND / "app/modules/filtres/referentiel.json").read_text())["lignes"]
+check(set(REF["situation_financiere"]["dettes"]) == set(FI["dette_a_un_an"]) | set(FI["dette_au_dela"]),
+      "[P3] la dette du classeur est celle des filtres, ligne pour ligne")
 bfr = case_de(k, ("#couts", "besoin_en_fonds_de_roulement"), "part_du_chiffre_affaires", FY)
 lb = k.ligne(("#couts", "besoin_en_fonds_de_roulement"))
 check(bfr is not None and abs(bfr.central - 0.20) < 1e-9 and lb.genre == K.SOCIETE and "bilan" in bfr.formule,
@@ -225,7 +238,7 @@ check(bfr is not None and abs(bfr.central - 0.20) < 1e-9 and lb.genre == K.SOCIE
 tn = case_de(k, ("#societe", "tresorerie"), "tresorerie_nette", Q2C)
 check(tn is not None and tn.origine == K.CALCULE and abs(tn.central - 300e6) < 1 and "2026-06-30" in tn.formule
       and "non relevé" not in tn.formule,
-      "[P3] fictif : trésorerie nette au dernier bilan, dans la colonne de sa date (300 = 300 + 100 + 0 − 20 − 80 ; "
+      "[P3] fictif : trésorerie nette au dernier bilan, dans la colonne de sa date (300 = 300 + 100 + 0 − 20 − 50 − 30 : tout financement qui porte intérêt ; "
       "« compté zéro » par M4 est un zéro, pas un absent)",
       str(tn))
 ms = case_de(k, ("#societe", "tresorerie"), "mois_de_survie", Q2C)
@@ -447,6 +460,11 @@ else:
 r_, er = essai(reel, "RVMD")
 if r_ is not None:
     ms = r_.case(("#societe", "tresorerie"), "mois_de_survie", "2026-01-01→2026-09-30")
+    tnr = r_.case(("#societe", "tresorerie"), "tresorerie_nette", "2026-01-01→2026-09-30")
+    check(tnr is not None and abs(tnr.central - (615_908 + 3_035_477 - 487_880 - 572_311) * 1e3) < 1,
+          "[P3] RVMD réel : l'avance remboursée par des redevances se déduit (2 591 M$)", str(tnr))
+    check(r_.ligne(("#couts", "cout_des_ventes")).methode.id == "part_du_chiffre_affaires",
+          "[P3] RVMD réel : à la veille de vendre, le coût des ventes est une part des ventes")
     check(ms is not None and abs(ms.central - (615_908 + 3_035_477) / (913_731 / 12)) < 1e-6,
           "[P3] RVMD réel : 48 mois de survie (liquidités au 2026-09-30 ÷ consommation de 2025)", str(ms))
     ri = r_.ligne(("#couts", "impot"))

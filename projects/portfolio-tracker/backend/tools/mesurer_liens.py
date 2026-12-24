@@ -38,7 +38,7 @@ async def main(em: str) -> None:
     print(f"{em} : {len(ma['faits'])} faits, {len(ma['cases'])} cases, {len(ls)} liens, {usd:.4f} $")
     for x in ls:
         f = par[x.fait]
-        print(f"- {x.poids} {x.accord:.0%} | {x.nom[:60]} | {x.sens} | n° {f['rang']} {f['quoi'][:90]} : {f['publie'][:40]} (+{len(x.semblables)}) | {x.mecanisme[:260]}")
+        print(f"- {x.poids} {x.accord:.0%} {x.nature}{" ÉCARTÉ" if x.ecarte else ""} | {x.nom[:60]} | {x.sens} | n° {f['rang']} {f['quoi'][:90]} : {f['publie'][:40]} (+{len(x.semblables)}) | {x.mecanisme[:260]}")
 
 
 if __name__ == "__main__":

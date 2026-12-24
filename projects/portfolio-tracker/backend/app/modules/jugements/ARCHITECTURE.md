@@ -16,8 +16,8 @@ code écarte ce que la case avait vu (ce fait, ou le même chiffre d'une autre s
 REJUGE avec ces faits (`recherche.contrat.juger_la_societe(aussi=…)`), ce qui range une estimation de plus. Un lien se solde quand la case a vu le fait.
 `passages.py` : le journal (table `jugements_passages`, migration 081), un passage à la fois, 0,30 $ par société et par trente jours.
 
-*Mesuré (2026-12-24)* : 390 Md$ d'engagements de NVDA vus par personne ; des redevances de 4,55 % absentes du coût des ventes de RVMD, qui passe de 10 à 85 M$
-par an une fois rejugé. Une recherche coûte 0,004 à 0,008 $, un jugement refait 0,002 $.
+*Mesuré (2026-12-24)* : 390 Md$ d'engagements de NVDA vus par personne ; des redevances de 4,55 % de RVMD d'abord portées, à tort, au coût des ventes : elles
+remboursent un financeur. Depuis (référentiel 1.2.0), chaque lien dit la nature du fait, et `natures_refusees` écarte ce qui n'entre pas dans la ligne, avec sa raison à l'écran. Une recherche coûte 0,004 à 0,008 $, un jugement refait 0,002 $.
 
 | Invariant | Garde |
 |---|---|

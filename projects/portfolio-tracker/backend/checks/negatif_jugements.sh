@@ -10,11 +10,14 @@ C=app/modules/jugements/contrat.py
 L=app/modules/jugements/liens.py
 S=app/modules/jugements/passages.py
 mutations=(
+"$L¦    return str(r[\"ou_va\"][nature]) if nature in refusees else \"\"¦    return \"\"¦[J8] ce qu'on rend à un prêteur"
+"$L¦ and x.get(\"nature\") in NATURES¦¦[J8] la nature se dit"
+"$S¦        (ecartes if x.get(\"ecarte\") else ouverts).append¦        ouverts.append¦[J9] un financement ne se porte pas"
 "$L¦not f[\"aux_comptes\"] and ¦¦[J8] ni un réalisé"
 "$L¦faits[f][\"cle\"] in set(vus.get(g, ())) or any(_meme_chiffre(faits[f], y) for y in deja_vus.get(g, ()))¦False¦[J8] la case qui avait"
 "$L¦ or any(_meme_chiffre(faits[f], y) for y in deja_vus.get(g, ()))¦¦[J8] le même chiffre venu"
 "$L¦        if v < accord * n or¦        if v <= n // 2 or¦[J8] trois réponses"
-"$L¦ and x.get(\"poids\") in POIDS and len(dit) >= 15¦¦[J8] mineur"
+"$L¦ and x.get(\"poids\") in POIDS¦¦[J8] mineur"
 "$L¦sens=out[i].sens if out[i].sens == x.sens else INDECIS¦sens=out[i].sens¦[J8] le même chiffre lu"
 "$S¦ or x[\"fait\"] in set(matiere[\"vus\"].get(g, ())):¦:¦[J9] la case a vu"
 "$S¦        if f is None or g is None¦        if g is None¦[J9] un fait rayé"

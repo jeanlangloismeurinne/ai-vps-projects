@@ -169,3 +169,10 @@ qui ne vend pas encore (M8). Passage réel NVDA, RVMD et tri soldé : lot 4.
 Arbitrage de l'utilisateur : méthode de départ `estimation_de_la_ligne` (moteur `chiffre_affaires_estime`, une case par année détaillée, puis la croissance de long terme),
 remplie par l'enquête de M8 (`recherche.trajectoire`). `marche_et_part` et les approximations restent au catalogue, par le geste « changer de méthode » ;
 `approximation_de_depart` est coupé. Contrôles : `check_classeur.py` [H7], `check_classeur_approximations.py` [P2].
+
+## La dette entière, et le coût qui naît avec la vente (référentiel 1.7.0, 2026-12-24)
+
+- `tresorerie_nette` déduit aussi `autres_financements_portant_interet` : la même dette que les filtres (contrôle « ligne pour ligne »). RVMD : 3 164 → 2 591 M$.
+- `suit_les_ventes` (coût des ventes) : quand les ventes publiées sont nulles ou négligeables, la ligne reste une PART des ventes, sans historique montré. En montant, avec un passé
+  « nul », le jugement répondait zéro une fois sur deux à la veille d'un lancement. Aucune case vide n'est créée pour les exercices clos : elle serait commandée.
+Contrôles : `check_classeur_approximations.py` [P3].

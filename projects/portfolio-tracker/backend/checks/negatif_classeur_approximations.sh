@@ -12,6 +12,11 @@ G="app/modules/classeur/gestes.py"
 J="app/modules/classeur/referentiel.json"
 
 mutations=(
+# [P3] un coût né des ventes repasse en montant, avec son passé nul.
+"$J¦        \"suit_les_ventes\": true¦        \"suit_ignore\": true¦[P3] fictif : presque rien n'est encore vendu"
+"$C¦            if suit:¦            if False:¦[P3] fictif : presque rien n'est encore vendu"
+# [P3] un financement portant intérêt oublié de la dette.
+"$J¦      \"dette_financiere_non_courante\",¦      \"dette_financiere_non_courante\"], \"ignore\": [¦[P3] la dette du classeur est celle des filtres"
 # [P1] les dimensions ne sont plus comparées.
 "$A¦        if d != cible:¦        if False:¦[P1] un moteur de mauvaise dimension fait refuser le référentiel"
 # [P1] un moteur du produit hors des moteurs passe.

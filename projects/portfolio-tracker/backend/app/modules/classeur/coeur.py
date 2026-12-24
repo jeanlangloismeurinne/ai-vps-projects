@@ -537,7 +537,9 @@ def _couts(comptes: m4.Comptes, base: C.Colonne, proj: Sequence[C.Colonne], ref:
     M4 (référentiel, section `couts`) ; méthode de départ : la sienne (défaut : part du chiffre d'affaires), mais
     quand le dénominateur est nul ou négatif au dernier exercice, ou le ratio au-delà du seuil (une société qui vend
     peu ou rien), un ratio n'a pas de sens et la méthode de départ est le montant annuel, motivée. L'historique suit
-    la méthode retenue."""
+    la méthode retenue. Une ligne qui n'existe que parce qu'on vend (`suit_les_ventes`) reste une part des ventes : son
+    montant passé, nul faute de ventes, ne dit rien du premier exercice de vente et ne se montre pas (constaté le
+    2026-12-24 : un coût des ventes « nul » lu dans l'historique d'une société à la veille de son lancement)."""
     k = ref["couts"]
     exercices = sorted({c.periode for c in comptes.cases if _EXERCICE.match(c.periode)})
     exercices = [e for e in exercices if e <= base.periode_m4][-int(k["exercices_d_historique"]):]
@@ -549,15 +551,20 @@ def _couts(comptes: m4.Comptes, base: C.Colonne, proj: Sequence[C.Colonne], ref:
         genre = str(spec.get("genre", C.COUT))
         num, den, _, _ = _ratio_de(comptes, spec, base.periode_m4, den_id)
         en_ratio = num is not None and den is not None and den > 0 and abs(num) / den <= float(k["part_au_plus"])
-        mid = mid_ratio if en_ratio else "montant_annuel"
+        suit = bool(spec.get("suit_les_ventes")) and not en_ratio
+        mid = mid_ratio if en_ratio or suit else "montant_annuel"
         motif = "" if en_ratio else (f"dernier exercice : {den_id} nul, négatif ou non relevé, ou ratio au-delà de "
-                                     f"{float(k['part_au_plus']):.0%}")
+                                     f"{float(k['part_au_plus']):.0%}"
+                                     + (" ; ce coût naît avec les ventes : il reste une part, sans historique qui vaille"
+                                        if suit else ""))
         lignes.append(C.Ligne(cle=cle, nom=str(spec["libelle"]), niveau=0, parent=None, genre=genre, statut="",
                               methodes=(methode_de_cout(ref, mid, str(spec["libelle"]), motif=motif),),
                               montant_de_base=None if num is None else abs(num)))
         methode_ = lignes[-1].methode
         var = ref["methodes_des_couts"][mid]["moteurs"][0]
         for e in exercices:
+            if suit:
+                continue        # une case vide serait commandée : un exercice clos ne s'estime pas
             n, d, pieces, absents = _ratio_de(comptes, spec, e, den_id)
             if n is None or (en_ratio and (d is None or not d > 0)):
                 manque = ", ".join(absents) or den_id

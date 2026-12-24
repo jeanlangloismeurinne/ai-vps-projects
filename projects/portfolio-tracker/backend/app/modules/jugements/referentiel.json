@@ -1,5 +1,5 @@
 {
-  "version": "1.1.0",
+  "version": "1.2.0",
   "_role": "M9, les jugements : éprouver ENSEMBLE les chiffres de l'enquête (M8). Lot 1 : l'argent. Aucune société, aucun secteur.",
   "cours": {
     "genre": "cours_de_bourse",
@@ -25,6 +25,22 @@
     "reponses": 5,
     "accord": 0.8,
     "_reponses": "Un lien compte si quatre réponses sur cinq le font, dans le même sens ; sinon la question reste indécise et rien ne sort.",
+    "_natures_refusees": "Une ligne de coût (ou `ventes`, toute ligne vendue) → les natures de fait qui n'y entrent pas, par définition comptable : ce qu'on verse à un prêteur ne réduit ni les ventes ni la marge. Une ligne absente les accepte toutes. `ou_va` : où un tel fait est déjà compté, dit à l'écran.",
+    "natures_refusees": {
+      "ventes": ["financement", "impot"],
+      "cout_des_ventes": ["financement", "investissement", "impot"],
+      "recherche_developpement": ["financement", "investissement", "impot"],
+      "frais_commerciaux_administratifs": ["financement", "investissement", "impot"],
+      "investissements_corporels": ["financement", "impot"],
+      "amortissements": ["financement", "impot"],
+      "remuneration_en_actions": ["financement", "investissement", "impot"],
+      "besoin_en_fonds_de_roulement": ["financement", "investissement", "impot"]
+    },
+    "ou_va": {
+      "financement": "c'est un financement : il relève de la dette, pas de cette ligne",
+      "investissement": "c'est un investissement : il relève des investissements, pas de cette ligne",
+      "impot": "c'est un impôt : il relève de la ligne d'impôt"
+    },
     "temperature": 0.3,
     "max_jetons": 12000,
     "montres": 8,

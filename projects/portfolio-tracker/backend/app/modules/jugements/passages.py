@@ -74,15 +74,15 @@ def etat(ps: Sequence[Mapping[str, Any]], matiere: Mapping[str, Any] | None, *, 
     faits = {f["cle"]: f for f in matiere["faits"]} if matiere else {}
     groupe = {(tuple(c["ligne"]), c["variable"]): c["groupe"] for c in matiere["cases"]} if matiere else {}
     dernier = next((p for p in reversed(ps) if p["nature"] == LIENS and p["issue"] == FAIT), None)
-    ouverts, soldes = [], 0
+    ouverts, soldes, ecartes = [], 0, []
     for x in dernier["contenu"] if dernier else ():
         g, f = groupe.get((tuple(x["case"]), x["variable"])), faits.get(x["fait"])
         if f is None or g is None or x["fait"] in set(matiere["vus"].get(g, ())):  # type: ignore[index]
             soldes += 1
             continue
-        ouverts.append({**x, "dit": f["quoi"], "publie": f["publie"], "rang": f["rang"], "phrase": f["phrase"], "adresse": f["adresse"], "rejugeable": g == "societe"})
+        (ecartes if x.get("ecarte") else ouverts).append({**x, "dit": f["quoi"], "publie": f["publie"], "rang": f["rang"], "phrase": f["phrase"], "adresse": f["adresse"], "rejugeable": g == "societe"})
     fin = ps[-1] if ps else None
-    return {"possible": bool(matiere and matiere["cases"]), "liens": ouverts, "soldes": soldes, "le": dernier["le"] if dernier else "", "a_jour": bool(dernier and matiere and dernier["vu"] == _vu(matiere)),
+    return {"possible": bool(matiere and matiere["cases"]), "liens": ouverts, "ecartes": ecartes, "soldes": soldes, "le": dernier["le"] if dernier else "", "a_jour": bool(dernier and matiere and dernier["vu"] == _vu(matiere)),
             "en_cours": _en_cours(ps, maintenant), "echec": fin["motif"] if fin and fin["issue"] == ECHEC else "", "usd": round(sum(p["usd"] for p in ps), 4),
             "montres": int(C.referentiel()["liens"]["montres"])}
 

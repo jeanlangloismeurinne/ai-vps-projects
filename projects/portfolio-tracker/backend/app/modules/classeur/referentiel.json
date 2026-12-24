@@ -1,5 +1,5 @@
 {
-  "version": "1.6.0",
+  "version": "1.7.0",
   "_role": "Référentiel du classeur (M7) : ce que le fonds décide, jamais écrit dans le code. Dossier : roadmap/V3/M7-modele-entreprise.md (arbitrages du 2026-12-19).",
   "horizon": {
     "_role": "Dix ans en deux étages : détaillé ligne par ligne, puis convergence vers un état normatif ; au-delà, la valeur terminale (M10).",
@@ -255,7 +255,7 @@
       "libelle": "trésorerie nette",
       "unite": "$",
       "periode": "sans_periode",
-      "definition": "Trésorerie et placements moins dettes financières, au dernier bilan publié.",
+      "definition": "Trésorerie et placements moins toutes les dettes portant intérêt (emprunts, et autres financements comme une avance remboursée par des redevances), au dernier bilan publié.",
       "dimension": {
         "$": 1
       }
@@ -509,13 +509,14 @@
     "vendu"
   ],
   "couts": {
-    "_role": "Les lignes de la société (arbitrages du 2026-12-19 et du 2026-12-21), lues dans les comptes de M4 : chacune est un ratio `numerateur` / `denominateur` (défaut : la ligne elle-même / chiffre d'affaires ; un terme « -x » se soustrait ; `instant` : postes de bilan à la date de clôture de l'exercice). Méthode de départ : `methode` (défaut : part du chiffre d'affaires), sauf dénominateur nul ou négatif, ou ratio au-delà de `part_au_plus` au dernier exercice : montant annuel, motivé. `genre` : cout (défaut) ou societe.",
+    "_role": "Les lignes de la société (arbitrages du 2026-12-19 et du 2026-12-21), lues dans les comptes de M4 : chacune est un ratio `numerateur` / `denominateur` (défaut : la ligne elle-même / chiffre d'affaires ; un terme « -x » se soustrait ; `instant` : postes de bilan à la date de clôture de l'exercice). Méthode de départ : `methode` (défaut : part du chiffre d'affaires), sauf dénominateur nul ou négatif, ou ratio au-delà de `part_au_plus` au dernier exercice : montant annuel, motivé. `genre` : cout (défaut) ou societe. `suit_les_ventes` : un coût qui, par définition comptable, naît avec la vente ; il reste une part des ventes même quand rien n'a encore été vendu.",
     "denominateur": "chiffre_affaires",
     "exercices_d_historique": 3,
     "lignes": [
       {
         "id": "cout_des_ventes",
-        "libelle": "coût des ventes"
+        "libelle": "coût des ventes",
+        "suit_les_ventes": true
       },
       {
         "id": "recherche_developpement",
@@ -602,7 +603,8 @@
     ],
     "dettes": [
       "dette_financiere_courante",
-      "dette_financiere_non_courante"
+      "dette_financiere_non_courante",
+      "autres_financements_portant_interet"
     ],
     "emissions": "emissions_d_actions",
     "rachats": "rachats_d_actions",

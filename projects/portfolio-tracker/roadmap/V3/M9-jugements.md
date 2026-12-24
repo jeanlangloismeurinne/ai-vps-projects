@@ -83,11 +83,14 @@ ventes de NVDA reste à 28 % : le modèle a pesé le fait et maintenu.
 
 ## 7. À trancher, et doutes
 
-- **À trancher en premier : une case « redevances dues à des tiers » au classeur (M7).** Constaté en réel sur RVMD : averti des redevances, M8 porte le coût des ventes de 10 à 55 M$ par an (85 M$ à
-  un essai précédent), alors que 4,55 % de 1,75 Md$ font 80 M$ ; et la société les comptabilise en charge d'intérêts sur un passif, pas en coût des ventes. Un pourcentage des ventes se CALCULE, il ne se
-  juge pas en montant. Tant que la case manque, le fait entre au mauvais endroit et pour un montant approximatif.
-
-- **Deux trous du classeur (M7)** : les redevances dues à un tiers n'ont pas de case ; un produit déjà vendu n'a pas de fin d'exclusivité. À décider avant le lot 4.
+- **Redevances de RVMD : tranché le 2026-12-24, sans case de plus au classeur** (l'utilisateur a refusé, à raison, une ligne par cas). C'est de l'argent avancé par un financeur : une DETTE, et trois
+  défauts en sont sortis. (1) La trésorerie nette du classeur oubliait les « autres financements portant intérêt », que les filtres comptaient déjà : 3 164 → 2 591 M$. (2) Un fait dit désormais sa NATURE avant
+  d'être porté à une ligne : ce qu'on rend à un prêteur n'est ni un coût ni une baisse des ventes. (3) La vraie cause du coût des ventes instable (0 à 55 M$) n'était pas la redevance : demandé en MONTANT avec un
+  passé « nul », il se jugeait nul ; une ligne qui naît avec la vente (`suit_les_ventes`) reste une part des ventes, sans ce passé trompeur (dix réponses sur dix entre 0,5 et 4 %, aucune nulle).
+- **En réserve : décomposer un coût avant de l'estimer** (« option 4 » : parties connues + reste, le total restant celui des comptes). À rouvrir quand une société publie une partie de coût chiffrée, qui suit
+  sa propre règle et pèse assez pour changer le résultat (licence sur les ventes, matière première dominante) : regarder Schneider, puis TotalEnergies.
+- **Les intérêts ne sont pas dans le plan** (ni ceux de la dette, ni ceux que rapportent les liquidités) : sur RVMD ils se compensent à peu près ; à revoir avec M10.
+- Un trou du classeur (M7) : un produit déjà vendu n'a pas de fin d'exclusivité. À décider avant le lot 4.
 - La convergence vers le long terme dure cinq ans pour toutes les sociétés : c'est peut-être la vraie case de la durée, et elle n'existe pas.
 - Dépense extrapolée de M8 (0,05 à 0,15 $), non mesurée. Tout repose sur des estimations de M8 non encore acceptées.
 - L'exemption « maladie rare » de la négociation des prix américains (RVMD) n'est pas vérifiée.

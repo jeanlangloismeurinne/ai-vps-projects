@@ -178,8 +178,8 @@ MAT = {"monnaie": "$", "cases": [{"groupe": "ventes:a|b", "ligne": ["a", "b"], "
 MECA = "un engagement d'achat oblige la société à payer"
 
 
-def lien(f, c, sens="hausse", poids="notable", m=MECA):
-    return {"fait": f, "case": c, "sens": sens, "poids": poids, "mecanisme": m}
+def lien(f, c, sens="hausse", poids="notable", m=MECA, nature="exploitation"):
+    return {"fait": f, "case": c, "sens": sens, "poids": poids, "mecanisme": m, "nature": nature}
 
 
 def relier(*reponses, mat=MAT):
@@ -200,6 +200,10 @@ chk(lambda: relier([lien("F1", "C2")], [lien("F1", "C2")], [lien("F1", "C2")], [
 chk(lambda: relier([lien("F1", "C2", poids="mineur"), lien("F1", "C2", m="lié"), lien("F9", "C2"), lien("F2", "C7"), lien("F2", "C2", sens="stable"), "x"])[0] == [], "[J8] mineur, sans mécanisme, ou hors des listes : écarté")
 double = relier([lien("F1", "C2"), lien("F3", "C2", sens="baisse")])[0]
 chk(lambda: len(double) == 1 and len(double[0].semblables) == 1 and double[0].sens == L.INDECIS, "[J8] le même chiffre lu à la hausse et à la baisse : une fois, sens à préciser")
+
+pret = relier([lien("F1", "C2", nature="financement"), lien("F2", "C1", nature="financement")])[0]
+chk(lambda: len(pret) == 2 and all("dette" in x.ecarte for x in pret) and relier([lien("F1", "C2")])[0][0].ecarte == "", "[J8] ce qu'on rend à un prêteur n'est ni un coût des ventes ni une baisse des ventes ; un engagement d'achat reste un coût")
+chk(lambda: relier([lien("F1", "C2", nature="?")])[0] == [] and relier(*[[lien("F1", "C2", nature="financement")]] * 2, [lien("F1", "C2")])[0][0].nature == "financement", "[J8] la nature se dit dans une liste fermée, à la majorité")
 
 # ── [J9] ──
 from dataclasses import asdict  # noqa: E402
@@ -254,6 +258,10 @@ def deux_a_la_fois():
 
 chk(deux_a_la_fois, "[J9] un passage à la fois")
 chk(lambda: "plafond" in journal([("liens", cher, 0), ("liens", bon, 5)])[1][1], "[J9] au plafond de la société, rien ne part")
+async def prete():
+    return [asdict(pret[0])], .01
+epr = PS.etat(journal([("liens", prete, 0)])[0], MAT, maintenant=1001.)
+chk(lambda: epr["liens"] == [] and len(epr["ecartes"]) == 1 and PS.aussi(epr["liens"]) == {}, "[J9] un financement ne se porte pas à la ligne et ne la fait pas rejuger ; il reste lisible")
 pe, oe = journal([("liens", rate, 0)])
 chk(lambda: pe[-1]["issue"] == "echec" and "modèle muet" in PS.etat(pe, MAT, maintenant=1001.)["echec"], "[J9] un échec se note et se lit")
 mt = P.matiere(d)
