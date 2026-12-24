@@ -110,6 +110,44 @@ function Ventes({ v, resultat, produits }) {
   )
 }
 
+// ── Les chiffres éprouvés ensemble (M9) : le plan se finance-t-il, la dilution retenue est-elle la sienne ? ─────
+const SCENARIO = { central: 'Au central', bas: 'Ventes au bas' }
+function Ensemble({ e, onProposer, onCours, enCours }) {
+  if (!e) return <p className="text-xs text-gray-500">Se lira quand toutes les lignes vendues et les coûts seront estimés.</p>
+  return (
+    <div className="space-y-3">
+      {e.chemins.length > 0 && (
+        <div className="overflow-x-auto"><table className="w-full text-xs">
+          <thead><tr className="text-gray-500"><th className="text-left py-1 pr-3">Trésorerie en fin d’année</th>{e.annees.map(a => <th key={a.id} className="text-right px-2 whitespace-nowrap">{a.fin.slice(0, 7)}</th>)}<th className="text-right px-2">À lever</th></tr></thead>
+          <tbody>
+            {e.chemins.map(c => (
+              <tr key={c.scenario} className="border-t border-gray-800">
+                <td className="py-1 pr-3 text-gray-200">{SCENARIO[c.scenario] || c.scenario}</td>
+                {c.tresorerie.map((x, i) => <td key={i} className={`py-1 px-2 text-right whitespace-nowrap ${x < 0 ? 'text-amber-300' : 'text-gray-200'}`}>{dollars(x)}<span className="block text-gray-500">{c.flux[i] >= 0 ? '+' : ''}{dollars(c.flux[i])}</span></td>)}
+                <td className={`py-1 px-2 text-right whitespace-nowrap ${c.besoin ? 'text-amber-300' : 'text-gray-500'}`}>{c.besoin ? dollars(c.besoin) : 'rien'}</td>
+              </tr>
+            ))}
+          </tbody>
+        </table></div>
+      )}
+      {e.tresorerie !== null && <p className="text-xs text-gray-500">Départ : {dollars(e.tresorerie)} de trésorerie nette au {e.tresorerie_le}. « À lever » garde un an de réserve ; « ventes au bas » suppose toutes les lignes basses en même temps, sans couper les dépenses.</p>}
+      {e.jugements.map((j, i) => (
+        <div key={i} className={`rounded-lg border p-3 text-xs space-y-1 ${j.nature === 'objection' ? 'border-amber-800' : 'border-gray-800'}`}>
+          <p className="text-sm text-gray-200">{j.nature === 'objection' ? 'Objection' : 'À savoir'} — {j.sens}</p>
+          <p className="text-gray-300">{j.mecanisme}.</p>
+          {j.propose && j.annees.map(a => <p key={a} className="text-gray-400">{nomAnnee(a, e.annees)} : retenu {fourchette(trio(j.vu[a]), 'part')} → proposé {fourchette(trio(j.propose[a]), 'part')}</p>)}
+          {j.changerait && <p className="text-gray-500">Ce qui ferait changer d’avis : {j.changerait}.</p>}
+          {j.corrections.length > 0 && <button type="button" className={LIEN} onClick={() => onProposer(j)}>voir l’effet de cette correction</button>}
+        </div>
+      ))}
+      {e.jugements.length === 0 && e.chemins.length > 0 && <p className="text-xs text-gray-400">Rien à redire : le plan et la dilution retenue se tiennent.</p>}
+      {e.manques.map((m, i) => <p key={i} className="text-xs text-gray-500">Non conclu : {m}.</p>)}
+      <p className="text-xs text-gray-500">{e.cours ? `Cours : ${nb(e.cours.valeur, 2)} ${signe} le ${e.cours.le}` : 'Aucun cours relevé'} · <button type="button" className={LIEN} disabled={enCours} onClick={onCours}>relever le cours</button></p>
+    </div>
+  )
+}
+const trio = t => ({ bas: t[0], central: t[1], haut: t[2] })
+
 // ── Un jugement, et sa correction ─────────────────────────────────────────────────────────────────
 function Correction({ j, cols, motifMin, onAjouter, onFermer }) {
   const [f, suffixe] = echelle(j.unite)
@@ -229,6 +267,12 @@ export default function EnqueteEmetteur({ emetteur }) {
   signe = p.signe || '$'
   const cols = p.ventes.colonnes
   const ajouter = (c, j) => rejouer([...corrections, { c, dit: `${j.nom} — ${j.quoi}` }])
+  const proposer = j => rejouer([...corrections.filter(x => !(x.c.jugement === j.variable && x.c.ligne.join('|') === j.ligne.join('|'))), ...j.corrections.map(c => ({ c, dit: `actions et dilution — ${nomAnnee(c.annees[0], cols)}` }))])
+  const releverCours = async () => {
+    setErreur(''); setEnvoi(true)
+    try { setVue(await appeler(emetteur, '/cours', {})); setCorrections([]); setApercu(null) } catch (e) { setErreur(e.message) }
+    setEnvoi(false)
+  }
   const rendre = (js, numeroter) => js.map((j, i) => <Jugement key={id(j)} j={j} rang={numeroter ? i + 1 : null} cols={cols} motifMin={vue.motif_min} onAjouter={ajouter} />)
   const montres = new Set([...p.jugements, ...p.sondage].map(id))
 
@@ -247,6 +291,7 @@ export default function EnqueteEmetteur({ emetteur }) {
         )}
         {p.jugements.length > 0 && <div><p className="text-xs font-semibold text-gray-400 uppercase tracking-wide">Les cinq jugements qui pèsent le plus</p>{rendre(p.jugements, true)}</div>}
         <Repli niveau={2} ouvert titre="Ventes et marge, année par année"><Ventes v={p.ventes} resultat={p.resultat} produits={p.developpement.length} /></Repli>
+        <Repli niveau={2} ouvert titre="Les chiffres tiennent-ils ensemble ?" resume={p.ensemble && p.ensemble.jugements.some(j => j.nature === 'objection') ? 'une objection' : ''}><Ensemble e={p.ensemble} onProposer={proposer} onCours={releverCours} enCours={envoi} /></Repli>
         {p.developpement.length > 0 && <Repli niveau={2} ouvert titre="Produits à venir" resume={`${p.developpement.length}`}><Produits ds={p.developpement} /></Repli>}
         {p.sondage.length > 0 && <Repli niveau={2} ouvert titre="Sondage — trois autres, tirés au hasard">{rendre(p.sondage)}</Repli>}
         {p.autres > 0 && <Repli niveau={2} titre="Tous les autres jugements" resume={`${p.autres}`}>{rendre(p.tous.filter(j => !montres.has(id(j))))}</Repli>}
