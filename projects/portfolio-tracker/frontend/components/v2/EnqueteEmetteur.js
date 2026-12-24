@@ -146,6 +146,40 @@ function Ensemble({ e, onProposer, onCours, enCours }) {
     </div>
   )
 }
+// ── Les faits importants jamais montrés à la case qu'ils touchent (M9, lot 2) ─────────────────────
+const SENS = { hausse: 'à la hausse', baisse: 'à la baisse', indecis: 'sens à préciser' }
+function Oublis({ o, onLancer, occupe }) {
+  const [tous, setTous] = useState(false)
+  if (!o || !o.possible) return null
+  const montres = tous ? o.liens : o.liens.slice(0, o.montres)
+  const tourne = o.en_cours !== ''
+  const rejugeables = o.liens.filter(x => x.rejugeable).length
+  return (
+    <div className="space-y-2 pt-2 border-t border-gray-800">
+      <p className="text-xs font-semibold text-gray-400">Des faits qu’une prévision n’avait pas sous les yeux</p>
+      {o.le === '' && !tourne && <p className="text-xs text-gray-500">Pas encore cherché.</p>}
+      {o.le !== '' && <p className="text-xs text-gray-500">{o.liens.length ? `${o.liens.length} trouvé(s) le ${o.le}` : `Rien d’ouvert depuis le ${o.le}`}{o.soldes ? `, ${o.soldes} soldé(s)` : ''}{o.a_jour ? '' : ' — le dossier a changé depuis'}.</p>}
+      {montres.map((x, i) => (
+        <div key={i} className="rounded-lg border border-gray-800 p-2 text-xs space-y-0.5">
+          <p className="text-gray-200">{x.dit} : {x.publie}</p>
+          <p className="text-gray-300"><span className="text-gray-500">touche </span>{x.nom} <span className="text-gray-500">({SENS[x.sens]}{x.poids === 'decisif' ? ', décisif' : ''})</span></p>
+          <p className="text-gray-400">{x.mecanisme}</p>
+          <p className="text-gray-500">« {x.phrase} » <a className={LIEN} href={x.adresse} target="_blank" rel="noreferrer">source</a></p>
+        </div>
+      ))}
+      {o.liens.length > o.montres && <button type="button" className={LIEN} onClick={() => setTous(!tous)}>{tous ? 'n’en montrer que les premiers' : `voir les ${o.liens.length}`}</button>}
+      {o.echec && !tourne && <p className="text-xs text-red-400">Le dernier passage a échoué : {o.echec}</p>}
+      <div className="flex flex-wrap items-center gap-3">
+        {tourne ? <span className="text-xs text-amber-300">{o.en_cours === 'liens' ? 'Recherche' : 'Nouveau jugement'} en cours, une minute ou deux…</span> : <>
+          {!o.a_jour && <button type="button" className={`${BTN} bg-gray-700 hover:bg-gray-600`} disabled={occupe} onClick={() => onLancer('liens')}>Chercher (≈ 0,01 $)</button>}
+          {rejugeables > 0 && <button type="button" className={`${BTN} bg-gray-700 hover:bg-gray-600`} disabled={occupe} onClick={() => onLancer('rejuger')}>Rejuger coûts et société avec ces faits (≈ 0,01 $)</button>}
+        </>}
+        {o.usd > 0 && <span className="text-xs text-gray-500">{nb(o.usd, 3)} $ dépensés</span>}
+      </div>
+      {rejugeables > 0 && !tourne && <p className="text-xs text-gray-500">Rejuger range une estimation de plus, à relire ici ; rien n’entre au classeur sans votre accord.</p>}
+    </div>
+  )
+}
 const trio = t => ({ bas: t[0], central: t[1], haut: t[2] })
 
 // ── Un jugement, et sa correction ─────────────────────────────────────────────────────────────────
@@ -251,6 +285,18 @@ export default function EnqueteEmetteur({ emetteur }) {
       setCorrections(suite); setApercu(d)
     } catch (e) { setErreur(e.message) }
   }
+  // Un passage payant dure plus longtemps qu'une page n'attend : on relit la page tant qu'il tourne.
+  const tourne = !!(vue && vue.page && vue.page.oublis && vue.page.oublis.en_cours)
+  useEffect(() => {
+    if (!tourne) return undefined
+    const t = setInterval(async () => { try { const d = await appeler(emetteur, ''); if (!(d.page && d.page.oublis.en_cours)) { setCorrections([]); setApercu(null) } setVue(d) } catch (e) { setErreur(e.message) } }, 8000)
+    return () => clearInterval(t)
+  }, [tourne, emetteur])
+  const eprouver = async nature => {
+    setErreur(''); setEnvoi(true)
+    try { await appeler(emetteur, `/eprouver/${nature}`, {}); await new Promise(r => setTimeout(r, 2500)); setVue(await appeler(emetteur, '')) } catch (e) { setErreur(e.message) }
+    setEnvoi(false)
+  }
   const signer = async () => {
     setErreur(''); setEnvoi(true)
     try {
@@ -291,7 +337,7 @@ export default function EnqueteEmetteur({ emetteur }) {
         )}
         {p.jugements.length > 0 && <div><p className="text-xs font-semibold text-gray-400 uppercase tracking-wide">Les cinq jugements qui pèsent le plus</p>{rendre(p.jugements, true)}</div>}
         <Repli niveau={2} ouvert titre="Ventes et marge, année par année"><Ventes v={p.ventes} resultat={p.resultat} produits={p.developpement.length} /></Repli>
-        <Repli niveau={2} ouvert titre="Les chiffres tiennent-ils ensemble ?" resume={p.ensemble && p.ensemble.jugements.some(j => j.nature === 'objection') ? 'une objection' : ''}><Ensemble e={p.ensemble} onProposer={proposer} onCours={releverCours} enCours={envoi} /></Repli>
+        <Repli niveau={2} ouvert titre="Les chiffres tiennent-ils ensemble ?" resume={p.ensemble && p.ensemble.jugements.some(j => j.nature === 'objection') ? 'une objection' : ''}><Ensemble e={p.ensemble} onProposer={proposer} onCours={releverCours} enCours={envoi} /><Oublis o={vue.page.oublis} onLancer={eprouver} occupe={envoi} /></Repli>
         {p.developpement.length > 0 && <Repli niveau={2} ouvert titre="Produits à venir" resume={`${p.developpement.length}`}><Produits ds={p.developpement} /></Repli>}
         {p.sondage.length > 0 && <Repli niveau={2} ouvert titre="Sondage — trois autres, tirés au hasard">{rendre(p.sondage)}</Repli>}
         {p.autres > 0 && <Repli niveau={2} titre="Tous les autres jugements" resume={`${p.autres}`}>{rendre(p.tous.filter(j => !montres.has(id(j))))}</Repli>}
