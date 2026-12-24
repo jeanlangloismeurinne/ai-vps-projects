@@ -33,7 +33,7 @@ from . import participations as PT
 from . import segments as SG
 from .contrat import (
     AUTEUR_SYSTEME, FAMILLE_SANS_GABARIT, RECONSTITUES, SANS_DONNEES, VERSION_CONTRAT, Bouclage, Case,
-    Classement, Comptes, DemandeAuFil, Famille, Manque, Participation, Periode, ReferentielInvalide,
+    Classement, Comptes, DemandeAuFil, Famille, Manque, Participation, Periode, ReferentielInvalide, signe,
 )
 from .rapport_detaille import Rapport, RapportIllisible, lire_rapport
 
@@ -525,7 +525,9 @@ def ratios(comptes: Comptes) -> dict[str, Any]:
         synthese.append({"id": r.id, "libelle": r.libelle, "unite": r.unite, "definition": r.definition,
                          "valeur": valeur,
                          "periode" if valeur is not None else "motif": periode_ou_motif})
-    return {"version_ratios": RM.VERSION_RATIOS, "exercices": exercices, "synthese": synthese}
+    s = f"M{signe(comptes.monnaie)}"          # les définitions reprises écrivent « M$ » : la monnaie est celle des comptes
+    dans = lambda x: x.replace("M$", s) if isinstance(x, str) else {k: dans(v) for k, v in x.items()} if isinstance(x, dict) else [dans(v) for v in x] if isinstance(x, list) else x  # noqa: E731
+    return {"version_ratios": RM.VERSION_RATIOS, "exercices": dans(exercices), "synthese": dans(synthese)}
 
 
 def empreinte(comptes: Comptes) -> tuple:

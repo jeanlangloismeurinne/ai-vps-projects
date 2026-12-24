@@ -44,7 +44,8 @@
 # 2.2.0 (2026-12-24, première société européenne) : les concepts du référentiel comptable INTERNATIONAL viennent
 # APRÈS les concepts américains dans chaque recette (une société dépose dans un seul des deux : aucune ligne
 # d'une société américaine ne bouge). Trois lectures à connaître :
-#   · les titres mis en équivalence et les actifs financiers à long terme sont des placements : hors du capital ;
+#   · les titres mis en équivalence et les actifs financiers à long terme ont leur ligne : hors du capital employé, et
+#     hors des liquidités (une participation ne se vend pas pour payer une échéance ; lu à l'écran, Schneider, 2,3 Md€) ;
 #   · « autres passifs financiers courants » ne sert de dette courante qu'à défaut des concepts d'emprunt ;
 #   · les frais de développement immobilisés ne sont pas des investissements CORPORELS : le flux disponible d'une
 #     société qui en immobilise est surestimé d'autant (à traiter en valorisation, M10).
@@ -56,7 +57,7 @@
 # activité à l'étranger ne dépose pas d'effet de change). La cellule, elle, reste « non déposée » :
 # le zéro est une hypothèse de l'équation, jamais un chiffre publié.
 
-version: 2.2.0
+version: 2.3.0
 
 etats:
 
@@ -206,11 +207,6 @@ etats:
           - [LongTermInvestments]
           - [MarketableSecuritiesNoncurrent]
           - [AvailableForSaleSecuritiesDebtSecuritiesNoncurrent]
-          - [NoncurrentFinancialAssets, InvestmentAccountedForUsingEquityMethod]
-          - [OtherNoncurrentFinancialAssets, InvestmentAccountedForUsingEquityMethod]
-          - [NoncurrentFinancialAssets]
-          - [OtherNoncurrentFinancialAssets]
-          - [InvestmentAccountedForUsingEquityMethod]
         absent_vaut_zero: true
       - id: immobilisations_corporelles
         libelle: Immobilisations corporelles nettes
@@ -241,6 +237,15 @@ etats:
       - id: participations
         libelle: Participations non cotées et titres détenus à long terme
         recettes_par_emetteur: true
+        absent_vaut_zero: true
+      - id: participations_publiees
+        libelle: Participations et actifs financiers à long terme (lignes du bilan)
+        recettes:
+          - [NoncurrentFinancialAssets, InvestmentAccountedForUsingEquityMethod]
+          - [OtherNoncurrentFinancialAssets, InvestmentAccountedForUsingEquityMethod]
+          - [NoncurrentFinancialAssets]
+          - [OtherNoncurrentFinancialAssets]
+          - [InvestmentAccountedForUsingEquityMethod]
         absent_vaut_zero: true
       - id: autres_actifs_non_courants
         libelle: Autres actifs non courants (solde du bouclage)
@@ -320,7 +325,7 @@ etats:
       - id: capital_employe
         libelle: Capital employé dans l'exploitation (convention maison)
         calcul: [+total_actif, -tresorerie, -placements_court_terme, -placements_long_terme,
-                 -participations_courantes, -participations, -droits_d_utilisation,
+                 -participations_courantes, -participations, -participations_publiees, -droits_d_utilisation,
                  -fournisseurs, -autres_passifs_courants]
       - id: capital_employe_hors_ecarts_d_acquisition
         libelle: Capital employé hors écarts d'acquisition
@@ -332,7 +337,7 @@ etats:
         reste: +autres_actifs_courants
       - total: total_actif
         composantes: [+actif_courant, +placements_long_terme, +immobilisations_corporelles,
-                      +participations, +droits_d_utilisation, +ecarts_d_acquisition, +incorporels]
+                      +participations, +participations_publiees, +droits_d_utilisation, +ecarts_d_acquisition, +incorporels]
         reste: +autres_actifs_non_courants
       - total: passif_courant
         composantes: [+fournisseurs, +dette_financiere_courante, +obligations_locatives_courantes]

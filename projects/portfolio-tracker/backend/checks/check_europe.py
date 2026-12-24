@@ -208,6 +208,10 @@ brut25 = DS.faits(RAPPORTS[2025], ["ifrs-full"], publie_le="p", depot="d")
 chk(lambda: {p["val"] for p in brut25["Equity"] if p["end"] == "2025-12-31"} == {24455e6}, "[U2] une composante des capitaux propres n'est pas pour leur total")
 chk(lambda: c.monnaie == "EUR" and [m.objet for m in c.manques] == ["intermediaires_en_texte"], "[U2] la monnaie des comptes est l'euro ; ne manque que ce qui n'est publié qu'en texte")
 chk(lambda: {(d.genre, d.depuis) for d in K4.demandes_au_fil(c)} == {("comptes_intermediaires", "2025-12-31"), ("annonces_importantes", "2025-12-31")}, "[U2] les semestres et les communiqués depuis la clôture sont demandés à la collecte")
+chk(lambda: v("participations_publiees", "B2025-12-31") == 2338e6 and v("placements_long_terme", "B2025-12-31") is None and v("capital_employe", "B2025-12-31") == 39885e6,
+    "[U2] une participation n'est pas une liquidité ; elle reste hors du capital employé")
+rat = json.dumps(K4.ratios(c), ensure_ascii=False)
+chk(lambda: "M€" in rat and "M$" not in rat, "[U2] les ratios maison disent la monnaie des comptes")
 usd = [{"start": "2025-01-01", "end": "2025-12-31", "val": 45e9, "unit": "USD", "filed": "2026-05-01", "form": "20-F", "fp": "FY", "accn": "z"}] * 60
 chk(lambda: v("chiffre_affaires", "FY2025-12-31", etablir(plus={"RevenueFromContractsWithCustomers": usd})) == 40152e6, "[U2] une conversion « pour le lecteur » ne se mêle pas aux comptes")
 chk(lambda: Z.depuis_dict(json.loads(json.dumps(Z.vers_dict(c)))) == c, "[U2] rangés puis relus : identiques")

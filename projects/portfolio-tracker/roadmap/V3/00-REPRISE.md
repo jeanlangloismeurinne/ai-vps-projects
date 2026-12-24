@@ -29,10 +29,12 @@ role: >
 | 7. Tri de l'ancien code | fait (contrat 2.0.0 ; l'ancien se relit à l'étiquette git `savepoint/m8-avant-tri`) |
 
 **À faire, dans l'ordre** (ordre des sociétés CONFIRMÉ par l'utilisateur le 2026-12-24 ; sa relecture des synthèses ne bloque rien) :
-1. **Schneider jusqu'à M8 seulement** — en cours. La voie européenne est construite (#154, #155 ; `check_europe.py`) : comptes au format européen, tableau par secteur vérifié par addition,
-   monnaie des comptes, montants convertis au cours de leur période. Fiche `SU` ; sa carte (M6) attend votre validation, comme toute carte.
+1. **Schneider jusqu'à M8 seulement** (fiche `SU`) — **sa carte attend votre validation** (écran, « Carte des sources de profit »). Comptes, ventilation, filtres et carte faits ; en mémoire, son
+   classeur se construit en euros et boucle (40 152 M€). Deux corrections conseillées sur la carte : « Critical Power, Cooling and Racks » est déjà DANS la Gestion de l'énergie (les deux secteurs publiés
+   couvrent 100 % des ventes : le garder à part compterait deux fois) ; Automatismes Industriels est découpé en douze gammes dont aucune vente n'est publiée : le tenir en bloc. Ensuite : classeur, puis
+   `mesurer_enquete.sh SU …` (premier passage payant). La voie européenne : #154, #155, `check_europe.py`.
 2. E9 : allumer `travail_de_fond` sur une société, vérifier la dépense déclarée au dossier.
-3. **M9** : spécifié dans `M9-jugements.md` (il n'estime rien une seconde fois : il éprouve ensemble les chiffres de M8 ; lot 1 « Argent », gratuit). Il lira M8 par `contrat.py` seulement. Puis M10, M11.
+3. **M9** : spécifié dans `M9-jugements.md` (il n'estime rien une seconde fois : il éprouve ensemble les chiffres de M8 ; lot 1 « Argent » construit et gratuit, à brancher : écran, cours daté ; lot 2 ensuite). Il lira M8 par `contrat.py` seulement. Puis M10, M11.
 4. TotalEnergies à la toute fin, sans y toucher avant : la seule vraie preuve de stabilité.
 5. Non bloquant, à vous (E7) : lire « Synthèse de l'enquête » de NVDA et RVMD. À trancher : ACIE dépasse le budget publié de ses clients dès l'année 2 ; la 2ᵉ ligne de RVMD n'est pas diminuée
    du passage du produit en 1ʳᵉ ligne ; la part de malades servie n'a aucun fait pour elle.
@@ -53,6 +55,12 @@ M0 à M6 acceptés ou en service, M7 clos sous réserve de votre regard sur l'é
 - **Direction** : reconstruction module par module, l'ancien code est une carrière (`07-avant-comite.md`, `EVALUATION-ARCHITECTURE-2026-11-13.md`). Chaque module expose des gestes typés avec aperçu.
 
 ## Reste ouvert (ne s'archive pas)
+
+- **Europe, limites connues (2026-12-24)** : comptes semestriels en texte seulement, hors de la grille ; amortissements et rémunération en actions de Schneider déposés sous des noms propres, donc « non déposés » ;
+  seul le chiffre d'affaires est lu dans les notes, pas le résultat par secteur ; consensus hors de l'offre gratuite ; le dépôt européen est lent (≈ 3 min pour six exercices) et coupe sur les fichiers de 54 Mo :
+  le rapport annuel lu est le PDF anglais du site, rangé sous le genre « convocation » (un même fichier ne porte qu'un genre). `tools/recollecter.sh SU derniers_comptes_annuels` pour réessayer, sans frais.
+- **M6** : un métier « candidat » relevé des pages produits n'est pas confronté aux secteurs publiés quand ceux-ci couvrent déjà 100 % des ventes. À corriger à la cause si votre validation le confirme.
+- **Dossiers NVDA (13/12) et SpaceX (20/12) arrêtés sur « échec répété »** (lecture coupée à 16 000 jetons ; évaluation de linkedin.com) : antérieurs, à relancer.
 
 - **M7, vos gestes sur le classeur après une relève de la carte (à traiter plus tard — demandé par l'utilisateur le
   2026-12-20)** : un geste du classeur (méthode, hypothèse, hors commande) désigne sa ligne par sa clé de carte ; quand
