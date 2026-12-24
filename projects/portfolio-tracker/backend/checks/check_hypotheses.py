@@ -86,6 +86,8 @@ class Lit:
         if "REFUSÉS" in message:
             self.vus.append(message.split("PAR LA VÉRIFICATION")[1])
             return {"faits": []}, .001
+        if consigne.startswith("Vous relisez les notes"):
+            return {"notes": []}, 0.0
         i = next(x.split(" = ")[0] for x in message.split("parmi ")[1].split(" — toutes")[0].split("; ") if "recherche et dév" in x)
         return {"faits": [{"quoi": "R&D du trimestre", "perimetre": "société", "debut": "2026-07-01", "fin": "2026-09-30", "statut": "realise", "portee": "societe", "lignes": [i], "unite": "$",
                            "nature": "sur_une_periode", "document": "D1", "phrase": TAB[3], "ecrit": "417,087", "echelle": self.ech}]}, .001

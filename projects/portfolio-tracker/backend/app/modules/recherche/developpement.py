@@ -92,12 +92,16 @@ def retenir(ls: Sequence[m7.Ligne], reponses: Sequence[Any], textes: Mapping[str
     return tuple(out), tuple(manques)
 
 
-async def calendrier(appel: Any, k: m7.Classeur, *, documents: str, textes: Mapping[str, str], raison: str, le: str, taux_de_base: str) -> tuple[tuple[Calendrier, ...], tuple[str, ...]]:
+async def calendrier(appel: Any, k: m7.Classeur, *, documents: str, textes: Mapping[str, str], raison: str, le: str, taux_de_base: str, derniere: Mapping[str, Any] | None = None) -> tuple[tuple[Calendrier, ...], tuple[str, ...]]:
     ls = lignes(k)
     if not ls:
         return (), ()
     msg = (f"SOCIÉTÉ : {raison}\n\n{documents}\n\n{CONSIGNE}\n\nNous sommes le {le}.\nTAUX DE BASE (essais comparables)\n{taux_de_base or 'aucun fait : dites-le'}\n\nLIGNES\n"
            + json.dumps([{"id": f"P{i}", "ligne": x.nom} for i, x in enumerate(ls, 1)], ensure_ascii=False))
+    avant = {(tuple(h["ligne"]), h["variable"]): h["valeurs"][0] for h in (derniere or {}).get("hypotheses", ())}
+    dits = [f"P{i} : " + " ; ".join(f"{c} {v['bas']:g} / {v['central']:g} / {v['haut']:g}" for c, w in VARIABLES.items() if (v := avant.get((x.cle, w)))) for i, x in enumerate(ls, 1) if any((x.cle, w) in avant for w in VARIABLES.values())]
+    if dits:                                # on révise, on ne refait pas
+        msg += "\n\nVOTRE DERNIÈRE ESTIMATION (reprenez-la telle quelle, sauf si un document la contredit : dites alors lequel dans \"raisonnement\")\n" + "\n".join(dits)
     n = int(coeur.referentiel()["societe"]["reponses"])
     premiere = await appel("Vous êtes analyste financier. Vous répondez en JSON.", msg, 0.3)      # la première met le dossier en cache, les autres le lisent
     autres = await asyncio.gather(*(appel("Vous êtes analyste financier. Vous répondez en JSON.", msg, 0.3) for _ in range(n - 1)))
@@ -151,8 +155,8 @@ def lire_partage(ids: Mapping[str, float], reponses: Sequence[Any]) -> dict[str,
     return {i: tuple(min(v / max(1.0, trop), ids[i]) for v in x) for i, x in med.items()}  # type: ignore[misc]
 
 
-async def partager(appel: Any, ls: Sequence[tuple[str, str]], pics: Mapping[tuple[str, str], Any], noms: Mapping[tuple[str, str], str], *, raison: str, le: str, faits: str
-                   ) -> dict[tuple[str, str], tuple[float, float, float]] | None:
+async def partager(appel: Any, ls: Sequence[tuple[str, str]], pics: Mapping[tuple[str, str], Any], noms: Mapping[tuple[str, str], str], *, raison: str, le: str, faits: str,
+                   dernieres: Mapping[tuple[str, str], tuple[float, float, float]] | None = None) -> dict[tuple[str, str], tuple[float, float, float]] | None:
     """La part servie de chaque ligne d'un même marché, jugées ensemble ; rend la part de SES clients possibles."""
     bassin = {li: clients(pics[li].estimation.retenus[0]) or 0.0 for li in ls}
     large = max(bassin.values())
@@ -161,6 +165,7 @@ async def partager(appel: Any, ls: Sequence[tuple[str, str]], pics: Mapping[tupl
     seuls = {li: next(g.central for g in pics[li].estimation.retenus[0].termes if g.id == "part_servie") for li in ls}
     msg = (f"SOCIÉTÉ : {raison}\n\n{CONSIGNE_PARTAGE}\n\nNous sommes le {le}. Clients de ce marché par an : {large:,.0f}.\nPRODUITS DE LA SOCIÉTÉ\n"
            + "\n".join(f"{i} = {noms[li]} : clients possibles {bassin[li]:,.0f}, soit au plus {plafonds[i]:.2f} du marché ; jugé SEUL, il en servait {seuls[li]:.0%}" for i, li in ids.items())
+           + ("\n\nVOTRE DERNIÈRE RÉPARTITION (gardez-la, sauf si un fait la contredit)\n" + " ; ".join(f"{i} {' / '.join(f'{v * plafonds[i]:.2f}' for v in dernieres[li])}" for i, li in ids.items() if li in dernieres) if dernieres else "")
            + f"\n\nFAITS DU CARNET\n{faits}")
     n = int(coeur.referentiel()["societe"]["reponses"])
     med = lire_partage(plafonds, await asyncio.gather(*(appel("Vous êtes analyste financier. Vous répondez en JSON.", msg, 0.3) for _ in range(n))))

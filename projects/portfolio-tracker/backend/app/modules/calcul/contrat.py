@@ -20,7 +20,7 @@ from __future__ import annotations
 from dataclasses import dataclass, field
 from typing import Any, Awaitable, Callable, Mapping, Sequence
 
-VERSION_CONTRAT = "1.4.0"   # 1.4.0 (2026-12-24) : `recalculer`, un jugement corrigé sans modèle ; `Question.jeu`, le calcul par filtres d'un produit pas encore vendu ; 1.3.0 : un terme garde la clé des faits du carnet dont il vient (`cles`) ; 1.2.0 (2026-12-23) : un seul modèle par ligne, déroulé d'année en année (`choix`, `precedent`) ; 1.1.0 (2026-12-23) : un manque porte un besoin stable, trié par ce qu'il changerait
+VERSION_CONTRAT = "1.5.0"   # 1.5.0 (2026-12-24) : `derniere`, une estimation se révise ; 1.4.0 : `recalculer`, un jugement corrigé sans modèle ; `Question.jeu`, le calcul par filtres d'un produit pas encore vendu ; 1.3.0 : un terme garde la clé des faits du carnet dont il vient (`cles`) ; 1.2.0 (2026-12-23) : un seul modèle par ligne, déroulé d'année en année (`choix`, `precedent`) ; 1.1.0 (2026-12-23) : un manque porte un besoin stable, trié par ce qu'il changerait
 NOM_DU_MODULE = "calcul"
 
 FAIT, PREVISION, JUGEMENT = "fait", "prevision", "jugement"
@@ -146,13 +146,15 @@ async def evaluer(appel: Appel, question: Question, calcul: Calcul) -> Avis:
 
 async def estimer(appel: Appel, question: Question, faits: Sequence[Grandeur], unites: Mapping[str, Mapping[str, Any]],
                   *, bornes: Sequence[Any] = (), choix: Sequence[Mapping[str, Any]] = (),
-                  precedent: Mapping[str, tuple[float, float, float]] | None = None, avant: Sequence[tuple[float, float, float]] = ()) -> Estimation:
+                  precedent: Mapping[str, tuple[float, float, float]] | None = None, avant: Sequence[tuple[float, float, float]] = (),
+                  derniere: Mapping[str, tuple[float, float, float]] | None = None) -> Estimation:
     """Les calculs types ; si aucun ne tient, la formule libre : écrire, vérifier par le code, évaluer, corriger ; puis juger à la médiane et poser contre les `bornes` (module
     `ordres`). `choix` : le modèle de la ligne déjà monté pour une autre année, repris tel quel (les faits et leurs cases ne se
     rediscutent pas chaque année) ; `precedent` : les jugements de l'année d'avant, montrés à ceux qui jugent. `avant` : nos
-    estimations des années précédentes, dont la dernière porte une année que rien de publié ne chiffre. `unites` : celles du carnet (unité → dimension, facteur)."""
+    estimations des années précédentes, dont la dernière porte une année que rien de publié ne chiffre. `derniere` : les
+    jugements de la dernière estimation de cette même période, gardés tant qu'aucun fait ne les contredit. `unites` : celles du carnet (unité → dimension, facteur)."""
     from . import atelier
-    return await atelier.estimer(appel, question, faits, unites, bornes=bornes, choix=choix, precedent=precedent, avant=avant)
+    return await atelier.estimer(appel, question, faits, unites, bornes=bornes, choix=choix, precedent=precedent, avant=avant, derniere=derniere)
 
 
 def recalculer(calcul: Mapping[str, Any], jugements: Mapping[str, tuple[float, float, float]]) -> dict[str, Any]:

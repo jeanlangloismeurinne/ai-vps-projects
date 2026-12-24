@@ -14,8 +14,8 @@ mutations=(
 "app/modules/recherche/releve.py¦    for x in reversed(lignes[max(0, i - portee):i + 1]):¦    for x in lignes[max(0, i - portee):i + 1]:¦[S3] l'échelle est celle"
 "app/modules/recherche/releve.py¦                if tete and tete != ech:¦                if False:¦[S3] un montant lu"
 "app/modules/recherche/rangement.py¦\"faits\": sorted(s.cles),¦\"faits\": [],¦[S4] un fait montré"
-"app/modules/recherche/rangement.py¦\"les ventes ont été estimées de nouveau\" if estimations and¦\"les ventes ont été estimées de nouveau\" if False and¦[S4] des ventes estimées"
-"app/modules/recherche/rangement.py¦\"l'historique publié ou le classeur a changé\" if x[\"vu\"] != _vu(k)¦\"l'historique publié ou le classeur a changé\" if False¦[S4] un historique publié"
+"app/modules/recherche/rangement.py¦\"les ventes ont été estimées de nouveau\" if genre == SOCIETE and¦\"les ventes ont été estimées de nouveau\" if False and¦[S4] des ventes estimées"
+"app/modules/recherche/rangement.py¦\"l'historique publié ou le classeur a changé\" if x[\"vu\"] != _vu(k, genre)¦\"l'historique publié ou le classeur a changé\" if False¦[S4] un historique publié"
 "app/modules/recherche/rangement.py¦    if isinstance(e, HypothesesRangees):¦    if False:¦[S4] acceptées"
 )
 source "$(dirname "$0")/_negatif.sh"

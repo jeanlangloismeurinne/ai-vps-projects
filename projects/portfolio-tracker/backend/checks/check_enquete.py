@@ -124,11 +124,16 @@ def rel(doc, phrase, ecrit, quoi, unite, portee, ech="unite", nature="a_une_date
 
 
 class Joues:
-    def __init__(self, web=True, prix=1e-3, faux=False, trouve=None):
+    def __init__(self, web=True, prix=1e-3, faux=False, trouve=None, conteste=""):
+        self.conteste = conteste
         self.appels, self.demandes, self.web, self.prix, self.faux, self.trouve, self.vus = [], [], web, prix, faux, trouve, []
 
     async def completer(self, *, consigne, message, temperature, max_jetons):
         def dit(nom): self.appels.append(nom)
+        if consigne.startswith("Vous relisez les notes"):
+            dit("relecture")
+            ns = message.split("\n\n")[1:]
+            return {"notes": [{"id": n.split("\n")[0], "la_phrase_dit": "autre chose", "verdict": "autre_grandeur" if self.conteste and self.conteste in n else "conforme"} for n in ns]}, self.prix
         if consigne.startswith("Vous êtes documentaliste"):
             dit("mots")
             return {"recherches": [{"id": f"M{n}", "traduction": "durée du traitement", "mots": f"median time on treatment {len(self.appels)} {n}"} for n in (1, 2, 3)]}, self.prix
@@ -231,6 +236,25 @@ r11 = mener(Joues(trouve=[REM]), (d11 := CN.DepotMemoire()))
 m12 = Joues(trouve=[{**REM, "publieur": "Jane Doe"}])
 chk(lambda: mener(m12, CN.DepotMemoire()) and any(n["contenu"].get("preuve", {}).get("phrase") == WEB[4] for n in asyncio.run(d11.notes("X"))) and any("Jane Doe" in x for x in m12.vus),
     "[Q4] celui qui parle est nommé au-dessus de sa phrase ; un nom absent du passage reste refusé")
+m14, d14 = Joues(conteste="durée médiane de traitement"), CN.DepotMemoire()
+r14 = mener(m14, d14)
+QUOIS = [n["contenu"]["quoi"] for n in asyncio.run(d14.notes("X")) if n["genre"] == "fait"]
+chk(lambda: "malades" in QUOIS and "durée médiane de traitement" not in QUOIS and any("la phrase dit : « autre chose »" in x for x in m14.vus) and r14.estimation.trio is not None,
+    "[Q4] un fait mal nommé est renvoyé avec ce que dit sa phrase, puis n'entre pas ; les autres entrent")
+from app.modules.recherche import relecture as RL  # noqa: E402
+chk(lambda: RL.ligne_de_tableau("Hyperscale\t60.1\t48.7\t35.1\t23%\t71%") and not RL.ligne_de_tableau("shares of data-center revenue at roughly Microsoft 18%, Meta 13%, Amazon 9%, Google 9%, and Oracle about 5%, about half the data-center book from those five"),
+    "[Q4] une ligne de tableau n'est pas une énumération en prose")
+
+
+class Relu:
+    def __init__(self, v): self.v = v
+    async def __call__(self, c, m, t): return {"notes": [{"id": "N1", "la_phrase_dit": "x", "verdict": self.v}]}
+
+
+LU = [x.fait for x in asyncio.run(carnet(fait("Beta\t$60.1 million\t$48.7\t$35.1", "60.1", "dt"))).faits]
+PROSE = [x.fait for x in CR.faits][:1]
+chk(lambda: list(asyncio.run(RL.relire(Relu("partie_ou_total"), LU)).values())[0][0] == "conforme" and list(asyncio.run(RL.relire(Relu("partie_ou_total"), PROSE)).values())[0][0] == "partie_ou_total"
+    and asyncio.run(RL.relire(Relu("peut-être"), PROSE)) == {}, "[Q4] le relecteur ne conteste pas une colonne voisine ; un verdict inconnu ne compte pas")
 KT, MT, DT = biotech(), Joues(), CN.DepotMemoire()
 TR = asyncio.run(C.trajectoire(KT, emetteur="X", ligne=L, colonnes=("2027", "2028", "2029"), plafond_usd=1.0, raison_sociale="X Inc.", moyens=MT, carnet=DT, le=LE))
 BT = [n["contenu"]["besoin"] for n in asyncio.run(DT.notes("X")) if n["contenu"].get("besoin")]
@@ -247,6 +271,23 @@ chk(lambda: len(XE.contenu["faits"]) == 3 and set(XE.contenu["faits"]) <= CLES a
 MR = Joues()
 asyncio.run(C.trajectoire(KT, emetteur="X", ligne=L, colonnes=("2027", "2028", "2029"), plafond_usd=1.0, raison_sociale="X Inc.", moyens=MR, carnet=DT, le=LE))
 chk(lambda: MR.appels.count("cases") == 1, "[Q4] le modèle de la ligne se monte une fois, puis se déroule d'année en année")
+class Revise(Joues):
+    """Le même analyste, d'une autre humeur : il jugerait autrement s'il repartait de zéro."""
+    async def completer(self, *, consigne, message, temperature, max_jetons):
+        if "Partez des REPÈRES CALCULÉS" in consigne:
+            self.vus.append(message)
+        return await super().completer(consigne=consigne, message=message, temperature=temperature, max_jetons=max_jetons)
+
+
+DER = asyncio.run(C.derniere_estimation(ET, "X", L))
+MV = Revise()
+TV = asyncio.run(C.trajectoire(KE, emetteur="X", ligne=L, colonnes=("2027",), plafond_usd=1.0, raison_sociale="X Inc.", moyens=MV, carnet=DT, le=LE, derniere=DER))
+chk(lambda: DER["modele"] and MV.appels.count("cases") == 0 and all("dernière estimation de cette MÊME période : part_servie = 0.45 / 0.5 / 0.55" in x for x in MV.vus) and TV.annees[0].trio == TE.annees[0].trio,
+    "[Q4] une estimation se révise : même modèle, derniers jugements sous les yeux de ceux qui jugent")
+DAUTRE = {**DER, "annees": [{**a, "fin": "2020-12-31"} for a in DER["annees"]]}
+MA = Revise()
+asyncio.run(C.trajectoire(KE, emetteur="X", ligne=L, colonnes=("2027",), plafond_usd=1.0, raison_sociale="X Inc.", moyens=MA, carnet=DT, le=LE, derniere=DAUTRE))
+chk(lambda: not any("MÊME période" in x for x in MA.vus), "[Q4] les jugements d'un autre exercice ne servent pas à celui-ci")
 TP = asyncio.run(C.trajectoire(KT, emetteur="X", ligne=L, colonnes=("2027", "2028"), plafond_usd=.004, raison_sociale="X Inc.", moyens=Joues(), carnet=CN.DepotMemoire(), le=LE))
 chk(lambda: any("2028" in x and "plafond" in x for x in TP.signaux), "[Q4] une année que le plafond empêche est nommée")
 sys.exit(B.summary())

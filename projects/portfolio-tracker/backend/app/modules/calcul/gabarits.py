@@ -338,9 +338,13 @@ def implique(n,o,J,F):
         an=o["population"][1]*pc*J["part_servie"][1]
         if b: s.append((an>=b[0],f"{an:,.0f} clients servis dans l'année, contre {b[0]:,.0f} déjà servis en {b[1]:g} jours"))
     return s
-async def juger(appel,question,n,o,F,milieu,N=5,precedent=None):
+async def juger(appel,question,n,o,F,milieu,N=5,precedent=None,derniere=None):
     noms=a_juger(n,o); rp=reperes(n,o,F,milieu)
-    if precedent:
+    if derniere:                             # on révise une estimation, on ne la refait pas : elle tient tant que rien ne la contredit
+        for x in noms:
+            v=derniere.get(f"{n}.{x}")
+            if v: rp.append(f"votre dernière estimation de cette MÊME période : {x} = {v[0]:.3g} / {v[1]:.3g} / {v[2]:.3g} ; reprenez-la telle quelle, sauf si un fait du carnet la contredit : dites alors lequel")
+    elif precedent:
         for x in noms:
             v=precedent.get(f"{n}.{x}")
             if v and x!="croissance_par_trimestre":
@@ -373,7 +377,7 @@ FORMULES = {"prolonger_les_ventes": "ventes récentes × (1 + croissance par tri
             "clients_par_filtres": "clients possibles × profil × étape × accès × part servie × durée × prix net × (1 + reste du monde)"}
 
 
-async def suite(appel,q,faits,avant,N,bornes=()):
+async def suite(appel,q,faits,avant,N,bornes=(),derniere=None):
     """`avant` : nos estimations des années précédentes, de la plus ancienne à la plus récente. Un calcul, ou Non."""
     F={g.id:_vers(g) for g in faits if g.source!=C.CALCULE}; n="suite_de_l_annee"
     milieu=date.fromisoformat(q.debut)+(date.fromisoformat(q.fin)-date.fromisoformat(q.debut))/2
@@ -382,7 +386,7 @@ async def suite(appel,q,faits,avant,N,bornes=()):
        "_reperes":[f"nos estimations d'année en année : {' ; '.join(md(x[1]) for x in avant)}"]+([f"croissances d'une année sur l'autre, de la plus ancienne à la plus récente : {', '.join(f'{100*(b[1]/a[1]-1):+.0f} %' for a,b in zip(avant,avant[1:]))}"] if len(avant)>1 else [])
                   +["à long terme, aucune activité ne croît plus vite que l'économie mondiale, environ 4 à 6 % par an : la croissance de cette année est sur le chemin qui y mène"]
                   +[f"{b.nom} : {md(b.valeur)} $" for b in bornes]}
-    J,rp=await juger(appel,q.texte,n,o,F,milieu,N)
+    J,rp=await juger(appel,q.texte,n,o,F,milieu,N,None,derniere)
     b,m,h,w,t=calculer(n,o,J)
     ts=[C.Grandeur(c,quoi_juger(n,c,o)[1],*t[c],(),unite="croissance",genre=C.JUGEMENT,origine=J[c][4][0] if J[c][4] else "") if c in J else
         C.Grandeur(c,"notre estimation de l'année d'avant",*t[c],(("$",1),("an",-1)),origine="calculée par le code") for c,_ in w]
@@ -406,7 +410,7 @@ def _reprendre(choix, F):
     return {"gabarits": [{**g, "cases": {c: {**x, "faits": [ids[m] for m in x["faits"] if m in ids]} for c, x in g["cases"].items()}} for g in choix]}
 
 
-async def par_calculs_types(appel, q, faits, choix=(), precedent=None):
+async def par_calculs_types(appel, q, faits, choix=(), precedent=None, derniere=None):
     """Remplir les cases (deux renvois au plus), juger à la médiane, calculer. Rend (calculs, motifs, manques, choix, jugements)."""
     r = K.referentiel()
     jeu, consigne = (PIC, C_CASES + C_PIC) if q.jeu == C.AU_PIC else (GAB, C_CASES)
@@ -460,7 +464,7 @@ async def par_calculs_types(appel, q, faits, choix=(), precedent=None):
         motifs.append(f"{ote} retiré : un parc de clients est publié, ses seules arrivées ne font pas le chiffre d'affaires")
     for n, x in poses.items():
         par_les_comptes(n, x, F, milieu.year - 1)
-    rendus = await asyncio.gather(*(juger(appel, q.texte, n, x, F, milieu, int(r["jugements"]), precedent) for n, x in poses.items()), return_exceptions=True)
+    rendus = await asyncio.gather(*(juger(appel, q.texte, n, x, F, milieu, int(r["jugements"]), precedent, derniere) for n, x in poses.items()), return_exceptions=True)
     calculs, juges = [], {}
     for (n, x), rendu in zip(poses.items(), rendus):
         if isinstance(rendu, Non):

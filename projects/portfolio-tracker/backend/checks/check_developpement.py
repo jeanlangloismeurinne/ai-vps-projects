@@ -78,6 +78,7 @@ DOC = ["About 55,000 patients are diagnosed each year.", *RV1]
 
 class Doc:
     async def lignes(self, d): return DOC
+    async def completer(self, **kw): return {"notes": []}, 0.0
     async def citer(self, x, **kw):
         self.ech = x["echelle"]
         return 0.0, C.Piece(document="dos", extrait=x["phrase"], rang="societe", date="2026-11-04", cabinet="", periode="")

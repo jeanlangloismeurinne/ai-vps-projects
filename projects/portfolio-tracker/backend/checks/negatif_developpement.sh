@@ -14,7 +14,7 @@ mutations=(
 "app/modules/recherche/releve.py¦                if j is None or not seul(lignes[j]):¦                if j is None:¦[D3] un chiffre seul sans voisin"
 "app/modules/recherche/releve.py¦        return next((x for x in connues if nu(x) == nu(u)), u)¦        return u¦[D3] une unité mal"
 "app/modules/recherche/releve.py¦                if chiffre_indecidable(sources,¦                if False and chiffre_indecidable(sources,¦[D3] le fait d'un graphique"
-"app/modules/recherche/rangement.py¦if n[\"contenu\"].get(\"genre\", SOCIETE) == genre]¦]¦[D4] rangé à part"
+"app/modules/recherche/rangement.py¦if n[\"contenu\"].get(\"genre\", SOCIETE) == genre]      #¦]      #¦[D4] rangé à part"
 "app/modules/recherche/rangement.py¦\"manques\": list(d.manques), \"faits\": sorted(faits)¦\"manques\": list(d.manques), \"faits\": []¦[D4] un fait rayé"
 "app/modules/recherche/releve.py¦                        and echelle_du_tableau(sources,¦                        and False and echelle_du_tableau(sources,¦[D3] « 55,000 patients »"
 "app/modules/recherche/developpement.py¦abs(sum(x[1] for x in t.values()) - 1) > 0.02¦False¦[D5] des parts"

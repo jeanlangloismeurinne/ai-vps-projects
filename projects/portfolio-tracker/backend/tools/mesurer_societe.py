@@ -40,7 +40,8 @@ async def main(emetteur: str, conserver: bool, lire: bool, ranger: bool) -> None
                     moyens = M8.moyens_reels(emetteur=emetteur, connaissance=M3.depot_base(conn), recueil=R.depot_base(conn), emetteurs=E.depot_base(conn), outils=None, evaluateur=None,
                                              modele=R.modele_reel(R.outils_reels(clef_moteur=""), clef_modele=os.environ["DEEPINFRA_API_KEY"]), le=le)
                     e = await M8.juger_la_societe(k, emetteur=emetteur, raison_sociale=(await E.lire_fiche(E.depot_base(conn), emetteur)).raison_sociale, moyens=moyens, carnet=memoire, le=le,
-                                                  estimations=est, lire_le_dossier=lire)
+                                                  estimations=est, lire_le_dossier=lire,
+                                                  derniere=None if "--neuf" in sys.argv else await M8.derniers_jugements(M8.depot_des_hypotheses(conn), emetteur))
                     raise T._Annule
             except T._Annule:
                 pass

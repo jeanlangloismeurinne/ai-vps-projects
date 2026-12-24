@@ -55,7 +55,8 @@ async def main(emetteur: str, seulement: list[tuple[str, str]], conserver: bool,
                     moyens = M8.moyens_reels(emetteur=emetteur, connaissance=M3.depot_base(conn), recueil=R.depot_base(conn), emetteurs=m1, outils=outils, evaluateur=evaluateur,
                                              modele=R.modele_reel(R.outils_reels(clef_moteur=""), clef_modele=os.environ["DEEPINFRA_API_KEY"]), le=le)
                     x = await M8.developper(k, emetteur=emetteur, raison_sociale=(await E.lire_fiche(m1, emetteur)).raison_sociale, moyens=moyens, carnet=memoire, le=le, plafond_usd=plafond,
-                                            seulement=seulement, au_dehors=web)
+                                            seulement=seulement, au_dehors=web,
+                                            derniere=None if "--neuf" in sys.argv else await M8.derniers_jugements(M8.depot_des_hypotheses(conn), emetteur, "developpement"))
                     raise T._Annule
             except T._Annule:
                 pass

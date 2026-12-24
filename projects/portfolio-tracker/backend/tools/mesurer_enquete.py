@@ -62,7 +62,8 @@ async def main(emetteur: str, ligne: tuple[str, str], col: str, conserver: bool,
                     moyens = M8.moyens_reels(emetteur=emetteur, connaissance=M3.depot_base(conn), recueil=R.depot_base(conn), emetteurs=m1, outils=outils, evaluateur=evaluateur,
                                              modele=R.modele_reel(R.outils_reels(clef_moteur=""), clef_modele=os.environ["DEEPINFRA_API_KEY"]), le=le)
                     tr = await M8.trajectoire(k, emetteur=emetteur, ligne=ligne, colonnes=col.split(","), raison_sociale=(await E.lire_fiche(m1, emetteur)).raison_sociale,
-                                          moyens=moyens, carnet=memoire, le=le, plafond_usd=plafond or 0.4, au_dehors=web)
+                                          moyens=moyens, carnet=memoire, le=le, plafond_usd=plafond or 0.4, au_dehors=web,
+                                          derniere=None if "--neuf" in sys.argv else await M8.derniere_estimation(M8.depot_des_estimations(conn), emetteur, ligne))
                     raise T._Annule
             except T._Annule:
                 pass

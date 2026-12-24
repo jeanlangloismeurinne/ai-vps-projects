@@ -47,7 +47,7 @@ mutations=(
 "app/modules/calcul/gabarits.py¦        if not refus and not poses:¦        if False:¦[K5] aucun calcul proposé"
 "app/modules/calcul/coeur.py¦            if nq > float(referentiel()[\"trimestres_max_de_prolongation\"]):¦            if False:¦[K2] la formule libre non plus"
 "app/modules/calcul/gabarits.py¦    if choix:  ¦    if False:  ¦[K5] le modèle d'une ligne"
-"app/modules/calcul/gabarits.py¦    if precedent:¦    if False:¦[K5] le jugement de l'année d'avant"
+"app/modules/calcul/gabarits.py¦    elif precedent:¦    elif False:¦[K5] le jugement de l'année d'avant"
 "app/modules/calcul/gabarits.py¦                if K.deja_compris(F[p].g,F[f].g):¦                if False:¦[K5] « représentant plus"
 "app/modules/calcul/coeur.py¦ and deja_compris(t[a], t[b]):¦ and False:¦[K2] la formule libre non plus ne compte"
 "app/modules/calcul/gabarits.py¦        if u==\"part\" and v[1]>1:¦        if False:¦[K5] deux parts"

@@ -281,9 +281,10 @@ async def _libre(appel: C.Appel, q: C.Question, faits: Sequence[C.Grandeur], uni
 
 async def estimer(appel: C.Appel, q: C.Question, faits: Sequence[C.Grandeur], unites: Mapping[str, Mapping[str, Any]],
                   *, bornes: Sequence[O.Borne] = (), choix: Sequence[Mapping[str, Any]] = (),
-                  precedent: Mapping[str, tuple[float, float, float]] | None = None, avant: Sequence[tuple[float, float, float]] = ()) -> C.Estimation:
+                  precedent: Mapping[str, tuple[float, float, float]] | None = None, avant: Sequence[tuple[float, float, float]] = (),
+                  derniere: Mapping[str, tuple[float, float, float]] | None = None) -> C.Estimation:
     r = K.referentiel()
-    calculs, motifs, manques, choix, juges = await G.par_calculs_types(appel, q, faits, choix, precedent)
+    calculs, motifs, manques, choix, juges = await G.par_calculs_types(appel, q, faits, choix, precedent, derniere)
     tenus, signaux = [], []
     for c in calculs:
         v = O.controler(c.nom, c.bas, c.central, c.haut, bornes)
@@ -298,7 +299,7 @@ async def estimer(appel: C.Appel, q: C.Question, faits: Sequence[C.Grandeur], un
         return C.Estimation((), None, (), (*motifs, "aucun calcul ne tient pour ce produit pas encore vendu"), tuple(manques), 1, str(r["version"]), choix=choix, juges=juges)
     if not sains and avant:                      # une année lointaine que rien de publié ne porte : l'année d'avant, et une croissance qui s'use
         try:
-            c, j = await G.suite(appel, q, faits, avant, int(r["jugements"]), bornes)
+            c, j = await G.suite(appel, q, faits, avant, int(r["jugements"]), bornes, derniere)
         except G.Non as exc:
             motifs.append(str(exc))
         else:

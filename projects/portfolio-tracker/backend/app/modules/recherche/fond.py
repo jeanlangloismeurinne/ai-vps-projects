@@ -163,7 +163,8 @@ def faire_reel(ds: P.Depots, *, emetteur: str, raison_sociale: str, moyens: Any,
     async def faire(x: Tache, d: P.Dossier, plafond: float) -> tuple[str, str, float, float]:
         kw = {"emetteur": emetteur, "raison_sociale": raison_sociale, "moyens": moyens, "carnet": ds.carnet, "le": le}
         if x.nature == VENTES:
-            t = await releve.trajectoire(d.k, ligne=x.ligne, colonnes=[c.id for c in P._annees(d.k)], plafond_usd=plafond, **kw)
+            t = await releve.trajectoire(d.k, ligne=x.ligne, colonnes=[c.id for c in P._annees(d.k)], plafond_usd=plafond,
+                                         derniere=await R.derniere_estimation(ds.estimations, emetteur, x.ligne), **kw)
             m, w = sum(e.modeles_usd for e in t.annees), sum(e.web_usd for e in t.annees)
             try:
                 await R.ranger(ds.estimations, d.k, t, emetteur=emetteur, ligne=x.ligne, le=le)
@@ -171,13 +172,13 @@ def faire_reel(ds: P.Depots, *, emetteur: str, raison_sociale: str, moyens: Any,
                 return ECHEC, str(exc), m, w
             return FAIT, "", m, w
         if x.nature == SOCIETE:
-            s = await releve.juger_la_societe(d.k, estimations=d.ventes, **kw)
+            s = await releve.juger_la_societe(d.k, estimations=d.ventes, derniere=await R.derniers_jugements(ds.hypotheses, emetteur, R.SOCIETE), **kw)
             try:
                 await R.ranger_hypotheses(ds.hypotheses, d.k, s, emetteur=emetteur, le=le)
             except R.EstimationRefusee as exc:
                 return ECHEC, str(exc), s.usd, 0.0
             return FAIT, "", s.usd, 0.0
-        v = await releve.developper(d.k, plafond_usd=plafond, **kw)
+        v = await releve.developper(d.k, plafond_usd=plafond, derniere=await R.derniers_jugements(ds.hypotheses, emetteur, R.DEVELOPPEMENT), **kw)
         w = sum(e.web_usd for e in v.pics.values())
         try:
             await R.ranger_developpement(ds.hypotheses, d.k, v, emetteur=emetteur, le=le)

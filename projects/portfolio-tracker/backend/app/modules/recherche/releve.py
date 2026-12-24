@@ -27,6 +27,7 @@ from . import contrat as C
 from . import dehors as DH
 from . import developpement as DV
 from . import rangement
+from . import relecture as RL
 from . import dossier as D
 from . import enquete as Q
 from . import grandeurs as G
@@ -207,6 +208,7 @@ class _Passage:
     async def noter(self, objet: Any, docs: Mapping[str, C.DocumentMontre], rangeur: Rangeur, au_dehors: bool = False) -> tuple[int, list[str]]:
         """Les faits proposés, cités par M3, établis par le carnet, rangés ; rend (nombre de nouveaux, refus)."""
         refus, neufs = [], 0
+        candidats: list[tuple[str, CN.Fait]] = []
         connus = (await CN.lire(self.carnet, self.emetteur, le=self.le)).faits
         faits = objet.get("faits") if isinstance(objet, Mapping) else None
         for f in faits if isinstance(faits, list) else ():
@@ -257,6 +259,16 @@ class _Passage:
             copie = self._libelle_recopie(fait, connus)
             if copie:
                 refus.append(f"{quoi} : {copie}")
+                continue
+            candidats.append((quoi, fait))
+        # La seconde lecture : un autre regard, qui ne voit que la phrase, sur l'étiquette de chaque fait neuf.
+        deja = {n["cle"] for n in await self.carnet.notes(self.emetteur) if n["genre"] == CN.FAIT} if candidats else set()
+        a_relire = list({f.cle: f for _, f in candidats if f.cle not in deja}.values())
+        avis = await RL.relire(self.appel, a_relire) if a_relire else {}
+        for quoi, fait in candidats:
+            verdict, dit = avis.get(fait.cle, (RL.CONFORME, ""))
+            if verdict != RL.CONFORME:
+                refus.append(f"{quoi} : {RL.VERDICTS[verdict]} ; à la relecture, la phrase dit : « {dit} » ; renommez le fait pour ce que ce nombre mesure, ou abandonnez-le")
                 continue
             neufs += await CN.noter(self.carnet, fait) is not None
         self.neufs += neufs
@@ -340,13 +352,14 @@ class _Passage:
             self.refus.append("base de la ligne : aucune majorité, à trancher par vous")
 
     # ── 3. l'estimation
-    async def estimer(self, choix: Sequence[Mapping[str, Any]] = (), precedent: Mapping[str, Any] | None = None, avant: Sequence[tuple[float, float, float]] = ()) -> CA.Estimation:
+    async def estimer(self, choix: Sequence[Mapping[str, Any]] = (), precedent: Mapping[str, Any] | None = None, avant: Sequence[tuple[float, float, float]] = (),
+                      derniere: Mapping[str, Any] | None = None) -> CA.Estimation:
         lu = await self.lu()
 
         async def appel(consigne: str, message: str, temperature: float) -> Any:
             return await self.appel(consigne, message, temperature)
         return await CA.estimer(appel, self.question, await self.faits(), CN.referentiel()["unites"], 
-                                 bornes=Q.bornes_du_reste(Q.bornes(self.k, lu, self.ligne, self.colonne, self.fin, au_pic=self.suppose_approuve), self.question, self.deja), choix=choix, precedent=precedent, avant=avant)
+                                 bornes=Q.bornes_du_reste(Q.bornes(self.k, lu, self.ligne, self.colonne, self.fin, au_pic=self.suppose_approuve), self.question, self.deja), choix=choix, precedent=precedent, avant=avant, derniere=derniere)
 
     # ── 4. ce qui manque
     async def chercher(self, manques: Sequence[CA.Manque], faites: list[str], evitees: list[str]) -> int:
@@ -400,7 +413,7 @@ class _Passage:
 
 async def enqueter(k: m7.Classeur, *, emetteur: str, ligne: tuple[str, str], colonne: str, raison_sociale: str, moyens: Moyens, carnet: CN.Depot, le: str,
                    plafond_usd: float | None = None, au_dehors: bool = True, choix: Sequence[Mapping[str, Any]] = (), precedent: Mapping[str, Any] | None = None,
-                   suppose_approuve: bool = False, avant: Sequence[tuple[float, float, float]] = ()) -> Enquete:
+                   suppose_approuve: bool = False, avant: Sequence[tuple[float, float, float]] = (), derniere: Mapping[str, Any] | None = None) -> Enquete:
     r = referentiel()["enquete"]
     p = _Passage(k, emetteur, ligne, colonne, raison_sociale, moyens, carnet, le, float(r["plafond_usd"]) if plafond_usd is None else plafond_usd, suppose_approuve)
     e: CA.Estimation | None = None
@@ -410,7 +423,7 @@ async def enqueter(k: m7.Classeur, *, emetteur: str, ligne: tuple[str, str], col
     try:
         ch = await p.lire_le_dossier()
         await p.etablir_la_base(ch)
-        e = await p.estimer(choix, precedent, avant)
+        e = await p.estimer(choix, precedent, avant, derniere)
         for _ in range(int(r["tours_de_recherche"])):
             if not au_dehors or not e.a_chercher:
                 arret = "rien à chercher" if au_dehors else "recherche au dehors coupée"
@@ -418,7 +431,7 @@ async def enqueter(k: m7.Classeur, *, emetteur: str, ligne: tuple[str, str], col
             if not await p.chercher(e.a_chercher, faites, evitees):
                 arret = "rien de neuf"
                 break
-            e = await p.estimer(precedent=precedent, avant=avant)      # des faits neufs : les cases se remplissent de nouveau
+            e = await p.estimer(precedent=precedent, avant=avant, derniere=derniere)      # des faits neufs : les cases se remplissent de nouveau
     except PlafondAtteint:
         arret = f"plafond de {p.plafond:.2f} $ atteint"
     lu = await p.lu()
@@ -442,13 +455,16 @@ class Trajectoire:
         return round(sum(e.modeles_usd + e.web_usd for e in self.annees), 6)
 
 
-async def trajectoire(k: m7.Classeur, *, emetteur: str, ligne: tuple[str, str], colonnes: Sequence[str], plafond_usd: float, **kw: Any) -> Trajectoire:
-    """Chaque année par la même enquête, sur le même carnet : ce qu'une année a fait chercher sert aux suivantes. Le plafond est commun."""
+async def trajectoire(k: m7.Classeur, *, emetteur: str, ligne: tuple[str, str], colonnes: Sequence[str], plafond_usd: float, derniere: Mapping[str, Any] | None = None, **kw: Any) -> Trajectoire:
+    """Chaque année par la même enquête, sur le même carnet : ce qu'une année a fait chercher sert aux suivantes. Le plafond est commun.
+    `derniere` : la dernière estimation rangée de la ligne (son contenu) ; on la révise, on ne repart pas de zéro."""
     par: dict[str, Enquete] = {}
     # Le modèle de la ligne se monte sur la première année entière à venir ; les autres le déroulent, chacune depuis celle d'avant.
     entamees = [c for c in colonnes if Q.acquis(k, tuple(ligne), next((x.fin for x in k.colonnes if x.id == c), "") or f"{int(c) if c.isdigit() else 1}-12-31")]
     ordre = [c for c in colonnes if c not in entamees] + entamees
-    modele: Sequence[Mapping[str, Any]] = ()
+    modele: Sequence[Mapping[str, Any]] = tuple((derniere or {}).get("modele") or ())
+    fins = {c.fin: c.id for c in k.colonnes if c.genre == m7.PROJECTION}         # par sa clôture : l'an prochain, l'année 1 en sera une autre
+    anciens = {fins[a["fin"]]: rangement.jugements_de(a["calculs"]) for a in (derniere or {}).get("annees", ()) if a["fin"] in fins}
     avant: Mapping[str, Any] | None = None
     for col in ordre:
         reste = plafond_usd - sum(e.modeles_usd + e.web_usd for e in par.values())
@@ -456,9 +472,9 @@ async def trajectoire(k: m7.Classeur, *, emetteur: str, ligne: tuple[str, str], 
             break
         faites = [par[c].trio for c in colonnes if c in par and c not in entamees]
         par[col] = e = await enqueter(k, emetteur=emetteur, ligne=ligne, colonne=col, plafond_usd=reste, choix=modele, precedent=None if col in entamees else avant,
-                                      avant=() if col in entamees or None in faites else tuple(faites), **kw)
+                                      avant=() if col in entamees or None in faites else tuple(faites), derniere=anciens.get(col), **kw)
         if e.estimation is not None and e.estimation.juges:
-            modele = modele or e.estimation.choix
+            modele = e.estimation.choix or modele
             avant = {**(avant or {}), **e.estimation.juges}
     annees = [par[c] for c in colonnes if c in par]
     signaux = [f"{c} : non estimée, plafond de {plafond_usd:.2f} $ atteint" for c in colonnes if c not in par]
@@ -569,7 +585,7 @@ def _dire(f: CN.Fait) -> str:
 
 
 async def juger_la_societe(k: m7.Classeur, *, emetteur: str, raison_sociale: str, moyens: Moyens, carnet: CN.Depot, le: str, estimations: Sequence[Any] = (),
-                           plafond_usd: float | None = None, lire_le_dossier: bool = True) -> Societe:
+                           plafond_usd: float | None = None, lire_le_dossier: bool = True, derniere: Mapping[str, Any] | None = None) -> Societe:
     from . import societe as SO
     p = _PassageSociete(k, emetteur, raison_sociale, moyens, carnet, le, float(referentiel()["enquete"]["plafond_usd"]) if plafond_usd is None else plafond_usd)
     if lire_le_dossier:
@@ -581,7 +597,7 @@ async def juger_la_societe(k: m7.Classeur, *, emetteur: str, raison_sociale: str
         ventes.append("toute la société, consensus des analystes : " + " ; ".join(f"{c} {v / 1e9:,.2f} Md$" for c, v in cons))
     connus = await p.connus()
     faits = "\n".join(_dire(f) for f in connus)
-    jugees, manques = await SO.juger(p.appel, k, raison=raison_sociale, le=le, ventes="\n".join(ventes) or "aucune", faits=faits)
+    jugees, manques = await SO.juger(p.appel, k, raison=raison_sociale, le=le, ventes="\n".join(ventes) or "aucune", faits=faits, derniere=derniere)
     return Societe(jugees, manques, tuple(p.refus), "\n".join(ventes), faits, round(p.modeles, 6), tuple(f.cle for f in connus),
                    tuple(e.rang for e in estimations if e.etat == "en_vigueur"))
 
@@ -626,7 +642,7 @@ async def _taux_de_base(p: _Passage, ch: C.Chemise) -> str:
 
 
 async def developper(k: m7.Classeur, *, emetteur: str, raison_sociale: str, moyens: Moyens, carnet: CN.Depot, le: str, plafond_usd: float, seulement: Sequence[tuple[str, str]] = (),
-                     au_dehors: bool = True) -> Developpement:
+                     au_dehors: bool = True, derniere: Mapping[str, Any] | None = None) -> Developpement:
     """Calendrier et probabilité de toutes les lignes en développement (une lecture), puis les ventes au pic de chacune, à l'année de son pic."""
     ls = DV.lignes(k)
     if not ls:
@@ -635,8 +651,9 @@ async def developper(k: m7.Classeur, *, emetteur: str, raison_sociale: str, moye
     ch = await moyens.dossier()
     taux = await _taux_de_base(p, ch)
     textes = {d.id: "\n".join(await moyens.lignes(d)) for d in ch.documents}
-    cals, manques = await DV.calendrier(p.appel, k, documents=ch.texte, textes=textes, raison=raison_sociale, le=le, taux_de_base=taux)
+    cals, manques = await DV.calendrier(p.appel, k, documents=ch.texte, textes=textes, raison=raison_sociale, le=le, taux_de_base=taux, derniere=derniere)
     pics: dict[tuple[str, str], Enquete] = {}
+    anciens = {tuple(h["ligne"]): h for h in (derniere or {}).get("hypotheses", ()) if h["variable"] == DV.PIC and h.get("calculs")}
     usd = p.modeles + p.web
     for c in cals:
         if seulement and c.ligne not in seulement:
@@ -645,15 +662,16 @@ async def developper(k: m7.Classeur, *, emetteur: str, raison_sociale: str, moye
             manques = (*manques, f"{c.nom} : ventes au pic non chiffrées, plafond de {plafond_usd:.2f} $ atteint")
             continue
         e = await enqueter(k, emetteur=emetteur, ligne=c.ligne, colonne=str(int(c.valeurs["annee_du_pic"][1])), raison_sociale=raison_sociale, moyens=moyens, carnet=carnet, le=le,
-                           plafond_usd=plafond_usd - usd, au_dehors=au_dehors, suppose_approuve=True)
+                           plafond_usd=plafond_usd - usd, au_dehors=au_dehors, suppose_approuve=True,
+                           choix=tuple(anciens.get(c.ligne, {}).get("modele") or ()), derniere=rangement.jugements_de(anciens[c.ligne]["calculs"]) if c.ligne in anciens else None)
         usd += e.modeles_usd + e.web_usd
         pics[c.ligne] = e
     p.modeles, p.web, p.plafond = usd, 0.0, plafond_usd + 0.1      # la dépense des lignes est commune ; juger leur partage est peu, et indispensable
-    pics, signaux = await _face_a_face(p, cals, pics)
+    pics, signaux = await _face_a_face(p, cals, pics, anciens)
     return Developpement(cals, pics, manques, taux, round(p.modeles, 6), signaux)
 
 
-async def _face_a_face(p: _Passage, cals: Sequence[Any], pics: dict[tuple[str, str], Enquete]) -> tuple[dict[tuple[str, str], Enquete], tuple[str, ...]]:
+async def _face_a_face(p: _Passage, cals: Sequence[Any], pics: dict[tuple[str, str], Enquete], anciens: Mapping[tuple[str, str], Mapping[str, Any]] | None = None) -> tuple[dict[tuple[str, str], Enquete], tuple[str, ...]]:
     """Deux produits de la société pour les mêmes clients se les partagent ; un client servi plus tôt manquera à la ligne suivante (dit, chiffré, jamais retiré en silence)."""
     pics, signaux = dict(pics), []
     noms = {x.cle: x.nom for x in p.k.lignes if x.genre == m7.REVENU and (x.cle in pics or p.k.ligne(x.cle) is not None and Q.vendue(p.k, x.cle))}
@@ -662,7 +680,8 @@ async def _face_a_face(p: _Passage, cals: Sequence[Any], pics: dict[tuple[str, s
         for li in ls:
             lu = await CN.lire(p.carnet, p.emetteur, le=p.le, ligne=li)
             vus |= {g.quoi: g for g in Q.grandeurs(p.k, lu, None, li, le=p.le)}
-        parts = await DV.partager(p.appel, ls, pics, noms, raison=p.raison, le=p.le, faits="\n".join(f"- {g.quoi[:260]} : {g.central:g} {g.unite}" for g in vus.values()))
+        dernieres = {li: (t["bas"], t["central"], t["haut"]) for li in ls for c in (anciens or {}).get(li, {}).get("calculs", ()) for t in c["termes"] if t["id"] == "part_servie" and str(t["appui"]).startswith("jugée avec")}
+        parts = await DV.partager(p.appel, ls, pics, noms, raison=p.raison, le=p.le, dernieres=dernieres if len(dernieres) == len(ls) else None, faits="\n".join(f"- {g.quoi[:260]} : {g.central:g} {g.unite}" for g in vus.values()))
         if parts is None:
             signaux.append(f"{' et '.join(noms[x] for x in ls)} visent les mêmes clients et leur partage n'a pas de majorité : leurs ventes ne s'additionnent pas")
             continue
