@@ -36,7 +36,7 @@ role: >
 5. **Le chat en langage naturel, à la fin** : une remarque traduite en corrections de `recherche.page_de_synthese` (aperçu, valeur comprise) ; l'accord reste un clic.
 
 **À vous, non bloquant** : retirer First Solar et Enphase des comparables de NVDA ; trancher l'objection sur sa marge (45 % à dix ans au lieu de 62) ; ACIE au-dessus du budget publié de ses clients dès
-l'année 2 ; la 2ᵉ ligne de RVMD non diminuée du passage du produit en 1ʳᵉ ligne ; sa part de malades servie, sans aucun fait pour elle ; la recherche de RVMD après l'année 5 (69 ou 22 $ par action).
+l'année 2 ; la 2ᵉ ligne de RVMD non diminuée du passage du produit en 1ʳᵉ ligne ; sa part de malades servie, sans aucun fait pour elle ; la recherche de RVMD après l'année 5 (68 ou 22 $ par action).
 
 Migrations appliquées jusqu'à **085** ; prochaine : **086**. En réserve : décomposer un coût en parties (option 4), à rouvrir si une société publie une partie de coût chiffrée, à règle propre et qui pèse.
 
