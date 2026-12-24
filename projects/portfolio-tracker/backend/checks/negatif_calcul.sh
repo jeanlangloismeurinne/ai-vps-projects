@@ -48,6 +48,10 @@ mutations=(
 "app/modules/calcul/coeur.py¦            if nq > float(referentiel()[\"trimestres_max_de_prolongation\"]):¦            if False:¦[K2] la formule libre non plus"
 "app/modules/calcul/gabarits.py¦    if choix:  ¦    if False:  ¦[K5] le modèle d'une ligne"
 "app/modules/calcul/gabarits.py¦    if precedent:¦    if False:¦[K5] le jugement de l'année d'avant"
+"app/modules/calcul/gabarits.py¦                if K.deja_compris(F[p].g,F[f].g):¦                if False:¦[K5] « représentant plus"
+"app/modules/calcul/coeur.py¦ and deja_compris(t[a], t[b]):¦ and False:¦[K2] la formule libre non plus ne compte"
+"app/modules/calcul/gabarits.py¦        if u==\"part\" and v[1]>1:¦        if False:¦[K5] deux parts"
+"app/modules/calcul/gabarits.py¦        elif u==\"part\" and max(t.central for t in ts)>2*¦        elif False and max(t.central for t in ts)>2*¦[K5] deux filtres successifs"
 )
 source "$(dirname "$0")/_negatif.sh"
 run_mutations

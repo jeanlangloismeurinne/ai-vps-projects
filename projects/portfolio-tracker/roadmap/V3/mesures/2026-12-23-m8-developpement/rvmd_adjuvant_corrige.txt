@@ -1,0 +1,66 @@
+TAUX DE BASE
+aucun
+
+## daraxonrasib × PDAC · 1L
+   annee_de_lancement = 2028 / 2029 / 2030 — RASolute 303 (1L PDAC) termine son recrutement mondial au S1 2027, suivi des patients puis dépôt et examen CNPV conduisent à un lancement vers 2029.
+        preuve D3 « We have completed U.S. enrollment in RASolute 303 and currently expect to complete global enrollment in the first half of 2027; »
+   annee_du_pic = 2032 / 2034 / 2037 — Le pic de ventes d'un 1L PDAC (population bien plus large que le 2L déjà approuvé) survient typiquement 4-6 ans après le lancement, soit vers 2034.
+        (aucune phrase vérifiée)
+   fin_d_exclusivite = 2042 / 2043 / 2045 — Les brevets couvrant RASONQUE expirant en 2045, l'exclusivité est bornée par cette date (avec extensions possibles mais non garanties).
+        preuve D3 « The latest of our patents and patent applications (if granted) covering RASONQUE are currently expected to expire in 2045. »
+   probabilite_de_succes = 0.55 / 0.7 / 0.85 — Base ~0.5 pour un essai de phase 3 en cours ; relevée car daraxonrasib est déjà approuvé en 2L PDAC avec un bénéfice de survie sans précédent (HR 0.40) et une BTD obtenue pour la 1L en combinaison.
+        preuve D3 « In October 2026, at the European Society for Medical Oncology (ESMO) Congress 2026, we presented exploratory subgroup analyses from our Phase 3 RASolute 302 trial. We believe these data showed that RA »
+## daraxonrasib × PDAC · adjuvant
+   annee_de_lancement = 2029 / 2030 / 2031 — RASolute 304 (adjuvant) est en cours d'enrôlement sans date de fin annoncée ; suivi de récidive plus long en adjuvant, dépôt et examen mènent à un lancement vers 2030.
+        preuve D3 « RASolute 304: evaluating RASONQUE as an adjuvant therapy following completion of neoadjuvant and/or adjuvant chemotherapy in patients with resected PDAC; »
+   annee_du_pic = 2033 / 2035 / 2038 — L'adjuvant est un marché plus étroit et plus lent à pénétrer, pic vers 2035.
+        (aucune phrase vérifiée)
+   fin_d_exclusivite = 2042 / 2043 / 2045 — Même famille de brevets RASONQUE expirant en 2045.
+        preuve D3 « The latest of our patents and patent applications (if granted) covering RASONQUE are currently expected to expire in 2045. »
+   probabilite_de_succes = 0.4 / 0.55 / 0.7 — Base ~0.5 pour une phase 3 en cours ; légèrement relevée par l'approbation en 2L et le bénéfice de survie, mais abaissée car l'essai adjuvant est le moins avancé et sans données propres.
+        (aucune phrase vérifiée)
+## RVMD ('daraxonrasib', 'pdac adjuvant') 2035
+Chiffre d'affaires de Revolution Medicines, Inc. sur la ligne « daraxonrasib × PDAC · adjuvant » (dans RAS(ON) Inhibitors), pour les douze mois clos le 2035-12-31, en $ par an. Nous sommes le 2026-12-23. La fenêtre va du 2035-01-01 au 2035-12-31 ; son milieu est le 2035-07-01. L'année civile 2035 convient pour cette fenêtre, l'année civile 2034 pour « l'année en cours ». Ce produit n'est PAS encore vendu pour cet usage : SUPPOSEZ-le approuvé et au plus haut de ses ventes. Sa probabilité d'arriver est comptée ailleurs : n'en tenez aucun compte ici. Les ventes déjà faites pour un autre usage ne sont pas les siennes ; le prix et la durée de traitement connus pour cet autre usage peuvent servir, avec leur écart. Son milieu est à 102 mois d'aujourd'hui.
+  ▶ clients_prix_duree : 2.20 Md / 4.33 Md / 6.99 Md   [clients possibles × part concernée × part servie × durée × prix net]
+       59 % part_servie = 0.35 / 0.6 / 0.85 — part des clients concernés que la société servira pendant la fenêtre — Population cible ≈ 60 000 × 0,18 (résécable/borderline) × 0,90 (RAS) ≈ 9 700/an, proche du repère 10 800. Le produit n'est pas encore lancé ; en régime de « plus haut de ventes » en 2035, la pénétrati
+       20 % part_concernee = 0.135 / 0.18 / 0.225 — Part des patients PDAC qui présentent une maladie résécable ou borderline résécable — patients PDAC, résécable — F6, F7
+       14 % remise = 0.15 / 0.3 / 0.45 — remise entre prix affiché et encaissé — Le prix F24 est un WAC de liste, pas un prix net encaissé. Les remises payeur/PDM aux États-Unis sur l'oncologie sont typiquement de 20-40 % ; le central 30 % reflète l'absence de données de net price
+        7 % passage_prix = 0.85 / 1 / 1.15 — facteur par lequel multiplier « prix » pour le ramener au périmètre voulu (le prix par client) — différence re — Le prix F24 est déjà un WAC annualisé pour 30 jours de traitement au daraxonrasib, donc le facteur de passage vers le prix par client est proche de 1. L'écart reflète la différence d'usage (autre indi
+        0 % population = 6e+04 / 6e+04 / 6e+04 — Nouveaux cas de cancer du pancréas estimés par an aux États-Unis — cancer du pancréas, États-Unis, population  — F30
+        0 % prix = 4.776e+05 / 4.776e+05 / 4.776e+05 — Prix de liste (WAC) du daraxonrasib pour 30 jours de traitement — RASONQUE, 30-day supply at the recommended d — F24
+        0 % duree = 2 / 2 / 2 — Durée maximale de traitement adjuvant par daraxonrasib — patients randomisés dans RASolute 304, bras daraxonra — F3
+  motif : essai 1, code : clients_prix_duree · part_concernee : F6 = 20 %, F7 = 90 % ne mesurent pas la même chose, une fourchette n'a pas de sens ; si ce sont des filtres SUCCESSIFS, "combinaison": "produit" ; sinon gardez le seul qui convient
+  à chercher : clients_prix_duree.part_servie : part des clients concernés que la société servira pendant la fenêtre
+  à chercher : depense_des_clients.depense_visee : budget des clients (patients/payeurs) pour daraxonrasib adjuvant PDAC en 2035
+  à chercher : abonnes_prix.base_de_clients : nombre de patients actifs sous daraxonrasib en adjuvant PDAC (modèle d'abonnement non applicable ; aucun chiffre publié)
+  à chercher : clients_prix_duree.remise : remise entre prix affiché et encaissé
+  ⇒ 2.20 Md / 4.33 Md / 6.99 Md ; arrêt : recherche au dehors coupée ; 0 faits neufs ; modèle 0.0021 $, web et sources 0.0000 $
+## daraxonrasib × NSCLC · 2L+ [RAS G12 / RAS mutant]
+   annee_de_lancement = 2028 / 2029 / 2030 — RASolve 301 doit lire ses résultats en 2027, puis dépôt NDA et examen mènent à un lancement vers 2029.
+        preuve D3 « We currently expect to complete enrollment in RASolve 301 by the end of November 2026, to enable an expected clinical readout in 2027; »
+   annee_du_pic = 2031 / 2033 / 2036 — Le 2L+ NSCLC RAS mutant est un marché large ; pic vers 2033 après montée en pénétration.
+        (aucune phrase vérifiée)
+   fin_d_exclusivite = 2042 / 2043 / 2045 — Brevets RASONQUE expirant en 2045.
+        preuve D3 « The latest of our patents and patent applications (if granted) covering RASONQUE are currently expected to expire in 2045. »
+   probabilite_de_succes = 0.5 / 0.65 / 0.8 — Base ~0.5 pour une phase 3 en cours ; relevée par la BTD FDA en NSCLC mutant RAS non-G12C et les données de phase 1/2 publiées au NEJM, mais limitée car le readout n'est pas encore disponible.
+        (aucune phrase vérifiée)
+## zoldonrasib × CRC · 1L [KRAS G12D]
+   annee_de_lancement = 2029 / 2030 / 2031 — RASonate 312 (CRC 1L G12D) vient d'être initié ; design et données attendus au S1 2027, puis recrutement, suivi, dépôt et examen conduisent à un lancement vers 2030.
+        preuve D3 « We currently expect to provide a clinical data update and the trial design for RASonate 312 in the first half of 2027. »
+   annee_du_pic = 2033 / 2035 / 2038 — Le 1L CRC G12D est un marché significatif mais concurrentiel ; pic vers 2035.
+        (aucune phrase vérifiée)
+   fin_d_exclusivite = 2041 / 2043 / 2045 — Brevets zoldonrasib attendus jusqu'à 2043-2045 selon la famille.
+        preuve D4 « The issued patents, and any patents issuing from these patent applications, are expected to expire between 2035 and 2043, without accounting for potentially available patent term adjustments or extens »
+   probabilite_de_succes = 0.35 / 0.5 / 0.65 — Base ~0.5 pour une phase 3 en cours ; abaissée car l'essai vient seulement d'être initié, sans données de phase 3, et repose sur une activité initiale préliminaire en combinaison.
+        (aucune phrase vérifiée)
+## zoldonrasib × PDAC · 1L
+   annee_de_lancement = 2029 / 2030 / 2031 — RASolute 305 (1L PDAC G12D) est en cours d'enrôlement ; suivi, dépôt et examen conduisent à un lancement vers 2030.
+        preuve D3 « RASolute 305: evaluating zoldonrasib in combination with the investigator’s choice of chemotherapies in patients with 1L metastatic PDAC in a placebo-controlled study; »
+   annee_du_pic = 2033 / 2035 / 2037 — Le 1L PDAC G12D est un sous-segment large ; pic vers 2035.
+        (aucune phrase vérifiée)
+   fin_d_exclusivite = 2041 / 2043 / 2045 — Brevets zoldonrasib attendus jusqu'à 2043-2045.
+        preuve D4 « The issued patents, and any patents issuing from these patent applications, are expected to expire between 2035 and 2043, without accounting for potentially available patent term adjustments or extens »
+   probabilite_de_succes = 0.45 / 0.6 / 0.75 — Base ~0.5 pour une phase 3 en cours ; légèrement relevée par les données de phase 1/2 (ORR 63%, DCR 95% avec FOLFIRINOX) et l'ODD FDA, mais limitée par l'absence de readout de phase 3.
+        preuve D3 « We believe these data showed that zoldonrasib in combination with chemotherapy and zoldonrasib in combination with RASONQUE were generally well tolerated and demonstrated encouraging antitumor activit »
+
+dépense 0.0082 $ ; notes neuves 0

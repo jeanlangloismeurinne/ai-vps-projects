@@ -38,11 +38,12 @@ class _T:
     comptes: bool
     base: bool
     cles: tuple = ()
+    g: object = None
 
 
 def _vers(g):
     return _T(g.id, g.quoi, g.bas, g.central, g.haut, {k: v for k, v in g.dimension if k != "marche"}, g.origine, "contexte" if g.genre == C.PREVISION else "ingredient",
-              g.debut, g.fin, g.source in (C.COMPTES, C.BASE), g.source == C.BASE, g.cles)
+              g.debut, g.fin, g.source in (C.COMPTES, C.BASE), g.source == C.BASE, g.cles, g)
 
 
 def nom(d): return K.nom_dim(dict(d))
@@ -143,11 +144,20 @@ def poser(g,F):
         if len({nom(t.dim) for t in ts})>1: raise Non(f"{n} · {c} : unités mélangées")
         if len(ts)==1: v=(ts[0].bas,ts[0].central,ts[0].haut)
         elif x.get("combinaison")=="somme": v=tuple(sum(getattr(t,k) for t in ts) for k in ("bas","central","haut"))
+        elif x.get("combinaison")=="produit" and u=="part": v=tuple(math.prod(getattr(t,k) for t in ts) for k in ("bas","central","haut"))
+        elif u=="part" and max(t.central for t in ts)>2*max(min(t.central for t in ts),1e-9):
+            raise Non(f"{n} · {c} : {', '.join(f'{f} = {100*F[f].central:.0f} %' for f in fs)} ne mesurent pas la même chose, une fourchette n'a pas de sens ; si ce sont des filtres "
+                      "SUCCESSIFS, \"combinaison\": \"produit\" ; sinon gardez le seul qui convient")
         else: v=(min(t.bas for t in ts),st.median(t.central for t in ts),max(t.haut for t in ts))
+        if u=="part" and v[1]>1: raise Non(f"{n} · {c} : {' + '.join(fs)} font {100*v[1]:.0f} %, une part ne dépasse pas 100 % ; ces parts ne s'additionnent pas")
         if x.get("ecart") not in ("identique","plus_large","plus_etroit"): raise Non(f"{n} · {c} : écart à dire (identique, plus_large, plus_etroit)")
         if x["ecart"]!="identique" and not obl:      # un fait d'un autre périmètre éclaire un jugement, il ne le remplace pas
             out.setdefault("_indices",{})[c]=(fs,x); continue
         out[c]=(*v,ts[0].dim,fs,x)
+    if n=="clients_prix_duree" and "population" in out:
+        for f in [*(out["part_concernee"][4] if "part_concernee" in out else ()),*(out.get("_indices",{}).get("part_concernee",((),))[0])]:
+            for p in out["population"][4]:
+                if K.deja_compris(F[p].g,F[f].g): raise Non(f"{n} · part_concernee : {f} décrit {p} ({p} EST cette part du total) : les multiplier compte la restriction deux fois ; laissez la case vide ou prenez une autre population")
     if n=="abonnes_prix":
         # Calé sur le publié : les ventes de la LIGNE ÷ ses clients, quel que soit le périmètre du prix affiché.
         b=next((x for x in F.values() if x.base),None); c=out["base_de_clients"][1]
@@ -269,7 +279,8 @@ async def juger(appel,question,n,o,F,milieu,N=5,precedent=None):
             try: b,c,h=(float(r[x][k]) for k in("bas","central","haut"))
             except Exception: continue
             u=quoi_juger(n,x,o)[0]
-            if not b<c<h or (u=="part" and not(0<=b and h<=1)) or (u in("an","ratio") and b<=0) or (u=="croissance" and not(-0.9<b and h<3)): continue
+            # un facteur de passage peut être certain (« 1 : même périmètre ») ; un jugement sur l'avenir a toujours une fourchette
+            if not (b<=c<=h if x.startswith("passage_") else b<c<h) or (u=="part" and not(0<=b and h<=1)) or (u in("an","ratio") and b<=0) or (u=="croissance" and not(-0.9<b and h<3)): continue
             tous[x].append((b,c,h)); dits[x].append(str(r[x].get("appui"))[:260])
     if any(not v for v in tous.values()): raise Non(f"{n} : jugement non rendu ({[k for k,v in tous.items() if not v]})")
     return {x:(*(st.median(z[i] for z in v) for i in range(3)),[z[1] for z in v],dits[x]) for x,v in tous.items()},rp

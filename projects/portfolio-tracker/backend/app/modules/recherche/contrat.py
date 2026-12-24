@@ -20,7 +20,7 @@ from typing import Any, Mapping, Sequence
 from app.modules.classeur import contrat as m7
 from app.modules.recueil import contrat as m2
 
-VERSION_CONTRAT = "1.16.0"   # 1.16.0 (2026-12-23) : coûts, société et long terme jugés ensemble (079). 1.15.0 (2026-12-23) : estimations rangées, périmées, acceptées (078). 1.14.0 (2026-12-23) : `enqueter`, l'enquête de bout en bout sur une ligne. 1.13.0 (lot 4b-4 suite, Q11-Q14, 2026-12-23) : toute grandeur lue au dossier avant de partir au dehors, une chemise du dehors par décomposition, un organisme sur sa propre page répond de ses chiffres, mots de la durée donnés par la proposition ; 1.12.0 (lot 4b-4, 2026-12-23) : la recherche des grandeurs d'une décomposition gardée (courses au dehors, durée lue au dossier d'abord, sources combinées, colonnes non couvertes vides et nommées, contrôle des ordres de grandeur par le module `ordres`) ; 1.11.0 (2026-12-22) : plus de plafond de mots pour une recherche au web ouvert (contrat M2 1.3.0 : le plafond est propre au genre) — `mots_a_raccourcir` retiré ; 1.10.0 (lot 4b-3quater) : une phrase de recherche trop longue ne refuse plus, elle est à raccourcir (4b-4) ; 1.9.0 (lot 4b-3ter) : un seul compte (unités = clients), la durée ajoutée hors plafond ; 1.8.0 (lot 4b-3bis) : la durée complétée par le code (un flux × un prix par période), stabilité = gardée aux deux passages ; 1.7.0 (lot 4b-3) : étape 3 en champs fixes (périmètre, publieur et son genre), circularité et plafond d'ingrédients par le code, concordance de deux passages ; 1.6.0 (lot 4b-2) : étape 0, la suite d'un introuvable par la carte de publiabilité, rechange retirée de la proposition ; 1.2.0 : pente des coûts, calendrier propre, écart d'un chiffre seul ; 1.3.0 (lot 3) : le dehors ;
+VERSION_CONTRAT = "1.17.0"   # 1.17.0 (2026-12-23) : lignes pas encore vendues (calendrier, probabilité, ventes au pic). 1.16.0 (2026-12-23) : coûts, société et long terme jugés ensemble (079). 1.15.0 (2026-12-23) : estimations rangées, périmées, acceptées (078). 1.14.0 (2026-12-23) : `enqueter`, l'enquête de bout en bout sur une ligne. 1.13.0 (lot 4b-4 suite, Q11-Q14, 2026-12-23) : toute grandeur lue au dossier avant de partir au dehors, une chemise du dehors par décomposition, un organisme sur sa propre page répond de ses chiffres, mots de la durée donnés par la proposition ; 1.12.0 (lot 4b-4, 2026-12-23) : la recherche des grandeurs d'une décomposition gardée (courses au dehors, durée lue au dossier d'abord, sources combinées, colonnes non couvertes vides et nommées, contrôle des ordres de grandeur par le module `ordres`) ; 1.11.0 (2026-12-22) : plus de plafond de mots pour une recherche au web ouvert (contrat M2 1.3.0 : le plafond est propre au genre) — `mots_a_raccourcir` retiré ; 1.10.0 (lot 4b-3quater) : une phrase de recherche trop longue ne refuse plus, elle est à raccourcir (4b-4) ; 1.9.0 (lot 4b-3ter) : un seul compte (unités = clients), la durée ajoutée hors plafond ; 1.8.0 (lot 4b-3bis) : la durée complétée par le code (un flux × un prix par période), stabilité = gardée aux deux passages ; 1.7.0 (lot 4b-3) : étape 3 en champs fixes (périmètre, publieur et son genre), circularité et plafond d'ingrédients par le code, concordance de deux passages ; 1.6.0 (lot 4b-2) : étape 0, la suite d'un introuvable par la carte de publiabilité, rechange retirée de la proposition ; 1.2.0 : pente des coûts, calendrier propre, écart d'un chiffre seul ; 1.3.0 (lot 3) : le dehors ;
 #                             1.4.0 (lot 4) : modélisation, classe de référence, clé de répartition, consensus reconstitué, rechange ;
 #                             1.5.0 (lot 4b-1) : la proposition par le modèle (méthode de rechange, ingrédients à chercher)
 NOM_DU_MODULE = "recherche"
@@ -820,7 +820,20 @@ async def ranger_hypotheses(depot: Any, classeur: m7.Classeur, societe_: Any, *,
     return await rangement.ranger_hypotheses(depot, classeur, societe_, emetteur=emetteur, le=le)
 
 
-async def hypotheses(depot: Any, carnet: Any, classeur: m7.Classeur, emetteur: str, estimations_: Sequence[Any] = ()) -> Any:
+async def hypotheses(depot: Any, carnet: Any, classeur: m7.Classeur, emetteur: str, estimations_: Sequence[Any] = (), genre: str = "societe") -> Any:
     """Le dernier jugement d'ensemble et son état ; s'accepte comme une estimation (`gestes_d_une_estimation`, `accepter_estimation`)."""
     from app.modules.recherche import rangement
-    return await rangement.lire_hypotheses(depot, carnet, classeur, emetteur, estimations_)
+    return await rangement.lire_hypotheses(depot, carnet, classeur, emetteur, estimations_, genre)
+
+
+# ── Les lignes pas encore vendues (étape 4, 2026-12-23) ─────────────────────────────────────────────
+async def developper(classeur: m7.Classeur, **kw: Any) -> Any:
+    """Calendrier et probabilité de chaque ligne en développement, puis ses ventes au pic, supposé approuvée."""
+    from app.modules.recherche import releve
+    return await releve.developper(classeur, **kw)
+
+
+async def ranger_developpement(depot: Any, classeur: m7.Classeur, developpement_: Any, *, emetteur: str, le: str) -> int | None:
+    """Range au même endroit que les hypothèses de société, sous le genre `developpement` ; s'accepte de la même façon."""
+    from app.modules.recherche import rangement
+    return await rangement.ranger_developpement(depot, classeur, developpement_, emetteur=emetteur, le=le)

@@ -84,6 +84,10 @@ chk(lambda: sum(k.startswith("! ") for k in g3) == 1 and sum("CONTREDIT" in x.qu
 b1 = Q.bornes(classeur([43e9, 48.7e9, 60e9], 700e9, 120e9), CR, L, "A2", "2028-01-25")
 chk(lambda: [(b.sens, b.ferme, round(b.valeur / 1e9, 1)) for b in b1] == [("plafond", True, 770.0), ("repere", False, 350.0), ("repere", False, .9)], "[Q3] consensus en plafond ferme, poids de la ligne et tiers en repères")
 chk(lambda: [b.sens for b in Q.bornes(classeur([1e9] * 3, 700e9, 120e9), CR, L, "A2", "2026-12-31")] == ["plafond", "repere"], "[Q3] la prévision d'une autre année n'est pas un repère")
+CP = asyncio.run(carnet(fait("We see peak sales of $14.5 billion.", "14.5", "d9", quoi="ventes au pic, toutes indications", statut="prevu", debut="", fin="", nature="a_une_date", echelle="milliard",
+                              prevoit_ses_ventes=True, qui="Truist")))
+chk(lambda: [(b.sens, b.ferme, b.valeur) for b in Q.bornes(classeur([None] * 3), CP, L, "2034", "2034-12-31", au_pic=True)] == [("plafond", True, 14.5e9)]
+    and Q.bornes(classeur([None] * 3), CP, L, "2034", "2034-12-31") == (), "[Q3] au pic, une seule ligne ne dépasse pas ce qu'un tiers attend de tout le produit")
 q = Q.question(classeur([1e9] * 3), L, "2028-01-25", raison_sociale="X", le=LE)
 chk(lambda: (q.debut, q.fin) == ("2027-01-26", "2028-01-25") and "3.5 trimestres" in q.texte, "[Q1] la question dit sa fenêtre et la distance à couvrir")
 

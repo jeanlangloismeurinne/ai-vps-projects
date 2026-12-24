@@ -10,6 +10,7 @@ import asyncio
 import hashlib
 import json
 import re
+import unicodedata
 from dataclasses import dataclass
 from datetime import date
 from typing import Any, Callable, Mapping, Protocol, Sequence
@@ -24,6 +25,7 @@ from app.modules.recueil import contrat as m2
 from . import consignes_enquete as T
 from . import contrat as C
 from . import dehors as DH
+from . import developpement as DV
 from . import dossier as D
 from . import enquete as Q
 from . import grandeurs as G
@@ -110,13 +112,32 @@ def echelle_du_tableau(lignes: Sequence[str], phrase: str, portee: int) -> str:
     return ""
 
 
+def chiffre_indecidable(lignes: Sequence[str], phrase: str, ecrit: str, autour: int = 6) -> bool:
+    """Un chiffre seul sur sa ligne, avec d'autres chiffres seuls autour : un graphique dont le PDF a mêlé les étiquettes. Son libellé ne se
+    décide pas (constaté deux fois : NVDA, le chiffre d'ACIE sous « Hyperscale » ; RVMD, 41 000 malades traités dits « nouveaux malades »)."""
+    def plat(x: str) -> str:
+        return " ".join(x.casefold().split())
+
+    def seul(x: str) -> bool:
+        return bool(re.search(r"\d", x)) and len(re.findall(r"[^\W\d_]", re.sub(r"\b(?:bn?|m|k|md|billion|million|thousand)\b|(?<=\d)[bmk]\b", "", x, flags=re.I))) < 3
+    cible, e = plat(phrase), ecrit.strip()
+    for n in range(1, 7):
+        for i in range(len(lignes) - n + 1):
+            if cible and cible in plat(" ".join(lignes[i:i + n])):
+                j = next((z for z in range(i, i + n) if e and e in lignes[z]), None)
+                if j is None or not seul(lignes[j]):
+                    return False
+                return any(seul(lignes[z]) for z in range(max(0, j - autour), min(len(lignes), j + autour + 1)) if z != j)
+    return False
+
+
 class _Passage:
     def __init__(self, k: m7.Classeur, emetteur: str, ligne: tuple[str, str], colonne: str, raison_sociale: str, moyens: Moyens, carnet: CN.Depot, le: str,
-                 plafond: float) -> None:
+                 plafond: float, suppose_approuve: bool = False) -> None:
         self.k, self.emetteur, self.ligne, self.moyens, self.carnet, self.le, self.plafond = k, emetteur, tuple(ligne), moyens, carnet, le, plafond
-        self.colonne, self.raison = colonne, raison_sociale
+        self.colonne, self.raison, self.suppose_approuve = colonne, raison_sociale, suppose_approuve
         self.fin = next((c.fin for c in k.colonnes if c.id == colonne), "") or f"{int(colonne)}-12-31"
-        self.question = Q.question(k, self.ligne, self.fin, raison_sociale=raison_sociale, le=le)
+        self.question = Q.question(k, self.ligne, self.fin, raison_sociale=raison_sociale, le=le, suppose_approuve=suppose_approuve)
         self.deja = Q.acquis(k, self.ligne, self.fin)
         if self.deja:
             self.question = Q.reste(self.question, self.deja)
@@ -155,6 +176,18 @@ class _Passage:
                         "avec son propre périmètre")
         return ""
 
+    @staticmethod
+    def _unite(u: str, echelle: str) -> str:
+        """L'unité telle que la liste l'écrit : un accent, un pluriel ou « pourcent » mis à sa place ne sont pas des erreurs de lecture."""
+        def nu(x: str) -> str:
+            return "".join(c for c in unicodedata.normalize("NFD", x.casefold().replace(" ", "")) if not unicodedata.combining(c)).replace("unites", "unite")
+        connues = CN.referentiel()["unites"]
+        if u in connues:
+            return u
+        if nu(u) in ("pourcent", "%", "pourcentage") and echelle in ("pourcent", "%"):
+            return "part"
+        return next((x for x in connues if nu(x) == nu(u)), u)
+
     async def noter(self, objet: Any, docs: Mapping[str, C.DocumentMontre], rangeur: Rangeur, au_dehors: bool = False) -> tuple[int, list[str]]:
         """Les faits proposés, cités par M3, établis par le carnet, rangés ; rend (nombre de nouveaux, refus)."""
         refus, neufs = [], 0
@@ -164,6 +197,7 @@ class _Passage:
             if not isinstance(f, Mapping):
                 continue
             quoi = f"{f.get('quoi')} ({f.get('perimetre')})"
+            f = {**f, "unite": self._unite(str(f.get("unite") or ""), str(f.get("echelle") or ""))}
             ech = "unite" if str(f.get("echelle")) in ("unité", "unités") else str(f.get("echelle") or "")
             e0 = str(f.get("ecrit") or f.get("ecrit_bas") or "")
             if str(f.get("unite") or "").startswith("$") and str(f.get("document")) in docs and D.sans_mot_d_echelle(str(f.get("phrase") or "")):
@@ -171,6 +205,16 @@ class _Passage:
                 if tete and tete != ech:
                     refus.append(f"{quoi} : le tableau est écrit en « {tete} » (dit au-dessus de la ligne citée), pas en « {ech} »")
                     continue
+            if str(f.get("document")) in docs:
+                sources = list(await self.moyens.lignes(docs[str(f.get("document"))]))
+                if chiffre_indecidable(sources, str(f.get("phrase") or ""), e0):
+                    refus.append(f"{quoi} : « {e0} » est seul sur sa ligne, parmi d'autres chiffres seuls (un graphique) : son étiquette ne se décide pas ici ; citez une phrase qui le dit, "
+                                 "ou abandonnez-le")
+                    continue
+                # « 55,000 patients » est écrit en entier : ce n'est pas « 55 000 milliers ».
+                if ech == "millier" and str(f.get("unite") or "").startswith("unités") and len(re.sub(r"\D", "", e0)) > 3 and D.sans_mot_d_echelle(str(f.get("phrase") or "")) \
+                        and echelle_du_tableau(sources, str(f.get("phrase") or ""), int(self.r["lignes_jusqu_a_l_echelle"])) != "millier":
+                    ech = "unite"
             qui = rangeur
             if au_dehors and str(f.get("document")) in docs:
                 # Une transcription nomme celui qui parle au-dessus de sa phrase : son nom se cherche dans le passage, pas dans la seule phrase.
@@ -230,18 +274,18 @@ class _Passage:
         if not ch.documents:
             return None
         signature = hashlib.sha256("|".join(sorted(x.empreinte for x in ch.documents)).encode()).hexdigest()[:12]
-        cherchait = f"dossier {signature} {self.ligne}"
+        cherchait = f"dossier {signature} {'lignes en développement' if self.suppose_approuve else self.ligne}"      # une lecture sert à toutes les lignes en développement
         faites = [n for n in await self.carnet.notes(self.emetteur) if n["genre"] == CN.RECHERCHE and n["contenu"]["cherchait"] == cherchait]
         if len(faites) < 2:
             neufs = await self.relever(self.message(ch.texte, await self.faits()), ch, G._rangeur_du_dossier())
-            await CN.noter_recherche(self.carnet, self.emetteur, mots=f"dossier {signature} {self.ligne[0]} {self.ligne[1]} lecture {'deux' if faites else 'un'}",
+            await CN.noter_recherche(self.carnet, self.emetteur, mots=f"dossier {signature} {'developpement' if self.suppose_approuve else ' '.join(self.ligne)} lecture {'deux' if faites else 'un'}",
                                      cherchait=cherchait, documents=len(ch.documents), faits=neufs, le=self.le)
         return ch
 
     # ── 2. la base
     async def etablir_la_base(self, ch: C.Chemise | None) -> None:
         """Le point de départ d'une ligne que les comptes ne publient pas, encadré par des ventes publiées ; une fois."""
-        if ch is None or not Q.sans_ventes_publiees(self.k, self.ligne) or await CN.base_de(self.carnet, self.emetteur, self.ligne) is not None:
+        if ch is None or self.suppose_approuve or not Q.sans_ventes_publiees(self.k, self.ligne) or await CN.base_de(self.carnet, self.emetteur, self.ligne) is not None:
             return
         lg = self.k.ligne(self.ligne)
         await self.relever(self.message(ch.texte, ()) + "\n\nNE RELEVEZ QUE les ventes publiées du dernier TRIMESTRE complet (avec ses dates) qui "
@@ -286,7 +330,7 @@ class _Passage:
         async def appel(consigne: str, message: str, temperature: float) -> Any:
             return await self.appel(consigne, message, temperature)
         return await CA.estimer(appel, self.question, await self.faits(), CN.referentiel()["unites"], 
-                                 bornes=Q.bornes_du_reste(Q.bornes(self.k, lu, self.ligne, self.colonne, self.fin), self.question, self.deja), choix=choix, precedent=precedent)
+                                 bornes=Q.bornes_du_reste(Q.bornes(self.k, lu, self.ligne, self.colonne, self.fin, au_pic=self.suppose_approuve), self.question, self.deja), choix=choix, precedent=precedent)
 
     # ── 4. ce qui manque
     async def chercher(self, manques: Sequence[CA.Manque], faites: list[str], evitees: list[str]) -> int:
@@ -337,9 +381,10 @@ class _Passage:
 
 
 async def enqueter(k: m7.Classeur, *, emetteur: str, ligne: tuple[str, str], colonne: str, raison_sociale: str, moyens: Moyens, carnet: CN.Depot, le: str,
-                   plafond_usd: float | None = None, au_dehors: bool = True, choix: Sequence[Mapping[str, Any]] = (), precedent: Mapping[str, Any] | None = None) -> Enquete:
+                   plafond_usd: float | None = None, au_dehors: bool = True, choix: Sequence[Mapping[str, Any]] = (), precedent: Mapping[str, Any] | None = None,
+                   suppose_approuve: bool = False) -> Enquete:
     r = referentiel()["enquete"]
-    p = _Passage(k, emetteur, ligne, colonne, raison_sociale, moyens, carnet, le, float(r["plafond_usd"]) if plafond_usd is None else plafond_usd)
+    p = _Passage(k, emetteur, ligne, colonne, raison_sociale, moyens, carnet, le, float(r["plafond_usd"]) if plafond_usd is None else plafond_usd, suppose_approuve)
     e: CA.Estimation | None = None
     faites: list[str] = []
     evitees: list[str] = []
@@ -519,3 +564,66 @@ async def juger_la_societe(k: m7.Classeur, *, emetteur: str, raison_sociale: str
     jugees, manques = await SO.juger(p.appel, k, raison=raison_sociale, le=le, ventes="\n".join(ventes) or "aucune", faits=faits)
     return Societe(jugees, manques, tuple(p.refus), "\n".join(ventes), faits, round(p.modeles, 6), tuple(f.cle for f in connus),
                    tuple(e.rang for e in estimations if e.etat == "en_vigueur"))
+
+
+# ── Les lignes pas encore vendues ───────────────────────────────────────────────────────────────────
+@dataclass(frozen=True)
+class Developpement:
+    """Les lignes en développement : calendrier et probabilité (`calendriers`), ventes au pic supposées approuvées (`pics`, par ligne)."""
+    calendriers: tuple[Any, ...]
+    pics: Mapping[tuple[str, str], Enquete]
+    manques: tuple[str, ...]
+    taux_de_base: str
+    usd: float
+
+
+BESOIN_TAUX = "taux de succès, phase 3 à approbation"
+
+
+async def _taux_de_base(p: _Passage, ch: C.Chemise) -> str:
+    """Le taux de succès d'essais comparables, cherché une fois par société (un fait du monde), rendu depuis le carnet."""
+    ou = ("#taux", "essais")
+
+    async def lus() -> list[CN.Fait]:
+        return [x.fait for x in (await CN.lire(p.carnet, p.emetteur, le=p.le)).faits if x.fait.portee == CN.MONDE and x.fait.genre_d_unite == "part" and x.fait.quoi.startswith("Taux de succès")]
+    if not await lus() and not await CN.deja_cherche(p.carnet, p.emetteur, le=p.le, besoin=BESOIN_TAUX, ligne=ou):
+        o = await p.appel(T.C_MOTS, f"QUESTION DU MODÈLE\nQuelle chance ont d'être approuvés les produits de {p.raison} encore en développement ?\n\nCE QU'ON SAIT\nLeurs lignes : "
+                          + "; ".join(x.nom for x in DV.lignes(p.k)) + "\n\nMANQUES\n" + json.dumps([{"id": "M1", "manque": "la part des essais de phase finale, dans ce domaine, qui aboutissent à une "
+                                                                                                     "approbation : statistique publiée sur un grand nombre de programmes"}], ensure_ascii=False))
+        mots = next((" ".join(str(x.get("mots") or "").split()) for x in (o.get("recherches") or () if isinstance(o, Mapping) else ()) if isinstance(x, Mapping)), "")
+        if mots and not DH.motif_sujet(mots, None):
+            t = await p.moyens.au_dehors([C.DemandeAuDehors(genre="chiffres_de_marche", sujet=mots, depuis=DH.depuis(p.le, 120), hypotheses=(), origine="enquete")])
+            p.web += t.usd
+            n = 0
+            if t.chemise.documents:
+                n = await p.relever(p.message(t.chemise.texte, ()) + "\n\nNE RELEVEZ QUE des statistiques, sur un GRAND NOMBRE de programmes, de la part des essais de phase 3 (ou de la phase 3 à "
+                                    "l'approbation) qui réussissent, dans ce domaine ou tous domaines, huit au plus. \"quoi\" commence par « Taux de succès » et dit de quelle étape à quelle étape ; "
+                                    "\"portee\" : monde ; \"lignes\" : vide ; \"unite\" : part. Jamais le résultat d'UN essai.", t.chemise, t.rangeur, au_dehors=True)
+            await CN.noter_recherche(p.carnet, p.emetteur, mots=mots, cherchait=BESOIN_TAUX, documents=len(t.chemise.documents), faits=n, le=p.le, besoin=BESOIN_TAUX, ligne=ou)
+    return "\n".join(_dire(f) for f in await lus())
+
+
+async def developper(k: m7.Classeur, *, emetteur: str, raison_sociale: str, moyens: Moyens, carnet: CN.Depot, le: str, plafond_usd: float, seulement: Sequence[tuple[str, str]] = (),
+                     au_dehors: bool = True) -> Developpement:
+    """Calendrier et probabilité de toutes les lignes en développement (une lecture), puis les ventes au pic de chacune, à l'année de son pic."""
+    ls = DV.lignes(k)
+    if not ls:
+        return Developpement((), {}, (), "", 0.0)
+    p = _Passage(k, emetteur, ls[0].cle, str(int(le[:4]) + 1), raison_sociale, moyens, carnet, le, plafond_usd)
+    ch = await moyens.dossier()
+    taux = await _taux_de_base(p, ch)
+    textes = {d.id: "\n".join(await moyens.lignes(d)) for d in ch.documents}
+    cals, manques = await DV.calendrier(p.appel, k, documents=ch.texte, textes=textes, raison=raison_sociale, le=le, taux_de_base=taux)
+    pics: dict[tuple[str, str], Enquete] = {}
+    usd = p.modeles + p.web
+    for c in cals:
+        if seulement and c.ligne not in seulement:
+            continue
+        if usd >= plafond_usd:
+            manques = (*manques, f"{c.nom} : ventes au pic non chiffrées, plafond de {plafond_usd:.2f} $ atteint")
+            continue
+        e = await enqueter(k, emetteur=emetteur, ligne=c.ligne, colonne=str(int(c.valeurs["annee_du_pic"][1])), raison_sociale=raison_sociale, moyens=moyens, carnet=carnet, le=le,
+                           plafond_usd=plafond_usd - usd, au_dehors=au_dehors, suppose_approuve=True)
+        usd += e.modeles_usd + e.web_usd
+        pics[c.ligne] = e
+    return Developpement(cals, pics, manques, taux, round(usd, 6))

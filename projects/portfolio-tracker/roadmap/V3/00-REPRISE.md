@@ -2,7 +2,7 @@
 id: reprise-cartes-provenance
 status: prompt-de-reprise
 created: 2026-08-19
-updated: 2026-12-23 (M8 : spec réécrite après la prise de recul ; étapes 1 et 2a construites ; M7 clos sous réserve H12) — historique des mises à jour : `git log` de ce fichier
+updated: 2026-12-23 au soir (M8 : étapes 1 à 4 construites ; reprise réduite, récit de M5 à M7 archivé) — historique des mises à jour : `git log` de ce fichier
 project: portfolio-tracker
 role: >
   Prompt de reprise du chantier V3. Ne porte que l'ÉTAT, le PROCHAIN PAS et les pointeurs. Récit →
@@ -16,117 +16,36 @@ role: >
 > éclairée par la pratique d'un VRAI fonds ; un raffinement se débraye vers la règle simple ; **tout
 > développement vaut pour toutes les entreprises : on corrige la cause, jamais l'exemple**).
 
-## ➜ Prochain pas
+## ➜ Prochain pas — M8 « L'enquête »
 
-**2026-12-23 — M8 « L'enquête » : SPEC RÉÉCRITE après la prise de recul** (`roadmap/V3/M8-recherche-ciblee.md`, VALIDÉE ; récit des lots 1 à 4b :
-`roadmap/archive/V3-M8-recherche-ciblee-lots-1-4b.md`). L'analyste note d'abord, puis choisit son calcul ; le classeur commande un chiffre d'affaires.
-**Fait** : carnet de faits (contrat 1.3.0, contradictions, besoin jamais repayé), calcul (1.2.0, calculs types réglés, formule libre en secours), enquête de bout en
-bout et trajectoire sur cinq ans (recherche 1.14.0), classeur adapté (référentiel 1.6.0). NVDA Hyperscale 219 / 355 / 474 / 521 / 466 Md$, RVMD PDAC 2ᵉ ligne 0,71 puis 2,00 Md$.
-Rien n'est déployé. **Étape 2b CONSTRUITE** (estimations rangées, périmées, acceptées) : migration 078 éprouvée, APPLIQUÉE le 2026-12-23. **Étape 3 CONSTRUITE** (coûts, société, long terme jugés ensemble) : migration 079 APPLIQUÉE le 2026-12-23. **Prochain : étape 4, les lignes pas encore vendues (un essai sur une molécule de RVMD) ; prochaine migration : 080.**
-Consignes fermes : DeepSeek V4.1-Flash UNIQUEMENT ; un seul passage par société en mise au point ; porter le réglage, jamais le réécrire ; Schneider et TotalEnergies
-seulement quand tout est construit. Outils : `tools/mesurer_enquete.sh`, `tools/mesurer_calcul.sh` (carnet figé, sans web).
-Réserve M7 : votre regard sur l'écran du classeur (H12), puis archivage.
+**Lire `M8-recherche-ciblee.md`** (spec réécrite et validée le 2026-12-23) : l'analyste note d'abord, choisit le calcul que ses faits permettent, le classeur
+commande un chiffre d'affaires. L'ancienne note (lots 1 à 4b) : `roadmap/archive/V3-M8-recherche-ciblee-lots-1-4b.md`.
 
-**M6 « Carte des sources de profit » OUVERT le 2026-12-12** (`roadmap/V3/M6-carte-sources-profit.md` ; détail du
-construit : `app/modules/carte/ARCHITECTURE.md` ; récit des lots 1 à 4 : archive, « 2026-12-12 — M6 lots 1 à 4 »).
-Lots 1 à 4 en production (récit : archive, « 2026-12-12 — M6 lots 1 à 4 » et « 2026-12-13 — M6 lot 4 (fin),
-bancs du parcours »). **Lot 4b CONSTRUIT le 2026-12-13** : le parcours v6b intégré au module (`parcours.py`, contrat et
-référentiel **2.0.0** ; `classement.py` retiré) — métiers, découpage, inventaire en deux lectures, classement en champs
-fixes, stade par le code, la structure décide les lignes, débats ; contrôle contre les listes avec les autres noms.
-Corrigé en route : un nom écrit n'est couvert par un MÉTIER que s'il est son nom ou une partie de son nom, en mots
-entiers (« Sigma Therapeutics » n'est pas « Therapeutics ») ; la clé d'un élément ne porte plus la précision
-(RVMD : « KRAS G12D » / « RAS G12D » d'un passage à l'autre faisaient deux cartes différentes).
-**Acceptation hors dossier** (`tools/mesurer_carte.sh deux TICKER`, rien rangé ; ≈ 0,056 $ ; sorties :
-`mesures/2026-12-13-lot4b-acceptation/`) : RVMD 7/8 lignes, 0 fausse, deux passages identiques ; NVDA Data Center ×
-{Hyperscale, ACIE}, Edge en bloc, aucune ligne de produit, identiques (Hugging Face : métier « en construction », comme
-au banc, pas « candidat ») ; SpaceX Space en bloc, Connectivity × {services, kits} ; **une fausse ligne au 2ᵉ passage :
-« xAI × AI »** (la société absorbée qui EST le métier SI, comptée une seconde fois) — à arbitrer, voir « Reste ouvert ».
-**Déployé le 2026-12-13 (commit e2f22f6, backend + écran)**, `lecteur_carte` branché dans la tâche de fond. Relevés
-au dossier le même soir (0,021 $ avec relecteur ; textes : `mesures/2026-12-13-lot4b-acceptation/dossier_*.txt`) :
-NVDA 485 (lignes conformes), RVMD 486 (7 lignes conformes), SpaceX 487 (**« xAI × AI » encore là : 2 passages sur 3**).
-**Lot 4b bis (arbitrages du 2026-12-13 rendus : « OK avec les propositions »)**, référentiel **2.1.0** (détail :
-`M6-carte-sources-profit.md` §5 lot 4b bis ; mesures : `mesures/2026-12-13-lot4b-bis/`, ≈ 0,10 $) : (1) xAI — la
-société absorbée est un champ à part de l'étape 1, rangée par le code comme ancien nom du métier sauf si la phrase
-du métier la nomme (alors un produit) : SpaceX 4 relevés sur 4 sans ligne xAI, Cursor gardé 4/4 (une première
-forme, « anciens noms » seuls, perdait Cursor) ; (2) relecteur recalé (dates, anciens noms, règle donnée, gardes
-de code) : sur les cartes rangées NVDA 40 → 5 remarques, RVMD 0, SpaceX 1 (xAI, juste) ; la mesure par erreurs
-injectées était fausse (marché changé sans la clé ; oubli sur un non-ligne) — corrigée ; (3) Hugging Face « en
-construction » retenu, plan corrigé ; anciens marchés (Gaming, ProViz, Automotive) désormais anciens noms d'Edge :
-NVDA 2 relevés identiques. Un article en tête d'un sous-marché ne change plus sa ligne.
-**Déployé le 2026-12-13 (commit 1b33bf3)** ; relevés au dossier sous 2.1.0 le même soir (≈ 0,022 $ ; textes :
-`mesures/2026-12-13-lot4b-bis/dossier_*.txt`) : NVDA rang 548 (lignes conformes, relecteur 0 remarque ; Mellanox
-rangée société absorbée de Data Center — sans effet sur les lignes) ; RVMD 549 (8 lignes, relecteur 0 — mais
-daraxonrasib × PDAC 2L+ porte « EU » : l'approbation FDA et l'avis CHMP fondus en une ligne libellée EU, à corriger
-à votre relecture) ; SpaceX 550 (structure juste, xAI rangée ancien nom, Cursor gardé ; relecteur : 4 « marché non
-soutenu » sur Cursor, X, SI infrastructure, Grok — trop littéral encore, à lire).
-**Relecture G7 rendue le 2026-12-15** (compte rendu : `M6-carte-sources-profit.md` § « Relecture G7 ») : principe
-neuf des **axes de suivi** (Chine, neoclouds : suivis et chiffrés pour informer les hypothèses des lignes, jamais
-dans le découpage ; souples, non exhaustifs) ; Hugging Face et débats RVMD jugés bons ; écran déployé (commit 0e6bd17 :
-sections repliables, débats lisibles, maquette du tableau de lignes au glisser-déposer, sans enregistrement).
-**Lot 4c livré le 2026-12-18** (arbitrages du jour : axes de suivi SANS plafond, arbitrés par l'utilisateur ; neoclouds
-→ ACIE ; partage de valeur = débat qui peut donner un axe) : contrat 2.1.0, référentiel 2.2.1 — la zone n'est plus
-l'identité d'une ligne ; débats avec point d'arrivée en gestes appliqués par le code (avant / après à l'écran ; geste
-sans effet refusé) ; étape « axes de suivi » ; validation des axes. Relevés NVDA 585, RVMD 583, SpaceX 584
-(`mesures/2026-12-18-lot4c/`). Détail et constats : `M6-carte-sources-profit.md` « Arbitrages du 2026-12-18 ».
-**2026-12-19 (arbitrages rendus, référentiel 2.4.0)** : axes triés à l'écran (transverses / moteurs d'une seule ligne) ;
-geste « suivre » ; le découpage choisi par la société (tous les découpages des comptes montrés, un seul retenu par le
-code, un métier peut être une zone) ; **maquette du tableau VALIDÉE**. Détail : `M6-carte-sources-profit.md`
-« Arbitrages du 2026-12-19 ».
-Écran du 2026-12-19 déployé avec le lot 5a (voir ci-dessous).
-**Spécification du lot 5 VALIDÉE le 2026-12-19** (`M6-carte-sources-profit.md` « Spécification du lot 5 ») : 5a
-d'abord (corrections enregistrées dans la validation, chacune qualifiée propre au dossier / cause de méthode, carte
-retenue = relevée + corrections, rejouées sur une carte relevée de nouveau, conflit tranché par l'utilisateur, mesure)
-— gratuit ; 5b ensuite (chat). **Lot 5a CONSTRUIT le 2026-12-19** (contrat 2.2.0, référentiel 2.5.0 : gestes `retirer`,
-`rattacher` ; corrections qualifiées dans la validation ; rejeu et conflits ; route d'aperçu ; écran réel du tableau) —
-négatifs carte 156/156, dossier 95/95, écran 28/28 ; suite 8173 (seul rouge connu). **Déployé le 2026-12-19 (commit
-a911037, backend ET écran — l'écran du 2026-12-19 part avec)** après avoir vidé le cache npm (disque : 1,4 → 9,6 Go
-libres). Vérifié en production : carte NVDA rang 620, 11 lignes, aperçu d'une correction rejoué par le serveur.
-**Acceptation de 5a** : NVDA validée par l'utilisateur le 2026-12-19 (rang 461) mais sans correction ; RVMD et
-SpaceX à faire plus tard par lui, avec au moins une correction (rejeu et conflit pas encore éprouvés à l'écran).
-**Lot 5b (le chat) : spécification VALIDÉE le 2026-12-19** (« Ok continue » : relever de nouveau après « il manque »,
-conversation non gardée, plafond 0,50 $ par société entre deux validations ; saisie qui suit le dernier message).
-**Lot 5b-1 CONSTRUIT et DÉPLOYÉ le 2026-12-19** (contrat 2.3.0, référentiel 2.6.0, migration 069 `profits_chat`
-appliquée) : « pourquoi ? » par ligne et questions libres, citations vérifiées mot pour mot (renvoi une fois),
-corrections proposées rejouées puis confirmées et qualifiées par vous → journal de 5a. Détail :
-`M6-carte-sources-profit.md` « Lot 5b-1 CONSTRUIT » et `app/modules/carte/ARCHITECTURE.md`. Maquette :
-https://claude.ai/artifact/ARpoPzjUYTHpiiMKBrNden.
-**Écran (2026-12-19, commit a6130b3)** : le chat était introuvable (deux sections repliées) — la section « Lignes de la
-carte et chat de l'analyste » s'ouvre désormais d'elle-même. **Lot 5b-2 CONSTRUIT et DÉPLOYÉ le 2026-12-19** (« il
-manque X » ; contrat 2.4.0, référentiel 2.7.0, migration 070 `profits_recherches` APPLIQUÉE ; détail :
-`M6-carte-sources-profit.md` « Lot 5b-2 CONSTRUIT ») : le chat propose une recherche ciblée seulement si ni la carte ni
-les pièces ne nomment X ; votre clic la range (refusée si les documents du dossier la nomment déjà : cause de méthode) ;
-la tâche de fond la lance (pas rouvert, même carte validée), la carte est relevée une fois ses documents lus ; « Vos
-recherches ciblées » sous le chat dit où la carte range X. Négatifs : chat 50/50, dossier [X] 7/7 (deux gardes
-déléguées constatées : la clé de relevé, la pause du chef), persist 6/6 + 46/0 ; suite 8327 (seul rouge connu).
-Vérifié en production : refus « déjà rangé » sans écriture (table vide).
-**Orientation du 2026-12-19** : le chat de M6 est un prototype du futur pilotage de tout l'outil en langage naturel (construit à la fin, après M11) — **ne pas le déboguer à fond** ; en revanche chaque module expose dès maintenant ses actions en gestes typés avec aperçu (`ARCHITECTURE-CIBLE.md` § « Cible transverse »).
-**M7 — état au 2026-12-20 soir : lot 4 repris après M4 et TRI H13 SOLDÉ** (`M7-modele-entreprise.md` §5 lot 4) : cartes NVDA 1468, RVMD 1469, SpaceX 1470 validées par l'utilisateur ; classeurs 1596-1598 rangés (NVDA 4 raccords bouclés dont T3, Data Center FY2026 publié, Hyperscale/ACIE refaits ; RVMD bouclé ; SpaceX « pas de base » nommé) ; ancien architecte supprimé (≈ 6 700 lignes + fixtures), suite 8309, seul rouge connu. **Reste pour accepter M7** : votre regard sur l'écran du classeur NVDA et RVMD (H12), puis archivage du dossier M7 ; ensuite M8. **2026-12-21 : écran du classeur NOIR corrigé** (commit c36a509 : le référentiel passait par la prop réservée `ref`, retirée par React 18 → plantage au rendu ; rendu rejoué hors navigateur sur NVDA, RVMD, SpaceX ; garde [J10], négatif 44/44, suite 8311). L'écran est désormais regardable pour H12. **2026-12-21 : M7 lot 5 DÉPLOYÉ et VÉRIFIÉ en production** (commit c47a160, migration 074 ; récit : archive, « 2026-12-21 — M7 lot 5 ») : classeurs refaits sous le référentiel 1.3.0 — NVDA 23 lignes dont 5 de la société, 6 approximations, 14 hypothèses à trianguler ; RVMD 48 mois de survie. **2026-12-21 : M7 lot 6 « nombre d'actions » DÉPLOYÉ** (commit 540f704, `M7-modele-entreprise.md` §7, validé « le plus grand » + « dans M4 ») : M4 contrat 2.8.0 / gabarit 2.1.0, lignes « décompte » jamais additionnées, divisions d'actions constatées dans les dépôts (NVDA ×4 2021, ×10 2024 — sans cela FY2022 sortait à 2 535 M) ; classeur référentiel 1.4.0 : NVDA 24 186 M, RVMD 216,3 M, dilution passée par exercice ; **vérifié en production** (comptes 1973-1975 sous 2.8.0, classeurs NVDA 2132, RVMD 2133 aux chiffres attendus ; SpaceX sans nombre d'actions, case vide nommée). **2026-12-21 : M7 lot 7a « consensus des analystes » DÉPLOYÉ et VÉRIFIÉ** (commits 15f13b6 + correctif de clé ; classeur NVDA 2480) (arbitrage « Les deux » : agrégateur gratuit d'abord, presse ensuite, jamais payant ; `M7-modele-entreprise.md` §8 ; migration 075 APPLIQUÉE ; source admise rang 56) : NVDA année 1 406,9 / 423,6 / 433,3 Md$ (43 analystes), RVMD et SpaceX hors de l'offre gratuite (case vide nommée). **Reste de M7** : 7b (la presse pour RVMD/SpaceX, chiffre relevé par M8) ; votre regard sur l'écran (H12), puis archivage de M7 et M8. ⚠️ La clef FMP est toujours dans l'historique public du dépôt (à régénérer). Dette notée : `_negatif.sh` ne vérifie pas que le check est VERT sur le code intact (une garde toujours rouge passe toutes ses mutations — constaté sur [J10] avant correction).
-**M7 « Modèle de l'entreprise » OUVERT le 2026-12-19** (`roadmap/V3/M7-modele-entreprise.md`) : tri, mesure gratuite, acceptation H1-H13 ; **questions tranchées le 2026-12-19** (colonnes exercice + trimestres avec pont de découpage ; méthode ligne à ligne, changée par M8 faute de données, trois valeurs bas/central/haut ; dix ans en deux étages ; coûts société + axes de suivi des coûts) — **lot 1 CONSTRUIT le 2026-12-19** (contrat et cœur purs, `check_classeur` 56/0, négatif 31/31, suite 8393 ; lu en texte sur NVDA, RVMD, SpaceX : `M7-modele-entreprise.md` §5) ; **lot 2 DÉPLOYÉ le 2026-12-19** (construit par Sonnet, rejoué par Opus : migration 071 `chiffrage_classeurs` appliquée, ajout seul ; contrat 1.1.0 ; pas `classeur` après la carte, rouvert quand la clé change ; `check_classeur_persist` 175/0 en production, négatif 22 + 46/0, chef de dossier 124/0 et négatif 37/0) ; **lot 3 CONSTRUIT le 2026-12-19** (vos gestes sur le classeur — changer de méthode, saisir une hypothèse bas/central/haut, sortir de la commande de M8, annuler — en aperçu puis rangés, rejoués à la lecture sur chaque classeur refait ; un chiffre publié ne se saisit jamais ; route `classeur_v2`, écran `ClasseurEmetteur` ; contrat 1.2.0, référentiel 1.1.0, migration 072 `chiffrage_gestes` APPLIQUÉE ; `check_classeur_gestes` 74/0 + négatif 42/42, `check_classeur_gestes_persist` 54/0 + négatif 22/0 ; suite 8712, seul rouge connu) ; **arbitrage du 2026-12-19** : lecture de la carte coupée → carte relevée + corrections de la dernière validation rejouées, celles en conflit nommées en réserve (variante de l'utilisateur). **Lot 4 (passage réel) COMMENCÉ le 2026-12-20** (`M7-modele-entreprise.md` §5 lot 4) : NVDA rangé = établi ; RVMD et SpaceX attendent VOTRE validation de leur carte (lecture humaine allumée) ; défaut trouvé : base NVDA fausse (un T2 par différence de cumuls à travers une reclassification ACIE → Hyperscale, et Data Center FY2026 publié envoyé à M8). **Arbitrage : corriger à la source → M4 ROUVERT** (`M4-reouverture-refaits.md`) : lots A (périodes refaites, M4 2.6.0) et B (ancien découpage même membre, classeur référentiel 1.2.0) DÉPLOYÉS le 2026-12-20 (commit 0d05816). **Lot C — le relevé du courrier — DÉPLOYÉ le 2026-12-20** (arbitrage : relevé AUTOMATIQUE, la carte ne se refait pas ; commits e8aa706, b3ac79c ; recueil 1.2.0, comptes 2.7.1, aucune migration) : à chaque passage hors pause (dossier terminé compris, registres seuls), un rapport périodique publié depuis la collecte fait relancer les travaux des genres du courrier ; les comptes portent leurs pièces et se rétablissent ; la carte ne compte pas ces documents dans sa clé et les nomme à l'écran. NVDA réel : 10-Q de T3 rangé, classeur rang 1065 avec T3 60 136 / 47 474 bouclé sur 115 844, cartes inchangées ; défaut trouvé au passage et corrigé (un rapport récent rejoignait le régime d'avant le refait). Détail : `M4-reouverture-refaits.md` « État ». **Lot C bis — le bouton « relever la carte avec ces documents » — CONSTRUIT le 2026-12-20** (carte contrat 2.5.0, migration 073 `profits_releves` APPLIQUÉE ; votre demande nomme les documents du courrier non lus, la carte est relevée une fois même validée, hors pause, puis revalidée ; détail : `M4-reouverture-refaits.md` « Lot C bis ») — **DÉPLOYÉ le 2026-12-20** ; acceptation NVDA : demande servie (carte 1387, 0,017 $) MAIS carte relue de zéro — découpage redécidé (Edge en bloc, ACIE renommé : 0 de vos 3 axes reconductibles), axes et débats reproposés, validation à refaire à blanc → **lot C ter « une relève part de la carte validée » VALIDÉ avec l'option A et CONSTRUIT le 2026-12-20** (carte contrat 2.6.0, référentiel 2.8.0, sans migration ; `M4-reouverture-refaits.md` « Lot C ter ») : découpage des métiers validés reconduit (mêmes segments publiés ou même nom ; 3a n'interroge le modèle que pour les autres), axes/débats validés montrés à reconduire (cochés d'avance) ou abandonner, lecture qui ne propose que des ajouts marqués « document nouveau »/« déjà lu » ; `check_carte_reconduction` 31/0 + négatif 35/35 ; T7 réel fait (deux relevés NVDA hors dossier, 0,03 $ : découpage reconduit, aucun retenu reproposé ; `mesures/2026-12-20-m4-lotCter/`). **Lot C quater « une ligne garde son identité d'une relève à l'autre » VALIDÉ et CONSTRUIT le 2026-12-20** (contrat 2.7.0, sans migration ni référentiel ; mesure à blanc : 132 des 185 clés disparues retrouvées, 9 ambiguës nommées) : `Carte.retrouver` (même produit, même nom ou autre nom ; libellés compatibles si ligne propre) sert à la reconduction, au rejeu de vos corrections (écran et classeur) ; un métier reconduit garde son nom validé ; `check_carte_identite` 17/0 + négatif 20/20 ; suite 8861 (seul rouge connu). **C ter + C quater DÉPLOYÉS ensemble le 2026-12-20 (commit 2a8dc68)** — passage réel de 20:10 UTC : NVDA relevée depuis votre validation du 19-12 (carte **1468**, 0,017 $) : découpage reconduit, **Q8 tenu — 3 axes et 3 débats sur 3 reconductibles** (le débat Chine par une ligne retrouvée : Hopper `['hopper','']` → `['hopper','ai training']`), 0 correction en conflit, 2 débats et 5 axes proposés, tous « document nouveau » ; RVMD (**1469**) et SpaceX (**1470**) relues sous la méthode 2.8.0 (cartes non validées, 0,028 $). **À VOTRE MAIN : valider NVDA 1468** (reconduits cochés d'avance), puis RVMD 1469 et SpaceX 1470. Suite directe nommée : vos gestes sur le classeur (0 en production) à brancher sur `Carte.retrouver` au premier besoin. **M4 CLOS le 2026-12-20** (lot D transféré à M8 par décision de l'utilisateur : Hyperscale / ACIE FY2026 sont des cases de la commande de M8). **Reprise de M7 au lot 4** (consigne de l'utilisateur, 2026-12-20 : M7 avant M8) : nouveau passage NVDA (classeur sur comptes et carte corrigés), RVMD et SpaceX après VOTRE validation de leur carte, puis tri H13 (inventaire fait). **Optimisation de la suite FAITE le 2026-12-19, entre le lot 3 et le lot 4** : suite 7 min 12 → 3 min 03 (`JOBS=2`), bilans identiques script par script (8713, seul rouge `check_signature_modele_persist`) ; `normaliser()` de M3 mémoïsé (textes courts seulement) et parse YAML de `check_frameworks_definitions` mis en cache ; `JOBS`/`QUIET` dans `run_all.sh` et `_negatif.sh` (cf. `backend/checks/README.md`). Le développement reprend au lot 4. Acceptation de M8 : tri rangement/méthode avant tout changement de méthode (réserve sur la réouverture du barreau 4, `M7-modele-entreprise.md`). Prochaine migration : 078 (076-077 = carnet, appliquées le 2026-12-23). L'utilisateur relit RVMD en parallèle (acceptation 5a avec correction).
-**Prochain pas** : (1) acceptation LÉGÈRE de 5b par l'utilisateur sur NVDA, quand il le souhaite (non bloquante) : une question « pourquoi » aux citations retrouvées,
-une correction proposée confirmée, un « il manque » joué jusqu'au relevé — **le dossier NVDA est arrêté depuis le
-2026-12-12 (pas « carte » en échec répété sous la méthode 1.11.0)** : relancer le pas à l'écran de l'étude avant
-d'attendre une recherche (la relance relève la carte sous 2.7.0, ≈ 0,02 $) ; (2) la mesure agrégée sur le portefeuille.
+| Étape | État |
+|---|---|
+| 1. Enquête (dossier, carnet, calcul, recherche) · 2. Cinq ans, rangement, accord | construites ; estimations rangées : NVDA Hyperscale n° 17, RVMD pancréas 2ᵉ ligne n° 16 |
+| 3. Coûts, impôt, dilution, long terme | construite ; hypothèses rangées : NVDA n° 17, RVMD n° 18 (`enquete_hypotheses`) |
+| 4. Lignes pas encore vendues | construite, **pas acceptée** : le rangement n° 36 (RVMD) est périmé, à refaire proprement |
+| 5. Page de synthèse, vos accords, pas de fond | à faire |
+| 6. Passage d'acceptation E1-E10, tri de l'ancien code, puis Schneider et TotalEnergies | à faire |
 
-**Ensuite, lot 5 de M6 (arbitré le 2026-12-13)** : relecture conversationnelle de la carte (glisser-déposer + chat ;
-le chat propose, un geste typé confirmé modifie la carte ; journal des corrections = mesure de l'autonomie) —
-principe et garde-fous : `M6-carte-sources-profit.md` §5 lot 5 ; maquette cliquable à valider avant la spec.
-**Modèle (arbitrage du 2026-12-12)** : TOUTES les lectures V3 sur le meilleur DeepSeek Flash (V4.1-Flash-1017) —
-carte 1.2.0 : classement et relecteur sortis de V4-Pro, gardé par `check_carte` [G11] ; à chaque module neuf,
-même règle (revérifier au catalogue DeepInfra qu'aucun Flash plus récent n'est sorti).
+**À faire, dans l'ordre** :
+1. **Votre décision** : rayer le fait RVMD n° 49 (« 41 000 nouveaux malades », en réalité les malades *traités*) ; cela périme l'estimation n° 16, à refaire.
+2. Refaire le passage des cinq lignes de RVMD : `bash backend/tools/mesurer_developpement.sh RVMD --conserver --ranger` (ajouter `--sans=49` tant que le fait n'est pas rayé ; 25 à 45 min,
+   en arrière-plan), puis **relire chaque fait neuf contre sa phrase et chaque formule** avant de le montrer.
+3. Étape 5 : l'écran de synthèse (contrats prêts : `recherche.estimations`, `hypotheses`, `gestes_d_une_estimation` pour l'aperçu, `accepter_estimation`).
 
-**M5 « Filtres » ACCEPTÉ le 2026-12-12** (utilisateur) : F1-F12 tenus ; dossier archivé :
-`roadmap/archive/V3-M5-filtres.md`.
+**Rien de M8 n'est déployé.** Migrations 076 à 079 appliquées ; prochaine : **080**. Le classeur changera de commande au premier déploiement (référentiel 1.6.0, gratuit).
 
-M1 (2026-11-16), M3 (2026-11-28), M4 (2026-12-05) acceptés : leur état et ce qui en reste ouvert sont dans
-l'archive (« 2026-12-12 — sorti de la reprise ») et leurs dossiers `roadmap/archive/V3-M*.md`.
+**Consignes fermes de l'utilisateur** : DeepSeek V4.1-Flash UNIQUEMENT ; UN SEUL passage par société en mise au point ; **porter un réglage mot pour mot, jamais le réécrire** ;
+exécuter la vision d'après la prise de recul (ne pas repartir des cases marché × part) ; Schneider et TotalEnergies seulement quand tout est construit.
 
-**M0 « Fondations » : ACCEPTÉ** (hors ligne le 2026-11-13, rejoué sur le VPS le 2026-11-16).
+## Les autres modules
 
-**Direction** (arbitrée et CONFIRMÉE le 2026-11-13 ; tableau : `EVALUATION-ARCHITECTURE-2026-11-13.md`
-§ « Arbitrages rendus ») : reconstruction module par module sur une base propre, l'ancien code est une
-carrière ; ordre M0-M11 accepté ; kit de spécialité accepté (sans kit : parcours généraliste) ;
-contradicteur après le premier comité ; c'est l'utilisateur qui dit quoi analyser. **Aucune mesure
-payante avant le module M6 (carte).**
+M0 à M6 acceptés ou en service, M7 clos sous réserve de votre regard sur l'écran du classeur (H12). Récit de M5 à M7 : archive, « 2026-12-23 — sorti de la reprise : M5 à M7 ».
+- **M6** : acceptation légère du chat par vous sur NVDA, quand vous le souhaitez ; RVMD et SpaceX à valider avec au moins une correction. ⚠️ Le dossier NVDA était arrêté au pas « carte » le
+  2026-12-19 : vérifier son état à l'écran avant d'attendre un passage de fond.
+- **Direction** : reconstruction module par module, l'ancien code est une carrière (`07-avant-comite.md`, `EVALUATION-ARCHITECTURE-2026-11-13.md`). Chaque module expose des gestes typés avec aperçu.
 
 ## Reste ouvert (ne s'archive pas)
 
@@ -185,26 +104,16 @@ payante avant le module M6 (carte).**
 - Chef de dossier : rangement en base (migration 063, appliquée le 2026-11-16) ; déclencheur (module
   `etude`) et gestes à l'écran en production depuis le 2026-11-22.
 
-## Où on en est (mesuré le 2026-10-16/17 — RE-REQUÊTER avant de s'en servir)
+## Où on en est
 
-- **Jalon** (réduit le 2026-10-17 : **NVDA + RVMD** d'abord, puis financière US, puis étranger, MSFT en
-  contrôle de reproduction) : note d'initiation (6 chapitres + fourchette), fonctionnement
-  ET reproductibilité ; **roadmap active : `07-avant-comite.md`** (modules M0-M11) ; `roadmap/archive/V3-05-frameworks-complets.md` = ancien détail (archivé).
-- **Chapitres instruits de l'ancien enchaînement** (NVDA, RVMD, MSFT, mesurés le 2026-10-16/17) : archive, « 2026-11-21 — sorti de la reprise » ; ils ne sont pas repris (charte 7).
-- **Suite** `JOBS=2 QUIET=1 bash backend/checks/run_all.sh` (~3 min ; rouge connu : `check_signature_modele_persist`, données de l'ancien enchaînement) : total, date et commit du dernier passage dans `backend/checks/LIGNE_DE_BASE.md` (écrit par le lanceur — seule source du chiffre, ne pas le recopier ici). Négatifs (2026-10-23, après B4f : explorateur 5/5, architecte 51/51, modèle 71/71, architecture 6/6, périmètre 32/32, ventilation 19/19 — les négatifs se lancent DEPUIS `backend/`).
-- **Production** : rebuild de sécurité du 31/10 (`46a663f`) — embarque B4d, #143, B4f, B4g et le maillon 1 (vérifié fichier par fichier le 2026-11-16) ; M1 pas encore déployé. Migration 062 appliquée. Détail des déploiements et porte de l'architecte NVDA : archive, « 2026-11-13 — sortis de la reprise ».
-- **Migration 063 APPLIQUÉE le 2026-11-16** (fiches des émetteurs, journal des sources avec évaluations et mises en suspens, état des dossiers) ; **064** (`recueil_*`) et **065** (`connaissance_*`, `etude_*`) APPLIQUÉES le 2026-11-22 ; prochaine : 074 (073 = demandes de relevé de la carte, `profits_releves`, appliquée le 2026-12-20 ; 072 = gestes du classeur ; 071 = classeurs ; 070 = recherches ciblées du chat de M6, `profits_recherches`, appliquée le 2026-12-19 ; 069 = dépense du chat de M6, `profits_chat`, appliquée le 2026-12-19 ; 068 = carte de M6, `profits_*`, appliquée le 2026-12-12 ; 067 = filtres de M5, appliquée le 2026-12-11 ; 066 = classement des comptes, appliquée le 2026-12-05 ; 062 = PV de l'architecture, appliquée le 2026-10-22 ; 061 = registres du classeur : architectures, fourchettes, scénarios, déplacements ; 060 = geste `retablir` au PV ; 059 = classement décidé par le comité ; 058 = geste `reinitialiser` au PV ; 056/057 = prompt search-worker v5/v6). Catalogue d'événements **1.7.0** ; notes flash 1.7.0 : RVMD #730-#739,
-  NVDA #740-#745, MSFT #746-#750.
-- **Réglage `v2_auto_enabled` = FALSE** (le matin ne fait que recenser). Crédit DeepInfra : vérifier par
-  un appel minimal avant toute grosse dépense.
-
-## Arbitrages récents
-
-Le détail : `CONVENTIONS.md` #129-#139 ; séance du 2026-10-17 : `roadmap/archive/V3-08-seance-arbitrages.md` ; liste du 2026-10-16
-au 2026-10-18 : archive, section « 2026-10-19 — sortis de la reprise (arbitrages récents) ».
+- **Suite** : `JOBS=2 QUIET=1 bash backend/checks/run_all.sh` (≈ 4 min) ; un seul rouge connu, `check_signature_modele_persist` (données de l'ancien enchaînement) ; chiffre du dernier passage :
+  `backend/checks/LIGNE_DE_BASE.md`. Les négatifs se lancent DEPUIS `backend/`. Un contrôle isolé demande `--env-file checks/env.checks` et `PYTHONPATH=/app`, sinon il rougit à tort.
+- **Arbitrages** : `CONVENTIONS.md` #129-#139 ; ceux de M8 dans sa spec. État mesuré en octobre : archive, même section.
 
 ## Outils (tous dans `backend/tools/`, gratuits sauf mention)
 
+- **M8** : `mesurer_enquete.sh TICKER "groupe|ligne" A1,A2,A3,A4,A5 [--conserver] [--ranger] [--sans-web]` ; `mesurer_societe.sh TICKER` ; `mesurer_developpement.sh TICKER` ;
+  `mesurer_calcul.sh` (carnet figé, sans web, ≈ 0,005 $). Tous dans une transaction annulée ; `--conserver` range les notes du carnet, `--ranger` les estimations.
 - `montrer_parcours.sh TICKER` (dossier, manques, notes de qualité) · `montrer_socle.sh TICKER…` (comptes
   reconstitués) · `recouper_nombres.sh TICKER framework` (chaque nombre d'une réponse retrouvé dans ses
   pièces ; même règle que le contrôle #136) · `acceptation_analyste.sh --admissibilite` avec `ACCEPTATION_CAS=TICKER:framework:archetype`

@@ -120,9 +120,15 @@ class HypothesesRangees:
     motif: str = ""
 
 
-def _vu(k: m7.Classeur) -> str:
-    """L'empreinte de ce que le jugement a vu : les lignes demandées, leurs périodes et leur historique publié."""
-    from . import societe
+SOCIETE, DEVELOPPEMENT = "societe", "developpement"
+
+
+def _vu(k: m7.Classeur, genre: str = SOCIETE) -> str:
+    """L'empreinte de ce que le jugement a vu : les lignes demandées, leurs périodes et leur historique publié ; pour les lignes en
+    développement, elles-mêmes et leur statut."""
+    from . import developpement, societe
+    if genre == DEVELOPPEMENT:
+        return _empreinte([[list(x.cle), x.nom, x.statut] for x in developpement.lignes(k)])
     return _empreinte([[list(d.ligne), d.moteur, d.horizon, list(d.periodes), [list(x) for x in d.historique]] for d in societe.demandes(k)]
                       + [[c.id, c.fin] for c in k.colonnes if c.genre == m7.PROJECTION])
 
@@ -134,21 +140,42 @@ async def ranger_hypotheses(depot: Depot, k: m7.Classeur, s: Any, *, emetteur: s
     hs = [{"ligne": list(j.demande.ligne), "nom": j.demande.nom, "variable": v, "appui": j.appui or "sans appui rendu", "voix": j.voix,
            "calculees": list(j.calculees) if v == j.demande.moteur else [],
            "valeurs": [{"colonne": c, "bas": t[0], "central": t[1], "haut": t[2]} for c, t in cs.items()]} for j in s.jugees for v, cs in j.valeurs.items()]
-    fond = {"emetteur": emetteur, "vu": _vu(k), "hypotheses": hs, "manques": list(s.manques), "faits": sorted(s.cles), "estimations": sorted(s.estimations)}
+    fond = {"emetteur": emetteur, "genre": SOCIETE, "vu": _vu(k), "hypotheses": hs, "manques": list(s.manques), "faits": sorted(s.cles), "estimations": sorted(s.estimations)}
     return await depot.ranger({"emetteur": emetteur, "cle": _empreinte(fond), "le": le, "contenu": {**fond, "usd": s.usd}})
 
 
-async def lire_hypotheses(depot: Depot, carnet: CN.Depot, k: m7.Classeur, emetteur: str, estimations: Sequence[EstimationRangee] = ()) -> HypothesesRangees | None:
+async def ranger_developpement(depot: Depot, k: m7.Classeur, d: Any, *, emetteur: str, le: str) -> int | None:
+    """Range le calendrier, la probabilité et les ventes au pic des lignes en développement (`releve.Developpement`)."""
+    from .developpement import PIC
+    hs: list[dict[str, Any]] = []
+    faits: set[str] = set()
+    for c in d.calendriers:
+        for v, t in c.valeurs.items():
+            hs.append({"ligne": list(c.ligne), "nom": c.nom, "variable": v, "appui": c.appuis.get(v) or "sans appui rendu", "preuve": list(c.preuves.get(v, ())), "calculees": [],
+                       "valeurs": [{"colonne": "", "bas": t[0], "central": t[1], "haut": t[2]}]})
+        e = d.pics.get(c.ligne)
+        if e is not None and e.trio is not None:
+            faits |= {f for x in e.estimation.retenus for g in x.termes for f in g.cles}
+            hs.append({"ligne": list(c.ligne), "nom": c.nom, "variable": PIC, "appui": f"supposé approuvé, année {e.colonne} : " + " ; ".join(
+                f"{x.formule} (" + ", ".join(f"{g.id} {g.central:g}" for g in x.termes) + ")" for x in e.estimation.retenus), "calculees": [], "signaux": list(e.signaux),
+                "valeurs": [{"colonne": "", "bas": e.trio[0], "central": e.trio[1], "haut": e.trio[2]}]})
+    if not hs:
+        raise EstimationRefusee("aucune ligne en développement jugée, rien à ranger")
+    fond = {"emetteur": emetteur, "genre": DEVELOPPEMENT, "vu": _vu(k, DEVELOPPEMENT), "hypotheses": hs, "manques": list(d.manques), "faits": sorted(faits), "estimations": []}
+    return await depot.ranger({"emetteur": emetteur, "cle": _empreinte(fond), "le": le, "contenu": {**fond, "taux_de_base": d.taux_de_base, "usd": d.usd}})
+
+
+async def lire_hypotheses(depot: Depot, carnet: CN.Depot, k: m7.Classeur, emetteur: str, estimations: Sequence[EstimationRangee] = (), genre: str = SOCIETE) -> HypothesesRangees | None:
     """Le dernier jugement et son état : périmé si un fait montré est rayé, si l'historique publié a changé, ou si les ventes ont été estimées de nouveau."""
-    ns = list(await depot.estimations(emetteur))
+    ns = [n for n in await depot.estimations(emetteur) if n["contenu"].get("genre", SOCIETE) == genre]      # les premières, sans genre, sont de société
     if not ns:
         return None
     n = ns[-1]
     x = n["contenu"]
     rayes = {r["cle"]: str(r["contenu"].get("motif")) for r in await carnet.notes(emetteur) if r["genre"] == CN.RATURE}
     touches = [rayes[f] for f in x["faits"] if f in rayes]
-    motif = (f"un fait montré a été rayé : {touches[0]}" if touches else "l'historique publié ou le classeur a changé" if x["vu"] != _vu(k)
-             else "les ventes ont été estimées de nouveau" if estimations and sorted(e.rang for e in estimations if e.etat == EN_VIGUEUR) != x["estimations"] else "")
+    motif = (f"un fait montré a été rayé : {touches[0]}" if touches else "l'historique publié ou le classeur a changé" if x["vu"] != _vu(k, genre)
+             else "les ventes ont été estimées de nouveau" if genre == SOCIETE and estimations and sorted(e.rang for e in estimations if e.etat == EN_VIGUEUR) != x["estimations"] else "")
     return HypothesesRangees(int(n["rang"]), emetteur, n["le"], x, PERIMEE if motif else EN_VIGUEUR, motif)
 
 

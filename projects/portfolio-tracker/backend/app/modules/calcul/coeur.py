@@ -4,6 +4,7 @@ from __future__ import annotations
 import ast
 import json
 import math
+import re
 from datetime import date
 from functools import lru_cache
 from pathlib import Path
@@ -58,6 +59,22 @@ def debut_d_activite(g: C.Grandeur) -> bool:
     """Un flux (jamais un prix) observé sur trop peu de jours pour être le rythme d'une année."""
     d = dict(g.dimension)
     return g.genre == C.FAIT and d.get("an") == -1 and d.get("unite", 0) >= 0 and 0 < jours(g) < int(referentiel()["jours_min_d_un_rythme"])
+
+
+_REPRESENTE = re.compile(r"\brepresent\w*|\baccount\w*\s+for|\breprésent\w*|\bsoit\b", re.I)
+
+
+def deja_compris(volume: C.Grandeur, part: C.Grandeur) -> bool:
+    """« 56,000 patients, representing more than 90% of diagnoses » : la part décrit CE volume, elle ne le réduit pas. Les multiplier
+    compterait la restriction deux fois (constaté le 2026-12-23 sur trois lignes de RVMD)."""
+    dv, dp = dict(volume.dimension), dict(part.dimension)
+    if dv.get("unite", 0) <= 0 or dp or not 0 < part.central < 1:
+        return False
+    a, b = (re.search(r"«\s*(.*?)\s*»", g.origine, re.S) for g in (volume, part))
+    if not a or not b:
+        return False
+    x, y = (" ".join(m[1].casefold().split()) for m in (a, b))
+    return bool(_REPRESENTE.search(x if len(x) >= len(y) else y)) and (x in y or y in x)
 
 
 def _milieu(debut: str, fin: str) -> float:
@@ -196,6 +213,10 @@ def calculer(nom: str, formule: str, grandeurs: Mapping[str, C.Grandeur], questi
             raise C.FormuleRefusee(f"« {k} » est déjà la réponse d'un tiers : il recoupe, il n'entre pas dans la formule")
         if debut_d_activite(g):
             raise C.FormuleRefusee(f"« {k} » est observé sur {jours(g)} jours : un lancement n'est pas le rythme d'une année")
+    for a in util:
+        for b in util:
+            if a in t and b in t and t[a].genre == t[b].genre == C.FAIT and deja_compris(t[a], t[b]):
+                raise C.FormuleRefusee(f"« {b} » décrit « {a} » (« {a} » EST cette part du total) : les multiplier compte la restriction deux fois")
     c = {k: g.central for k, g in t.items()}
     v, d, lectures = _valeur(formule, t, c, question)
     if not any(t[k].genre == C.FAIT for k in util):

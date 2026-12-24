@@ -64,7 +64,7 @@ def bornes_du_reste(bs: tuple[O.Borne, ...], q: CA.Question, deja: tuple[float, 
     return tuple(replace(b, valeur=(b.valeur - deja[0]) / j) for b in bs if b.valeur > deja[0])
 
 
-def question(k: m7.Classeur, ligne: tuple[str, str], fin: str, *, raison_sociale: str, le: str) -> CA.Question:
+def question(k: m7.Classeur, ligne: tuple[str, str], fin: str, *, raison_sociale: str, le: str, suppose_approuve: bool = False) -> CA.Question:
     """Le chiffre d'affaires d'une ligne sur les douze mois clos `fin`."""
     lg = k.ligne(ligne)
     if lg is None:
@@ -76,6 +76,9 @@ def question(k: m7.Classeur, ligne: tuple[str, str], fin: str, *, raison_sociale
     texte = (f"Chiffre d'affaires de {raison_sociale} sur la ligne « {lg.nom} »{ou}, pour les douze mois clos le {fin}, en $ par an. Nous sommes le {le}. "
              f"La fenêtre va du {debut} au {fin} ; son milieu est le {milieu}. L'année civile {milieu.year} convient pour cette fenêtre, l'année civile "
              f"{milieu.year - 1} pour « l'année en cours ».")
+    if suppose_approuve:
+        texte += (" Ce produit n'est PAS encore vendu pour cet usage : SUPPOSEZ-le approuvé et au plus haut de ses ventes. Sa probabilité d'arriver est comptée ailleurs : n'en tenez "
+                  "aucun compte ici. Les ventes déjà faites pour un autre usage ne sont pas les siennes ; le prix et la durée de traitement connus pour cet autre usage peuvent servir, avec leur écart.")
     pubs = sorted((x for x in k.colonnes_publiees() if x.genre == "trimestre"), key=lambda x: x.fin)
     if pubs:
         a, b = date.fromisoformat(pubs[-1].debut), date.fromisoformat(pubs[-1].fin)
@@ -206,10 +209,16 @@ def grandeurs(k: m7.Classeur, carnet: CN.CarnetLu, base: CN.Base | None, ligne: 
     return tuple(out)
 
 
-def bornes(k: m7.Classeur, carnet: CN.CarnetLu, ligne: tuple[str, str], colonne: str, fin: str) -> tuple[O.Borne, ...]:
+def bornes(k: m7.Classeur, carnet: CN.CarnetLu, ligne: tuple[str, str], colonne: str, fin: str, *, au_pic: bool = False) -> tuple[O.Borne, ...]:
     """Ce qu'on sait déjà du résultat : le consensus de toute la société (plafond), et la médiane des prévisions de tiers
     pour cette ligne exacte et cette année (repère)."""
     out = []
+    if au_pic:                             # ce qu'un tiers attend au pic de TOUT le produit ou de toute la société : une seule ligne ne le dépasse pas
+        pics = [x.fait for x in carnet.faits if x.fait.prevoit_ses_ventes and dict(x.fait.dimension).get("$") == 1 and "unite" not in dict(x.fait.dimension)
+                and re.search(r"\bpic\b|\bpeak\b", f"{x.fait.quoi} {x.fait.perimetre} {x.fait.preuve.phrase}", re.I)]
+        if pics:
+            h = max(pics, key=lambda f: f.haut)
+            out.append(O.Borne(f"ventes au pic, toutes indications, prévues par {h.preuve.publieur or 'un tiers'}", h.haut, O.PLAFOND, ferme=True))
     r = referentiel()["repere"]
     c = k.case(tuple(r["ligne"]), str(r["consensus"]), colonne)
     if c is not None and c.haut:

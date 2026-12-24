@@ -334,3 +334,13 @@ calcul. Consignes copiées du prototype réglé. Le dehors passe par `Moyens` (r
 - **L'échelle d'un tableau se lit dans son en-tête**, au-dessus de la ligne citée, par le code (constaté : des milliers lus en millions, RVMD, deux fois).
 - **Corrigé** : `calendrier_propre` ne regardait que l'exercice du classeur ; la cassure d'un historique ne pouvait jamais se voir.
 - Rangement, péremption (fait rayé, historique nouveau, ventes réestimées) et accord : comme les estimations. Contrôles : `check_hypotheses.py`, `check_hypotheses_persist.py`.
+
+### Les lignes pas encore vendues (`developpement.py`, contrat 1.17.0)
+
+- **Quatre questions séparées** : lancement, pic, fin d'exclusivité, probabilité (une lecture du dossier pour toutes les lignes, médiane de cinq, dates cohérentes, phrase vérifiée
+  dans le document) ; puis les ventes au pic par la même enquête, **supposé approuvé**, à l'année du pic. La probabilité ne se mélange jamais aux ventes.
+- **Le taux de base** (part des essais de phase 3 qui aboutissent) se cherche une fois par société et reste au carnet ; le jugement part de lui.
+- **Un chiffre isolé parmi d'autres chiffres isolés** (graphique dont le PDF mêle les étiquettes) est refusé : son libellé ne se décide pas (constaté sur NVDA et RVMD).
+- **Unités** : un accent, un pluriel ou « pourcent » à sa place se lisent ; « 55,000 patients » est écrit en entier.
+- Rangé dans `enquete_hypotheses` sous le genre `developpement`. Contrôle : `check_developpement.py` [D1]-[D4]. Outil : `tools/mesurer_developpement.sh`.
+- **Limite** : la preuve est une phrase réelle du document, mais le code ne vérifie pas qu'elle parle du bon produit (constaté : le brevet de RASONQUE cité pour zoldonrasib).

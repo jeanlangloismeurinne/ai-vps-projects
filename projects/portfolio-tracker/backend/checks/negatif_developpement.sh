@@ -1,0 +1,22 @@
+#!/usr/bin/env bash
+# TEST NÉGATIF de `check_developpement.py` — au moins une mutation par garde.   bash checks/negatif_developpement.sh
+set -u
+cd "$(dirname "$0")/.." || exit 1
+CHECK="checks/check_developpement.py"
+mutations=(
+"app/modules/recherche/developpement.py¦tuple(statistics.median(t[c][z] for _, t in rs) for z in range(3))¦rs[0][1][c]¦[D1] la médiane"
+"app/modules/recherche/developpement.py¦ and _plat(p.get(\"phrase\")) in _plat(textes.get(str(p.get(\"document\")), \"\")):¦:¦[D1] une preuve"
+"app/modules/recherche/developpement.py¦ or not t[\"lancement\"][1] <= t[\"pic\"][1] <= t[\"exclusivite\"][1]:¦:¦[D1] un lancement après"
+"app/modules/recherche/developpement.py¦if 0 <= b and h <= 0.95 else None¦¦[D1] ni certitude"
+"app/modules/recherche/developpement.py¦        if len(rs) <= n // 2:¦        if not rs:¦[D1] deux réponses"
+"app/modules/recherche/enquete.py¦    if suppose_approuve:¦    if False:¦[D2] la probabilité"
+"app/modules/recherche/releve.py¦                return any(seul(lignes[z])¦                return False and any(seul(lignes[z])¦[D3] un chiffre seul parmi"
+"app/modules/recherche/releve.py¦                if j is None or not seul(lignes[j]):¦                if j is None:¦[D3] un chiffre seul sans voisin"
+"app/modules/recherche/releve.py¦        return next((x for x in connues if nu(x) == nu(u)), u)¦        return u¦[D3] une unité mal"
+"app/modules/recherche/releve.py¦                if chiffre_indecidable(sources,¦                if False and chiffre_indecidable(sources,¦[D3] le fait d'un graphique"
+"app/modules/recherche/rangement.py¦if n[\"contenu\"].get(\"genre\", SOCIETE) == genre]¦]¦[D4] rangé à part"
+"app/modules/recherche/rangement.py¦\"manques\": list(d.manques), \"faits\": sorted(faits)¦\"manques\": list(d.manques), \"faits\": []¦[D4] un fait rayé"
+"app/modules/recherche/releve.py¦                        and echelle_du_tableau(sources,¦                        and False and echelle_du_tableau(sources,¦[D3] « 55,000 patients »"
+)
+source "$(dirname "$0")/_negatif.sh"
+run_mutations

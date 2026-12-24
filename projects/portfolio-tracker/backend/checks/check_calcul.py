@@ -278,6 +278,24 @@ R1 = [C.Grandeur(**{**x.__dict__, "id": f"F{i}"}) for i, x in enumerate((FN, N1,
 s8, ms8 = suite({"depense_des_clients.evolution_de_la_part": (.9, 1.234, 1.3)}, t8.choix, R1)
 chk(lambda: {c.nom for c in s8.retenus} == {"prolonger_les_ventes", "depense_des_clients"} and not any("GABARITS" in x for x in ms8.recus), "[K5] le modèle d'une ligne se reprend sans être rediscuté, même si les faits changent de numéro")
 chk(lambda: any("1.23 / 1.3" in x for x in ms8.recus) and s8.juges["depense_des_clients.evolution_de_la_part"][1] == .9, "[K5] le jugement de l'année d'avant est montré, celui de l'année est rendu")
+# Copié du réel (RVMD, 2026-12-23) : le nombre et la part viennent de la même phrase, qui dit que l'un EST l'autre.
+PHR = "approximately 56,000 patients with PDAC, representing more than 90% of PDAC diagnoses"
+VOL = g("F1", 56000, (("an", -1), ("unite", 1), ("marche", 1)), "malades RAS mutants", origine=f"societe 2026 « {PHR} »")
+PRT = g("F2", .9, UN, "part des diagnostics", unite="part", origine=f"societe 2026 « {PHR} »")
+CPR = {"gabarit": "clients_prix_duree", "utilisable": True, "cases": cas(population=["F1"], part_concernee=["F2"], prix=["F3"], duree=["F4"])}
+JP = {"part_servie": tr(.35, .55, .75), "remise": tr(.05, .15, .3)}
+a1, _ = types([CPR], JP, [VOL, PRT, *MED[2:4]])
+a2, _ = types([CPR], JP, [VOL, C.Grandeur(**{**PRT.__dict__, "origine": "societe « Of these patients, 90% are treated »"}), *MED[2:4]])
+chk(lambda: a1.trio is None and any("compte la restriction deux fois" in x for x in a1.motifs) and a2.trio is not None, "[K5] « représentant plus de 90 % » : la part décrit le nombre, elle ne le réduit pas")
+chk(lambda: refus("deux fois", "F1 * F2 * J2 * J3 * F5", F1=VOL, F2=PRT), "[K2] la formule libre non plus ne compte pas deux fois la même restriction")
+SOM = {**CPR, "cases": {**CPR["cases"], "part_concernee": {"faits": ["F2", "F5"], "combinaison": "somme", "ecart": "identique", "difference": ""}}}
+a3, _ = types([SOM], JP, [MED[0], C.Grandeur(**{**PRT.__dict__, "origine": ""}), *MED[2:4], g("F5", .2, UN, "résécables", unite="part")])
+chk(lambda: a3.trio is None and any("ne dépasse pas 100 %" in x for x in a3.motifs), "[K5] deux parts ne s'additionnent pas au-delà de 100 %")
+def filtres(comb):
+    return types([{**CPR, "cases": {**CPR["cases"], "part_concernee": {"faits": ["F2", "F5"], "combinaison": comb, "ecart": "identique", "difference": ""}}}], JP,
+                 [MED[0], g("F2", .9, UN, "mutés", unite="part"), *MED[2:4], g("F5", .2, UN, "opérables", unite="part")])[0]
+chk(lambda: filtres("fourchette").trio is None and any("SUCCESSIFS" in x for x in filtres("fourchette").motifs)
+    and abs(next(x.central for x in filtres("produit").retenus[0].termes if x.id == "part_concernee") - .18) < 1e-9, "[K5] deux filtres successifs se multiplient ; leur milieu n'a pas de sens")
 t5, _ = types([{"gabarit": "prolonger_les_ventes", "utilisable": True, "cases": cas(ventes_recentes=["F1"], croissances_observees=["F7"])}], {}, [N1, F["F7"]])
 t6, _ = types([{"gabarit": "prolonger_les_ventes", "utilisable": True, "cases": cas(ventes_recentes=["F1"], croissances_observees=["F9"])}], {"croissance_par_trimestre": tr(.08, .13, .2)}, [N1, F["F9"]])
 chk(lambda: t5.trio is None and any("prévision des ventes" in x for x in t5.motifs) and t6.trio is None and any("il faut « croissance »" in x for x in t6.motifs),

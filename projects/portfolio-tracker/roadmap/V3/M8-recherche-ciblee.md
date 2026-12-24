@@ -1,6 +1,6 @@
 ---
 id: m8-recherche-ciblee
-status: SPEC VALIDÉE par l'utilisateur le 2026-12-23 (réécrite après la prise de recul) ; étapes 1, 2 et 3 construites, le reste à construire
+status: SPEC VALIDÉE par l'utilisateur le 2026-12-23 (réécrite après la prise de recul) ; étapes 1 à 4 construites (la 4 pas acceptée), le reste à construire
 created: 2026-12-22
 updated: 2026-12-23
 project: portfolio-tracker
@@ -70,7 +70,7 @@ classeurs de NVDA, RVMD et SpaceX se referont sous le référentiel 1.6.0 (gratu
 |---|---|---|---|
 | **Déjà vendue** | NVDA Hyperscale | l'enquête du § 2 ; l'année entamée = le publié + le reste estimé | construit |
 | **Déjà vendue, non publiée à cette maille** | Starlink | la base de la ligne d'abord, encadrée par des ventes publiées | construit |
-| **Pas encore vendue** | zoldonrasib | même enquête sur l'année du pic (malades × part × durée × prix) ; date de lancement et fin d'exclusivité lues au dossier ; probabilité de succès sur une classe de cas comparables | à essayer d'abord sur un cas |
+| **Pas encore vendue** | zoldonrasib | même enquête sur l'année du pic (malades × part × durée × prix) ; date de lancement et fin d'exclusivité lues au dossier ; probabilité de succès sur une classe de cas comparables | construit, pas accepté |
 | **Coûts et société** | R&D, impôt, dilution | l'historique publié, l'exercice en cours et la prévision de la direction, puis deux jugements : l'année 1 et le niveau normal, avec une pente ; **chaque année se juge** là où l'historique est cassé (lancement de RVMD) | construit |
 | **Repères** | consensus, prévision de la direction | lus, jamais estimés ; sans consensus publié (RVMD), la médiane des prévisions de courtiers du carnet sert de repère | en partie |
 | **Croissance de long terme** | toute ligne vendue | un jugement borné par ligne (au plus 6 %), donné avec les coûts ; les années 6 à 10 y convergent dans M10 | construit |
@@ -136,7 +136,10 @@ Aucun retrait avant que ce qui le remplace soit accepté ; `prototype_enquete` e
 3. **Coûts, société, croissance de long terme** : CONSTRUIT le 2026-12-23 (`recherche/societe.py`, contrat 1.16.0) ; **migration 079 APPLIQUÉE** ; hypothèses de NVDA (n° 17)
    et RVMD (n° 18) rangées, en attente de votre accord. Une lecture du dossier (exercice en cours, prévisions de la direction), puis toutes les hypothèses jugées ensemble, médiane de cinq. Essai (`tools/mesurer_societe.sh`,
    ≈ 0,03 $ NVDA, 0,007 $ RVMD) : NVDA impôt 17 % (direction : 16 à 18), coût des ventes 28,5 % ; RVMD R&D 1,60 + frais commerciaux 0,52 = 2,12 Md$ (direction : 2,1 à 2,2).
-4. **Lignes pas encore vendues** : un essai sur une molécule de RVMD, puis le module.
+4. **Lignes pas encore vendues** : CONSTRUIT le 2026-12-23 (`recherche/developpement.py`, contrat 1.17.0, rangé dans `enquete_hypotheses`), **PAS ACCEPTÉ**. Une lecture pour le calendrier et la
+   probabilité de toutes les lignes, puis les ventes au pic, supposé approuvé. RVMD (`mesures/2026-12-23-m8-developpement/`, 0,28 $, 25 à 45 min) : daraxonrasib pancréas 1ʳᵉ ligne 6,1 Md$ en 2034
+   (probabilité 0,70) ; adjuvant 4,3 Md$ (0,55, corrigé après le passage) ; poumon 2ᵉ ligne 2,5 Md$ (0,65) ; zoldonrasib pancréas 0,7 Md$ (0,60), côlon 0,3 Md$ (0,50, sur un fait faux depuis rayé).
+   **Reste** : un passage propre (le rangement n° 36 est périmé), sa lecture ligne à ligne, puis votre accord.
 5. **La page de synthèse** et vos gestes ; le pas de M8 dans le passage de fond.
 6. **Passage d'acceptation** NVDA et RVMD, tri du code, puis société jamais vue.
 
@@ -146,3 +149,8 @@ Aucun retrait avant que ce qui le remplace soit accepté ; `prototype_enquete` e
 - **Cases Hyperscale et ACIE de l'exercice 2026** (transférées de M4) : le tableau de raccord publié se lit comme un fait du carnet ; à porter avec l'étape 3.
 - **SpaceX** n'a pas de base au classeur (comptes à ressaisir) : ses estimations se rangent, mais n'ont pas de case où entrer.
 - **Dollars seulement** au carnet : à lever avant Schneider et TotalEnergies.
+- **Fait faux au carnet, à trancher par vous** : RVMD n° 49, « 41 000 *nouveaux* malades métastatiques ». Le schéma de la société dit 55 000 nouveaux, dont 74 % traités en 1ʳᵉ ligne = 41 000,
+  dont 46 % en 2ᵉ ligne = 19 000. La 2ᵉ ligne est juste (41 000 × 46 %), mais la 1ʳᵉ compterait les 74 % deux fois. Le rayer périme l'estimation n° 16 (à refaire, ≈ 0,01 $).
+- **Libellés** : la cause principale des erreurs qui restent. Dix faits mal étiquetés trouvés à la relecture ce jour ; chaque passage se relit (E2).
+- **Preuves du calendrier** : une phrase réelle, mais pas toujours du bon produit (le brevet de RASONQUE cité pour zoldonrasib).
+- **Lenteur** : cinq lignes en développement prennent 25 à 45 minutes ; lancer en arrière-plan.
