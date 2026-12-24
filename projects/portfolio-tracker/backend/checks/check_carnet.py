@@ -72,6 +72,9 @@ chk(lambda: abs(et(jours_couverts=35).central - f1.central) < 1, "[N1] les dates
 chk(lambda: abs(et(debut="", fin="", jours_couverts=35).central - 90e6 * 365.25 / 35) < 1
     and refus("sans dates ni nombre de jours", debut="", fin="", jours_couverts=0), "[N1] sans dates, le nombre de jours ; sans rien, refusé")
 chk(lambda: refus("n'est pas écrit dans la phrase", ecrit="91.0"), "[N1] un chiffre absent de la phrase est refusé")
+MON = {"ecrit": "1.3", "echelle": "milliard"}
+chk(lambda: all(refus("pas en dollars", p=preuve(x), **MON) for x in ("Sales were €1.3 billion.", "Sales were 1.3 billion euros.", "Sales reached EUR 1.3 billion.", "Sales were NT$1.3 billion.", "Le chiffre d'affaires est de 1.3 milliard d'euros, soit $1.5 billion."))
+    and et(p=preuve("Sales were $1.3 billion, or €1.1 billion."), **MON).central > 0, "[N1] un montant en euros n'entre pas en dollars ; la monnaie se lit contre le chiffre")
 chk(lambda: refus("n'est pas dans le passage", p=preuve(passage="Autre texte.")), "[N1] une phrase absente du passage est refusée")
 chk(lambda: et(p=preuve(passage="Net sales of  ALPHA were\n$90.0 million for the period.")).central > 0,
     "[N1] la citation ne dépend ni des espaces ni de la casse")

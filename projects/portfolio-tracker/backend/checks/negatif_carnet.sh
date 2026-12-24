@@ -64,6 +64,7 @@ mutations=(
 "$CO¦ and x.get(\"ligne\") == list(ligne):¦:¦[N5] une question déjà posée"
 "$CO¦        cle += f\" ¤{_net(besoin)}¤{ligne[0]}¤{ligne[1]}\"¦        pass¦[N5] une question déjà posée"
 "$CO¦    if bool(_net(besoin)) != (ligne is not None):¦    if False:¦[N5] un besoin sans ligne"
+"$CO¦    if \"$\" in r[\"unites\"][unite][\"dimension\"] and any(¦    if False and any(¦[N1] un montant en euros"
 )
 source "$(dirname "$0")/_negatif.sh"
 run_mutations

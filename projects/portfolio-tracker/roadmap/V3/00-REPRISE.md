@@ -32,7 +32,7 @@ role: >
 1. **Vous** (E7) : lire « Synthèse de l'enquête » de NVDA et de RVMD, corriger ou donner votre accord. À trancher : ACIE dépasse le budget publié de ses clients dès l'année 2 ; la 2ᵉ ligne de RVMD n'est pas
    diminuée du passage du produit en 1ʳᵉ ligne ; la part de malades servie n'a aucun fait pour elle.
 2. E9 : allumer `travail_de_fond` sur une société, vérifier la dépense déclarée au dossier.
-3. Schneider jusqu'à M8 (à confirmer) ; avant : le carnet ne lit que des dollars.
+3. Schneider jusqu'à M8 (à confirmer) ; avant : faire porter la monnaie par le classeur (M7) et le carnet ; depuis le 2026-12-24, un montant en euros est refusé au lieu d'entrer en dollars.
 4. M9 (jugement) : il lira M8 par `contrat.py` seulement.
 
 **À la fin de l'outil (rappelé par l'utilisateur le 2026-12-24)** : comprendre et modifier les jugements en langage naturel, par des remarques dans un chat. Les gestes sont prêts : le chat traduira une remarque en

@@ -75,6 +75,18 @@ def _jour(x: Any, quoi: str) -> str:
     return x
 
 
+_AUTRE_MONNAIE = r"€|£|¥|₩|₹|\b(?:EUR|GBP|JPY|CNY|RMB|CHF|KRW|TWD|SEK|DKK|NOK|INR|CAD|AUD|HKD)\b|\b(?:HK|CA?|AU?|NT|NZ|S|R|MX)\$"
+_APRES = re.compile(rf"\s*(?:(?:billions?|millions?|thousands?|trillions?|bn|m|k|milliards?|milliers?)\b\.?\s*)?(?:d['’e]\s*|of\s+)?(?:{_AUTRE_MONNAIE}|\b(?:euros?|pounds?|yen|yuan|won|francs?|livres?|kron\w+)\b)", re.I)
+_AVANT = re.compile(rf"(?:{_AUTRE_MONNAIE})\s*$")
+
+
+def autre_monnaie(ecrit: str, phrase: str) -> bool:
+    """Le chiffre est écrit dans une autre monnaie que le dollar : le symbole est collé au nombre, pas ailleurs dans la phrase."""
+    e = ecrit.strip().lstrip("-−+$€£¥").strip()
+    ici = [m for m in re.finditer(re.escape(e), phrase)] if e else []
+    return bool(ici) and all(_AVANT.search(phrase[:m.start()]) or _APRES.match(phrase[m.end():]) for m in ici)
+
+
 def etablir(rel: Mapping[str, Any], *, emetteur: str, preuve: C.Preuve, lignes_connues: Sequence[tuple[str, str]], le: str
             ) -> C.Fait:
     r = referentiel()
@@ -103,6 +115,8 @@ def etablir(rel: Mapping[str, Any], *, emetteur: str, preuve: C.Preuve, lignes_c
         if len(n) != 1 or n[0] not in dans:
             raise C.FaitRefuse(f"le chiffre {_net(e)!r} n'est pas écrit dans la phrase")
         vs.append(n[0] * (-1 if unite == "croissance" and _net(e).startswith(("-", "−")) else 1))
+    if "$" in r["unites"][unite]["dimension"] and any(autre_monnaie(_net(e), phrase) for e in ecrits):
+        raise C.FaitRefuse("ce montant n'est pas en dollars : le carnet ne tient que des dollars pour l'instant ; ne le convertissez pas, abandonnez-le")
     mots = r["mots_d_echelle"].get(echelle)
     if mots and _FIN_DE_PHRASE.search(phrase) and not _mots(phrase) & set(mots):
         raise C.FaitRefuse(f"la phrase n'écrit pas l'échelle « {echelle} »")
