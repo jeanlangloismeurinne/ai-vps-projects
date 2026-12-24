@@ -135,7 +135,7 @@ function Ensemble({ e, onProposer, onCours, enCours }) {
         <div key={i} className={`rounded-lg border p-3 text-xs space-y-1 ${j.nature === 'objection' ? 'border-amber-800' : 'border-gray-800'}`}>
           <p className="text-sm text-gray-200">{j.nature === 'objection' ? 'Objection' : 'À savoir'} — {j.sens}</p>
           <p className="text-gray-300">{j.mecanisme}.</p>
-          {j.propose && j.annees.map(a => <p key={a} className="text-gray-400">{nomAnnee(a, e.annees)} : retenu {fourchette(trio(j.vu[a]), 'part')} → proposé {fourchette(trio(j.propose[a]), 'part')}</p>)}
+          {j.propose && [j, ...(j.avec || [])].flatMap(x => Object.keys(x.propose).map(a => <p key={`${x.nom}${a}`} className="text-gray-400">{a ? nomAnnee(a, e.annees) : `${x.nom}, à dix ans`} : retenu {fourchette(trio(x.vu[a]), 'part')} → proposé {fourchette(trio(x.propose[a]), 'part')}</p>))}
           {j.changerait && <p className="text-gray-500">Ce qui ferait changer d’avis : {j.changerait}.</p>}
           {j.corrections.length > 0 && <button type="button" className={LIEN} onClick={() => onProposer(j)}>voir l’effet de cette correction</button>}
         </div>
@@ -351,7 +351,8 @@ export default function EnqueteEmetteur({ emetteur }) {
   signe = p.signe || '$'
   const cols = p.ventes.colonnes
   const ajouter = (c, j) => rejouer([...corrections, { c, dit: `${j.nom} — ${j.quoi}` }])
-  const proposer = j => rejouer([...corrections.filter(x => !(x.c.jugement === j.variable && x.c.ligne.join('|') === j.ligne.join('|'))), ...j.corrections.map(c => ({ c, dit: `actions et dilution — ${nomAnnee(c.annees[0], cols)}` }))])
+  const nomDe = (j, c) => { const x = [j, ...(j.avec || [])].find(y => y.ligne.join('|') === c.ligne.join('|')); return (x && x.nom) || 'actions et dilution' }
+  const proposer = j => rejouer([...corrections.filter(x => !j.corrections.some(c => c.jugement === x.c.jugement && c.ligne.join('|') === x.c.ligne.join('|'))), ...j.corrections.map(c => ({ c, dit: `${nomDe(j, c)} — ${c.annees.length ? nomAnnee(c.annees[0], cols) : 'à dix ans'}` }))])
   const releverCours = async () => {
     setErreur(''); setEnvoi(true)
     try { setVue(await appeler(emetteur, '/cours', {})); setCorrections([]); setApercu(null) } catch (e) { setErreur(e.message) }

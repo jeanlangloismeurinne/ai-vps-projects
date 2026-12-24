@@ -10,6 +10,7 @@
   [J9] le journal : un passage à la fois, sous plafond, un échec noté ; un lien se solde quand la case a vu le fait
   [J5] le plan lu de l'enquête, sur le classeur réel de NVDA
   [J11] la durée : ce que les chiffres supposent après l'année 5, dit seulement quand la fourchette ne contient aucune usure
+  [J12] ce qui est arrivé aux autres : une voix par société, le bon groupe, assez de sociétés ; l'objection borne, et se solde une fois appliquée
   [J10] si la thèse est fausse : une cause appuyée sur un fait, l'accord des réponses, chaque jugement au bout de SA fourchette, l'effet refait par M8
 """
 from __future__ import annotations
@@ -357,7 +358,7 @@ P3 = ("cout_des_ventes", "recherche_developpement", "frais_commerciaux_administr
 
 
 def loin(normal=((.26, .28, .30), (.06, .08, .10), (.01, .02, .03)), passe=(("2024-01-28", (.27, .14, .05)), ("2025-01-26", (.25, .10, .03))), fins=()):
-    return {"monnaie": "$", "annees": [{"ventes": [900e9, 1000e9, 1100e9]}], "noms": dict(zip(P3, ("coût des ventes", "recherche", "frais"))), "normal": dict(zip(P3, map(list, normal))),
+    return {"monnaie": "$", "annees": [{"id": "A1", "ventes": [900e9, 1000e9, 1100e9], "couts": {}}], "ligne_principale": ["a", "b"], "noms": dict(zip(P3, ("coût des ventes", "recherche", "frais"))), "normal": dict(zip(P3, map(list, normal))),
             "passe": [{"fin": f, "parts": dict(zip(P3, x))} for f, x in passe], "sans_fin": list(fins)}
 
 
@@ -374,6 +375,66 @@ pd_ = replace(d, ventes=(R.EstimationRangee(1, "X", ("m", "u"), "2026-12-24", {}
               developpement=R.HypothesesRangees(2, "X", "", {"hypotheses": [{"ligne": [z, "v"], "variable": "fin_d_exclusivite", "valeurs": [{"colonne": "", "bas": 2041., "central": f_, "haut": 2045.}]} for z, f_ in (("m", 2043.), ("autre", 2050.))]}))
 ad = P._au_dela(pd_, P._valeurs(pd_.societe))
 chk(lambda: [(x["ligne"], x["fin"]) for x in ad["sans_fin"]] == [(["m", "u"], 2043.0)] and ad["normal"] == {P3[0]: [.2, .3, .4]} and len(ad["passe"]) == 3 and abs(ad["passe"][0]["parts"][P3[1]] - .1424) < 1e-3, "[J11] lu de l'enquête : le même produit seulement, le niveau normal, trois exercices publiés de NVDA")
+
+# ── [J12] ──
+from app.modules.jugements import comparables as Q  # noqa: E402
+
+
+def soc(depart, arrivee, rd=.1, ans=(2010,), v=2000, v2=None):
+    y = {}
+    for a_ in ans:
+        y[str(a_)] = [v, depart, rd]
+        if arrivee is not None:
+            y[str(a_ + 10)] = [v2 or v, arrivee, rd]
+    return y
+
+
+def table(**plus):
+    # huit sociétés de recherche parties de 50 % : elles perdent 0, 5, 10… 35 points ; une foncière qui ne bouge pas ; des années de bord
+    s_ = {f"S{i}": soc(.5, .5 - .05 * i) for i in range(8)}
+    return {"societes": {**s_, "Foncière": soc(.5, .5, rd=0.), "Bord": {"2025": [1500, .1, 0.]}, **plus}}
+
+
+f1 = Q.marges_dans(table(), .52, recherche=True)
+chk(lambda: (f1.seuil, f1.societes, f1.annees) == (.5, 8, 10) and all(abs(a_ - b_) < 1e-9 for a_, b_ in zip(f1.quartiles, (-.2625, -.175, -.0875))) and len(f1.exemples) == 4, "[J12] les sociétés parties d'aussi haut, dix ans après : le quart, la moitié")
+chk(lambda: Q.marges_dans(table(), .52, recherche=False) is None and Q.marges_dans(table(S7=soc(.5, .15, rd=0.)), .52, recherche=True) is None, "[J12] une société de recherche ne se compare pas à une foncière ; sept sociétés ne font pas une fréquence")
+bavarde = {**soc(.5, .48, ans=tuple(range(2009, 2014)))}
+chk(lambda: Q.marges_dans(table(S8=bavarde), .52, recherche=True).societes == 9 and abs(Q.marges_dans(table(S8=bavarde), .52, recherche=True).quartiles[2] + .05) < 1e-9, "[J12] une société compte une fois, quel que soit le nombre de ses années")
+chk(lambda: Q.marges_dans(table(Perdue=soc(.5, None)), .52, recherche=True).sorties == 1 and Q.marges_dans(table(Haute=soc(.75, .0)), .52, recherche=True).societes == 8, "[J12] celles qui ne se retrouvent plus sont comptées ; celles parties de bien plus haut n'en sont pas")
+chk(lambda: Q.marges_dans(table(), .57, recherche=True).seuil == .5 and Q.marges_dans(table(**{f"B{i}": soc(.17, .1) for i in range(8)}), .19, recherche=True) is None, "[J12] le seuil descend jusqu'à trouver assez de sociétés, jamais sous le plancher")
+geants = {"societes": {**{f"G{i}": {"2015": [200000, .1, .1], "2019": [int(200000 * (1 + .1 * i)), .1, .1]} for i in range(8)}, "Petite": {"2015": [2000, .1, .1], "2019": [90000, .1, .1]}, "Bord": {"2025": [1500, .1, 0.]}}}
+chk(lambda: Q.croissances_dans(geants, 300e9, 4, 2.) == (8, 0, ("G7", 2015, 1.7)) and Q.croissances_dans(geants, 300e9, 4, 1.45)[1] == 3 and Q.croissances_dans(geants, 900e9, 4, 2.) is None, "[J12] la croissance de celles qui partaient d'aussi grand ; une petite ne compte pas")
+vraie = Q.table()
+chk(lambda: len(vraie["societes"]) > 2500 and "sec" in vraie["source"].lower() and vraie["societes"]["GILEAD SCIENCES, INC."]["2014"][1] > .6 and Q.marges(.62, recherche=True).societes >= 8, "[J12] la table réelle : toutes les sociétés, datée, sourcée")
+
+
+def plein(normal=((.26, .28, .30), (.06, .08, .10), (.01, .02, .03)), v5=1000e9):
+    c_ = dict(zip(P3, (["part", [.26, .28, .3]], ["part", [.06, .08, .1]], ["part", [.01, .02, .03]])))
+    return {**loin(normal), "annees": [{"id": f"A{i + 1}", "ventes": [.9 * x, x, 1.1 * x], "couts": c_} for i, x in enumerate((400e9, 600e9, 800e9, 900e9, v5))]}
+
+
+def avec_table(f):
+    vraies = Q.marges, Q.croissances
+    Q.marges, Q.croissances = (lambda d_, *, recherche: Q.marges_dans(table(), d_ - .12, recherche=recherche)), (lambda v_, n_, m_: Q.croissances_dans(geants, v_, n_, m_))
+    try:
+        return f()
+    finally:
+        Q.marges, Q.croissances = vraies
+
+
+ob = avec_table(lambda: DU.duree(plein())[0])
+chk(lambda: ob[0].nature == J.OBJECTION and ob[0].ligne == ("#couts", P3[0]) and [x.ligne[1] for x in ob[0].avec] == list(P3[1:]) and "8 sociétés" in ob[0].mecanisme and "2010" in ob[0].mecanisme, "[J12] une prévision plus favorable que les trois quarts des autres : une objection, sur toutes les lignes de coût à la fois")
+prop = [x.propose[""] for x in (ob[0], *ob[0].avec)]
+chk(lambda: abs(1 - sum(t_[1] for t_ in prop) - (.62 - .0875)) < 1e-9 and abs(1 - sum(t_[2] for t_ in prop) - (.62 - .2625)) < 1e-9 and prop[0][0] == .26 and all(t_[0] <= t_[1] <= t_[2] for t_ in prop),
+    "[J12] elle borne : le central au quart le meilleur, le bas au quart le moins bon, le haut intact")
+chk(lambda: not [x for x in avec_table(lambda: DU.duree(plein(tuple(tuple(t_) for t_ in prop)))[0]) if x.nature == J.OBJECTION], "[J12] appliquée, elle est soldée")
+chk(lambda: any("sans précédent" in x.sens and "× 1.7" in x.mecanisme and x.ligne == ("a", "b") for x in ob) and not any("sans précédent" in x.sens for x in avec_table(lambda: DU.duree(plein(v5=600e9))[0]))
+    and not any("sans précédent" in x.sens for x in avec_table(lambda: DU.duree({**plein(), "monnaie": "€"})[0])), "[J12] une croissance qu'aucune n'a faite se dit ; une croissance déjà vue, ou une autre monnaie que la table, non")
+paye = avec_table(lambda: J.eprouver({"plan": {**brut, **plein(), "annees": [{**y_, **{"ventes": x_["ventes"]}, "couts": {**y_["couts"], **x_["couts"]}} for y_, x_ in zip(brut["annees"], plein()["annees"])]}}, COURS))
+obj = next((x for x in paye["jugements"] if x["question"] == "duree" and x["nature"] == "objection"), {"corrections": [], "avec": []})
+chk(lambda: [(x["ligne"][1], x["jugement"], x["annees"]) for x in obj["corrections"]] == [(p_, "part_normative", []) for p_ in P3] and all(CO.lire(x) for x in obj["corrections"]) and len(obj["avec"]) == 2, "[J12] ses trois corrections partent ensemble, lisibles par M8")
+vrai_ = {(x.ligne, x.variable) for x in k.cases} | {(x.ligne, x.variable) for x in k.commande}
+chk(lambda: all((tuple(x["ligne"]), x["variable"]) in vrai_ for x in paye["jugements"] if x["ligne"][0].startswith("#")), "[J12] chaque jugement nomme une case du classeur réel")
 
 mt = P.matiere(d)
 chk(lambda: any(c_["groupe"] == "societe" and c_["ligne"] == ["#couts", "cout_des_ventes"] for c_ in mt["cases"]) and set(mt) == {"monnaie", "cases", "vus", "faits"}, "[J5] les cases estimées et ce que chacune avait vu, lus de l'enquête")

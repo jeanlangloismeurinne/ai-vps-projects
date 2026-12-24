@@ -204,7 +204,8 @@ def _au_dela(d: Dossier, s: Mapping[tuple[Any, str], Mapping[str, Trio]]) -> dic
         if var == "fin_d_exclusivite":
             fins[li[0]] = max(fins.get(li[0], 0.0), val[""][1])
     noms = {x.cle: x.nom for x in d.k.lignes}
-    return {"noms": {x.cle[1]: x.nom for x in d.k.lignes if x.cle[0] == "#couts"}, "normal": {li[1]: list(val[""]) for (li, var), val in s.items() if li[0] == "#couts" and var == "part_normative" and "" in val},
+    grosse = max((e for e in d.ventes if e.etat == R.EN_VIGUEUR and e.contenu.get("annees")), key=lambda e: e.contenu["annees"][-1]["central"], default=None)
+    return {"ligne_principale": list(grosse.ligne) if grosse else [], "noms": {x.cle[1]: x.nom for x in d.k.lignes if x.cle[0] == "#couts"}, "normal": {li[1]: list(val[""]) for (li, var), val in s.items() if li[0] == "#couts" and var == "part_normative" and "" in val},
             "passe": [{"fin": exercices[c], "parts": p} for c, p in sorted(passe.items())],
             "sans_fin": [{"ligne": list(e.ligne), "nom": noms.get(e.ligne, " × ".join(e.ligne)), "croissance": g[""][1], "fin": fins[e.ligne[0]]} for e in d.ventes
                          if e.etat == R.EN_VIGUEUR and e.ligne[0] in fins and (g := s.get((e.ligne, "croissance_de_long_terme"))) and g[""][1] >= 0]}

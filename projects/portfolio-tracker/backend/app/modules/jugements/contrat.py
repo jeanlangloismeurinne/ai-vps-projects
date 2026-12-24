@@ -16,12 +16,13 @@ from functools import lru_cache
 from pathlib import Path
 from typing import Any, Mapping, Sequence
 
-VERSION_CONTRAT = "1.4.0"   # 1.4.0 : ce que supposent les chiffres après l'année 5 (lot 4, partie gratuite) ; 1.3.0 : si la thèse est fausse (lot 3) ; 1.2.0 : les faits oubliés (lot 2) ; 1.1.0 : le cours daté, et ce que l'écran montre
+VERSION_CONTRAT = "1.5.0"   # 1.5.0 : la durée jugée sur ce qui est arrivé aux autres (fin du lot 4) ; 1.4.0 : ce que supposent les chiffres après l'année 5 (lot 4, partie gratuite) ; 1.3.0 : si la thèse est fausse (lot 3) ; 1.2.0 : les faits oubliés (lot 2) ; 1.1.0 : le cours daté, et ce que l'écran montre
 NOM_DU_MODULE = "jugements"
 
 Trio = tuple[float, float, float]
 CHAMPS_DU_TRIO = ("bas", "central", "haut")
 CENTRAL, BAS = "central", "bas"
+QUESTIONS = {"argent": "l'argent", "duree": "la durée"}
 OBJECTION, CONSTAT = "objection", "constat"      # une objection propose de remplacer une case ; un constat la commente
 
 
@@ -82,6 +83,8 @@ class Jugement:
     propose: Mapping[str, Trio] | None = None
     condition: str = ""
     changerait: str = ""
+    nom: str = ""
+    avec: tuple["Jugement", ...] = ()         # les autres cases de la même objection : elles se corrigent ensemble, ou pas
 
 
 @dataclass(frozen=True)
@@ -126,10 +129,11 @@ def eprouver(page: Mapping[str, Any], cours: Cours | None, sans_cours: str = "")
     apres, tus = duree(plan)
     js = []
     for j in (*a.jugements, *apres):
-        d = {k: getattr(j, k) for k in ("question", "nature", "variable", "sens", "mecanisme", "condition", "changerait")}
+        d = {k: getattr(j, k) for k in ("question", "nature", "variable", "sens", "mecanisme", "condition", "changerait", "nom")}
         js.append({**d, "ligne": list(j.ligne), "annees": list(j.annees), "vu": {k: list(v) for k, v in j.vu.items()}, "propose": {k: list(v) for k, v in j.propose.items()} if j.propose else None,
-                   "corrections": [{"genre": "societe", "rang": plan["rang"], "ligne": list(j.ligne), "jugement": j.variable, "annees": [k], "bas": v[0], "central": v[1], "haut": v[2],
-                                    "motif": f"M9, l'argent : {j.mecanisme}"} for k, v in (j.propose or {}).items()]})
+                   "avec": [{"ligne": list(x.ligne), "nom": x.nom, "vu": {k: list(v) for k, v in x.vu.items()}, "propose": {k: list(v) for k, v in (x.propose or {}).items()}} for x in j.avec],
+                   "corrections": [{"genre": "societe", "rang": plan["rang"], "ligne": list(x.ligne), "jugement": x.variable, "annees": [k] if k else [], "bas": v[0], "central": v[1], "haut": v[2],
+                                    "motif": f"M9, {QUESTIONS.get(j.question, j.question)} : {j.mecanisme}"[:600]} for x in (j, *j.avec) for k, v in (x.propose or {}).items()]})
     return {"version_contrat": VERSION_CONTRAT, "annees": [{"id": x["id"], "fin": x["fin"]} for x in plan["annees"]], "tresorerie": plan["tresorerie"], "tresorerie_le": plan["tresorerie_le"],
             "chemins": [{"scenario": c.scenario, "flux": list(c.flux), "tresorerie": list(c.tresorerie), "besoin": c.besoin, "annee_du_besoin": c.annee_du_besoin} for c in a.chemins],
             "jugements": js, "manques": [f"{m} ({sans_cours})" if sans_cours and "cours" in m else m for m in a.manques] + tus, "cours": {"valeur": cours.valeur, "le": cours.le} if cours else None}

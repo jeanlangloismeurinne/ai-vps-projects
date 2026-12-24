@@ -1,6 +1,6 @@
 ---
 id: m9-jugements
-status: lots 1 à 3 construits et à l'écran (2026-12-24) ; lot 4 : partie gratuite faite, cas comparables à faire ; pas encore accepté
+status: lots 1 à 3 construits et à l'écran (2026-12-24) ; lot 4 : construit (la durée, jugée sur ce qui est arrivé aux autres) ; reste votre acceptation ; pas encore accepté
 project: portfolio-tracker
 role: >
   M9 : éprouver ENSEMBLE les chiffres de M8. Conçu par une analyse indépendante déroulée sur NVDA et RVMD (données réelles).
@@ -91,7 +91,12 @@ En réel (2026-12-24, après déploiement) : coûts de RVMD rejugés sans les fa
 plus tout à fait seul au central (0,3 Md$ en 2030), et il manque 4,4 Md$ dès 2027 si les ventes sont au bas. La redevance de Royalty Pharma sort en « non retenu : relève de la dette ».
 
 Lot 4, partie gratuite (`duree.py`) : ce que nos chiffres supposent après l'année 5. NVDA : 62 % de marge dans dix ans, 58 % au bas, contre 54 % publiés à l'exercice 2024-01 ; y revenir coûte 89 Md$ par an.
-RVMD : la 2ᵉ ligne du pancréas croît sans fin alors que le même produit perd sa protection vers 2043. Constats seulement : le bon niveau attend les cas comparables (recherche payante, à faire).
+RVMD : la 2ᵉ ligne du pancréas croît sans fin alors que le même produit perd sa protection vers 2043. Jugée depuis sur ce qui est arrivé aux autres, sans recherche payante ni cas choisis par un modèle : TOUTES les sociétés déposant à la SEC, 2009 à 2024 (`comparables.py`). Parties d'au moins 40 % de marge
+et vivant de leur recherche, 8 sociétés : la moitié a perdu 16 points ou plus en dix ans, un quart 23 ou plus. **Objection sur NVDA** : le central à 58 % au lieu de 62, le bas à 39 % au lieu de 58 (50 Md$ de
+résultat par an) ; appliquée en aperçu, elle se solde. **Constat** : ×2,5 de ventes en quatre ans, qu'aucune des 9 sociétés parties d'aussi haut n'a fait (Amazon, ×2,2).
+
+**Acceptation.** J1 tenu [J12] ; J2 tenu par construction (M9 n'écrit rien au classeur) ; J3 [J8] ; J4 : une correction REMPLACE le trio, un scénario le fixe [J10] ; J5 tenu en réel ; J6 : 390 Md$ rattachés aux
+coûts, les « 39 % » ont été vus depuis ; J7 : scénarios stables sur NVDA, en partie seulement sur RVMD ; J8 [J11, J12] sur plans fictifs ; J9 : environ 0,02 $ par société. Reste VOTRE regard.
 
 ## 7. À trancher, et doutes
 

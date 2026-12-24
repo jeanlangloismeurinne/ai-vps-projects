@@ -11,7 +11,19 @@ L=app/modules/jugements/liens.py
 S=app/modules/jugements/passages.py
 N=app/modules/jugements/scenarios.py
 D=app/modules/jugements/duree.py
+Q=app/modules/jugements/comparables.py
 mutations=(
+"$Q¦statistics.median(b - a for _, a, b in xs) for nom, xs in suivies.items()}¦sum(b - a for _, a, b in xs) for nom, xs in suivies.items()}¦[J12] une société compte une fois"
+"$Q¦ or (rd >= float(_r()[\"recherche_min\"])) != recherche or¦ or¦[J12] une société de recherche"
+"$Q¦not seuil <= m <= plafond or¦not seuil <= m or¦[J12] celles qui ne se retrouvent plus"
+"$Q¦                sorties.add(nom)¦                pass¦[J12] celles qui ne se retrouvent plus"
+"$Q¦    while seuil >= float(r[\"plancher\"]) - 1e-9:¦    while seuil >= 0:¦[J12] le seuil descend"
+"$Q¦x[0] * 1e6 >= ventes * float(r[\"taille\"]) and¦¦[J12] la croissance de celles"
+"$D¦max(0.0, m_central - (d[0] + f.quartiles[2]))¦max(0.0, m_central - (d[0] + f.quartiles[1]))¦[J12] elle borne"
+"$D¦    if f is None or f[1] or z[1] <= a[1]:¦    if f is None or z[1] <= a[1]:¦[J12] une croissance qu'aucune"
+"$D¦    if max(plus_bas, plus_central) < float(C.referentiel()[\"comparables\"][\"ecart_min\"]):¦    if False:¦[J12] appliquée, elle est soldée"
+"$C¦ for x in (j, *j.avec) for k, v in¦ for x in (j,) for k, v in¦[J12] ses trois corrections"
+"$D¦tuple(plan[\"ligne_principale\"]), \"chiffre_affaires_estime\"¦(\"#societe\", \"ventes\"), \"chiffre_affaires_estime\"¦[J12] une croissance qu'aucune"
 "$D¦    if bas <= pire:¦    if central <= pire:¦[J11] une fourchette qui contient"
 "$D¦min(passe, key=lambda z: z[0])¦max(passe, key=lambda z: z[0])¦[J11] même le bas"
 "$D¦    if absents:¦    if False:¦[J11] des coûts en montant"

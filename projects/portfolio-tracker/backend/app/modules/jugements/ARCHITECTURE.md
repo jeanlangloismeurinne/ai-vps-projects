@@ -1,6 +1,6 @@
 # Jugements (M9) — `app/modules/jugements/`
 
-Contrat **1.4.0** (2026-12-24 ; lot 1 : l'argent ; lot 2 : les faits oubliés ; lot 3 : `scenarios.py`, si la thèse est fausse ; lot 4 : `duree.py`, la partie gratuite). Spécification et lots : `roadmap/V3/M9-jugements.md`. **Pas encore accepté**, sans pas au chef de dossier ;
+Contrat **1.5.0** (2026-12-24 ; lot 1 : l'argent ; lot 2 : les faits oubliés ; lot 3 : `scenarios.py`, si la thèse est fausse ; lot 4 : `duree.py`, jugée sur `comparables.py`). Spécification et lots : `roadmap/V3/M9-jugements.md`. **Pas encore accepté**, sans pas au chef de dossier ;
 montré sous la synthèse de l'enquête (« Les chiffres tiennent-ils ensemble ? »).
 
 *Ce que ferait un vrai fonds* : le directeur de la recherche ne rechiffre pas ; il demande si les chiffres de l'analyste tiennent ENSEMBLE.
@@ -33,6 +33,7 @@ remboursent un financeur. Depuis (référentiel 1.2.0), chaque lien dit la natur
 | Un passage à la fois, sous plafond ; échec noté ; lien soldé à la lecture | [J9] |
 | Si la thèse est fausse : cause appuyée sur un fait, accord, bout de fourchette, effet refait par M8 (`recherche.contrat.pages_corrigees`) | [J10] |
 | Après l'année 5 : dit seulement quand même le bas ne contient aucune usure | [J11] |
+| Ce qui est arrivé aux autres : une voix par société, même groupe, huit au moins ; l'objection borne et se solde | [J12] |
 | Le journal en base : ajout seul, formes refusées | `check_jugements_persist.py` · `negatif_jugements_persist.sh` |
 
 Test négatif : `negatif_jugements.sh`.
@@ -41,3 +42,7 @@ Test négatif : `negatif_jugements.sh`.
 dépense s'affiche à l'écran mais n'est pas déclarée au chef de dossier. Les ventes « au bas » supposent toutes les lignes basses la même année. Les produits à venir ne sont pas dans les totaux : leur vente
 allégerait le besoin des dernières années (dit dans l'objection). Le cours (genre `cours_de_bourse` de M2, gratuit) se relève chaque
 soir de bourse et à la demande ; M10 le lira ici.
+
+**La table des sociétés cotées** (`societes_cotees.json`, 2 900 sociétés, 2009 à 2025) : ventes, marge d'exploitation et recherche de tout déposant à la SEC au-dessus d'un milliard de
+dollars de ventes. Publique et gratuite ; à refaire une fois l'an (`tools/relever_societes_cotees.sh`, avril), la dernière année restant exclue tant qu'elle est incomplète. Elle ne contient
+que des sociétés déposant à la SEC, en dollars, et le groupe des très hautes marges est petit (huit sociétés) : elle borne une fourchette, elle ne donne pas un chiffre.
