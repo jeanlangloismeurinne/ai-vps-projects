@@ -30,11 +30,13 @@ role: >
 
 **À faire, dans l'ordre** (ordre des sociétés CONFIRMÉ par l'utilisateur le 2026-12-24 ; sa relecture des synthèses ne bloque rien) :
 1. **Schneider jusqu'à M8 seulement** (fiche `SU`) — **sa carte attend votre validation** (écran, « Carte des sources de profit »). Comptes, ventilation, filtres et carte faits ; en mémoire, son
-   classeur se construit en euros et boucle (40 152 M€). Deux corrections conseillées sur la carte : « Critical Power, Cooling and Racks » est déjà DANS la Gestion de l'énergie (les deux secteurs publiés
-   couvrent 100 % des ventes : le garder à part compterait deux fois) ; Automatismes Industriels est découpé en douze gammes dont aucune vente n'est publiée : le tenir en bloc. Ensuite : classeur, puis
+   classeur se construit en euros et boucle (40 152 M€). ⚠️ Les deux conseils donnés le 2026-12-24 (fondre le refroidissement, tenir l'automatisme en
+   bloc) étaient incomplets : le rapport annuel 2025 publie l'exposition par marché final, en part des commandes (Data Center & Networks 30 %, Buildings 29 %, Industry 27 %, Infrastructure 14 %), et la carte ne l'a pas
+   vue : elle découpe la Gestion de l'énergie par modèle économique (produits, systèmes, logiciels et services), qui vaut pour tout le groupe. À construire : pour chaque activité, montrer les découpages publiés avec leur poids et leur
+   croissance, et dire lequel change la prévision (part publiée, croissance différente du reste, poids suffisant). Ensuite : classeur, puis
    `mesurer_enquete.sh SU …` (premier passage payant). La voie européenne : #154, #155, `check_europe.py`.
 2. E9 : allumer `travail_de_fond` sur une société, vérifier la dépense déclarée au dossier.
-3. **M9** : spécifié dans `M9-jugements.md` (il n'estime rien une seconde fois : il éprouve ensemble les chiffres de M8 ; lots 1 « Argent » et 2 « Faits oubliés » construits, sous la synthèse de l'enquête ; lot 3 « Et si la thèse est fausse ? » construit ; les redevances sont une dette, pas une case de plus (§ 7) ; suite : lot 4, la durée (l'ancien intitulé du lot 3 était « liens et scénario contraire »)). Il lira M8 par `contrat.py` seulement. Puis M10, M11.
+3. **M9** : spécifié dans `M9-jugements.md` (il n'estime rien une seconde fois : il éprouve ensemble les chiffres de M8 ; lots 1 « Argent » et 2 « Faits oubliés » construits, sous la synthèse de l'enquête ; lot 3 « Et si la thèse est fausse ? » construit ; les redevances sont une dette, pas une case de plus (§ 7) ; lot 4, la durée : partie gratuite faite, suite : les cas comparables (l'ancien intitulé du lot 3 était « liens et scénario contraire »)). Il lira M8 par `contrat.py` seulement. Puis M10, M11.
 4. TotalEnergies à la toute fin, sans y toucher avant : la seule vraie preuve de stabilité.
 5. Non bloquant, à vous (E7) : lire « Synthèse de l'enquête » de NVDA et RVMD. À trancher : ACIE dépasse le budget publié de ses clients dès l'année 2 ; la 2ᵉ ligne de RVMD n'est pas diminuée
    du passage du produit en 1ʳᵉ ligne ; la part de malades servie n'a aucun fait pour elle.

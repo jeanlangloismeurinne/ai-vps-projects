@@ -16,7 +16,7 @@ from functools import lru_cache
 from pathlib import Path
 from typing import Any, Mapping, Sequence
 
-VERSION_CONTRAT = "1.3.0"   # 1.3.0 : si la thèse est fausse (lot 3) ; 1.2.0 : les faits oubliés (lot 2) ; 1.1.0 : le cours daté, et ce que l'écran montre
+VERSION_CONTRAT = "1.4.0"   # 1.4.0 : ce que supposent les chiffres après l'année 5 (lot 4, partie gratuite) ; 1.3.0 : si la thèse est fausse (lot 3) ; 1.2.0 : les faits oubliés (lot 2) ; 1.1.0 : le cours daté, et ce que l'écran montre
 NOM_DU_MODULE = "jugements"
 
 Trio = tuple[float, float, float]
@@ -121,16 +121,18 @@ def eprouver(page: Mapping[str, Any], cours: Cours | None, sans_cours: str = "")
     plan = page.get("plan")
     if not plan:
         return None
+    from .duree import duree
     a = argent(plan_depuis(plan), cours)
+    apres, tus = duree(plan)
     js = []
-    for j in a.jugements:
+    for j in (*a.jugements, *apres):
         d = {k: getattr(j, k) for k in ("question", "nature", "variable", "sens", "mecanisme", "condition", "changerait")}
         js.append({**d, "ligne": list(j.ligne), "annees": list(j.annees), "vu": {k: list(v) for k, v in j.vu.items()}, "propose": {k: list(v) for k, v in j.propose.items()} if j.propose else None,
                    "corrections": [{"genre": "societe", "rang": plan["rang"], "ligne": list(j.ligne), "jugement": j.variable, "annees": [k], "bas": v[0], "central": v[1], "haut": v[2],
                                     "motif": f"M9, l'argent : {j.mecanisme}"} for k, v in (j.propose or {}).items()]})
     return {"version_contrat": VERSION_CONTRAT, "annees": [{"id": x["id"], "fin": x["fin"]} for x in plan["annees"]], "tresorerie": plan["tresorerie"], "tresorerie_le": plan["tresorerie_le"],
             "chemins": [{"scenario": c.scenario, "flux": list(c.flux), "tresorerie": list(c.tresorerie), "besoin": c.besoin, "annee_du_besoin": c.annee_du_besoin} for c in a.chemins],
-            "jugements": js, "manques": [f"{m} ({sans_cours})" if sans_cours and "cours" in m else m for m in a.manques], "cours": {"valeur": cours.valeur, "le": cours.le} if cours else None}
+            "jugements": js, "manques": [f"{m} ({sans_cours})" if sans_cours and "cours" in m else m for m in a.manques] + tus, "cours": {"valeur": cours.valeur, "le": cours.le} if cours else None}
 
 
 async def relier(appel: Any, matiere: Mapping[str, Any], *, raison: str) -> list[Any]:

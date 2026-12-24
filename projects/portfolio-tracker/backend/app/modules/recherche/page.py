@@ -191,6 +191,25 @@ def resultat(d: Dossier, v: Mapping[str, Any]) -> list[dict[str, Any]]:
     return out
 
 
+def _au_dela(d: Dossier, s: Mapping[tuple[Any, str], Mapping[str, Trio]]) -> dict[str, Any]:
+    """Ce que l'enquête suppose après les années détaillées : le niveau normal des coûts, les mêmes parts aux exercices publiés, et les produits vendus dont une autre ligne
+    dit la fin de protection."""
+    exercices = {c.id: c.fin for c in d.k.colonnes if c.genre != m7.PROJECTION} | {x.colonne: x.colonne[2:] for x in d.k.cases if x.colonne.startswith("FY")}
+    passe: dict[str, dict[str, float]] = {}
+    for x in d.k.cases:
+        if x.ligne[0] == "#couts" and x.variable == "part_du_chiffre_affaires" and x.central is not None and x.colonne.startswith("FY"):
+            passe.setdefault(x.colonne, {})[x.ligne[1]] = x.central
+    fins: dict[str, float] = {}
+    for (li, var), val in (_valeurs(d.developpement).items() if d.developpement is not None and d.developpement.etat == R.EN_VIGUEUR else ()):
+        if var == "fin_d_exclusivite":
+            fins[li[0]] = max(fins.get(li[0], 0.0), val[""][1])
+    noms = {x.cle: x.nom for x in d.k.lignes}
+    return {"noms": {x.cle[1]: x.nom for x in d.k.lignes if x.cle[0] == "#couts"}, "normal": {li[1]: list(val[""]) for (li, var), val in s.items() if li[0] == "#couts" and var == "part_normative" and "" in val},
+            "passe": [{"fin": exercices[c], "parts": p} for c, p in sorted(passe.items())],
+            "sans_fin": [{"ligne": list(e.ligne), "nom": noms.get(e.ligne, " × ".join(e.ligne)), "croissance": g[""][1], "fin": fins[e.ligne[0]]} for e in d.ventes
+                         if e.etat == R.EN_VIGUEUR and e.ligne[0] in fins and (g := s.get((e.ligne, "croissance_de_long_terme"))) and g[""][1] >= 0]}
+
+
 def plan(d: Dossier) -> dict[str, Any] | None:
     """Le plan chiffré de la société, pour qui l'éprouve d'ensemble (M9) : ventes et coûts de chaque année (bas, central, haut), trésorerie, fonds de
     roulement et actions publiés. None tant que les ventes ou les coûts manquent."""
@@ -216,7 +235,7 @@ def plan(d: Dossier) -> dict[str, Any] | None:
         annees.append({"id": c["id"], "fin": c["fin"], "ventes": list(_t(t)), "couts": couts, "dilution": list(s.get((("#societe", "actions"), "dilution_nette"), {}).get(c["id"], ())),
                        "part_a_courir": min(1.0, max(0.0, jours / 365))})
     return {"monnaie": CN.signe(d.k.monnaie), "rang": d.societe.rang, "annees": annees, "tresorerie": caisse[1].central if caisse else None, "tresorerie_le": caisse[0].fin if caisse else "", "fonds_de_roulement": fr,
-            "actions": actions, "hors_du_plan": [x.nom for x in en_developpement(d.k)]}
+            "actions": actions, "hors_du_plan": [x.nom for x in en_developpement(d.k)], **_au_dela(d, s)}
 
 
 def matiere(d: Dossier) -> dict[str, Any]:

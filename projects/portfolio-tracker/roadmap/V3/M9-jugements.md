@@ -1,6 +1,6 @@
 ---
 id: m9-jugements
-status: lots 1 à 3 construits et à l'écran (2026-12-24) ; lot 4 à faire ; pas encore accepté
+status: lots 1 à 3 construits et à l'écran (2026-12-24) ; lot 4 : partie gratuite faite, cas comparables à faire ; pas encore accepté
 project: portfolio-tracker
 role: >
   M9 : éprouver ENSEMBLE les chiffres de M8. Conçu par une analyse indépendante déroulée sur NVDA et RVMD (données réelles).
@@ -89,6 +89,9 @@ questions, pas comme une liste complète.
 
 En réel (2026-12-24, après déploiement) : coûts de RVMD rejugés sans les faits de redevance (n° 371, à relire ; coût des ventes 5 % des ventes, fourchette 2 à 9 %). Trésorerie nette 2 591 M$ : le plan ne se finance
 plus tout à fait seul au central (0,3 Md$ en 2030), et il manque 4,4 Md$ dès 2027 si les ventes sont au bas. La redevance de Royalty Pharma sort en « non retenu : relève de la dette ».
+
+Lot 4, partie gratuite (`duree.py`) : ce que nos chiffres supposent après l'année 5. NVDA : 62 % de marge dans dix ans, 58 % au bas, contre 54 % publiés à l'exercice 2024-01 ; y revenir coûte 89 Md$ par an.
+RVMD : la 2ᵉ ligne du pancréas croît sans fin alors que le même produit perd sa protection vers 2043. Constats seulement : le bon niveau attend les cas comparables (recherche payante, à faire).
 
 ## 7. À trancher, et doutes
 

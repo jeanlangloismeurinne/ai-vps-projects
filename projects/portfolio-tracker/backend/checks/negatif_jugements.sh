@@ -10,7 +10,13 @@ C=app/modules/jugements/contrat.py
 L=app/modules/jugements/liens.py
 S=app/modules/jugements/passages.py
 N=app/modules/jugements/scenarios.py
+D=app/modules/jugements/duree.py
 mutations=(
+"$D¦    if bas <= pire:¦    if central <= pire:¦[J11] une fourchette qui contient"
+"$D¦min(passe, key=lambda z: z[0])¦max(passe, key=lambda z: z[0])¦[J11] même le bas"
+"$D¦    if absents:¦    if False:¦[J11] des coûts en montant"
+"$C¦    for j in (*a.jugements, *apres):¦    for j in a.jugements:¦[J11] à l'écran"
+"$P¦fins[li[0]] = max(fins.get(li[0], 0.0), val[\"\"][1])¦fins[li[0]] = 2050.0¦[J11] lu de l'enquête"
 "$N¦        if fs and len(cause) >= 20 and len(signe) >= 10:¦        if cause:¦[J10] une cause sans fait"
 "$N¦ if m[0] in ps else¦ if False else¦[J10] une cause, son fait"
 "$N¦ if j.get(\"corrigeable\") is not False]¦]¦[J10] une liste fermée"

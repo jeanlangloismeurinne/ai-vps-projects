@@ -9,6 +9,7 @@
   [J8] les faits oubliés : quatre réponses sur cinq, hors de ce que la case a vu — ce fait, ou le même chiffre d'une autre source
   [J9] le journal : un passage à la fois, sous plafond, un échec noté ; un lien se solde quand la case a vu le fait
   [J5] le plan lu de l'enquête, sur le classeur réel de NVDA
+  [J11] la durée : ce que les chiffres supposent après l'année 5, dit seulement quand la fourchette ne contient aucune usure
   [J10] si la thèse est fausse : une cause appuyée sur un fait, l'accord des réponses, chaque jugement au bout de SA fourchette, l'effet refait par M8
 """
 from __future__ import annotations
@@ -207,7 +208,7 @@ chk(lambda: len(pret) == 2 and all("dette" in x.ecarte for x in pret) and relier
 chk(lambda: relier([lien("F1", "C2", nature="?")])[0] == [] and relier(*[[lien("F1", "C2", nature="financement")]] * 2, [lien("F1", "C2")])[0][0].nature == "financement", "[J8] la nature se dit dans une liste fermée, à la majorité")
 
 # ── [J9] ──
-from dataclasses import asdict  # noqa: E402
+from dataclasses import asdict, replace  # noqa: E402
 
 
 def journal(travaux, le="2026-12-24", t0=1000.0):
@@ -348,6 +349,31 @@ large = {**sc[0], "touches": sc[0]["touches"][:1]}
 chk(lambda: len(relu([page_(80., 10.), page_(90., 20.)], [sc[0], large])[0]["scenarios"]) == 1, "[J10] une cause déjà comprise dans un scénario plus coûteux laisse sa place")
 chk(lambda: relu([page_(80., 10.)], mat={**MAT, "faits": MAT["faits"][1:]})[0]["scenarios"] == [], "[J10] le fait rayé, la cause tombe")
 chk(lambda: PS.etat([{**relu([None])[2][0], "issue": "echec", "motif": "x"}], MAT, maintenant=1001.)["echec"] == "", "[J10] l'échec d'un passage de scénarios ne se lit pas comme celui des faits")
+
+# ── [J11] ──
+from app.modules.jugements import duree as DU  # noqa: E402
+
+P3 = ("cout_des_ventes", "recherche_developpement", "frais_commerciaux_administratifs")
+
+
+def loin(normal=((.26, .28, .30), (.06, .08, .10), (.01, .02, .03)), passe=(("2024-01-28", (.27, .14, .05)), ("2025-01-26", (.25, .10, .03))), fins=()):
+    return {"monnaie": "$", "annees": [{"ventes": [900e9, 1000e9, 1100e9]}], "noms": dict(zip(P3, ("coût des ventes", "recherche", "frais"))), "normal": dict(zip(P3, map(list, normal))),
+            "passe": [{"fin": f, "parts": dict(zip(P3, x))} for f, x in passe], "sans_fin": list(fins)}
+
+
+du, tu = DU.duree(loin())
+chk(lambda: len(du) == 1 and tu == [] and du[0].nature == J.CONSTAT and du[0].ligne == ("#couts", P3[1]) and "62 %" in du[0].mecanisme and "57 % au bas" in du[0].mecanisme and "54 %" in du[0].mecanisme and "2024-01" in du[0].mecanisme
+    and "80 Md$" in du[0].mecanisme and "« recherche »" in du[0].mecanisme, "[J11] même le bas de la marge de long terme dépasse une année publiée : dit, avec l'année, le coût d'y revenir et la ligne en cause")
+chk(lambda: DU.duree(loin(normal=((.26, .28, .33), (.06, .08, .11), (.01, .02, .03))))[0] == [], "[J11] une fourchette qui contient déjà l'usure : rien à dire")
+chk(lambda: DU.duree(loin(normal=((.26, .28, .30),)))[0] == [] and "recherche, frais" in DU.duree(loin(normal=((.26, .28, .30),)))[1][0] and "aucun exercice" in DU.duree(loin(passe=()))[1][0], "[J11] des coûts en montant, ou aucun passé : non conclu, et pourquoi")
+sf = DU.duree(loin(fins=[{"ligne": ["a", "b"], "nom": "A × B", "croissance": .02, "fin": 2043.0}]))[0]
+chk(lambda: sf[-1].ligne == ("a", "b") and "2043" in sf[-1].mecanisme and sf[-1].propose is None, "[J11] un produit vendu sans fin, quand le même en a une ailleurs")
+chk(lambda: any(x["question"] == "duree" and x["corrections"] == [] for x in J.eprouver({"plan": {**brut, **loin(), "annees": brut["annees"]}}, COURS)["jugements"]), "[J11] à l'écran avec le reste, sans correction proposée")
+pd_ = replace(d, ventes=(R.EstimationRangee(1, "X", ("m", "u"), "2026-12-24", {}),), societe=R.HypothesesRangees(1, "X", "", {"hypotheses": [{"ligne": ["m", "u"], "variable": "croissance_de_long_terme", "valeurs": [{"colonne": "", "bas": 0., "central": .02, "haut": .05}]},
+              {"ligne": ["#couts", P3[0]], "variable": "part_normative", "valeurs": [{"colonne": "", "bas": .2, "central": .3, "haut": .4}]}]}),
+              developpement=R.HypothesesRangees(2, "X", "", {"hypotheses": [{"ligne": [z, "v"], "variable": "fin_d_exclusivite", "valeurs": [{"colonne": "", "bas": 2041., "central": f_, "haut": 2045.}]} for z, f_ in (("m", 2043.), ("autre", 2050.))]}))
+ad = P._au_dela(pd_, P._valeurs(pd_.societe))
+chk(lambda: [(x["ligne"], x["fin"]) for x in ad["sans_fin"]] == [(["m", "u"], 2043.0)] and ad["normal"] == {P3[0]: [.2, .3, .4]} and len(ad["passe"]) == 3 and abs(ad["passe"][0]["parts"][P3[1]] - .1424) < 1e-3, "[J11] lu de l'enquête : le même produit seulement, le niveau normal, trois exercices publiés de NVDA")
 
 mt = P.matiere(d)
 chk(lambda: any(c_["groupe"] == "societe" and c_["ligne"] == ["#couts", "cout_des_ventes"] for c_ in mt["cases"]) and set(mt) == {"monnaie", "cases", "vus", "faits"}, "[J5] les cases estimées et ce que chacune avait vu, lus de l'enquête")
