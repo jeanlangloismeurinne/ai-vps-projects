@@ -88,6 +88,9 @@ chk(lambda: i1.issue == "trouvee" and i1.references == (("lei", LEI),) and i1.pa
 chk(lambda: ident(Fiche("Schneider Electric", sec_cik="1")).issue == "inconnue", "[U1] une société du registre américain n'est pas cherchée en Europe par son nom")
 chk(lambda: ident(Fiche("Schneider Electric"), GLEIF + [entite("L2", "Schneider Electric S.A.", pays="LU")]).issue == "homonyme", "[U1] deux entités actives du même nom : jamais tranché")
 
+TROIS = GLEIF + [entite("BE1", "Schneider Electric", pays="BE"), entite("IT1", "SCHNEIDER ELECTRIC S.P.A.", pays="IT")]
+chk(lambda: ident(Fiche("Schneider Electric", "FR"), TROIS).references == (("lei", LEI),) and ident(Fiche("Schneider Electric", "DE"), TROIS).issue == "homonyme", "[U1] des filiales du même nom : le pays de la fiche départage, sinon rien")
+
 
 def chercher(genre, deja=None, fiche=None, extra=()):
     t = T({"/filings": js({"data": [depot(a) for a in range(2018, 2026)] + list(extra)}), ".json": js({"facts": {}}), ".xhtml": AD.Lu(200, b"<html>x</html>", "application/xhtml+xml")})
@@ -106,6 +109,20 @@ chk(lambda: chercher("derniers_comptes_annuels", extra=[depot(2025, date_added="
     "[U1] un exercice déposé deux fois : le dernier dépôt")
 chk(lambda: chercher("donnees_comptables_structurees", fiche=Fiche("x"))[0].raison == "non_applicable", "[U1] sans identifiant : non applicable, dit")
 
+
+from app.modules.recueil.adaptateurs.registre_sec import RegistreSec  # noqa: E402
+SYMBOLES = js({"fields": ["cik", "name", "ticker", "exchange"], "data": [[311337, "SUNCOR ENERGY INC", "SU", "NYSE"], [1045810, "NVIDIA CORP", "NVDA", "Nasdaq"]]})
+
+
+def en_amerique(nom, *cotations, emetteur="SU"):
+    f = Fiche(nom)
+    f.emetteur, f.cotations = emetteur, tuple(N(place=p, symbole=x) for p, x in cotations)
+    i = asyncio.run(RegistreSec().identifier(f, T({"company_tickers": SYMBOLES, "submissions": js({"name": "x"})})))
+    return i.issue, dict(i.references).get("sec_cik")
+
+
+chk(lambda: en_amerique("Schneider Electric", ("Euronext Paris", "SU")) == ("inconnue", None), "[U1] « SU » à Paris n'est pas « SU » à New York : un symbole n'est unique que sur sa place")
+chk(lambda: en_amerique("Suncor", ("NYSE", "SU")) == ("trouvee", "311337") and en_amerique("NVDA", emetteur="NVDA") == ("trouvee", "1045810"), "[U1] cotée sur une place du registre, ou sans cotation déclarée : trouvée par son symbole")
 
 from app.modules.recueil.adaptateurs.site import SiteEmetteur  # noqa: E402
 PAGE = "".join(f'<a href="/assets/pdf/{x}">{t}</a>' for x, t in (("release-q1-revenues-2026", "Q1 revenues"), ("accounts-hy-results-2026", "Financial statements"), ("release-Q3-revenues-2026", "Q3 revenues"), ("governance", "Governance")))

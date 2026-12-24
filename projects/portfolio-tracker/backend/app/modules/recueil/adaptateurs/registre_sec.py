@@ -118,8 +118,13 @@ class RegistreSec:
                                       detail=f"registre des symboles : réponse {lu.statut}")
             champs = table.get("fields") or ["cik", "name", "ticker", "exchange"]
             i_num, i_nom, i_sym = champs.index("cik"), champs.index("name"), champs.index("ticker")
-            cherches = {fiche.emetteur, fiche.raison_sociale} | {c.symbole for c in fiche.cotations}
-            par_symbole = {s.upper() for s in cherches if s}
+            # Un symbole n'est unique que sur SA place (constaté le 2026-12-24 : « SU », Schneider Electric à Paris, Suncor Energy à
+            # New York). Une fiche qui déclare ses cotations ne se cherche par symbole que pour celles d'une place de ce registre ;
+            # l'identifiant maison n'est tenu pour un symbole que si elle n'en déclare aucune.
+            ici = {c.symbole for c in fiche.cotations if c.place.casefold() in {p.casefold() for kv in ref["places"].items() for p in kv}}
+            symboles = ici if fiche.cotations else {fiche.emetteur}
+            cherches = {fiche.emetteur, fiche.raison_sociale} | symboles
+            par_symbole = {s.upper() for s in symboles | ({fiche.raison_sociale} if not fiche.cotations else set()) if s}
             par_nom = {_norme(s) for s in cherches if s}
             trouves: dict[str, str] = {}
             for ligne in table["data"]:

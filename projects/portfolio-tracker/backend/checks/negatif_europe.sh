@@ -12,6 +12,9 @@ C=app/modules/carnet/coeur.py
 H=app/modules/recherche/change.py
 T=app/modules/calcul/contrat.py
 mutations=(
+"$E¦        if len(trouves) > 1 and fiche.pays:¦        if False:¦[U1] des filiales"
+"app/modules/recueil/adaptateurs/registre_sec.py¦            symboles = ici if fiche.cotations else {fiche.emetteur}¦            symboles = {fiche.emetteur} | {c.symbole for c in fiche.cotations}¦[U1] « SU » à Paris"
+"app/modules/recueil/adaptateurs/registre_sec.py¦            symboles = ici if fiche.cotations else {fiche.emetteur}¦            symboles = {fiche.emetteur} if not fiche.cotations else set()¦[U1] cotée sur une place"
 "app/modules/recueil/adaptateurs/site.json¦\"hy-results\", ¦¦[U1] sur le site"
 "$E¦    while len(mots) > 1 and mots[-1] in formes:¦    while False:¦[U1] trouvée par son nom"
 "$E¦e.get(\"status\") == ref[\"statut_actif\"] and ¦¦[U1] trouvée par son nom"

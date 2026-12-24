@@ -86,6 +86,8 @@ class RegistreEsef:
                 trouves[str(a["lei"])] = (nom, str(e.get("jurisdiction") or "")[:2])
         if not trouves:
             return Identification("inconnue", ref["libelle"], detail=f"aucune entité active ne porte le nom « {cherche} »")
+        if len(trouves) > 1 and fiche.pays:      # des filiales portent le nom du groupe : le pays écrit à la fiche départage
+            trouves = {l: x for l, x in trouves.items() if x[1] == fiche.pays.upper()} or trouves
         if len(trouves) > 1:
             return Identification("homonyme", ref["libelle"],
                                   candidats=tuple(f"{n} ({l}, {p})" for l, (n, p) in sorted(trouves.items())),
