@@ -3,6 +3,8 @@
   [J1] les flux : ce qui ne sort pas de caisse est rajouté, un impôt ne se paie que sur un bénéfice, l'année entamée compte pour ce qui reste
   [J2] le besoin : une réserve d'avance ; au bas, les dépenses en montant ne baissent pas avec les ventes
   [J3] l'objection : elle nomme sa case, ce que l'enquête y a mis et ce que le plan demande ; un petit écart ne se dit pas ; un racheteur non plus
+  [J14] une vraie chute, telle que le métier en a connu ; sans ventes établies, la molécule et tous ses usages
+  [J13] l'argent que le plan entasse sans emploi : dit au-delà d'un cinquième de la valeur en bourse, jamais proposé
   [J4] ce qui empêche de conclure est nommé ; aucune valeur inventée
   [J6] le cours : daté, dans la monnaie des comptes, sinon rien et pourquoi ; relevé par la collecte
   [J7] ce que l'écran reçoit : une objection porte les corrections de M8 qui la soldent, et l'aperçu le montre
@@ -10,7 +12,7 @@
   [J9] le journal : un passage à la fois, sous plafond, un échec noté ; un lien se solde quand la case a vu le fait
   [J5] le plan lu de l'enquête, sur le classeur réel de NVDA
   [J11] la durée : ce que les chiffres supposent après l'année 5, dit seulement quand la fourchette ne contient aucune usure
-  [J12] ce qui est arrivé aux autres : une voix par société, le bon groupe, assez de sociétés ; l'objection borne, et se solde une fois appliquée
+  [J12] la marge face au métier et à l'usure des marges exceptionnelles : la règle, sa fourchette, ce qu'elle ne sait pas ; appliquée, elle se solde
   [J10] si la thèse est fausse : une cause appuyée sur un fait, l'accord des réponses, chaque jugement au bout de SA fourchette, l'effet refait par M8
 """
 from __future__ import annotations
@@ -76,6 +78,11 @@ chk(lambda: not J.argent(plan(dil=(-.03, -.02, -.01)), COURS).jugements, "[J3] u
 manque = J.argent(plan(caisse=0., rd=200., dil=(.0, .01, .02)), COURS)
 mo = next((x for x in manque.jugements if x.nature == J.OBJECTION), None)
 chk(lambda: mo.sens == "plus de dilution" and mo.propose["A1"][1] > .1 and "demande" in mo.mecanisme, "[J3] un plan qui ne se finance pas appelle plus d'actions que prévu")
+
+# [J13] l'argent sans emploi : capital 1 000 ; (200 − 40 − 20 − 10) × 0,8 − 5 + 12 = 111 par an, 333 en trois ans ; rachats bruts (10 + 20) × 3 = 90
+tas = J.argent(plan(ventes=((100., 200., 300.),) * 3, rd=20., dil=(-.03, -.02, -.01), fr0=20.), COURS).jugements
+chk(lambda: [(x.nature, x.sens, x.propose) for x in tas] == [(J.CONSTAT, "de l'argent sans emploi", None)] and "fait 24 % de la valeur en bourse" in tas[0].mecanisme, "[J13] l'argent que rien n'emploie se dit, rachats retenus déduits, sans rien proposer")
+chk(lambda: not J.argent(plan(rd=20., caisse=900., dil=(-.03, -.02, -.01)), COURS).jugements, "[J13] la caisse d'aujourd'hui ne compte pas, seulement ce que le plan ajoute")
 
 chk(lambda: J.argent(plan(caisse=None), COURS).chemins == () and "trésorerie" in J.argent(plan(caisse=None), COURS).manques[0], "[J4] sans trésorerie : rien, et c'est dit")
 def sans_cours():
@@ -377,35 +384,11 @@ ad = P._au_dela(pd_, P._valeurs(pd_.societe))
 chk(lambda: [(x["ligne"], x["fin"]) for x in ad["sans_fin"]] == [(["m", "u"], 2043.0)] and ad["normal"] == {P3[0]: [.2, .3, .4]} and len(ad["passe"]) == 3 and abs(ad["passe"][0]["parts"][P3[1]] - .1424) < 1e-3, "[J11] lu de l'enquête : le même produit seulement, le niveau normal, trois exercices publiés de NVDA")
 
 # ── [J12] ──
-from app.modules.jugements import comparables as Q  # noqa: E402
+from app.modules.comparables import contrat as Q  # noqa: E402
+from app.modules.jugements import noir as NO  # noqa: E402
 
-
-def soc(depart, arrivee, rd=.1, ans=(2010,), v=2000, v2=None):
-    y = {}
-    for a_ in ans:
-        y[str(a_)] = [v, depart, rd]
-        if arrivee is not None:
-            y[str(a_ + 10)] = [v2 or v, arrivee, rd]
-    return y
-
-
-def table(**plus):
-    # huit sociétés de recherche parties de 50 % : elles perdent 0, 5, 10… 35 points ; une foncière qui ne bouge pas ; des années de bord
-    s_ = {f"S{i}": soc(.5, .5 - .05 * i) for i in range(8)}
-    return {"societes": {**s_, "Foncière": soc(.5, .5, rd=0.), "Bord": {"2025": [1500, .1, 0.]}, **plus}}
-
-
-f1 = Q.marges_dans(table(), .52, recherche=True)
-chk(lambda: (f1.seuil, f1.societes, f1.annees) == (.5, 8, 10) and all(abs(a_ - b_) < 1e-9 for a_, b_ in zip(f1.quartiles, (-.2625, -.175, -.0875))) and len(f1.exemples) == 4, "[J12] les sociétés parties d'aussi haut, dix ans après : le quart, la moitié")
-chk(lambda: Q.marges_dans(table(), .52, recherche=False) is None and Q.marges_dans(table(S7=soc(.5, .15, rd=0.)), .52, recherche=True) is None, "[J12] une société de recherche ne se compare pas à une foncière ; sept sociétés ne font pas une fréquence")
-bavarde = {**soc(.5, .48, ans=tuple(range(2009, 2014)))}
-chk(lambda: Q.marges_dans(table(S8=bavarde), .52, recherche=True).societes == 9 and abs(Q.marges_dans(table(S8=bavarde), .52, recherche=True).quartiles[2] + .05) < 1e-9, "[J12] une société compte une fois, quel que soit le nombre de ses années")
-chk(lambda: Q.marges_dans(table(Perdue=soc(.5, None)), .52, recherche=True).sorties == 1 and Q.marges_dans(table(Haute=soc(.75, .0)), .52, recherche=True).societes == 8, "[J12] celles qui ne se retrouvent plus sont comptées ; celles parties de bien plus haut n'en sont pas")
-chk(lambda: Q.marges_dans(table(), .57, recherche=True).seuil == .5 and Q.marges_dans(table(**{f"B{i}": soc(.17, .1) for i in range(8)}), .19, recherche=True) is None, "[J12] le seuil descend jusqu'à trouver assez de sociétés, jamais sous le plancher")
-geants = {"societes": {**{f"G{i}": {"2015": [200000, .1, .1], "2019": [int(200000 * (1 + .1 * i)), .1, .1]} for i in range(8)}, "Petite": {"2015": [2000, .1, .1], "2019": [90000, .1, .1]}, "Bord": {"2025": [1500, .1, 0.]}}}
-chk(lambda: Q.croissances_dans(geants, 300e9, 4, 2.) == (8, 0, ("G7", 2015, 1.7)) and Q.croissances_dans(geants, 300e9, 4, 1.45)[1] == 3 and Q.croissances_dans(geants, 900e9, 4, 2.) is None, "[J12] la croissance de celles qui partaient d'aussi grand ; une petite ne compte pas")
-vraie = Q.table()
-chk(lambda: len(vraie["societes"]) > 2500 and "sec" in vraie["source"].lower() and vraie["societes"]["GILEAD SCIENCES, INC."]["2014"][1] > .6 and Q.marges(.62, recherche=True).societes >= 8, "[J12] la table réelle : toutes les sociétés, datée, sourcée")
+LISTE = {"le": "2026-12-24", "relue_le": "", "retenues": ["1"], "societes": [], "soi": "", "industrie": "", "industrie_dite": ""}
+METIER, USURE = Q.Metier(.2, 9, 9, False, "Puces", ("RIVALE", 2017, .45)), Q.Usure(.5, 150, 10, (-.08, .06), 14, .3)
 
 
 def plein(normal=((.26, .28, .30), (.06, .08, .10), (.01, .02, .03)), v5=1000e9):
@@ -413,28 +396,49 @@ def plein(normal=((.26, .28, .30), (.06, .08, .10), (.01, .02, .03)), v5=1000e9)
     return {**loin(normal), "annees": [{"id": f"A{i + 1}", "ventes": [.9 * x, x, 1.1 * x], "couts": c_} for i, x in enumerate((400e9, 600e9, 800e9, 900e9, v5))]}
 
 
-def avec_table(f):
-    vraies = Q.marges, Q.croissances
-    Q.marges, Q.croissances = (lambda d_, *, recherche: Q.marges_dans(table(), d_ - .12, recherche=recherche)), (lambda v_, n_, m_: Q.croissances_dans(geants, v_, n_, m_))
+def avec_table(f, m=METIER, u=USURE, c=(9, 0, ("G7", 2015, 1.7))):
+    vraies = Q.metier, Q.usure, Q.croissances, Q.chute
+    Q.metier, Q.usure, Q.croissances, Q.chute = (lambda _: m), (lambda: u), (lambda v_, n_, m_: None if m_ < 1.7 else c), (lambda _: None)
     try:
         return f()
     finally:
-        Q.marges, Q.croissances = vraies
+        Q.metier, Q.usure, Q.croissances, Q.chute = vraies
 
 
-ob = avec_table(lambda: DU.duree(plein())[0])
-chk(lambda: ob[0].nature == J.OBJECTION and ob[0].ligne == ("#couts", P3[0]) and [x.ligne[1] for x in ob[0].avec] == list(P3[1:]) and "8 sociétés" in ob[0].mecanisme and "2010" in ob[0].mecanisme, "[J12] une prévision plus favorable que les trois quarts des autres : une objection, sur toutes les lignes de coût à la fois")
+ob = avec_table(lambda: DU.duree(plein(), LISTE)[0])
+chk(lambda: ob[0].nature == J.OBJECTION and ob[0].ligne == ("#couts", P3[0]) and [x.ligne[1] for x in ob[0].avec] == list(P3[1:]) and "9 comparables est de 20 %" in ob[0].mecanisme and "41 %" in ob[0].mecanisme, "[J12] au-dessus du métier et de l'usure : une objection sur les trois lignes ensemble")
 prop = [x.propose[""] for x in (ob[0], *ob[0].avec)]
-chk(lambda: abs(1 - sum(t_[1] for t_ in prop) - (.62 - .0875)) < 1e-9 and abs(1 - sum(t_[2] for t_ in prop) - (.62 - .2625)) < 1e-9 and prop[0][0] == .26 and all(t_[0] <= t_[1] <= t_[2] for t_ in prop),
-    "[J12] elle borne : le central au quart le meilleur, le bas au quart le moins bon, le haut intact")
-chk(lambda: not [x for x in avec_table(lambda: DU.duree(plein(tuple(tuple(t_) for t_ in prop)))[0]) if x.nature == J.OBJECTION], "[J12] appliquée, elle est soldée")
-chk(lambda: any("sans précédent" in x.sens and "× 1.7" in x.mecanisme and x.ligne == ("a", "b") for x in ob) and not any("sans précédent" in x.sens for x in avec_table(lambda: DU.duree(plein(v5=600e9))[0]))
-    and not any("sans précédent" in x.sens for x in avec_table(lambda: DU.duree({**plein(), "monnaie": "€"})[0])), "[J12] une croissance qu'aucune n'a faite se dit ; une croissance déjà vue, ou une autre monnaie que la table, non")
-paye = avec_table(lambda: J.eprouver({"plan": {**brut, **plein(), "annees": [{**y_, **{"ventes": x_["ventes"]}, "couts": {**y_["couts"], **x_["couts"]}} for y_, x_ in zip(brut["annees"], plein()["annees"])]}}, COURS))
+# juste : 20 + 0,5 × (62 − 20) = 41 ; bas 33 ; haut 47
+chk(lambda: all(abs(1 - sum(t_[i] for t_ in prop) - x) < 1e-9 for i, x in ((0, .47), (1, .41), (2, .33))) and all(t_[0] <= t_[1] <= t_[2] for t_ in prop), "[J12] le central à la règle, le bas et le haut à sa dispersion")
+chk(lambda: "Rivale, 45 % en 2017" in ob[0].mecanisme and "prolongé, pas observé" in ob[0].mecanisme and "prolongé" not in avec_table(lambda: DU.duree(plein(), LISTE)[0], m=Q.Metier(.2, 9, 9, False, "P", ("R", 2017, .7)))[0].mecanisme, "[J12] aucun comparable parti d'aussi haut : c'est dit")
+chk(lambda: "pas encore relue" in ob[0].mecanisme and "pas encore relue" not in avec_table(lambda: DU.duree(plein(), {**LISTE, "relue_le": "2026-12-25"})[0])[0].mecanisme, "[J12] une liste que vous n'avez pas relue le dit")
+chk(lambda: not [x for x in avec_table(lambda: DU.duree(plein(tuple(tuple(t_) for t_ in prop)), LISTE)[0]) if x.nature == J.OBJECTION], "[J12] appliquée, elle est soldée")
+sage = avec_table(lambda: DU.duree(plein(), LISTE)[0], m=Q.Metier(.6, 9, 9, False, "P", ("R", 2017, .7)))
+chk(lambda: not [x for x in sage if x.nature == J.OBJECTION and x.propose[""][1] != .28] and not [x for x in avec_table(lambda: DU.duree(plein(), LISTE)[0], m=Q.Metier(.63, 9, 9, False, "P", ("R", 2017, .7))) if x.nature == J.OBJECTION], "[J12] un central dans la fourchette n'est pas touché ; une marge sous celle du métier non plus")
+chk(lambda: any("pas relevée" in x for x in avec_table(lambda: DU.duree(plein(), {**LISTE, "le": "", "retenues": []})[1])) and any("moins de huit" in x for x in avec_table(lambda: DU.duree(plein(), LISTE)[1], m=None))
+    and any(x.sens == "un avantage que rien n'use" for x in avec_table(lambda: DU.duree(plein(), LISTE)[0], m=None)), "[J12] sans liste, ou trop courte : rien n'est proposé, c'est dit, et le passé de la société parle seul")
+chk(lambda: any("sans précédent" in x.sens and "× 1.7" in x.mecanisme and x.ligne == ("a", "b") for x in ob) and not any("sans précédent" in x.sens for x in avec_table(lambda: DU.duree(plein(v5=600e9), LISTE)[0]))
+    and not any("sans précédent" in x.sens for x in avec_table(lambda: DU.duree({**plein(), "monnaie": "€"}, LISTE)[0])), "[J12] une croissance qu'aucune n'a faite se dit ; une croissance déjà vue, ou une autre monnaie que la table, non")
+paye = avec_table(lambda: J.eprouver({"plan": {**brut, **plein(), "annees": [{**y_, **{"ventes": x_["ventes"]}, "couts": {**y_["couts"], **x_["couts"]}} for y_, x_ in zip(brut["annees"], plein()["annees"])]}}, COURS, comparables=LISTE))
 obj = next((x for x in paye["jugements"] if x["question"] == "duree" and x["nature"] == "objection"), {"corrections": [], "avec": []})
 chk(lambda: [(x["ligne"][1], x["jugement"], x["annees"]) for x in obj["corrections"]] == [(p_, "part_normative", []) for p_ in P3] and all(CO.lire(x) for x in obj["corrections"]) and len(obj["avec"]) == 2, "[J12] ses trois corrections partent ensemble, lisibles par M8")
 vrai_ = {(x.ligne, x.variable) for x in k.cases} | {(x.ligne, x.variable) for x in k.commande}
 chk(lambda: all((tuple(x["ligne"]), x["variable"]) in vrai_ for x in paye["jugements"] if x["ligne"][0].startswith("#")), "[J12] chaque jugement nomme une case du classeur réel")
+
+# ── [J14] ──
+CH = Q.Chute((.8, .6, .7), (6, 5, 4), (("Rivale", 2018, -.5), ("Autre", 2009, -.4)), 40, 18, "Puces")
+trois = {"passe": [1, 2, 3]}
+n4 = plan(ventes=((90., 100., 110.),) + ((150., 200., 250.),) * 4, rd=20., impot=("part", (0., 0., 0.)), fr=("part", (0., 0., 0.)), fr0=0.)
+no = NO.noir(n4, trois, CH)
+chk(lambda: no["genre"] == "chute" and no["a_partir_de"] == "A2" and [round(x["ventes"][1], 6) for x in no["annees"]] == [100., 80., 60., 70., 70.], "[J14] les ventes suivent la chute du métier, depuis l'année d'avant, puis se tiennent")
+# coûts figés à l'année 1 : 20 + 20 + 10 = 50 ; résultat 30, 10, 20, 20 ; central : 200 − 40 − 20 − 10 = 130
+chk(lambda: [round(x["resultat"][1], 6) for x in no["annees"]] == [50., 30., 10., 20., 20.] and abs(no["perte"] - (4 * 130 - 80)) < 1e-6, "[J14] les dépenses restent celles de l'année d'avant")
+# caisse : 500 + (50 + 7) + (30 + 7) + (10 + 7) + (20 + 7) × 2
+chk(lambda: abs(no["annees"][-1]["caisse"][1] - 665) < 1e-6 and no["a_lever"][1] == 0 and (no["societes"], no["tombees"], no["retenues"]) == (40, 18, 2) and no["cas"][0]["nom"] == "Rivale" and abs(no["recul"] + .4) < 1e-9, "[J14] ce qu'il reste en caisse, et d'où vient cette chute")
+dv = [{"ligne": ["mol", "u1"], "espere": 6.}, {"ligne": ["mol", "u2"], "espere": 3.}, {"ligne": ["autre", "u1"], "espere": 1.}]
+sans = NO.noir(n4, {"passe": []}, CH, dv)
+chk(lambda: (sans["genre"], sans["produit"], sans["usages"], sans["perte_a_venir"]) == ("produit", "mol", 2, 9.) and abs(sans["part"] - .9) < 1e-9, "[J14] sans ventes établies : la molécule tombe avec tous ses usages, jamais une chute de ventes")
+chk(lambda: all(x["genre"] == "" and x["pourquoi"] for x in (NO.noir(n4, trois, None), NO.noir(n4, {"passe": []}, CH), NO.noir(n4, {"passe": []}, CH, [{"ligne": [z, "u"], "espere": 1.} for z in "abc"]), NO.noir(plan(caisse=None), trois, CH))), "[J14] ce qui ne se dit pas dit pourquoi")
 
 mt = P.matiere(d)
 chk(lambda: any(c_["groupe"] == "societe" and c_["ligne"] == ["#couts", "cout_des_ventes"] for c_ in mt["cases"]) and set(mt) == {"monnaie", "cases", "vus", "faits"}, "[J5] les cases estimées et ce que chacune avait vu, lus de l'enquête")

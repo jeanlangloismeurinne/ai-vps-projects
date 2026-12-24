@@ -41,7 +41,7 @@ async def _page(conn: Any, emetteur: str, **kw: Any) -> dict:
         vue["page"]["oublis"] = await M9.oublis(passages, emetteur, matiere)
         if not kw:                      # un aperçu garde les scénarios de la page qu'il corrige
             vue["page"]["scenarios"] = await M9.scenarios(passages, emetteur, vue["page"], matiere, lambda jeux: M8.pages_corrigees(depots, classeur, jeux, le=le))
-        vue["page"]["ensemble"] = M9.eprouver(vue["page"], *await M9.cours_connu(R.depot_base(conn), emetteur, vue["page"]["monnaie"]))
+        vue["page"]["ensemble"] = M9.eprouver(vue["page"], *await M9.cours_connu(R.depot_base(conn), emetteur, vue["page"]["monnaie"]), comparables=await T.comparables_du_dossier(conn, emetteur))
     return vue
 
 

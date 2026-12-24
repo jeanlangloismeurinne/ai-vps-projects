@@ -1,0 +1,38 @@
+{
+ "version": "1.0.0",
+ "_role": "À qui cette société se compare-t-elle ? Le modèle relève les noms écrits, le code les rattache et compte. Aucune société, aucun secteur.",
+ "modele": "deepseek-ai/DeepSeek-V4.1-Flash-1017",
+ "genres": ["derniers_comptes_annuels", "document_de_convocation"],
+ "_genres": "Là où une société nomme ses rivaux, et ceux à qui elle compare son cours ou ses salaires. Le document le plus récent de chaque genre.",
+ "registre_de_la_table": "sec_cik",
+ "_registre_de_la_table": "Le registre dont la table porte les numéros.",
+ "lignes_avant": 8,
+ "caracteres_max": 60000,
+ "plafond_usd": 0.05,
+ "plafond_jours": 30,
+ "metier": {
+  "societes_min": 8,
+  "_societes_min": "En dessous de huit sociétés suivies, les nommées sont complétées par celles du même code d'industrie ; si huit manquent encore, rien n'est dit.",
+  "annees_min": 5,
+  "_annees_min": "Une société compte par la médiane de ses propres années, cinq au moins : ni une année de boom ni une année noire."
+ },
+ "usure": {
+  "horizon": 10,
+  "recherche_min": 0.03,
+  "_recherche_min": "Une société vit de sa recherche quand elle y met au moins 3 % de ses ventes : une bourse ou une foncière garde sa marge pour d'autres raisons.",
+  "depart_haut": 0.3,
+  "_depart_haut": "La fourchette autour de la règle se lit sur les sociétés parties d'une marge élevée, dont l'arrivée est la plus dispersée.",
+  "marge_min": -0.2
+ },
+ "chute": {
+  "recul_min": 0.15,
+  "_recul_min": "Une chute : au moins 15 % des ventes perdues en trois ans ou moins, sans branche cédée.",
+  "duree_max": 3,
+  "suite": 4,
+  "quart": 0.25,
+  "_quart": "Le scénario noir suit le quart le plus touché : ce qui est arrivé à une société du métier sur quatre, pas au pire cas.",
+  "societes_min": 5,
+  "points_min": 3
+ },
+ "consigne": "Vous êtes analyste dans un fonds. Dans les PASSAGES ci-dessous, relevez les SOCIÉTÉS que la société nomme elle-même, dans l'un de ces rôles :\n- \"rival\" : une société nommée comme concurrente, ou dont les produits concurrencent les siens ;\n- \"panel\" : une société du groupe auquel elle compare la performance de son ACTION ou ses résultats ;\n- \"remuneration\" : une société du groupe auquel elle compare la rémunération de ses dirigeants.\n\nRègles :\n- Uniquement ce qui est écrit dans les passages. N'ajoutez aucun nom de votre mémoire.\n- \"nom\" : tel qu'il est écrit, sans l'adresse ni la fonction.\n- \"passage\" : l'identifiant entre crochets. \"phrase\" : un extrait copié mot pour mot de ce passage, de 5 à 40 mots, qui contient le nom.\n- \"pour_soi\" : true si le texte dit que cette société fait ces produits pour son propre usage (équipes internes, solutions maison) ; sinon false.\n- N'y mettez pas : un partenaire, un client, un fournisseur, un actionnaire, un administrateur ou l'ancien employeur d'un dirigeant, un indice boursier, un cabinet de conseil, ni la société elle-même.\n- Une société nommée dans deux rôles : une entrée par rôle.\n\nRépondez par un objet JSON : {\"societes\": [{\"nom\": \"…\", \"role\": \"rival|panel|remuneration\", \"passage\": \"P1\", \"phrase\": \"…\", \"pour_soi\": false}]}"
+}

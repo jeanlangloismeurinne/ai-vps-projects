@@ -4,15 +4,16 @@
 dure-t-il, et qu'est-ce qui l'use ? Constaté le 2026-12-24 : une marge de long terme égale à celle des meilleures années, dont même le bas ne revient pas à
 une année publiée deux ans plus tôt ; un produit vendu qui croît sans fin, alors que son brevet en a une.
 
-Le jugement vient de ce qui est arrivé aux autres (`comparables`) : une prévision plus favorable que celle des trois quarts des sociétés parties du même niveau demande une
-raison propre à la société. Sans assez de sociétés comparables, le constat nomme l'écart, et rien n'est proposé.
+Le jugement vient des comparables (module « Comparables ») : ils disent la marge du métier ; l'échantillon large ne dit plus que la vitesse à laquelle une marge exceptionnelle s'use.
+Au-dessus de la fourchette, il faut une raison propre à la société. Sans assez de comparables, le constat nomme l'écart, et rien n'est proposé.
 """
 from __future__ import annotations
 
 from dataclasses import replace
 from typing import Any, Mapping
 
-from . import comparables as Q
+from app.modules.comparables import contrat as Q
+
 from . import contrat as C
 
 
@@ -20,10 +21,11 @@ def _marge(parts: Mapping[str, float], postes: list[str]) -> float | None:
     return 1 - sum(parts[p] for p in postes) if all(p in parts for p in postes) else None
 
 
-def duree(plan: Mapping[str, Any]) -> tuple[list[C.Jugement], list[str]]:
+def duree(plan: Mapping[str, Any], liste: Mapping[str, Any] | None = None) -> tuple[list[C.Jugement], list[str]]:
     """Les objections et constats, et ce qui empêche de conclure. `plan` : celui de M8, avec `normal`, `passe` et `sans_fin`."""
     postes = list(C.referentiel()["argent"]["charges"])
-    return (_face_aux_autres(plan, postes) or _marge_de_long_terme(plan, postes)) + _ventes_face_aux_autres(plan) + _produits_sans_fin(plan), _manques(plan, postes)
+    face, tus = _face_aux_autres(plan, postes, liste)
+    return (face or _marge_de_long_terme(plan, postes)) + _ventes_face_aux_autres(plan) + _produits_sans_fin(plan), _manques(plan, postes) + tus
 
 
 def _depart(plan: Mapping[str, Any], postes: list[str]) -> tuple[float, float] | None:
@@ -37,34 +39,43 @@ def _depart(plan: Mapping[str, Any], postes: list[str]) -> tuple[float, float] |
     return 1 - sum(parts.values()), parts.get("recherche_developpement", 0.0)
 
 
-def _face_aux_autres(plan: Mapping[str, Any], postes: list[str]) -> list[C.Jugement]:
-    """La marge de dans dix ans face à celle qu'ont gardée les sociétés parties d'aussi haut. Une objection borne : le bas descend jusqu'au quart le moins bon, le central ne dépasse
-    pas le quart le meilleur ; l'écart se répartit sur les coûts au prorata, faute de savoir lequel cédera."""
+def _face_aux_autres(plan: Mapping[str, Any], postes: list[str], liste: Mapping[str, Any] | None) -> tuple[list[C.Jugement], list[str]]:
+    """La marge de dans dix ans, face à la marge du MÉTIER (les comparables) et à ce qu'une société garde, dix ans après, de son écart à la normale (toutes les sociétés de recherche).
+    Au-dessus de la fourchette que cela donne, une objection ; l'écart se répartit sur les coûts au prorata, faute de savoir lequel cédera."""
     normal, d = plan.get("normal", {}), _depart(plan, postes)
-    if d is None or any(p not in normal for p in postes):
-        return []
-    f = Q.marges(d[0], recherche=d[1] >= float(C.referentiel()["comparables"]["recherche_min"]))
-    if f is None:
-        return []
-    m_bas, m_central = (1 - sum(normal[p][i] for p in postes) for i in (2, 1))
-    plus_bas, plus_central = max(0.0, m_bas - (d[0] + f.quartiles[0])), max(0.0, m_central - (d[0] + f.quartiles[2]))
-    if max(plus_bas, plus_central) < float(C.referentiel()["comparables"]["ecart_min"]):
-        return []
+    if d is None or any(p not in normal for p in postes) or d[1] < float(Q.referentiel()["usure"]["recherche_min"]):
+        return [], []
+    if not liste or not liste["le"] and not liste["retenues"]:
+        return [], ["la marge de dans dix ans ne se compare pas encore : la liste des comparables n'est pas relevée"]
+    m, u = Q.metier(liste), Q.usure()
+    if m is None or u is None:
+        return [], ["la marge de dans dix ans ne se compare pas : moins de huit comparables ont cinq ans de comptes dans la table"]
+    if d[0] <= m.marge:
+        return [], []
+    juste = m.marge + u.garde * (d[0] - m.marge)
+    plancher, plafond = juste + u.dispersion[0], juste + u.dispersion[1]
+    m_haut, m_central, m_bas = (1 - sum(normal[p][i] for p in postes) for i in (0, 1, 2))
+    n_central = juste if m_central > plafond else m_central
+    n_bas, n_haut = min(m_bas, plancher, n_central), max(n_central, min(m_haut, plafond)) if m_central > plafond else m_haut
+    if max(m_central - n_central, m_bas - n_bas) < float(C.referentiel()["comparables"]["ecart_min"]):
+        return [], []
     poids = {p: normal[p][1] / sum(normal[q][1] for q in postes) for p in postes}
-    exemples = " ; ".join(f"{n.title()} {100 * a:.0f} % en {an}, {100 * b:.0f} % dix ans après" for n, an, a, b in f.exemples)
     noms, ventes = plan.get("noms", {}), plan["annees"][-1]["ventes"][1]
-    dit = (f"dans dix ans, nos chiffres gardent {100 * m_central:.0f} % de marge d'exploitation, {100 * m_bas:.0f} % au bas, pour {100 * d[0]:.0f} % aujourd'hui. Des {f.societes} sociétés cotées aux États-Unis "
-           f"{'vivant de leur recherche' if f.recherche else 'sans recherche notable'} et parties d'au moins {100 * f.seuil:.0f} %, la moitié a perdu {-100 * f.quartiles[1]:.0f} points ou plus en dix ans, un quart "
-           f"{-100 * f.quartiles[0]:.0f} points ou plus" + (f" ; {f.sorties} autres ne se retrouvent plus" if f.sorties else "") + f". Exemples : {exemples}"
-           + (f". Le central proposé coûterait {plus_central * ventes / 1e9:,.0f} Md{plan['monnaie']} de résultat par an sur les ventes de la cinquième année" if plus_central else ""))
+    qui = (f"{m.societes} sociétés du métier, dont {m.nommees} nommées par la société et les autres du même code d'industrie ({m.industrie})" if m.complete else f"{m.societes} comparables")
+    dit = (f"dans dix ans, nos chiffres gardent {100 * m_central:.0f} % de marge d'exploitation, {100 * m_bas:.0f} % au bas, pour {100 * d[0]:.0f} % aujourd'hui. La marge médiane de {qui} est de {100 * m.marge:.0f} %. "
+           f"Une société de recherche garde en moyenne {100 * u.garde:.0f} % de son écart à la normale dix ans après ({u.societes} sociétés suivies) : cela mène à {100 * juste:.0f} %, entre {100 * plancher:.0f} et "
+           f"{100 * plafond:.0f} %" + (f". Aucun comparable n'est jamais parti d'aussi haut (la meilleure année : {m.meilleure[0].title()}, {100 * m.meilleure[2]:.0f} % en {m.meilleure[1]}) : ce chiffre est prolongé, pas observé"
+                                       if d[0] > m.meilleure[2] else "")
+           + (f". Le central proposé coûterait {(m_central - n_central) * ventes / 1e9:,.0f} Md{plan['monnaie']} de résultat par an sur les ventes de la cinquième année" if m_central > n_central else "")
+           + ("" if liste["relue_le"] else ". Liste des comparables pas encore relue par vous"))
     out = []
     for p in postes:
         b, c, h = normal[p]
-        c2, h2 = c + plus_central * poids[p], h + plus_bas * poids[p]
+        b2, c2, h2 = b + (m_haut - n_haut) * poids[p], c + (m_central - n_central) * poids[p], h + (m_bas - n_bas) * poids[p]
         out.append(C.Jugement("duree", C.OBJECTION, ("#couts", p), "part_normative", ("",), "une marge qui s'use", dit, nom=noms.get(p, p),
-                              vu={"": (b, c, h)}, propose={"": (min(b, c2), c2, max(h2, c2))},
-                              changerait="une raison propre à la société de tenir mieux que les trois quarts des autres : contrats longs, norme de fait, coûts de sortie du client"))
-    return [replace(out[0], avec=tuple(out[1:]))]
+                              vu={"": (b, c, h)}, propose={"": (min(b2, c2), c2, max(h2, c2))},
+                              changerait="une raison propre à la société de tenir mieux que son métier : contrats longs, norme de fait, coûts de sortie du client"))
+    return [replace(out[0], avec=tuple(out[1:]))], []
 
 
 def _ventes_face_aux_autres(plan: Mapping[str, Any]) -> list[C.Jugement]:

@@ -81,7 +81,7 @@ def argent(plan: C.Plan, cours: C.Cours | None) -> C.Argent:
     elif not cours or not plan.actions:
         manques.append("sans cours daté ni nombre d'actions, un besoin d'argent ne se traduit pas en actions nouvelles")
     else:
-        js += _dilution(plan, cours, central, bas, vu, r)
+        js += _dilution(plan, cours, central, bas, vu, r) + _sans_emploi(plan, cours, central, vu, r)
     if bas.besoin and not central.besoin:
         js.append(C.Jugement("argent", C.CONSTAT, ("#societe", "actions"), "dilution_nette", cles, "plus de dilution",
                              f"au central le plan se finance seul ; si les ventes sont au bas, il manque {_md(bas.besoin, plan.monnaie)} dès {_an(plan, bas.annee_du_besoin)}",
@@ -113,3 +113,19 @@ def _dilution(plan: C.Plan, cours: C.Cours, central: C.Chemin, bas: C.Chemin, vu
                        f"{100 * sum(t[1] for t in vu.values()) / n:.1f} % (cours de {cours.valeur:g} {plan.monnaie} le {cours.le})", vu=vu, propose=propose,
                        changerait="une acquisition, une levée de précaution à un cours élevé, ou des dépenses au-dessus du plan"
                                   + (f" ; ces totaux ne comptent pas {', '.join(plan.hors_du_plan)}" if plan.hors_du_plan else ""))]
+
+
+def _sans_emploi(plan: C.Plan, cours: C.Cours, central: C.Chemin, vu: dict, r: dict) -> list[C.Jugement]:
+    """L'argent que le plan accumule et que rien n'emploie. Constaté le 2026-12-24 : la moitié de la valeur en bourse d'une société s'entassait en cinq ans, sans un mot. Le
+    plan ne dit pas ce que la direction en fera : un constat, jamais une proposition. Les rachats retenus se comptent au dernier cours, bruts des actions des salariés."""
+    capital = cours.valeur * plan.actions
+    rachats = sum(max(0.0, (_montant(a, r["actions_aux_salaries"], a.ventes[1]) or 0.0) - vu[a.id][1] * capital) * a.part_a_courir for a in plan.annees if vu[a.id][1] < 0)
+    gagne = sum(central.flux)                # la caisse d'aujourd'hui est déjà connue de tous : seul compte ce que le plan ajoute
+    reste = gagne - rachats
+    if central.besoin or reste < float(r["argent_sans_emploi"]) * capital:
+        return []
+    m = plan.monnaie
+    return [C.Jugement("argent", C.CONSTAT, ("#societe", "actions"), "dilution_nette", tuple(vu), "de l'argent sans emploi",
+                       f"au central, le plan fait entrer {_md(gagne, m)} d'ici {plan.annees[-1].fin[:7]} ; les rachats d'actions retenus en emploient {_md(rachats, m)} au dernier cours. Le reste, {_md(reste, m)}, "
+                       f"fait {100 * reste / capital:.0f} % de la valeur en bourse d'aujourd'hui et n'a pas d'emploi : ou il revient aux actionnaires et il faut le compter, ou les ventes et les marges prévues sont trop hautes",
+                       vu=vu, changerait="un programme de rachats, un dividende ou une acquisition annoncés à cette échelle")]

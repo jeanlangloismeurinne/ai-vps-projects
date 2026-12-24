@@ -103,7 +103,7 @@ MODULES: tuple[Module, ...] = (
         # besoins initiaux des modules consommateurs ; les filtres (M5) et le geste « arrêter » du gérant ; la carte
         # (M6) : son pas, et votre validation de la carte et des débats ; le classeur (M7) : son pas ;
         # l'enquête (M8), menée à côté du passage.
-        lit=("chef_de_dossier", "emetteurs", "recueil", "connaissance", "comptes", "filtres", "carte", "classeur", "recherche", "jugements"),
+        lit=("chef_de_dossier", "emetteurs", "recueil", "connaissance", "comptes", "filtres", "carte", "classeur", "recherche", "jugements", "comparables"),
     ),
     Module(
         nom="carte",
@@ -131,11 +131,18 @@ MODULES: tuple[Module, ...] = (
         lit=("carte", "comptes", "chef_de_dossier", "recueil"),
     ),
     Module(
+        nom="comparables",
+        rend="À qui un émetteur se compare : les sociétés qu'il nomme lui-même, citées, rattachées à un déposant et relues par l'utilisateur ; "
+             "la marge du métier, l'usure d'une marge exceptionnelle, une vraie chute des ventes.",
+        prefixe_tables="comparables_",
+        lit=("connaissance",),
+    ),
+    Module(
         nom="jugements",
         rend="Les jugements d'ensemble sur une société (M9) : chacun nomme une case du classeur, ce que l'enquête y a mis et ce "
              "que le plan implique. Lot 1 : l'argent ; lot 2 : les faits oubliés, et leur journal.",
         prefixe_tables="jugements_",
-        lit=("recueil",),          # M2 : le cours daté, relevé et rangé par la collecte
+        lit=("recueil", "comparables"),          # M2 : le cours daté, relevé et rangé par la collecte ; le métier et ses chutes
     ),
     Module(
         nom="recherche",

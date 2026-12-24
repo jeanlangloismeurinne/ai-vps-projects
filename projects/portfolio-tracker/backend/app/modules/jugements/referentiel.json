@@ -1,77 +1,128 @@
 {
-  "version": "1.4.0",
-  "_role": "M9, les jugements : éprouver ENSEMBLE les chiffres de l'enquête (M8). Lot 1 : l'argent. Aucune société, aucun secteur.",
-  "cours": {
-    "genre": "cours_de_bourse",
-    "_sous_unites": "Une place qui cote en centièmes : la monnaie, et ce que vaut une unité cotée.",
-    "sous_unites": {"GBp": ["GBP", 0.01], "GBX": ["GBP", 0.01], "ZAc": ["ZAR", 0.01]}
-  },
-  "argent": {
-    "mois_de_reserve": 12,
-    "_mois_de_reserve": "Ce que ferait un vrai fonds : une société lève avant d'être à sec. Le besoin compte une réserve de tant de mois de la consommation de l'année suivante.",
-    "ecart_de_dilution": 0.01,
-    "_ecart_de_dilution": "En dessous d'un point par an entre la dilution retenue et celle que le plan demande, rien n'est dit : le cours seul bouge davantage.",
-    "charges": ["cout_des_ventes", "recherche_developpement", "frais_commerciaux_administratifs"],
-    "impot": "impot",
-    "investissements": "investissements_corporels",
-    "sans_sortie_d_argent": ["amortissements", "remuneration_en_actions"],
-    "actions_aux_salaries": "remuneration_en_actions",
-    "fonds_de_roulement": "besoin_en_fonds_de_roulement"
-  },
-  "comparables": {
-    "_role": "Lot 4 : ce que sont devenues les sociétés parties du même niveau (`societes_cotees.json`, refait une fois l'an par `tools/relever_societes_cotees.sh`).",
-    "horizon": 10,
-    "_horizon": "Celui du niveau normal des coûts.",
-    "recherche_min": 0.03,
-    "_recherche_min": "Une société vit de sa recherche quand elle y met au moins 3 % de ses ventes : elle ne se compare pas à une bourse ou à une foncière.",
-    "cran": 0.05,
-    "plancher": 0.2,
-    "ecart_min": 0.02,
-    "_ecart_min": "En dessous de deux points de marge, rien n'est dit.",
-    "societes_min": 8,
-    "_societes_min": "Moins de huit sociétés suivies ne font pas une fréquence : le seuil de départ descend d'un cran.",
-    "exemples": 4,
-    "taille": 0.5
-  },
-  "scenarios": {
-    "_role": "Lot 3 : si la thèse est fausse. Le modèle nomme des causes et dit ce que chacune touche ; le code met chaque jugement touché au bout de sa fourchette et M8 refait la page.",
-    "jugements": 60,
-    "_jugements": "Les plus lourds des jugements de M8 : la liste fermée où la cause choisit.",
-    "causes": 5,
-    "reponses": 5,
-    "accord": 0.8,
-    "temperature": 0.3,
-    "montres": 3
-  },
-  "liens": {
-    "_role": "Lot 2 : les faits importants jamais montrés à la case qu'ils touchent. Le modèle relie, le code écarte ce qui a déjà été vu.",
-    "modele": "deepseek-ai/DeepSeek-V4.1-Flash-1017",
-    "faits_par_lecture": 30,
-    "reponses": 5,
-    "accord": 0.8,
-    "_reponses": "Un lien compte si quatre réponses sur cinq le font, dans le même sens ; sinon la question reste indécise et rien ne sort.",
-    "_natures_refusees": "Une ligne de coût (ou `ventes`, toute ligne vendue) → les natures de fait qui n'y entrent pas, par définition comptable : ce qu'on verse à un prêteur ne réduit ni les ventes ni la marge. Une ligne absente les accepte toutes. `ou_va` : où un tel fait est déjà compté, dit à l'écran.",
-    "natures_refusees": {
-      "ventes": ["financement", "impot"],
-      "cout_des_ventes": ["financement", "investissement", "impot"],
-      "recherche_developpement": ["financement", "investissement", "impot"],
-      "frais_commerciaux_administratifs": ["financement", "investissement", "impot"],
-      "investissements_corporels": ["financement", "impot"],
-      "amortissements": ["financement", "impot"],
-      "remuneration_en_actions": ["financement", "investissement", "impot"],
-      "besoin_en_fonds_de_roulement": ["financement", "investissement", "impot"]
-    },
-    "ou_va": {
-      "financement": "c'est un financement : il relève de la dette, pas de cette ligne",
-      "investissement": "c'est un investissement : il relève des investissements, pas de cette ligne",
-      "impot": "c'est un impôt : il relève de la ligne d'impôt"
-    },
-    "temperature": 0.3,
-    "max_jetons": 12000,
-    "montres": 8,
-    "coupure_min": 20,
-    "plafond_usd": 0.3,
-    "plafond_jours": 30,
-    "_plafond": "Acceptation J9 : 0,30 $ par société, sur trente jours glissants."
+ "version": "1.5.0",
+ "_role": "M9, les jugements : éprouver ENSEMBLE les chiffres de l'enquête (M8). Lot 1 : l'argent. Aucune société, aucun secteur.",
+ "cours": {
+  "genre": "cours_de_bourse",
+  "_sous_unites": "Une place qui cote en centièmes : la monnaie, et ce que vaut une unité cotée.",
+  "sous_unites": {
+   "GBp": [
+    "GBP",
+    0.01
+   ],
+   "GBX": [
+    "GBP",
+    0.01
+   ],
+   "ZAc": [
+    "ZAR",
+    0.01
+   ]
   }
+ },
+ "argent": {
+  "mois_de_reserve": 12,
+  "_mois_de_reserve": "Ce que ferait un vrai fonds : une société lève avant d'être à sec. Le besoin compte une réserve de tant de mois de la consommation de l'année suivante.",
+  "ecart_de_dilution": 0.01,
+  "_ecart_de_dilution": "En dessous d'un point par an entre la dilution retenue et celle que le plan demande, rien n'est dit : le cours seul bouge davantage.",
+  "argent_sans_emploi": 0.2,
+  "_argent_sans_emploi": "Au-delà d'un cinquième de la valeur en bourse, l'argent que le plan entasse sans emploi change la valeur d'une action : il se dit.",
+  "charges": [
+   "cout_des_ventes",
+   "recherche_developpement",
+   "frais_commerciaux_administratifs"
+  ],
+  "impot": "impot",
+  "investissements": "investissements_corporels",
+  "sans_sortie_d_argent": [
+   "amortissements",
+   "remuneration_en_actions"
+  ],
+  "actions_aux_salaries": "remuneration_en_actions",
+  "fonds_de_roulement": "besoin_en_fonds_de_roulement"
+ },
+ "comparables": {
+  "_role": "Lot 4 : la marge dans dix ans, face au métier et à l'usure des marges exceptionnelles (module « Comparables »).",
+  "ecart_min": 0.02,
+  "_ecart_min": "En dessous de deux points de marge, rien n'est dit."
+ },
+ "scenarios": {
+  "_role": "Lot 3 : si la thèse est fausse. Le modèle nomme des causes et dit ce que chacune touche ; le code met chaque jugement touché au bout de sa fourchette et M8 refait la page.",
+  "jugements": 60,
+  "_jugements": "Les plus lourds des jugements de M8 : la liste fermée où la cause choisit.",
+  "causes": 5,
+  "reponses": 5,
+  "accord": 0.8,
+  "temperature": 0.3,
+  "montres": 3
+ },
+ "liens": {
+  "_role": "Lot 2 : les faits importants jamais montrés à la case qu'ils touchent. Le modèle relie, le code écarte ce qui a déjà été vu.",
+  "modele": "deepseek-ai/DeepSeek-V4.1-Flash-1017",
+  "faits_par_lecture": 30,
+  "reponses": 5,
+  "accord": 0.8,
+  "_reponses": "Un lien compte si quatre réponses sur cinq le font, dans le même sens ; sinon la question reste indécise et rien ne sort.",
+  "_natures_refusees": "Une ligne de coût (ou `ventes`, toute ligne vendue) → les natures de fait qui n'y entrent pas, par définition comptable : ce qu'on verse à un prêteur ne réduit ni les ventes ni la marge. Une ligne absente les accepte toutes. `ou_va` : où un tel fait est déjà compté, dit à l'écran.",
+  "natures_refusees": {
+   "ventes": [
+    "financement",
+    "impot"
+   ],
+   "cout_des_ventes": [
+    "financement",
+    "investissement",
+    "impot"
+   ],
+   "recherche_developpement": [
+    "financement",
+    "investissement",
+    "impot"
+   ],
+   "frais_commerciaux_administratifs": [
+    "financement",
+    "investissement",
+    "impot"
+   ],
+   "investissements_corporels": [
+    "financement",
+    "impot"
+   ],
+   "amortissements": [
+    "financement",
+    "impot"
+   ],
+   "remuneration_en_actions": [
+    "financement",
+    "investissement",
+    "impot"
+   ],
+   "besoin_en_fonds_de_roulement": [
+    "financement",
+    "investissement",
+    "impot"
+   ]
+  },
+  "ou_va": {
+   "financement": "c'est un financement : il relève de la dette, pas de cette ligne",
+   "investissement": "c'est un investissement : il relève des investissements, pas de cette ligne",
+   "impot": "c'est un impôt : il relève de la ligne d'impôt"
+  },
+  "temperature": 0.3,
+  "max_jetons": 12000,
+  "montres": 8,
+  "coupure_min": 20,
+  "plafond_usd": 0.3,
+  "plafond_jours": 30,
+  "_plafond": "Acceptation J9 : 0,30 $ par société, sur trente jours glissants."
+ },
+ "noir": {
+  "_role": "Une vraie chute des ventes, telle que le métier en a connu.",
+  "exercices_min": 3,
+  "_exercices_min": "Trois exercices publiés complets : avant, une société lance, elle ne chute pas.",
+  "annee_de_la_chute": 2,
+  "_annee_de_la_chute": "La première année entière : par défaut, aucune commande ferme ne la couvre.",
+  "cas_montres": 5,
+  "part_d_un_produit": 0.5,
+  "_part_d_un_produit": "Au-delà de la moitié des ventes attendues, la société tient à un seul produit."
+ }
 }

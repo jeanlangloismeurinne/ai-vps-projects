@@ -183,6 +183,33 @@ function Oublis({ o, onLancer, occupe }) {
 }
 // ── Si la thèse est fausse (M9, lot 3) : une cause, les jugements qu'elle fait bouger ensemble, ce que la société devient ─
 const DE_A = { avant: 'aujourd’hui', apres: 'si cela arrive' }
+// Une vraie chute, telle que le métier en a connu (M9, `noir`) : calculée, sans modèle ; ou, sans ventes établies, le produit dont tout dépend.
+function Noir({ n }) {
+  if (!n) return null
+  if (n.genre === '') return <p className="text-xs text-gray-500">Une vraie chute des ventes : non conclu, {n.pourquoi}.</p>
+  if (n.genre === 'produit') return (
+    <div className="rounded-lg border border-red-900 p-3 text-xs space-y-1">
+      <p className="text-sm text-gray-200">Si {n.produit} échoue, tous ses usages tombent ensemble</p>
+      <p className="text-amber-300">{dollars(n.perte_a_venir)} de ventes attendues au pic en moins, soit {nb(n.part * 100, 0)} % des produits à venir ({n.usages} usages)</p>
+      <p className="text-gray-500">Sans exercices de ventes établis, les chutes passées du métier ne disent rien d’elle. Les ventes au bas et l’argent à lever sont plus haut, sous « Les chiffres tiennent-ils ensemble ? ».</p>
+    </div>
+  )
+  return (
+    <div className="rounded-lg border border-red-900 p-3 text-xs space-y-1.5">
+      <p className="text-sm text-gray-200">Et si les ventes chutaient comme elles l’ont déjà fait dans ce métier ?</p>
+      <p className="text-amber-300">{dollars(n.perte)} de résultat en moins sur la période{n.a_lever[1] > 0 ? `, ${dollars(n.a_lever[1])} à lever` : ''}</p>
+      <div className="overflow-x-auto"><table className="w-full">
+        <thead><tr className="text-gray-500"><th className="text-left pr-3">De → à</th>{n.annees.map(a => <th key={a.id} className="text-right px-2 whitespace-nowrap">{a.fin.slice(0, 7)}</th>)}</tr></thead>
+        <tbody>{[['Ventes', 'ventes'], ['Résultat d’exploitation', 'resultat'], ['Trésorerie', 'caisse']].map(([mot, k]) => (
+          <tr key={k} className="border-t border-gray-800"><td className="py-1 pr-3 text-gray-400">{mot}</td>{n.annees.map(a => <td key={a.id} className="py-1 px-2 text-right whitespace-nowrap text-gray-500">{dollars(a[k][0])}<span className={`block ${a[k][1] < 0 ? 'text-amber-300' : 'text-gray-200'}`}>{dollars(a[k][1])}</span></td>)}</tr>
+        ))}</tbody>
+      </table></div>
+      <p className="text-gray-400">Sur {n.societes} sociétés du métier{n.industrie ? ` (${n.industrie})` : ''}, {n.tombees} ont perdu au moins 15 % de leurs ventes en trois ans ou moins depuis 2009. Le tableau suit la médiane des {n.retenues} plus touchées, à partir de la deuxième année ; les dépenses restent celles de l’année d’avant. Les dernières années reposent sur {Math.min(...n.appuis)} sociétés.</p>
+      <p className="text-gray-500">Les pires : {n.cas.map(c => `${c.nom} (${nb(c.recul * 100, 0)} % depuis ${c.annee})`).join(', ')}.</p>
+    </div>
+  )
+}
+
 function Contraires({ s, cols, onLancer, occupe }) {
   if (!s || !s.possible) return null
   const tourne = s.en_cours !== ''
@@ -377,7 +404,7 @@ export default function EnqueteEmetteur({ emetteur }) {
         {p.jugements.length > 0 && <div><p className="text-xs font-semibold text-gray-400 uppercase tracking-wide">Les cinq jugements qui pèsent le plus</p>{rendre(p.jugements, true)}</div>}
         <Repli niveau={2} ouvert titre="Ventes et marge, année par année"><Ventes v={p.ventes} resultat={p.resultat} produits={p.developpement.length} /></Repli>
         <Repli niveau={2} ouvert titre="Les chiffres tiennent-ils ensemble ?" resume={p.ensemble && p.ensemble.jugements.some(j => j.nature === 'objection') ? 'une objection' : ''}><Ensemble e={p.ensemble} onProposer={proposer} onCours={releverCours} enCours={envoi} /><Oublis o={vue.page.oublis} onLancer={eprouver} occupe={envoi} /></Repli>
-        {vue.page.scenarios && vue.page.scenarios.possible && <Repli niveau={2} ouvert titre="Et si la thèse est fausse ?"><Contraires s={vue.page.scenarios} cols={vue.page.ventes.colonnes} onLancer={eprouver} occupe={envoi} /></Repli>}
+        {(p.ensemble?.noir || vue.page.scenarios?.possible) && <Repli niveau={2} ouvert titre="Et si la thèse est fausse ?"><div className="mb-3"><Noir n={p.ensemble?.noir} /></div><Contraires s={vue.page.scenarios} cols={vue.page.ventes.colonnes} onLancer={eprouver} occupe={envoi} /></Repli>}
         {p.developpement.length > 0 && <Repli niveau={2} ouvert titre="Produits à venir" resume={`${p.developpement.length}`}><Produits ds={p.developpement} /></Repli>}
         {p.sondage.length > 0 && <Repli niveau={2} ouvert titre="Sondage — trois autres, tirés au hasard">{rendre(p.sondage)}</Repli>}
         {p.autres > 0 && <Repli niveau={2} titre="Tous les autres jugements" resume={`${p.autres}`}>{rendre(p.tous.filter(j => !montres.has(id(j))))}</Repli>}

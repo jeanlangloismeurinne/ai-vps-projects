@@ -11,19 +11,23 @@ L=app/modules/jugements/liens.py
 S=app/modules/jugements/passages.py
 N=app/modules/jugements/scenarios.py
 D=app/modules/jugements/duree.py
-Q=app/modules/jugements/comparables.py
+O=app/modules/jugements/noir.py
 mutations=(
-"$Q¦statistics.median(b - a for _, a, b in xs) for nom, xs in suivies.items()}¦sum(b - a for _, a, b in xs) for nom, xs in suivies.items()}¦[J12] une société compte une fois"
-"$Q¦ or (rd >= float(_r()[\"recherche_min\"])) != recherche or¦ or¦[J12] une société de recherche"
-"$Q¦not seuil <= m <= plafond or¦not seuil <= m or¦[J12] celles qui ne se retrouvent plus"
-"$Q¦                sorties.add(nom)¦                pass¦[J12] celles qui ne se retrouvent plus"
-"$Q¦    while seuil >= float(r[\"plancher\"]) - 1e-9:¦    while seuil >= 0:¦[J12] le seuil descend"
-"$Q¦x[0] * 1e6 >= ventes * float(r[\"taille\"]) and¦¦[J12] la croissance de celles"
-"$D¦max(0.0, m_central - (d[0] + f.quartiles[2]))¦max(0.0, m_central - (d[0] + f.quartiles[1]))¦[J12] elle borne"
-"$D¦    if f is None or f[1] or z[1] <= a[1]:¦    if f is None or z[1] <= a[1]:¦[J12] une croissance qu'aucune"
-"$D¦    if max(plus_bas, plus_central) < float(C.referentiel()[\"comparables\"][\"ecart_min\"]):¦    if False:¦[J12] appliquée, elle est soldée"
+"$D¦m.marge + u.garde * (d[0] - m.marge)¦d[0]¦[J12] au-dessus du métier"
+"$D¦juste + u.dispersion[0], juste + u.dispersion[1]¦juste, juste¦[J12] le central à la règle"
+"$D¦    n_central = juste if m_central > plafond else m_central¦    n_central = juste¦[J12] un central dans la fourchette"
+"$D¦    if d[0] <= m.marge:¦    if False:¦[J12] un central dans la fourchette"
+"$D¦    if max(m_central - n_central, m_bas - n_bas) < float(C.referentiel()[\"comparables\"][\"ecart_min\"]):¦    if False:¦[J12] appliquée, elle est soldée"
+"$D¦if d[0] > m.meilleure[2] else \"\"¦if True else \"\"¦[J12] aucun comparable parti"
+"$D¦(\"\" if liste[\"relue_le\"] else ¦(\"\" if True else ¦[J12] une liste que vous"
+"$D¦    if m is None or u is None:¦    if m is None:\n        return [], []\n    if u is None:¦[J12] sans liste, ou trop courte"
 "$C¦ for x in (j, *j.avec) for k, v in¦ for x in (j,) for k, v in¦[J12] ses trois corrections"
 "$D¦tuple(plan[\"ligne_principale\"]), \"chiffre_affaires_estime\"¦(\"#societe\", \"ventes\"), \"chiffre_affaires_estime\"¦[J12] une croissance qu'aucune"
+"$O¦        v = v0 * suite[min(j - i, len(suite)) - 1]¦        v = a.ventes[1] * suite[min(j - i, len(suite)) - 1]¦[J14] les ventes suivent"
+"$O¦ if p in figes and (m :=¦ if False and (m :=¦[J14] les dépenses restent"
+"$O¦    if not etablie:¦    if False:¦[J14] sans ventes établies"
+"$O¦    if chute is None:¦    if chute is None:\n        return {\"genre\": \"\", \"pourquoi\": \"\"}\n    if False:¦[J14] ce qui ne se dit pas"
+"$O¦    if sum(xs) < float(n[\"part_d_un_produit\"]) * total:¦    if False:¦[J14] ce qui ne se dit pas"
 "$D¦    if bas <= pire:¦    if central <= pire:¦[J11] une fourchette qui contient"
 "$D¦min(passe, key=lambda z: z[0])¦max(passe, key=lambda z: z[0])¦[J11] même le bas"
 "$D¦    if absents:¦    if False:¦[J11] des coûts en montant"
@@ -78,6 +82,9 @@ mutations=(
 "$A¦quand or a.id¦a.id¦[J2] on lève avant"
 "$A¦        propose[a.id] = (min(salaries, demande[a.id]), demande[a.id], salaries + max(leve.values()))¦        propose[a.id] = (salaries, salaries + max(leve.values()), salaries + max(leve.values()))¦[J3] une levée du seul"
 "$A¦    if bas.besoin and not central.besoin:¦    if False:¦[J3] et le constat"
+"$A¦    if central.besoin or reste < float(r[\"argent_sans_emploi\"]) * capital:¦    if True:¦[J13] l'argent que rien n'emploie"
+"$A¦    reste = gagne - rachats¦    reste = gagne¦[J13] l'argent que rien n'emploie"
+"$A¦    gagne = sum(central.flux) ¦    gagne = central.tresorerie[-1] ¦[J13] la caisse d'aujourd'hui"
 "$A¦ if plan.hors_du_plan else \"\"¦ if False else \"\"¦[J3] ce que les totaux"
 "$A¦    if abs(ecart) < float(r[\"ecart_de_dilution\"]):¦    if False:¦[J3] un écart"
 "$A¦    if sum(t[1] for t in vu.values()) <= 0:¦    if False:¦[J3] une société qui rachète"

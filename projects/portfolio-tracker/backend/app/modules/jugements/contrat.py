@@ -16,7 +16,7 @@ from functools import lru_cache
 from pathlib import Path
 from typing import Any, Mapping, Sequence
 
-VERSION_CONTRAT = "1.5.0"   # 1.5.0 : la durée jugée sur ce qui est arrivé aux autres (fin du lot 4) ; 1.4.0 : ce que supposent les chiffres après l'année 5 (lot 4, partie gratuite) ; 1.3.0 : si la thèse est fausse (lot 3) ; 1.2.0 : les faits oubliés (lot 2) ; 1.1.0 : le cours daté, et ce que l'écran montre
+VERSION_CONTRAT = "1.6.0"   # 1.6.0 : la marge face aux comparables, une vraie chute, l'argent sans emploi ; 1.5.0 : la durée jugée sur ce qui est arrivé aux autres (fin du lot 4) ; 1.4.0 : ce que supposent les chiffres après l'année 5 (lot 4, partie gratuite) ; 1.3.0 : si la thèse est fausse (lot 3) ; 1.2.0 : les faits oubliés (lot 2) ; 1.1.0 : le cours daté, et ce que l'écran montre
 NOM_DU_MODULE = "jugements"
 
 Trio = tuple[float, float, float]
@@ -118,15 +118,18 @@ def plan_depuis(brut: Mapping[str, Any]) -> Plan:
                 brut["tresorerie"], brut["tresorerie_le"], brut["fonds_de_roulement"], brut["actions"], tuple(brut["hors_du_plan"]))
 
 
-def eprouver(page: Mapping[str, Any], cours: Cours | None, sans_cours: str = "") -> dict[str, Any] | None:
+def eprouver(page: Mapping[str, Any], cours: Cours | None, sans_cours: str = "", comparables: Mapping[str, Any] | None = None) -> dict[str, Any] | None:
     """Ce que l'écran montre sous la synthèse de M8 (sa `page`, vos corrections comprises) : les deux chemins, les jugements, et pour une objection
-    les corrections de M8 qu'elle propose, prêtes pour l'aperçu. None tant que le plan n'est pas chiffré."""
+    les corrections de M8 qu'elle propose, prêtes pour l'aperçu. `comparables` : la liste du module « Comparables ». None tant que le plan n'est pas chiffré."""
     plan = page.get("plan")
     if not plan:
         return None
+    from app.modules.comparables import contrat as Q
+
     from .duree import duree
+    from .noir import noir
     a = argent(plan_depuis(plan), cours)
-    apres, tus = duree(plan)
+    apres, tus = duree(plan, comparables)
     js = []
     for j in (*a.jugements, *apres):
         d = {k: getattr(j, k) for k in ("question", "nature", "variable", "sens", "mecanisme", "condition", "changerait", "nom")}
@@ -136,7 +139,7 @@ def eprouver(page: Mapping[str, Any], cours: Cours | None, sans_cours: str = "")
                                     "motif": f"M9, {QUESTIONS.get(j.question, j.question)} : {j.mecanisme}"[:600]} for x in (j, *j.avec) for k, v in (x.propose or {}).items()]})
     return {"version_contrat": VERSION_CONTRAT, "annees": [{"id": x["id"], "fin": x["fin"]} for x in plan["annees"]], "tresorerie": plan["tresorerie"], "tresorerie_le": plan["tresorerie_le"],
             "chemins": [{"scenario": c.scenario, "flux": list(c.flux), "tresorerie": list(c.tresorerie), "besoin": c.besoin, "annee_du_besoin": c.annee_du_besoin} for c in a.chemins],
-            "jugements": js, "manques": [f"{m} ({sans_cours})" if sans_cours and "cours" in m else m for m in a.manques] + tus, "cours": {"valeur": cours.valeur, "le": cours.le} if cours else None}
+            "jugements": js, "noir": noir(plan_depuis(plan), plan, Q.chute(comparables) if comparables else None, page.get("developpement")), "manques": [f"{m} ({sans_cours})" if sans_cours and "cours" in m else m for m in a.manques] + tus, "cours": {"valeur": cours.valeur, "le": cours.le} if cours else None}
 
 
 async def relier(appel: Any, matiere: Mapping[str, Any], *, raison: str) -> list[Any]:

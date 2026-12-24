@@ -245,6 +245,21 @@ async def relever_les_decoupages(monde: Monde, dossier: str, *, carte: str, mode
     await CARTE.demander_les_decoupages(monde.cartes, dossier, connaissance=monde.connaissance, fiche=await E.lire_fiche(monde.emetteurs, dossier), modele=modele, carte=carte, le=le)
 
 
+async def comparables_du_dossier(connexion: Any, dossier: str) -> dict[str, Any]:
+    """À qui la société se compare (module « Comparables ») : la liste d'aujourd'hui, avec la fiche de l'émetteur. Rien de payant."""
+    from app.modules.comparables import contrat as Q
+    from app.modules.emetteurs import contrat as E
+    return await Q.lire(Q.depot_base(connexion), dossier, await E.lire_fiche(E.depot_base(connexion), dossier))
+
+
+async def relever_les_comparables(connexion: Any, dossier: str, *, modele: Any, le: str) -> None:
+    """Relever les noms que la société écrit dans ses derniers documents (≈ 0,005 $). À votre demande seulement."""
+    from app.modules.comparables import contrat as Q
+    from app.modules.connaissance import contrat as K
+    from app.modules.emetteurs import contrat as E
+    await Q.relever(Q.depot_base(connexion), dossier, connaissance=K.depot_base(connexion), fiche=await E.lire_fiche(E.depot_base(connexion), dossier), modele=modele, le=le)
+
+
 async def eprouver_l_enquete(connexion: Any, dossier: str, nature: str, *, clef_modele: str, le: str) -> Mapping[str, Any]:
     """Un passage payant de M9 (≈ 0,01 $), à mener dans sa tâche, HORS transaction : `liens`, chercher les faits qu'une case n'a jamais vus ; `scenarios`, dire quelles causes rendraient la thèse fausse et ce que
     chacune touche ; `rejuger`, refaire avec
