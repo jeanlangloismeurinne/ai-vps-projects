@@ -650,6 +650,12 @@ export default function CarteEmetteur({ emetteur }) {
                 </ul>
               </div>
             )}
+            {conseil && (
+              <Repli niveau={2} ouvert titre="Faut-il chiffrer cette ligne à part ?" resume={conseil.le ? '' : 'pas encore cherché'}>
+                <ConseilDecoupage conseil={conseil} emetteur={emetteur} carte={c.empreinte} journal={journal} setJournal={setJournal}
+                  onFait={d => setConseil(d.conseil)} />
+              </Repli>
+            )}
             {(c.arbre || []).length > 0 && (
               <Repli niveau={2} ouvert titre={`Lignes de la carte et chat de l’analyste (${(c.retenue ? c.retenue.arbre : c.arbre).length} lignes)`}
                 resume={journal.length ? `${journal.length} correction(s) de votre part` : 'telles que relevées'}>
@@ -664,12 +670,6 @@ export default function CarteEmetteur({ emetteur }) {
                     <Recherches recherches={recherches} />
                   </div>
                 </div>
-              </Repli>
-            )}
-            {conseil && (
-              <Repli niveau={2} ouvert titre="Faut-il chiffrer cette ligne à part ?" resume={conseil.le ? '' : 'pas encore cherché'}>
-                <ConseilDecoupage conseil={conseil} emetteur={emetteur} carte={c.empreinte} journal={journal} setJournal={setJournal}
-                  onFait={d => setConseil(d.conseil)} />
               </Repli>
             )}
             {(carte.metiers || []).length > 0 && (
