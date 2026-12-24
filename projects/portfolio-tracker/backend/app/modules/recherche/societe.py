@@ -159,9 +159,9 @@ def _gardee(d: Demande, avant: Mapping[tuple[tuple[str, str], str], Mapping[str,
 
 
 async def juger(appel: Any, k: m7.Classeur, *, raison: str, le: str, ventes: str, faits: Mapping[str, str], derniere: Mapping[str, Any] | None = None,
-                ventes_changees: bool = False) -> tuple[tuple[Jugee, ...], tuple[str, ...]]:
+                ventes_changees: bool = False, rouvrir: Sequence[tuple[str, str]] = ()) -> tuple[tuple[Jugee, ...], tuple[str, ...]]:
     """`faits` : clé → texte. Avec une `derniere` estimation : une demande qu'aucun fait neuf ne touche garde sa réponse, sans modèle ; des ventes prévues qui
-    ont nettement bougé rouvrent tout."""
+    ont nettement bougé rouvrent tout. `rouvrir` : des lignes à rejuger de toute façon (un fait qu'elles n'avaient jamais vu leur a été rattaché)."""
     ds = demandes(k)
     if not ds:
         return (), ()
@@ -169,7 +169,7 @@ async def juger(appel: Any, k: m7.Classeur, *, raison: str, le: str, ventes: str
     exercices = {c.id: c.fin for c in k.colonnes if c.genre == m7.PROJECTION}
     if derniere and not ventes_changees and derniere.get("exercices", exercices) == exercices:       # l'an prochain, l'année 1 en sera une autre
         avant = {(tuple(h["ligne"]), h["variable"]): h for h in derniere["hypotheses"]}
-        gardees = {d.id: j for d in ds if (j := _gardee(d, avant)) is not None}
+        gardees = {d.id: j for d in ds if d.ligne not in set(rouvrir) and (j := _gardee(d, avant)) is not None}
         neufs = {f"F{i}": t for i, (c, t) in enumerate(faits.items(), 1) if c not in set(derniere["faits"])}
         if neufs and gardees:
             ref = m7.referentiel()["variables"]

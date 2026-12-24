@@ -238,6 +238,36 @@ async def relever_le_cours(connexion: Any, dossier: str, *, le: str) -> str:
     return await M9.relever_le_cours(dossier, recueil=monde.recueil, emetteurs=monde.emetteurs, outils=gratuits, le=le)
 
 
+async def eprouver_l_enquete(connexion: Any, dossier: str, nature: str, *, clef_modele: str, le: str) -> Mapping[str, Any]:
+    """Un passage payant de M9 (≈ 0,01 $), à mener dans sa tâche, HORS transaction : `liens`, chercher les faits qu'une case n'a jamais vus ; `rejuger`, refaire avec
+    eux les cases de coût et de société (une estimation de plus, qui attend votre accord ; celle d'avant reste)."""
+    from app.modules.connaissance import contrat as K
+    from app.modules.emetteurs import contrat as E
+    from app.modules.jugements import contrat as M9
+    from app.modules.recherche import contrat as M8
+    from app.modules.recueil import contrat as R
+    monde, ds, m1 = monde_en_base(connexion), M8.depots_de_la_page(connexion), E.depot_base(connexion)
+    vue = await classeur_du_dossier(monde, dossier)
+    matiere = await M8.matiere_a_eprouver(ds, vue, le=le)
+    if matiere is None or not matiere["cases"]:
+        raise M9.passage_refuse()("rien d'estimé sur cette société : il n'y a rien à éprouver")
+    raison = (await E.lire_fiche(m1, dossier)).raison_sociale
+    modele = R.modele_reel(R.outils_reels(clef_moteur=""), clef_modele=clef_modele)
+    passages = M9.depot_des_passages(connexion)
+    if nature == "liens":
+        return await M9.chercher_les_oublis(passages, dossier, matiere, modele, raison=raison, le=le)
+
+    async def refaire(aussi: Mapping[str, Any]) -> Any:
+        k = vue.rangee.classeur
+        hyp, carnet = M8.depot_des_hypotheses(connexion), ds.carnet
+        moyens = M8.moyens_reels(emetteur=dossier, connaissance=K.depot_base(connexion), recueil=R.depot_base(connexion), emetteurs=m1, outils=None, evaluateur=None, modele=modele, le=le)
+        s = await M8.juger_la_societe(k, emetteur=dossier, raison_sociale=raison, moyens=moyens, carnet=carnet, le=le, lire_le_dossier=False, aussi=aussi,
+                                      estimations=await M8.estimations(ds.estimations, carnet, k, dossier), derniere=await M8.derniers_jugements(hyp, dossier))
+        rang = await M8.ranger_hypotheses(hyp, k, s, emetteur=dossier, le=le)
+        return [{"estimation": rang, "lignes": sorted({"/".join(x) for ls in aussi.values() for x in ls})}], s.usd
+    return await M9.rejuger(passages, dossier, matiere, refaire, le=le)
+
+
 def faire_en_base(connexion: Any, *, outils: Any, clef_modele: str, le: str) -> Callable[[str], Any]:
     """De quoi mener les travaux d'enquête d'une société (`enqueter`), tout en base sur la connexion de l'appelant."""
     from app.modules.connaissance import contrat as K

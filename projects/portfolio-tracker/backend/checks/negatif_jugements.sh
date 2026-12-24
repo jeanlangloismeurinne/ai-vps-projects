@@ -7,7 +7,21 @@ A=app/modules/jugements/argent.py
 P=app/modules/recherche/page.py
 B=app/modules/jugements/bourse.py
 C=app/modules/jugements/contrat.py
+L=app/modules/jugements/liens.py
+S=app/modules/jugements/passages.py
 mutations=(
+"$L¦not f[\"aux_comptes\"] and ¦¦[J8] ni un réalisé"
+"$L¦faits[f][\"cle\"] in set(vus.get(g, ())) or any(_meme_chiffre(faits[f], y) for y in deja_vus.get(g, ()))¦False¦[J8] la case qui avait"
+"$L¦ or any(_meme_chiffre(faits[f], y) for y in deja_vus.get(g, ()))¦¦[J8] le même chiffre venu"
+"$L¦        if v < accord * n or¦        if v <= n // 2 or¦[J8] trois réponses"
+"$L¦ and x.get(\"poids\") in POIDS and len(dit) >= 15¦¦[J8] mineur"
+"$L¦sens=out[i].sens if out[i].sens == x.sens else INDECIS¦sens=out[i].sens¦[J8] le même chiffre lu"
+"$S¦ or x[\"fait\"] in set(matiere[\"vus\"].get(g, ())):¦:¦[J9] la case a vu"
+"$S¦        if f is None or g is None¦        if g is None¦[J9] un fait rayé"
+"$S¦ and maintenant - ps[-1][\"commence_a\"] < 60 * float(C.referentiel()[\"liens\"][\"coupure_min\"])¦¦[J9] un passage coupé"
+"$S¦    if _en_cours(ps, horloge()):¦    if False:¦[J9] un passage à la fois"
+"$S¦    if recent >= float(r[\"plafond_usd\"]):¦    if False:¦[J9] au plafond"
+"$S¦\"echec\": fin[\"motif\"] if¦\"echec\": \"\" if¦[J9] un échec"
 "$B¦    if sienne != (monnaie or \"USD\"):¦    if False:¦[J6] un cours dans une autre"
 "$B¦ * float(sous[1])¦¦[J6] une place qui cote"
 "app/modules/recueil/adaptateurs/bourse.py¦symbole(appel.fiche, appel.demande.emetteur, ref[\"places\"])¦(appel.demande.emetteur, \"\")¦[J6] le symbole de SA place"

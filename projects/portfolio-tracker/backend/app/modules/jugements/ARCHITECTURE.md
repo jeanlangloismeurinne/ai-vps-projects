@@ -1,6 +1,6 @@
 # Jugements (M9) — `app/modules/jugements/`
 
-Contrat **1.1.0** (2026-12-24, lot 1 : l'argent). Spécification et lots : `roadmap/V3/M9-jugements.md`. **Pas encore accepté**, sans pas au chef de dossier ;
+Contrat **1.2.0** (2026-12-24 ; lot 1 : l'argent ; lot 2 : les faits oubliés). Spécification et lots : `roadmap/V3/M9-jugements.md`. **Pas encore accepté**, sans pas au chef de dossier ;
 montré sous la synthèse de l'enquête (« Les chiffres tiennent-ils ensemble ? »).
 
 *Ce que ferait un vrai fonds* : le directeur de la recherche ne rechiffre pas ; il demande si les chiffres de l'analyste tiennent ENSEMBLE.
@@ -8,6 +8,16 @@ montré sous la synthèse de l'enquête (« Les chiffres tiennent-ils ensemble ?
 `contrat.argent(plan, cours)` : pur. Deux chemins de trésorerie (central ; ventes au bas), le besoin réserve comprise, et des `Jugement` : une
 **objection** nomme une case, ce que l'enquête y a mis et ce que le plan implique ; un **constat** la commente. Rien n'est appliqué ici : une objection
 s'accepte par la correction de M8, avec son aperçu. Le plan vient de `recherche.contrat.plan_chiffre`, lu par `plan_depuis`.
+
+## Lot 2 : les faits importants jamais montrés à la case qu'ils touchent
+
+`contrat.relier` (`liens.py`) : le modèle relie un fait à une case d'une liste fermée, sans voir ce que l'enquête y a mis ; cinq réponses, quatre d'accord. Le
+code écarte ce que la case avait vu (ce fait, ou le même chiffre d'une autre source) et ce que les comptes disent déjà. Aucun chiffre n'en sort : la case se
+REJUGE avec ces faits (`recherche.contrat.juger_la_societe(aussi=…)`), ce qui range une estimation de plus. Un lien se solde quand la case a vu le fait.
+`passages.py` : le journal (table `jugements_passages`, migration 081), un passage à la fois, 0,30 $ par société et par trente jours.
+
+*Mesuré (2026-12-24)* : 390 Md$ d'engagements de NVDA vus par personne ; des redevances de 4,55 % absentes du coût des ventes de RVMD, qui passe de 10 à 85 M$
+par an une fois rejugé. Une recherche coûte 0,004 à 0,008 $, un jugement refait 0,002 $.
 
 | Invariant | Garde |
 |---|---|
@@ -19,8 +29,13 @@ s'accepte par la correction de M8, avec son aperçu. Le plan vient de `recherche
 | Le cours est daté, dans la monnaie des comptes, ou absent et pourquoi | [J6] |
 | Une objection porte les corrections de M8 qui la soldent | [J7] |
 
+| Quatre réponses sur cinq ; jamais ce que la case a vu ni ce que les comptes disent | [J8] |
+| Un passage à la fois, sous plafond ; échec noté ; lien soldé à la lecture | [J9] |
+| Le journal en base : ajout seul, formes refusées | `check_jugements_persist.py` · `negatif_jugements_persist.sh` |
+
 Test négatif : `negatif_jugements.sh`.
 
-**Limites.** Les ventes « au bas » supposent toutes les lignes basses la même année. Les produits à venir ne sont pas dans les totaux : leur vente
+**Limites.** Les produits à venir ne sont pas couverts (leur passage ne garde que les faits employés). Une ligne de VENTES touchée se signale, elle ne se rejuge pas d'ici. La
+dépense s'affiche à l'écran mais n'est pas déclarée au chef de dossier. Les ventes « au bas » supposent toutes les lignes basses la même année. Les produits à venir ne sont pas dans les totaux : leur vente
 allégerait le besoin des dernières années (dit dans l'objection). Le cours (genre `cours_de_bourse` de M2, gratuit) se relève chaque
 soir de bourse et à la demande ; M10 le lira ici.

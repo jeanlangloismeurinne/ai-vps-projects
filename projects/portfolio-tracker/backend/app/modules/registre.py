@@ -133,7 +133,8 @@ MODULES: tuple[Module, ...] = (
     Module(
         nom="jugements",
         rend="Les jugements d'ensemble sur une société (M9) : chacun nomme une case du classeur, ce que l'enquête y a mis et ce "
-             "que le plan implique. Lot 1 : l'argent. N'écrit rien.",
+             "que le plan implique. Lot 1 : l'argent ; lot 2 : les faits oubliés, et leur journal.",
+        prefixe_tables="jugements_",
         lit=("recueil",),          # M2 : le cours daté, relevé et rangé par la collecte
     ),
     Module(

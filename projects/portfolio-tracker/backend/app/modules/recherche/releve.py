@@ -588,9 +588,11 @@ class _PassageSociete(_Passage):
         self.index = {f"L{n}": tuple(x.cle) for n, x in enumerate((x for x in k.lignes if x.cle[0] in ("#couts", "#societe") and x.cle[1] != "reperes"), 1)}
         self.noms = "; ".join(f"{i} = {D._nom(k, c)}" for i, c in self.index.items())
 
+    aussi: frozenset[str] = frozenset()          # des faits rangés sous une autre ligne, que M9 rattache à ces cases
+
     async def connus(self) -> list[CN.Fait]:
         siennes = set(self.index.values())
-        return [x.fait for x in (await CN.lire(self.carnet, self.emetteur, le=self.le)).faits if siennes & set(x.fait.lignes)]
+        return [x.fait for x in (await CN.lire(self.carnet, self.emetteur, le=self.le)).faits if siennes & set(x.fait.lignes) or x.fait.cle in self.aussi]
 
     async def lire_les_couts(self) -> None:
         ch = await self.moyens.dossier()
@@ -616,9 +618,11 @@ def _dire(f: CN.Fait) -> str:
 
 
 async def juger_la_societe(k: m7.Classeur, *, emetteur: str, raison_sociale: str, moyens: Moyens, carnet: CN.Depot, le: str, estimations: Sequence[Any] = (),
-                           plafond_usd: float | None = None, lire_le_dossier: bool = True, derniere: Mapping[str, Any] | None = None) -> Societe:
+                           plafond_usd: float | None = None, lire_le_dossier: bool = True, derniere: Mapping[str, Any] | None = None, aussi: Mapping[str, Sequence[tuple[str, str]]] | None = None) -> Societe:
+    """`aussi` : fait du carnet → les lignes de coût ou de société qui ne l'avaient jamais vu (M9) ; elles se rejugent avec lui."""
     from . import societe as SO
     p = _PassageSociete(k, emetteur, raison_sociale, moyens, carnet, le, float(referentiel()["enquete"]["plafond_usd"]) if plafond_usd is None else plafond_usd)
+    p.aussi = frozenset(aussi or ()) | frozenset((derniere or {}).get("faits") or ())      # ce qui a été montré une fois le reste
     if lire_le_dossier:
         await p.lire_les_couts()
     ventes = [f"{D._nom(k, e.ligne)} : " + " ; ".join(f"{a['colonne']} {a['central'] / 1e9:,.2f} Md{CN.signe(p.monnaie)}" for a in e.contenu["annees"]) for e in estimations if e.etat == "en_vigueur"]
@@ -631,7 +635,7 @@ async def juger_la_societe(k: m7.Classeur, *, emetteur: str, raison_sociale: str
     anciennes = (derniere or {}).get("ventes_prevues") or par_annee
     total = {c: (sum(v for i, v in x.items() if i.endswith(f" {c}")) for x in (par_annee, anciennes)) for c in {i.rpartition(" ")[2] for i in par_annee}}
     changees = any(b <= 0 or abs(a / b - 1) > 0.1 for a, b in total.values())       # des coûts se jugent sur des ventes : au dixième près, ils tiennent
-    jugees, manques = await SO.juger(p.appel, k, raison=raison_sociale, le=le, ventes="\n".join(ventes) or "aucune", faits={f.cle: _dire(f) for f in connus}, derniere=derniere, ventes_changees=changees)
+    jugees, manques = await SO.juger(p.appel, k, raison=raison_sociale, le=le, ventes="\n".join(ventes) or "aucune", faits={f.cle: _dire(f) for f in connus}, derniere=derniere, ventes_changees=changees, rouvrir=[tuple(x) for ls in (aussi or {}).values() for x in ls])
     return Societe(jugees, manques, tuple(p.refus), "\n".join(ventes), "\n".join(_dire(f) for f in connus), round(p.modeles, 6), tuple(f.cle for f in connus),
                    tuple(e.rang for e in estimations if e.etat == "en_vigueur"), par_annee)
 

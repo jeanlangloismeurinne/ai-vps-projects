@@ -219,6 +219,13 @@ async def plan_chiffre(depots: Any, vue: m7.VueClasseur, *, le: str) -> dict[str
     return page.plan(d) if d is not None else None
 
 
+async def matiere_a_eprouver(depots: Any, vue: m7.VueClasseur, *, le: str) -> dict[str, Any] | None:
+    """Les cases estimées, les faits en vigueur et ce que chaque passage avait vu (M9, lot 2)."""
+    from app.modules.recherche import page
+    d = await page.ouvrir(depots, vue, le=le)
+    return page.matiere(d) if d is not None else None
+
+
 async def donner_accord(depots: Any, vue: m7.VueClasseur, *, cle: str, corrections: Sequence[Any] = (), auteur: str, le: str) -> int:
     """Votre accord pour la société, corrections comprises ; rend le nombre de chiffres entrés au classeur. Dans une transaction."""
     from app.modules.recherche import page

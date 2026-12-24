@@ -1,6 +1,6 @@
 """Essai : juger les coûts et la société. Lecture du dossier (faits de coûts notés au carnet, en mémoire sauf --conserver), puis cinq réponses.
 
-    bash tools/mesurer_societe.sh NVDA [--conserver] [--ranger] [--sans-lecture]
+    bash tools/mesurer_societe.sh NVDA [--conserver] [--ranger] [--sans-lecture] [--faits=35:cout_des_ventes,43:actions]
 """
 from __future__ import annotations
 
@@ -32,6 +32,13 @@ async def main(emetteur: str, conserver: bool, lire: bool, ranger: bool) -> None
             for n in await CN.depot_base(conn).notes(emetteur):
                 await memoire.ranger({x: n[x] for x in ("emetteur", "genre", "cle", "le", "contenu")})
         avant = len(await memoire.notes(emetteur))
+        aussi = {}                      # M9, lot 2 : --faits=35:cout_des_ventes,43:actions — des faits rangés ailleurs, et la ligne qui ne les avait pas vus
+        voulus = dict(x.split(":") for a in sys.argv if a.startswith("--faits=") for x in a[8:].split(","))
+        async with get_db_session() as conn:
+            for n in await CN.depot_base(conn).notes(emetteur):
+                if str(n["rang"]) in voulus and n["genre"] == CN.FAIT:
+                    li = voulus[str(n["rang"])]
+                    aussi[n["cle"]] = [("#societe" if li in ("actions", "tresorerie") else "#couts", li)]
         async with get_db_session() as conn:
             try:
                 async with conn.transaction():
@@ -40,7 +47,7 @@ async def main(emetteur: str, conserver: bool, lire: bool, ranger: bool) -> None
                     moyens = M8.moyens_reels(emetteur=emetteur, connaissance=M3.depot_base(conn), recueil=R.depot_base(conn), emetteurs=E.depot_base(conn), outils=None, evaluateur=None,
                                              modele=R.modele_reel(R.outils_reels(clef_moteur=""), clef_modele=os.environ["DEEPINFRA_API_KEY"]), le=le)
                     e = await M8.juger_la_societe(k, emetteur=emetteur, raison_sociale=(await E.lire_fiche(E.depot_base(conn), emetteur)).raison_sociale, moyens=moyens, carnet=memoire, le=le,
-                                                  estimations=est, lire_le_dossier=lire,
+                                                  estimations=est, lire_le_dossier=lire, aussi=aussi,
                                                   derniere=None if "--neuf" in sys.argv else await M8.derniers_jugements(M8.depot_des_hypotheses(conn), emetteur))
                     raise T._Annule
             except T._Annule:

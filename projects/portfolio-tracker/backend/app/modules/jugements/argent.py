@@ -57,6 +57,10 @@ def _md(x: float, m: str) -> str:
     return f"{x / 1e9:,.2f} Md{m}" if abs(x) >= 1e9 else f"{x / 1e6:,.0f} M{m}"
 
 
+def _an(plan: C.Plan, i: str) -> str:
+    return next((a.fin[:7] for a in plan.annees if a.id == i), i)
+
+
 def argent(plan: C.Plan, cours: C.Cours | None) -> C.Argent:
     r = C.referentiel()["argent"]
     manques = [] if plan.tresorerie is not None else ["la trésorerie du dernier bilan n'est pas au classeur"]
@@ -80,7 +84,7 @@ def argent(plan: C.Plan, cours: C.Cours | None) -> C.Argent:
         js += _dilution(plan, cours, central, bas, vu, r)
     if bas.besoin and not central.besoin:
         js.append(C.Jugement("argent", C.CONSTAT, ("#societe", "actions"), "dilution_nette", cles, "plus de dilution",
-                             f"au central le plan se finance seul ; si les ventes sont au bas, il manque {_md(bas.besoin, plan.monnaie)} dès {bas.annee_du_besoin}",
+                             f"au central le plan se finance seul ; si les ventes sont au bas, il manque {_md(bas.besoin, plan.monnaie)} dès {_an(plan, bas.annee_du_besoin)}",
                              vu=vu, condition="ventes au bas de la fourchette sur toutes les lignes",
                              changerait="des dépenses coupées dès la première déception, ou un financement déjà signé"))
     return C.Argent((central, bas), tuple(js), tuple(manques))
@@ -103,7 +107,7 @@ def _dilution(plan: C.Plan, cours: C.Cours, central: C.Chemin, bas: C.Chemin, vu
     if abs(ecart) < float(r["ecart_de_dilution"]):
         return []
     dit = (f"le plan se finance seul au central ({_md(central.tresorerie[-1], plan.monnaie)} en caisse la dernière année)" if not central.besoin
-           else f"le plan demande {_md(central.besoin, plan.monnaie)} dès {central.annee_du_besoin}")
+           else f"le plan demande {_md(central.besoin, plan.monnaie)} dès {_an(plan, central.annee_du_besoin)}")
     return [C.Jugement("argent", C.OBJECTION, ("#societe", "actions"), "dilution_nette", tuple(vu), "moins de dilution" if ecart > 0 else "plus de dilution",
                        f"{dit} ; avec les actions des salariés, il demande {100 * sum(demande.values()) / n:.1f} % d'actions nouvelles par an, l'enquête en retient "
                        f"{100 * sum(t[1] for t in vu.values()) / n:.1f} % (cours de {cours.valeur:g} {plan.monnaie} le {cours.le})", vu=vu, propose=propose,

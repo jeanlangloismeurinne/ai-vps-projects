@@ -219,6 +219,29 @@ def plan(d: Dossier) -> dict[str, Any] | None:
             "actions": actions, "hors_du_plan": [x.nom for x in en_developpement(d.k)]}
 
 
+def matiere(d: Dossier) -> dict[str, Any]:
+    """Pour qui éprouve l'enquête (M9) : les cases qu'elle a estimées, réunies par passage (un passage voit les mêmes faits pour toutes ses cases), les faits en
+    vigueur du carnet, et ceux que chaque passage avait sous les yeux. Les produits à venir n'y sont pas : leur passage ne garde que les faits EMPLOYÉS."""
+    noms = {x.cle: x.nom for x in d.k.lignes}
+    cases, vus = [], {}
+    for e in d.ventes:
+        if e.etat == R.EN_VIGUEUR and e.contenu.get("vus"):
+            groupe = "ventes:" + "|".join(e.ligne)
+            cases.append({"groupe": groupe, "ligne": list(e.ligne), "variable": Q.VENTES, "nom": f"ventes de « {noms.get(tuple(e.ligne), ' × '.join(e.ligne))} », cinq prochaines années"})
+            vus[groupe] = sorted(e.contenu["vus"])
+    if d.societe is not None:
+        vus["societe"] = sorted(d.societe.contenu["faits"])
+        ref, lignes = m7.referentiel()["variables"], {}
+        for h in d.societe.contenu["hypotheses"]:
+            if h["ligne"][0].startswith("#"):
+                lignes.setdefault(tuple(h["ligne"]), (h["variable"], h["nom"]))
+        cases += [{"groupe": "societe", "ligne": list(li), "variable": v, "nom": f"{n} ({ref[v]['libelle']}), cinq prochaines années et niveau normal"} for li, (v, n) in lignes.items()]
+    faits = [{"cle": x.fait.cle, "rang": x.rang, "quoi": x.fait.quoi, "perimetre": x.fait.perimetre, "publie": x.fait.publie, "periode": x.fait.periode or x.fait.fin, "prevu": x.fait.statut == CN.PREVU, "valeur": x.fait.central,
+              "aux_comptes": x.fait.statut == CN.REALISE and x.fait.portee == CN.SOCIETE and x.fait.genre_d_unite == "$" and bool(x.fait.debut), "debut": x.fait.debut, "fin": x.fait.fin, "mesure": [list(z) for z in x.fait.dimension] + [x.fait.genre_d_unite],
+              "phrase": x.fait.preuve.phrase[:300], "publie_le": x.fait.preuve.publie_le, "adresse": x.fait.preuve.adresse} for x in d.carnet.faits]
+    return {"monnaie": CN.signe(d.k.monnaie), "cases": cases, "vus": vus, "faits": faits}
+
+
 # ── Les jugements et ce qu'ils pèsent ───────────────────────────────────────────────────────────────
 def _jugement(genre: str, rang: int, ligne: Any, nom: str, jug: str, quoi: str, unite: str, valeurs: Mapping[str, Trio], effet: float, appui: str, **kw: Any) -> dict[str, Any]:
     return {"genre": genre, "rang": rang, "ligne": list(ligne), "nom": nom, "jugement": jug, "quoi": quoi, "unite": unite, "valeurs": {i: dict(zip(CHAMPS, t)) for i, t in valeurs.items()},

@@ -16,7 +16,7 @@ from functools import lru_cache
 from pathlib import Path
 from typing import Any, Mapping, Sequence
 
-VERSION_CONTRAT = "1.1.0"   # 1.1.0 : le cours daté, et ce que l'écran montre
+VERSION_CONTRAT = "1.2.0"   # 1.2.0 : les faits oubliés (lot 2) ; 1.1.0 : le cours daté, et ce que l'écran montre
 NOM_DU_MODULE = "jugements"
 
 Trio = tuple[float, float, float]
@@ -132,6 +132,50 @@ def eprouver(page: Mapping[str, Any], cours: Cours | None, sans_cours: str = "")
             "jugements": js, "manques": [f"{m} ({sans_cours})" if sans_cours and "cours" in m else m for m in a.manques], "cours": {"valeur": cours.valeur, "le": cours.le} if cours else None}
 
 
+async def relier(appel: Any, matiere: Mapping[str, Any], *, raison: str) -> list[Any]:
+    """Les faits importants jamais montrés à la case qu'ils touchent (`liens.Lien`), depuis ce que M8 rend (`recherche.contrat.matiere_a_eprouver`). Payant."""
+    from . import liens
+    return await liens.relier(appel, matiere, raison=raison)
+
+
+def depot_des_passages(connexion: Any = None) -> Any:
+    """Le journal des passages (table `jugements_passages`, migration 081) ; en mémoire sans connexion."""
+    from . import passages
+    return passages.DepotBase(connexion) if connexion is not None else passages.DepotMemoire()
+
+
+async def oublis(depot: Any, emetteur: str, matiere: Mapping[str, Any] | None) -> dict[str, Any]:
+    """Les faits jamais montrés à la case qu'ils touchent, encore ouverts, et où en est la recherche. Rien de payant."""
+    import time
+
+    from . import passages
+    return passages.etat(await depot.passages(emetteur), matiere, maintenant=time.time())
+
+
+async def chercher_les_oublis(depot: Any, emetteur: str, matiere: Mapping[str, Any], modele: Any, *, raison: str, le: str) -> Mapping[str, Any]:
+    """La recherche, notée au journal ; ≈ 0,01 $. Hors de toute transaction."""
+    from . import passages
+    return await passages.chercher(depot, emetteur, matiere, modele, raison=raison, le=le)
+
+
+async def rejuger(depot: Any, emetteur: str, matiere: Mapping[str, Any], faire: Any, *, le: str) -> Mapping[str, Any]:
+    """Les cases de coût et de société rejugées avec les faits qu'elles n'avaient pas vus. `faire(aussi)` : M8 refait et range, rend (contenu, dépense)."""
+    from . import passages
+    ouverts = (await oublis(depot, emetteur, matiere))["liens"]
+    aussi = passages.aussi(ouverts)
+    if not aussi:
+        raise passages.PassageRefuse("aucune case de coût ou de société à rejuger")
+
+    async def travail() -> Any:
+        return await faire(aussi)
+    return await passages.mener(depot, emetteur, passages.REJUGER, matiere, travail, le=le)
+
+
+def passage_refuse() -> type[Exception]:
+    from . import passages
+    return passages.PassageRefuse
+
+
 async def cours_connu(recueil_depot: Any, emetteur: str, monnaie: str) -> tuple[Cours | None, str]:
     """Le dernier cours relevé par la collecte et sa date, dans la monnaie des comptes ; ou rien, et pourquoi."""
     from . import bourse
@@ -144,4 +188,4 @@ async def relever_le_cours(emetteur: str, *, recueil: Any, emetteurs: Any, outil
     return await bourse.relever(emetteur, recueil=recueil, emetteurs=emetteurs, outils=outils, le=le)
 
 
-__all__: Sequence[str] = ("VERSION_CONTRAT", "NOM_DU_MODULE", "Annee", "Plan", "Cours", "Chemin", "Jugement", "Argent", "argent", "plan_depuis", "referentiel", "eprouver", "cours_connu", "relever_le_cours")
+__all__: Sequence[str] = ("VERSION_CONTRAT", "NOM_DU_MODULE", "Annee", "Plan", "Cours", "Chemin", "Jugement", "Argent", "argent", "plan_depuis", "referentiel", "eprouver", "cours_connu", "relever_le_cours", "relier", "depot_des_passages", "oublis", "chercher_les_oublis", "rejuger", "passage_refuse")

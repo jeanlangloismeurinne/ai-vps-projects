@@ -6,6 +6,8 @@
   [J4] ce qui empêche de conclure est nommé ; aucune valeur inventée
   [J6] le cours : daté, dans la monnaie des comptes, sinon rien et pourquoi ; relevé par la collecte
   [J7] ce que l'écran reçoit : une objection porte les corrections de M8 qui la soldent, et l'aperçu le montre
+  [J8] les faits oubliés : quatre réponses sur cinq, hors de ce que la case a vu — ce fait, ou le même chiffre d'une autre source
+  [J9] le journal : un passage à la fois, sous plafond, un échec noté ; un lien se solde quand la case a vu le fait
   [J5] le plan lu de l'enquête, sur le classeur réel de NVDA
 """
 from __future__ import annotations
@@ -64,7 +66,7 @@ chk(lambda: o.sens == "moins de dilution" and all(abs(x - .01) < 1e-12 for x in 
 s = J.argent(plan(caisse=200., hors=("produit × marché",)), COURS)
 so = next((x for x in s.jugements if x.nature == J.OBJECTION), None)
 chk(lambda: abs(so.propose["A2"][2] - (.01 + 91 / 1000)) < 1e-12 and so.propose["A2"][1] == .01 and so.propose["A1"][2] == .01, "[J3] une levée du seul scénario bas élargit le haut, l'année où elle tombe ; le central ne bouge pas")
-chk(lambda: any(x.nature == J.CONSTAT and "91 M$" not in x.mecanisme and "dès A2" in x.mecanisme and "bas" in x.condition for x in s.jugements), "[J3] et le constat le dit, avec sa condition")
+chk(lambda: any(x.nature == J.CONSTAT and "91 M$" not in x.mecanisme and "dès 2027-12" in x.mecanisme and "bas" in x.condition for x in s.jugements), "[J3] et le constat le dit, avec sa condition")
 chk(lambda: "produit × marché" in so.changerait, "[J3] ce que les totaux ne comptent pas est nommé")
 chk(lambda: not J.argent(plan(dil=(.01, .015, .03)), COURS).jugements, "[J3] un écart que le cours seul explique ne se dit pas")
 chk(lambda: not J.argent(plan(dil=(-.03, -.02, -.01)), COURS).jugements, "[J3] une société qui rachète ses actions : aucune objection")
@@ -92,7 +94,7 @@ from app.modules.carnet import contrat as CN  # noqa: E402
 k = E.classeur()
 col = [x for x in k.colonnes if x.genre == "projection"][:5]
 postes = [(("#couts", n), "part_du_chiffre_affaires" if n != "impot" else "taux_d_impot", .1) for n in ("cout_des_ventes", "recherche_developpement", "frais_commerciaux_administratifs", "investissements_corporels", "amortissements", "remuneration_en_actions", "besoin_en_fonds_de_roulement", "impot")]
-hyp = R.HypothesesRangees(1, E.E, E.LE, {"hypotheses": [{"ligne": list(li), "variable": va, "valeurs": [{"colonne": x.id, "bas": v * .9, "central": v, "haut": v * 1.1} for x in col]} for li, va, v in postes + [(("#societe", "actions"), "dilution_nette", -.01)]]})
+hyp = R.HypothesesRangees(1, E.E, E.LE, {"faits": ["z"], "hypotheses": [{"nom": li[1], "ligne": list(li), "variable": va, "valeurs": [{"colonne": x.id, "bas": v * .9, "central": v, "haut": v * 1.1} for x in col]} for li, va, v in postes + [(("#societe", "actions"), "dilution_nette", -.01)]]})
 d = P.Dossier(k, k, (), hyp, None, asyncio.run(CN.lire(CN.DepotMemoire(), E.E, le=E.LE)))
 chk(lambda: P.plan(d) is None, "[J5] des ventes manquent : pas de plan")
 vraies = P.ventes
@@ -160,4 +162,100 @@ def soldee():
 
 chk(soldee, "[J7] acceptées telles quelles par M8, elles soldent l'objection")
 chk(lambda: J.eprouver({"plan": None}, COURS) is None and any("aucun cours relevé" in x for x in J.eprouver({"plan": brut}, None, "aucun cours relevé")["manques"]), "[J7] sans plan : rien ; sans cours : la raison est à l'écran")
+
+# ── [J8] ──
+from app.modules.jugements import liens as L  # noqa: E402
+from app.modules.jugements import passages as PS  # noqa: E402
+
+
+def f_(cle, valeur, mesure=("$", 1), fin="2026-10-25", quoi="q", aux=False):
+    return {"cle": cle, "rang": int(cle[1:]), "quoi": quoi, "perimetre": "p", "publie": f"{valeur:g} $", "periode": "x", "prevu": False, "valeur": valeur, "aux_comptes": aux, "debut": "", "fin": fin,
+            "mesure": [list(mesure)], "phrase": "la phrase", "publie_le": "2026-11-20", "adresse": "https://ex.test"}
+
+
+MAT = {"monnaie": "$", "cases": [{"groupe": "ventes:a|b", "ligne": ["a", "b"], "variable": "ventes", "nom": "ventes de A"}, {"groupe": "societe", "ligne": ["#couts", "cout_des_ventes"], "variable": "part", "nom": "coût des ventes"}],
+       "faits": [f_("k1", 390.), f_("k2", 7.), f_("k3", 390.5, fin=""), f_("k4", 12., aux=True), f_("k5", 5.)], "vus": {"ventes:a|b": ["k1", "k5"], "societe": ["k5"]}}
+MECA = "un engagement d'achat oblige la société à payer"
+
+
+def lien(f, c, sens="hausse", poids="notable", m=MECA):
+    return {"fait": f, "case": c, "sens": sens, "poids": poids, "mecanisme": m}
+
+
+def relier(*reponses, mat=MAT):
+    vus = []
+
+    async def appel(consigne, message, t):
+        vus.append(message)
+        return {"liens": reponses[(len(vus) - 1) % len(reponses)]}
+    return asyncio.run(J.relier(appel, mat, raison="X")), vus
+
+
+tous, vus_ = relier([lien("F1", "C2")])
+chk(lambda: [(x.fait, x.case, x.accord) for x in tous] == [("k1", ("#couts", "cout_des_ventes"), 1.0)] and len(vus_) == 5, "[J8] un fait vu par les ventes, jamais par les coûts : relié")
+chk(lambda: "12 $" not in vus_[0] and "5 $" not in vus_[0].replace("390.5 $", "") and "coût des ventes" in vus_[0], "[J8] ni un réalisé déjà aux comptes, ni un fait que tous ont vu ne se relisent")
+chk(lambda: relier([lien("F1", "C1")])[0] == [], "[J8] la case qui avait ce fait sous les yeux : rien à dire")
+chk(lambda: relier([lien("F3", "C1")])[0] == [] and len(relier([lien("F3", "C2")])[0]) == 1, "[J8] le même chiffre venu d'une autre source n'est pas neuf pour qui l'a vu")
+chk(lambda: relier([lien("F1", "C2")], [lien("F1", "C2")], [lien("F1", "C2")], [], [])[0] == [] and len(relier(*[[lien("F1", "C2")]] * 4, [])[0]) == 1, "[J8] trois réponses sur cinq : indécis ; quatre : dit")
+chk(lambda: relier([lien("F1", "C2", poids="mineur"), lien("F1", "C2", m="lié"), lien("F9", "C2"), lien("F2", "C7"), lien("F2", "C2", sens="stable"), "x"])[0] == [], "[J8] mineur, sans mécanisme, ou hors des listes : écarté")
+double = relier([lien("F1", "C2"), lien("F3", "C2", sens="baisse")])[0]
+chk(lambda: len(double) == 1 and len(double[0].semblables) == 1 and double[0].sens == L.INDECIS, "[J8] le même chiffre lu à la hausse et à la baisse : une fois, sens à préciser")
+
+# ── [J9] ──
+from dataclasses import asdict  # noqa: E402
+
+
+def journal(travaux, le="2026-12-24", t0=1000.0):
+    d, out = J.depot_des_passages(), []
+
+    async def m():
+        for nature, trav, h in travaux:
+            try:
+                out.append(await PS.mener(d, "X", nature, MAT, trav, le=le, horloge=lambda h=h: t0 + h))
+            except PS.PassageRefuse as exc:
+                out.append(str(exc))
+        return await d.passages("X")
+    return asyncio.run(m()), out
+
+
+async def bon():
+    return [asdict(tous[0])], .01
+
+
+async def cher():
+    return [], .31
+
+
+async def rate():
+    raise RuntimeError("modèle muet")
+ps, _ = journal([("liens", bon, 0)])
+et = PS.etat(ps, MAT, maintenant=1001.)
+chk(lambda: [p["issue"] for p in ps] == ["commence", "fait"] and et["a_jour"] and et["en_cours"] == "" and et["liens"][0]["dit"] == "q" and et["liens"][0]["rejugeable"] and et["usd"] == .01, "[J9] début et fin notés ; le lien se lit avec sa phrase")
+chk(lambda: PS.aussi(et["liens"]) == {"k1": [("#couts", "cout_des_ventes")]}, "[J9] ce que M8 doit rejuger, et avec quel fait")
+vu_ = {**MAT, "vus": {**MAT["vus"], "societe": ["k5", "k1"]}}
+chk(lambda: (PS.etat(ps, vu_, maintenant=1001.)["liens"], PS.etat(ps, vu_, maintenant=1001.)["soldes"], PS.etat(ps, vu_, maintenant=1001.)["a_jour"]) == ([], 1, False), "[J9] la case a vu le fait : soldé")
+chk(lambda: PS.etat(ps, {**MAT, "faits": MAT["faits"][1:]}, maintenant=1001.)["liens"] == [], "[J9] un fait rayé emporte son lien")
+debut = [{**ps[0]}]
+chk(lambda: PS.etat(debut, MAT, maintenant=1060.)["en_cours"] == "liens" and PS.etat(debut, MAT, maintenant=1000. + 21 * 60)["en_cours"] == "", "[J9] un passage coupé ne bloque pas pour toujours")
+
+
+def deux_a_la_fois():
+    d = J.depot_des_passages()
+
+    async def m():
+        await d.ajouter({**{k_: v_ for k_, v_ in ps[0].items() if k_ != "rang"}})
+        try:
+            await PS.mener(d, "X", "liens", MAT, bon, le="2026-12-24", horloge=lambda: 1010.)
+        except PS.PassageRefuse as exc:
+            return "déjà en cours" in str(exc)
+        return False
+    return asyncio.run(m())
+
+
+chk(deux_a_la_fois, "[J9] un passage à la fois")
+chk(lambda: "plafond" in journal([("liens", cher, 0), ("liens", bon, 5)])[1][1], "[J9] au plafond de la société, rien ne part")
+pe, oe = journal([("liens", rate, 0)])
+chk(lambda: pe[-1]["issue"] == "echec" and "modèle muet" in PS.etat(pe, MAT, maintenant=1001.)["echec"], "[J9] un échec se note et se lit")
+mt = P.matiere(d)
+chk(lambda: any(c_["groupe"] == "societe" and c_["ligne"] == ["#couts", "cout_des_ventes"] for c_ in mt["cases"]) and set(mt) == {"monnaie", "cases", "vus", "faits"}, "[J5] les cases estimées et ce que chacune avait vu, lus de l'enquête")
 sys.exit(B.summary())

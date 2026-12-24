@@ -1,6 +1,6 @@
 ---
 id: m9-jugements
-status: spécification proposée (2026-12-24) — lot 1 à construire ; rien n'est codé
+status: lots 1 et 2 construits et à l'écran (2026-12-24) ; lots 3 et 4 à faire ; pas encore accepté
 project: portfolio-tracker
 role: >
   M9 : éprouver ENSEMBLE les chiffres de M8. Conçu par une analyse indépendante déroulée sur NVDA et RVMD (données réelles).
@@ -76,6 +76,10 @@ approuvée, jusqu'à 44 % des clients de la 2ᵉ disparaissent. Thèse fausse : 
 3. **Liens et scénario contraire**, en partant des signaux déjà écrits par M8.
 4. **Durée**, avec une recherche de cas comparables ; sans eux, « indécis ».
 5. Écran ; le chat vient à la fin de l'outil.
+
+**Fait le 2026-12-24.** Lot 1 : retrouve seul l'exemple RVMD (1 % demandé contre 4,2 % retenus ; 3,6 Md$ manquants au bas) ; rien à redire sur NVDA. Lot 2 : J3 et J7 tenus par
+le code et l'accord de quatre réponses sur cinq ; J6 à moitié : les 390 Md$ sont bien rattachés aux coûts ; les « 39 % » ne sortent plus, Hyperscale les ayant vus depuis. Rejugé, le coût des
+ventes de NVDA reste à 28 % : le modèle a pesé le fait et maintenu.
 
 ## 7. À trancher, et doutes
 
