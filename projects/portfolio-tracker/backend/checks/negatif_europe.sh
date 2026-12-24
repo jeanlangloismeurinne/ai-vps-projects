@@ -14,7 +14,7 @@ T=app/modules/calcul/contrat.py
 mutations=(
 "$G¦-participations, -participations_publiees, -droits¦-participations, -droits¦[U2] une participation"
 "$K¦\"synthese\": dans(synthese)}¦\"synthese\": synthese}¦[U2] les ratios maison"
-"$E¦key=lambda a: (a[\"period_end\"], str(¦key=lambda a: (0, str(¦[U1] le courrier"
+"$E¦        d = max((a for a in ds¦        d = min((a for a in ds¦[U1] le courrier"
 "app/modules/recueil/adaptateurs/site.py¦                if contenu is not None and regle.get(\"descendre\")¦                if False and regle.get(\"descendre\")¦[U1] une page qui liste"
 "app/modules/recueil/adaptateurs/site.py¦(lu is None or lu.startswith(b\"%PDF-\"))¦True¦[U1] sans document au bout"
 "$E¦            if lu.statut not in PASSAGERES:¦            if lu.statut != 429:¦[U1] un registre muet"
