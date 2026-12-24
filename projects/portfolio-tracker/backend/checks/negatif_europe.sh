@@ -12,6 +12,7 @@ C=app/modules/carnet/coeur.py
 H=app/modules/recherche/change.py
 T=app/modules/calcul/contrat.py
 mutations=(
+"app/modules/emetteurs/regles.py¦    if not propose[\"cotations\"]:¦    if False:¦[U1] la fiche se complète"
 "$E¦        if len(trouves) > 1 and fiche.pays:¦        if False:¦[U1] des filiales"
 "app/modules/recueil/adaptateurs/registre_sec.py¦            symboles = ici if fiche.cotations else {fiche.emetteur}¦            symboles = {fiche.emetteur} | {c.symbole for c in fiche.cotations}¦[U1] « SU » à Paris"
 "app/modules/recueil/adaptateurs/registre_sec.py¦            symboles = ici if fiche.cotations else {fiche.emetteur}¦            symboles = {fiche.emetteur} if not fiche.cotations else set()¦[U1] cotée sur une place"

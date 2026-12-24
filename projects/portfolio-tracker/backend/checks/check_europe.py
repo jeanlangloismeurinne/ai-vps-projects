@@ -91,6 +91,17 @@ chk(lambda: ident(Fiche("Schneider Electric"), GLEIF + [entite("L2", "Schneider 
 TROIS = GLEIF + [entite("BE1", "Schneider Electric", pays="BE"), entite("IT1", "SCHNEIDER ELECTRIC S.P.A.", pays="IT")]
 chk(lambda: ident(Fiche("Schneider Electric", "FR"), TROIS).references == (("lei", LEI),) and ident(Fiche("Schneider Electric", "DE"), TROIS).issue == "homonyme", "[U1] des filiales du même nom : le pays de la fiche départage, sinon rien")
 
+from app.modules.emetteurs import contrat as E  # noqa: E402
+
+
+async def completee():
+    d = E.DepotMemoire()
+    await E.etablir_fiche(d, "SU", raison_sociale="Schneider Electric", pays="FR", auteur=E.UTILISATEUR, motif="ouverture", le="2026-12-24", cotations=[("Euronext Paris", "SU")])
+    await E.completer_identite(d, "SU", raison_sociale=i1.raison_sociale, pays=i1.pays, cotations=list(i1.cotations), references=list(i1.references), auteur="systeme:documentation", motif="identité lue au dépôt européen", le="2026-12-24")
+    return await E.lire_fiche(d, "SU")
+fc = asyncio.run(completee())
+chk(lambda: fc.reference("lei") == LEI and fc.raison_sociale == "SCHNEIDER ELECTRIC SE" and [(x.place, x.symbole) for x in fc.cotations] == [("Euronext Paris", "SU")], "[U1] la fiche se complète ; un registre muet sur les cotations ne les efface pas")
+
 
 def chercher(genre, deja=None, fiche=None, extra=()):
     t = T({"/filings": js({"data": [depot(a) for a in range(2018, 2026)] + list(extra)}), ".json": js({"facts": {}}), ".xhtml": AD.Lu(200, b"<html>x</html>", "application/xhtml+xml")})

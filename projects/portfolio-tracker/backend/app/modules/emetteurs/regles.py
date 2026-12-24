@@ -288,6 +288,8 @@ async def completer_identite(depot: Depot, emetteur: str, *, raison_sociale: str
                                    + propose["references"])
     if not propose["pays"]:
         propose["pays"] = actuelle["pays"]       # un registre muet sur le pays n'efface rien
+    if not propose["cotations"]:
+        propose["cotations"] = actuelle["cotations"]      # ni sur les cotations (le registre européen n'en dit aucune)
     change = [c for c in CHAMPS_IDENTITE if c not in tenus and propose[c] != actuelle[c]]
     tenus_differents = sorted(c for c in tenus if propose[c] != actuelle[c])
     if not change:
