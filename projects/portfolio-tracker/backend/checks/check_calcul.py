@@ -306,6 +306,8 @@ def base_muette(faits):
     return types([{**CPR, "cases": cas(population=["F1"], part_concernee=["F2"], prix=["F3"], duree=["F4"])}], {**JP, "part_concernee": tr(.3, .34, .4)}, faits)[0]
 chk(lambda: {x.id: (x.central, x.genre) for x in base_muette(MUET).retenus[0].termes}["part_concernee"] == (.34, C.JUGEMENT) and {x.id: x.genre for x in base_muette([*MED[:4]]).retenus[0].termes}["part_concernee"] == C.FAIT,
     "[K5] « 46 % » dont on ne sait pas de qui : une indication, pas un multiplicateur")
+def servie(propre): return base_muette([MED[0], g("F2", .22, UN, "part des éligibles traités par notre produit", unite="part", propre=propre), *MED[2:4]])
+chk(lambda: servie(True).trio is None and any("ce que la société sert" in x for x in servie(True).motifs) and servie(False).trio is not None, "[K5] la part que la société sert ne restreint pas la population : elle compterait deux fois")
 
 # [K6] Un produit pas encore vendu : chaque restriction a son nom et ne sert qu'une fois (cas de RVMD, 2026-12-24).
 QP = C.Question("Ventes au pic, supposé approuvé", FLUX, "2034-01-01", "2034-12-31", C.AU_PIC)

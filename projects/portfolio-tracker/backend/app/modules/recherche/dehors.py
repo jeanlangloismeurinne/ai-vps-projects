@@ -1,32 +1,14 @@
-"""La recherche au dehors (M8, lot 3) : les demandes portées à la collecte, la chemise des documents rapportés, la
-lecture, le rang de chaque source décidé par le code.
+"""Les documents trouvés au dehors : ce qui se montre au modèle, et qui répond de chaque chiffre.
 
-*Ce que ferait un vrai fonds* : une case que le dossier ne remplit pas part chez la documentation avec les mots d'une
-recherche — le marché ou le produit précis, la grandeur. L'analyste lit ce qu'elle rapporte et ne reprend un chiffre
-que s'il est attribué, dans la phrase même, à qui le publie sous sa responsabilité : la société, un concurrent ou un
-client, un cabinet d'études ou un fournisseur de données cité ; jamais l'estimation d'un journaliste.
-
-- **Les demandes** (gratuites) : seulement les hypothèses que la lecture du dossier a rendues « pas au dossier » (I6),
-  et dont la grandeur se publie au dehors (référentiel, `dehors.variables`). Les mots : ceux que la lecture du dossier
-  a proposés (elle sait ce que la ligne vend), contrôlés comme M2 les contrôle ; à défaut, ou interrupteur coupé, le
-  nom de la ligne et les termes du référentiel (ordre 0). Une même recherche une fois, dans l'ordre de la commande.
-- **La chemise** : les documents que la collecte a rapportés pour ces demandes, lus par M3, d'une source admise
-  (M1) ; entiers, sous plafond ; chaque document non montré est nommé.
-- **La lecture** : une par ligne du classeur (même boucle que le dossier, `dossier.lire_par_ligne`), documents en tête
-  et consigne ensuite (arbitrage du 2026-12-22 sur le cache).
-- **Le rang d'une source, par le code** : un lieu de la fiche est la société ; la page de relations investisseurs
-  d'une autre société, un tiers publié ; tout autre document ne compte que par le cabinet qu'il cite, nommé dans la
-  phrase même (sinon refusé, nommé).
-
-Aucun réseau ici : la collecte est faite par M2 (le recueil est reçu), le modèle est reçu.
+*Ce que ferait un vrai fonds* : l'analyste ne reprend un chiffre que s'il est attribué à qui le publie sous sa responsabilité : la société, un concurrent ou
+un client, un cabinet ou un fournisseur de données cité ; jamais l'estimation d'un journaliste. Le code en décide sur la provenance du document (M1) et la
+phrase citée. Aucun réseau ici : la collecte est faite par M2.
 """
 from __future__ import annotations
 
-from dataclasses import replace
 from datetime import date
 from typing import Any, Callable, Mapping, Sequence
 
-from app.modules.classeur import contrat as m7
 from app.modules.connaissance import contrat as K
 from app.modules.emetteurs import contrat as E
 from app.modules.recueil import contrat as m2
@@ -34,8 +16,6 @@ from app.modules.recueil import contrat as m2
 from . import coeur
 from . import contrat as C
 from . import dossier as D
-
-_PONCTUATION = str.maketrans({c: " " for c in "×·[](){}«»“”\"',;:|/"})
 
 
 def depuis(le: str, mois: int) -> str:
@@ -57,51 +37,6 @@ def motif_sujet(sujet: str, mots_max: int | None) -> str:
     if not any(ch.isalpha() for ch in sujet):
         return "aucune lettre"
     return ""
-
-
-def sujet_du_code(classeur: m7.Classeur, ligne: tuple[str, str], termes: str, mots_max: int | None) -> str:
-    """L'ordre 0 : le nom de la ligne (sa ponctuation ôtée), puis les termes du référentiel, sous le plafond de mots
-    du genre s'il en a un (le nom est raccourci, jamais les termes). Une ligne de la société (« #… ») ne nomme aucun
-    marché : les termes seuls."""
-    t = termes.split()
-    if ligne[0].startswith("#"):
-        return " ".join(t)
-    lg = classeur.ligne(ligne)
-    nom = (lg.nom if lg is not None else " ".join(x for x in ligne if x)).translate(_PONCTUATION).split()
-    if mots_max is not None:
-        nom = nom[: max(0, mots_max - len(t))]
-    return " ".join(nom + t)
-
-
-def demandes(classeur: m7.Classeur, lecture: C.LectureDuDossier, *, le: str,
-             ref: Mapping[str, Any] | None = None) -> tuple[C.DemandeAuDehors, ...]:
-    r = coeur._ref(ref)
-    dh = r["dehors"]
-    date_min = depuis(le, int(dh["anciennete_mois"]))
-    groupes: dict[tuple[str, str], dict[str, Any]] = {}
-    for f in lecture.fiches:
-        if f.sort != C.INTROUVABLE or f.variable not in dh["variables"]:
-            continue
-        if not f.recherches or any(x.lieu != C.DOSSIER for x in f.recherches):
-            continue      # I6 : seule une fiche que la lecture du DOSSIER a rendue introuvable part au dehors
-        regle = dh["variables"][f.variable]
-        mots_max = m2.sujet_mots_max(str(regle["genre"]))   # contrat M2 1.3.0 : propre au genre, None = sans plafond
-        sujet, origine, ecartee = "", C.ORIGINE_CODE, ""
-        if dh["sujet_propose"] and f.sujet_au_dehors:
-            ecartee = motif_sujet(f.sujet_au_dehors, mots_max)
-            if not ecartee:
-                sujet, origine = f.sujet_au_dehors, C.ORIGINE_LECTURE
-            else:
-                ecartee = f"« {f.sujet_au_dehors} » écartée : {ecartee}"
-        if not sujet:
-            sujet = sujet_du_code(classeur, f.ligne, str(regle["termes"]), mots_max)
-        g = groupes.setdefault((str(regle["genre"]), sujet), {"hyps": [], "origine": origine, "ecartee": []})
-        g["hyps"].append((f.ligne, f.variable))
-        if ecartee:
-            g["ecartee"].append(ecartee)
-    return tuple(C.DemandeAuDehors(genre=genre, sujet=sujet, depuis=date_min, hypotheses=tuple(g["hyps"]),
-                                   origine=g["origine"], ecartee=" ; ".join(g["ecartee"]))
-                 for (genre, sujet), g in groupes.items())
 
 
 # ── Le rang d'une source ────────────────────────────────────────────────────────────────────────────
@@ -143,10 +78,6 @@ def rangeur(fiche_emetteur: Any, ref: Mapping[str, Any] | None = None) -> Callab
 
 
 # ── La chemise ──────────────────────────────────────────────────────────────────────────────────────
-def _reponses(recueil: m2.Recueil) -> dict[str, m2.Reponse]:
-    return {x.demande.cle: x for x in recueil.reponses}
-
-
 async def chemise(depot: Any, demandes_: Sequence[C.DemandeAuDehors], recueil: m2.Recueil, *, emetteur: str,
                   fiche_emetteur: Any = None, ref: Mapping[str, Any] | None = None
                   ) -> tuple[C.Chemise, dict[str, tuple[str, ...]]]:
@@ -154,7 +85,7 @@ async def chemise(depot: Any, demandes_: Sequence[C.DemandeAuDehors], recueil: m
     (sa clé), les documents montrés (D1…)."""
     r = coeur._ref(ref)
     dh = r["dehors"]
-    reponses = _reponses(recueil)
+    reponses = {x.demande.cle: x for x in recueil.reponses}
     ordre: list[str] = []
     adresses: dict[str, str] = {}
     par_demande: dict[str, list[str]] = {}
@@ -215,67 +146,3 @@ async def chemise(depot: Any, demandes_: Sequence[C.DemandeAuDehors], recueil: m
     texte = "DOCUMENTS TROUVÉS AU DEHORS\n\n" + "\n\n".join(blocs)
     return (C.Chemise(documents=tuple(montres), omis=tuple(omis), texte=texte),
             {k: tuple(ids[e] for e in v if e in ids) for k, v in par_demande.items()})
-
-
-# ── La lecture ──────────────────────────────────────────────────────────────────────────────────────
-def _rendu(d: C.DemandeAuDehors, rep: m2.Reponse | None, montres: tuple[str, ...], en_cours: bool) -> str:
-    if montres:
-        return f"{len(montres)} document(s) montré(s) à la lecture : {', '.join(montres)}"
-    if rep is None:
-        return "collecte en cours" if en_cours else "pas encore collectée"
-    if rep.indisponibilite is not None:
-        i = rep.indisponibilite
-        return f"rien rapporté : {i.raison}{' — ' + i.detail[:300] if i.detail else ''}"
-    return f"{len(rep.documents)} document(s) rapporté(s), aucun montré (source non admise, non lu ou plafond)"
-
-
-async def lire(depot: Any, classeur: m7.Classeur, lecture: C.LectureDuDossier,
-               demandes_: Sequence[C.DemandeAuDehors], recueil: m2.Recueil, *, modele: Any, le: str, auteur: str,
-               raison_sociale: str, fiche_emetteur: Any = None, plafond_usd: float | None = None,
-               ref: Mapping[str, Any] | None = None) -> C.LectureDuDehors:
-    r = coeur._ref(ref)
-    dh = r["dehors"]
-    plafond = float(r["perimetre"]["plafond_dollars_par_passage"]) if plafond_usd is None else float(plafond_usd)
-    emetteur = classeur.emetteur
-    ch, montres = await chemise(depot, demandes_, recueil, emetteur=emetteur, fiche_emetteur=fiche_emetteur, ref=r)
-    docs = {x.id: x for x in ch.documents}
-    reponses = _reponses(recueil)
-    en_cours = {x.cle for x in recueil.en_cours}
-    du_dossier = {(f.ligne, f.variable): f for f in lecture.fiches}
-    commandes = {(c.ligne, c.variable): c for c in classeur.commande}
-    a_lire: list[m7.Commande] = []
-    fiches: list[C.Fiche] = []
-    refus: list[str] = []
-    cherche: dict[tuple[tuple[str, str], str], C.RechercheFaite] = {}
-    for d in demandes_:
-        cle = d.demande(emetteur).cle
-        vus = montres.get(cle, ())
-        rf = C.RechercheFaite(lieu=C.DEHORS, requete=f"{d.genre} « {d.sujet} » depuis le {d.depuis} ({d.origine})",
-                              rendu=_rendu(d, reponses.get(cle), vus, cle in en_cours))
-        for h in d.hypotheses:
-            if h in cherche or h not in du_dossier:
-                continue
-            cherche[h] = rf
-            c = commandes.get(h)
-            if c is None:
-                refus.append(f"{' × '.join(x for x in h[0] if x)} · {h[1]} : hors de la commande du classeur")
-                continue
-            if vus:
-                a_lire.append(c)
-            else:   # rien à lire : introuvable au dehors sans lecture, recherches du dossier et du dehors nommées
-                fiches.append(C.Fiche(ligne=c.ligne, variable=c.variable, sort=C.INTROUVABLE,
-                                      recherches=du_dossier[h].recherches + (rf,),
-                                      motif="ni au dossier ni au dehors (rien à lire) ; une méthode de rechange reste "
-                                            "à proposer (lot 4)"))
-    consigne = str(dh["consigne"]).replace("{jours_d_ecart}", str(r["dossier"]["periode"]["jours_d_ecart"]))
-    debut = f"SOCIÉTÉ : {raison_sociale}\n\n{ch.texte}\n\n{consigne}"
-    lues, rf_lus, non_lues, appels, depense = await D.lire_par_ligne(
-        depot, classeur, a_lire, modele=modele, docs=docs, debut=debut, systeme=str(dh["systeme"]), r=r, le=le,
-        auteur=auteur, plafond=plafond, lieu=C.DEHORS, rangeur=rangeur(fiche_emetteur, r))
-    refus += rf_lus
-    for f in lues:
-        h = (f.ligne, f.variable)
-        fiches.append(replace(f, recherches=du_dossier[h].recherches + (cherche[h],) + f.recherches))
-    return C.LectureDuDehors(emetteur=emetteur, demandes=tuple(demandes_), chemise=ch, fiches=tuple(fiches),
-                             refus=tuple(refus), non_lues=tuple(non_lues), appels=tuple(appels), depense_usd=depense,
-                             version_referentiel=str(r["version"]))

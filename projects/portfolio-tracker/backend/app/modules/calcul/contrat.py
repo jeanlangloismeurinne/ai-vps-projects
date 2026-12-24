@@ -54,6 +54,7 @@ class Grandeur:
     depart: bool = False
     source: str = ""
     cles: tuple[str, ...] = ()
+    propre: bool = False                  # une part qui décrit ce que la SOCIÉTÉ sert ou fait, jamais une restriction du marché
 
 
 @dataclass(frozen=True)
@@ -97,6 +98,15 @@ class Manque:
     quoi: str
     unite: str
     poids: float = 0.0
+
+
+@dataclass(frozen=True)
+class Derniere:
+    """La dernière estimation d'une période : ses jugements (« calcul.terme » → trio), leurs appuis, et les faits qu'elle avait sous les yeux (leur clé, ou leur
+    texte s'ils viennent des comptes) ; `vus` vide : on ne sait pas, rien n'est tenu pour neuf."""
+    jugements: Mapping[str, tuple[float, float, float]]
+    vus: frozenset[str] = frozenset()
+    appuis: Mapping[str, str] = field(default_factory=dict)
 
 
 @dataclass(frozen=True)
@@ -147,12 +157,12 @@ async def evaluer(appel: Appel, question: Question, calcul: Calcul) -> Avis:
 async def estimer(appel: Appel, question: Question, faits: Sequence[Grandeur], unites: Mapping[str, Mapping[str, Any]],
                   *, bornes: Sequence[Any] = (), choix: Sequence[Mapping[str, Any]] = (),
                   precedent: Mapping[str, tuple[float, float, float]] | None = None, avant: Sequence[tuple[float, float, float]] = (),
-                  derniere: Mapping[str, tuple[float, float, float]] | None = None) -> Estimation:
+                  derniere: Derniere | None = None) -> Estimation:
     """Les calculs types ; si aucun ne tient, la formule libre : écrire, vérifier par le code, évaluer, corriger ; puis juger à la médiane et poser contre les `bornes` (module
     `ordres`). `choix` : le modèle de la ligne déjà monté pour une autre année, repris tel quel (les faits et leurs cases ne se
     rediscutent pas chaque année) ; `precedent` : les jugements de l'année d'avant, montrés à ceux qui jugent. `avant` : nos
-    estimations des années précédentes, dont la dernière porte une année que rien de publié ne chiffre. `derniere` : les
-    jugements de la dernière estimation de cette même période, gardés tant qu'aucun fait ne les contredit. `unites` : celles du carnet (unité → dimension, facteur)."""
+    estimations des années précédentes, dont la dernière porte une année que rien de publié ne chiffre. `derniere` : ce
+    qu'on avait retenu pour cette même période ; un jugement qu'aucun fait neuf ne touche est gardé tel quel, sans modèle ; les autres se rejugent à neuf. `unites` : celles du carnet (unité → dimension, facteur)."""
     from . import atelier
     return await atelier.estimer(appel, question, faits, unites, bornes=bornes, choix=choix, precedent=precedent, avant=avant, derniere=derniere)
 
@@ -167,3 +177,9 @@ def concilier(trios: Sequence[tuple[float, float, float]]) -> tuple[float, float
     """Plusieurs chemins, un chiffre (le même calcul que celui d'`estimer`)."""
     from . import coeur
     return coeur.concilier(list(trios))
+
+
+async def touches(appel: Appel, question: str, elements: Mapping[str, str], neufs: Mapping[str, str]) -> dict[str, list[str]]:
+    """Quels éléments d'une estimation des faits neufs obligent à rouvrir (élément → faits) : le modèle dit ce qui est touché, jamais de combien."""
+    from . import gabarits
+    return await gabarits.touches(appel, question, elements, neufs)

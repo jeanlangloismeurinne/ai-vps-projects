@@ -1,6 +1,6 @@
 """Les consignes de l'enquête : relever les faits, fixer la base d'une ligne, traduire un manque en mots du métier.
 
-COPIÉES de `tools/prototype_enquete.py`, réglé et mesuré le 2026-12-23 : une consigne se change avec sa mesure, jamais en passant.
+COPIÉES de `tools/prototype_enquete.py` (étiquette git `savepoint/m8-avant-tri`), réglé et mesuré le 2026-12-23 : une consigne se change avec sa mesure, jamais en passant.
 """
 # ruff: noqa: E501
 ANALYSTE = "Vous êtes analyste financier. Vous répondez en JSON."

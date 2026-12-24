@@ -21,6 +21,8 @@ mutations=(
 "app/modules/recherche/developpement.py¦or any(t[i][1] > m + 1e-9 for i, m in ids.items())¦¦[D5] un produit ne sert"
 "app/modules/recherche/releve.py¦    for marche, ls in DV.marches(pics).items():¦    for marche, ls in ():¦[D5] ensemble"
 "app/modules/recherche/developpement.py¦if len(ps) > n // 2)¦if False)¦[D5] un client servi"
+"app/modules/recherche/releve.py¦        parts = dernieres if memes else await¦        parts = await¦[D6] le partage"
+"app/modules/recherche/developpement.py¦    if not ls or any((x.cle, v) not in par for x in ls for v in VARIABLES.values()):¦    if True:¦[D6] le calendrier"
 )
 source "$(dirname "$0")/_negatif.sh"
 run_mutations

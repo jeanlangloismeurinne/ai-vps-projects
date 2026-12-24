@@ -39,8 +39,11 @@ mutations=(
 "app/modules/recherche/releve.py¦            if verdict != RL.CONFORME:¦            if False:¦[Q4] un fait mal nommé"
 "app/modules/recherche/relecture.py¦CONFORME if n[\"verdict\"] == \"partie_ou_total\" and ligne_de_tableau(ids[n[\"id\"]].preuve.phrase) else n[\"verdict\"]¦n[\"verdict\"]¦[Q4] le relecteur"
 "app/modules/recherche/relecture.py¦    return len(nombres) >= 3 and¦    return len(nombres) >= 3 or¦[Q4] une ligne de tableau"
-"app/modules/recherche/releve.py¦for a in (derniere or {}).get(\"annees\", ()) if a[\"fin\"] in fins}¦for a in ()}¦[Q4] une estimation se révise"
-"app/modules/recherche/releve.py¦    anciens = {fins[a[\"fin\"]]: rangement.jugements_de(a[\"calculs\"]) for a in (derniere or {}).get(\"annees\", ()) if a[\"fin\"] in fins}¦    anciens = {a[\"colonne\"]: rangement.jugements_de(a[\"calculs\"]) for a in (derniere or {}).get(\"annees\", ())} if False else {next(iter(colonnes)): rangement.jugements_de(a[\"calculs\"]) for a in (derniere or {}).get(\"annees\", ())}¦[Q4] les jugements d'un autre"
+"app/modules/recherche/releve.py¦for a in (derniere or {}).get(\"annees\", ()) if a[\"fin\"] in fins}¦for a in (derniere or {}).get(\"annees\", ()) if a.setdefault(\"fin\", \"\") and fins.setdefault(a[\"fin\"], a[\"colonne\"])}¦[Q4] les jugements d'un autre"
+"app/modules/calcul/gabarits.py¦    if not neufs: return dict(derniere.jugements),choix,{}¦    if False: return {},choix,{}¦[Q4] rien de neuf"
+"app/modules/calcul/gabarits.py¦    return {k:v for k,v in derniere.jugements.items() if k not in touches_}¦    return {k:v for k,v in derniere.jugements.items()}¦[Q4] un fait neuf qui touche un jugement"
+"app/modules/calcul/gabarits.py¦for i,v in voix.items() if len(v)>N//2}¦for i,v in {i:[list(neufs)]*3 for i in elements}.items()}¦[Q4] un fait neuf sans rapport"
+"app/modules/calcul/gabarits.py¦(() if any(k.startswith(\"case:\") for k in touches_) else choix)¦choix¦[Q4] un fait neuf qui touche un chiffre"
 )
 source "$(dirname "$0")/_negatif.sh"
 run_mutations

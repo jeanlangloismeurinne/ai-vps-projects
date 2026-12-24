@@ -200,6 +200,7 @@ def poser(g,F,segment=""):
         for f in fs:
             if f not in F: raise Non(f"{n} · {c} : {f} n'est pas au carnet")
             if F[f].role in ("meme_grandeur","contexte") and nom(F[f].dim) in ("$/an","$"): raise Non(f"{n} · {c} : {f} est une prévision des ventes de la société, il n'entre dans aucune case")
+            if c in ("part_concernee",*FILTRES) and F[f].g is not None and F[f].g.propre: raise Non(f"{n} · {c} : {f} dit ce que la société sert, pas ce qu'est sa clientèle possible : il éclaire « part_servie », il ne restreint pas la population")
             if not unites_ok(F[f].dim,u): raise Non(f"{n} · {c} : {f} est en « {nom(F[f].dim)} », il faut « {u} »")
         ts=[F[f] for f in fs]
         if len({nom(t.dim) for t in ts})>1: raise Non(f"{n} · {c} : unités mélangées")
@@ -338,13 +339,38 @@ def implique(n,o,J,F):
         an=o["population"][1]*pc*J["part_servie"][1]
         if b: s.append((an>=b[0],f"{an:,.0f} clients servis dans l'année, contre {b[0]:,.0f} déjà servis en {b[1]:g} jours"))
     return s
-async def juger(appel,question,n,o,F,milieu,N=5,precedent=None,derniere=None):
-    noms=a_juger(n,o); rp=reperes(n,o,F,milieu)
-    if derniere:                             # on révise une estimation, on ne la refait pas : elle tient tant que rien ne la contredit
-        for x in noms:
-            v=derniere.get(f"{n}.{x}")
-            if v: rp.append(f"votre dernière estimation de cette MÊME période : {x} = {v[0]:.3g} / {v[1]:.3g} / {v[2]:.3g} ; reprenez-la telle quelle, sauf si un fait du carnet la contredit : dites alors lequel")
-    elif precedent:
+C_TOUCHE="""Vous êtes analyste dans un fonds. Votre estimation est faite. Des FAITS NEUFS sont arrivés depuis. Pour chaque ÉLÉMENT de l'estimation (un jugement, ou un chiffre publié qu'elle emploie), dites quels faits neufs l'obligent à être revu : ceux qui MESURENT cet élément (même tôt, même en partie), qui le BORNENT, ou qui le contredisent. Un fait sur un autre sujet, une autre population ou un autre produit n'oblige à rien. Ne dites pas si l'élément change ni de combien : seulement s'il faut le rouvrir.
+Répondez par un objet JSON : {"elements": [{"id": "E1", "faits": ["F12"], "pourquoi": "…"}]} ; un élément qu'aucun fait neuf ne touche porte "faits": []."""
+async def touches(appel,question,elements,neufs,N=3):
+    """élément → faits neufs qui obligent à le revoir, à la majorité de `N` lectures ; un élément que rien ne touche n'y est pas."""
+    msg=f"QUESTION\n{question}\n\nÉLÉMENTS\n"+"\n".join(f"{i} — {x}" for i,x in elements.items())+"\n\nFAITS NEUFS\n"+"\n".join(f"{i} = {x}" for i,x in neufs.items())
+    voix={}
+    for r in await asyncio.gather(*(appel(C_TOUCHE,msg,0.2) for _ in range(N))):
+        vus={x["id"]:fs for x in ((r.get("elements") or ()) if isinstance(r,dict) else ()) if isinstance(x,dict) and x.get("id") in elements and (fs:=[f for f in x.get("faits") or () if f in neufs])}
+        for i,fs in vus.items(): voix.setdefault(i,[]).append(fs)
+    return {i:sorted({f for fs in v for f in fs}) for i,v in voix.items() if len(v)>N//2}
+def _vu(x): return list(x.cles) or [x.quoi]
+async def reviser(appel,q,faits,choix,derniere,N=3):
+    """Ce qui tient de la dernière estimation : (jugements gardés tels quels, modèle de la ligne ou rien s'il faut le remonter, ce qui est rouvert et par quels faits).
+    Le code voit ce qui est neuf ; le modèle dit seulement ce que cela oblige à revoir (constaté le 2026-12-24 : prié de « garder sauf si un fait contredit », il gardait toujours)."""
+    F={g.id:_vers(g) for g in faits if g.source!=C.CALCULE}
+    neufs={i:x for i,x in F.items() if x.role!="contexte" and any(z not in derniere.vus for z in _vu(x))} if derniere.vus else {}
+    if not neufs: return dict(derniere.jugements),choix,{}
+    cases=[(g["gabarit"],c) for g in choix for c,x in g["cases"].items() if x.get("faits")]
+    el={f"E{i}":k for i,k in enumerate([*derniere.jugements,*(f"case:{n}.{c}" for n,c in cases)],1)}
+    def dit(k):
+        n,_,x=k.removeprefix("case:").partition("."); d=DEF.get(n,{"cases":{},"jugements":{}})
+        quoi=(d["cases"].get(x) or ("","",0))[1] if k.startswith("case:") else (d["jugements"].get(x) or ("",f"ajustement de « {x[8:]} » au périmètre voulu"))[1]
+        v=derniere.jugements.get(k); return f"{'chiffre publié employé' if k.startswith('case:') else 'jugement'} : {quoi}"+(f" — vous aviez retenu {v[0]:.3g} / {v[1]:.3g} / {v[2]:.3g}" if v else "")
+    t=await touches(appel,q.texte,{i:dit(k) for i,k in el.items()},{i:f"{_val(x)} {nom(x.dim)} — {x.quoi} — {x.origine}" for i,x in neufs.items()},N)
+    touches_={el[i]:v for i,v in t.items()}
+    return {k:v for k,v in derniere.jugements.items() if k not in touches_},(() if any(k.startswith("case:") for k in touches_) else choix),{k:[neufs[f].quoi for f in v] for k,v in touches_.items()}
+async def juger(appel,question,n,o,F,milieu,N=5,precedent=None,tenus=None,appuis=None):
+    tous_=a_juger(n,o); gardes={x:(*tenus[f"{n}.{x}"],[tenus[f"{n}.{x}"][1]],[(appuis or {}).get(f"{n}.{x}") or "gardé de la dernière estimation : aucun fait neuf ne le touche"]) for x in tous_ if tenus and f"{n}.{x}" in tenus}
+    noms=[x for x in tous_ if x not in gardes]; rp=reperes(n,o,F,milieu)
+    if not noms: return gardes,rp
+    if gardes: rp.append("déjà retenus, à ne pas rejuger : "+" ; ".join(f"{x} = {v[1]:.3g}" for x,v in gardes.items()))
+    if precedent:
         for x in noms:
             v=precedent.get(f"{n}.{x}")
             if v and x!="croissance_par_trimestre":
@@ -366,7 +392,7 @@ async def juger(appel,question,n,o,F,milieu,N=5,precedent=None,derniere=None):
             if not (b<=c<=h if x.startswith("passage_") or u=="ajout" else b<c<h) or (u=="part" and not(0<=b and h<=1)) or (u in("an","ratio") and b<=0) or (u=="ajout" and not(0<=b and h<=5)) or (u=="croissance" and not(-0.9<b and h<3)): continue
             tous[x].append((b,c,h)); dits[x].append(str(r[x].get("appui"))[:260])
     if any(not v for v in tous.values()): raise Non(f"{n} : jugement non rendu ({[k for k,v in tous.items() if not v]})")
-    return {x:(*(st.median(z[i] for z in v) for i in range(3)),[z[1] for z in v],dits[x]) for x,v in tous.items()},rp
+    return gardes|{x:(*(st.median(z[i] for z in v) for i in range(3)),[z[1] for z in v],dits[x]) for x,v in tous.items()},rp
 
 # Ce que seuls les comptes de la ligne disent, ou qui est à venir : jamais une recherche.
 PAR_LES_COMPTES = ("ventes_recentes", "croissances_observees", "croissance_par_trimestre", "evolution_de_la_part")
@@ -377,7 +403,7 @@ FORMULES = {"prolonger_les_ventes": "ventes récentes × (1 + croissance par tri
             "clients_par_filtres": "clients possibles × profil × étape × accès × part servie × durée × prix net × (1 + reste du monde)"}
 
 
-async def suite(appel,q,faits,avant,N,bornes=(),derniere=None):
+async def suite(appel,q,faits,avant,N,bornes=(),tenus=None,appuis=None):
     """`avant` : nos estimations des années précédentes, de la plus ancienne à la plus récente. Un calcul, ou Non."""
     F={g.id:_vers(g) for g in faits if g.source!=C.CALCULE}; n="suite_de_l_annee"
     milieu=date.fromisoformat(q.debut)+(date.fromisoformat(q.fin)-date.fromisoformat(q.debut))/2
@@ -386,7 +412,7 @@ async def suite(appel,q,faits,avant,N,bornes=(),derniere=None):
        "_reperes":[f"nos estimations d'année en année : {' ; '.join(md(x[1]) for x in avant)}"]+([f"croissances d'une année sur l'autre, de la plus ancienne à la plus récente : {', '.join(f'{100*(b[1]/a[1]-1):+.0f} %' for a,b in zip(avant,avant[1:]))}"] if len(avant)>1 else [])
                   +["à long terme, aucune activité ne croît plus vite que l'économie mondiale, environ 4 à 6 % par an : la croissance de cette année est sur le chemin qui y mène"]
                   +[f"{b.nom} : {md(b.valeur)} $" for b in bornes]}
-    J,rp=await juger(appel,q.texte,n,o,F,milieu,N,None,derniere)
+    J,rp=await juger(appel,q.texte,n,o,F,milieu,N,None,tenus,appuis)
     b,m,h,w,t=calculer(n,o,J)
     ts=[C.Grandeur(c,quoi_juger(n,c,o)[1],*t[c],(),unite="croissance",genre=C.JUGEMENT,origine=J[c][4][0] if J[c][4] else "") if c in J else
         C.Grandeur(c,"notre estimation de l'année d'avant",*t[c],(("$",1),("an",-1)),origine="calculée par le code") for c,_ in w]
@@ -410,7 +436,7 @@ def _reprendre(choix, F):
     return {"gabarits": [{**g, "cases": {c: {**x, "faits": [ids[m] for m in x["faits"] if m in ids]} for c, x in g["cases"].items()}} for g in choix]}
 
 
-async def par_calculs_types(appel, q, faits, choix=(), precedent=None, derniere=None):
+async def par_calculs_types(appel, q, faits, choix=(), precedent=None, tenus=None, appuis=None):
     """Remplir les cases (deux renvois au plus), juger à la médiane, calculer. Rend (calculs, motifs, manques, choix, jugements)."""
     r = K.referentiel()
     jeu, consigne = (PIC, C_CASES + C_PIC) if q.jeu == C.AU_PIC else (GAB, C_CASES)
@@ -464,7 +490,7 @@ async def par_calculs_types(appel, q, faits, choix=(), precedent=None, derniere=
         motifs.append(f"{ote} retiré : un parc de clients est publié, ses seules arrivées ne font pas le chiffre d'affaires")
     for n, x in poses.items():
         par_les_comptes(n, x, F, milieu.year - 1)
-    rendus = await asyncio.gather(*(juger(appel, q.texte, n, x, F, milieu, int(r["jugements"]), precedent, derniere) for n, x in poses.items()), return_exceptions=True)
+    rendus = await asyncio.gather(*(juger(appel, q.texte, n, x, F, milieu, int(r["jugements"]), precedent, tenus, appuis) for n, x in poses.items()), return_exceptions=True)
     calculs, juges = [], {}
     for (n, x), rendu in zip(poses.items(), rendus):
         if isinstance(rendu, Non):

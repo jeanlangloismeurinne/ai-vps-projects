@@ -20,7 +20,7 @@ sys.path.insert(0, str(Path(__file__).resolve().parent))
 
 async def main(emetteur: str, seulement: list[tuple[str, str]], conserver: bool, web: bool, plafond: float, ranger: bool, sans: set[int]) -> None:
     import mesurer_enquete as ME
-    import mesurer_recherche as T
+    import _mesures as T
     from app.db.database import close_pool, get_db_session, init_pool
     from app.modules.carnet import contrat as CN
     from app.modules.chef_de_dossier.contrat import Depense

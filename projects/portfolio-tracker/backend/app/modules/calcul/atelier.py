@@ -282,9 +282,15 @@ async def _libre(appel: C.Appel, q: C.Question, faits: Sequence[C.Grandeur], uni
 async def estimer(appel: C.Appel, q: C.Question, faits: Sequence[C.Grandeur], unites: Mapping[str, Mapping[str, Any]],
                   *, bornes: Sequence[O.Borne] = (), choix: Sequence[Mapping[str, Any]] = (),
                   precedent: Mapping[str, tuple[float, float, float]] | None = None, avant: Sequence[tuple[float, float, float]] = (),
-                  derniere: Mapping[str, tuple[float, float, float]] | None = None) -> C.Estimation:
+                  derniere: C.Derniere | None = None) -> C.Estimation:
     r = K.referentiel()
-    calculs, motifs, manques, choix, juges = await G.par_calculs_types(appel, q, faits, choix, precedent, derniere)
+    tenus: Mapping[str, Any] | None = None
+    rouverts: Mapping[str, Any] = {}
+    if derniere is not None:
+        tenus, choix, rouverts = await G.reviser(appel, q, faits, choix, derniere)
+    appuis = derniere.appuis if derniere is not None else None
+    calculs, motifs, manques, choix, juges = await G.par_calculs_types(appel, q, faits, choix, precedent, tenus, appuis)
+    motifs += [f"rouvert, {k.removeprefix('case:')} : {' ; '.join(z[:120] for z in v)}" for k, v in rouverts.items()]
     tenus, signaux = [], []
     for c in calculs:
         v = O.controler(c.nom, c.bas, c.central, c.haut, bornes)
@@ -299,7 +305,7 @@ async def estimer(appel: C.Appel, q: C.Question, faits: Sequence[C.Grandeur], un
         return C.Estimation((), None, (), (*motifs, "aucun calcul ne tient pour ce produit pas encore vendu"), tuple(manques), 1, str(r["version"]), choix=choix, juges=juges)
     if not sains and avant:                      # une année lointaine que rien de publié ne porte : l'année d'avant, et une croissance qui s'use
         try:
-            c, j = await G.suite(appel, q, faits, avant, int(r["jugements"]), bornes, derniere)
+            c, j = await G.suite(appel, q, faits, avant, int(r["jugements"]), bornes, tenus, appuis)
         except G.Non as exc:
             motifs.append(str(exc))
         else:

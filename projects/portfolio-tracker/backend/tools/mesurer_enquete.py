@@ -26,7 +26,7 @@ def md(x: float) -> str:
 
 
 async def main(emetteur: str, ligne: tuple[str, str], col: str, conserver: bool, web: bool, plafond: float | None, ranger: bool) -> None:
-    import mesurer_recherche as T
+    import _mesures as T
     from app.db.database import close_pool, get_db_session, init_pool
     from app.modules.carnet import contrat as CN
     from app.modules.chef_de_dossier.contrat import Depense

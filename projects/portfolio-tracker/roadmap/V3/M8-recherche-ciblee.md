@@ -105,29 +105,24 @@ société ; vous corrigez un jugement, le code recalcule et montre l'aperçu. Un
 
 ## 8. L'acceptation (réécrite ; NVDA et RVMD, SpaceX en troisième cas)
 
-| # | Ligne | Constat |
+| # | Constat attendu | Où l'on en est (2026-12-24) |
 |---|---|---|
-| E1 | Chaque ligne vendue du périmètre a cinq années chiffrées, avec leur calcul, ou un motif | réel |
-| E2 | Chaque fait employé est relu contre sa phrase : aucun faux périmètre | relecture, taux publié |
-| E3 | Un second passage sur le même carnet donne le même chiffre à 15 % près, sans repayer une recherche | réel, une fois, à la fin |
-| E4 | L'année 1 totale face au consensus ; hors fourchette = exception | NVDA (406,9 / 423,6 / 433,3 Md$) |
-| E5 | Coûts, impôt, dilution, besoin en fonds de roulement : année 1 et niveau normal, avec leur historique | réel |
-| E6 | Molécules en développement : pic, lancement, probabilité, chacun avec sa pièce ou sa classe de cas | RVMD |
-| E7 | Rien n'entre au classeur sans votre accord, sauf un chiffre lu sans signal ; tout est annulable | contrôle, écran |
-| E8 | Un fait rayé ou un classeur refait périme l'estimation, qui se refait sans tout repayer | contrôle |
-| E9 | Dépense déclarée au chef de dossier, plafond tenu, rien en pause | contrôle |
-| E10 | Les autres modules restent verts ; M8 n'est lu que par ses contrats | suite, charte |
-| E11 | Une société jamais vue (Schneider, TotalEnergies) — **seulement après E1 à E10** (arbitrage du 2026-12-23) | réel |
+| E1 | Chaque ligne vendue du périmètre a cinq années chiffrées, avec leur calcul, ou un motif | tenu : NVDA 2 lignes, RVMD 1 |
+| E2 | Chaque fait employé est relu contre sa phrase : aucun faux périmètre | les deux carnets relus : RVMD 15 faits rayés, NVDA 4 sur 188 (aucun employé) ; une seconde lecture automatique garde l'entrée |
+| E3 | Un second passage sur le même carnet donne le même chiffre à 15 % près, sans repayer une recherche | tenu : 0 % d'écart sur toutes les lignes, 0 recherche ; un fait neuf qui contredit fait bien bouger le chiffre. Repartir de zéro reste bruité (limite, § 11) |
+| E4 | L'année 1 totale face au consensus ; hors fourchette = exception | tenu : NVDA 426 pour 407 / 424 / 433 Md$ ; RVMD signalée au-dessus de ses deux courtiers |
+| E5 | Coûts, impôt, dilution, besoin en fonds de roulement : année 1 et niveau normal | tenu |
+| E6 | Molécules en développement : pic, lancement, probabilité, chacun avec sa pièce ou sa classe de cas | tenu : cinq produits ; le pic et la probabilité sont des jugements, rarement une phrase |
+| E7 | Rien n'entre au classeur sans votre accord ; tout est annulable | contrôles tenus ; **votre premier accord à l'écran reste à donner** |
+| E8 | Un fait rayé ou un classeur refait périme l'estimation, qui se refait sans tout repayer | tenu, vu en réel (faits rayés ; classeurs refaits en 1.6.0) |
+| E9 | Dépense déclarée au chef de dossier, plafond tenu, rien en pause | contrôles tenus ; **jamais joué en réel : l'interrupteur est coupé** |
+| E10 | Les autres modules restent verts ; M8 n'est lu que par ses contrats | tenu |
+| E11 | Une société jamais vue | proposé : Schneider jusqu'à M8 après E1 à E10, TotalEnergies à la toute fin ; à confirmer par vous |
 
-## 9. Le tri du code de M8
+## 9. Le tri du code de M8 — FAIT le 2026-12-24
 
-| Reste | Part (code et contrôles), une fois l'étape 4 faite |
-|---|---|
-| `enquete`, `releve`, `consignes_enquete` ; `carnet`, `calcul`, `ordres` | `approche` (proposition de décompositions), `grandeurs` (recherche morceau par morceau), `modelisation` sauf la classe de cas comparables |
-| de `dossier` et `dehors` : chemise, citation, rang des sources | leurs lectures case par case, la carte de publiabilité, le consensus reconstitué, la clé de répartition |
-| de `coeur` : périmètre, repère de l'année 1, pente des coûts, synthèse | les fiches « trouvée / introuvable » et leurs vérifications, remplacées par l'estimation |
-
-Aucun retrait avant que ce qui le remplace soit accepté ; `prototype_enquete` et `mesurer_recherche` partent avec.
+Retirés : les fiches et leurs vérifications, la lecture case par case, les décompositions, la recherche morceau par morceau, la clé de répartition, le consensus reconstitué, et leurs outils
+(`prototype_enquete`, `mesurer_recherche`, `mesurer_dossier_m8`, `mesurer_calcul`). Tout se relit à l'étiquette git `savepoint/m8-avant-tri`. Contrat et référentiel passés en 2.0.0.
 
 ## 10. Ce qui reste à construire
 
@@ -141,7 +136,7 @@ Aucun retrait avant que ce qui le remplace soit accepté ; `prototype_enquete` e
    deux fois ; un prix seuil pris pour un prix payé). Trois remèdes généraux : filtres nommés, chiffre qui dit sa nature, marché partagé une fois. Mesures : `mesures/2026-12-24-m8-synthese/`.
 5. **La page de synthèse, vos corrections, votre accord** : CONSTRUIT le 2026-12-24 (`recherche/page.py`, `correction.py`, contrat 1.18.0 ; écran « Synthèse de l'enquête » sur la page de la société).
    **Le travail de fond** : CONSTRUIT (`fond.py`, **migration 080 APPLIQUÉE**), interrupteur `travail_de_fond` coupé.
-6. **Passage d'acceptation** NVDA et RVMD (E1 à E10), tri du code, puis société jamais vue.
+6. ~~Tri du code~~ — fait. Restent E7 et E9 (§ 8), puis une société jamais vue.
 
 **Où en sont les deux synthèses (2026-12-24, rien n'est accepté, 0 geste au classeur)**
 
@@ -149,9 +144,9 @@ Aucun retrait avant que ce qui le remplace soit accepté ; `prototype_enquete` e
 |---|---|---|
 | Année 1 | 409 / **426** / 446 Md$ | 413 / **638** / 927 M$ |
 | Face aux autres | consensus 407 / 424 / 433 ; direction 424 | courtiers 485 et 638 M$ |
-| Lignes | Hyperscale n° 17, ACIE n° 80, Edge par sa tendance | pancréas 2ᵉ ligne n° 99 |
-| Coûts et société | n° 72, marge d'exploitation 62 à 63 % | n° 74 |
-| Produits à venir (ventes au pic si approuvé, chance) | — | n° 75 : pancréas 1ʳᵉ ligne 3,7 Md$ (62 %), adjuvant 3,0 (50 %), poumon 1,7 (58 %), zoldonrasib pancréas 0,56 (55 %) et côlon 0,22 (45 %) |
+| Lignes | Hyperscale n° 149, ACIE n° 150, Edge par sa tendance | pancréas 2ᵉ ligne n° 148 |
+| Coûts et société | n° 128, marge d'exploitation 62 à 63 % | n° 127 |
+| Produits à venir (ventes au pic si approuvé, chance) | — | n° 129 : pancréas 1ʳᵉ ligne 5,2 Md$ (60 %), adjuvant 3,0 (52 %), poumon 1,7 (60 %), zoldonrasib pancréas 0,63 (55 %) et côlon 0,22 (45 %) |
 
 Dépense de la journée : ≈ 1,1 $ (ACIE 0,38 ; quatre passages du pipeline de RVMD 0,50 ; le reste en essais et recherches ciblées).
 
@@ -160,7 +155,7 @@ Dépense de la journée : ≈ 1,1 $ (ACIE 0,38 ; quatre passages du pipeline de 
 - **RVMD** : la part de malades servie reste le premier jugement, sans fait pour l'appuyer ; plate dès la deuxième année. La 2ᵉ ligne n'est pas diminuée du passage du produit en 1ʳᵉ ligne : c'est dit, chiffré,
   et à trancher par vous (ou par M10, qui connaît les probabilités).
 - **NVDA** : la baisse de l'année 4 d'Hyperscale est un jugement ; ACIE dépasse dès l'année 2 le seul budget publié de ses clients (néoclouds, 189 Md$ par an) : à trancher.
-- **Un jugement seul change d'un passage à l'autre** : la part servie de RVMD a donné 0,45 à 0,55 pour les mêmes faits. E3 se mesurera à la fin.
+- **Le bruit d'un premier jugement** : remontée de zéro sur le même carnet, la 1ʳᵉ ligne du pancréas a donné 3,7, puis 4,2, puis 5,2 Md$. Une révision ne le montre plus ; la fourchette (3,3 à 7,3) le contient à peine.
 - **Cases Hyperscale et ACIE de l'exercice 2026** (transférées de M4) : le tableau de raccord publié se lit comme un fait du carnet ; à porter avec l'étape 3.
 - **SpaceX** n'a pas de base au classeur (comptes à ressaisir) : ses estimations se rangent, mais n'ont pas de case où entrer.
 - **Dollars seulement** au carnet : à lever avant Schneider et TotalEnergies.

@@ -16,7 +16,7 @@ sys.path.insert(0, str(Path(__file__).resolve().parent))
 
 
 async def main(emetteur: str, conserver: bool, lire: bool, ranger: bool) -> None:
-    import mesurer_recherche as T
+    import _mesures as T
     from app.db.database import close_pool, get_db_session, init_pool
     from app.modules.carnet import contrat as CN
     from app.modules.connaissance import contrat as M3

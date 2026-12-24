@@ -130,4 +130,35 @@ chk(lambda: "mauvais trimestre" in lire(c=cr).motif, "[S4] un fait montré puis 
 KH = replace(KR_, cases=tuple(replace(c, central=c.central * 1.1) if c.ligne == RD and c.central else c for c in KR_.cases))
 chk(lambda: "historique" in lire(KH).motif, "[S4] un historique publié nouveau périme le jugement")
 chk(lambda: "de nouveau" in lire(est=(R.EstimationRangee(9, E, J.HYPER, LE, {}),)).motif, "[S4] des ventes estimées de nouveau périment le jugement")
+
+# [S5] Une estimation se révise : ce qu'aucun fait neuf ne touche garde sa réponse, sans modèle.
+class Revoit:
+    def __init__(self, touche=()): self.appels, self.touche = [], touche
+
+    async def __call__(self, consigne, message, t):
+        self.appels.append("touche" if "FAITS NEUFS" in message else "juge")
+        if self.appels[-1] == "touche":
+            return {"elements": [{"id": x.split(" — ")[0], "faits": ["F2"]} for x in message.splitlines() if x.startswith("H") and any(z in x for z in self.touche)]}
+        self.message = message
+        return rep(ds, lambda d, p: val(d, p, 1.4))
+
+
+async def jouer(m, faits, **kw):
+    return await SO.juger(m, KN, raison="X", le=LE, ventes="v", faits=faits, derniere=DERN, **kw)
+
+
+HYP = C.depot_des_hypotheses()
+run(C.ranger_hypotheses(HYP, KN, RV.Societe(js, (), (), "", "", .0, ("f1",), (), {}), emetteur=E, le=LE))
+DERN = run(C.derniers_jugements(HYP, E))
+
+
+def taux(r): return next(j for j in r[0] if j.demande.ligne == IMP).valeurs["taux_d_impot"]["A1"][1]
+
+
+a0, a1, a2, a3 = Revoit(), Revoit(("impôt",)), Revoit(), Revoit()
+r0, r1, r2, r3 = run(jouer(a0, {"f1": "vu"})), run(jouer(a1, {"f1": "vu", "f2": "le taux passera à 21 %"})), run(jouer(a2, {"f1": "vu", "f2": "un procès"})), run(jouer(a3, {"f1": "vu"}, ventes_changees=True))
+chk(lambda: a0.appels == [] and [(j.demande.id, dict(j.valeurs)) for j in r0[0]] == [(j.demande.id, dict(j.valeurs)) for j in js], "[S5] rien de neuf : les mêmes réponses, sans un appel")
+chk(lambda: abs(taux(r1) - .14) < 1e-9 and len(r1[0]) == len(ds) and "impôt" in a1.message.split("HYPOTHÈSES À DONNER")[1] and "recherche et dév" not in a1.message.split("HYPOTHÈSES À DONNER")[1], "[S5] un fait neuf sur l'impôt ne rouvre que l'impôt")
+chk(lambda: taux(r2) == .1 and set(a2.appels) == {"touche"}, "[S5] un fait neuf sans rapport ne rouvre rien")
+chk(lambda: abs(taux(r3) - .14) < 1e-9 and "touche" not in a3.appels, "[S5] des ventes prévues qui ont bougé rouvrent tout")
 sys.exit(B.summary())

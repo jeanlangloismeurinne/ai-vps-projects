@@ -17,6 +17,10 @@ mutations=(
 "app/modules/recherche/rangement.py¦\"les ventes ont été estimées de nouveau\" if genre == SOCIETE and¦\"les ventes ont été estimées de nouveau\" if False and¦[S4] des ventes estimées"
 "app/modules/recherche/rangement.py¦\"l'historique publié ou le classeur a changé\" if x[\"vu\"] != _vu(k, genre)¦\"l'historique publié ou le classeur a changé\" if False¦[S4] un historique publié"
 "app/modules/recherche/rangement.py¦    if isinstance(e, HypothesesRangees):¦    if False:¦[S4] acceptées"
+"app/modules/recherche/societe.py¦    if not reste:¦    if False:¦[S5] rien de neuf"
+"app/modules/recherche/societe.py¦            gardees = {i: j for i, j in gardees.items() if i not in touchees}¦            pass¦[S5] un fait neuf sur l'impôt"
+"app/modules/recherche/societe.py¦        if neufs and gardees:¦        if neufs and not gardees.clear():¦[S5] un fait neuf sans rapport"
+"app/modules/recherche/societe.py¦    if derniere and not ventes_changees and¦    if derniere and¦[S5] des ventes prévues"
 )
 source "$(dirname "$0")/_negatif.sh"
 run_mutations

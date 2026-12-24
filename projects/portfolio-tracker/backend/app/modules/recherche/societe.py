@@ -14,6 +14,7 @@ import statistics
 from dataclasses import dataclass
 from typing import Any, Mapping, Sequence
 
+from app.modules.calcul import contrat as CA
 from app.modules.classeur import contrat as m7
 
 from . import coeur
@@ -78,16 +79,7 @@ def _n(x: float, variable: str) -> str:
     return f"{x / 1e9:,.2f} Md$" if variable in ("montant_annuel", "depense_de_developpement") and abs(x) >= 1e9 else f"{x / 1e6:,.1f} M$" if variable in ("montant_annuel", "depense_de_developpement") else f"{100 * x:.2f} %"
 
 
-def _avant(d: Demande, avant: Mapping[tuple[tuple[str, str], str], Mapping[str, Any]]) -> list[str]:
-    out = []
-    for p in d.periodes:
-        v = avant.get((d.ligne, d.horizon if p in HORIZON.values() else d.moteur), {}).get("" if p in HORIZON.values() else p)
-        if v:
-            out.append(f"{p} {v['bas']:g} / {v['central']:g} / {v['haut']:g}")
-    return out
-
-
-def message(ds: Sequence[Demande], *, raison: str, le: str, colonnes: Mapping[str, str], ventes: str, faits: str, avant: Mapping[tuple[tuple[str, str], str], Mapping[str, Any]] | None = None) -> str:
+def message(ds: Sequence[Demande], *, raison: str, le: str, colonnes: Mapping[str, str], ventes: str, faits: str) -> str:
     ref = m7.referentiel()["variables"]
     blocs = []
     for d in ds:
@@ -96,8 +88,7 @@ def message(ds: Sequence[Demande], *, raison: str, le: str, colonnes: Mapping[st
         lim = coeur.referentiel()["societe"]["bornes"].get(d.horizon) if d.horizon else None
         blocs.append(f"{d.id} — {d.nom} : {ref[v]['libelle']} ({ref[v]['unite']}). {ref[v]['definition']}"
                      + (" Cette dépense fait PARTIE de la recherche et développement de la société, jamais en plus." if v == "depense_de_developpement" else "")
-                     + f"\n   Historique : {h}\n   À donner : {', '.join(d.periodes)}" + (f" ({HORIZON[d.horizon]} : entre {lim[0]:g} et {lim[1]:g})" if lim else "")
-                     + ("\n   Votre dernière estimation (gardez-la, sauf si un fait du dossier ou les ventes prévues la contredisent) : " + " ; ".join(dits) if (dits := _avant(d, avant or {})) else ""))
+                     + f"\n   Historique : {h}\n   À donner : {', '.join(d.periodes)}" + (f" ({HORIZON[d.horizon]} : entre {lim[0]:g} et {lim[1]:g})" if lim else ""))
     return (f"SOCIÉTÉ : {raison}. Nous sommes le {le}.\nEXERCICES : " + " ; ".join(f"{c} = exercice clos le {f}" for c, f in colonnes.items())
             + f"\n\nVENTES PRÉVUES\n{ventes}\n\nFAITS DU DOSSIER\n{faits or 'aucun'}\n\nHYPOTHÈSES À DONNER\n" + "\n".join(blocs))
 
@@ -154,14 +145,41 @@ def retenir(k: m7.Classeur, ds: Sequence[Demande], reponses: Sequence[Any]) -> t
     return tuple(out), tuple(manque)
 
 
-async def juger(appel: Any, k: m7.Classeur, *, raison: str, le: str, ventes: str, faits: str, derniere: Mapping[str, Any] | None = None) -> tuple[tuple[Jugee, ...], tuple[str, ...]]:
+def _gardee(d: Demande, avant: Mapping[tuple[tuple[str, str], str], Mapping[str, Any]]) -> Jugee | None:
+    """La dernière réponse à cette demande, telle quelle ; None si elle ne la couvre pas en entier."""
+    vals = {}
+    for v in (x for x in (d.moteur, d.horizon) if x):
+        h = avant.get((d.ligne, v))
+        if h is None or v == d.moteur and not set(d.periodes) - set(HORIZON.values()) <= {x["colonne"] for x in h["valeurs"]}:
+            return None
+        vals[v] = {x["colonne"]: (float(x["bas"]), float(x["central"]), float(x["haut"])) for x in h["valeurs"]}
+    h = avant[(d.ligne, d.moteur or d.horizon)]
+    return Jugee(d, vals, tuple(h.get("calculees") or ()), h["appui"], int(h.get("voix") or 0))
+
+
+async def juger(appel: Any, k: m7.Classeur, *, raison: str, le: str, ventes: str, faits: Mapping[str, str], derniere: Mapping[str, Any] | None = None,
+                ventes_changees: bool = False) -> tuple[tuple[Jugee, ...], tuple[str, ...]]:
+    """`faits` : clé → texte. Avec une `derniere` estimation : une demande qu'aucun fait neuf ne touche garde sa réponse, sans modèle ; des ventes prévues qui
+    ont nettement bougé rouvrent tout."""
     ds = demandes(k)
     if not ds:
         return (), ()
+    gardees: dict[str, Jugee] = {}
+    exercices = {c.id: c.fin for c in k.colonnes if c.genre == m7.PROJECTION}
+    if derniere and not ventes_changees and derniere.get("exercices", exercices) == exercices:       # l'an prochain, l'année 1 en sera une autre
+        avant = {(tuple(h["ligne"]), h["variable"]): h for h in derniere["hypotheses"]}
+        gardees = {d.id: j for d in ds if (j := _gardee(d, avant)) is not None}
+        neufs = {f"F{i}": t for i, (c, t) in enumerate(faits.items(), 1) if c not in set(derniere["faits"])}
+        if neufs and gardees:
+            ref = m7.referentiel()["variables"]
+            touchees = await CA.touches(appel, f"Coûts, impôt, dilution et long terme de {raison}", {i: f"{j.demande.nom} : {ref[j.demande.moteur or j.demande.horizon]['libelle']}" for i, j in gardees.items()}, neufs)
+            gardees = {i: j for i, j in gardees.items() if i not in touchees}
+    reste = [d for d in ds if d.id not in gardees]
+    if not reste:
+        return tuple(gardees[d.id] for d in ds), ()
     cols = {c.id: c.fin for c in k.colonnes if c.genre == m7.PROJECTION and any(c.id in d.periodes for d in ds)}
-    toutes = {c.id: c.fin for c in k.colonnes if c.genre == m7.PROJECTION}
-    meme = (derniere or {}).get("exercices", toutes) == toutes       # l'an prochain, l'année 1 en sera une autre
-    avant = {(tuple(h["ligne"]), h["variable"]): {v["colonne"]: v for v in h["valeurs"]} for h in (derniere or {}).get("hypotheses", ())} if meme else {}
-    msg = message(ds, raison=raison, le=le, colonnes=cols, ventes=ventes, faits=faits, avant=avant)
+    msg = message(reste, raison=raison, le=le, colonnes=cols, ventes=ventes, faits="\n".join(faits.values()))
     n = int(coeur.referentiel()["societe"]["reponses"])
-    return retenir(k, ds, await asyncio.gather(*(appel(CONSIGNE, msg, 0.3) for _ in range(n))))
+    neuves, manques = retenir(k, reste, await asyncio.gather(*(appel(CONSIGNE, msg, 0.3) for _ in range(n))))
+    par = {**gardees, **{j.demande.id: j for j in neuves}}
+    return tuple(par[d.id] for d in ds if d.id in par), manques

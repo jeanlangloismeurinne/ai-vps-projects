@@ -1,4 +1,4 @@
-# Module « Calcul d'une estimation » (`calcul`, contrat 1.4.0, référentiel 1.0.0 ; 2026-12-24)
+# Module « Calcul d'une estimation » (`calcul`, contrat 1.5.0, référentiel 1.0.0 ; 2026-12-24)
 
 *Ce que ferait un vrai fonds* : l'analyste ne réinvente pas son tableur à chaque ligne. Il a quelques calculs éprouvés ; il
 choisit les faits qui les remplissent, juge ce que personne ne publie, et confronte deux chemins quand il le peut.
@@ -10,6 +10,9 @@ choisit les faits qui les remplissent, juge ce que personne ne publie, et confro
   monde). Chaque filtre a un nom et un état (fait, inclus, à juger) ; « inclus » se prouve par les mots de la population, et « RAS muté » n'inclut pas « KRAS G12D » (`segment`). Chaque chiffre dit sa
   nature : un maximum, un seuil, une hypothèse éclairent un jugement, ils ne remplissent pas une case. Aucune formule libre en secours : sans calcul, on dit ce qui manque. Les quatre calculs types et leurs
   consignes n'ont pas bougé.
+- **Une part que la société sert** (« 22 % des éligibles prennent notre produit ») ne restreint jamais la population : elle compterait deux fois (`Grandeur.propre`).
+- **Réviser** (`derniere`, `reviser`) : ce qu'aucun fait neuf ne touche est gardé ; voir `recherche/ARCHITECTURE.md`.
+- **Une année lointaine sans rien de publié** (`suite_de_l_annee`) : l'année d'avant × une croissance qui s'use, signalée.
 - **Recalculer** (`recalcul.py`) : un jugement changé par le gérant, sans modèle ; refusé si le calcul rangé ne redonne pas d'abord son chiffre.
 - **La formule libre en secours** (`coeur.py`, `atelier.py`), quand aucun calcul type ne tient : le modèle écrit la formule, le code la
   calcule avec ses unités et des briques (`prolonger`, `suivre`, `moyenne`, `net`), un évaluateur cherche la faute, fiche de méthode

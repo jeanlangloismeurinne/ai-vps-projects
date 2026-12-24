@@ -4,6 +4,7 @@
   [D2] les ventes au pic se demandent « supposé approuvé », à l'année du pic
   [D3] un chiffre isolé d'un graphique ne se rattache pas ; une unité mal orthographiée se lit ; « 55,000 » n'est pas « 55 000 milliers »
   [D5] deux lignes d'un même marché se le partagent ; un client servi plus tôt manque ensuite
+  [D6] une révision : le même dossier garde son calendrier, un partage tient tant que rien n'a bougé
   [D4] ranger, relire à part des hypothèses de société, accepter
 """
 from __future__ import annotations
@@ -165,4 +166,26 @@ p5, s5 = run(RV._face_a_face(PasJoue(), [N(ligne=x, valeurs={"probabilite_de_suc
 servis = {li: DV.clients(p5[li].estimation.retenus[0]) * next(g.central for g in p5[li].estimation.retenus[0].termes if g.id == "part_servie") for li in (A5, B5)}
 chk(lambda: abs(servis[A5] - 8000) < 1e-6 and abs(servis[B5] - 4000) < 1e-6 and p5[A5].trio[1] < PX[A5].trio[1] and p5[("beta", "crc 1l")] == PX[("beta", "crc 1l")], "[D5] ensemble, ils servent 60 % du marché, pas 116 %")
 chk(lambda: len(s5) == 1 and "alpha pdac 2l" in s5[0] and "70%" in s5[0], "[D5] un client servi plus tôt manquera ensuite : dit, avec sa probabilité")
+
+# [D6] Le même dossier garde son calendrier ; un partage tient tant que rien n'a bougé.
+DD = run(C.derniers_jugements(d, E, "developpement"))
+g6 = DV.calendriers_gardes(KRV, DD)
+chk(lambda: [(x.ligne, dict(x.valeurs), dict(x.preuves)) for x in g6] == [(x.ligne, dict(x.valeurs), dict(x.preuves)) for x in cs] and DV.calendriers_gardes(KRV, {"hypotheses": DD["hypotheses"][:3]}) == (), "[D6] le calendrier se relit tel quel, ou pas du tout")
+
+
+class Compte(PasJoue):
+    def __init__(self): self.n = 0
+    async def appel(self, consigne, message, temperature=0.0):
+        self.n += "Répartissez les clients" in message
+        return await PasJoue.appel(self, consigne, message, temperature)
+
+
+def ancien(li, seuls): return {"seuls": seuls, "calculs": [{"termes": [{"id": "part_servie", "bas": .1, "central": .15, "haut": .2, "appui": "jugée avec l'autre"}]}]}
+
+
+CAL = [N(ligne=x, valeurs={"probabilite_de_succes": (.6, .7, .8), "annee_de_lancement": (2028, 2029, 2030)}) for x in PX]
+ca, cb = Compte(), Compte()
+pa, _ = run(RV._face_a_face(ca, CAL, PX, {x: ancien(x, {}) for x in PX}))
+run(RV._face_a_face(cb, CAL, PX, {x: ancien(x, {"autre": [1, 2, 3]}) for x in PX}))
+chk(lambda: ca.n == 0 and next(g.central for g in pa[A5].estimation.retenus[0].termes if g.id == "part_servie") == .15 and cb.n == 5, "[D6] le partage tient si aucun des deux n'a bougé, sinon il se rejuge")
 sys.exit(B.summary())

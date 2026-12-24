@@ -1,6 +1,6 @@
 {
-  "version": "1.14.0",
-  "_role": "Le référentiel de la recherche ciblée (M8) : ce que le code tient pour vrai sans modèle. Arbitrages du 2026-12-22 (`roadmap/V3/M8-recherche-ciblee.md` §4). Changer un seuil ici ne touche aucun fichier de code.",
+  "version": "2.0.0",
+  "_role": "Le référentiel de l'enquête (M8) : ce que le code tient pour vrai sans modèle. 2.0.0 (2026-12-24) : les sections des lots 1 à 4b retirées.",
   "perimetre": {
     "_role": "Arbitrage n° 1 : par poids jusqu'à couvrir `couverture` du chiffre d'affaires (une part non publiée compte par son parent, une seule fois), plus les hypothèses touchées par un débat ; toujours, quel que soit leur poids, les lignes de coûts et de la société et les lignes de dépense (plateformes, `statuts_toujours`) (ce que la valorisation lira du classeur). Le reste reçoit la tendance passée publiée, marquée comme telle.",
     "couverture": 0.9,
@@ -13,121 +13,34 @@
       "plateforme"
     ]
   },
-  "passe_legere": {
-    "_role": "Arbitrage n° 3 : une ligne qui ne vend pas encore n'a pas de poids ; une première passe ne cherche que la grandeur de sa taille, selon sa méthode (`par_methode` : les ventes au pic d'un produit en développement ; le marché et la part visés d'un accord à conclure). Relevée (chiffre d'affaires annuel visé, `pics`), elle lui donne un poids provisoire (÷ la plus grande de : chiffre d'affaires annuel de base, plus grosses tailles relevées) ; au-dessus de `part_min`, la ligne entre au périmètre détaillé. Une ligne qui vend sans poids (pas de base publiée) attend, nommée.",
-    "par_methode": {
-      "lancement_et_pic": [
-        "ventes_au_pic"
-      ],
-      "accord_a_conclure": [
-        "taille_du_marche",
-        "part_de_marche"
-      ]
-    },
-    "part_min": 0.1
-  },
-  "bornes": {
-    "_role": "Ce qu'une valeur peut être, par unité du référentiel de M7 (les parts en fraction, comme les poids) ; `par_variable` l'emporte sur l'unité.",
-    "par_unite": {
-      "(0-1)": [
-        0.0,
-        1.0
-      ],
-      "%": [
-        0.0,
-        1.5
-      ],
-      "%/an": [
-        -0.95,
-        3.0
-      ],
-      "/an": [
-        0.0,
-        10.0
-      ],
-      "année": [
-        1990,
-        2100
-      ],
-      "$": [
-        0.0,
-        null
-      ],
-      "$/an": [
-        0.0,
-        null
-      ],
-      "$/unité": [
-        0.0,
-        null
-      ],
-      "$/client/an": [
-        0.0,
-        null
-      ],
-      "unités/an": [
-        0.0,
-        null
-      ],
-      "unités": [
-        0.0,
-        null
-      ],
-      "clients": [
-        0.0,
-        null
-      ],
-      "actions": [
-        0.0,
-        null
-      ],
-      "mois": [
-        0.0,
-        null
-      ]
-    },
-    "par_variable": {
-      "part_de_marche": [
-        0.0,
-        1.0
-      ],
-      "dilution_nette": [
-        -0.5,
-        1.0
-      ]
-    }
-  },
-  "rupture": {
-    "_role": "Le chiffre d'affaires d'une ligne en année 1 face à son passé publié annualisé (le dernier exercice, et le dernier trimestre × 4) : au-delà de `facteur` fois le plus haut, ou sous le plus bas divisé par `facteur`, le code le signale (une feuille × 10 ne passe pas). Jamais corrigé.",
-    "facteur": 3.0,
-    "variable_de_base": "chiffre_affaires_de_la_ligne"
-  },
-  "triangulation": {
-    "_role": "Deux méthodes qui divergent de plus de `ecart_max` (rapport au plus petit central) : exception.",
-    "ecart_max": 0.25
-  },
   "repere": {
-    "_role": "I9 : l'année 1 issue des hypothèses face au consensus (et à la prévision de la direction). Comparée seulement si les lignes calculées couvrent `couverture_min` du chiffre d'affaires de base ; sinon dite partielle.",
+    "_role": "L'année 1 face au consensus et à la direction, si les lignes estimées couvrent `couverture_min` du chiffre d'affaires ; sinon dite partielle.",
     "colonne": "A1",
     "couverture_min": 0.9,
     "ligne": [
       "#societe",
       "reperes"
     ],
-    "consensus": "consensus_des_analystes",
-    "prevision": "prevision_de_la_direction"
+    "consensus": "consensus_des_analystes"
   },
   "synthese": {
     "_role": "Arbitrage n° 2 (pilotage senior) : les `moteurs` hypothèses les plus lourdes montrées avec leurs trois valeurs et leur source ; `sondage` hypothèses entrées seules tirées au hasard hors des moteurs, dont vos verdicts donnent le taux d'erreur.",
     "moteurs": 5,
     "sondage": 3,
-    "charges": ["cout_des_ventes", "recherche_developpement", "frais_commerciaux_administratifs"],
-    "effet_des_couts": {"besoin_en_fonds_de_roulement": "variation", "amortissements": "economie_d_impot"},
+    "charges": [
+      "cout_des_ventes",
+      "recherche_developpement",
+      "frais_commerciaux_administratifs"
+    ],
+    "effet_des_couts": {
+      "besoin_en_fonds_de_roulement": "variation",
+      "amortissements": "economie_d_impot"
+    },
     "annees_de_vie_d_un_produit": 10,
     "_effet": "2026-12-24 : ce qu'un jugement déplace se dit en dollars de résultat par an, pour comparer une part de marché, un coût et une probabilité. `charges` : les charges d'exploitation ; un amortissement ne pèse que par l'impôt, un besoin en fonds de roulement que par ce dont il grandit ; une année de lancement gagnée vaut une année de ventes sur la vie du produit."
   },
   "pente": {
-    "_role": "Arbitrages du 2026-12-22 (après le lot 2) : une ligne de coût se commande par son année 1 et son niveau de long terme ; le code calcule les années détaillées manquantes en pente régulière de l'année 1 jusqu'au niveau de long terme, atteint à la dernière année de convergence du classeur (`horizon` de M7) — bas, central et haut chacun sur sa pente. `methodes` : méthode de la ligne → variable du niveau de long terme (même unité que le moteur). Une année publiée par la source n'est jamais remplacée. Calendrier propre (aucune pente, les années manquantes restent à chercher, signal nommé) : (b) cassure dans l'historique de la ligne au classeur — le plus haut ratio publié au moins `cassure` fois le plus bas ; (c) une hypothèse de la ligne touchée par un débat de la carte. Le signal (a), un plan pluriannuel publié, se lit : ses années trouvées priment sur la pente.",
+    "_role": "Une ligne de coût se juge par son année 1 et son niveau normal ; les années entre les deux suivent une pente droite. Calendrier propre (aucune pente) : l'historique publié est cassé (le plus haut au moins `cassure` fois le plus bas), ou un débat de la carte touche la ligne.",
     "methodes": {
       "part_du_chiffre_affaires": "part_normative",
       "taux_d_impot": "part_normative"
@@ -135,7 +48,6 @@
     "cassure": 2.0
   },
   "dossier": {
-    "_role": "Lot 2 (la lecture du dossier). *Ce que ferait un vrai fonds* : l'analyste ouvre le dossier une fois — les derniers documents de chaque genre d'abord, puis les plus anciens — la liste des cases en main, et pour chaque case note le chiffre et la ligne qui le porte, ou « pas dans le dossier » et où il a regardé. La chemise est la même pour toutes les lectures d'un passage (une lecture par ligne du classeur) : seul le bas du message change, ce que le fournisseur sert depuis son cache. Un document n'est jamais coupé : il est montré en entier ou omis, nommé. Le modèle recopie le chiffre tel qu'écrit et son échelle ; le code calcule la valeur.",
     "genres": [
       "presentation_aux_investisseurs",
       "annonces_importantes",
@@ -147,9 +59,6 @@
     "_genres": "L'ordre de priorité sous le plafond : d'abord le document le plus récent de chaque genre, dans cet ordre ; puis les autres, genre par genre, du plus récent au plus ancien.",
     "caracteres_max": 1600000,
     "_caracteres_max": "≈ 400 000 jetons ; mesuré le 2026-12-22 : NVDA 1,52 M caractères en tout, RVMD 2,26 M (trois rapports trimestriels de 450 000 caractères) ; le modèle lit jusqu'à 1 M de jetons.",
-    "modele": "deepseek-ai/DeepSeek-V4.1-Flash-1017",
-    "temperature": 0,
-    "max_jetons": 8000,
     "echelles": {
       "unite": 1,
       "millier": 1000.0,
@@ -162,38 +71,6 @@
       "%/an",
       "(0-1)"
     ],
-    "ecart_d_un_chiffre_seul": {
-      "societe": {
-        "bas": 0.1,
-        "haut": 0.1
-      },
-      "tiers_publie": {
-        "bas": 0.15,
-        "haut": 0.15
-      },
-      "cabinet_cite": {
-        "bas": 0.35,
-        "haut": 0.15
-      }
-    },
-    "_ecart_d_un_chiffre_seul": "Quand la source ne donne qu'un chiffre (ni bas et haut, ni « plus ou moins »), le code pose bas = chiffre × (1 − bas) et haut = chiffre × (1 + haut) selon le rang de la source et nomme la méthode dans la fiche (« écart du référentiel »). Arbitrage du 2026-12-22 (« que ferait un fonds ? ») : règle de départ, débrayable ; le chiffre d'un cabinet seul est décalé vers le bas (un chiffre de cabinet sur un marché neuf est un plafond probable, pas un milieu).",
-    "consigne": "Vous êtes analyste financier. On vous montre le dossier d'une société cotée : ses documents (D1, D2…), lignes numérotées (L1, L2…), datés. Puis une liste d'HYPOTHÈSES de son modèle de prévision (H1, H2…), chacune avec sa définition, son unité et les périodes demandées. Pour chaque hypothèse, cherchez dans le dossier SEULEMENT le chiffre que la société (ou un cabinet d'études qu'elle cite) écrit pour cette grandeur, à cette période. Ne calculez rien, n'estimez rien, ne déduisez rien d'autres chiffres : un chiffre se recopie tel qu'il est écrit. Rendez CHAQUE période pour laquelle le chiffre est écrit, même si les autres périodes demandées manquent : une réponse partielle est attendue (souvent seule la première année figure, dans les prévisions de la société) ; « pas_au_dossier » seulement si aucune période n'est trouvée. Une période correspond quand ses dates correspondent : un exercice clos le 31 décembre est l'année civile. Si plusieurs documents donnent le chiffre pour la même période, citez le plus récent. Si la source donne une fourchette, citez-la : « entre A et B » se rend dans bas et haut (central null si la source n'écrit pas de chiffre central) ; un « plus ou moins X % » écrit avec le chiffre se rend dans plus_ou_moins (la même phrase, ecrit X, echelle pourcent). Ne laissez jamais de côté une fourchette ou un « plus ou moins » écrit. Pour chaque chiffre : le document, la ligne, la phrase recopiée mot pour mot depuis cette ligne, le chiffre tel qu'écrit dans la phrase (« ecrit », sans l'unité monétaire) et son échelle parmi unite, millier, million, milliard, pourcent (l'échelle peut être dite ailleurs, par exemple « in millions » en tête d'un tableau). Pour chaque valeur, indiquez la période que la source attribue au chiffre : « fin » (date de fin, AAAA-MM-JJ), « mois » (sa durée en mois : 12 pour un exercice, 3 pour un trimestre) et « periode » (ses mots, par exemple « fiscal 2027 »). Un chiffre ne vaut que pour la période dont il parle : le chiffre d'un trimestre n'est pas celui d'un exercice, un chiffre passé n'est pas une prévision. rang : « societe » si la société l'affirme elle-même ; « cabinet_cite » si la phrase reprend le chiffre d'un cabinet d'études (alors son nom et sa date). Si le dossier ne contient pas ce chiffre : sort « pas_au_dossier », et dites où vous avez regardé (documents et sections) et ce que vous y avez trouvé à la place. Pour une hypothèse « pas_au_dossier », proposez aussi dans « au_dehors » les mots d'une recherche sur le web qui trouverait ce chiffre publié par d'autres (presse citant un cabinet d'études, concurrents, clients) : en anglais, sans le nom de la société : le marché ou le produit précis tel que la presse le nomme, puis la grandeur (par exemple « industrial robot market size forecast »). Répondez en JSON : {\"hypotheses\": [{\"id\": \"H1\", \"sort\": \"trouvee|pas_au_dossier\", \"rang\": \"societe|cabinet_cite\", \"cabinet\": \"\", \"date_du_cabinet\": \"\", \"valeurs\": [{\"colonne\": \"A1\", \"fin\": \"2027-01-31\", \"mois\": 12, \"periode\": \"fiscal 2027\", \"central\": {\"document\": \"D1\", \"ligne\": 12, \"phrase\": \"...\", \"ecrit\": \"65.0\", \"echelle\": \"milliard\"}, \"bas\": null, \"haut\": null, \"plus_ou_moins\": null}], \"recherches\": [{\"ou\": \"D2, section Outlook\", \"cherche\": \"...\", \"trouve\": \"...\"}], \"au_dehors\": \"\"}]} — « plus_ou_moins », s'il est écrit, est un chiffre cité comme les autres, en pourcent. Une hypothèse sans période demandée prend la colonne \"\".",
-    "periode": {
-      "_role": "La période qu'une source attribue à un chiffre est rendue en dates (fin de la période, durée en mois) et confrontée par le code à la colonne commandée : la fin à moins de `jours_d_ecart` jours de celle de la colonne, la durée égale à celle du genre de la colonne (`mois_par_genre`). Constat du 2026-12-22 : un trimestre passé rendu comme valeur de l'année 1 (RVMD, coût des ventes).",
-      "jours_d_ecart": 45,
-      "mois_par_genre": {
-        "exercice": 12,
-        "projection": 12,
-        "trimestre": 3
-      }
-    },
-    "ecart_par_consensus": {
-      "variables": [
-        "prevision_de_la_direction",
-        "chiffre_affaires_de_la_ligne"
-      ]
-    },
-    "_ecart_par_consensus": "Arbitrage du 2026-12-22 : pour une grandeur de chiffre d'affaires (`variables`), un chiffre seul reçoit l'écart relatif que donne la fourchette du consensus des analystes (bas ÷ moyenne, haut ÷ moyenne) de la même colonne au classeur (l'année 1 pour un chiffre sans période), à la place de l'écart du rang. Sans consensus au classeur : l'écart du rang. Liste vide : la règle simple (débrayage).",
     "mots_d_echelle": {
       "millier": [
         "thousand",
@@ -224,354 +101,13 @@
     "_mots_d_echelle": "2026-12-23 : dans une PHRASE (elle finit par un point), une échelle se lit dans la phrase même. Constaté sur RVMD : « more than 229,000 people » rendu avec l'échelle « millier » → 229 millions de malades, accepté. Une ligne de tableau (sans point final) tient son échelle de son en-tête : non contrôlée ici."
   },
   "dehors": {
-    "_role": "Lot 3 (la recherche au dehors). *Ce que ferait un vrai fonds* : une case que le dossier ne remplit pas part chez la documentation avec les mots d'une recherche (le marché ou le produit précis, la grandeur) ; l'analyste lit ce qu'elle rapporte et ne reprend un chiffre que s'il est attribué, dans la phrase même, à qui le publie sous sa responsabilité (la société, un concurrent ou un client, un cabinet d'études ou un fournisseur de données cité) — jamais l'estimation d'un journaliste. Seules les hypothèses restées « pas au dossier » partent au dehors (I6), et seules celles dont la grandeur se publie au dehors (`variables`) ; une part de marché se calcule, une probabilité de succès s'ancre sur une classe de référence (lot 4).",
-    "variables": {
-      "taille_du_marche": {
-        "genre": "chiffres_de_marche",
-        "termes": "market size forecast"
-      },
-      "croissance_du_marche": {
-        "genre": "chiffres_de_marche",
-        "termes": "market growth forecast"
-      },
-      "ventes_au_pic": {
-        "genre": "chiffres_sur_la_societe",
-        "termes": "peak sales estimate"
-      },
-      "annee_de_lancement": {
-        "genre": "chiffres_sur_la_societe",
-        "termes": "expected launch approval"
-      },
-      "consensus_des_analystes": {
-        "genre": "chiffres_sur_la_societe",
-        "termes": "revenue consensus analysts"
-      },
-      "depense_des_clients": {
-        "genre": "chiffres_de_marche",
-        "termes": "capital expenditure forecast"
-      }
-    },
-    "_variables": "Grandeur → genre de document de la collecte (M2) et termes de la recherche formée par le code quand la lecture du dossier n'en propose pas (ordre 0 : nom de la ligne + termes ; une ligne de la société, dont le nom n'est pas un marché, ne donne que les termes).",
-    "sujet_propose": true,
-    "_sujet_propose": "Interrupteur (principe fondateur n° 3) : vrai, les mots proposés par la lecture du dossier (« au_dehors », contrôlés : au plus le nombre de mots de la collecte, une lettre) sont pris d'abord ; faux, seuls les mots formés par le code. Raison : le nom d'une ligne est celui de la société (« Hyperscale »), pas celui du marché tel que la presse le nomme ; la lecture, qui a le dossier sous les yeux, le sait sans dépense de plus.",
-    "anciennete_mois": 18,
-    "_anciennete_mois": "Une publication plus ancienne n'est pas collectée (« depuis » de la demande) : un chiffre de marché vieillit vite.",
     "caracteres_max": 800000,
-    "systeme": "Vous êtes analyste financier. Vous répondez en JSON, en suivant la consigne donnée après les documents.",
-    "consigne": "CONSIGNE. Les documents ci-dessus ont été trouvés AU DEHORS du dossier de la société nommée en tête : articles de presse, publications d'autres sociétés, études citées (D1, D2…, lignes numérotées L1, L2…, datés). Voici des HYPOTHÈSES de son modèle de prévision (H1, H2…), chacune avec sa définition, son unité et les périodes demandées. Pour chaque hypothèse, cherchez SEULEMENT un chiffre écrit pour cette grandeur, pour ce marché ou ce produit précis (même périmètre que la définition : pas un marché voisin, plus large ou plus étroit), à cette période. Ne calculez rien, n'estimez rien, ne déduisez rien d'autres chiffres : un chiffre se recopie tel qu'il est écrit. Un chiffre ne compte que s'il est attribué, dans la phrase même, à qui le publie sous sa responsabilité : un cabinet d'études, un fournisseur de données (par exemple le consensus des analystes), une société ; nommez-le dans « cabinet » exactement comme il est écrit dans la phrase, et la date de son étude dans « date_du_cabinet » si elle est écrite (AAAA-MM-JJ ou AAAA). L'estimation d'un journaliste ou d'un auteur qui ne cite personne ne compte pas. Rendez CHAQUE période pour laquelle le chiffre est écrit, même si les autres manquent ; « pas_au_dehors » seulement si aucune période n'est trouvée. Si la source donne une fourchette, citez-la : « entre A et B » se rend dans bas et haut (central null si la source n'écrit pas de chiffre central) ; un « plus ou moins X % » écrit avec le chiffre se rend dans plus_ou_moins. Pour chaque chiffre : le document, la ligne, la phrase recopiée mot pour mot depuis cette ligne, le chiffre tel qu'écrit dans la phrase (« ecrit », sans l'unité monétaire) et son échelle parmi unite, millier, million, milliard, pourcent. Pour chaque valeur, la période que la source attribue au chiffre : « fin » (AAAA-MM-JJ), « mois » (12 pour une année, 3 pour un trimestre) et « periode » (ses mots, par exemple « 2027 »). Un chiffre ne vaut que pour la période dont il parle. Une année civile (close le 31 décembre) vaut pour l'exercice demandé dont la fin tombe à moins de {jours_d_ecart} jours de ce 31 décembre : rendez-la avec sa fin réelle (AAAA-12-31) et 12 mois, le code vérifie l'accord. Si aucun document ne donne ce chiffre : sort « pas_au_dehors », et dites quels documents vous avez lus et ce que vous y avez trouvé à la place (un autre marché, une autre période, un chiffre sans source). Répondez en JSON : {\"hypotheses\": [{\"id\": \"H1\", \"sort\": \"trouvee|pas_au_dehors\", \"cabinet\": \"\", \"date_du_cabinet\": \"\", \"valeurs\": [{\"colonne\": \"A1\", \"fin\": \"2027-12-31\", \"mois\": 12, \"periode\": \"2027\", \"central\": {\"document\": \"D1\", \"ligne\": 12, \"phrase\": \"...\", \"ecrit\": \"65.0\", \"echelle\": \"milliard\"}, \"bas\": null, \"haut\": null, \"plus_ou_moins\": null}], \"recherches\": [{\"ou\": \"D2\", \"cherche\": \"...\", \"trouve\": \"...\"}]}]}. Une hypothèse sans période demandée prend la colonne \"\".",
     "rang_par_critere": {
       "autorite_publique": "tiers_publie",
       "publication_scientifique": "tiers_publie",
       "organisme_publiant_ses_estimations": "cabinet_cite"
     },
     "_rang_par_critere": "Q11 (2026-12-23) : un organisme qui publie sur sa propre page répond de ses chiffres, comme une société sur sa page de relations investisseurs (#144) — la phrase n'a pas à le nommer. Le critère écrit sous lequel M1 a admis la source décide : organisme public ou publication scientifique → tiers publié ; cabinet qui publie ses propres estimations → cabinet cité (son domaine le nomme). Toute autre source (presse) ne compte que par le cabinet nommé dans la phrase. Mesuré sur RVMD : 7 refus sur 10."
-  },
-  "modelisation": {
-    "_role": "Lot 4 (arbitrages du 2026-12-22 après le lot 3). *Ce que ferait un vrai fonds* : une grandeur que ni le dossier ni le dehors ne rendent se reconstruit comme un produit de grandeurs observables dont les unités se composent jusqu'à la sienne (le code le vérifie) ; chaque ingrédient introuvable peut à son tour être reconstruit, jusqu'à `profondeur_max` étages sous la ligne ; au-delà, il s'estime sur une classe de cas comparables. `unites` : la liste fermée des unités d'un ingrédient (dimension et facteur vers l'unité de base : un mois vaut 1/12 d'an) ; `dimension_des_variables` : la dimension des variables du classeur qui n'en ont pas chez M7 (une variable sans dimension — une année, une croissance — ne se modélise pas par un produit : elle s'estime). Rien ici n'est propre à une société ni à un secteur.",
-    "profondeur_max": 2,
-    "ingredients_min": 2,
-    "ingredients_max": 5,
-    "_ingredients_max": "Lot 4b-3 : au-delà de cinq grandeurs, une décomposition multiplie les incertitudes plus qu'elle ne les réduit ; refusée, nommée (rejouée par `verifier`). Lot 4b-3ter (Q5) : le plafond borne ce que la proposition apporte ; la durée ajoutée par le code (une au plus) n'y compte pas.",
-    "unites": {
-      "$": {
-        "dimension": {
-          "$": 1
-        },
-        "facteur": 1
-      },
-      "$/an": {
-        "dimension": {
-          "$": 1,
-          "an": -1
-        },
-        "facteur": 1
-      },
-      "$/unité": {
-        "dimension": {
-          "$": 1,
-          "unite": -1
-        },
-        "facteur": 1
-      },
-      "$/unité/an": {
-        "dimension": {
-          "$": 1,
-          "unite": -1,
-          "an": -1
-        },
-        "facteur": 1
-      },
-      "$/unité/mois": {
-        "dimension": {
-          "$": 1,
-          "unite": -1,
-          "an": -1
-        },
-        "facteur": 12
-      },
-      "$/client/an": {
-        "dimension": {
-          "$": 1,
-          "an": -1,
-          "unite": -1
-        },
-        "facteur": 1
-      },
-      "$/client/mois": {
-        "dimension": {
-          "$": 1,
-          "an": -1,
-          "unite": -1
-        },
-        "facteur": 12
-      },
-      "$/client": {
-        "dimension": {
-          "$": 1,
-          "unite": -1
-        },
-        "facteur": 1
-      },
-      "unités": {
-        "dimension": {
-          "unite": 1
-        },
-        "facteur": 1
-      },
-      "unités/an": {
-        "dimension": {
-          "unite": 1,
-          "an": -1
-        },
-        "facteur": 1
-      },
-      "clients": {
-        "dimension": {
-          "unite": 1
-        },
-        "facteur": 1
-      },
-      "clients/an": {
-        "dimension": {
-          "an": -1,
-          "unite": 1
-        },
-        "facteur": 1
-      },
-      "(0-1)": {
-        "dimension": {},
-        "facteur": 1
-      },
-      "an": {
-        "dimension": {
-          "an": 1
-        },
-        "facteur": 1
-      },
-      "mois": {
-        "dimension": {
-          "an": 1
-        },
-        "facteur": 0.08333333333333333
-      },
-      "/an": {
-        "dimension": {
-          "an": -1
-        },
-        "facteur": 1
-      }
-    },
-    "dimension_des_variables": {
-      "ventes_au_pic": {
-        "$": 1,
-        "an": -1
-      },
-      "depense_de_developpement": {
-        "$": 1,
-        "an": -1
-      },
-      "montant_annuel": {
-        "$": 1,
-        "an": -1
-      },
-      "probabilite_de_succes": {},
-      "probabilite_de_conclusion": {},
-      "part_du_chiffre_affaires": {},
-      "part_normative": {}
-    },
-    "classe_de_reference": {
-      "_role": "Un ingrédient estimé sur des cas comparables : bas, central, haut = quantiles des valeurs observées (interpolation linéaire), au moins `cas_min` cas distincts.",
-      "cas_min": 3,
-      "quantiles": [
-        0.25,
-        0.5,
-        0.75
-      ]
-    },
-    "repartition": {
-      "_role": "Un chiffre publié pour plusieurs lignes réunies se découpe par une clé : la part d'une ligne = produit de ses facteurs ÷ somme sur les lignes. Les rôles dans l'ordre : le premier est la règle simple (l'assiette : combien d'unités, de patients, de clients), les suivants des raffinements (l'intensité : combien chacun consomme, durée d'usage), pris seulement si `raffinement` est vrai et complets pour toutes les lignes ; chaque rôle d'une seule source pour toutes les lignes. Clé de règle simple incomplète : pas de découpage, le chiffre réuni reste un repère sur la somme des lignes.",
-      "roles": [
-        "assiette",
-        "intensite"
-      ],
-      "raffinement": true
-    },
-    "_unites_symetriques": "Lot 4b-3bis (Q2) puis lot 4b-3ter (arbitrage du 2026-12-22, Q4) : un seul compte, `unite` — une personne, un appareil, une entreprise. Les libellés « clients », « $/client/an »… restent pour que la proposition nomme naturellement ce qu'elle compte, mais ils ont la dimension des « unités ». Mesuré sur RVMD : avec deux comptes, 7 refus sur 8 comptaient le patient en « unités/an » et son prix « par client » — la distinction n'était pas tenue d'un ingrédient à l'autre. Perdue : la garde « nombre de clients × prix par appareil » (il manque le nombre d'appareils par client) ; elle n'avait attrapé aucune erreur avérée, l'erreur qu'elle visait est d'un ordre de grandeur et se voit au contrôle des valeurs (lot 4b-4).",
-    "populations": [
-      "unite"
-    ],
-    "duree_completee": {
-      "_role": "Lot 4b-3bis (arbitrage du 2026-12-22, Q3) : *ce que ferait un vrai fonds* — les présents = les arrivées par an × la durée pendant laquelle chacun reste (vrai pour des patients, des abonnés, des locataires). Une décomposition qui multiplie un flux (un compte de `populations` par an) par un prix par période laisse exactement une durée manquante : le code l'ajoute, nommée, à chercher (ses mots se formulent à la recherche, lot 4b-4). Seulement si : toutes les unités sont connues, il manque exactement « an », un seul ingrédient est un flux, aucun n'est déjà une durée. Mesuré sur RVMD : 20 refus d'unités sur 22 laissaient un an⁻², ni la consigne ni l'indice du renvoi ne l'ont corrigé.",
-      "unite": "an",
-      "nom": "Durée moyenne pendant laquelle chacun des « {flux} » reste payant"
-    }
-  },
-  "consensus_reconstitue": {
-    "_role": "Arbitrage du 2026-12-22 (après le lot 3, option a) : sans consensus publié, le fonds reconstitue le sien — bas, moyenne, haut des prévisions de courtiers nommés, la plus récente de chacun, publiées depuis moins de `mois_max` mois ; au moins `courtiers_min` courtiers distincts sur la même colonne, sinon chaque prévision reste un repère nommé.",
-    "courtiers_min": 3,
-    "mois_max": 3
-  },
-  "publiabilite": {
-    "_role": "Lot 4b-2 (étape 0, arbitrages du 2026-12-22). *Ce que ferait un vrai fonds* : avant de chercher, l'analyste sait ce qui se publie et ce qu'il fera s'il ne le trouve pas — il ne demande pas à la documentation la part de R&D de 2029, il part des derniers mois publiés. Le dossier se lit toujours (presque gratuit) ; le dehors ne voit que `dehors.variables`. `a_defaut` dit la suite d'une hypothèse restée introuvable : `historique` (étape 2 : les douze derniers mois publiés, la pente), `comparables` (étape 4 : classe de référence), `decomposer` (étape 3 : la proposition par le modèle), `repere` (se lit, ne se reconstruit jamais), `hors_recherche` (les comptes ou un calcul). Une grandeur absente se décompose ; sans dimension, elle s'estime sur des comparables. `actif` false : tout introuvable se décompose (règle simple). `concurrents_et_clients` : les grandeurs que les comptes d'un concurrent ou d'un client publient (lot 4b-4 : acteurs du marché de chaque ligne, dossiers légers).",
-    "actif": true,
-    "a_defaut": {
-      "part_du_chiffre_affaires": "historique",
-      "montant_annuel": "historique",
-      "depense_de_developpement": "historique",
-      "taux_d_impot": "historique",
-      "dilution_nette": "historique",
-      "taux_de_renouvellement": "historique",
-      "revenu_par_client": "historique",
-      "rythme_d_ecoulement": "historique",
-      "chiffre_affaires_de_la_ligne": "historique",
-      "part_de_marche": "historique",
-      "part_normative": "comparables",
-      "croissance_de_long_terme": "comparables",
-      "probabilite_de_succes": "comparables",
-      "probabilite_de_conclusion": "comparables",
-      "annee_du_pic": "comparables",
-      "fin_d_exclusivite": "comparables",
-      "annee_de_lancement": "comparables",
-      "taux_de_penetration": "comparables",
-      "part_consacree": "comparables",
-      "taille_du_marche": "decomposer",
-      "croissance_du_marche": "comparables",
-      "ventes_au_pic": "decomposer",
-      "population_observable": "decomposer",
-      "valeur_par_unite": "decomposer",
-      "depense_des_clients": "decomposer",
-      "base_installee": "decomposer",
-      "prix_unitaire": "decomposer",
-      "volumes": "decomposer",
-      "nombre_de_clients": "decomposer",
-      "prevision_de_la_direction": "repere",
-      "consensus_des_analystes": "repere",
-      "tresorerie_nette": "hors_recherche",
-      "nombre_d_actions": "hors_recherche",
-      "flux_de_tresorerie_disponible": "hors_recherche",
-      "mois_de_survie": "hors_recherche",
-      "emissions_nettes_d_actions": "hors_recherche"
-    },
-    "concurrents_et_clients": [
-      "part_de_marche",
-      "part_normative",
-      "taille_du_marche",
-      "prix_unitaire",
-      "valeur_par_unite",
-      "depense_des_clients",
-      "annee_du_pic",
-      "taux_de_penetration"
-    ]
-  },
-  "approche": {
-    "_genre_au_dehors": "Référentiel 1.10.0 (2026-12-22) : le genre de la collecte où une grandeur proposée se cherche ; ses mots suivent la règle de ce genre (contrat M2 1.3.0 : le web ouvert n'a pas de plafond de mots).",
-    "genre_au_dehors": "chiffres_de_marche",
-    "_role": "Lots 4b-1 et 4b-3 (étape 3 : les sous-jacents des moteurs manquants). *Ce que ferait un vrai fonds* : devant une case que ni le dossier ni le dehors ne remplissent, l'analyste la décompose en grandeurs qu'un AUTRE publie sous sa responsabilité (statistique publique, société comparable ou cliente, étude de marché, registre, prix publié), en partant large puis en filtrant jusqu'au périmètre de la ligne. Le modèle propose (aucun chiffre) en champs fixes ; le code tient le structurel : unités de la liste fermée composées jusqu'à la grandeur, nombre de grandeurs, champs remplis, genre du publieur dans `publieurs`, circularité (aucune grandeur n'est une hypothèse de la ligne, ni classée par `correspond_a` sur une hypothèse commandée pour la ligne, ni publiée par la société étudiée). Les lignes directrices de la consigne sont génériques, sans exemple sectoriel. Même début de message que la lecture du dossier (la chemise) : servi depuis le cache.",
-    "modele": "deepseek-ai/DeepSeek-V4.1-Flash-1017",
-    "temperature": 0,
-    "max_jetons": 4000,
-    "renvoi": true,
-    "_renvoi": "Une proposition refusée par le code (unités qui ne se composent pas, mots que la collecte refuserait, voie inconnue, sans réponse) est renvoyée UNE fois au modèle avec les refus nommés (#136) ; seules les hypothèses refusées sont reprises. Faux : la règle simple, sans renvoi (débrayage).",
-    "consigne": "Vous êtes analyste financier. On vous montre le dossier d'une société cotée (documents D1, D2…), puis une LIGNE de son modèle de prévision : ce qu'elle vend, la méthode qui la chiffre, ce que ses comptes publiés en disent, et les HYPOTHÈSES de cette ligne (H1, H2…) qu'on n'a trouvées ni dans le dossier ni dans les publications extérieures, avec ce qui a déjà été cherché. La méthode de la ligne est fixée : ne la changez pas. Votre rôle : décomposer chaque hypothèse en un PRODUIT de grandeurs que quelqu'un d'AUTRE que la société étudiée publie sous sa responsabilité. Vous ne donnez AUCUN chiffre : les chiffres seront cherchés ensuite.\nLignes directrices :\n1. Partez large puis filtrez : d'abord une population, une dépense ou un volume mesuré par un tiers, puis les parts qui le ramènent au périmètre de la ligne.\n2. Gardez le périmètre de la ligne (zone, clientèle, produit, période) et écrivez-le dans « perimetre ».\n3. Chaque grandeur a un publieur probable nommé (un organisme, une société, un cabinet) et son genre, pris dans « publieurs » et recopié tel qu'écrit.\n4. Un flux par an multiplié par un prix par an exige une durée (en « an » ou « mois ») : combien de temps chaque unité paie. Dans ce cas, donnez aussi « duree_au_dehors » pour l'hypothèse : les mots d'une recherche web en anglais qui trouveraient cette durée, avec le terme que les publications de ce métier emploient ; sinon laissez-le vide ; un flux par an multiplié par un prix unitaire n'en exige pas.\n5. Visez la valeur encaissée par le vendeur, nette des remises et des intermédiaires.\n6. Classez chaque grandeur dans le vocabulaire du classeur : « correspond_a » = la variable de « variables_du_classeur » qu'elle mesure, ou « aucune ». La part que prend la ligne ou la société est « part_de_marche » ; la part des clients ou utilisateurs qui adoptent l'offre est « taux_de_penetration ». Aucune grandeur n'est une hypothèse de la ligne (« hypotheses_de_la_ligne ») : ce serait circulaire.\n7. Entre « ingredients_au_moins » et « ingredients_au_plus » grandeurs, dont les unités, prises dans « unites » et recopiées telles qu'écrites, multipliées, donnent exactement « unite_visee ».\nPour chaque grandeur, tous les champs : « nom » (ce qu'on irait chercher, pas la grandeur visée elle-même), « unite », « perimetre », « publieur », « genre_du_publieur », « correspond_a », « au_dehors » (les mots d'une recherche web en anglais qui trouveraient sa publication). Ou « aucune » si aucune décomposition crédible n'existe, avec le motif. Le motif d'une modélisation dit ce qui manquait et pourquoi ses grandeurs se publient.\nRépondez par un objet JSON seul, sans texte autour :\n{\"hypotheses\": [{\"id\": \"H1\", \"voie\": \"modelisation\", \"motif\": \"…\", \"duree_au_dehors\": \"\", \"ingredients\": [{\"nom\": \"…\", \"unite\": \"<une des unites>\", \"perimetre\": \"…\", \"publieur\": \"…\", \"genre_du_publieur\": \"<un des publieurs>\", \"correspond_a\": \"<une variable ou aucune>\", \"au_dehors\": \"…\"}]},\n                {\"id\": \"H2\", \"voie\": \"aucune\", \"motif\": \"…\"}]}\nRendez une entrée pour CHAQUE hypothèse.",
-    "publieurs": {
-      "statistique publique": false,
-      "société comparable ou concurrente": false,
-      "client": false,
-      "étude de marché": false,
-      "registre ou autorité": false,
-      "prix publié": false,
-      "société étudiée": true
-    },
-    "_publieurs": "Lot 4b-3 : le genre du publieur d'une grandeur, liste fermée ; vrai = circulaire (un chiffre de la société étudiée est une hypothèse de son classeur ou ce que le dossier n'a pas rendu, jamais un sous-jacent) : la grandeur est refusée, nommée."
-  },
-  "grandeurs": {
-    "_role": "Lot 4b-4 (arbitrages du 2026-12-23). *Ce que ferait un vrai fonds* : la décomposition validée devient une liste de courses ; chaque grandeur se cherche chez qui la publie, un chiffre ne se garde qu'avec sa phrase et son auteur ; le produit se pose contre ce qu'on sait déjà (module `ordres`). Toute grandeur se cherche (Q7 révisée : on ne sait pas d'avance ce qui se publie ; la mesure le dira) ; une par phrase distincte.",
-    "duree": {
-      "termes": "average duration",
-      "_termes": "La durée ajoutée par le code est celle pendant laquelle une unité PAIE (un traitement, un abonnement, un contrat). Q14 (2026-12-23) : le code décide quand elle manque, la proposition donne les mots pour la chercher (« duree_au_dehors » : elle connaît le terme du métier) ; ces termes-ci, après le nom de la ligne, ne servent qu'à défaut. Mesuré : 0 durée trouvée sur 5 avec eux seuls."
-    },
-    "sans_periode": {
-      "parts_reconduites": true,
-      "_parts_reconduites": "Q9 (2026-12-23) : une part (sans dimension) publiée pour une année vaut pour les colonnes suivantes, reconduite et signalée dans la méthode de la grandeur ; un montant ne vaut que pour la colonne dont la période s'accorde (ou une grandeur commandée sans période). Coupé (règle simple) : chaque valeur à sa colonne."
-    },
-    "rang_prefere": [
-      "societe",
-      "tiers_publie",
-      "cabinet_cite"
-    ],
-    "_rang_prefere": "Q9 : plusieurs sources pour la même grandeur et la même colonne — bas = la plus basse, haut = la plus haute, central = la mieux rangée dans cet ordre ; à rang égal, la plus récente. Une seule source : l'écart du référentiel selon son rang (`dossier.ecart_d_un_chiffre_seul`).",
-    "bornes": {
-      "taille_du_marche": [
-        {
-          "sens": "plancher",
-          "variable": "chiffre_affaires_de_la_ligne",
-          "ferme": true
-        }
-      ],
-      "ventes_au_pic": [
-        {
-          "sens": "plafond",
-          "variable": "taille_du_marche",
-          "ferme": true
-        }
-      ]
-    },
-    "_bornes": "Q10 : ce qu'on sait déjà d'une ligne, posé contre son estimation par le module `ordres`. Une hypothèse estimée × la variable de la même ligne qui la borne : à la même colonne (publiée au classeur ou trouvée pendant le passage), la borne garde sa fermeté ; à défaut, la plus récente valeur connue de la ligne sert de borne souple (signal). Un marché ne peut pas être plus petit que les ventes de la ligne ; des ventes au pic pas plus grandes que leur marché.",
-    "systeme": "Vous êtes analyste financier. Vous répondez en JSON, en suivant la consigne donnée après les documents.",
-    "consigne": "CONSIGNE. Les documents ci-dessus {provenance} (D1, D2…, lignes numérotées L1, L2…, datés). Voici des GRANDEURS (G1, G2…) qui servent à reconstruire une hypothèse du modèle de prévision de la société nommée en tête : chacune a son nom, ce qu'elle couvre (« perimetre »), l'unité dans laquelle elle se calcule, qui la publie probablement et les périodes du modèle. Pour chaque grandeur, cherchez un chiffre ÉCRIT dans les documents, au même périmètre. Ne calculez rien, n'estimez rien, ne déduisez rien d'autres chiffres : un chiffre se recopie tel qu'il est écrit. Un chiffre ne compte que s'il est attribué, dans la phrase même, à qui le publie sous sa responsabilité (un organisme public, un registre, un cabinet d'études, une société), ou si le document est la publication même de cet organisme ou de cette société : nommez-le dans « cabinet » exactement comme il est écrit dans la phrase, et sa date dans « date_du_cabinet » si elle est écrite. L'estimation d'un journaliste ou d'un auteur qui ne cite personne ne compte pas. Plusieurs documents donnent la même grandeur : rendez chaque source, le code les compare. Pour chaque chiffre : « unite » est l'unité dans laquelle il est exprimé, prise dans la liste UNITÉS (une durée en mois : « mois » ; un prix par mois : « $/unité/mois ») — le code convertit ; une part a l'unité « (0-1) » et son chiffre s'écrit avec l'échelle pourcent ; la citation donne le document, la phrase recopiée mot pour mot, le chiffre tel qu'écrit (« ecrit », sans l'unité monétaire) et son échelle parmi unite, millier, million, milliard, pourcent. Chaque valeur dit la période que la source attribue au chiffre : « fin » (AAAA-MM-JJ), « mois » (12 pour une année) et « periode » (ses mots). « colonne » est la période du modèle dont la fin s'accorde à moins de {jours_d_ecart} jours avec celle du chiffre ; « colonne » vide pour une grandeur dont le modèle ne demande pas de période, ou pour une part (elle vaut aussi pour les années suivantes). Si aucun document ne donne la grandeur : sort « pas_trouvee », et dites quels documents vous avez lus et ce que vous y avez trouvé à la place. Répondez en JSON : {\"grandeurs\": [{\"id\": \"G1\", \"sort\": \"trouvee|pas_trouvee\", \"sources\": [{\"cabinet\": \"\", \"date_du_cabinet\": \"\", \"unite\": \"$/an\", \"perimetre_lu\": \"ce que couvre le chiffre publié\", \"valeurs\": [{\"colonne\": \"A1\", \"fin\": \"2027-12-31\", \"mois\": 12, \"periode\": \"2027\", \"citation\": {\"document\": \"D1\", \"phrase\": \"...\", \"ecrit\": \"65.0\", \"echelle\": \"milliard\"}}]}], \"recherches\": [{\"ou\": \"D2\", \"cherche\": \"...\", \"trouve\": \"...\"}]}]}.",
-    "provenance": {
-      "dossier": "sont ceux du dossier de la société (ses dépôts, présentations et annonces)",
-      "dehors": "ont été trouvés AU DEHORS du dossier de la société : publications d'organismes, d'autres sociétés, études citées, presse"
-    },
-    "unites_ecrites": {
-      "%": "(0-1)",
-      "pourcent": "(0-1)",
-      "part": "(0-1)"
-    },
-    "_unites_ecrites": "Mesuré le 2026-12-23 (NVDA) : une part rendue avec l'unité « pourcent » (son échelle) au lieu de « (0-1) » était refusée. Les noms qu'une lecture donne naturellement à une unité de la liste fermée, ramenés à elle par le code.",
-    "max_jetons": 16000,
-    "_max_jetons": "Mesuré le 2026-12-23 (NVDA, Hugging Face) : une lecture de trois grandeurs coupée à 8 000 jetons (les recherches dites par grandeur sont longues).",
-    "au_dossier_d_abord": true,
-    "_au_dossier_d_abord": "I6 (« dans le dossier d'abord ») pour TOUTES les grandeurs, pas seulement la durée (2026-12-23) : constaté sur RVMD, le rapport trimestriel publie les populations porteuses de la mutation que l'on cherchait au dehors. Ce que le dossier donne ne part pas en recherche payante.",
-    "mots_de_duree": {
-      "mois": [
-        "month",
-        "months",
-        "mois",
-        "monthly"
-      ],
-      "an": [
-        "year",
-        "years",
-        "an",
-        "ans",
-        "année",
-        "années",
-        "yr",
-        "yrs"
-      ]
-    },
-    "_mots_de_duree": "2026-12-23 : l'unité d'une durée se lit dans la phrase citée. Constaté sur RVMD : « Duration 2 years » rendu en « mois » → 2 mois, accepté."
   },
   "enquete": {
     "modele": "deepseek-ai/DeepSeek-V4.1-Flash-1017",
@@ -595,10 +131,27 @@
   "societe": {
     "reponses": 5,
     "bornes": {
-      "part_du_chiffre_affaires": [-0.5, 3], "part_normative": [-0.5, 1.5], "taux_d_impot": [0, 0.5], "dilution_nette": [-0.1, 0.5],
-      "croissance_de_long_terme": [-0.05, 0.06]
+      "part_du_chiffre_affaires": [
+        -0.5,
+        3
+      ],
+      "part_normative": [
+        -0.5,
+        1.5
+      ],
+      "taux_d_impot": [
+        0,
+        0.5
+      ],
+      "dilution_nette": [
+        -0.1,
+        0.5
+      ],
+      "croissance_de_long_terme": [
+        -0.05,
+        0.06
+      ]
     },
     "_bornes": "Ce qu'une réponse peut être, en fraction ; un montant n'a pas de borne ici. Croissance de long terme : au plus celle, nominale, de l'économie mondiale."
-  },
-  "_enquete": "Nombre de faits du carnet montrés pour une ligne, les plus récents d'abord."
+  }
 }

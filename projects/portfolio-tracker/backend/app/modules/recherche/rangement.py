@@ -13,6 +13,7 @@ import json
 from dataclasses import dataclass, replace
 from typing import Any, Mapping, Protocol, Sequence
 
+from app.modules.calcul import contrat as CA
 from app.modules.carnet import contrat as CN
 from app.modules.classeur import contrat as m7
 
@@ -96,10 +97,12 @@ def _calculs(retenus: Sequence[Any]) -> list[dict[str, Any]]:
                          "appui": g.origine, "poids": dict(c.poids).get(g.id, 0.0), "faits": list(g.cles)} for g in c.termes]} for c in retenus]
 
 
-def jugements_de(calculs: Sequence[Mapping[str, Any]]) -> dict[str, tuple[float, float, float]]:
-    """Les jugements d'une estimation rangée, sous le nom que le calcul leur donne ; une part jugée face à un autre produit ne vaut pas pour le produit seul."""
-    return {f"{c['nom']}.{t['id']}": (float(t["bas"]), float(t["central"]), float(t["haut"])) for c in calculs for t in c["termes"]
-            if t["genre"] == "jugement" and not str(t.get("appui") or "").startswith("jugée avec")}
+def derniere_de(calculs: Sequence[Mapping[str, Any]], vus: Sequence[str], seuls: Mapping[str, Sequence[float]] | None = None) -> CA.Derniere:
+    """Ce qu'une estimation rangée avait retenu, et sous quels faits ; une part jugée face à un autre produit ne vaut pas pour le produit seul (`seuls` : ce
+    qu'on avait jugé avant le partage)."""
+    ts = {f"{c['nom']}.{t['id']}": t for c in calculs for t in c["termes"] if t["genre"] == CA.JUGEMENT and not str(t.get("appui") or "").startswith("jugée avec")}
+    js = {k: (float(t["bas"]), float(t["central"]), float(t["haut"])) for k, t in ts.items()} | {k: (float(v[0]), float(v[1]), float(v[2])) for k, v in (seuls or {}).items()}
+    return CA.Derniere(js, frozenset(vus), {k: str(t.get("appui") or "") for k, t in ts.items()})
 
 
 async def ranger(depot: Depot, k: m7.Classeur, trajectoire: Any, *, emetteur: str, ligne: tuple[str, str], le: str) -> int | None:
@@ -117,6 +120,7 @@ async def ranger(depot: Depot, k: m7.Classeur, trajectoire: Any, *, emetteur: st
         raise EstimationRefusee(f"{' × '.join(x for x in ligne if x)} : aucune année estimée, rien à ranger")
     fond = {"emetteur": emetteur, "ligne": list(ligne), "ventes_vues": ventes_vues(k, ligne), "annees": annees, "manquent": manquent, "signaux": list(trajectoire.signaux),
             "modele": next((list(e.estimation.choix) for e in trajectoire.annees if e.estimation is not None and e.estimation.choix), []),
+            "vus": sorted({v for e in trajectoire.annees for v in e.vus}),
             "faits": sorted({f for a in annees for c in a["calculs"] for t in c["termes"] for f in t["faits"]})}
     return await depot.ranger({"emetteur": emetteur, "cle": _empreinte(fond), "le": le, "contenu": {**fond, "usd": trajectoire.usd}})
 
@@ -153,7 +157,7 @@ async def ranger_hypotheses(depot: Depot, k: m7.Classeur, s: Any, *, emetteur: s
            "calculees": list(j.calculees) if v == j.demande.moteur else [],
            "valeurs": [{"colonne": c, "bas": t[0], "central": t[1], "haut": t[2]} for c, t in cs.items()]} for j in s.jugees for v, cs in j.valeurs.items()]
     fond = {"emetteur": emetteur, "genre": SOCIETE, "vu": _vu(k), "hypotheses": hs, "manques": list(s.manques), "faits": sorted(s.cles), "estimations": sorted(s.estimations),
-            "exercices": {c.id: c.fin for c in k.colonnes if c.genre == m7.PROJECTION}}
+            "ventes_prevues": dict(s.ventes_prevues), "exercices": {c.id: c.fin for c in k.colonnes if c.genre == m7.PROJECTION}}
     return await depot.ranger({"emetteur": emetteur, "cle": _empreinte(fond), "le": le, "contenu": {**fond, "usd": s.usd}})
 
 
@@ -170,11 +174,12 @@ async def ranger_developpement(depot: Depot, k: m7.Classeur, d: Any, *, emetteur
         if e is not None and e.trio is not None:
             faits |= {f for x in e.estimation.retenus for g in x.termes for f in g.cles}
             hs.append({"ligne": list(c.ligne), "nom": c.nom, "variable": PIC, "appui": f"supposé approuvé, année {e.colonne} : " + " ; ".join(
-                f"{x.formule} (" + ", ".join(f"{g.id} {g.central:g}" for g in x.termes) + ")" for x in e.estimation.retenus), "calculees": [], "annee": e.colonne, "calculs": _calculs(e.estimation.retenus), "modele": list(e.estimation.choix), "signaux": list(e.signaux),
+                f"{x.formule} (" + ", ".join(f"{g.id} {g.central:g}" for g in x.termes) + ")" for x in e.estimation.retenus), "calculees": [], "annee": e.colonne, "calculs": _calculs(e.estimation.retenus), "modele": list(e.estimation.choix), "vus": sorted(e.vus), "seuls": {x: list(v) for x, v in e.estimation.juges.items()},
+                "signaux": list(e.signaux),
                 "valeurs": [{"colonne": "", "bas": e.trio[0], "central": e.trio[1], "haut": e.trio[2]}]})
     if not hs:
         raise EstimationRefusee("aucune ligne en développement jugée, rien à ranger")
-    fond = {"emetteur": emetteur, "genre": DEVELOPPEMENT, "vu": _vu(k, DEVELOPPEMENT), "hypotheses": hs, "manques": list(d.manques), "faits": sorted(faits), "estimations": [], "signaux": list(getattr(d, "signaux", ()))}
+    fond = {"emetteur": emetteur, "genre": DEVELOPPEMENT, "vu": _vu(k, DEVELOPPEMENT), "hypotheses": hs, "manques": list(d.manques), "faits": sorted(faits), "estimations": [], "signaux": list(d.signaux), "documents": d.documents}
     return await depot.ranger({"emetteur": emetteur, "cle": _empreinte(fond), "le": le, "contenu": {**fond, "taux_de_base": d.taux_de_base, "usd": d.usd}})
 
 

@@ -233,7 +233,7 @@ def grandeurs(k: m7.Classeur, carnet: CN.CarnetLu, base: CN.Base | None, ligne: 
                + f"{f.quoi} — {f.perimetre} — {f.periode or (f.debut + ' au ' + f.fin if f.fin else 'sans période')}{' (PRÉVU)' if f.statut == CN.PREVU else ''}"
                + _brut(f.publie, "$" in dim), f.bas, f.central, f.haut, sorted(dim.items()),
                unite=f.genre_d_unite if f.genre_d_unite in ("part", "croissance", "ratio") else "", debut=f.debut, fin=f.fin,
-               genre=CA.PREVISION if f.prevoit_ses_ventes else CA.FAIT, cles=(f.cle,),
+               genre=CA.PREVISION if f.prevoit_ses_ventes else CA.FAIT, cles=(f.cle,), propre=f.portee == CN.SOCIETE and f.genre_d_unite == "part",
                origine=f"{p.rang}{' ' + p.publieur if p.publieur else ''} {p.publie_le} « {p.phrase[:240]} »"
                        + (f" ; confirmé par {len(y.confirmations)} autre(s) source(s)" if y.confirmations else ""))
     return tuple(out)

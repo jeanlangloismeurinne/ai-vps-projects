@@ -272,22 +272,58 @@ MR = Joues()
 asyncio.run(C.trajectoire(KT, emetteur="X", ligne=L, colonnes=("2027", "2028", "2029"), plafond_usd=1.0, raison_sociale="X Inc.", moyens=MR, carnet=DT, le=LE))
 chk(lambda: MR.appels.count("cases") == 1, "[Q4] le modèle de la ligne se monte une fois, puis se déroule d'année en année")
 class Revise(Joues):
-    """Le même analyste, d'une autre humeur : il jugerait autrement s'il repartait de zéro."""
+    """Le même analyste, d'une autre humeur : il jugerait autrement s'il repartait de zéro. `touche` : les mots du fait neuf qu'il dit concerner la part servie."""
+    def __init__(self, touche="", element="servira"):
+        super().__init__()
+        self.touche, self.element = touche, element
+
     async def completer(self, *, consigne, message, temperature, max_jetons):
+        if "Des FAITS NEUFS sont arrivés" in consigne:
+            self.appels.append("touche")
+            el = next((x.split(" — ")[0] for x in message.splitlines() if x.startswith("E") and self.element in x), "E0")
+            f = next((x.split(" = ")[0] for x in message.split("FAITS NEUFS\n")[1].splitlines() if self.touche and self.touche in x), "F0")
+            return {"elements": [{"id": el, "faits": [f]}]}, self.prix
+        o, usd = await super().completer(consigne=consigne, message=message, temperature=temperature, max_jetons=max_jetons)
         if "Partez des REPÈRES CALCULÉS" in consigne:
             self.vus.append(message)
-        return await super().completer(consigne=consigne, message=message, temperature=temperature, max_jetons=max_jetons)
+            o = {"jugements": {k: {**v, "bas": .15, "central": .2, "haut": .25} if k == "part_servie" else v for k, v in o["jugements"].items()}}
+        return o, usd
+
+
+async def copie(d, *plus):
+    c = CN.DepotMemoire()
+    for n in await d.notes("X"):
+        await c.ranger({x: n[x] for x in ("emetteur", "genre", "cle", "le", "contenu")})
+    for f in plus:
+        await CN.noter(c, f)
+    return c
+
+
+def reviser(m, carnet_, der):
+    return asyncio.run(C.trajectoire(KE, emetteur="X", ligne=L, colonnes=("2027",), plafond_usd=1.0, raison_sociale="X Inc.", moyens=m, carnet=carnet_, le=LE, derniere=der, au_dehors=False))
+
+
+def part(t): return next(g.central for g in t.annees[0].estimation.retenus[0].termes if g.id == "part_servie")
 
 
 DER = asyncio.run(C.derniere_estimation(ET, "X", L))
+T22 = fait("Only 22% of eligible patients are treated.", "22", "t1", quoi="part des éligibles traités", unite="part", nature="a_une_date", echelle="pourcent", portee="societe", debut="", fin="")
 MV = Revise()
-TV = asyncio.run(C.trajectoire(KE, emetteur="X", ligne=L, colonnes=("2027",), plafond_usd=1.0, raison_sociale="X Inc.", moyens=MV, carnet=DT, le=LE, derniere=DER))
-chk(lambda: DER["modele"] and MV.appels.count("cases") == 0 and all("dernière estimation de cette MÊME période : part_servie = 0.45 / 0.5 / 0.55" in x for x in MV.vus) and TV.annees[0].trio == TE.annees[0].trio,
-    "[Q4] une estimation se révise : même modèle, derniers jugements sous les yeux de ceux qui jugent")
+TV = reviser(MV, DT, DER)
+chk(lambda: DER["modele"] and DER["vus"] and not {"cases", "juge", "touche"} & set(MV.appels) and TV.annees[0].trio == TE.annees[0].trio, "[Q4] rien de neuf : la même estimation, sans un appel au modèle")
+MT_ = Revise(touche="éligibles traités")
+TT = reviser(MT_, asyncio.run(copie(DT, T22)), DER)
+chk(lambda: part(TT) == .2 and part(TE) == .5 and "cases" not in MT_.appels and any("rouvert" in x and "éligibles traités" in x for x in TT.annees[0].estimation.motifs)
+    and not any("dernière estimation" in x or "0.5" in x.split("JUGEMENTS À DONNER")[1].split("AUTRES FAITS")[0] for x in MT_.vus), "[Q4] un fait neuf qui touche un jugement le rouvre, jugé à neuf, et on dit lequel")
+MS = Revise()
+TS = reviser(MS, asyncio.run(copie(DT, T22)), DER)
+chk(lambda: part(TS) == .5 and MS.appels.count("touche") == 3 and "juge" not in MS.appels, "[Q4] un fait neuf sans rapport ne rouvre rien")
+MC = Revise(touche="éligibles traités", element="chiffre publié employé")
+reviser(MC, asyncio.run(copie(DT, T22)), DER)
+chk(lambda: "cases" in MC.appels, "[Q4] un fait neuf qui touche un chiffre employé fait remonter le modèle de la ligne")
 DAUTRE = {**DER, "annees": [{**a, "fin": "2020-12-31"} for a in DER["annees"]]}
 MA = Revise()
-asyncio.run(C.trajectoire(KE, emetteur="X", ligne=L, colonnes=("2027",), plafond_usd=1.0, raison_sociale="X Inc.", moyens=MA, carnet=DT, le=LE, derniere=DAUTRE))
-chk(lambda: not any("MÊME période" in x for x in MA.vus), "[Q4] les jugements d'un autre exercice ne servent pas à celui-ci")
+chk(lambda: part(reviser(MA, DT, DAUTRE)) == .2 and "juge" in MA.appels, "[Q4] les jugements d'un autre exercice ne servent pas à celui-ci")
 TP = asyncio.run(C.trajectoire(KT, emetteur="X", ligne=L, colonnes=("2027", "2028"), plafond_usd=.004, raison_sociale="X Inc.", moyens=Joues(), carnet=CN.DepotMemoire(), le=LE))
 chk(lambda: any("2028" in x and "plafond" in x for x in TP.signaux), "[Q4] une année que le plafond empêche est nommée")
 sys.exit(B.summary())
