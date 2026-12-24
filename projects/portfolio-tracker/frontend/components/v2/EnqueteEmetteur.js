@@ -195,7 +195,7 @@ function Decide({ d, cols, onLancer, occupe }) {
         return (
           <div key={i} className="border-t border-gray-800 pt-2 space-y-1">
             <p className="text-sm text-gray-200">{i + 1}. {x.question || x.nom}</p>
-            <p className="text-gray-300">Notre position : {x.nom}, {x.quoi} : {fourchette(v, x.unite)}{c ? ` (${nomAnnee(c, cols)})` : ''}. <span className="text-amber-300">± {dollars(x.effet / 2)} par an</span></p>
+            <p className="text-gray-300">Notre position : {x.nom}, {x.quoi} : {fourchette(v, x.unite)}{c ? ` (${nomAnnee(c, cols)})` : ''}. <span className="text-amber-300">± {dollars(x.effet / 2)} par an</span>{x.autres.length > 0 && <span className="text-gray-500"> · pèsent aussi : {x.autres.join(' ; ')}</span>}</p>
             {x.pour && <Fait mot="Pour" f={x.pour} classe="text-emerald-300" />}
             {x.contre ? <><Fait mot="Contre" f={x.contre} classe="text-red-300" />{x.parce_que && <p className="text-gray-300">{x.parce_que}</p>}</> : d.le && <p className="text-gray-500">Contre : aucun fait du carnet ne s’impose. Ce n’est pas une preuve : il manque peut-être au carnet.</p>}
             {x.signe && <p className="text-gray-300"><span className="text-gray-500">Ce qu’on verrait en premier si nous nous trompons : </span>{x.signe}</p>}

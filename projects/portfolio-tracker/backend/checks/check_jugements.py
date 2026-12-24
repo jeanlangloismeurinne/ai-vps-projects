@@ -451,6 +451,8 @@ def jg(nom, effet, jugement="x", genre="ventes"):
 
 PG = {"tous": [jg("a", 50., "x"), jg("a", 60., "y"), jg("b", 40.), jg("c", 30.), jg("d", 20.)]}
 chk(lambda: [(j["nom"], j["jugement"]) for j in DB_.choisir(PG)] == [("a", "y"), ("b", "x"), ("c", "x")] and [j["nom"] for j in DB_.choisir({"tous": [jg("a", 60.), jg("b", 5.)]})] == ["a"] and DB_.choisir({"tous": []}) == [], "[J15] les débats : les lignes qui pèsent le plus, une fois chacune, trois au plus, jamais une poussière")
+cts = [{**jg(n_, e_), "ligne": ["#couts", n_], "valeurs": {"": {"bas": .0, "central": c_, "haut": 1.}}} for n_, e_, c_ in (("recherche", 26.64, .08), ("coût des ventes", 26.63, .28), ("frais", 9., .9))]
+chk(lambda: [j["nom"] for j in DB_.choisir({"tous": [jg("a", 60.), *cts]})] == ["a", "coût des ventes"] and DB_.choisir({"tous": cts})[0]["autres"][0].startswith("recherche"), "[J15] les coûts ne font qu'un débat, la marge, porté par le plus gros d'entre eux")
 FA = {"faits": [f_("k1", 1.), f_("k2", 2.), f_("k3", 3.), f_("k4", 4., aux=True)]}
 
 

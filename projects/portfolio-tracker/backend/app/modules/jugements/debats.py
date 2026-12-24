@@ -27,12 +27,22 @@ Appel = Callable[[str, str, float], Awaitable[Any]]
 _PHRASES = ("question", "parce_que", "signe")
 
 
+def _poids(j: Mapping[str, Any]) -> tuple[float, float]:
+    """Ce que sa fourchette déplace, à deux chiffres près ; à égalité, la plus grosse grandeur : entre deux coûts aussi incertains, celui qui prend le plus dans une vente."""
+    return float(f"{j['effet']:.1e}"), max((abs(t["central"]) for t in j["valeurs"].values()), default=0.0)
+
+
 def choisir(page: Mapping[str, Any]) -> list[dict[str, Any]]:
-    """Les lignes dont les fourchettes déplacent le plus le résultat, chacune par son jugement le plus lourd : au plus trois, jamais moins du dixième de la première."""
+    """Les lignes dont les fourchettes déplacent le plus le résultat, chacune par son jugement le plus lourd : au plus trois, jamais moins du dixième de la première. Les coûts ne font
+    qu'UN débat, la marge : un comité ne discute pas la recherche à part du coût des ventes (constaté le 2026-12-24 : un débat de trop, avec un fait contraire hors sujet)."""
     r, par = C.referentiel()["debats"], {}
     for j in page["tous"]:
-        par.setdefault((j["genre"] == "developpement", tuple(j["ligne"])), []).append(j)
-    js = sorted((max(xs, key=lambda j: j["effet"]) | {"autres": [j["quoi"] for j in sorted(xs, key=lambda j: -j["effet"])[1:3]]} for xs in par.values()), key=lambda j: (-j["effet"], j["nom"]))
+        par.setdefault(("#couts",) if j["ligne"][0] == "#couts" else (j["genre"] == "developpement", *j["ligne"]), []).append(j)
+    js = []
+    for xs in par.values():
+        xs = sorted(xs, key=_poids, reverse=True)
+        js.append(xs[0] | {"autres": [f"{j['nom']}, {j['quoi']}" for j in xs[1:3]]})
+    js.sort(key=lambda j: (-j["effet"], j["nom"]))
     return [j for j in js[:int(r["nombre"])] if j["effet"] > 0 and j["effet"] >= float(r["poids_min"]) * js[0]["effet"]]
 
 
@@ -94,6 +104,6 @@ def relire(contenu: Sequence[Mapping[str, Any]], page: Mapping[str, Any], matier
     for j in choisir(page):
         d = dits.get(tuple(_cle(j)))
         fait = lambda z: {k: faits[d[z]][k] for k in ("rang", "quoi", "publie", "phrase", "adresse")} if d and faits.get(d[z]) else None  # noqa: E731, B023
-        out.append({"nom": j["nom"], "quoi": j["quoi"], "unite": j["unite"], "valeurs": j["valeurs"], "effet": j["effet"], "question": d["question"] if d else "", "signe": d["signe"] if d else "",
+        out.append({"nom": j["nom"], "quoi": j["quoi"], "unite": j["unite"], "autres": j["autres"], "valeurs": j["valeurs"], "effet": j["effet"], "question": d["question"] if d else "", "signe": d["signe"] if d else "",
                     "parce_que": d["parce_que"] if d and fait("contre") else "", "pour": fait("pour"), "contre": fait("contre")})
     return contenu[0]["these"] if contenu else "", out

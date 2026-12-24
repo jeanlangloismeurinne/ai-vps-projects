@@ -14,7 +14,9 @@ D=app/modules/jugements/duree.py
 O=app/modules/jugements/noir.py
 E=app/modules/jugements/debats.py
 mutations=(
-"$E¦max(xs, key=lambda j: j[\"effet\"])¦xs[0]¦[J15] les débats"
+"$E¦        xs = sorted(xs, key=_poids, reverse=True)¦        pass¦[J15] les débats"
+"$E¦(\"#couts\",) if j[\"ligne\"][0] == \"#couts\" else¦¦[J15] les coûts ne font"
+"$E¦float(f\"{j['effet']:.1e}\")¦j[\"effet\"]¦[J15] les coûts ne font"
 "$E¦ and j[\"effet\"] >= float(r[\"poids_min\"]) * js[0][\"effet\"]¦¦[J15] les débats"
 "$E¦if n >= int(r[\"voix\"]) else¦if n >= 1 else¦[J15] deux voix"
 "$E¦        s = max(dites, key=lambda x: ((x[\"contre\"] == gagne[\"contre\"]) * 2 + (x[\"pour\"] == gagne[\"pour\"])))¦        s = dites[0]¦[J15] le fait que trois"
