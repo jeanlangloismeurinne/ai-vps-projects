@@ -136,3 +136,9 @@ Depuis que le déclencheur fait avancer de vrais dossiers, la production écrit 
 « Aucun résidu » se compte sur l'univers du test (`checks/_residu.py` : sociétés `FICTIVE-…`, domaines d'essai,
 documents fictifs), pour les six contrôles `*_persist` des modules reconstruits. Preuve du compte :
 `check_residu_persist.py` [U1]-[U4], `negatif_residu_persist.sh`.
+
+## L'enquête (M8), menée à côté du passage (contrat 1.4.0, 2026-12-24)
+
+`contrat.enqueter` : UN travail d'enquête par société à l'étude, hors de votre pause et de votre arrêt, une fois le classeur établi. Il ne vit pas dans le passage (un travail dure un quart d'heure, le
+passage s'arrête à dix minutes) : une tâche planifiée à part, sur sa connexion, sans transaction. Le pas `enquete` du parcours en lit l'avancement et déclare la dépense. Interrupteur `travail_de_fond`,
+**coupé** : sans lui, ni pas, ni dépense. Contrôle : `check_fond.py` [F4].

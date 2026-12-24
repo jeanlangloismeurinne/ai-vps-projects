@@ -20,7 +20,7 @@ from typing import Any, Mapping, Sequence
 from app.modules.classeur import contrat as m7
 from app.modules.recueil import contrat as m2
 
-VERSION_CONTRAT = "1.17.0"   # 1.17.0 (2026-12-23) : lignes pas encore vendues (calendrier, probabilité, ventes au pic). 1.16.0 (2026-12-23) : coûts, société et long terme jugés ensemble (079). 1.15.0 (2026-12-23) : estimations rangées, périmées, acceptées (078). 1.14.0 (2026-12-23) : `enqueter`, l'enquête de bout en bout sur une ligne. 1.13.0 (lot 4b-4 suite, Q11-Q14, 2026-12-23) : toute grandeur lue au dossier avant de partir au dehors, une chemise du dehors par décomposition, un organisme sur sa propre page répond de ses chiffres, mots de la durée donnés par la proposition ; 1.12.0 (lot 4b-4, 2026-12-23) : la recherche des grandeurs d'une décomposition gardée (courses au dehors, durée lue au dossier d'abord, sources combinées, colonnes non couvertes vides et nommées, contrôle des ordres de grandeur par le module `ordres`) ; 1.11.0 (2026-12-22) : plus de plafond de mots pour une recherche au web ouvert (contrat M2 1.3.0 : le plafond est propre au genre) — `mots_a_raccourcir` retiré ; 1.10.0 (lot 4b-3quater) : une phrase de recherche trop longue ne refuse plus, elle est à raccourcir (4b-4) ; 1.9.0 (lot 4b-3ter) : un seul compte (unités = clients), la durée ajoutée hors plafond ; 1.8.0 (lot 4b-3bis) : la durée complétée par le code (un flux × un prix par période), stabilité = gardée aux deux passages ; 1.7.0 (lot 4b-3) : étape 3 en champs fixes (périmètre, publieur et son genre), circularité et plafond d'ingrédients par le code, concordance de deux passages ; 1.6.0 (lot 4b-2) : étape 0, la suite d'un introuvable par la carte de publiabilité, rechange retirée de la proposition ; 1.2.0 : pente des coûts, calendrier propre, écart d'un chiffre seul ; 1.3.0 (lot 3) : le dehors ;
+VERSION_CONTRAT = "1.18.0"   # 1.18.0 (2026-12-24) : la page de synthèse, vos corrections et votre accord ; le travail de fond (080). 1.17.0 (2026-12-23) : lignes pas encore vendues (calendrier, probabilité, ventes au pic). 1.16.0 (2026-12-23) : coûts, société et long terme jugés ensemble (079). 1.15.0 (2026-12-23) : estimations rangées, périmées, acceptées (078). 1.14.0 (2026-12-23) : `enqueter`, l'enquête de bout en bout sur une ligne. 1.13.0 (lot 4b-4 suite, Q11-Q14, 2026-12-23) : toute grandeur lue au dossier avant de partir au dehors, une chemise du dehors par décomposition, un organisme sur sa propre page répond de ses chiffres, mots de la durée donnés par la proposition ; 1.12.0 (lot 4b-4, 2026-12-23) : la recherche des grandeurs d'une décomposition gardée (courses au dehors, durée lue au dossier d'abord, sources combinées, colonnes non couvertes vides et nommées, contrôle des ordres de grandeur par le module `ordres`) ; 1.11.0 (2026-12-22) : plus de plafond de mots pour une recherche au web ouvert (contrat M2 1.3.0 : le plafond est propre au genre) — `mots_a_raccourcir` retiré ; 1.10.0 (lot 4b-3quater) : une phrase de recherche trop longue ne refuse plus, elle est à raccourcir (4b-4) ; 1.9.0 (lot 4b-3ter) : un seul compte (unités = clients), la durée ajoutée hors plafond ; 1.8.0 (lot 4b-3bis) : la durée complétée par le code (un flux × un prix par période), stabilité = gardée aux deux passages ; 1.7.0 (lot 4b-3) : étape 3 en champs fixes (périmètre, publieur et son genre), circularité et plafond d'ingrédients par le code, concordance de deux passages ; 1.6.0 (lot 4b-2) : étape 0, la suite d'un introuvable par la carte de publiabilité, rechange retirée de la proposition ; 1.2.0 : pente des coûts, calendrier propre, écart d'un chiffre seul ; 1.3.0 (lot 3) : le dehors ;
 #                             1.4.0 (lot 4) : modélisation, classe de référence, clé de répartition, consensus reconstitué, rechange ;
 #                             1.5.0 (lot 4b-1) : la proposition par le modèle (méthode de rechange, ingrédients à chercher)
 NOM_DU_MODULE = "recherche"
@@ -837,3 +837,69 @@ async def ranger_developpement(depot: Any, classeur: m7.Classeur, developpement_
     """Range au même endroit que les hypothèses de société, sous le genre `developpement` ; s'accepte de la même façon."""
     from app.modules.recherche import rangement
     return await rangement.ranger_developpement(depot, classeur, developpement_, emetteur=emetteur, le=le)
+
+
+# ── La page de synthèse (étape 5, 2026-12-24) ───────────────────────────────────────────────────────
+def depots_de_la_page(connexion: Any) -> Any:
+    from app.modules.carnet import contrat as CN
+    from app.modules.recherche import page
+    return page.Depots(depot_des_estimations(connexion), depot_des_hypotheses(connexion), CN.depot_base(connexion), m7.depot_base(connexion))
+
+
+async def page_de_synthese(depots: Any, vue: m7.VueClasseur, *, le: str, cle: str = "", corrections: Sequence[Any] = ()) -> dict[str, Any]:
+    """Ce que vous relisez avant votre accord (année à venir, cinq jugements, exceptions, sondage) ; avec des corrections, l'aperçu. Rien d'écrit."""
+    from app.modules.recherche import page
+    return await page.montrer(depots, vue, le=le, cle_=cle, corrections=corrections)
+
+
+async def donner_accord(depots: Any, vue: m7.VueClasseur, *, cle: str, corrections: Sequence[Any] = (), auteur: str, le: str) -> int:
+    """Votre accord pour la société, corrections comprises ; rend le nombre de chiffres entrés au classeur. Dans une transaction."""
+    from app.modules.recherche import page
+    return await page.signer(depots, vue, cle_=cle, corrections=corrections, auteur=auteur, le=le)
+
+
+def accord_refuse() -> type[Exception]:
+    """L'erreur d'une page, d'une correction ou d'un accord refusé ; son message se montre tel quel."""
+    from app.modules.recherche import rangement
+    return rangement.EstimationRefusee
+
+
+# ── Le travail de fond (2026-12-24 ; migration 080) ─────────────────────────────────────────────────
+def depot_des_travaux(connexion: Any = None) -> Any:
+    from app.modules.recherche import fond
+    return fond.DepotMemoire() if connexion is None else fond.DepotBase(connexion)
+
+
+async def travailler(depot: Any, depots: Any, vue: m7.VueClasseur, faire: Any, *, le: str) -> Mapping[str, Any] | None:
+    """UN travail de fond, le prochain (une ligne vendue, les coûts, ou les produits à venir) ; None s'il n'y a rien à faire. Payant."""
+    from app.modules.recherche import fond
+    return await fond.travailler(depot, depots, vue, faire, le=le)
+
+
+def faire_reel(depots: Any, **kw: Any) -> Any:
+    """De quoi mener ces travaux : `emetteur`, `raison_sociale`, `moyens` (voir `moyens_reels`), `le`."""
+    from app.modules.recherche import fond
+    return fond.faire_reel(depots, **kw)
+
+
+async def vue_au_dossier(depot: Any, depots: Any, vue: m7.VueClasseur, *, le: str) -> Any:
+    """Où en est l'enquête et ce qu'elle a coûté depuis la dernière déclaration ; None sans classeur."""
+    from app.modules.recherche import fond
+    return await fond.vue_au_dossier(depot, depots, vue, le=le)
+
+
+def envoi_enquete() -> Any:
+    from app.modules.recherche import fond
+    return fond.EnvoiEnquete()
+
+
+async def ranger_envoi(depot: Any, envoi: Any) -> None:
+    """Range ce que le pas a déclaré (dans la transaction qui range l'état du dossier)."""
+    if envoi.declarees:
+        await depot.declarer(sorted(set(envoi.declarees)))
+
+
+def pas_enquete(nom: str, vue: Any, envoi: Any, *, apres: tuple[str, ...] = ()) -> Any:
+    """Le pas de l'enquête au chef de dossier : lit l'avancement du travail de fond, en déclare la dépense."""
+    from app.modules.recherche import fond
+    return fond.pas_enquete(nom, vue, envoi, apres=apres)

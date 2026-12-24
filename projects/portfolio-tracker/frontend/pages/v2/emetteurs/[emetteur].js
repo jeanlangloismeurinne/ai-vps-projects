@@ -7,6 +7,7 @@ import ComptesEmetteur from '../../../components/v2/ComptesEmetteur'
 import FiltresEmetteur from '../../../components/v2/FiltresEmetteur'
 import CarteEmetteur from '../../../components/v2/CarteEmetteur'
 import ClasseurEmetteur from '../../../components/v2/ClasseurEmetteur'
+import EnqueteEmetteur from '../../../components/v2/EnqueteEmetteur'
 import Repli from '../../../components/v2/Repli'
 
 const API = process.env.NEXT_PUBLIC_API_URL || 'http://localhost:8050'
@@ -343,6 +344,7 @@ export default function FicheEmetteur() {
           <Repli titre="Filtres"><FiltresEmetteur emetteur={emetteur} /></Repli>
           <Repli titre="Carte des sources de profit" resume="lignes, corrections, chat de l’analyste"><CarteEmetteur emetteur={emetteur} /></Repli>
           <Repli titre="Classeur de l’entreprise" resume="base, méthodes, hypothèses à remplir, vos gestes"><ClasseurEmetteur emetteur={emetteur} /></Repli>
+          <Repli titre="Synthèse de l’enquête" resume="année à venir, cinq jugements, votre accord"><EnqueteEmetteur emetteur={emetteur} /></Repli>
           {/* key : le formulaire repart des valeurs de la révision en vigueur après chaque correction */}
           <Repli titre="Corriger la fiche"><Corriger key={vue.fiche.revision} f={vue.fiche} emetteur={emetteur} onFait={setVue} /></Repli>
           <Repli titre="Sources admises" resume={`${vue.fiche.sources.length}`}><SourcesAdmises sources={vue.fiche.sources} /></Repli>

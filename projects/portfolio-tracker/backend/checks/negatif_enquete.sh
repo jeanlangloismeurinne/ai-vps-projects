@@ -32,6 +32,10 @@ mutations=(
 "app/modules/recherche/releve.py¦            modele = modele or e.estimation.choix¦            modele = ()¦[Q4] le modèle de la ligne"
 "app/modules/recherche/enquete.py¦ cles=(f.cle,),¦¦[Q4] l'estimation rangée"
 "app/modules/recherche/enquete.py¦    if au_pic: ¦    if False: ¦[Q3] au pic"
+"app/modules/recherche/enquete.py¦    if budgets and not au_pic:¦    if False:¦[Q3] une ligne ne vend pas plus"
+"app/modules/recherche/releve.py¦            ecart = 0.02 if dit(y.perimetre) == dit(fait.perimetre) else 0.25¦            ecart = 0.02 if dit(y.perimetre) == dit(fait.perimetre) else 9¦[Q4] ni sous un autre"
+"app/modules/recherche/enquete.py¦    budgets = [f for f in budgets if f.haut > vend / 10]¦    budgets = list(budgets)¦[Q3] un montant sans rapport"
+"app/modules/recherche/enquete.py¦    gardes = [i for i, x in enumerate(faits) if pose(x)][:n]¦    gardes = []¦[Q2] un gros carnet"
 )
 source "$(dirname "$0")/_negatif.sh"
 run_mutations

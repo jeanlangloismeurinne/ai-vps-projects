@@ -1,5 +1,5 @@
 {
-  "version": "1.13.0",
+  "version": "1.14.0",
   "_role": "Le référentiel de la recherche ciblée (M8) : ce que le code tient pour vrai sans modèle. Arbitrages du 2026-12-22 (`roadmap/V3/M8-recherche-ciblee.md` §4). Changer un seuil ici ne touche aucun fichier de code.",
   "perimetre": {
     "_role": "Arbitrage n° 1 : par poids jusqu'à couvrir `couverture` du chiffre d'affaires (une part non publiée compte par son parent, une seule fois), plus les hypothèses touchées par un débat ; toujours, quel que soit leur poids, les lignes de coûts et de la société et les lignes de dépense (plateformes, `statuts_toujours`) (ce que la valorisation lira du classeur). Le reste reçoit la tendance passée publiée, marquée comme telle.",
@@ -120,7 +120,11 @@
   "synthese": {
     "_role": "Arbitrage n° 2 (pilotage senior) : les `moteurs` hypothèses les plus lourdes montrées avec leurs trois valeurs et leur source ; `sondage` hypothèses entrées seules tirées au hasard hors des moteurs, dont vos verdicts donnent le taux d'erreur.",
     "moteurs": 5,
-    "sondage": 3
+    "sondage": 3,
+    "charges": ["cout_des_ventes", "recherche_developpement", "frais_commerciaux_administratifs"],
+    "effet_des_couts": {"besoin_en_fonds_de_roulement": "variation", "amortissements": "economie_d_impot"},
+    "annees_de_vie_d_un_produit": 10,
+    "_effet": "2026-12-24 : ce qu'un jugement déplace se dit en dollars de résultat par an, pour comparer une part de marché, un coût et une probabilité. `charges` : les charges d'exploitation ; un amortissement ne pèse que par l'impôt, un besoin en fonds de roulement que par ce dont il grandit ; une année de lancement gagnée vaut une année de ventes sur la vie du produit."
   },
   "pente": {
     "_role": "Arbitrages du 2026-12-22 (après le lot 2) : une ligne de coût se commande par son année 1 et son niveau de long terme ; le code calcule les années détaillées manquantes en pente régulière de l'année 1 jusqu'au niveau de long terme, atteint à la dernière année de convergence du classeur (`horizon` de M7) — bas, central et haut chacun sur sa pente. `methodes` : méthode de la ligne → variable du niveau de long terme (même unité que le moteur). Une année publiée par la source n'est jamais remplacée. Calendrier propre (aucune pente, les années manquantes restent à chercher, signal nommé) : (b) cassure dans l'historique de la ligne au classeur — le plus haut ratio publié au moins `cassure` fois le plus bas ; (c) une hypothèse de la ligne touchée par un débat de la carte. Le signal (a), un plan pluriannuel publié, se lit : ses années trouvées priment sur la pente.",
@@ -581,6 +585,12 @@
     "lignes_jusqu_a_l_echelle": 80,
     "tours_de_recherche": 2,
     "plafond_usd": 0.6
+  },
+  "fond": {
+    "_role": "Le travail de fond (2026-12-24) : une tâche vaine ou deux fois coupée ne se reprend pas avant `jours`, sauf si ce qu'elle regarde change ; `plafond_d_un_travail` en dollars, sous le plafond de la société.",
+    "jours": 30,
+    "interruptions_max": 2,
+    "plafond_d_un_travail": 0.6
   },
   "societe": {
     "reponses": 5,

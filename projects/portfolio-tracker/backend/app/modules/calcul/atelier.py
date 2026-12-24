@@ -281,7 +281,7 @@ async def _libre(appel: C.Appel, q: C.Question, faits: Sequence[C.Grandeur], uni
 
 async def estimer(appel: C.Appel, q: C.Question, faits: Sequence[C.Grandeur], unites: Mapping[str, Mapping[str, Any]],
                   *, bornes: Sequence[O.Borne] = (), choix: Sequence[Mapping[str, Any]] = (),
-                  precedent: Mapping[str, tuple[float, float, float]] | None = None) -> C.Estimation:
+                  precedent: Mapping[str, tuple[float, float, float]] | None = None, avant: Sequence[tuple[float, float, float]] = ()) -> C.Estimation:
     r = K.referentiel()
     calculs, motifs, manques, choix, juges = await G.par_calculs_types(appel, q, faits, choix, precedent)
     tenus, signaux = [], []
@@ -294,6 +294,19 @@ async def estimer(appel: C.Appel, q: C.Question, faits: Sequence[C.Grandeur], un
     # Un chemin contesté par un repère sort s'il en reste un qui ne l'est pas ; seul, il reste, signalé.
     sains = [(c, s) for c, s in tenus if not s] or tenus
     motifs += [f"écarté, contesté par un repère : {z}" for c, s in tenus if (c, s) not in sains for z in s]
+    if not sains and q.jeu == C.AU_PIC:      # rien de publié ne rattraperait une formule fausse : on dit ce qui manque
+        return C.Estimation((), None, (), (*motifs, "aucun calcul ne tient pour ce produit pas encore vendu"), tuple(manques), 1, str(r["version"]), choix=choix, juges=juges)
+    if not sains and avant:                      # une année lointaine que rien de publié ne porte : l'année d'avant, et une croissance qui s'use
+        try:
+            c, j = await G.suite(appel, q, faits, avant, int(r["jugements"]), bornes)
+        except G.Non as exc:
+            motifs.append(str(exc))
+        else:
+            v = O.controler(c.nom, c.bas, c.central, c.haut, bornes)
+            if v.tient:
+                return C.Estimation((c,), (c.bas, c.central, c.haut), (*v.signaux, "aucun budget ni clientèle publié ne porte sur cette année : prolongée depuis l'année d'avant"), tuple(motifs), (), 1,
+                                    str(r["version"]), choix=choix, juges={**juges, **j})
+            motifs += [f"ordre de grandeur : {z}" for z in v.refus]
     if not sains:
         e = await _libre(appel, q, faits, unites, bornes=bornes)
         return replace(e, motifs=(*motifs, "aucun calcul type ne tient : formule libre", *e.motifs), a_chercher=tuple(dict.fromkeys((*manques, *e.a_chercher))))

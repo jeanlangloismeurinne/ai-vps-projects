@@ -88,6 +88,14 @@ CP = asyncio.run(carnet(fait("We see peak sales of $14.5 billion.", "14.5", "d9"
                               prevoit_ses_ventes=True, qui="Truist")))
 chk(lambda: [(b.sens, b.ferme, b.valeur) for b in Q.bornes(classeur([None] * 3), CP, L, "2034", "2034-12-31", au_pic=True)] == [("plafond", True, 14.5e9)]
     and Q.bornes(classeur([None] * 3), CP, L, "2034", "2034-12-31") == (), "[Q3] au pic, une seule ligne ne dépasse pas ce qu'un tiers attend de tout le produit")
+CB = asyncio.run(carnet(fait("Customers will spend $700.0 million in 2027.", "700.0", "db", quoi="capex des clients", portee="monde", statut="prevu", debut="2027-01-01", fin="2027-12-31"),
+                       fait("One customer will spend $90.0 million in 2027.", "90.0", "dc", quoi="capex d'un client", portee="monde", statut="prevu", debut="2027-01-01", fin="2027-12-31")))
+chk(lambda: [(b.sens, b.ferme, round(b.valeur / 1e6)) for b in Q.bornes(classeur([None] * 3), CB, L, "A2", "2028-01-25")] == [("plafond", False, 700)] and Q.bornes(classeur([None] * 3), CB, L, "A3", "2029-01-25") == (),
+    "[Q3] une ligne ne vend pas plus que ses clients ne dépensent : le plus gros budget de la date, en signal")
+CP2 = asyncio.run(carnet(fait("The cap is $2.4 million in 2027.", "2.4", "dd", quoi="plafond par personne", portee="monde", statut="prevu", debut="2027-01-01", fin="2027-12-31")))
+chk(lambda: Q.bornes(classeur([0, 0, 198e6]), CP2, L, "A2", "2028-01-25") == (), "[Q3] un montant sans rapport avec les ventes de la ligne n'est pas le budget de ses clients")
+GROS = [N(rang=i, fait=N(dimension=(("an", 1),))) for i in range(95)] + [N(rang=99, fait=N(dimension=(("an", -1), ("unite", 1))))]
+chk(lambda: [x.rang for x in Q._a_montrer(GROS, 90)] == [*range(89), 99] and Q._a_montrer(GROS[-3:], 90) == GROS[-3:], "[Q2] un gros carnet montre d'abord ce sur quoi un calcul se pose")
 q = Q.question(classeur([1e9] * 3), L, "2028-01-25", raison_sociale="X", le=LE)
 chk(lambda: (q.debut, q.fin) == ("2027-01-26", "2028-01-25") and "3.5 trimestres" in q.texte, "[Q1] la question dit sa fenêtre et la distance à couvrir")
 
@@ -212,6 +220,9 @@ COPIE = {**rel("D1", WEB[1], "67,530", "malades", "unités/an", "monde")}
 r9 = mener((m9 := Joues(trouve=[COPIE])), (d9 := CN.DepotMemoire()))
 chk(lambda: any("libellé recopié" in x for x in m9.vus) and not any("67530" in n["contenu"].get("publie", "") for n in asyncio.run(d9.notes("X"))),
     "[Q4] le libellé d'un fait du carnet recopié sur un autre chiffre est refusé")
+AILLEURS = {**COPIE, "perimetre": "monde"}
+r13 = mener((m13 := Joues(trouve=[AILLEURS])), CN.DepotMemoire())
+chk(lambda: any("libellé recopié" in x for x in m13.vus), "[Q4] ni sous un autre périmètre, quand le chiffre n'a rien à voir")
 JUSTE = {**COPIE, "quoi": "nouveaux cancers, toutes formes"}
 r10 = mener(Joues(trouve=[JUSTE]), (d10 := CN.DepotMemoire()))
 chk(lambda: any("67530" in n["contenu"].get("publie", "") for n in asyncio.run(d10.notes("X"))), "[Q4] le même chiffre, dit pour ce qu'il est, entre")

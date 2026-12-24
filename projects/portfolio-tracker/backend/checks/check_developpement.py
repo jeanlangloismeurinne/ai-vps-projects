@@ -3,6 +3,7 @@
   [D1] calendrier et probabilité : médiane, cohérence des dates, majorité, bornes ; une preuve est une phrase du document
   [D2] les ventes au pic se demandent « supposé approuvé », à l'année du pic
   [D3] un chiffre isolé d'un graphique ne se rattache pas ; une unité mal orthographiée se lit ; « 55,000 » n'est pas « 55 000 milliers »
+  [D5] deux lignes d'un même marché se le partagent ; un client servi plus tôt manque ensuite
   [D4] ranger, relire à part des hypothèses de société, accepter
 """
 from __future__ import annotations
@@ -96,8 +97,26 @@ chk(lambda: (r := run(noter("~ 41,000 New Metastatic PDAC Patients Per Year in U
 
 # [D4]
 f = J.fait()
-t = N(id="population", central=41000.0, cles=(f.cle,))
-pic = N(trio=(3e9, 4.7e9, 6e9), colonne="2034", signaux=(), estimation=N(retenus=(N(formule="clients × prix", termes=(t,)),)))
+from app.modules.calcul import contrat as CA  # noqa: E402
+from app.modules.calcul import gabarits as G  # noqa: E402
+
+
+def calcul(pop, part):
+    """Un calcul par filtres, tel que le module le rend."""
+    x = {"population": (pop,) * 3, "etape": (.5,) * 3, "prix": (4e5,) * 3}
+    j = {"part_servie": part, "duree": (.4, .5, .6)}
+    b_, c_, h_, w, t_ = G.calculer("clients_par_filtres", x, j)
+    return CA.Calcul("clients_par_filtres", "clients × prix", "", b_, c_, h_, tuple(CA.Grandeur(i, i, *t_[i], (), genre=CA.JUGEMENT if i in j else CA.FAIT, unite="part" if i == "part_servie" else "an" if i == "duree" else "",
+                                                                                               cles=(f.cle,) if i == "population" else ()) for i, _ in w), tuple(w), ())
+
+
+def enq(li, pop, part, col="2034"):
+    c_ = calcul(pop, part)
+    tr_ = (c_.bas, c_.central, c_.haut)
+    return RV.Enquete(E, li, col, None, CA.Estimation((c_,), tr_, (), (), (), 1), tr_, None, (), 0, (), (), (), (), "", 0.0, 0.0)
+
+
+pic = enq(LS[0].cle, 41000.0, (.3, .5, .6))
 DEV = RV.Developpement(cs, {LS[0].cle: pic}, (), "Taux de succès 38 %", .1)
 d, cn = C.depot_des_hypotheses(), CN.DepotMemoire()
 rf = run(CN.noter(cn, f))
@@ -111,7 +130,38 @@ try:
 except Exception as exc:  # noqa: BLE001
     print("    (accord impossible :", type(exc).__name__, exc, ")")
 kr = K.retenir(KRV, [i.geste for i in K.gestes_en_vigueur(run(K.journal(depot, E)))])[0]
-chk(lambda: kr.case(LS[0].cle, "ventes_au_pic", "").central == 4.7e9 and kr.case(LS[0].cle, "annee_de_lancement", "").central == 2029 and not [c for c in kr.commande if c.ligne == LS[0].cle], "[D4] accepté, le classeur n'a plus rien à commander pour cette ligne")
+chk(lambda: kr.case(LS[0].cle, "ventes_au_pic", "").central == pic.trio[1] and kr.case(LS[0].cle, "annee_de_lancement", "").central == 2029 and not [c for c in kr.commande if c.ligne == LS[0].cle], "[D4] accepté, le classeur n'a plus rien à commander pour cette ligne")
 run(CN.rayer(cn, E, rang=rf, motif="mauvaise étiquette", auteur="gerant", le=LE))
 chk(lambda: run(C.hypotheses(d, cn, KRV, E, genre="developpement")).etat == "perimee", "[D4] un fait rayé périme les ventes au pic")
+
+# [D5] Deux produits de la société pour les mêmes malades se les partagent (RVMD : 101 % des malades servis, 2026-12-23).
+A5, B5 = ("alpha", "pdac 1l"), ("beta", "pdac 1l")
+PX = {A5: enq(A5, 40000, (.4, .6, .8)), B5: enq(B5, 16000, (.5, .7, .9)), ("beta", "crc 1l"): enq(("beta", "crc 1l"), 9000, (.1, .2, .3))}
+chk(lambda: DV.marches(PX) == {"pdac 1l": [A5, B5]} and DV.clients(PX[A5].estimation.retenus[0]) == 20000, "[D5] les lignes d'un même marché se reconnaissent, leurs clients se comptent avant la part servie")
+
+
+def part(a, b, c): return {"parts": {"P1": a, "P2": b, "autres": c}}
+def t3(c, d=.05): return {"bas": c - d, "central": c, "haut": c + d}
+
+
+OK5 = part(t3(.4), t3(.2), t3(.4))
+chk(lambda: DV.lire_partage({"P1": 1.0, "P2": .4}, [OK5, OK5, part(t3(.4), t3(.1), t3(.5)), None, part(t3(.7), t3(.3), t3(.4))])["P2"][1] == .2, "[D5] une répartition fait 1 ; la médiane des valides")
+chk(lambda: DV.lire_partage({"P1": 1.0, "P2": 1.0}, [part(t3(.6), t3(.7), t3(.1))] * 5) is None, "[D5] des parts qui dépassent le marché n'ont pas de majorité")
+chk(lambda: DV.lire_partage({"P1": 1.0, "P2": .1}, [OK5] * 5) is None, "[D5] un produit ne sert pas plus que son profil")
+
+
+class PasJoue:
+    k, carnet, emetteur, le, raison = N(lignes=[N(cle=x, nom=" ".join(x), genre="revenu") for x in (*PX, ("alpha", "pdac 2l"))], ligne=lambda c: True, cases=[N(ligne=("alpha", "pdac 2l"), variable=Q.VENTES, central=1.0)],
+                                        colonnes_publiees=lambda: []), CN.DepotMemoire(), E, LE, "X"
+    async def appel(self, consigne, message, temperature=0.0):
+        if "Citez ces couples" in message:
+            i = next(x.split(" = ")[0] for x in message.splitlines() if x.endswith("alpha pdac 2l"))
+            return {"couples": [{"avant": "P1", "apres": i, "pourquoi": "même produit, plus tôt"}]}
+        return OK5
+
+
+p5, s5 = run(RV._face_a_face(PasJoue(), [N(ligne=x, valeurs={"probabilite_de_succes": (.6, .7, .8), "annee_de_lancement": (2028, 2029, 2030)}) for x in PX], PX))
+servis = {li: DV.clients(p5[li].estimation.retenus[0]) * next(g.central for g in p5[li].estimation.retenus[0].termes if g.id == "part_servie") for li in (A5, B5)}
+chk(lambda: abs(servis[A5] - 8000) < 1e-6 and abs(servis[B5] - 4000) < 1e-6 and p5[A5].trio[1] < PX[A5].trio[1] and p5[("beta", "crc 1l")] == PX[("beta", "crc 1l")], "[D5] ensemble, ils servent 60 % du marché, pas 116 %")
+chk(lambda: len(s5) == 1 and "alpha pdac 2l" in s5[0] and "70%" in s5[0], "[D5] un client servi plus tôt manquera ensuite : dit, avec sa probabilité")
 sys.exit(B.summary())

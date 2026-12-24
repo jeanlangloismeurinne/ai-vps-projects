@@ -7,7 +7,7 @@
 > |---|---|
 > | Comment décider et poser un arbitrage — **à lire à chaque session, en premier** | `roadmap/V3/PRINCIPES-FONDATEURS.md` |
 > | Où on en est, prochain pas | `roadmap/V3/00-REPRISE.md` |
-> | Texte INTÉGRAL d'une convention (#1 → #151) | **`CONVENTIONS.md`** — `grep -n "#NN" CONVENTIONS.md` |
+> | Texte INTÉGRAL d'une convention (#1 → #153) | **`CONVENTIONS.md`** — `grep -n "#NN" CONVENTIONS.md` |
 > | V0/V1, schéma, liste des migrations, endpoints, scheduling, DataService, env | **`REFERENCE.md`** |
 > | Les règles durables (charte d'un module, garde-fous) | `roadmap/V3/principe-directeur.md` |
 > | Le plan (modules M0-M11) et le schéma des blocs | `roadmap/V3/07-avant-comite.md`, `roadmap/V3/ARCHITECTURE-CIBLE.md` |
@@ -206,3 +206,5 @@ vit dans `roadmap/V3/` ; l'historique V0/V1/V2 sous `roadmap/archive/`. Protocol
 - #149 aperçu d'article payant = signal : pièce d'origine (lieux de la fiche) ou reprise sous licence reconnue par le code (agence nommée + phrase entière commune + plus longue) ; jamais rangé tel quel
 - #150 un PDF se garde brut et se lit par M3 (page gardée, bibliothèque épinglée) ; page refusée d'un lieu de la fiche = texte du moteur en entier, après les originaux, mention « original non obtenu »
 - #151 l'écran montre une citation à sa place, dans la lecture sous laquelle elle a été citée (page si courante, manque nommé) ; un contrôle en base compte son résidu sur l'univers du test (`checks/_residu.py`)
+- #152 chaque restriction d'une population a son nom et ne sert qu'une fois ; un maximum, un seuil, un pourcentage sans base dite n'est pas un multiplicateur ; un marché se partage une fois entre les produits de la société
+- #153 un travail long ne tient ni passage ni transaction : sa tâche, sa connexion, son journal ; un seul outil de mesure à la fois, jamais pendant la suite

@@ -29,7 +29,7 @@ from typing import Any, AsyncContextManager, Callable, Mapping, Protocol, Sequen
 
 from app.modules.emetteurs.contrat import UTILISATEUR  # noqa: F401 — l'auteur des gestes de l'écran (détenteur : M1)
 
-VERSION_CONTRAT = "1.3.0"
+VERSION_CONTRAT = "1.4.0"   # 1.4.0 (2026-12-24) : l'enquête, menée à côté du passage (`enqueter`)
 NOM_DU_MODULE = "etude"
 
 # Ce qu'un passage a fait sur un dossier.
@@ -181,6 +181,8 @@ class Monde:
     cartes: Any = None      # le rangement de la carte (M6) ; absent : rangée en mémoire le temps du passage
     lecteur_carte: Any = None  # le modèle qui relève, classe et relit la carte (M6) ; absent : la carte attend
     classeurs: Any = None   # le rangement du classeur (M7) ; absent : rangé en mémoire le temps du passage
+    travaux: Any = None     # le journal des travaux de l'enquête (M8) ; absent : le dossier n'a pas de pas d'enquête
+    pages: Any = None       # les rangements de l'enquête (M8 : estimations, hypothèses, carnet, classeurs)
 
 
 # ── LA lecture ──────────────────────────────────────────────────────────────────────────────
@@ -217,6 +219,29 @@ async def traiter_les_dossiers(monde: Monde, *, le: str, delai_par_dossier_s: fl
     return await coeur.traiter_les_dossiers(monde, le=le, delai_par_dossier_s=delai_par_dossier_s)
 
 
+async def enqueter(monde: Monde, *, le: str, faire: Callable[[str], Any]) -> list[Mapping[str, Any]]:
+    """Le travail de fond de l'enquête (M8) : UN travail par société à l'étude, hors pause et hors arrêt, une fois son classeur établi. À appeler
+    HORS du passage, sans transaction : un travail prend un quart d'heure. `faire` : pour une société, de quoi mener ses travaux. Rien tant que
+    l'interrupteur `travail_de_fond` est coupé."""
+    from . import coeur
+    return await coeur.enqueter(monde, le=le, faire=faire)
+
+
+def faire_en_base(connexion: Any, *, outils: Any, clef_modele: str, le: str) -> Callable[[str], Any]:
+    """De quoi mener les travaux d'enquête d'une société (`enqueter`), tout en base sur la connexion de l'appelant."""
+    from app.modules.connaissance import contrat as K
+    from app.modules.emetteurs import contrat as E
+    from app.modules.recherche import contrat as M8
+    from app.modules.recueil import contrat as R
+
+    async def faire(emetteur: str) -> Any:
+        m1 = E.depot_base(connexion)
+        moyens = M8.moyens_reels(emetteur=emetteur, connaissance=K.depot_base(connexion), recueil=R.depot_base(connexion), emetteurs=m1, outils=outils,
+                                 evaluateur=R.evaluateur_reel(outils, clef_modele=clef_modele), modele=R.modele_reel(outils, clef_modele=clef_modele), le=le)
+        return M8.faire_reel(M8.depots_de_la_page(connexion), emetteur=emetteur, raison_sociale=(await E.lire_fiche(m1, emetteur)).raison_sociale, moyens=moyens, le=le)
+    return faire
+
+
 def monde_en_base(connexion: Any, *, outils: Any = None, evaluateur: Any = None,
                   lecteur_filtres: Any = None, lecteur_carte: Any = None) -> Monde:
     """Le monde de la tâche planifiée : tous les dépôts en base sur UNE connexion que l'appelant
@@ -230,13 +255,15 @@ def monde_en_base(connexion: Any, *, outils: Any = None, evaluateur: Any = None,
     from app.modules.classeur import contrat as CLASSEUR
     from app.modules.filtres import contrat as FILTRES
     from app.modules.emetteurs import contrat as E
+    from app.modules.recherche import contrat as M8
     from app.modules.recueil import contrat as R
     return Monde(etude=depot_base(connexion), chef=CD.depot_base(connexion), emetteurs=E.depot_base(connexion),
                  recueil=R.depot_base(connexion), connaissance=K.depot_base(connexion), outils=outils,
                  evaluateur=evaluateur, transaction=connexion.transaction,
                  comptes=COMPTES.depot_base(connexion), filtres=FILTRES.depot_base(connexion),
                  lecteur_filtres=lecteur_filtres, cartes=CARTE.depot_base(connexion), lecteur_carte=lecteur_carte,
-                 classeurs=CLASSEUR.depot_base(connexion))
+                 classeurs=CLASSEUR.depot_base(connexion), travaux=M8.depot_des_travaux(connexion),
+                 pages=M8.depots_de_la_page(connexion))
 
 
 async def valider_carte(monde: Monde, dossier: str, *, carte: str, auteur: str, motif: str, le: str,
@@ -303,8 +330,8 @@ def lecture_humaine() -> dict[str, bool]:
 
 __all__ = [
     "VERSION_CONTRAT", "NOM_DU_MODULE", "UTILISATEUR", "AVANCE", "RIEN_DE_NEUF", "DEJA_EN_COURS", "NON_ETUDIE", "INTERROMPU",
-    "monde_en_base",
+    "monde_en_base", "faire_en_base",
     "GesteRefuse", "Etude", "Passage", "EtudeLue", "Depot", "DepotMemoire", "depot_base", "Monde",
-    "lire_etudes", "mettre_a_l_etude", "passer", "traiter_les_dossiers", "enregistrer_acte",
+    "lire_etudes", "mettre_a_l_etude", "enqueter", "passer", "traiter_les_dossiers", "enregistrer_acte",
     "lever_pause", "relancer", "vue_ecran", "lecture_humaine", "intervalle_min",
 ]

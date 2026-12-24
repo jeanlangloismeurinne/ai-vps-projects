@@ -39,6 +39,7 @@ from app.modules.comptes import contrat as COMPTES
 from app.modules.connaissance import contrat as K
 from app.modules.emetteurs import contrat as E
 from app.modules.filtres import contrat as FILTRES
+from app.modules.recherche import contrat as M8
 from app.modules.recueil import contrat as R
 
 from .contrat import (
@@ -106,7 +107,8 @@ def parcours(dossier: str, *, fiche: Any, demandes: Sequence[R.Demande], vue_rec
              envoi_filtres: FILTRES.EnvoiFiltres | None = None,
              vue_carte: CARTE.VueCarte | None = None,
              envoi_carte: CARTE.EnvoiCarte | None = None,
-             vue_classeur: CLASSEUR.VueClasseur | None = None) -> list[CD.Pas]:
+             vue_classeur: CLASSEUR.VueClasseur | None = None,
+             vue_enquete: Any = None, envoi_enquete: Any = None) -> list[CD.Pas]:
     """Le parcours d'un dossier aujourd'hui : la fiche, la collecte des besoins, le suivi de
     l'évaluation des sources qu'elle rencontre, la mise en lecture, les comptes (M4, qui demandent au
     fil du dossier ce qui leur manque). Chaque module accepté y ajoutera son pas."""
@@ -133,6 +135,8 @@ def parcours(dossier: str, *, fiche: Any, demandes: Sequence[R.Demande], vue_rec
         # M6 lot 3b : le web y rencontre des sources que la collecte initiale n'avait pas vues) ; sinon fait trop
         # tôt, il ne déclarerait jamais ce que l'évaluateur coûte ensuite. Personne n'en dépend : il ne retient rien.
         R.pas_evaluation(noms["evaluation"], dossier, vue_recueil, envoi, apres=(noms["collecte"], noms["carte"])),
+        # L'enquête (M8) : menée à côté du passage (`enqueter`) ; son pas en lit l'avancement et en déclare la dépense.
+        *([M8.pas_enquete(noms["enquete"], vue_enquete, envoi_enquete, apres=(noms["classeur"],))] if envoi_enquete is not None else ()),
     ]
 
 
@@ -351,6 +355,16 @@ async def _passer(monde: Monde, dossier: str, *, le: str) -> Passage:
     except Exception as exc:  # noqa: BLE001
         pannes.append(f"classeur : {type(exc).__name__}: {exc}")
 
+    # 3 sexies. Où en est l'enquête (M8) : lue ici, jamais menée ici — un travail dure plus longtemps qu'un passage.
+    vue_enquete = envoi_enquete = None
+    if bool(referentiel()["travail_de_fond"]) and monde.travaux is not None:
+        envoi_enquete = M8.envoi_enquete()
+        try:
+            if vue_classeur is not None:
+                vue_enquete = await M8.vue_au_dossier(monde.travaux, monde.pages, vue_classeur, le=le)
+        except Exception as exc:  # noqa: BLE001
+            pannes.append(f"enquête : {type(exc).__name__}: {exc}")
+
     # 4. Avancer et ranger, ensemble ou pas du tout.
     avant = apres = None
     try:
@@ -368,7 +382,7 @@ async def _passer(monde: Monde, dossier: str, *, le: str) -> Passage:
                                                           emetteur=dossier),
                            envoi=envoi, vue_comptes=vue_comptes, vue_filtres=vue_filtres,
                            envoi_filtres=envoi_filtres, vue_carte=vue_carte, envoi_carte=envoi_carte,
-                           vue_classeur=vue_classeur)
+                           vue_classeur=vue_classeur, vue_enquete=vue_enquete, envoi_enquete=envoi_enquete)
             debut = avant
             if vue_filtres is not None and vue_filtres.a_declarer and referentiel()["pas"]["filtres"] in avant.faits:
                 # Une lecture refaite sur un pas déjà fait : sa dépense est à déclarer, le pas repasse.
@@ -389,11 +403,17 @@ async def _passer(monde: Monde, dossier: str, *, le: str) -> Passage:
                 # Un classeur refait sur un pas déjà fait (carte revalidée, comptes changés) : le pas repasse.
                 debut = CD.rouvrir(debut, referentiel()["pas"]["classeur"], pas,
                                    motif="classeur refait : la carte retenue, les comptes ou la méthode ont changé")
+            if (vue_enquete is not None and (vue_enquete.a_declarer or vue_enquete.plan.restent)
+                    and referentiel()["pas"]["enquete"] in debut.faits):
+                debut = CD.rouvrir(debut, referentiel()["pas"]["enquete"], pas,
+                                   motif="enquête à reprendre : une estimation ne vaut plus, ou un travail s'est ajouté")
             apres = CD.avancer(debut, pas, lecture_humaine=referentiel()["lecture_humaine"])
             depot.ranger(dossier, apres.vers_dict())
             await R.ranger_envoi(monde.recueil, envoi)
             await FILTRES.ranger_envoi(depot_filtres, envoi_filtres)
             await CARTE.ranger_envoi(depot_carte, envoi_carte)
+            if envoi_enquete is not None:
+                await M8.ranger_envoi(monde.travaux, envoi_enquete)
             await monde.chef.refermer(dossier, depot)
     except Exception as exc:  # noqa: BLE001 — rien n'est rangé ; le passage suivant reprendra
         pannes.append(f"avancement du dossier : {type(exc).__name__}: {exc}")
@@ -428,6 +448,27 @@ async def traiter_les_dossiers(monde: Monde, *, le: str, delai_par_dossier_s: fl
                         detail=f"passage arrêté après {delai:g} s : le dossier reprendra au passage suivant")
             await monde.etude.noter_passage(asdict(p))
             rendus.append(p)
+    return rendus
+
+
+async def enqueter(monde: Monde, *, le: str, faire: Any) -> list[Mapping[str, Any]]:
+    """Voir `contrat.enqueter`."""
+    rendus: list[Mapping[str, Any]] = []
+    if not bool(referentiel()["travail_de_fond"]) or monde.travaux is None:
+        return rendus
+    for e in await monde.etude.etudes():
+        dossier = e["dossier"]
+        etat = await _peek(monde, dossier)
+        if etat.arret is not None and etat.arret.motif == CD.ARRET_PAUSE_DEPENSE:
+            continue                                    # votre pause : rien de payant
+        if monde.filtres is not None and await FILTRES.arrete(monde.filtres, dossier) is not None:
+            continue
+        vue = await classeur_du_dossier(monde, dossier)
+        if vue.rangee is None or not vue.a_jour or vue.rangee.classeur.etat == CLASSEUR.PAS_DE_BASE:
+            continue
+        t = await M8.travailler(monde.travaux, monde.pages, vue, await faire(dossier), le=le)
+        if t is not None:
+            rendus.append(t)
     return rendus
 
 

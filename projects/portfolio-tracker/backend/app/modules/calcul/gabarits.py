@@ -90,6 +90,66 @@ GAB={
             "depense_recente":("$/an","le MÊME budget, mêmes clients, pour l'année en cours",True),
             "ventes_recentes":("$/an","les ventes de la LIGNE sur cette même année en cours",True)},
    "jugements":{"evolution_de_la_part":("ratio","part du budget qui revient à la ligne pendant la fenêtre ÷ part actuelle (1 = inchangée)")}}}
+# Un produit pas encore vendu, supposé approuvé : chaque restriction de la population a son nom et ne sert qu'une fois.
+FILTRES={"profil":"la part qui a la caractéristique visée par ce produit (une mutation, une taille d'entreprise, un type de machine)",
+         "etape":"la part qui parvient au stade où ce produit s'emploie (stade de la maladie, ligne de traitement, renouvellement d'équipement)",
+         "acces":"la part de ceux-là qui achète ou reçoit réellement un produit de ce genre, quel que soit le fournisseur"}
+PIC={"clients_par_filtres":{"quand":"un produit pas encore vendu, supposé approuvé, à l'année de ses plus hautes ventes",
+   "cases":{"population":("unités/an","la population de départ : combien de clients possibles nouveaux par an, sur un territoire dit",True),
+            **{k:("part",v,False) for k,v in FILTRES.items()},
+            "prix":("$/unité/an ou $/unité","le prix par client de ce produit ; à défaut celui, réellement pratiqué, du produit le plus proche",True),
+            "remise":("part","la remise entre prix affiché et prix encaissé, si le prix est un prix affiché",False),
+            "duree":("an","combien de temps un client paie EN MOYENNE — jamais une survie, jamais une durée maximale",False)},
+   "jugements":{**{k:("part",v) for k,v in FILTRES.items()},"part_servie":("part","part de ces clients que CE produit servira, face aux concurrents et aux autres produits de la société"),
+                "remise":("part","remise entre prix affiché et encaissé"),"duree":("an","durée MOYENNE de paiement d'un client, en ANNÉES"),
+                "reste_du_monde":("ajout","ventes que la société fera elle-même HORS du territoire de la population ÷ ventes sur ce territoire (0 : aucune ; prix et accès y diffèrent souvent beaucoup)")}}}
+# Au-delà de ce que les faits portent : l'année d'avant, et une croissance qui s'use. Jamais proposé au choix : seulement quand rien d'autre ne tient.
+SUITE={"suite_de_l_annee":{"quand":"aucun budget ni clientèle publié ne porte sur cette année",
+   "cases":{"ventes_annee_avant":("$/an","notre estimation de l'année d'avant",True)},
+   "jugements":{"croissance_annuelle":("croissance","croissance de cette année sur la précédente ; une activité qui grandit vite ralentit d'année en année, et ne dépasse pas durablement ce que ses clients peuvent payer")}}}
+DEF={**GAB,**PIC,**SUITE}
+NATURES=("observe","maximum","seuil","suppose","provisoire")
+_NON_OBSERVE=re.compile(r"\bthreshold|\bseuil|\bassum(?:ed|ption)|\bsuppos|\bhypoth[eè]|\bmaxim(?:um|al)\w*|\bup to\b|\bcost-effective price",re.I)
+C_PIC="""
+CE GABARIT DEMANDE DEUX CHOSES DE PLUS.
+(1) Chaque filtre (profil, etape, acces) porte "etat" : "fait" (des faits du carnet le donnent), "inclus" (la population choisie est DÉJÀ restreinte EXACTEMENT à ceux-là ; recopiez alors dans "mots" les mots du fait de population qui le disent ; une restriction plus large que celle du produit — toute une famille de mutations pour une seule, toutes les entreprises pour les grandes — n'est PAS incluse), "a_juger" (ni l'un ni l'autre). Deux filtres ne portent jamais sur la même restriction. Un fait d'une autre maladie ou d'un autre marché ne remplit pas un filtre.
+(2) Chaque case remplie porte "nature" : "observe" (constaté ou réellement pratiqué), "maximum" (une borne, une durée maximale), "seuil" (un prix ou un niveau qu'il faudrait), "suppose" (posé par un auteur pour son calcul), "provisoire" (un essai dont le suivi n'est pas fini). Seul un chiffre observé remplit une case ; les autres éclairent un jugement.
+Rendez aussi "territoire" : celui de la population choisie (« États-Unis », « monde »…).
+Exemple : {"gabarits": [{"gabarit": "clients_par_filtres", "utilisable": true, "territoire": "États-Unis", "cases": {"population": {"faits": ["F3"], "combinaison": "", "nature": "observe", "ecart": "identique", "difference": ""}, "profil": {"etat": "inclus", "mots": "RAS mutant", "faits": []}, "etape": {"etat": "fait", "faits": ["F7"], "combinaison": "", "nature": "observe", "ecart": "identique", "difference": ""}, "acces": {"etat": "a_juger", "faits": []}, "prix": {"faits": ["F9"], "combinaison": "", "nature": "observe", "ecart": "plus_large", "difference": "prix d'un autre produit de la société"}}, "manque": []}]}"""
+def _mots(x): return re.findall(r"[^\W_]+",str(x or "").casefold())
+def _dit_le_profil(segment,texte):
+    """Le segment de la ligne (« KRAS G12D », « RAS G12 / RAS mutant ») se lit-il dans le fait ? Une variante suffit, tous ses mots y sont (« RAS » pour « KRAS »)."""
+    t=set(_mots(texte))
+    return any(ms and all(m in t or any(len(z)>2 and m.endswith(z) for z in t) for m in ms) for ms in (_mots(v) for v in re.split(r"[/,;]",segment)))
+def preparer_pic(n,g,F,segment=""):
+    """Le gabarit d'un produit pas encore vendu : états des filtres et natures lus et vérifiés ; rend le gabarit prêt à poser, et ce que la population inclut."""
+    cs={k:dict(v) for k,v in (g.get("cases") or {}).items() if isinstance(v,dict)}; inclus=set()
+    pop=[f for f in (cs.get("population") or {}).get("faits") or () if f in F]
+    if not str(g.get("territoire") or "").strip(): raise Non(f"{n} : dites le territoire de la population")
+    for k in FILTRES:
+        x=cs.get(k) or {}; e=x.get("etat")
+        if e not in ("fait","inclus","a_juger"): raise Non(f"{n} · {k} : dites son état (fait, inclus, a_juger)")
+        # « représentant 30 % des cas » : la population EST déjà cette part, quoi qu'en dise la réponse.
+        texte=" ".join(f"{F[p].quoi} {F[p].origine}" for p in pop)
+        if e=="fait" and any(K.deja_compris(F[p].g,F[f].g) for p in pop for f in x.get("faits") or () if f in F): e="inclus"
+        elif e=="inclus" and (not _mots(x.get("mots")) or " ".join(_mots(x["mots"])) not in " ".join(_mots(texte))): raise Non(f"{n} · {k} : « inclus » se prouve par les mots du fait de population (\"mots\", recopiés) ; sinon a_juger")
+        if e=="inclus" and k=="profil" and segment and not _dit_le_profil(segment,texte): e="a_juger"      # « RAS mutés » n'est pas « KRAS G12D »
+        if e=="inclus": inclus.add(k)
+        if e!="fait": cs[k]={**x,"faits":[]}
+    vus={}
+    for k in FILTRES:
+        for f in cs[k].get("faits") or ():
+            if f in vus: raise Non(f"{n} : {f} sert à la fois « {vus[f]} » et « {k} » : une restriction ne se compte qu'une fois")
+            vus[f]=k
+    for k,x in cs.items():
+        if not x.get("faits") : continue
+        if x.get("nature") not in NATURES: raise Non(f"{n} · {k} : dites la nature du chiffre ({', '.join(NATURES)})")
+        dits=[f for f in x["faits"] if f in F and _NON_OBSERVE.search(f"{F[f].quoi} {F[f].origine}")]
+        if x["nature"]=="observe" and not dits: continue
+        quoi=f"chiffre « {x['nature']} »" if x["nature"]!="observe" else f"{', '.join(dits)} se dit maximum, seuil ou supposé"
+        if DEF[n]["cases"][k][2]: raise Non(f"{n} · {k} : {quoi} ; il faut un chiffre observé, au besoin d'un périmètre voisin avec son écart")
+        x["ecart"]=x.get("ecart") if x.get("ecart") in ("plus_large","plus_etroit") else "plus_large"; x["difference"]=f"{quoi} : une indication, pas la valeur. {x.get('difference') or ''}".strip()
+    return {**g,"cases":cs},inclus
 C_CASES="""Vous êtes analyste dans un fonds. On vous donne une QUESTION, un CARNET de faits vérifiés (F1, F2…), et des GABARITS de calcul. Le code tient les formules : vous choisissez quels faits du carnet remplissent les cases de chaque gabarit utilisable. Vous ne calculez rien.
 Règles : une case reçoit un ou plusieurs faits, dans l'unité demandée. Plusieurs faits : "somme" s'ils mesurent des entités différentes qui s'additionnent (quatre clients), "fourchette" si ce sont plusieurs mesures de la même chose. "ecart" : "identique" si le périmètre du fait est celui de la case, "plus_large" ou "plus_etroit" sinon, avec la différence dans "difference". Lisez le périmètre entier de chaque fait : un fait peut déjà inclure une restriction, ne la comptez pas deux fois. Préférez le fait le plus récent, le plus direct, le mieux sourcé. Une case sans fait convenable reste vide, dite dans "manque" avec ce qu'il faudrait chercher. Deux faits qui mesurent la même chose se donnent ensemble, en fourchette. Un fait au périmètre voisin (plus large ou plus étroit) REMPLIT une case, avec son écart : le code demandera le facteur de passage. Une case n'est vide que si aucun fait du carnet n'approche la grandeur. Rendez TOUS les gabarits, dans l'ordre donné : un gabarit dont une case obligatoire ne peut pas être remplie porte "utilisable": false et dit dans "manque" ce qu'il faudrait chercher.
 Répondez par un objet JSON : {"gabarits": [{"gabarit": "…", "utilisable": true, "cases": {"<case>": {"faits": ["F3"], "combinaison": "fourchette", "ecart": "identique", "difference": ""}}, "manque": [{"case": "…", "chercher": "…"}]}]}"""
@@ -122,16 +182,17 @@ def exclure(poses):
     """Un parc publié et ses arrivées ne se comptent pas par deux chemins : les seuls nouveaux clients oublient ceux qui sont là."""
     if "abonnes_prix" in poses and "clients_prix_duree" in poses: poses.pop("clients_prix_duree"); return "clients_prix_duree"
     return ""
-def poser(g,F):
+def poser(g,F,segment=""):
     """Les cases remplies → {case: (bas, central, haut, dim, faits, écart)} ; lève Non si le gabarit ne peut pas servir."""
     n=g.get("gabarit")
-    if n not in GAB: raise Non(f"gabarit inconnu {n!r}")
-    out={}
+    if n not in DEF: raise Non(f"gabarit inconnu {n!r}")
+    out={}; inclus=set()
+    if n in PIC: g,inclus=preparer_pic(n,g,F,segment)
     # Le point de départ n'est pas un choix : la période la plus récente des comptes de la ligne, ou sa base conservée.
     d=dernieres_ventes(F)
-    if d and "ventes_recentes" in GAB[n]["cases"]:
+    if d and "ventes_recentes" in DEF[n]["cases"]:
         g={**g,"cases":{**(g.get("cases") or {}),"ventes_recentes":{"faits":[d],"combinaison":"","ecart":"identique","difference":"fixé par le code"}}}
-    for c,(u,quoi,obl) in GAB[n]["cases"].items():
+    for c,(u,quoi,obl) in DEF[n]["cases"].items():
         x=(g.get("cases") or {}).get(c) or {}; fs=[f for f in x.get("faits") or []]
         if not fs:
             if obl: raise Non(f"{n} : case « {c} » vide")
@@ -150,10 +211,14 @@ def poser(g,F):
                       "SUCCESSIFS, \"combinaison\": \"produit\" ; sinon gardez le seul qui convient")
         else: v=(min(t.bas for t in ts),st.median(t.central for t in ts),max(t.haut for t in ts))
         if u=="part" and v[1]>1: raise Non(f"{n} · {c} : {' + '.join(fs)} font {100*v[1]:.0f} %, une part ne dépasse pas 100 % ; ces parts ne s'additionnent pas")
+        muets=[f for f in fs if u=="part" and "base non dite" in F[f].quoi.casefold()]
+        if muets and not obl:                        # « 46 % reçoivent une 2e ligne » : 46 % de qui ? (constaté sur RVMD : des malades traités, multiplié par tous les malades)
+            x={**x,"ecart":"plus_large","difference":f"la base de {', '.join(muets)} n'est pas dite : cherchez de qui c'est la part, au besoin contre un nombre de clients publié"}
         if x.get("ecart") not in ("identique","plus_large","plus_etroit"): raise Non(f"{n} · {c} : écart à dire (identique, plus_large, plus_etroit)")
         if x["ecart"]!="identique" and not obl:      # un fait d'un autre périmètre éclaire un jugement, il ne le remplace pas
             out.setdefault("_indices",{})[c]=(fs,x); continue
         out[c]=(*v,ts[0].dim,fs,x)
+    if n in PIC: out["_inclus"]=inclus; out["_territoire"]=str(g["territoire"]).strip(); out["_population"]=" ; ".join(F[f].quoi for f in out["population"][4])[:300]
     if n=="clients_prix_duree" and "population" in out:
         for f in [*(out["part_concernee"][4] if "part_concernee" in out else ()),*(out.get("_indices",{}).get("part_concernee",((),))[0])]:
             for p in out["population"][4]:
@@ -198,24 +263,31 @@ def par_les_comptes(n,o,F,annee):
     if c: o["ventes_recentes"]=(c[0],c[0],c[0],o["ventes_recentes"][3],c[1],{"ecart":"identique","difference":f"année {annee}, calculée sur les comptes"})
 def quoi_juger(n,x,o):
     if x.startswith("passage_"):
-        c=x[8:]; return "ratio",f"facteur par lequel multiplier « {c} » pour le ramener au périmètre voulu ({GAB[n]['cases'][c][1]}) — différence relevée : {o[c][5].get('difference')}"
-    u,q=GAB[n]["jugements"][x]; i=(o.get("_indices") or {}).get(x)
+        c=x[8:]; return "ratio",f"facteur par lequel multiplier « {c} » pour le ramener au périmètre voulu ({DEF[n]['cases'][c][1]}) — différence relevée : {o[c][5].get('difference')}"
+    u,q=DEF[n]["jugements"][x]; i=(o.get("_indices") or {}).get(x)
+    if n in PIC and x in FILTRES:            # la base du pourcentage se dit : la population porte déjà ses propres restrictions (constaté : « G12D parmi KRAS parmi le côlon » pour des cas déjà mutés)
+        avant=[k for k in FILTRES if k in o or k in o["_inclus"] or list(FILTRES).index(k)<list(FILTRES).index(x)]
+        avant=[k for k in avant if k!=x]
+        q+=f". La base, vos 100 %, est « {o['_population']} »"+(f", une fois passés les filtres {', '.join(avant)}" if avant else "")+" : ne remultipliez par AUCUNE restriction que cette base porte déjà"
     return u,q+(f" — indice d'un périmètre voisin : {', '.join(i[0])} ({i[1].get('ecart')} : {i[1].get('difference')})" if i else "")
 def a_juger(n,o):
-    j=list(GAB[n]["jugements"])
+    j=list(DEF[n]["jugements"])
     if n=="abonnes_prix" and o.get("_cale"): return j
     if n=="clients_prix_duree":
         j=[x for x in j if x=="part_servie" or (x not in o and not(x=="duree" and "an" not in o["prix"][3]))]
+    if n in PIC:
+        j=[x for x in j if x not in o["_inclus"] and x not in o and not(x=="duree" and "an" not in o["prix"][3]) and not(x=="reste_du_monde" and re.search(r"\bmond|\bworld|\bglobal",o["_territoire"],re.I))]
+        return j+[f"passage_{c}" for c in ("prix",) if o[c][5]["ecart"]!="identique"]      # la population, ce sont les filtres qui la ramènent à la ligne : un facteur de plus compterait deux fois
     # Une restriction ne se compte qu'une fois : la part concernée EST le passage de la population ; un même budget large aux
     # deux dates ne sert que par son évolution.
     sans={"population"} if n=="clients_prix_duree" else set()
     if n=="depense_des_clients" and o["depense_visee"][5]["ecart"]==o["depense_recente"][5]["ecart"]: sans={"depense_visee","depense_recente"}
     if o.get("_cale"): return j
     if o.get("_autre_annee"): j=j+["passage_depense_visee"]; sans=sans|{"depense_visee"}
-    return j+[f"passage_{c}" for c,v in o.items() if c not in sans and not c.startswith("_") and c in GAB[n]["cases"] and v[5]["ecart"]!="identique"
+    return j+[f"passage_{c}" for c,v in o.items() if c not in sans and not c.startswith("_") and c in DEF[n]["cases"] and v[5]["ecart"]!="identique"
               and c not in ("croissances_observees","clients_deja_servis")]
 def reperes(n,o,F,milieu):
-    r=[]
+    r=list(o.get("_reperes") or ())
     if n=="prolonger_les_ventes":
         pr=periode(F[o["ventes_recentes"][4][0]])
         nq=((milieu-(pr[0]+(pr[1]-pr[0])/2)).days/91.3) if pr else 3.0
@@ -230,6 +302,11 @@ def reperes(n,o,F,milieu):
             b=brut(F[o["clients_deja_servis"][4][0]])
             if b: r.append(f"déjà servis : {b[0]:,.0f} clients en {b[1]:g} jours, soit {100*b[0]/pop:.0f} % d'une année de cette population. Un début de vente sert d'abord ceux qui attendaient : le rythme annuel ne s'en déduit pas, mais une année entière sert au moins ce nombre")
         r.append("un client servi depuis peu n'a encore payé que le début : ventes ÷ clients au lancement ne dit rien de la durée")
+    if n in PIC:
+        p=o["population"][1]*math.prod(o[k][1] for k in FILTRES if k in o); reste=[k for k in FILTRES if k not in o and k not in o["_inclus"]]
+        r=[f"population de départ ({o['_territoire']}) : {md(o['population'][1])} par an ; après les filtres publiés : {md(p)}",
+           "déjà compris dans la population, à ne PAS recompter : "+("; ".join(f"{k} ({FILTRES[k]})" for k in sorted(o["_inclus"])) or "rien")]
+        if reste: r.append(f"restent à votre jugement : {', '.join(reste)} — chacun une seule restriction")
     if n=="abonnes_prix": r=[f"au nombre et au prix actuels : {md(o['base_de_clients'][1]*o['prix'][1]*(1-(o['remise'][1] if 'remise' in o else 0)))} $/an"]
     if n=="depense_des_clients":
         pa=o["ventes_recentes"][1]/o["depense_recente"][1]; o["_part"]=pa
@@ -242,8 +319,10 @@ def calculer(n,o,J):
     def f(x):
         x={k:v*x.get(f"passage_{k}",1) for k,v in x.items()}
         if n=="prolonger_les_ventes": return x["ventes_recentes"]*(1+x["croissance_par_trimestre"])**o["_trimestres"]
+        if n=="suite_de_l_annee": return x["ventes_annee_avant"]*(1+x["croissance_annuelle"])
         if n=="depense_des_clients": return x["depense_visee"]*x["ventes_recentes"]/x["depense_recente"]*x["evolution_de_la_part"]
         if n=="abonnes_prix": return x["base_de_clients"]*x["evolution_de_la_base"]*x["prix"]*(1-x.get("remise",0))*x["evolution_du_prix"]
+        if n in PIC: return x["population"]*math.prod(x.get(k,1) for k in FILTRES)*x["part_servie"]*x["prix"]*(1-x.get("remise",0))*x.get("duree",1)*(1+x.get("reste_du_monde",0))
         return x["population"]*x.get("part_concernee",1)*x["part_servie"]*x["prix"]*(1-x.get("remise",0))*(x["duree"] if "duree" in x else 1)
     c={k:v[1] for k,v in t.items()}; m=f(c); a=b=0; w={}
     for k,v in t.items():
@@ -280,7 +359,7 @@ async def juger(appel,question,n,o,F,milieu,N=5,precedent=None):
             except Exception: continue
             u=quoi_juger(n,x,o)[0]
             # un facteur de passage peut être certain (« 1 : même périmètre ») ; un jugement sur l'avenir a toujours une fourchette
-            if not (b<=c<=h if x.startswith("passage_") else b<c<h) or (u=="part" and not(0<=b and h<=1)) or (u in("an","ratio") and b<=0) or (u=="croissance" and not(-0.9<b and h<3)): continue
+            if not (b<=c<=h if x.startswith("passage_") or u=="ajout" else b<c<h) or (u=="part" and not(0<=b and h<=1)) or (u in("an","ratio") and b<=0) or (u=="ajout" and not(0<=b and h<=5)) or (u=="croissance" and not(-0.9<b and h<3)): continue
             tous[x].append((b,c,h)); dits[x].append(str(r[x].get("appui"))[:260])
     if any(not v for v in tous.values()): raise Non(f"{n} : jugement non rendu ({[k for k,v in tous.items() if not v]})")
     return {x:(*(st.median(z[i] for z in v) for i in range(3)),[z[1] for z in v],dits[x]) for x,v in tous.items()},rp
@@ -289,7 +368,25 @@ async def juger(appel,question,n,o,F,milieu,N=5,precedent=None):
 PAR_LES_COMPTES = ("ventes_recentes", "croissances_observees", "croissance_par_trimestre", "evolution_de_la_part")
 FORMULES = {"prolonger_les_ventes": "ventes récentes × (1 + croissance par trimestre) ^ distance", "abonnes_prix": "clients × évolution × prix × évolution du prix",
             "clients_prix_duree": "clients possibles × part concernée × part servie × durée × prix net",
-            "depense_des_clients": "budget des clients × (ventes récentes ÷ budget récent) × évolution de cette part"}
+            "depense_des_clients": "budget des clients × (ventes récentes ÷ budget récent) × évolution de cette part",
+            "suite_de_l_annee": "ventes de l'année d'avant × (1 + croissance de l'année)",
+            "clients_par_filtres": "clients possibles × profil × étape × accès × part servie × durée × prix net × (1 + reste du monde)"}
+
+
+async def suite(appel,q,faits,avant,N,bornes=()):
+    """`avant` : nos estimations des années précédentes, de la plus ancienne à la plus récente. Un calcul, ou Non."""
+    F={g.id:_vers(g) for g in faits if g.source!=C.CALCULE}; n="suite_de_l_annee"
+    milieu=date.fromisoformat(q.debut)+(date.fromisoformat(q.fin)-date.fromisoformat(q.debut))/2
+    v=avant[-1]; F["AVANT"]=_T("AVANT","notre estimation de l'année d'avant",*v,{"$":1,"an":-1},"calculée par le code","ingredient","","",False,False)
+    o={"ventes_annee_avant":(*v,{"$":1,"an":-1},["AVANT"],{"ecart":"identique","difference":""}),
+       "_reperes":[f"nos estimations d'année en année : {' ; '.join(md(x[1]) for x in avant)}"]+([f"croissances d'une année sur l'autre, de la plus ancienne à la plus récente : {', '.join(f'{100*(b[1]/a[1]-1):+.0f} %' for a,b in zip(avant,avant[1:]))}"] if len(avant)>1 else [])
+                  +["à long terme, aucune activité ne croît plus vite que l'économie mondiale, environ 4 à 6 % par an : la croissance de cette année est sur le chemin qui y mène"]
+                  +[f"{b.nom} : {md(b.valeur)} $" for b in bornes]}
+    J,rp=await juger(appel,q.texte,n,o,F,milieu,N)
+    b,m,h,w,t=calculer(n,o,J)
+    ts=[C.Grandeur(c,quoi_juger(n,c,o)[1],*t[c],(),unite="croissance",genre=C.JUGEMENT,origine=J[c][4][0] if J[c][4] else "") if c in J else
+        C.Grandeur(c,"notre estimation de l'année d'avant",*t[c],(("$",1),("an",-1)),origine="calculée par le code") for c,_ in w]
+    return C.Calcul(n,FORMULES[n],"calcul type",b,m,h,tuple(ts),tuple(w),tuple(rp)),{f"{n}.{c}":tuple(x[:3]) for c,x in J.items()}
 
 
 def _marque(x): return f"{x.quoi} | {x.origine}"
@@ -312,11 +409,12 @@ def _reprendre(choix, F):
 async def par_calculs_types(appel, q, faits, choix=(), precedent=None):
     """Remplir les cases (deux renvois au plus), juger à la médiane, calculer. Rend (calculs, motifs, manques, choix, jugements)."""
     r = K.referentiel()
+    jeu, consigne = (PIC, C_CASES + C_PIC) if q.jeu == C.AU_PIC else (GAB, C_CASES)
     # L'année en cours est recalculée ici sur les comptes (`par_les_comptes`) : la montrer changerait le contexte réglé.
     F = {g.id: _vers(g) for g in faits if g.source != C.CALCULE}
     milieu = date.fromisoformat(q.debut) + (date.fromisoformat(q.fin) - date.fromisoformat(q.debut)) / 2
     gab = json.dumps({n: {"quand": v["quand"], "cases": {c: {"unite": x[0], "quoi": x[1], "obligatoire": x[2]} for c, x in v["cases"].items()}}
-                      for n, v in GAB.items()}, ensure_ascii=False, indent=1)
+                      for n, v in jeu.items()}, ensure_ascii=False, indent=1)
     msg = f"QUESTION\n{q.texte}\n\nGABARITS\n{gab}\n\nCARNET\n{carnet_texte(F)}"
     motifs, manques, poses = [], [], {}
     o = None
@@ -324,26 +422,28 @@ async def par_calculs_types(appel, q, faits, choix=(), precedent=None):
         o = _reprendre(choix, F)
         for g in o["gabarits"]:
             try:
-                n, x = poser(g, F)
+                n, x = poser(g, F, q.segment)
                 a_la_fenetre(n, x, F, q)
                 poses[n] = x
             except Non as exc:
                 motifs.append(f"modèle de la ligne : {exc}")
     repris = bool(poses)
     if not repris:
-        o = await appel(C_CASES, msg, 0.0)
+        o = await appel(consigne, msg, 0.0)
     for essai in range(0 if repris else 3):
         refus, poses, manques = [], {}, []
         for g in (o.get("gabarits") or ()) if isinstance(o, dict) else ():
             if not isinstance(g, dict):
                 continue
             if g.get("utilisable") is False:
-                manques += [C.Manque(f"{g['gabarit']}.{x['case']}", str(x.get("chercher")), GAB[g["gabarit"]]["cases"][x["case"]][0], 0.5) for x in g.get("manque") or ()
+                manques += [C.Manque(f"{g['gabarit']}.{x['case']}", str(x.get("chercher")), DEF[g["gabarit"]]["cases"][x["case"]][0], 0.5) for x in g.get("manque") or ()
                             if isinstance(x, dict) and x.get("chercher") and x.get("case") not in PAR_LES_COMPTES
-                            and GAB.get(g.get("gabarit"), {"cases": {}})["cases"].get(x.get("case"), (0, 0, False))[2]][:1]
+                            and DEF.get(g.get("gabarit"), {"cases": {}})["cases"].get(x.get("case"), (0, 0, False))[2]][:1]
                 continue
             try:
-                n, x = poser(g, F)
+                if g.get("gabarit") not in jeu:
+                    raise Non(f"gabarit inconnu {g.get('gabarit')!r}")
+                n, x = poser(g, F, q.segment)
                 a_la_fenetre(n, x, F, q)
                 poses[n] = x
             except Non as exc:
@@ -353,7 +453,7 @@ async def par_calculs_types(appel, q, faits, choix=(), precedent=None):
         motifs += [f"essai {essai + 1}, code : {x}" for x in refus]
         if not refus or essai == 2:
             break
-        o = await appel(C_CASES, msg + "\n\nVOTRE RÉPONSE\n" + json.dumps(o, ensure_ascii=False) + "\n\nREFUSÉ PAR LE CODE\n- " + "\n- ".join(refus)
+        o = await appel(consigne, msg + "\n\nVOTRE RÉPONSE\n" + json.dumps(o, ensure_ascii=False) + "\n\nREFUSÉ PAR LE CODE\n- " + "\n- ".join(refus)
                         + "\n\nCorrigez les cases, ou déclarez le gabarit non utilisable.", 0.0)
     ote = exclure(poses)
     if ote:
@@ -385,5 +485,5 @@ async def par_calculs_types(appel, q, faits, choix=(), precedent=None):
                                           cles=tuple(dict.fromkeys(z for f in x[c][4] for z in F[f].cles))))
         calculs.append(C.Calcul(n, FORMULES[n], "calcul type", lo, m, hi, tuple(termes), tuple(w), tuple(z for _, z in implique(n, x, J, F)) + tuple(rp)))
         manques += [C.Manque(f"{n}.{c}", quoi_juger(n, c, x)[1], quoi_juger(n, c, x)[0], p * (hi / lo - 1)) for c, p in w
-                    if c in J and c not in PAR_LES_COMPTES and (p >= 0.25 or c in GAB[n]["cases"])]   # une case qu'un fait publié remplirait se cherche, même légère
+                    if c in J and c not in PAR_LES_COMPTES and (p >= 0.25 or c in DEF[n]["cases"])]   # une case qu'un fait publié remplirait se cherche, même légère
     return calculs, motifs, list({z.besoin: z for z in sorted(manques, key=lambda z: z.poids)}.values())[::-1], (tuple(choix) if repris else _memoriser(o, F)), juges

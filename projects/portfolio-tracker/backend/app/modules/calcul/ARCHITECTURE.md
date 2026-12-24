@@ -1,4 +1,4 @@
-# Module « Calcul d'une estimation » (`calcul`, contrat 1.3.0, référentiel 1.0.0 ; 2026-12-23)
+# Module « Calcul d'une estimation » (`calcul`, contrat 1.4.0, référentiel 1.0.0 ; 2026-12-24)
 
 *Ce que ferait un vrai fonds* : l'analyste ne réinvente pas son tableur à chaque ligne. Il a quelques calculs éprouvés ; il
 choisit les faits qui les remplissent, juge ce que personne ne publie, et confronte deux chemins quand il le peut.
@@ -6,6 +6,11 @@ choisit les faits qui les remplissent, juge ce que personne ne publie, et confro
 - **Les calculs types d'abord** (`gabarits.py`) : prolonger les ventes ; clients × prix × durée ; abonnés × prix ; budget des clients ×
   part. Le modèle choisit les faits et donne des jugements (médiane de cinq) ; le code tient les formules, les distances, le point de
   départ, les repères. **Portage mot pour mot du prototype réglé le 2026-12-23** : une consigne ne se change qu'avec sa mesure.
+- **Un produit pas encore vendu** (`Question.jeu = AU_PIC`, 1.4.0) a son propre calcul, `clients_par_filtres` : population × profil × étape × accès × part servie × durée × prix net × (1 + reste du
+  monde). Chaque filtre a un nom et un état (fait, inclus, à juger) ; « inclus » se prouve par les mots de la population, et « RAS muté » n'inclut pas « KRAS G12D » (`segment`). Chaque chiffre dit sa
+  nature : un maximum, un seuil, une hypothèse éclairent un jugement, ils ne remplissent pas une case. Aucune formule libre en secours : sans calcul, on dit ce qui manque. Les quatre calculs types et leurs
+  consignes n'ont pas bougé.
+- **Recalculer** (`recalcul.py`) : un jugement changé par le gérant, sans modèle ; refusé si le calcul rangé ne redonne pas d'abord son chiffre.
 - **La formule libre en secours** (`coeur.py`, `atelier.py`), quand aucun calcul type ne tient : le modèle écrit la formule, le code la
   calcule avec ses unités et des briques (`prolonger`, `suivre`, `moyenne`, `net`), un évaluateur cherche la faute, fiche de méthode
   en main ; sa preuve doit se retrouver mot pour mot. Une formule non acceptée ne sort pas.

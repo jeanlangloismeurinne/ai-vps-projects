@@ -1,0 +1,56 @@
+estimation rangée : n° 80
+## NVDA ('data center', 'acie') A1
+Chiffre d'affaires de NVIDIA CORP sur la ligne « ACIE » (dans Data Center), pour les douze mois clos le 2027-01-25, en $ par an. Nous sommes le 2026-12-24. La fenêtre va du 2026-01-26 au 2027-01-25 ; son milieu est le 2026-07-26. L'année civile 2026 convient pour cette fenêtre, l'année civile 2025 pour « l'année en cours ». Le dernier trimestre publié va du 2026-07-27 au 2026-10-25 : son milieu précède celui de la fenêtre de -0.5 trimestres. Une évolution se juge sur cette distance. ATTENTION : l'année est entamée. Les ventes du 2026-01-26 au 2026-10-25 sont publiées (119.98 Md $) et déjà comptées. Estimez SEULEMENT la période qui reste, du 2026-10-26 au 2027-01-25, exprimée au rythme annuel ; cette période est désormais la fenêtre.
+  ▶ prolonger_les_ventes : 209.54 Md / 220.93 Md / 232.32 Md   [ventes récentes × (1 + croissance par trimestre) ^ distance]
+      100 % croissance_par_trimestre = 0.1 / 0.16 / 0.22 — croissance moyenne PAR TRIMESTRE de la ligne, entre la dernière période publiée et le milieu de la fenêtre — Séquentiel ACIE récent : +31% (Q1 FY27), +25.2% (Q2 FY27), +17.8% (Q3 FY27) — net ralentissement. Le repère calculé donne +18%/+18% sur les deux derniers trimestres ; on prolonge un trimestre (distanc
+        0 % ventes_recentes = 190.55 Md / 190.55 Md / 190.55 Md — ventes de la ligne du 2026-07-27 au 2026-10-25 — publié : 47.47 Md $ sur 91 jours, ramené à l'année par le cod — F3
+  ⇒ 172.76 Md / 175.63 Md / 178.50 Md ; arrêt : recherche au dehors coupée ; 0 faits neufs ; modèle 0.0004 $, web et sources 0.0000 $
+## NVDA ('data center', 'acie') A2
+Chiffre d'affaires de NVIDIA CORP sur la ligne « ACIE » (dans Data Center), pour les douze mois clos le 2028-01-25, en $ par an. Nous sommes le 2026-12-24. La fenêtre va du 2027-01-26 au 2028-01-25 ; son milieu est le 2027-07-26. L'année civile 2027 convient pour cette fenêtre, l'année civile 2026 pour « l'année en cours ». Le dernier trimestre publié va du 2026-07-27 au 2026-10-25 : son milieu précède celui de la fenêtre de 3.5 trimestres. Une évolution se juge sur cette distance.
+  ▶ prolonger_les_ventes : 266.12 Md / 310.99 Md / 382.55 Md   [ventes récentes × (1 + croissance par trimestre) ^ distance]
+      100 % croissance_par_trimestre = 0.1 / 0.15 / 0.22 — croissance moyenne PAR TRIMESTRE de la ligne, entre la dernière période publiée et le milieu de la fenêtre — Séquentiel ACIE récent : +31% (Q1 FY27), +25.2% (Q2 FY27), +17.8% (Q3 FY27) — nette décélération. Repères calculés : +18%/+18% sur les deux derniers trimestres. Prévision analyste ACIE FY28 +35% annue
+        0 % ventes_recentes = 190.55 Md / 190.55 Md / 190.55 Md — ventes de la ligne du 2026-07-27 au 2026-10-25 — publié : 47.47 Md $ sur 91 jours, ramené à l'année par le cod — F3
+  signal : prolonger_les_ventes : toute la fourchette (266 Md – 383 Md) est au-dessus de « plus gros budget de ses clients connu pour cette date (Prévision de capex des opérateurs néoclouds (CoreWeave, Nebius, Nscale, Iren et développeurs de datacenters) —) » (189 Md)
+  à chercher : depense_des_clients.depense_visee : budget des clients ACIE pour la fenêtre 2027-01-26 à 2028-01-25
+  à chercher : clients_prix_duree.population : nombre de nouveaux clients ACIE par an (arrivées annuelles)
+  à chercher : abonnes_prix.base_de_clients : nombre de clients actifs de la ligne ACIE (abonnés/contrats en cours), le plus récent
+  ⇒ 266.12 Md / 310.99 Md / 382.55 Md ; arrêt : recherche au dehors coupée ; 0 faits neufs ; modèle 0.0005 $, web et sources 0.0000 $
+## NVDA ('data center', 'acie') A3
+Chiffre d'affaires de NVIDIA CORP sur la ligne « ACIE » (dans Data Center), pour les douze mois clos le 2029-01-25, en $ par an. Nous sommes le 2026-12-24. La fenêtre va du 2028-01-27 au 2029-01-25 ; son milieu est le 2028-07-26. L'année civile 2028 convient pour cette fenêtre, l'année civile 2027 pour « l'année en cours ». Le dernier trimestre publié va du 2026-07-27 au 2026-10-25 : son milieu précède celui de la fenêtre de 7.5 trimestres. Une évolution se juge sur cette distance.
+  ▶ prolonger_les_ventes : 274.93 Md / 389.96 Md / 581.20 Md   [ventes récentes × (1 + croissance par trimestre) ^ distance]
+      100 % croissance_par_trimestre = 0.05 / 0.1 / 0.16 — croissance moyenne PAR TRIMESTRE de la ligne, entre la dernière période publiée et le milieu de la fenêtre — La ligne ACIE croît de +31% (Q1 FY27), +25% (Q2 FY27), +18% (Q3 FY27) en séquentiel : nette décélération. La prévision de croissance totale FY28 de +75% (F12) implique ~+15%/trimestre en moyenne sur F
+        0 % ventes_recentes = 190.55 Md / 190.55 Md / 190.55 Md — ventes de la ligne du 2026-07-27 au 2026-10-25 — publié : 47.47 Md $ sur 91 jours, ramené à l'année par le cod — F3
+  signal : prolonger_les_ventes : toute la fourchette (275 Md – 581 Md) est au-dessus de « plus gros budget de ses clients connu pour cette date (Prévision de capex des opérateurs néoclouds (CoreWeave, Nebius, Nscale, Iren et développeurs de datacenters) —) » (189 Md)
+  ⇒ 274.93 Md / 389.96 Md / 581.20 Md ; arrêt : recherche au dehors coupée ; 0 faits neufs ; modèle 0.0004 $, web et sources 0.0000 $
+## NVDA ('data center', 'acie') A4
+Chiffre d'affaires de NVIDIA CORP sur la ligne « ACIE » (dans Data Center), pour les douze mois clos le 2030-01-25, en $ par an. Nous sommes le 2026-12-24. La fenêtre va du 2029-01-26 au 2030-01-25 ; son milieu est le 2029-07-26. L'année civile 2029 convient pour cette fenêtre, l'année civile 2028 pour « l'année en cours ». Le dernier trimestre publié va du 2026-07-27 au 2026-10-25 : son milieu précède celui de la fenêtre de 11.5 trimestres. Une évolution se juge sur cette distance.
+  ▶ suite_de_l_annee : 330.41 Md / 475.75 Md / 734.88 Md   [ventes de l'année d'avant × (1 + croissance de l'année)]
+       88 % ventes_annee_avant = 274.93 Md / 389.96 Md / 581.20 Md — notre estimation de l'année d'avant — calculée par le code
+       12 % croissance_annuelle = 0.1 / 0.22 / 0.45 — croissance de cette année sur la précédente ; une activité qui grandit vite ralentit d'année en année, et ne d — Repère : croissance de l'année en cours +25 % (310.99 → 389.96), sur le chemin vers 4-6 % long terme ; ACIE ralentit déjà (séquentiel +31 % → +18 %, annuel +195 % → +110 % data center). Contrainte cli
+  motif : modèle de la ligne : prolonger_les_ventes : 12 trimestres séparent le dernier rythme de la fenêtre ; au-delà de 8, un rythme trimestriel ne se prolonge plus
+  motif : essai 1, code : prolonger_les_ventes : 12 trimestres séparent le dernier rythme de la fenêtre ; au-delà de 8, un rythme trimestriel ne se prolonge plus
+  motif : essai 2, code : aucun gabarit retenu : au moins un doit servir, avec les faits les plus proches et leur écart de périmètre
+  motif : essai 3, code : prolonger_les_ventes : 12 trimestres séparent le dernier rythme de la fenêtre ; au-delà de 8, un rythme trimestriel ne se prolonge plus
+  signal : suite_de_l_annee : toute la fourchette (330 Md – 735 Md) est au-dessus de « plus gros budget de ses clients connu pour cette date (Prévision de capex des opérateurs néoclouds (CoreWeave, Nebius, Nscale, Iren et développeurs de datacenters) —) » (189 Md)
+  signal : aucun budget ni clientèle publié ne porte sur cette année : prolongée depuis l'année d'avant
+  ⇒ 330.41 Md / 475.75 Md / 734.88 Md ; arrêt : recherche au dehors coupée ; 0 faits neufs ; modèle 0.0037 $, web et sources 0.0000 $
+## NVDA ('data center', 'acie') A5
+Chiffre d'affaires de NVIDIA CORP sur la ligne « ACIE » (dans Data Center), pour les douze mois clos le 2031-01-25, en $ par an. Nous sommes le 2026-12-24. La fenêtre va du 2030-01-26 au 2031-01-25 ; son milieu est le 2030-07-26. L'année civile 2030 convient pour cette fenêtre, l'année civile 2029 pour « l'année en cours ». Le dernier trimestre publié va du 2026-07-27 au 2026-10-25 : son milieu précède celui de la fenêtre de 15.5 trimestres. Une évolution se juge sur cette distance.
+  ▶ suite_de_l_annee : 397.33 Md / 580.41 Md / 915.82 Md   [ventes de l'année d'avant × (1 + croissance de l'année)]
+       92 % ventes_annee_avant = 330.41 Md / 475.75 Md / 734.88 Md — notre estimation de l'année d'avant — calculée par le code
+        8 % croissance_annuelle = 0.1 / 0.22 / 0.4 — croissance de cette année sur la précédente ; une activité qui grandit vite ralentit d'année en année, et ne d — La ligne ACIE croît très vite (F31 +195% en glissement annuel au T3 FY27, F30 +18% séquentiel, F44 +18%), mais la croissance séquentielle décélère (F4 +25,2% puis F5 +17,8%) et les repères calculés mo
+  motif : modèle de la ligne : prolonger_les_ventes : 16 trimestres séparent le dernier rythme de la fenêtre ; au-delà de 8, un rythme trimestriel ne se prolonge plus
+  motif : essai 1, code : prolonger_les_ventes : 16 trimestres séparent le dernier rythme de la fenêtre ; au-delà de 8, un rythme trimestriel ne se prolonge plus
+  motif : essai 2, code : aucun gabarit retenu : au moins un doit servir, avec les faits les plus proches et leur écart de périmètre
+  motif : essai 3, code : prolonger_les_ventes : 16 trimestres séparent le dernier rythme de la fenêtre ; au-delà de 8, un rythme trimestriel ne se prolonge plus
+  signal : suite_de_l_annee : toute la fourchette (397 Md – 916 Md) est au-dessus de « plus gros budget de ses clients connu pour cette date (Prévision de capex des opérateurs néoclouds (CoreWeave, Nebius, Nscale, Iren et développeurs de datacenters) —) » (189 Md)
+  signal : aucun budget ni clientèle publié ne porte sur cette année : prolongée depuis l'année d'avant
+  ⇒ 397.33 Md / 580.41 Md / 915.82 Md ; arrêt : recherche au dehors coupée ; 0 faits neufs ; modèle 0.0014 $, web et sources 0.0000 $
+
+## NVDA ('data center', 'acie') — classeur 2480, carnet 234 → 234 notes (rangées)
+  A1    172.76 Md / 175.63 Md / 178.50 Md   prolonger_les_ventes
+  A2    266.12 Md / 310.99 Md / 382.55 Md   prolonger_les_ventes
+  A3    274.93 Md / 389.96 Md / 581.20 Md   prolonger_les_ventes
+  A4    330.41 Md / 475.75 Md / 734.88 Md   suite_de_l_annee
+  A5    397.33 Md / 580.41 Md / 915.82 Md   suite_de_l_annee
+  signaux : aucun ; dépense 0.0065 $

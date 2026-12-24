@@ -1,0 +1,129 @@
+estimation rangée : n° 78
+## NVDA ('data center', 'acie') A1
+Chiffre d'affaires de NVIDIA CORP sur la ligne « ACIE » (dans Data Center), pour les douze mois clos le 2027-01-25, en $ par an. Nous sommes le 2026-12-24. La fenêtre va du 2026-01-26 au 2027-01-25 ; son milieu est le 2026-07-26. L'année civile 2026 convient pour cette fenêtre, l'année civile 2025 pour « l'année en cours ». Le dernier trimestre publié va du 2026-07-27 au 2026-10-25 : son milieu précède celui de la fenêtre de -0.5 trimestres. Une évolution se juge sur cette distance. ATTENTION : l'année est entamée. Les ventes du 2026-01-26 au 2026-10-25 sont publiées (119.98 Md $) et déjà comptées. Estimez SEULEMENT la période qui reste, du 2026-10-26 au 2027-01-25, exprimée au rythme annuel ; cette période est désormais la fenêtre.
+  ▶ prolonger_les_ventes : 209.54 Md / 219.03 Md / 228.52 Md   [ventes récentes × (1 + croissance par trimestre) ^ distance]
+      100 % croissance_par_trimestre = 0.1 / 0.15 / 0.2 — croissance moyenne PAR TRIMESTRE de la ligne, entre la dernière période publiée et le milieu de la fenêtre — Croissances séquentielles ACIE observées : +31% (Q1 FY27), +25% (Q2 FY27), +18% (Q3 FY27) — net ralentissement. La distance à couvrir est de 1 trimestre (du T3 publié au milieu de la fenêtre). Prolong
+        0 % ventes_recentes = 190.55 Md / 190.55 Md / 190.55 Md — ventes de la ligne du 2026-07-27 au 2026-10-25 — publié : 47.47 Md $ sur 91 jours, ramené à l'année par le cod — F3
+  motif : modèle de la ligne : prolonger_les_ventes : case « croissances_observees » vide
+  évitée : budget des clients ACIE pour la fenêtre 2026-10-26 au 2027-01-25 — non publié : déjà cherché le 2026-12-24 « GPU cloud neocloud capex 2027 spending forecast AI infrastructure CoreWeave Lambda Nebius Crusoe » (10 faits)
+  évitée : nombre de nouveaux clients par an pour la ligne ACIE — les faits F24/F45/F55 comptent des opérateurs GPU (bassin élargi, : déjà cherché le 2026-12-24 « new GPU cloud neocloud operators launched per year 2027 AI cloud market entrants count » (10 faits)
+  évitée : nombre de clients actifs payants de la ligne ACIE (abonnements/location/usage) — aucun fait ne donne un nombre de client : déjà cherché le 2026-12-24 « number of active paying GPU cloud neocloud customers 2027 AI cloud operators installed base NVIDIA ACIE » (10 faits)
+  à chercher : depense_des_clients.depense_visee : budget des clients ACIE pour la fenêtre 2026-10-26 au 2027-01-25 — non publié
+  à chercher : clients_prix_duree.population : nombre de nouveaux clients par an pour la ligne ACIE — les faits F24/F45/F55 comptent des opérateurs GPU (bassin élargi,
+  à chercher : abonnes_prix.base_de_clients : nombre de clients actifs payants de la ligne ACIE (abonnements/location/usage) — aucun fait ne donne un nombre de client
+  ⇒ 172.76 Md / 175.15 Md / 177.54 Md ; arrêt : rien de neuf ; 0 faits neufs ; modèle 0.0029 $, web et sources 0.0000 $
+## NVDA ('data center', 'acie') A2
+Chiffre d'affaires de NVIDIA CORP sur la ligne « ACIE » (dans Data Center), pour les douze mois clos le 2028-01-25, en $ par an. Nous sommes le 2026-12-24. La fenêtre va du 2027-01-26 au 2028-01-25 ; son milieu est le 2027-07-26. L'année civile 2027 convient pour cette fenêtre, l'année civile 2026 pour « l'année en cours ». Le dernier trimestre publié va du 2026-07-27 au 2026-10-25 : son milieu précède celui de la fenêtre de 3.5 trimestres. Une évolution se juge sur cette distance.
+  ▶ prolonger_les_ventes : 249.55 Md / 310.99 Md / 382.55 Md   [ventes récentes × (1 + croissance par trimestre) ^ distance]
+      100 % croissance_par_trimestre = 0.08 / 0.15 / 0.22 — croissance moyenne PAR TRIMESTRE de la ligne, entre la dernière période publiée et le milieu de la fenêtre — La ligne ACIE a progressé de +31%, +25%, +18% en séquentiel sur les trois derniers trimestres (F36, F4, F18), soit une décélération nette ; prolonger 3,5 trimestres à +10%/trimestre (×1,40) est l'hypo
+        0 % ventes_recentes = 190.55 Md / 190.55 Md / 190.55 Md — ventes de la ligne du 2026-07-27 au 2026-10-25 — publié : 47.47 Md $ sur 91 jours, ramené à l'année par le cod — F3
+  recherche : GPU cloud neocloud capex 2027 spending forecast AI infrastructure CoreWeave Lambda Nebius Crusoe
+  recherche : new GPU cloud neocloud operators launched per year 2027 AI cloud market entrants count
+  recherche : number of active paying GPU cloud neocloud customers 2027 AI cloud operators installed base NVIDIA ACIE
+  évitée : budget des clients ACIE pour la fenêtre 2027-01-26 au 2028-01-25 : déjà cherché le 2026-12-24 « GPU cloud neocloud capex 2027 spending forecast AI infrastructure CoreWeave Lambda Nebius Crusoe » (10 faits)
+  évitée : nombre de nouveaux clients par an pour la ligne ACIE : déjà cherché le 2026-12-24 « new GPU cloud neocloud operators launched per year 2027 AI cloud market entrants count » (10 faits)
+  évitée : nombre de clients actifs de la ligne ACIE (abonnés/contrats en cours) : déjà cherché le 2026-12-24 « number of active paying GPU cloud neocloud customers 2027 AI cloud operators installed base NVIDIA ACIE » (10 faits)
+  refus : Exposition maximale brute des garanties de crédit (SB Energy, power and systems, land/power/shell néoclouds) (NVIDIA, exposition maximale brute des garanties, total) : la phrase citée n'écrit pas l'échelle « milliard » (118.0)
+  refus : Garanties de crédit SB Energy pour le campus PORTS-Pike (Ohio) (NVIDIA, garanties de crédit pour environ 4,25 GW de charge IT, locataire OpenAI, baux de 20 ans, plafond total) : la phrase citée n'écrit pas l'échelle « milliard » (105.0)
+  refus : Capex 2027 de Nebius, guidage de la société (lettre aux actionnaires) (Nebius seule — capex 2027, guidage officiel) : la phrase n'est pas dans le passage du document
+  refus : Capex 2026 de Nebius, guidage de la société (lettre aux actionnaires) (Nebius seule — capex 2026, guidé) : la phrase n'est pas dans le passage du document
+  refus : Nombre d'opérateurs de GPU clouds recensés, total (stock) (Annuaire de GPU clouds, opérateurs hors hyperscalers — stock total, non le rythme d'ouverture) : D3 n'est ni de la société ni d'une autre société : un chiffre n'y compte que par le cabinet ou le fournisseur qu'il cite, et aucun n'est nommé :
+  refus : Nouveaux opérateurs de GPU clouds ajoutés à l'annuaire sur le mois (Annuaire de GPU clouds — 47 nouveaux opérateurs en décembre 2026, sur un total de 612) : D3 n'est ni de la société ni d'une autre société : un chiffre n'y compte que par le cabinet ou le fournisseur qu'il cite, et aucun n'est nommé 
+  à chercher : depense_des_clients.depense_visee : budget des clients ACIE pour la fenêtre 2027-01-26 au 2028-01-25
+  à chercher : clients_prix_duree.population : nombre de nouveaux clients par an pour la ligne ACIE
+  à chercher : abonnes_prix.base_de_clients : nombre de clients actifs de la ligne ACIE (abonnés/contrats en cours)
+  ⇒ 249.55 Md / 310.99 Md / 382.55 Md ; arrêt : rien de neuf ; 29 faits neufs ; modèle 0.0400 $, web et sources 0.0761 $
+## NVDA ('data center', 'acie') A3
+Chiffre d'affaires de NVIDIA CORP sur la ligne « ACIE » (dans Data Center), pour les douze mois clos le 2029-01-25, en $ par an. Nous sommes le 2026-12-24. La fenêtre va du 2028-01-27 au 2029-01-25 ; son milieu est le 2028-07-26. L'année civile 2028 convient pour cette fenêtre, l'année civile 2027 pour « l'année en cours ». Le dernier trimestre publié va du 2026-07-27 au 2026-10-25 : son milieu précède celui de la fenêtre de 7.5 trimestres. Une évolution se juge sur cette distance.
+  ▶ prolonger_les_ventes : 295.22 Md / 389.96 Md / 581.20 Md   [ventes récentes × (1 + croissance par trimestre) ^ distance]
+      100 % croissance_par_trimestre = 0.06 / 0.1 / 0.16 — croissance moyenne PAR TRIMESTRE de la ligne, entre la dernière période publiée et le milieu de la fenêtre — Séquentiel récent ACIE +18% (F18), mais décélération attendue : la croissance totale FY28 est guidée à +75% (F8), soit ~+15%/trimestre en moyenne sur la société, et ACIE est déjà 44% du data center (F
+        0 % ventes_recentes = 190.55 Md / 190.55 Md / 190.55 Md — ventes de la ligne du 2026-07-27 au 2026-10-25 — publié : 47.47 Md $ sur 91 jours, ramené à l'année par le cod — F3
+  refus : Revenu du sous-marché AI Clouds, Industrial, & Enterprise (ACIE) dans Data Center (NVIDIA, sous-marché ACIE, trimestre, GAAP, en millions) : citation refusée par la base de connaissance (D36) — extrait introuvable dans le texte rapporté : 'AI Clouds, Industrial, & Enterprise\t37,377\t21,513\t72,508\
+  refus : Revenu du sous-marché AI Clouds, Industrial, & Enterprise (ACIE) dans Data Center (NVIDIA, sous-marché ACIE, trimestre, GAAP, en millions) : citation refusée par la base de connaissance (D28) — extrait introuvable dans le texte rapporté : 'AI Clouds, Industrial, & Enterprise\t37,377\t28,500\t21,513\
+  refus : Revenu Data Center total (NVIDIA, plateforme Data Center, trimestre, GAAP, en millions) : citation refusée par la base de connaissance (D36) — extrait introuvable dans le texte rapporté : 'Data Center\t$75,246\t$39,112\t$164,269\t$80,208'
+  refus : Revenu Hyperscale (NVIDIA, sous-marché Hyperscale dans Data Center, trimestre, GAAP, en millions) : citation refusée par la base de connaissance (D36) — extrait introuvable dans le texte rapporté : 'Hyperscale\t37,869\t17,599\t91,761\t46,428'
+  refus : Revenu Edge Computing (NVIDIA, plateforme Edge Computing, trimestre, GAAP, en millions) : citation refusée par la base de connaissance (D36) — extrait introuvable dans le texte rapporté : 'Edge Computing\t6,369\t4,950\t13,568\t10,597'
+  ⇒ 295.22 Md / 389.96 Md / 581.20 Md ; arrêt : rien à chercher ; 7 faits neufs ; modèle 0.0056 $, web et sources 0.0000 $
+## NVDA ('data center', 'acie') A4
+Chiffre d'affaires de NVIDIA CORP sur la ligne « ACIE » (dans Data Center), pour les douze mois clos le 2030-01-25, en $ par an. Nous sommes le 2026-12-24. La fenêtre va du 2029-01-26 au 2030-01-25 ; son milieu est le 2029-07-26. L'année civile 2029 convient pour cette fenêtre, l'année civile 2028 pour « l'année en cours ». Le dernier trimestre publié va du 2026-07-27 au 2026-10-25 : son milieu précède celui de la fenêtre de 11.5 trimestres. Une évolution se juge sur cette distance.
+  motif : essai 1, code : prolonger_les_ventes : 12 trimestres séparent le dernier rythme de la fenêtre ; au-delà de 8, un rythme trimestriel ne se prolonge plus
+  motif : essai 2, code : aucun gabarit retenu : au moins un doit servir, avec les faits les plus proches et leur écart de périmètre
+  motif : essai 3, code : prolonger_les_ventes : 12 trimestres séparent le dernier rythme de la fenêtre ; au-delà de 8, un rythme trimestriel ne se prolonge plus
+  motif : aucun calcul type ne tient : formule libre
+  motif : tour 1, code : « Prolonger le rythme ACIE observé », prolonger(F22, J1) : prolonger part du point de départ de la ligne, F3, pas de F22
+  motif : tour 1, code : « Budget des clients néocloud/labs via la brique suivre », suivre(F13, F13, F22, J2) : suivre : « F13 » ne couvre pas le milieu de la fenêtre
+  motif : tour 2, code : « Prolonger le rythme ACIE observé », prolonger(F3, J1) : prolonger : 12 trimestres séparent « F3 » de la fenêtre ; un rythme trimestriel ne se prolonge pas si loin : comptez des clients ou un budget
+  motif : tour 2, code : « Budget des clients néocloud via la brique suivre », suivre(F13, F13, F22, J2) : suivre : « F13 » ne couvre pas le milieu de la fenêtre
+  motif : tour 3, code : « Parc de fournisseurs GPU × prix par fournisseur et par an », prolonger(F37, J1) * prolonger(F22 / F37, J2) : prolonger : « F37 » n'est pas un rythme observé sur une période datée
+  motif : tour 3, code : « Budget des laboratoires frontière via la brique suivre », suivre(J3, F22, F22, J4) : suivre : deux budgets du marché, datés, de même unité
+  motif : tour 4, code : « Parc de fournisseurs GPU × revenu ACIE par fournisseur et par an », prolonger(F22, J1) : prolonger part du point de départ de la ligne, F3, pas de F22
+  motif : tour 4, code : « Budget data center des laboratoires frontière × part servie par la ligne ACIE », J2 * J3 : aucun fait du carnet dans la formule
+  recherche : NVIDIA share of GPU cloud neocloud AI accelerator capex market share 2029
+  recherche : NVIDIA AI Clouds Industrial Enterprise ACIE revenue sequential growth Q4 FY2027 Q1 FY2028 guidance
+  recherche : NVIDIA "AI Clouds, Industrial & Enterprise" revenue forecast fiscal 2030 ACIE segment outlook
+  recherche : NVIDIA share of contracted AI compute capacity frontier labs neoclouds 2029 gigawatts forecast
+  évitée : budget des clients ACIE pour la fenêtre 2029-01-26 à 2030-01-25 : déjà cherché le 2026-12-24 « GPU cloud neocloud capex 2027 spending forecast AI infrastructure CoreWeave Lambda Nebius Crusoe » (10 faits)
+  évitée : nombre de nouveaux clients par an sur la ligne ACIE : déjà cherché le 2026-12-24 « new GPU cloud neocloud operators launched per year 2027 AI cloud market entrants count » (10 faits)
+  évitée : nombre de clients actifs payant en continu sur la ligne ACIE (abonnements/location/usage) : déjà cherché le 2026-12-24 « number of active paying GPU cloud neocloud customers 2027 AI cloud operators installed base NVIDIA ACIE » (10 faits)
+  évitée : budget des clients ACIE pour la fenêtre 2029-01-26 à 2030-01-25 : déjà cherché le 2026-12-24 « GPU cloud neocloud capex 2027 spending forecast AI infrastructure CoreWeave Lambda Nebius Crusoe » (10 faits)
+  évitée : nombre de nouveaux clients par an pour la ligne ACIE : déjà cherché le 2026-12-24 « new GPU cloud neocloud operators launched per year 2027 AI cloud market entrants count » (10 faits)
+  évitée : nombre de clients actifs payant en continu pour la ligne ACIE (F16/F32/F41 comptent des opérateurs/fournisseurs, pas des : déjà cherché le 2026-12-24 « number of active paying GPU cloud neocloud customers 2027 AI cloud operators installed base NVIDIA ACIE » (10 faits)
+  à chercher : depense_des_clients.depense_visee : budget des clients ACIE pour la fenêtre 2029-01-26 à 2030-01-25
+  à chercher : clients_prix_duree.population : nombre de nouveaux clients par an pour la ligne ACIE
+  à chercher : abonnes_prix.base_de_clients : nombre de clients actifs payant en continu pour la ligne ACIE (abonnements/location/usage)
+  à chercher :  : croissance séquentielle publiée du chiffre d'affaires ACIE sur les trimestres FY28-FY29
+  à chercher :  : part de la ligne ACIE dans le capex total des néoclouds et laboratoires frontière
+  à chercher :  : budget data center total des laboratoires frontière et néoclouds pour 2029
+  ⇒ AUCUNE ESTIMATION ; arrêt : nombre de tours atteint ; 14 faits neufs ; modèle 0.0115 $, web et sources 0.0828 $
+## NVDA ('data center', 'acie') A5
+Chiffre d'affaires de NVIDIA CORP sur la ligne « ACIE » (dans Data Center), pour les douze mois clos le 2031-01-25, en $ par an. Nous sommes le 2026-12-24. La fenêtre va du 2030-01-26 au 2031-01-25 ; son milieu est le 2030-07-26. L'année civile 2030 convient pour cette fenêtre, l'année civile 2029 pour « l'année en cours ». Le dernier trimestre publié va du 2026-07-27 au 2026-10-25 : son milieu précède celui de la fenêtre de 15.5 trimestres. Une évolution se juge sur cette distance.
+  ▶ Budget capex néoclouds × part servie par ACIE : 46.66 Md / 89.16 Md / 142.21 Md   [F8 * J1 * J2]
+        0 % F8 = 188.70 Md / 188.70 Md / 188.70 Md — Prévision de capex des opérateurs néoclouds (CoreWeave, Nebius, Nscale, Iren et développeurs de datacenters) — — cabinet_cite Bloomberg Intelligence 2026-12-07 « Bloomberg Intelligence cut its 2027-30 neocloud capex forecast by 40% to $754.8 billion, citing financing, permitting and energy bottlenecks plus Nvidi
+       74 % J1 = 0.25 / 0.45 / 0.65 — part servie : part du capex néoclouds qui se transforme en chiffre d'affaires ACIE pour NVIDIA pendant la fenê — médiane de 5 jugements
+       26 % J2 = 0.8 / 1.05 / 1.4 — évolution de la part servie d'ACIE dans le capex néoclouds entre la période de référence (2027-2030) et la fen — médiane de 5 jugements
+  motif : essai 1, code : prolonger_les_ventes : 16 trimestres séparent le dernier rythme de la fenêtre ; au-delà de 8, un rythme trimestriel ne se prolonge plus
+  motif : essai 2, code : aucun gabarit retenu : au moins un doit servir, avec les faits les plus proches et leur écart de périmètre
+  motif : essai 3, code : prolonger_les_ventes : 16 trimestres séparent le dernier rythme de la fenêtre ; au-delà de 8, un rythme trimestriel ne se prolonge plus
+  motif : aucun calcul type ne tient : formule libre
+  motif : tour 1, code : « Prolonger le rythme ACIE observé », prolonger(F3, J1) : prolonger : 16 trimestres séparent « F3 » de la fenêtre ; un rythme trimestriel ne se prolonge pas si loin : comptez des clients ou un budget
+  motif : tour 1, code : « Budget capex néoclouds × part servie par ACIE », suivre(F8, F8, F8, J2) * J3 : suivre : « F8 » n'est pas une vente de la société sur une période datée
+  motif : tour 2, code : « Parc de clients néoclouds × prix par client », F24 * J3 * J4 : la formule rend ce que fait TOUT le marché : il manque la part que la société sert (un jugement d'unité « part_servie »), ou la brique suivre
+  recherche : NVIDIA ACIE segment revenue growth forecast 2030 AI Clouds Industrial Enterprise
+  recherche : NVIDIA share of neocloud GPU cloud capex 2030 market share
+  recherche : NVIDIA AI Clouds Industrial Enterprise ACIE revenue growth outlook 2030
+  recherche : NVIDIA "AI Clouds, Industrial & Enterprise" ACIE segment revenue growth forecast FY2029 FY2030 FY2031 analyst estimate
+  recherche : neocloud capex share spent on Nvidia GPUs versus custom ASIC TPU accelerators 2029 2030 2031 forecast
+  recherche : NVIDIA "AI Clouds, Industrial & Enterprise" segment revenue growth outlook fiscal 2029 2030 2031 forecast
+  évitée : budget des clients ACIE pour la fenêtre 2030-01-26 à 2031-01-25 : déjà cherché le 2026-12-24 « GPU cloud neocloud capex 2027 spending forecast AI infrastructure CoreWeave Lambda Nebius Crusoe » (10 faits)
+  évitée : nombre de nouveaux clients ACIE par an (neoclouds, labs, souverains, entreprises) : déjà cherché le 2026-12-24 « new GPU cloud neocloud operators launched per year 2027 AI cloud market entrants count » (10 faits)
+  évitée : nombre de clients actifs de la ligne ACIE (abonnés/contrats en cours), le plus récent : déjà cherché le 2026-12-24 « number of active paying GPU cloud neocloud customers 2027 AI cloud operators installed base NVIDIA ACIE » (10 faits)
+  évitée : budget des clients ACIE pour la fenêtre 2030-01-26 à 2031-01-25 : déjà cherché le 2026-12-24 « GPU cloud neocloud capex 2027 spending forecast AI infrastructure CoreWeave Lambda Nebius Crusoe » (10 faits)
+  évitée : nombre de nouveaux clients par an pour la ligne ACIE : déjà cherché le 2026-12-24 « new GPU cloud neocloud operators launched per year 2027 AI cloud market entrants count » (10 faits)
+  évitée : nombre de clients actifs payant en continu pour la ligne ACIE (abonnements/usage) : déjà cherché le 2026-12-24 « number of active paying GPU cloud neocloud customers 2027 AI cloud operators installed base NVIDIA ACIE » (10 faits)
+  refus : Revenu ACIE (AI Clouds, Industrial & Enterprise) du trimestre (NVIDIA, sous-marché ACIE dans Data Center ; inclut néoclouds, labs frontière, souverains, entreprises) : « Colette Kress » n'est pas nommé dans la phrase citée (D2)
+  refus : Croissance séquentielle du revenu ACIE (NVIDIA, sous-marché ACIE, Q3 FY27 vs Q2 FY27 ; base non dite) : « Colette Kress » n'est pas nommé dans la phrase citée (D2)
+  refus : Croissance annuelle du revenu ACIE (NVIDIA, sous-marché ACIE, Q3 FY27 vs Q3 FY26 ; base non dite) : le chiffre 'tripled' n'est pas écrit dans la phrase citée
+  refus : Prévision de chiffre d'affaires total de NVIDIA pour le quatrième trimestre fiscal 2027 (NVIDIA Corporation, total société, hors tout chiffre d'affaires Data Center comp...) : « Colette Kress » n'est pas nommé dans la phrase citée (D2)
+  refus : Chiffre d'affaires du groupe AI Clouds / Industrial / Enterprise au trimestre (prévision de l'analyste pour Q4 FY27) (NVIDIA, groupe AI Clouds / Industrial / Enterprise dans Data Center ; estimation DR) : la phrase citée n'écrit pas l'échelle « milliard » (118.800)
+  refus : Chiffre d'affaires du groupe AI Clouds / Industrial / Enterprise au trimestre (prévision de l'analyste pour Q3 FY27) (NVIDIA, groupe AI Clouds / Industrial / Enterprise dans Data Center ; estimation DR) : la phrase citée n'écrit pas l'échelle « milliard » (108.000)
+  refus : Chiffre d'affaires du groupe AI Clouds / Industrial / Enterprise sur l'exercice FY28 (prévision de l'analyste, scénario Base) (NVIDIA, groupe AI Clouds / Industrial / Enterprise dans Data Center ; estimation Base de Dilikoglu Research) : « 580.91 » est seul sur sa ligne, parmi d'autres chiffres seul
+  refus : Chiffre d'affaires du groupe AI Clouds / Industrial / Enterprise sur l'exercice FY29 (prévision de l'analyste, scénario Base) (NVIDIA, groupe AI Clouds / Industrial / Enterprise dans Data Center ; estimation Base de Dilikoglu Research) : « 723.58 » est seul sur sa ligne, parmi d'autres chiffres seul
+  refus : Chiffre d'affaires du groupe AI Clouds / Industrial / Enterprise sur l'exercice FY30 (prévision de l'analyste, scénario Base) (NVIDIA, groupe AI Clouds / Industrial / Enterprise dans Data Center ; estimation Base de Dilikoglu Research) : « 874.65 » est seul sur sa ligne, parmi d'autres chiffres seul
+  refus : Chiffre d'affaires du groupe AI Clouds / Industrial / Enterprise sur l'exercice FY31 (prévision de l'analyste, scénario Base) (NVIDIA, groupe AI Clouds / Industrial / Enterprise dans Data Center ; estimation Base de Dilikoglu Research) : « 1023.91 » est seul sur sa ligne, parmi d'autres chiffres seu
+  refus : Chiffre d'affaires du groupe AI Clouds / Industrial / Enterprise sur l'exercice FY32 (prévision de l'analyste, scénario Base) (NVIDIA, groupe AI Clouds / Industrial / Enterprise dans Data Center ; estimation Base de Dilikoglu Research) : « 1158.54 » est seul sur sa ligne, parmi d'autres chiffres seu
+  refus : Chiffre d'affaires du groupe AI Clouds / Industrial / Enterprise sur l'exercice FY33 (prévision de l'analyste, scénario Base) (NVIDIA, groupe AI Clouds / Industrial / Enterprise dans Data Center ; estimation Base de Dilikoglu Research) : « 1283.34 » est seul sur sa ligne, parmi d'autres chiffres seu
+  à chercher : depense_des_clients.depense_visee : budget des clients ACIE pour la fenêtre 2030-01-26 à 2031-01-25
+  à chercher : clients_prix_duree.population : nombre de nouveaux clients ACIE par an
+  à chercher : abonnes_prix.base_de_clients : nombre de clients actifs de la ligne ACIE (abonnés payants en continu)
+  à chercher :  : part d'ACIE (AI Clouds, Industrial & Enterprise) dans le capex total des néoclouds, publiée par un cabinet
+  à chercher :  : croissance trimestrielle publiée du chiffre d'affaires ACIE au-delà de FY2028
+  à chercher :  : chiffre d'affaires ACIE moyen par opérateur GPU cloud hors hyperscaler, publié
+  ⇒ 46.66 Md / 89.16 Md / 142.21 Md ; arrêt : nombre de tours atteint ; 12 faits neufs ; modèle 0.0177 $, web et sources 0.1198 $
+
+## NVDA ('data center', 'acie') — classeur 2480, carnet 157 → 234 notes (rangées)
+  A1    172.76 Md / 175.15 Md / 177.54 Md   prolonger_les_ventes
+  A2    249.55 Md / 310.99 Md / 382.55 Md   prolonger_les_ventes
+  A3    295.22 Md / 389.96 Md / 581.20 Md   prolonger_les_ventes
+  A4    AUCUNE   
+  A5    46.66 Md / 89.16 Md / 142.21 Md   Budget capex néoclouds × part servie par ACIE
+  signaux : ('A4 : aucune estimation',) ; dépense 0.3565 $

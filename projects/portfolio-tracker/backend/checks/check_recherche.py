@@ -206,7 +206,7 @@ def perim(*a_, **k_):
 
 
 # ── [L1] référentiel ────────────────────────────────────────────────────────────────────────────────
-chk(lambda: REF["version"] == "1.13.0", "[L1] le référentiel se charge et se valide")
+chk(lambda: REF["version"] == "1.14.0", "[L1] le référentiel se charge et se valide")
 for chemin, valeur, quoi in ((("perimetre", "couverture"), 0, "couverture nulle"),
                              (("rupture", "facteur"), 1, "facteur de rupture ≤ 1"),
                              (("passe_legere", "par_methode"), {"inconnue": ["ventes_au_pic"]}, "méthode inconnue"),

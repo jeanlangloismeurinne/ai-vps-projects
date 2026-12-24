@@ -102,3 +102,82 @@ async def calendrier(appel: Any, k: m7.Classeur, *, documents: str, textes: Mapp
     premiere = await appel("Vous êtes analyste financier. Vous répondez en JSON.", msg, 0.3)      # la première met le dossier en cache, les autres le lisent
     autres = await asyncio.gather(*(appel("Vous êtes analyste financier. Vous répondez en JSON.", msg, 0.3) for _ in range(n - 1)))
     return retenir(ls, [premiere, *autres], textes, annee=int(le[:4]))
+
+
+# ── Les lignes face à face ──────────────────────────────────────────────────────────────────────────
+CONSIGNE_PARTAGE = """Vous êtes analyste dans un fonds. La société ci-dessus aura PLUSIEURS produits pour les mêmes clients. Supposez-les tous approuvés et au plus haut de leurs ventes. Répartissez les clients de ce marché, qui font UN : la part que servira chaque produit de la société, et la part des AUTRES (concurrents, traitement ou produit d'aujourd'hui). Un client servi par un produit ne l'est pas par l'autre, sauf si un document dit que les deux s'emploient ensemble : dites-le alors dans "appui" et comptez-le dans chacun. Un produit réservé à un profil ne peut pas dépasser la part de ce profil, donnée comme "au plus". Les centraux, "autres" compris, font 1.
+"bas" et "haut" : les valeurs que vous seriez surpris de voir dépassées.
+Répondez par un objet JSON : {"parts": {"P1": {"bas": 0.2, "central": 0.3, "haut": 0.4}, "P2": {"bas": 0.05, "central": 0.1, "haut": 0.2}, "autres": {"bas": 0.4, "central": 0.6, "haut": 0.7}}, "appui": "une phrase par part"}"""
+CONSIGNE_SUITES = """Vous êtes analyste dans un fonds. Voici les lignes de revenus d'une société. Certaines servent des clients qui ont déjà pu être servis par une AUTRE ligne, plus tôt dans leur parcours (une première ligne de traitement puis une deuxième, une première machine puis son renouvellement), et qui, une fois servis plus tôt par ce même produit, ne le seront plus à l'étape suivante. Citez ces couples, et eux seuls ; aucun si vous n'êtes pas certain.
+Répondez par un objet JSON : {"couples": [{"avant": "P1", "apres": "P2", "pourquoi": "…"}]}"""
+
+
+def clients(calcul: Any) -> float | None:
+    """Les clients que se disputent les fournisseurs : la population et ses filtres, avant la part servie."""
+    if calcul.nom != "clients_par_filtres":
+        return None
+    t = {g.id: g.central for g in calcul.termes}
+    out = t["population"]
+    for k in ("profil", "etape", "acces"):
+        out *= t.get(k, 1.0)
+    return out
+
+
+def marches(pics: Mapping[tuple[str, str], Any]) -> dict[str, list[tuple[str, str]]]:
+    """Les lignes de la société qui se disputent le même marché (la même case de marché à la carte), au moins deux."""
+    par: dict[str, list[tuple[str, str]]] = {}
+    for li, e in pics.items():
+        if e.trio is not None and all(clients(c) is not None for c in e.estimation.retenus):
+            par.setdefault(li[1], []).append(li)
+    return {m: ls for m, ls in par.items() if m and len(ls) > 1}
+
+
+def lire_partage(ids: Mapping[str, float], reponses: Sequence[Any]) -> dict[str, tuple[float, float, float]] | None:
+    """Médiane des répartitions valides : elles font 1, et aucun produit ne sert plus que son profil (`ids` : son « au plus »). None sans majorité."""
+    ok = []
+    for r in reponses:
+        ps = r.get("parts") if isinstance(r, Mapping) else None
+        try:
+            t = {i: tuple(float(ps[i][z]) for z in ("bas", "central", "haut")) for i in (*ids, "autres")}  # type: ignore[index]
+        except (KeyError, TypeError, ValueError):
+            continue
+        if any(not 0 <= b <= c <= h <= 1 for b, c, h in t.values()) or abs(sum(x[1] for x in t.values()) - 1) > 0.02 or any(t[i][1] > m + 1e-9 for i, m in ids.items()):
+            continue
+        ok.append(t)
+    if len(ok) <= len(reponses) // 2:
+        return None
+    med = {i: tuple(statistics.median(t[i][z] for t in ok) for z in range(3)) for i in ids}
+    trop = sum(x[1] for x in med.values())
+    return {i: tuple(min(v / max(1.0, trop), ids[i]) for v in x) for i, x in med.items()}  # type: ignore[misc]
+
+
+async def partager(appel: Any, ls: Sequence[tuple[str, str]], pics: Mapping[tuple[str, str], Any], noms: Mapping[tuple[str, str], str], *, raison: str, le: str, faits: str
+                   ) -> dict[tuple[str, str], tuple[float, float, float]] | None:
+    """La part servie de chaque ligne d'un même marché, jugées ensemble ; rend la part de SES clients possibles."""
+    bassin = {li: clients(pics[li].estimation.retenus[0]) or 0.0 for li in ls}
+    large = max(bassin.values())
+    ids = {f"P{i}": li for i, li in enumerate(ls, 1)}
+    plafonds = {i: bassin[li] / large for i, li in ids.items()}
+    seuls = {li: next(g.central for g in pics[li].estimation.retenus[0].termes if g.id == "part_servie") for li in ls}
+    msg = (f"SOCIÉTÉ : {raison}\n\n{CONSIGNE_PARTAGE}\n\nNous sommes le {le}. Clients de ce marché par an : {large:,.0f}.\nPRODUITS DE LA SOCIÉTÉ\n"
+           + "\n".join(f"{i} = {noms[li]} : clients possibles {bassin[li]:,.0f}, soit au plus {plafonds[i]:.2f} du marché ; jugé SEUL, il en servait {seuls[li]:.0%}" for i, li in ids.items())
+           + f"\n\nFAITS DU CARNET\n{faits}")
+    n = int(coeur.referentiel()["societe"]["reponses"])
+    med = lire_partage(plafonds, await asyncio.gather(*(appel("Vous êtes analyste financier. Vous répondez en JSON.", msg, 0.3) for _ in range(n))))
+    return None if med is None else {li: tuple(min(1.0, v / plafonds[i]) for v in med[i]) for i, li in ids.items()}  # type: ignore[misc]
+
+
+async def suites(appel: Any, noms: Mapping[tuple[str, str], str], *, raison: str) -> tuple[tuple[tuple[str, str], tuple[str, str], str], ...]:
+    """Les couples (avant, après) de lignes où un client servi plus tôt ne l'est plus ensuite ; retenus à la majorité."""
+    ids = {f"P{i}": li for i, li in enumerate(noms, 1)}
+    if len(ids) < 2:
+        return ()
+    msg = f"SOCIÉTÉ : {raison}\n\n{CONSIGNE_SUITES}\n\nLIGNES\n" + "\n".join(f"{i} = {noms[li]}" for i, li in ids.items())
+    voix: dict[tuple[str, str], list[str]] = {}
+    n = int(coeur.referentiel()["societe"]["reponses"])
+    for r in await asyncio.gather(*(appel("Vous êtes analyste financier. Vous répondez en JSON.", msg, 0.3) for _ in range(n))):
+        cs = r.get("couples") if isinstance(r, Mapping) else None
+        for (a, b), p in {(str(x.get("avant")), str(x.get("apres"))): str(x.get("pourquoi") or "")[:200] for x in (cs if isinstance(cs, list) else ()) if isinstance(x, Mapping)}.items():
+            if a in ids and b in ids and a != b:
+                voix.setdefault((a, b), []).append(p)
+    return tuple((ids[a], ids[b], ps[0]) for (a, b), ps in voix.items() if len(ps) > n // 2)

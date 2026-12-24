@@ -59,7 +59,7 @@ app.include_router(portfolio_v2.router)
 app.include_router(calendar_v2.router)
 
 # V2 routers (flow_version='v2', espace disjoint — chaîne d'analyse curator→research→bull/bear→synthèse)
-from app.api import analysis_v2, carte_v2, classeur_v2, comptes_v2, emetteurs_v2, etude_v2, filtres_v2, knowledge_v2, parcours_v2, valorisation_v2, nasdaq as nasdaq_api
+from app.api import analysis_v2, carte_v2, classeur_v2, comptes_v2, emetteurs_v2, enquete_v2, etude_v2, filtres_v2, knowledge_v2, parcours_v2, valorisation_v2, nasdaq as nasdaq_api
 app.include_router(analysis_v2.router)
 app.include_router(knowledge_v2.router)
 app.include_router(parcours_v2.router)
@@ -70,6 +70,7 @@ app.include_router(comptes_v2.router)
 app.include_router(filtres_v2.router)
 app.include_router(carte_v2.router)
 app.include_router(classeur_v2.router)
+app.include_router(enquete_v2.router)
 app.include_router(nasdaq_api.router)
 
 
@@ -151,6 +152,12 @@ async def startup():
         IntervalTrigger(minutes=etude_contrat.intervalle_min(), timezone="Europe/Paris"),
         id="passage_des_etudes", replace_existing=True, max_instances=1, coalesce=True,
     )
+    # L'enquête (M8) se mène à côté du passage : un travail dure un quart d'heure. Sans effet tant que son interrupteur est coupé.
+    scheduler.add_job(
+        _travail_de_fond,
+        IntervalTrigger(minutes=etude_contrat.intervalle_min(), timezone="Europe/Paris"),
+        id="travail_de_fond", replace_existing=True, max_instances=1, coalesce=True,
+    )
     scheduler.start()
     logger.info("Portfolio Tracker démarré")
 
@@ -215,6 +222,28 @@ async def _passage_des_etudes():
         if p.issue != T.RIEN_DE_NEUF:
             logger.info("étude %s : %s%s%s", p.dossier, p.issue, f" — arrêt {p.arret}" if p.arret else "",
                         f" — {p.detail}" if p.detail else "")
+
+
+async def _travail_de_fond():
+    """Un travail d'enquête par société à l'étude (M8), sur sa propre connexion, sans transaction : ce qu'une recherche payée a rendu reste, même si
+    le travail est coupé. Sans clefs, rien ne part."""
+    from datetime import datetime
+    from zoneinfo import ZoneInfo
+    from app.db.database import get_db_session
+    from app.modules.etude import contrat as T
+    from app.modules.recueil import contrat as R
+    if not (settings.EXA_API_KEY and settings.DEEPINFRA_API_KEY):
+        return
+    outils = R.outils_reels(clef_moteur=settings.EXA_API_KEY, clef_agregateur=settings.FMP_API_KEY or "")
+    le = datetime.now(ZoneInfo("Europe/Paris")).date().isoformat()
+    try:
+        async with get_db_session() as conn:
+            travaux = await T.enqueter(T.monde_en_base(conn), le=le, faire=T.faire_en_base(conn, outils=outils, clef_modele=settings.DEEPINFRA_API_KEY, le=le))
+    except Exception:  # noqa: BLE001 — la tâche suivante repassera ; la panne se lit au journal du service
+        logger.exception("enquête de fond : la tâche a échoué")
+        return
+    for t in travaux:
+        logger.info("enquête %s : %s — %s%s (%.4f $)", t["emetteur"], t["nom"], t["issue"], f" : {t['motif']}" if t["motif"] else "", t["modeles_usd"] + t["web_usd"])
 
 
 async def _notes_flash_matin():

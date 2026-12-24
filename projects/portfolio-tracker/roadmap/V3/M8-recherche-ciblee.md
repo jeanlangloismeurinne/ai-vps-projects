@@ -1,8 +1,8 @@
 ---
 id: m8-recherche-ciblee
-status: SPEC VALIDÉE par l'utilisateur le 2026-12-23 (réécrite après la prise de recul) ; étapes 1 à 4 construites (la 4 pas acceptée), le reste à construire
+status: SPEC VALIDÉE par l'utilisateur le 2026-12-23 (réécrite après la prise de recul) ; étapes 1 à 5 construites ; reste votre lecture des deux synthèses (E7), puis le passage d'acceptation et le tri
 created: 2026-12-22
-updated: 2026-12-23
+updated: 2026-12-24
 project: portfolio-tracker
 role: >
   La spécification du module M8 tel qu'il fonctionne désormais : ce qu'il rend, l'ordre de travail, ce qu'il échange avec les autres
@@ -55,11 +55,11 @@ M8 réunit quatre modules : `recherche` (l'orchestration), `carnet` (les faits),
 | M2 collecte | recherche web, évaluation des sources inconnues, modèle | demandes de recherche | branché |
 | M3 connaissance | documents lus, citation vérifiée mot pour mot | une pièce par fait cité | branché |
 | M4 comptes | jamais en direct : par les cases publiées du classeur | rien | inchangé |
-| M7 classeur | lignes, colonnes, ventes publiées, **commande**, consensus | des **gestes « saisir »** (bas, central, haut), motivés, annulables | commande adaptée (référentiel 1.6.0) ; gestes à construire |
-| Chef de dossier, étude | la pause de dépense, le passage de fond | son pas `enquete`, après le classeur ; sa dépense | à construire |
+| M7 classeur | lignes, colonnes, ventes publiées, **commande**, consensus | des **gestes « saisir »** (bas, central, haut), motivés, annulables | commande adaptée (référentiel 1.6.0) ; gestes construits (`page.signer`) |
+| Chef de dossier, étude | la pause de dépense, le passage de fond | son pas `enquete`, après le classeur ; sa dépense | construit, interrupteur `travail_de_fond` coupé |
 | M9 jugement | rien | le calcul, les faits, les jugements et les signaux de chaque ligne | à la lecture du contrat |
 | M10 valorisation | rien | rien en direct : M10 lit le classeur, rempli | par M7 |
-| Écran, pilotage par la parole | vos gestes | la page de synthèse, un aperçu avant tout geste | à construire |
+| Écran, pilotage par la parole | vos gestes | la page de synthèse, un aperçu avant tout geste | construit |
 
 **Vérifié le 2026-12-23** : aucun module ne lit encore M8 et aucun de vos gestes n'est rangé au classeur ; le changement de commande ne défait donc rien. Au prochain passage, les
 classeurs de NVDA, RVMD et SpaceX se referont sous le référentiel 1.6.0 (gratuit). M7 n'a pas d'autre changement : arbre, raccords, coûts, gestes et écran sont les mêmes.
@@ -70,11 +70,12 @@ classeurs de NVDA, RVMD et SpaceX se referont sous le référentiel 1.6.0 (gratu
 |---|---|---|---|
 | **Déjà vendue** | NVDA Hyperscale | l'enquête du § 2 ; l'année entamée = le publié + le reste estimé | construit |
 | **Déjà vendue, non publiée à cette maille** | Starlink | la base de la ligne d'abord, encadrée par des ventes publiées | construit |
-| **Pas encore vendue** | zoldonrasib | même enquête sur l'année du pic (malades × part × durée × prix) ; date de lancement et fin d'exclusivité lues au dossier ; probabilité de succès sur une classe de cas comparables | construit, pas accepté |
+| **Pas encore vendue** | zoldonrasib | un calcul à elle sur l'année du pic : population × filtres nommés (profil, étape, accès) × part × durée × prix net × (1 + reste du monde) ; deux produits pour les mêmes clients se les partagent ; date de lancement et fin d'exclusivité lues au dossier ; probabilité de succès sur une classe de cas comparables | construit, pas accepté |
 | **Coûts et société** | R&D, impôt, dilution | l'historique publié, l'exercice en cours et la prévision de la direction, puis deux jugements : l'année 1 et le niveau normal, avec une pente ; **chaque année se juge** là où l'historique est cassé (lancement de RVMD) | construit |
 | **Repères** | consensus, prévision de la direction | lus, jamais estimés ; sans consensus publié (RVMD), la médiane des prévisions de courtiers du carnet sert de repère | en partie |
 | **Croissance de long terme** | toute ligne vendue | un jugement borné par ligne (au plus 6 %), donné avec les coûts ; les années 6 à 10 y convergent dans M10 | construit |
-| **Petites lignes** (au-delà de 90 % des ventes) | Edge de NVDA | tendance passée, marquée comme telle | à construire |
+| **Petites lignes** (au-delà de 90 % des ventes) | Edge de NVDA | le rythme du dernier trimestre publié, marqué comme tel, au niveau publié | construit (sur la page, pas au classeur) |
+| **Années lointaines sans budget publié** | ACIE de NVDA, années 4 et 5 | l'année d'avant × une croissance jugée qui s'use, bornée par le budget des clients, signalée | construit |
 
 **Périmètre d'un passage, mesuré** : NVDA, deux lignes vendues (93 % des ventes), dix lignes de coûts et de société ; RVMD, une ligne vendue, cinq molécules, neuf lignes de coûts et de société.
 
@@ -136,21 +137,36 @@ Aucun retrait avant que ce qui le remplace soit accepté ; `prototype_enquete` e
 3. **Coûts, société, croissance de long terme** : CONSTRUIT le 2026-12-23 (`recherche/societe.py`, contrat 1.16.0) ; **migration 079 APPLIQUÉE** ; hypothèses de NVDA (n° 17)
    et RVMD (n° 18) rangées, en attente de votre accord. Une lecture du dossier (exercice en cours, prévisions de la direction), puis toutes les hypothèses jugées ensemble, médiane de cinq. Essai (`tools/mesurer_societe.sh`,
    ≈ 0,03 $ NVDA, 0,007 $ RVMD) : NVDA impôt 17 % (direction : 16 à 18), coût des ventes 28,5 % ; RVMD R&D 1,60 + frais commerciaux 0,52 = 2,12 Md$ (direction : 2,1 à 2,2).
-4. **Lignes pas encore vendues** : CONSTRUIT le 2026-12-23 (`recherche/developpement.py`, contrat 1.17.0, rangé dans `enquete_hypotheses`), **PAS ACCEPTÉ**. Une lecture pour le calendrier et la
-   probabilité de toutes les lignes, puis les ventes au pic, supposé approuvé. RVMD (`mesures/2026-12-23-m8-developpement/`, 0,28 $, 25 à 45 min) : daraxonrasib pancréas 1ʳᵉ ligne 6,1 Md$ en 2034
-   (probabilité 0,70) ; adjuvant 4,3 Md$ (0,55, corrigé après le passage) ; poumon 2ᵉ ligne 2,5 Md$ (0,65) ; zoldonrasib pancréas 0,7 Md$ (0,60), côlon 0,3 Md$ (0,50, sur un fait faux depuis rayé).
-   **Reste** : un passage propre (le rangement n° 36 est périmé), sa lecture ligne à ligne, puis votre accord.
-5. **La page de synthèse** et vos gestes ; le pas de M8 dans le passage de fond.
-6. **Passage d'acceptation** NVDA et RVMD, tri du code, puis société jamais vue.
+4. **Lignes pas encore vendues** : CONSTRUIT le 2026-12-23, **refait le 2026-12-24** après une relecture indépendante (cas RVMD : 101 % des malades servis par deux produits jugés seuls ; une mutation comptée
+   deux fois ; un prix seuil pris pour un prix payé). Trois remèdes généraux : filtres nommés, chiffre qui dit sa nature, marché partagé une fois. Mesures : `mesures/2026-12-24-m8-synthese/`.
+5. **La page de synthèse, vos corrections, votre accord** : CONSTRUIT le 2026-12-24 (`recherche/page.py`, `correction.py`, contrat 1.18.0 ; écran « Synthèse de l'enquête » sur la page de la société).
+   **Le travail de fond** : CONSTRUIT (`fond.py`, **migration 080 APPLIQUÉE**), interrupteur `travail_de_fond` coupé.
+6. **Passage d'acceptation** NVDA et RVMD (E1 à E10), tri du code, puis société jamais vue.
+
+**Où en sont les deux synthèses (2026-12-24, rien n'est accepté, 0 geste au classeur)**
+
+| | NVDA (exercice clos janvier 2027) | RVMD (2026) |
+|---|---|---|
+| Année 1 | 409 / **426** / 446 Md$ | 413 / **638** / 927 M$ |
+| Face aux autres | consensus 407 / 424 / 433 ; direction 424 | courtiers 485 et 638 M$ |
+| Lignes | Hyperscale n° 17, ACIE n° 80, Edge par sa tendance | pancréas 2ᵉ ligne n° 99 |
+| Coûts et société | n° 72, marge d'exploitation 62 à 63 % | n° 74 |
+| Produits à venir (ventes au pic si approuvé, chance) | — | n° 75 : pancréas 1ʳᵉ ligne 3,7 Md$ (62 %), adjuvant 3,0 (50 %), poumon 1,7 (58 %), zoldonrasib pancréas 0,56 (55 %) et côlon 0,22 (45 %) |
+
+Dépense de la journée : ≈ 1,1 $ (ACIE 0,38 ; quatre passages du pipeline de RVMD 0,50 ; le reste en essais et recherches ciblées).
 
 ## 11. Points ouverts
 
-- **RVMD** : la part de malades servie (55 %) porte 85 % de l'incertitude et reste plate cinq ans, faute de fait. **NVDA** : la baisse de l'année 5 est un jugement.
+- **RVMD** : la part de malades servie reste le premier jugement, sans fait pour l'appuyer ; plate dès la deuxième année. La 2ᵉ ligne n'est pas diminuée du passage du produit en 1ʳᵉ ligne : c'est dit, chiffré,
+  et à trancher par vous (ou par M10, qui connaît les probabilités).
+- **NVDA** : la baisse de l'année 4 d'Hyperscale est un jugement ; ACIE dépasse dès l'année 2 le seul budget publié de ses clients (néoclouds, 189 Md$ par an) : à trancher.
+- **Un jugement seul change d'un passage à l'autre** : la part servie de RVMD a donné 0,45 à 0,55 pour les mêmes faits. E3 se mesurera à la fin.
 - **Cases Hyperscale et ACIE de l'exercice 2026** (transférées de M4) : le tableau de raccord publié se lit comme un fait du carnet ; à porter avec l'étape 3.
 - **SpaceX** n'a pas de base au classeur (comptes à ressaisir) : ses estimations se rangent, mais n'ont pas de case où entrer.
 - **Dollars seulement** au carnet : à lever avant Schneider et TotalEnergies.
-- **Fait faux au carnet, à trancher par vous** : RVMD n° 49, « 41 000 *nouveaux* malades métastatiques ». Le schéma de la société dit 55 000 nouveaux, dont 74 % traités en 1ʳᵉ ligne = 41 000,
-  dont 46 % en 2ᵉ ligne = 19 000. La 2ᵉ ligne est juste (41 000 × 46 %), mais la 1ʳᵉ compterait les 74 % deux fois. Le rayer périme l'estimation n° 16 (à refaire, ≈ 0,01 $).
+- **Fait n° 49 de RVMD : rayé le 2026-12-24** (arbitrage que vous avez délégué) avec dix autres aux libellés faux ; les vrais chiffres (55 000 malades, 41 000 traités en 1ʳᵉ ligne, 19 000 en 2ᵉ), dits par la
+  direction le 26 août 2026, sont au carnet (n° 1244 à 1246, 1249). Ces quatre-là ont été relevés à la main sur la transcription : leur document n'est pas rangé dans M3.
 - **Libellés** : la cause principale des erreurs qui restent. Dix faits mal étiquetés trouvés à la relecture ce jour ; chaque passage se relit (E2).
 - **Preuves du calendrier** : une phrase réelle, mais pas toujours du bon produit (le brevet de RASONQUE cité pour zoldonrasib).
+- **Verrou** : un outil de mesure tient une transaction ouverte pendant tout son passage et bloque les écritures des autres (constaté le 2026-12-24) ; un seul à la fois, et jamais pendant la suite.
 - **Lenteur** : cinq lignes en développement prennent 25 à 45 minutes ; lancer en arrière-plan.

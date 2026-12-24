@@ -101,8 +101,9 @@ MODULES: tuple[Module, ...] = (
         prefixe_tables="etude_",
         # Le parcours qu'il conduit : la fiche, la collecte, la lecture, l'état du dossier ; et les
         # besoins initiaux des modules consommateurs ; les filtres (M5) et le geste « arrêter » du gérant ; la carte
-        # (M6) : son pas, et votre validation de la carte et des débats ; le classeur (M7) : son pas.
-        lit=("chef_de_dossier", "emetteurs", "recueil", "connaissance", "comptes", "filtres", "carte", "classeur"),
+        # (M6) : son pas, et votre validation de la carte et des débats ; le classeur (M7) : son pas ;
+        # l'enquête (M8), menée à côté du passage.
+        lit=("chef_de_dossier", "emetteurs", "recueil", "connaissance", "comptes", "filtres", "carte", "classeur", "recherche"),
     ),
     Module(
         nom="carte",
@@ -143,7 +144,8 @@ MODULES: tuple[Module, ...] = (
         # investisseurs d'une autre société — le rang d'une source).
         # Lot 4b-4 (2026-12-23) : le contrôle des ordres de grandeur d'une estimation reconstruite.
         # Enquête (2026-12-23) : le carnet de faits de la société, et le calcul d'une estimation depuis ces faits.
-        lit=("classeur", "connaissance", "recueil", "emetteurs", "ordres", "carnet", "calcul"),
+        # Travail de fond (2026-12-24) : son pas au chef de dossier, qui en lit l'avancement et la dépense.
+        lit=("classeur", "connaissance", "recueil", "emetteurs", "ordres", "carnet", "calcul", "chef_de_dossier"),
     ),
     Module(
         nom="carnet",

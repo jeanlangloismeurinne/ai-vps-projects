@@ -89,6 +89,13 @@ def ventes_vues(k: m7.Classeur, ligne: tuple[str, str]) -> str:
                        sorted([c.id, c.fin] for c in k.colonnes if c.genre == m7.PROJECTION)])
 
 
+def _calculs(retenus: Sequence[Any]) -> list[dict[str, Any]]:
+    """Chaque calcul retenu, avec ses termes : de quoi le relire, et le refaire si l'un de ses jugements est corrigé."""
+    return [{"nom": c.nom, "formule": c.formule, "bas": c.bas, "central": c.central, "haut": c.haut, "lectures": list(c.lectures),
+             "termes": [{"id": g.id, "quoi": g.quoi, "bas": g.bas, "central": g.central, "haut": g.haut, "genre": g.genre, "unite": g.unite,
+                         "appui": g.origine, "poids": dict(c.poids).get(g.id, 0.0), "faits": list(g.cles)} for g in c.termes]} for c in retenus]
+
+
 async def ranger(depot: Depot, k: m7.Classeur, trajectoire: Any, *, emetteur: str, ligne: tuple[str, str], le: str) -> int | None:
     """Range la trajectoire d'une ligne ; None si la même est déjà rangée. Une année sans estimation est nommée, pas inventée."""
     annees, manquent = [], []
@@ -98,9 +105,7 @@ async def ranger(depot: Depot, k: m7.Classeur, trajectoire: Any, *, emetteur: st
             continue
         annees.append({"colonne": e.colonne, "fin": e.question.fin, "bas": e.trio[0], "central": e.trio[1], "haut": e.trio[2],
                        "deja": {"montant": e.deja[0], "jusqu_au": e.deja[1]} if e.deja else None,
-                       "calculs": [{"nom": c.nom, "formule": c.formule, "bas": c.bas, "central": c.central, "haut": c.haut, "lectures": list(c.lectures),
-                                    "termes": [{"id": g.id, "quoi": g.quoi, "bas": g.bas, "central": g.central, "haut": g.haut, "genre": g.genre, "unite": g.unite,
-                                                "appui": g.origine, "poids": dict(c.poids).get(g.id, 0.0), "faits": list(g.cles)} for g in c.termes]} for c in e.estimation.retenus],
+                       "calculs": _calculs(e.estimation.retenus),
                        "signaux": list(e.signaux)})
     if not annees:
         raise EstimationRefusee(f"{' × '.join(x for x in ligne if x)} : aucune année estimée, rien à ranger")
@@ -157,11 +162,11 @@ async def ranger_developpement(depot: Depot, k: m7.Classeur, d: Any, *, emetteur
         if e is not None and e.trio is not None:
             faits |= {f for x in e.estimation.retenus for g in x.termes for f in g.cles}
             hs.append({"ligne": list(c.ligne), "nom": c.nom, "variable": PIC, "appui": f"supposé approuvé, année {e.colonne} : " + " ; ".join(
-                f"{x.formule} (" + ", ".join(f"{g.id} {g.central:g}" for g in x.termes) + ")" for x in e.estimation.retenus), "calculees": [], "signaux": list(e.signaux),
+                f"{x.formule} (" + ", ".join(f"{g.id} {g.central:g}" for g in x.termes) + ")" for x in e.estimation.retenus), "calculees": [], "annee": e.colonne, "calculs": _calculs(e.estimation.retenus), "signaux": list(e.signaux),
                 "valeurs": [{"colonne": "", "bas": e.trio[0], "central": e.trio[1], "haut": e.trio[2]}]})
     if not hs:
         raise EstimationRefusee("aucune ligne en développement jugée, rien à ranger")
-    fond = {"emetteur": emetteur, "genre": DEVELOPPEMENT, "vu": _vu(k, DEVELOPPEMENT), "hypotheses": hs, "manques": list(d.manques), "faits": sorted(faits), "estimations": []}
+    fond = {"emetteur": emetteur, "genre": DEVELOPPEMENT, "vu": _vu(k, DEVELOPPEMENT), "hypotheses": hs, "manques": list(d.manques), "faits": sorted(faits), "estimations": [], "signaux": list(getattr(d, "signaux", ()))}
     return await depot.ranger({"emetteur": emetteur, "cle": _empreinte(fond), "le": le, "contenu": {**fond, "taux_de_base": d.taux_de_base, "usd": d.usd}})
 
 
@@ -206,16 +211,30 @@ async def lire(depot: Depot, carnet: CN.Depot, k: m7.Classeur, emetteur: str) ->
     return tuple(out)
 
 
+async def reprendre(depot: Depot, e: "EstimationRangee | HypothesesRangees", *, auteur: str, le: str, estimations: Sequence[int] | None = None) -> int:
+    """L'estimation telle que VOUS l'avez corrigée, rangée à la suite, à votre nom ; celle de l'analyste reste."""
+    fond = {**e.contenu, "corrige": {"rang": e.rang, "auteur": auteur}, "usd": 0.0, **({} if estimations is None else {"estimations": list(estimations)})}
+    rang = await depot.ranger({"emetteur": e.emetteur, "cle": _empreinte(fond), "le": le, "contenu": fond})
+    if rang is None:
+        raise EstimationRefusee("cette correction est déjà rangée : rechargez la page")
+    return rang
+
+
+def _corrige(x: Mapping[str, Any]) -> str:
+    """Vos corrections, dites dans le motif de la saisie : le journal garde ce que vous avez changé, et pourquoi."""
+    return "".join(f", corrigée par vous ({c})" for c in x.get("corrections") or ())
+
+
 def gestes(e: "EstimationRangee | HypothesesRangees") -> list[dict[str, Any]]:
     """Les gestes « saisir » de M7 que votre accord jouerait, une année chacun : à montrer en aperçu (`classeur.apercu`) avant."""
     if e.etat != EN_VIGUEUR:
         raise EstimationRefusee(f"n° {e.rang} périmée : {e.motif}")
     if isinstance(e, HypothesesRangees):
         return [{"genre": m7.SAISIR, "ligne": list(h["ligne"]), "variable": h["variable"], "colonne": v["colonne"], "bas": v["bas"], "central": v["central"], "haut": v["haut"],
-                 "motif": f"hypothèses n° {e.rang} de l'enquête, acceptées : {h['appui'][:160]}"} for h in e.contenu["hypotheses"] for v in h["valeurs"]]
+                 "motif": f"hypothèses n° {e.rang} de l'enquête, acceptées{_corrige(h)} : {h['appui'][:160]}"} for h in e.contenu["hypotheses"] for v in h["valeurs"]]
     noms = {a["colonne"]: " et ".join(c["nom"].replace("_", " ") for c in a["calculs"]) for a in e.contenu["annees"]}
     return [{"genre": m7.SAISIR, "ligne": list(e.ligne), "variable": ESTIME, "colonne": a["colonne"], "bas": a["bas"], "central": a["central"], "haut": a["haut"],
-             "motif": f"estimation n° {e.rang} de l'enquête, acceptée : {noms[a['colonne']]}"} for a in e.contenu["annees"]]
+             "motif": f"estimation n° {e.rang} de l'enquête, acceptée{_corrige(a)} : {noms[a['colonne']]}"} for a in e.contenu["annees"]]
 
 
 async def accepter(e: "EstimationRangee | HypothesesRangees", *, classeurs: m7.Depot, vue: m7.VueClasseur, classeur: str, auteur: str, le: str) -> tuple[m7.GesteRange, ...]:

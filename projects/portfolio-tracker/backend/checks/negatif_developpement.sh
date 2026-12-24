@@ -17,6 +17,10 @@ mutations=(
 "app/modules/recherche/rangement.py¦if n[\"contenu\"].get(\"genre\", SOCIETE) == genre]¦]¦[D4] rangé à part"
 "app/modules/recherche/rangement.py¦\"manques\": list(d.manques), \"faits\": sorted(faits)¦\"manques\": list(d.manques), \"faits\": []¦[D4] un fait rayé"
 "app/modules/recherche/releve.py¦                        and echelle_du_tableau(sources,¦                        and False and echelle_du_tableau(sources,¦[D3] « 55,000 patients »"
+"app/modules/recherche/developpement.py¦abs(sum(x[1] for x in t.values()) - 1) > 0.02¦False¦[D5] des parts"
+"app/modules/recherche/developpement.py¦or any(t[i][1] > m + 1e-9 for i, m in ids.items())¦¦[D5] un produit ne sert"
+"app/modules/recherche/releve.py¦    for marche, ls in DV.marches(pics).items():¦    for marche, ls in ():¦[D5] ensemble"
+"app/modules/recherche/developpement.py¦if len(ps) > n // 2)¦if False)¦[D5] un client servi"
 )
 source "$(dirname "$0")/_negatif.sh"
 run_mutations

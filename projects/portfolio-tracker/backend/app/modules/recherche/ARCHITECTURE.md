@@ -344,3 +344,32 @@ calcul. Consignes copiées du prototype réglé. Le dehors passe par `Moyens` (r
 - **Unités** : un accent, un pluriel ou « pourcent » à sa place se lisent ; « 55,000 patients » est écrit en entier.
 - Rangé dans `enquete_hypotheses` sous le genre `developpement`. Contrôle : `check_developpement.py` [D1]-[D4]. Outil : `tools/mesurer_developpement.sh`.
 - **Limite** : la preuve est une phrase réelle du document, mais le code ne vérifie pas qu'elle parle du bon produit (constaté : le brevet de RASONQUE cité pour zoldonrasib).
+
+### Les lignes d'un même marché (`developpement.py`, contrat 1.18.0, 2026-12-24)
+
+- **Ventes au pic par filtres** (module `calcul`, jeu `AU_PIC`) : voir son `ARCHITECTURE.md`. Le prix d'un produit pas encore vendu part de celui que la société
+  pratique sur ses lignes vendues (`_Passage.lu`), son écart dit.
+- **Deux produits pour les mêmes clients se les partagent** : même case de marché à la carte → une répartition jugée ensemble, concurrents compris, qui fait 1 (médiane des réponses valides) ;
+  sans majorité, le signal dit que ces ventes ne s'additionnent pas. Constaté sur RVMD : 101 % des malades servis par deux produits jugés seuls.
+- **Un client servi plus tôt manque ensuite** : les couples (avant, après) sont relevés à la majorité et signalés avec la probabilité et l'année ; rien n'est retiré en silence.
+- **Le taux de base ne se périme pas** avec sa source (une statistique sur quinze ans d'essais) : il est montré avec ses dates.
+- **Titre emprunté** : un fait qui reprend mot pour mot le titre d'un fait du carnet pour un chiffre éloigné de plus d'un quart est renvoyé, même sous un autre périmètre.
+
+### La page de synthèse, vos corrections, votre accord (`page.py`, `correction.py`, API `enquete_v2.py`)
+
+- **`page.vue`**, pure : l'année qui vient (estimé, consensus ou courtiers, direction), les ventes et la marge par année, tous les jugements classés, les exceptions, le sondage, les produits à venir.
+- **Un seul effet pour comparer** : les dollars de résultat par an que la fourchette d'un jugement déplace. Une vente y pèse par la marge que laissent les coûts proportionnels ; un amortissement par l'impôt ;
+  un besoin en fonds de roulement par ce dont il grandit ; un produit à venir par sa probabilité. C'est un classement, pas une valorisation (M10).
+- **Petites lignes** (hors du périmètre de l'enquête) : le rythme du dernier trimestre publié, au niveau où la société le publie ; marquées, jamais portées au classeur.
+- **Prévisions d'autrui** : la prévision du dernier trimestre s'ajoute au publié ; une prévision antérieure aux dernières ventes publiées ne compte plus.
+- **Corriger** refait le calcul rangé (`calcul.recalculer`) ; il faut d'abord qu'il redonne son chiffre. Une correction du niveau normal entraîne la pente.
+- **Signer** : sur la page que vous avez vue (`cle`), par un humain ; vos corrections se rangent comme une estimation de plus, à votre nom, puis tout entre par les gestes de M7. Rien d'autre n'écrit au classeur.
+- Contrôle : `check_page.py` [P1]-[P5].
+
+### Le travail de fond (`fond.py`, migration 080)
+
+- Un travail (une ligne vendue, les coûts, les produits à venir) à la fois, **à côté** du passage de l'étude, sans transaction : il dure un quart d'heure et un verrou tenu si longtemps bloque les autres
+  (constaté le 2026-12-24 avec les outils de mesure, qui en tiennent une).
+- Le journal `enquete_travaux` note le début et la fin : un travail vain ne se reprend pas avant 30 jours, sauf si ce qu'il regarde change ; deux coupures l'arrêtent ; le plafond de la société aussi.
+- Le pas `enquete` du chef de dossier lit l'avancement et déclare la dépense une fois. **Interrupteur `travail_de_fond` de l'étude : coupé** jusqu'à l'acceptation de M8.
+- Contrôles : `check_fond.py` [F1]-[F4], `check_travaux_persist.py` [W0]-[W3].

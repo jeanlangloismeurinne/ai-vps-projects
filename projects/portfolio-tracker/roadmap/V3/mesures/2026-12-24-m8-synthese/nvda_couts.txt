@@ -1,0 +1,71 @@
+hypothèses rangées : n° 72
+## NVDA : 0 notes neuves ; 0.0027 $
+--- ventes
+Hyperscale : A1 220.28 Md$ ; A2 353.42 Md$ ; A3 484.75 Md$ ; A4 462.31 Md$ ; A5 462.31 Md$
+ACIE : A1 175.63 Md$ ; A2 310.99 Md$ ; A3 389.96 Md$ ; A4 475.75 Md$ ; A5 580.41 Md$
+toute la société, consensus des analystes : A1 423.57 Md$ ; A2 727.16 Md$
+--- faits
+- Dépenses d'exploitation prévues (GAAP) — NVIDIA, Q4 FY27, GAAP — Q4 FY27 (PRÉVU) : 1.1e+10 $ sur 98 jours — « GAAP and non-GAAP operating expenses are expected to be approximately $11.0 billion and $10.7 billion, respectively. »
+- Dépenses d'exploitation prévues (non-GAAP) — NVIDIA, Q4 FY27, non-GAAP — Q4 FY27 (PRÉVU) : 1.07e+10 $ sur 98 jours — « GAAP and non-GAAP operating expenses are expected to be approximately $11.0 billion and $10.7 billion, respectively. »
+- Marge brute prévue — NVIDIA, Q4 FY27, GAAP et non-GAAP — Q4 FY27 (PRÉVU) : 0.71 à 0.72 ratio — « GAAP and non-GAAP gross margins are expected to be between 71.0% and 72.0%. »
+- Taux d'impôt prévu — NVIDIA, FY27, GAAP et non-GAAP, hors éléments discrets et changements matériels de l'environnement fiscal — full year fiscal 2027 (PRÉVU) : 0.16 à 0.18 ratio — « For the full year fiscal 2027, NVIDIA expects GAAP and non-GAAP tax rates to be between 16.0% and 18.0%, excluding any discrete items and material changes to NVIDIA's tax environment. »
+- Coût des ventes réalisé — NVIDIA, total, GAAP — Q3 FY27 (trois mois) : 2.9168e+10 $ sur 91 jours — « Cost of revenue 29,168 15,157 73,705 45,441 »
+- Dépenses de recherche et développement réalisées — NVIDIA, GAAP — Q3 FY27 (trois mois) : 7.454e+09 $ sur 91 jours — « Research and development 7,454 4,705 20,829 12,985 »
+- Frais commerciaux, généraux et administratifs réalisés — NVIDIA, GAAP — Q3 FY27 (trois mois) : 1.702e+09 $ sur 91 jours — « Sales, general and administrative 1,702 1,134 4,356 3,297 »
+- Total des dépenses d'exploitation réalisées — NVIDIA, GAAP, R&D + SG&A — Q3 FY27 (trois mois) : 9.156e+09 $ sur 91 jours — « Total operating expenses 9,156 5,839 25,185 16,282 »
+- Charge d'impôt sur le résultat réalisée — NVIDIA, GAAP — Q3 FY27 (trois mois) : 1.373e+10 $ sur 91 jours — « Income tax expense 13,730 6,026 37,130 13,945 »
+- Rémunération en actions (stock-based compensation) réalisée — NVIDIA, total (coût des ventes + R&D + SG&A) — Q3 FY27 (trois mois) : 2.088e+09 $ sur 91 jours — « Total $2,088 $1,655 $6,042 $4,753 »
+- Coût des ventes réalisé — NVIDIA, total, GAAP — neuf mois FY27 (cumul) : 7.3705e+10 $ sur 273 jours — « Cost of revenue 29,168 15,157 73,705 45,441 »
+- Dépenses de recherche et développement réalisées — NVIDIA, GAAP — neuf mois FY27 (cumul) : 2.0829e+10 $ sur 273 jours — « Research and development 7,454 4,705 20,829 12,985 »
+- Frais commerciaux, généraux et administratifs réalisés — NVIDIA, GAAP — neuf mois FY27 (cumul) : 4.356e+09 $ sur 273 jours — « Sales, general and administrative 1,702 1,134 4,356 3,297 »
+- Total des dépenses d'exploitation réalisées — NVIDIA, GAAP, R&D + SG&A — neuf mois FY27 (cumul) : 2.5185e+10 $ sur 273 jours — « Total operating expenses 9,156 5,839 25,185 16,282 »
+- Charge d'impôt sur le résultat réalisée — NVIDIA, GAAP — neuf mois FY27 (cumul) : 3.713e+10 $ sur 273 jours — « Income tax expense 13,730 6,026 37,130 13,945 »
+- Rémunération en actions (stock-based compensation) réalisée — NVIDIA, total (coût des ventes + R&D + SG&A) — neuf mois FY27 (cumul) : 6.042e+09 $ sur 273 jours — « Total $2,088 $1,655 $6,042 $4,753 »
+- Rachats d'actions réalisés — NVIDIA, actions ordinaires, montant payé — neuf mois FY27 (cumul) : 6.1166e+10 $ sur 273 jours — « Payments related to repurchases of common stock (61,166) (36,271) »
+- Autorisation de rachat d'actions restante — NVIDIA, actions ordinaires — as of October 25, 2026 : 2.273e+11 $ — « As of October 25, 2026, we had, subject to certain specifications, $227.3 billion of share repurchase authorization remaining for our common stock. »
+- Investissements corporels (purchases related to property and equipment and intangible assets) — NVIDIA, flux de trésorerie d'investissement — neuf mois FY27 (cumul) : 8.856e+09 $ sur 273 jours — « Purchases related to property and equipment and intangible assets (8,856) (4,758) »
+- Amortissement des immobilisations et des actifs incorporels — NVIDIA, flux de trésorerie — neuf mois FY27 (cumul) : 3.378e+09 $ sur 273 jours — « Depreciation and amortization 3,378 2,031 »
+- Marge brute réalisée — NVIDIA, total, GAAP — Three Months Ended Oct 25, 2026 : 0.748 ratio — « Gross margin 74.8% 75.0% 73.4% -0.2 pts 1.4 pts »
+- Taux d'impôt effectif réalisé — NVIDIA, GAAP, impôt en pourcentage du résultat avant impôt — third quarter of fiscal year 2027 : 0.174 ratio — « Income tax as a percentage of income before income tax was 17.4% and 15.9% for the third quarter, and 16.8% and 15.3% for the first nine months, of fiscal years 2027 and 2026, respectively. »
+--- jugé
+Hyperscale [croissance_de_long_terme] (5 voix)  historique 43.1 Md$, 48.7 Md$, 60.1 Md$
+      croissance_de_long_terme arrivée 0.00 %/2.00 %/5.00 %
+      appui : Hyperscale croît encore vite (60,1 Md$ au T3 FY27, +23 % t/t) mais le modèle prévoit un plateau dès A4-A5 (462 Md$) ; à dix ans, une ligne de cette taille ne peut croître durablement plus vite que l'économie mondiale, soit ~2 %.
+ACIE [croissance_de_long_terme] (5 voix)  historique 32.2 Md$, 40.3 Md$, 47.5 Md$
+      croissance_de_long_terme arrivée 0.00 %/2.50 %/5.00 %
+      appui : ACIE accélère (47,5 Md$ au T3 FY27, +18 % t/t) et le modèle la fait croître jusqu'à 580 Md$ en A5 ; convergence vers ~2,5 % à dix ans, cohérent avec une activité mature proche de la croissance mondiale.
+coût des ventes [part_du_chiffre_affaires] (5 voix, pente A2/A3/A4/A5)  historique 27.28 %, 25.01 %, 28.93 %
+      part_du_chiffre_affaires A1 26.00 %/28.00 %/30.00 % | A2 26.00 %/28.00 %/30.00 % | A3 26.00 %/28.00 %/30.00 % | A4 26.00 %/28.00 %/30.00 % | A5 26.00 %/28.00 %/30.00 %
+      part_normative arrivée 26.00 %/28.00 %/30.00 %
+      appui : Marge brute prévue par la direction à 71-72 % au T4 FY27 (coût des ventes ~28-29 %) et marge réalisée de 74,8 % au T3 ; le coût des ventes se stabilise autour de 28-29 % du CA, cohérent avec l'historique FY26 (28,9 %).
+recherche et développement [part_du_chiffre_affaires] (5 voix, pente A2/A3/A4/A5)  historique 14.24 %, 9.90 %, 8.57 %
+      part_du_chiffre_affaires A1 6.00 %/7.50 %/9.00 % | A2 6.00 %/7.56 %/9.11 % | A3 6.00 %/7.61 %/9.22 % | A4 6.00 %/7.67 %/9.33 % | A5 6.00 %/7.72 %/9.44 %
+      part_normative arrivée 6.00 %/8.00 %/10.00 %
+      appui : R&D réalisée de 7,45 Md$ au T3 FY27 sur un CA trimestriel d'environ 57 Md$ (~13 %), mais la forte croissance du CA attendue en A1 (423,6 Md$) dilue la R&D vers ~8-9 %, dans le prolongement de la baisse FY24→FY26 (14,2 %→8,6 %).
+frais commerciaux et administratifs [part_du_chiffre_affaires] (5 voix)  historique 4.36 %, 2.68 %, 2.12 %
+      part_du_chiffre_affaires A1 1.50 %/2.00 %/2.40 % | A2 1.30 %/1.80 %/2.30 % | A3 1.20 %/1.70 %/2.20 % | A4 1.10 %/1.60 %/2.10 % | A5 1.10 %/1.60 %/2.10 %
+      part_normative arrivée 1.10 %/1.60 %/2.10 %
+      appui : SG&A réalisés de 1,70 Md$ au T3 FY27 (~3 % du CA trimestriel) et en baisse continue en % du CA (4,4 %→2,1 % FY24→FY26) ; la croissance du CA dilue les frais généraux vers ~1,6-2 %.
+investissements corporels [part_du_chiffre_affaires] (5 voix, pente A2/A3/A4/A5)  historique 1.75 %, 2.48 %, 2.80 %
+      part_du_chiffre_affaires A1 2.50 %/3.00 %/3.50 % | A2 2.44 %/2.94 %/3.44 % | A3 2.39 %/2.89 %/3.39 % | A4 2.33 %/2.83 %/3.33 % | A5 2.28 %/2.78 %/3.28 %
+      part_normative arrivée 2.00 %/2.50 %/3.00 %
+      appui : Capex de 8,86 Md$ sur neuf mois FY27 (273 jours), soit ~3,2 % du CA annualisé, en hausse depuis 2,8 % en FY26 ; la montée en capacité IA soutient un niveau légèrement supérieur à l'historique.
+amortissements [part_du_chiffre_affaires] (5 voix, pente A2/A3/A4/A5)  historique 2.48 %, 1.43 %, 1.32 %
+      part_du_chiffre_affaires A1 0.80 %/1.10 %/1.40 % | A2 0.82 %/1.12 %/1.41 % | A3 0.84 %/1.14 %/1.42 % | A4 0.87 %/1.17 %/1.43 % | A5 0.89 %/1.19 %/1.44 %
+      part_normative arrivée 1.00 %/1.30 %/1.50 %
+      appui : Amortissements de 3,38 Md$ sur neuf mois FY27 (~1,5 % du CA annualisé), dans la lignée de FY26 (1,32 %) ; la base d'immobilisations croît mais reste faible face à la croissance du CA.
+rémunération en actions [part_du_chiffre_affaires] (5 voix, pente A2/A3/A4/A5)  historique 5.83 %, 3.63 %, 2.96 %
+      part_du_chiffre_affaires A1 2.00 %/2.50 %/3.00 % | A2 1.98 %/2.49 %/3.00 % | A3 1.96 %/2.48 %/3.00 % | A4 1.93 %/2.47 %/3.00 % | A5 1.91 %/2.46 %/3.00 %
+      part_normative arrivée 1.80 %/2.40 %/3.00 %
+      appui : Rémunération en actions de 6,04 Md$ sur neuf mois FY27 (~2,4 % du CA annualisé), en baisse depuis 5,8 % en FY24 ; la dilution par le CA la maintient autour de 2,5 %.
+impôt sur le résultat [taux_d_impot] (5 voix, pente A2/A3/A4/A5)  historique 12.00 %, 13.26 %, 15.12 %
+      taux_d_impot A1 16.00 %/17.00 %/18.00 % | A2 16.00 %/17.00 %/18.00 % | A3 16.00 %/17.00 %/18.00 % | A4 16.00 %/17.00 %/18.00 % | A5 16.00 %/17.00 %/18.00 %
+      part_normative arrivée 16.00 %/17.00 %/18.00 %
+      appui : La direction prévoit un taux d'impôt GAAP et non-GAAP de 16-18 % pour FY27, cohérent avec le taux effectif réalisé de 17,4 % au T3 FY27 et la tendance haussière (12 %→15,1 % FY24→FY26).
+besoin en fonds de roulement [part_du_chiffre_affaires] (5 voix, pente A2/A3/A4/A5)  historique 20.65 %, 20.56 %, 23.18 %
+      part_du_chiffre_affaires A1 20.00 %/23.00 %/26.00 % | A2 20.00 %/22.89 %/25.89 % | A3 20.00 %/22.78 %/25.78 % | A4 20.00 %/22.67 %/25.67 % | A5 20.00 %/22.56 %/25.56 %
+      part_normative arrivée 20.00 %/22.00 %/25.00 %
+      appui : BFR historique de 20,6-23,2 % du CA (FY24-FY26), en hausse avec l'échelle ; la croissance rapide des ventes et les stocks de composants maintiennent un niveau proche de 23 %.
+actions et dilution [dilution_nette] (5 voix)  historique -0.55 %, -1.17 %
+      dilution_nette A1 -2.00 %/-1.20 %/-0.50 % | A2 -2.00 %/-1.20 %/-0.50 % | A3 -2.00 %/-1.20 %/-0.50 % | A4 -2.00 %/-1.20 %/-0.50 % | A5 -2.00 %/-1.20 %/-0.50 %
+      appui : Dilution nette passée de -0,55 % à -1,17 % (FY25→FY26) et 61,2 Md$ de rachats sur neuf mois FY27 avec 227,3 Md$ d'autorisation restante ; les rachats l'emportent sur la rémunération en actions, d'où une dilution nette d'environ -1,2 %/an.

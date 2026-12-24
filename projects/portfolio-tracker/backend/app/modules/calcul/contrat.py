@@ -20,11 +20,12 @@ from __future__ import annotations
 from dataclasses import dataclass, field
 from typing import Any, Awaitable, Callable, Mapping, Sequence
 
-VERSION_CONTRAT = "1.3.0"   # 1.3.0 : un terme garde la clé des faits du carnet dont il vient (`cles`) ; 1.2.0 (2026-12-23) : un seul modèle par ligne, déroulé d'année en année (`choix`, `precedent`) ; 1.1.0 (2026-12-23) : un manque porte un besoin stable, trié par ce qu'il changerait
+VERSION_CONTRAT = "1.4.0"   # 1.4.0 (2026-12-24) : `recalculer`, un jugement corrigé sans modèle ; `Question.jeu`, le calcul par filtres d'un produit pas encore vendu ; 1.3.0 : un terme garde la clé des faits du carnet dont il vient (`cles`) ; 1.2.0 (2026-12-23) : un seul modèle par ligne, déroulé d'année en année (`choix`, `precedent`) ; 1.1.0 (2026-12-23) : un manque porte un besoin stable, trié par ce qu'il changerait
 NOM_DU_MODULE = "calcul"
 
 FAIT, PREVISION, JUGEMENT = "fait", "prevision", "jugement"
 GENRES = (FAIT, PREVISION, JUGEMENT)
+AU_PIC = "au_pic"
 COMPTES, BASE, CALCULE = "comptes", "base", "calcule"   # d'où vient un fait établi hors du carnet
 
 # (consigne, message, température) → l'objet JSON rendu ; l'appelant tient le modèle, la dépense et le plafond.
@@ -62,6 +63,8 @@ class Question:
     dimension: tuple[tuple[str, int], ...]
     debut: str
     fin: str
+    jeu: str = ""                         # AU_PIC : un produit pas encore vendu, sa population filtrée restriction par restriction
+    segment: str = ""                     # le profil de clients que la ligne vise, tel que la carte le nomme (« KRAS G12D »)
 
 
 @dataclass(frozen=True)
@@ -143,9 +146,22 @@ async def evaluer(appel: Appel, question: Question, calcul: Calcul) -> Avis:
 
 async def estimer(appel: Appel, question: Question, faits: Sequence[Grandeur], unites: Mapping[str, Mapping[str, Any]],
                   *, bornes: Sequence[Any] = (), choix: Sequence[Mapping[str, Any]] = (),
-                  precedent: Mapping[str, tuple[float, float, float]] | None = None) -> Estimation:
+                  precedent: Mapping[str, tuple[float, float, float]] | None = None, avant: Sequence[tuple[float, float, float]] = ()) -> Estimation:
     """Les calculs types ; si aucun ne tient, la formule libre : écrire, vérifier par le code, évaluer, corriger ; puis juger à la médiane et poser contre les `bornes` (module
     `ordres`). `choix` : le modèle de la ligne déjà monté pour une autre année, repris tel quel (les faits et leurs cases ne se
-    rediscutent pas chaque année) ; `precedent` : les jugements de l'année d'avant, montrés à ceux qui jugent. `unites` : celles du carnet (unité → dimension, facteur)."""
+    rediscutent pas chaque année) ; `precedent` : les jugements de l'année d'avant, montrés à ceux qui jugent. `avant` : nos
+    estimations des années précédentes, dont la dernière porte une année que rien de publié ne chiffre. `unites` : celles du carnet (unité → dimension, facteur)."""
     from . import atelier
-    return await atelier.estimer(appel, question, faits, unites, bornes=bornes, choix=choix, precedent=precedent)
+    return await atelier.estimer(appel, question, faits, unites, bornes=bornes, choix=choix, precedent=precedent, avant=avant)
+
+
+def recalculer(calcul: Mapping[str, Any], jugements: Mapping[str, tuple[float, float, float]]) -> dict[str, Any]:
+    """Un calcul rangé (nom, bas, central, haut, termes) dont un gérant change des jugements : le même, recalculé, ou `FormuleRefusee`."""
+    from . import recalcul
+    return recalcul.recalculer(calcul, jugements)
+
+
+def concilier(trios: Sequence[tuple[float, float, float]]) -> tuple[float, float, float]:
+    """Plusieurs chemins, un chiffre (le même calcul que celui d'`estimer`)."""
+    from . import coeur
+    return coeur.concilier(list(trios))

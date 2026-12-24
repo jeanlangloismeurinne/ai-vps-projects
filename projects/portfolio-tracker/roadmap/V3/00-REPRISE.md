@@ -2,7 +2,7 @@
 id: reprise-cartes-provenance
 status: prompt-de-reprise
 created: 2026-08-19
-updated: 2026-12-23 au soir (M8 : étapes 1 à 4 construites ; reprise réduite, récit de M5 à M7 archivé) — historique des mises à jour : `git log` de ce fichier
+updated: 2026-12-24 (M8 : étape 4 refaite, étape 5 construite) — historique des mises à jour : `git log` de ce fichier
 project: portfolio-tracker
 role: >
   Prompt de reprise du chantier V3. Ne porte que l'ÉTAT, le PROCHAIN PAS et les pointeurs. Récit →
@@ -16,26 +16,24 @@ role: >
 > éclairée par la pratique d'un VRAI fonds ; un raffinement se débraye vers la règle simple ; **tout
 > développement vaut pour toutes les entreprises : on corrige la cause, jamais l'exemple**).
 
-## ➜ Prochain pas — M8 « L'enquête »
+## ➜ Prochain pas — M8 « L'enquête » : votre lecture des deux synthèses
 
-**Lire `M8-recherche-ciblee.md`** (spec réécrite et validée le 2026-12-23) : l'analyste note d'abord, choisit le calcul que ses faits permettent, le classeur
-commande un chiffre d'affaires. L'ancienne note (lots 1 à 4b) : `roadmap/archive/V3-M8-recherche-ciblee-lots-1-4b.md`.
+**Lire `M8-recherche-ciblee.md`** (§ 10 : résultats du jour). Ancienne note des lots 1 à 4b : `roadmap/archive/V3-M8-recherche-ciblee-lots-1-4b.md`.
 
 | Étape | État |
 |---|---|
-| 1. Enquête (dossier, carnet, calcul, recherche) · 2. Cinq ans, rangement, accord | construites ; estimations rangées : NVDA Hyperscale n° 17, RVMD pancréas 2ᵉ ligne n° 16 |
-| 3. Coûts, impôt, dilution, long terme | construite ; hypothèses rangées : NVDA n° 17, RVMD n° 18 (`enquete_hypotheses`) |
-| 4. Lignes pas encore vendues | construite, **pas acceptée** : le rangement n° 36 (RVMD) est périmé, à refaire proprement |
-| 5. Page de synthèse, vos accords, pas de fond | à faire |
-| 6. Passage d'acceptation E1-E10, tri de l'ancien code, puis Schneider et TotalEnergies | à faire |
+| 1 à 3. Enquête, cinq ans, coûts et société | construites |
+| 4. Produits à venir | refaite le 2026-12-24 (filtres nommés, nature des chiffres, marché partagé) |
+| 5. Page de synthèse, corrections, accord ; travail de fond | construites ; `travail_de_fond` **coupé** (référentiel de l'étude) |
+| 6. Acceptation E1-E10, tri de l'ancien code, puis Schneider et TotalEnergies | à faire |
 
 **À faire, dans l'ordre** :
-1. **Votre décision** : rayer le fait RVMD n° 49 (« 41 000 nouveaux malades », en réalité les malades *traités*) ; cela périme l'estimation n° 16, à refaire.
-2. Refaire le passage des cinq lignes de RVMD : `bash backend/tools/mesurer_developpement.sh RVMD --conserver --ranger` (ajouter `--sans=49` tant que le fait n'est pas rayé ; 25 à 45 min,
-   en arrière-plan), puis **relire chaque fait neuf contre sa phrase et chaque formule** avant de le montrer.
-3. Étape 5 : l'écran de synthèse (contrats prêts : `recherche.estimations`, `hypotheses`, `gestes_d_une_estimation` pour l'aperçu, `accepter_estimation`).
+1. **Vous** : lire « Synthèse de l'enquête » de NVDA et de RVMD (page de la société), corriger ou donner votre accord. À trancher : ACIE dépasse le budget publié de ses clients dès l'année 2 ; la 2ᵉ ligne de RVMD n'est pas
+   diminuée du passage du produit en 1ʳᵉ ligne ; la part de malades servie n'a aucun fait pour elle.
+2. E3 : un second passage sur le même carnet (≈ 0,05 $), écart de 15 % au plus. À craindre : la part servie de RVMD a bougé de 0,45 à 0,55 entre deux passages.
+3. Allumer `travail_de_fond` sur une société, vérifier la dépense déclarée (E9), puis le tri du § 9.
 
-**Rien de M8 n'est déployé.** Migrations 076 à 079 appliquées ; prochaine : **080**. Le classeur changera de commande au premier déploiement (référentiel 1.6.0, gratuit).
+**Onze faits de RVMD rayés le 2026-12-24** (libellés faux, dont le n° 49), par arbitrage que l'utilisateur a délégué à un sous-agent ; motifs au carnet. Migrations appliquées jusqu'à **080** ; prochaine : **081**.
 
 **Consignes fermes de l'utilisateur** : DeepSeek V4.1-Flash UNIQUEMENT ; UN SEUL passage par société en mise au point ; **porter un réglage mot pour mot, jamais le réécrire** ;
 exécuter la vision d'après la prise de recul (ne pas repartir des cases marché × part) ; Schneider et TotalEnergies seulement quand tout est construit.
@@ -108,12 +106,12 @@ M0 à M6 acceptés ou en service, M7 clos sous réserve de votre regard sur l'é
 
 - **Suite** : `JOBS=2 QUIET=1 bash backend/checks/run_all.sh` (≈ 4 min) ; un seul rouge connu, `check_signature_modele_persist` (données de l'ancien enchaînement) ; chiffre du dernier passage :
   `backend/checks/LIGNE_DE_BASE.md`. Les négatifs se lancent DEPUIS `backend/`. Un contrôle isolé demande `--env-file checks/env.checks` et `PYTHONPATH=/app`, sinon il rougit à tort.
-- **Arbitrages** : `CONVENTIONS.md` #129-#139 ; ceux de M8 dans sa spec. État mesuré en octobre : archive, même section.
+- **Arbitrages** : `CONVENTIONS.md` #129-#153 ; ceux de M8 dans sa spec. État mesuré en octobre : archive, même section.
 
 ## Outils (tous dans `backend/tools/`, gratuits sauf mention)
 
 - **M8** : `mesurer_enquete.sh TICKER "groupe|ligne" A1,A2,A3,A4,A5 [--conserver] [--ranger] [--sans-web]` ; `mesurer_societe.sh TICKER` ; `mesurer_developpement.sh TICKER` ;
-  `mesurer_calcul.sh` (carnet figé, sans web, ≈ 0,005 $). Tous dans une transaction annulée ; `--conserver` range les notes du carnet, `--ranger` les estimations.
+  `mesurer_calcul.sh` (carnet figé, sans web, ≈ 0,005 $). **Un seul à la fois, jamais pendant la suite : ils tiennent une transaction (#153).** Tous dans une transaction annulée ; `--conserver` range les notes du carnet, `--ranger` les estimations.
 - `montrer_parcours.sh TICKER` (dossier, manques, notes de qualité) · `montrer_socle.sh TICKER…` (comptes
   reconstitués) · `recouper_nombres.sh TICKER framework` (chaque nombre d'une réponse retrouvé dans ses
   pièces ; même règle que le contrôle #136) · `acceptation_analyste.sh --admissibilite` avec `ACCEPTATION_CAS=TICKER:framework:archetype`

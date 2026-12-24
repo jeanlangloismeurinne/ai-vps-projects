@@ -3868,3 +3868,28 @@ rencontrée en tête de table).
 **Construit.** `carte/ecran.py`, `app/api/carte_v2.py`, `frontend/components/v2/CarteEmetteur.js`,
 `checks/_residu.py`. Preuve : `check_carte_api.py` [A1]-[A6], `check_residu_persist.py` [U1]-[U4], et leurs
 `negatif_*.sh`.
+
+### #152 chaque restriction d'une population a son nom, chaque chiffre dit sa nature, un marché se partage une fois (M8, 2026-12-24)
+
+**Règle.** Les ventes d'un produit pas encore vendu se comptent par une population et des filtres NOMMÉS (profil, étape, accès), chacun
+« fait », « inclus » (prouvé par les mots de la population) ou « à juger » ; celui qui juge un filtre lit de quoi son pourcentage est la part.
+Un maximum, un seuil, une hypothèse d'auteur, un pourcentage dont la base n'est pas dite ne remplissent pas une case : ils éclairent un
+jugement. Deux produits de la société pour les mêmes clients se les partagent, concurrents compris, et la somme fait 1.
+
+**Ce que ferait un vrai fonds.** Un seul tableau de flux de clients par marché ; le directeur de la recherche demande « 46 % de qui ? ».
+
+**Mesuré (RVMD).** Deux produits jugés seuls servaient 101 % des malades ; une mutation comptée deux fois ; un prix seuil d'économie de la
+santé pris pour un prix payé ; « 46 % reçoivent une 2ᵉ ligne » appliqué à tous les malades au lieu des malades traités (+48 %).
+
+**Construit.** `calcul/gabarits.py` (`PIC`, `preparer_pic`), `recherche/developpement.py` (`partager`, `suites`). Preuve : `check_calcul.py`
+[K5]-[K6], `check_developpement.py` [D5].
+
+### #153 un travail long ne tient ni passage ni transaction (M8, 2026-12-24)
+
+**Règle.** Un travail payant de plusieurs minutes se mène dans sa propre tâche, sur sa connexion, SANS transaction ouverte ; son début et sa fin
+sont notés (une coupure se voit), sa dépense se déclare au passage du chef de dossier. Une tâche vaine ne se reprend que si ce qu'elle regarde change.
+
+**Mesuré.** Un outil de mesure tenait sa transaction 22 minutes : il a bloqué un second passage payant et un contrôle en base, sans message.
+Conséquence pratique : un seul outil de mesure à la fois, jamais pendant la suite.
+
+**Construit.** `recherche/fond.py`, migration 080. Preuve : `check_fond.py`, `check_travaux_persist.py`.

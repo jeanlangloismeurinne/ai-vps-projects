@@ -9,7 +9,7 @@ import re
 import statistics
 from dataclasses import replace
 from datetime import date, timedelta
-from typing import Any
+from typing import Any, Sequence
 
 from app.modules.calcul import contrat as CA
 from app.modules.carnet import contrat as CN
@@ -26,9 +26,14 @@ FLUX = (("$", 1), ("an", -1))
 def acquis(k: m7.Classeur, ligne: tuple[str, str], fin: str) -> tuple[float, str] | None:
     """Ce que la ligne a DÉJÀ vendu dans les douze mois clos `fin`, et jusqu'à quand : les périodes publiées bout à bout depuis le
     début de la fenêtre. None si rien n'y est publié."""
-    debut = (date.fromisoformat(fin) - timedelta(days=364)).isoformat()
     pub = {c.id: c for c in k.colonnes_publiees() if c.debut and c.fin}
     xs = [(pub[x.colonne], x.central) for x in k.cases if x.ligne == tuple(ligne) and x.variable == VENTES and x.colonne in pub and x.central is not None]
+    return bout_a_bout(xs, fin)
+
+
+def bout_a_bout(xs: Sequence[tuple[Any, float]], fin: str) -> tuple[float, str] | None:
+    """Les périodes publiées qui se suivent depuis le début des douze mois clos `fin` : leur somme, et jusqu'à quand."""
+    debut = (date.fromisoformat(fin) - timedelta(days=364)).isoformat()
     total, ou = 0.0, date.fromisoformat(debut)
     while True:
         suite = [(c, v) for c, v in xs if abs((date.fromisoformat(c.debut) - ou).days) <= 7 and c.fin < fin]
@@ -86,7 +91,7 @@ def question(k: m7.Classeur, ligne: tuple[str, str], fin: str, *, raison_sociale
                   "trimestres. Une évolution se juge sur cette distance.")
     else:
         texte += f" Son milieu est à {(milieu - date.fromisoformat(le)).days / 30.4:.0f} mois d'aujourd'hui."
-    return CA.Question(texte, FLUX, debut, fin)
+    return CA.Question(texte, FLUX, debut, fin, CA.AU_PIC if suppose_approuve else "", segment="".join(re.findall(r"\[([^\]]+)\]", lg.nom)[-1:]))
 
 
 def _ventes(k: m7.Classeur, ligne: tuple[str, str]) -> tuple[list[tuple[m7.Colonne, float]], bool]:
@@ -109,6 +114,17 @@ def sans_ventes_publiees(k: m7.Classeur, ligne: tuple[str, str]) -> bool:
     """Ni ventes publiées, ni naissance récente : la ligne vend, mais la société ne la chiffre pas — sa base s'établit."""
     ventes, naissance = _ventes(k, ligne)
     return not ventes and not naissance
+
+
+def dit_un_prix(f: CN.Fait) -> bool:
+    """Le prix par client d'un produit, ou la remise qui en est retirée."""
+    d = dict(f.dimension)
+    return d.get("$") == 1 and d.get("unite") == -1 or f.genre_d_unite == "part" and bool(re.search(r"\bremise|\brabais|\bristourne|gross.to.net|brut.{0,6}net", f.quoi, re.I))
+
+
+def vendue(k: m7.Classeur, ligne: tuple[str, str]) -> bool:
+    """La ligne a des ventes publiées, ne serait-ce que d'un lancement."""
+    return any(x.ligne == tuple(ligne) and x.variable == VENTES and x.central for x in k.cases)
 
 
 def _jours(debut: str, fin: str) -> int:
@@ -158,6 +174,20 @@ def _brut(publie: str, dollars: bool) -> str:
     return f" ; publié : {_md(v)} {'$' if dollars else 'unités'} sur {float(m[3]):g} jours, ramené à l'année par le code"
 
 
+def _a_montrer(faits: Sequence[Any], n: int) -> list[Any]:
+    """Les faits montrés, les plus récents d'abord. Un carnet trop gros pour être montré garde d'abord ce sur quoi un calcul se pose — des clients par an, un prix
+    par client, des ventes — puis le plus récent (constaté sur RVMD : 19 000 malades traités par an, coupés au profit de l'âge médian d'un essai)."""
+    if len(faits) <= n:
+        return list(faits)
+
+    def pose(x: Any) -> bool:
+        d = dict(x.fait.dimension)
+        return d in ({"unite": 1, "an": -1}, {"$": 1, "an": -1}) or d.get("$") == 1 and d.get("unite") == -1
+    gardes = [i for i, x in enumerate(faits) if pose(x)][:n]
+    gardes += [i for i in range(len(faits)) if i not in set(gardes)][:n - len(gardes)]
+    return [faits[i] for i in sorted(gardes)]
+
+
 def grandeurs(k: m7.Classeur, carnet: CN.CarnetLu, base: CN.Base | None, ligne: tuple[str, str], *, le: str) -> tuple[CA.Grandeur, ...]:
     """Ce qu'on sait de la ligne : ses ventes publiées (la plus récente est le point de départ), à défaut sa base ; leurs
     croissances ; l'année en cours ; puis les faits du carnet, les contredits marqués, les prévisions de ses ventes à part."""
@@ -193,7 +223,7 @@ def grandeurs(k: m7.Classeur, carnet: CN.CarnetLu, base: CN.Base | None, ligne: 
     for z in carnet.contradictions:
         contredits.setdefault(z.a, set()).add(z.b)
         contredits.setdefault(z.b, set()).add(z.a)
-    for y in carnet.faits[:int(referentiel()["enquete"]["faits_max"])]:
+    for y in _a_montrer(carnet.faits, int(referentiel()["enquete"]["faits_max"])):
         f = y.fait
         p = f.preuve
         dim = dict(f.dimension)
@@ -228,7 +258,15 @@ def bornes(k: m7.Classeur, carnet: CN.CarnetLu, ligne: tuple[str, str], colonne:
         tot = next((x.total for x in k.raccords if x.colonne == pubs[-1].id), None) if pubs else None
         if lu is not None and lu.central and tot and c.central:
             out.append(O.Borne(f"consensus × poids actuel de la ligne ({100 * lu.central / tot:.0f} %)", c.central * lu.central / tot, O.REPERE))
-    annee = str((date.fromisoformat(fin) - timedelta(days=183)).year)
+    milieu = (date.fromisoformat(fin) - timedelta(days=183)).isoformat()
+    # Une ligne ne vend pas plus que ses clients ne dépensent : le plus gros budget publié pour cette ligne exacte et cette date (constaté : ACIE à 757 Md$, le capex de ses clients prévu à 189).
+    budgets = [x.fait for x in carnet.faits if x.fait.portee == CN.MONDE and x.fait.dimension == FLUX and x.fait.lignes == (tuple(ligne),) and x.fait.debut <= milieu <= x.fait.fin and x.fait.debut]
+    vend = max((_annuel(v, c.debut, c.fin) for c, v in _ventes(k, tuple(ligne))[0][-1:]), default=max((x.central for x in k.cases if x.ligne == tuple(ligne) and x.variable == VENTES and x.central), default=0.0))
+    budgets = [f for f in budgets if f.haut > vend / 10]      # le plafond de dépense d'UN malade n'est pas le budget des clients
+    if budgets and not au_pic:
+        g = max(budgets, key=lambda f: f.haut)
+        out.append(O.Borne(f"plus gros budget de ses clients connu pour cette date ({g.quoi[:110]})", g.haut, O.PLAFOND))
+    annee = milieu[:4]
     tiers = [x.fait for x in carnet.faits if x.fait.prevoit_ses_ventes and x.fait.dimension == FLUX and x.fait.lignes == (tuple(ligne),)
              and x.fait.fin[:4] == annee]
     if tiers:

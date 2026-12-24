@@ -1,0 +1,63 @@
+hypothèses rangées : n° 74
+## RVMD : 0 notes neuves ; 0.0039 $
+--- ventes
+daraxonrasib × PDAC · 2L+ : A1 0.64 Md$ ; A2 1.59 Md$ ; A3 1.75 Md$ ; A4 1.75 Md$ ; A5 1.75 Md$
+--- faits
+- Prévision de rémunération en actions (non-cash stock-based compensation) pour 2026, fourchette basse — société, rémunération en actions, incluse dans les dépenses d'exploitation GAAP — full-year 2026 (PRÉVU) : 2.7e+08 à 2.9e+08 $ sur 365 jours — « Revolution Medicines is reiterating full-year 2026 GAAP operating expense guidance of $2.1 billion to $2.2 billion, including expected non-cash stock-based compensation expense of $270 million to $290 »
+- Prévision de dépenses d'exploitation GAAP pour l'exercice 2026 (fourchette, guidance antérieure) — société, dépenses d'exploitation GAAP totales, incluant rémunération en actions non-cash de 270 à 290 millions $ — exercice 2026 (PRÉVU) : 2.1e+09 à 2.2e+09 $ sur 365 jours — « Revolution Medicines is updating its full year 2026 GAAP operating expense guidance to a range of $2.1 to $2.2 billion, which includes estimated non-cash stock-based compensation expense of between $2 »
+- Prévision de dépenses d'exploitation GAAP pour l'exercice 2026 (fourchette, guidance initiale) — société, dépenses d'exploitation GAAP totales, incluant rémunération en actions non-cash de 260 à 280 millions $ — exercice 2026 (PRÉVU) : 1.7e+09 à 1.8e+09 $ sur 365 jours — « Revolution Medicines is updating its full year 2026 GAAP operating expenses guidance to a range of $1.7 to $1.8 billion. »
+- Prévision de rémunération en actions non-cash pour l'exercice 2026 (fourchette, guidance initiale) — société, stock-based compensation expense, incluse dans la guidance de dépenses d'exploitation GAAP — exercice 2026 (PRÉVU) : 2.6e+08 à 2.8e+08 $ sur 365 jours — « As a result of this update, the company is increasing its estimates of full year 2026 stock-based compensation expense by approximately $80 million and now expects full year 2026 stock-based compensat »
+- Prévision de dépenses d'exploitation GAAP pour l'exercice 2026 (fourchette, guidance du 25 février 2026) — société, dépenses d'exploitation GAAP totales, incluant rémunération en actions non-cash de 180 à 200 millions $ — exercice 2026 (PRÉVU) : 1.6e+09 à 1.7e+09 $ sur 365 jours — « Revolution Medicines expects full year 2026 GAAP operating expenses to be between $1.6 and $1.7 billion, which includes estimated non-cash stock-based compensation expense of between $180 and $200 mil »
+- Prévision de rémunération en actions non-cash pour l'exercice 2026 (fourchette, guidance du 25 février 2026) — société, stock-based compensation expense, incluse dans la guidance de dépenses d'exploitation GAAP — exercice 2026 (PRÉVU) : 1.8e+08 à 2e+08 $ sur 365 jours — « Revolution Medicines expects full year 2026 GAAP operating expenses to be between $1.6 and $1.7 billion, which includes estimated non-cash stock-based compensation expense of between $180 and $200 mil »
+- Dépenses de recherche et développement cumulées neuf mois 2026 — société, R&D totale — neuf mois clos le 30 septembre 2026 : 1.15598e+09 $ sur 273 jours — « Research and development 417,087 262,506 1,155,976 692,389 »
+- Dépenses commerciales, générales et administratives (SG&A) cumulées neuf mois 2026 — société, SG&A — neuf mois clos le 30 septembre 2026 : 3.64759e+08 $ sur 273 jours — « Selling, general and administrative 153,294 52,763 364,759 128,354 »
+- Total des coûts et dépenses au T3 2026 — société, coût des ventes + R&D + SG&A — trois mois clos le 30 septembre 2026 : 5.70708e+08 $ sur 92 jours — « Total costs and expenses 570,708 315,269 1,521,062 820,743 »
+- Total des coûts et dépenses cumulé neuf mois 2026 — société, coût des ventes + R&D + SG&A — neuf mois clos le 30 septembre 2026 : 1.52106e+09 $ sur 273 jours — « Total costs and expenses 570,708 315,269 1,521,062 820,743 »
+- Rémunération en actions comptabilisée au T3 2026 — société, stock-based compensation expense (R&D + SG&A) — trois mois clos le 30 septembre 2026 : 6.2149e+07 $ sur 92 jours — « Total $62,149 $30,779 $216,448 $84,693 »
+- Rémunération en actions comptabilisée cumulée neuf mois 2026 — société, stock-based compensation expense — neuf mois clos le 30 septembre 2026 : 2.16448e+08 $ sur 273 jours — « Total $62,149 $30,779 $216,448 $84,693 »
+- Charge d'intérêts au T3 2026 — société, intérêts (redevances Royalty Pharma non-cash et obligations convertibles) — trois mois clos le 30 septembre 2026 : 3.3804e+07 $ sur 92 jours — « Interest expense (33,804) (11,428) (69,782) (12,295) »
+- Charge d'intérêts cumulée neuf mois 2026 — société, intérêts — neuf mois clos le 30 septembre 2026 : 6.9782e+07 $ sur 273 jours — « Interest expense (33,804) (11,428) (69,782) (12,295) »
+- Flux de trésorerie opérationnels utilisés cumulés neuf mois 2026 — société, net cash used in operating activities — neuf mois clos le 30 septembre 2026 : 1.15713e+09 $ sur 273 jours — « Net cash used in operating activities (1,157,134) (623,503) »
+- Charge de rémunération en actions liée à la modification du programme de retraite au T1 2026 — société, modification Type I des attributions, dont 12,5 M$ de charge incrémentale et 32,1 M$ d'accélération — three months ended March 31, 2026 : 4.46e+07 $ sur 90 jours — « The modification resulted in incremental stock-based compensation expense of approximately $44.6 million recognized during the three months ended March 31, 2026. »
+--- jugé
+daraxonrasib × PDAC · 2L+ [croissance_de_long_terme] (5 voix)  historique 0.0 Md$, 0.2 Md$
+      croissance_de_long_terme arrivée 0.00 %/2.00 %/5.00 %
+      appui : Les ventes de daraxonrasib en PDAC 2L+ plafonnent à 1,75 Md$ dès A3 dans le modèle (plateau), donc la croissance de la ligne converge vers 0 % à long terme, cohérent avec un marché mature de 2L+ PDAC.
+programmes précoces et plateforme de « RAS(ON) Inhibitors » [depense_de_developpement] (5 voix)  historique 
+      depense_de_developpement A1 700.0 M$/800.0 M$/900.0 M$ | A2 750.0 M$/880.0 M$/1.00 Md$ | A3 780.0 M$/930.0 M$/1.08 Md$ | A4 800.0 M$/960.0 M$/1.13 Md$ | A5 820.0 M$/990.0 M$/1.18 Md$
+      appui : R&D 9M 2026 de 1 156 M$ annualisée ~1,54 Md$ ; la guidance de dépenses opérationnelles 2026 (2,1-2,2 Md$) et la croissance historique de la R&D (987 M$ en 2025) impliquent que les programmes précoces et la plateforme RAS(ON) représentent une part majoritaire d
+coût des ventes [montant_annuel] (5 voix)  historique 0.0 M$, 0.0 M$, 0.0 M$
+      montant_annuel A1 0.0 M$/0.0 M$/2.0 M$ | A2 0.0 M$/3.0 M$/8.0 M$ | A3 2.0 M$/8.0 M$/15.0 M$ | A4 3.0 M$/10.0 M$/18.0 M$ | A5 3.0 M$/12.0 M$/20.0 M$
+      croissance_de_long_terme arrivée 0.00 %/3.00 %/6.00 %
+      appui : Coût des ventes nul historiquement (société sans produit commercialisé) ; il apparaît avec le lancement de daraxonrasib en 2026-2027 et reste une faible fraction des ventes (marge brute très élevée d'un médicament oncologique).
+recherche et développement [montant_annuel] (5 voix)  historique 423.1 M$, 592.2 M$, 987.3 M$
+      montant_annuel A1 1.45 Md$/1.55 Md$/1.65 Md$ | A2 1.50 Md$/1.65 Md$/1.80 Md$ | A3 1.50 Md$/1.70 Md$/1.90 Md$ | A4 1.50 Md$/1.75 Md$/2.00 Md$ | A5 1.50 Md$/1.80 Md$/2.05 Md$
+      croissance_de_long_terme arrivée 0.00 %/3.00 %/6.00 %
+      appui : R&D 9M 2026 de 1 156 M$ (annualisée ~1,54 Md$) et guidance de dépenses opérationnelles 2026 de 2,1-2,2 Md$ incluant SG&A ; la R&D progresse encore avec les essais de Phase 3 mais ralentit après le pic d'investissement.
+frais commerciaux et administratifs [montant_annuel] (5 voix)  historique 75.6 M$, 97.3 M$, 195.0 M$
+      montant_annuel A1 480.0 M$/520.0 M$/560.0 M$ | A2 550.0 M$/620.0 M$/700.0 M$ | A3 600.0 M$/700.0 M$/800.0 M$ | A4 650.0 M$/750.0 M$/880.0 M$ | A5 650.0 M$/820.0 M$/950.0 M$
+      croissance_de_long_terme arrivée 2.00 %/4.00 %/6.00 %
+      appui : SG&A 9M 2026 de 365 M$ (annualisée ~486 M$) en forte hausse (195 M$ en 2025) avec la préparation du lancement commercial ; la guidance 2026 (2,1-2,2 Md$ dont R&D ~1,55 Md$) laisse ~550-650 M$ pour SG&A et coût des ventes.
+investissements corporels [montant_annuel] (5 voix)  historique 7.7 M$, 10.3 M$, 16.0 M$
+      montant_annuel A1 18.0 M$/25.0 M$/40.0 M$ | A2 20.0 M$/35.0 M$/55.0 M$ | A3 22.0 M$/40.0 M$/60.0 M$ | A4 23.0 M$/40.0 M$/60.0 M$ | A5 24.0 M$/40.0 M$/60.0 M$
+      croissance_de_long_terme arrivée 0.00 %/3.00 %/6.00 %
+      appui : Capex historique modeste (16 M$ en 2025) mais en croissance pour les installations de fabrication et laboratoires ; il se stabilise autour de 30-50 M$ par an une fois l'infrastructure en place.
+amortissements [montant_annuel] (5 voix)  historique 5.0 M$, 6.6 M$, 7.8 M$
+      montant_annuel A1 10.0 M$/13.0 M$/17.0 M$ | A2 12.0 M$/16.0 M$/22.0 M$ | A3 15.0 M$/20.0 M$/26.0 M$ | A4 18.0 M$/24.0 M$/30.0 M$ | A5 20.0 M$/28.0 M$/35.0 M$
+      croissance_de_long_terme arrivée 2.00 %/4.00 %/6.00 %
+      appui : Amortissements historiques faibles (7,8 M$ en 2025) mais en hausse avec le capex et les installations ; ils suivent la croissance des immobilisations.
+rémunération en actions [montant_annuel] (5 voix)  historique 61.8 M$, 79.2 M$, 118.4 M$
+      montant_annuel A1 270.0 M$/280.0 M$/290.0 M$ | A2 280.0 M$/310.0 M$/340.0 M$ | A3 290.0 M$/330.0 M$/370.0 M$ | A4 300.0 M$/350.0 M$/400.0 M$ | A5 310.0 M$/370.0 M$/420.0 M$
+      croissance_de_long_terme arrivée 2.00 %/4.00 %/6.00 %
+      appui : Guidance société 2026 de rémunération en actions de 270-290 M$ (dont 44,6 M$ de charge de modification au T1) ; 216 M$ comptabilisés sur 9M 2026, en hausse modérée ensuite avec les effectifs.
+impôt sur le résultat [montant_annuel] (5 voix)  historique 3.5 M$, 0.8 M$, 0.0 M$
+      montant_annuel A1 0.0 M$/1.0 M$/3.0 M$ | A2 0.0 M$/2.0 M$/5.0 M$ | A3 0.0 M$/3.0 M$/8.0 M$ | A4 0.0 M$/5.0 M$/12.0 M$ | A5 0.0 M$/8.0 M$/18.0 M$
+      croissance_de_long_terme arrivée 0.00 %/3.00 %/6.00 %
+      appui : Impôt historique quasi nul (0 en 2025) avec les pertes cumulées et les reports déficitaires ; il reste marginal tant que la société n'est pas durablement rentable.
+besoin en fonds de roulement [montant_annuel] (5 voix)  historique -61.8 M$, -54.4 M$, -64.6 M$
+      montant_annuel A1 -80.0 M$/-60.0 M$/-40.0 M$ | A2 -120.0 M$/-80.0 M$/-50.0 M$ | A3 -150.0 M$/-100.0 M$/-60.0 M$ | A4 -150.0 M$/-110.0 M$/-60.0 M$ | A5 -160.0 M$/-120.0 M$/-70.0 M$
+      croissance_de_long_terme arrivée 0.00 %/3.00 %/6.00 %
+      appui : BFR historique négatif (-64,6 M$ en 2025) typique d'une société en croissance ; il se creuse avec les stocks et créances liés au lancement, puis se stabilise en proportion des ventes.
+actions et dilution [dilution_nette] (5 voix)  historique 48.24 %, 13.35 %
+      dilution_nette A1 3.00 %/6.00 %/10.00 % | A2 2.00 %/5.00 %/8.00 % | A3 2.00 %/4.00 %/7.00 % | A4 1.00 %/3.00 %/6.00 % | A5 1.00 %/3.00 %/5.00 %
+      appui : Dilution historique élevée (48 % en 2024, 13 % en 2025) due aux levées de fonds ; elle se normalise à 2-5 % par an avec la rémunération en actions et des besoins de financement moindres après le lancement.

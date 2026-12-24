@@ -1,0 +1,92 @@
+estimation rangée : n° 99
+## RVMD ('daraxonrasib', 'pdac 2l') A1
+Chiffre d'affaires de Revolution Medicines, Inc. sur la ligne « daraxonrasib × PDAC · 2L+ » (dans RAS(ON) Inhibitors), pour les douze mois clos le 2026-12-31, en $ par an. Nous sommes le 2026-12-24. La fenêtre va du 2026-01-01 au 2026-12-31 ; son milieu est le 2026-07-01. L'année civile 2026 convient pour cette fenêtre, l'année civile 2025 pour « l'année en cours ». Son milieu est à -6 mois d'aujourd'hui. ATTENTION : l'année est entamée. Les ventes du 2026-01-01 au 2026-09-30 sont publiées (197.56 M $) et déjà comptées. Estimez SEULEMENT la période qui reste, du 2026-10-01 au 2026-12-31, exprimée au rythme annuel ; cette période est désormais la fenêtre.
+  ▶ clients_prix_duree : 856.0 M / 1.75 Md / 2.89 Md   [clients possibles × part concernée × part servie × durée × prix net]
+       66 % part_servie = 0.3 / 0.55 / 0.8 — part des clients concernés que la société servira pendant la fenêtre — Lancement récent (26 août 2026) avec forte traction : >5 000 patients uniques en ~5 semaines (F51), 2 700 prescripteurs (F63), EAP >2 000 patients (F83). Sur une population 2L+ de 19 000/an, la part s
+       27 % duree = 0.4 / 0.55 / 0.75 — durée de paiement d'un client, en ANNÉES — Durée médiane de traitement typique en 2L PDAC ~6,2 mois (F71) soit ~0,52 an ; SRI utilise 7,2 mois (F39, F46) soit 0,6 an. La durée de paiement dans la fenêtre Q4 pour des patients démarrés récemment
+        6 % part_concernee = 0.7 / 0.85 / 0.95 — part de la population visée par la ligne — indice d'un périmètre voisin : F14 (plus_large : F14 est la part de — La ligne vise PDAC 2L+ porteurs de mutation RAS ; F14 (92% hotspot RAS) est un périmètre plus large (tous stades). RASolute 302 : 92% KRAS G12 + 5% autres RAS = 97% RAS mutant (F22, F23). Daraxonrasib
+        1 % remise = 0.2 / 0.25 / 0.3 — Remise gouvernementale estimée sur le prix net des ventes Medicare (Part D) pour les médicaments anticancéreux — F43
+        0 % population = 1.9e+04 / 1.9e+04 / 1.9e+04 — Malades recevant chaque année une 2e ligne de traitement pour un cancer du pancréas métastatique aux États-Uni — F82
+        0 % prix = 4.776e+05 / 4.776e+05 / 4.776e+05 — Prix de liste (WAC) d'un approvisionnement de 30 jours de daraxonrasib — Rasonque (daraxonrasib), flacon de 30 — F19
+  contradiction : la même grandeur sur la même période a deux valeurs : 0.3 part (n° 99) et 0.316 part (n° 518)
+  contradiction : la même grandeur sur la même période a deux valeurs : 2460 unités sur 2040 jours (n° 1044) et 814 unités sur 2040 jours (n° 1045)
+  contradiction : la même grandeur sur la même période a deux valeurs : 0.49 part (n° 1046) et 0.17 part (n° 1047)
+  à chercher : clients_prix_duree.part_servie : part des clients concernés que la société servira pendant la fenêtre
+  à chercher : clients_prix_duree.duree : durée de paiement d'un client, en ANNÉES
+  à chercher : clients_prix_duree.part_concernee : part de la population visée par la ligne — indice d'un périmètre voisin : F14 (plus_large : F14 est la part de tous les 
+  ⇒ 413.2 M / 638.3 M / 926.6 M ; arrêt : recherche au dehors coupée ; 0 faits neufs ; modèle 0.0025 $, web et sources 0.0000 $
+## RVMD ('daraxonrasib', 'pdac 2l') A2
+Chiffre d'affaires de Revolution Medicines, Inc. sur la ligne « daraxonrasib × PDAC · 2L+ » (dans RAS(ON) Inhibitors), pour les douze mois clos le 2027-12-31, en $ par an. Nous sommes le 2026-12-24. La fenêtre va du 2027-01-01 au 2027-12-31 ; son milieu est le 2027-07-01. L'année civile 2027 convient pour cette fenêtre, l'année civile 2026 pour « l'année en cours ». Son milieu est à 6 mois d'aujourd'hui.
+  ▶ clients_prix_duree : 685.8 M / 1.59 Md / 2.69 Md   [clients possibles × part concernée × part servie × durée × prix net]
+       66 % part_servie = 0.25 / 0.5 / 0.75 — part des clients concernés que la société servira pendant la fenêtre — Lancement très rapide (5 000 patients uniques en ~5 semaines, soit ~50k/an annualisé vs 19k 2L/an, incluant EAP et demande contenue) ; en 2027 le daraxonrasib devrait être le standard de 2L PDAC RAS-m
+       22 % duree = 0.4 / 0.55 / 0.75 — durée de paiement d'un client, en ANNÉES — Durée médiane de traitement typique citée ~6,2-7,2 mois (F39, F71) en 2L PDAC, soit ~0,5-0,6 an ; la survie médiane PFS/OS en 2L reste limitée, donc durée de paiement annuelle autour de 0,55 an, avec 
+       12 % part_concernee = 0.6 / 0.85 / 0.95 — part de la population visée par la ligne — indice d'un périmètre voisin : F14 (plus_large : F14 est la part de — F14 (92% hotspot RAS) est un périmètre plus large (tous stades) ; la ligne vise 2L+ PDAC, et l'essai RASolute 302 montre 92% KRAS G12 + 5% G13/Q61 = ~97% RAS-mutant, mais le libellé '2L+' et l'usage r
+        1 % remise = 0.2 / 0.25 / 0.3 — Remise gouvernementale estimée sur le prix net des ventes Medicare (Part D) pour les médicaments anticancéreux — F43
+        0 % population = 1.9e+04 / 1.9e+04 / 1.9e+04 — Malades recevant chaque année une 2e ligne de traitement pour un cancer du pancréas métastatique aux États-Uni — F82
+        0 % prix = 4.776e+05 / 4.776e+05 / 4.776e+05 — Prix de liste (WAC) d'un approvisionnement de 30 jours de daraxonrasib — Rasonque (daraxonrasib), flacon de 30 — F19
+  motif : essai 1, code : clients_prix_duree · duree : F71 est en « $/unité », il faut « an »
+  contradiction : la même grandeur sur la même période a deux valeurs : 0.3 part (n° 99) et 0.316 part (n° 518)
+  contradiction : la même grandeur sur la même période a deux valeurs : 2460 unités sur 2040 jours (n° 1044) et 814 unités sur 2040 jours (n° 1045)
+  contradiction : la même grandeur sur la même période a deux valeurs : 0.49 part (n° 1046) et 0.17 part (n° 1047)
+  à chercher : clients_prix_duree.part_servie : part des clients concernés que la société servira pendant la fenêtre
+  à chercher : clients_prix_duree.duree : durée de paiement d'un client, en ANNÉES
+  à chercher : depense_des_clients.depense_visee : budget des clients (patients PDAC 2L+ traités par daraxonrasib) pour l'année 2027 — aucun fait de budget de cette popula
+  à chercher : abonnes_prix.base_de_clients : nombre de clients/patients actifs payants sur la ligne daraxonrasib × PDAC 2L+ (les faits disponibles — F51, F63, F83 — 
+  à chercher : clients_prix_duree.part_concernee : part de la population visée par la ligne — indice d'un périmètre voisin : F14 (plus_large : F14 est la part de tous les 
+  ⇒ 685.8 M / 1.59 Md / 2.69 Md ; arrêt : recherche au dehors coupée ; 0 faits neufs ; modèle 0.0035 $, web et sources 0.0000 $
+## RVMD ('daraxonrasib', 'pdac 2l') A3
+Chiffre d'affaires de Revolution Medicines, Inc. sur la ligne « daraxonrasib × PDAC · 2L+ » (dans RAS(ON) Inhibitors), pour les douze mois clos le 2028-12-31, en $ par an. Nous sommes le 2026-12-24. La fenêtre va du 2028-01-02 au 2028-12-31 ; son milieu est le 2028-07-01. L'année civile 2028 convient pour cette fenêtre, l'année civile 2027 pour « l'année en cours ». Son milieu est à 18 mois d'aujourd'hui.
+  ▶ clients_prix_duree : 907.1 M / 1.75 Md / 2.76 Md   [clients possibles × part concernée × part servie × durée × prix net]
+       48 % part_servie = 0.35 / 0.55 / 0.75 — part des clients concernés que la société servira pendant la fenêtre — Lancement récent (août 2026) avec adoption forte (5 000 patients uniques en ~5 semaines, 2 700 prescripteurs), mais la fenêtre 2028 est à 18 mois : la part servie des 2L+ éligibles devrait monter vers
+       33 % duree = 0.4 / 0.55 / 0.75 — durée de paiement d'un client, en ANNÉES — Durée médiane de traitement observée ~6,2 mois (F71) et cours typique 7,2 mois (F39/F46) ; en années, ~0,5-0,6 ; le repère 0,55 est cohérent, fourchette 0,4-0,75 pour incertitude sur la persistance en
+       18 % part_concernee = 0.6 / 0.85 / 0.95 — part de la population visée par la ligne — indice d'un périmètre voisin : F14 (plus_large : F14 est la part de — F14 (92% hotspot RAS) est un périmètre plus large (tous stades) ; la ligne 2L+ PDAC visée par daraxonrasib couvre les mutants RAS, soit ~92% des PDAC selon RASolute 302 (F22), mais le test local et l'
+        1 % remise = 0.2 / 0.25 / 0.3 — Remise gouvernementale estimée sur le prix net des ventes Medicare (Part D) pour les médicaments anticancéreux — F43
+        0 % population = 1.9e+04 / 1.9e+04 / 1.9e+04 — Malades recevant chaque année une 2e ligne de traitement pour un cancer du pancréas métastatique aux États-Uni — F82
+        0 % prix = 4.776e+05 / 4.776e+05 / 4.776e+05 — Prix de liste (WAC) d'un approvisionnement de 30 jours de daraxonrasib — Rasonque (daraxonrasib), flacon de 30 — F19
+  contradiction : la même grandeur sur la même période a deux valeurs : 0.3 part (n° 99) et 0.316 part (n° 518)
+  contradiction : la même grandeur sur la même période a deux valeurs : 2460 unités sur 2040 jours (n° 1044) et 814 unités sur 2040 jours (n° 1045)
+  contradiction : la même grandeur sur la même période a deux valeurs : 0.49 part (n° 1046) et 0.17 part (n° 1047)
+  à chercher : clients_prix_duree.part_servie : part des clients concernés que la société servira pendant la fenêtre
+  à chercher : clients_prix_duree.duree : durée de paiement d'un client, en ANNÉES
+  à chercher : clients_prix_duree.part_concernee : part de la population visée par la ligne — indice d'un périmètre voisin : F14 (plus_large : F14 est la part de tous les 
+  ⇒ 907.1 M / 1.75 Md / 2.76 Md ; arrêt : recherche au dehors coupée ; 0 faits neufs ; modèle 0.0015 $, web et sources 0.0000 $
+## RVMD ('daraxonrasib', 'pdac 2l') A4
+Chiffre d'affaires de Revolution Medicines, Inc. sur la ligne « daraxonrasib × PDAC · 2L+ » (dans RAS(ON) Inhibitors), pour les douze mois clos le 2029-12-31, en $ par an. Nous sommes le 2026-12-24. La fenêtre va du 2029-01-01 au 2029-12-31 ; son milieu est le 2029-07-01. L'année civile 2029 convient pour cette fenêtre, l'année civile 2028 pour « l'année en cours ». Son milieu est à 30 mois d'aujourd'hui.
+  ▶ clients_prix_duree : 907.1 M / 1.75 Md / 2.76 Md   [clients possibles × part concernée × part servie × durée × prix net]
+       48 % part_servie = 0.35 / 0.55 / 0.75 — part des clients concernés que la société servira pendant la fenêtre — Repère de l'année d'avant conservé : rien dans le carnet ne suggère un changement de dynamique de pénétration entre 2028 et 2029 ; le lancement (août 2026) est déjà très rapide (5 000 patients uniques
+       33 % duree = 0.4 / 0.55 / 0.75 — durée de paiement d'un client, en ANNÉES — Repère conservé (0.4/0.55/0.75 an). La survie médiane en 2L PDAC reste courte (SOC 6,7 mois, F36 ; cours typique 7,2 mois, F39/F46), ce qui plafonne la durée de paiement ; le bras RASONQUE prolonge la
+       18 % part_concernee = 0.6 / 0.85 / 0.95 — part de la population visée par la ligne — indice d'un périmètre voisin : F14 (plus_large : F14 est la part de — Repère conservé (0.6/0.85/0.95). F14 (92 % de PDAC hotspot RAS) est un périmètre plus large (tous stades) et ne doit pas être transposé tel quel à la 2L+ ; la population de la ligne (19 000 patients 2
+        1 % remise = 0.2 / 0.25 / 0.3 — Remise gouvernementale estimée sur le prix net des ventes Medicare (Part D) pour les médicaments anticancéreux — F43
+        0 % population = 1.9e+04 / 1.9e+04 / 1.9e+04 — Malades recevant chaque année une 2e ligne de traitement pour un cancer du pancréas métastatique aux États-Uni — F82
+        0 % prix = 4.776e+05 / 4.776e+05 / 4.776e+05 — Prix de liste (WAC) d'un approvisionnement de 30 jours de daraxonrasib — Rasonque (daraxonrasib), flacon de 30 — F19
+  contradiction : la même grandeur sur la même période a deux valeurs : 0.3 part (n° 99) et 0.316 part (n° 518)
+  contradiction : la même grandeur sur la même période a deux valeurs : 2460 unités sur 2040 jours (n° 1044) et 814 unités sur 2040 jours (n° 1045)
+  contradiction : la même grandeur sur la même période a deux valeurs : 0.49 part (n° 1046) et 0.17 part (n° 1047)
+  à chercher : clients_prix_duree.part_servie : part des clients concernés que la société servira pendant la fenêtre
+  à chercher : clients_prix_duree.duree : durée de paiement d'un client, en ANNÉES
+  à chercher : clients_prix_duree.part_concernee : part de la population visée par la ligne — indice d'un périmètre voisin : F14 (plus_large : F14 est la part de tous les 
+  ⇒ 907.1 M / 1.75 Md / 2.76 Md ; arrêt : recherche au dehors coupée ; 0 faits neufs ; modèle 0.0043 $, web et sources 0.0000 $
+## RVMD ('daraxonrasib', 'pdac 2l') A5
+Chiffre d'affaires de Revolution Medicines, Inc. sur la ligne « daraxonrasib × PDAC · 2L+ » (dans RAS(ON) Inhibitors), pour les douze mois clos le 2030-12-31, en $ par an. Nous sommes le 2026-12-24. La fenêtre va du 2030-01-01 au 2030-12-31 ; son milieu est le 2030-07-01. L'année civile 2030 convient pour cette fenêtre, l'année civile 2029 pour « l'année en cours ». Son milieu est à 42 mois d'aujourd'hui.
+  ▶ clients_prix_duree : 907.1 M / 1.75 Md / 2.76 Md   [clients possibles × part concernée × part servie × durée × prix net]
+       48 % part_servie = 0.35 / 0.55 / 0.75 — part des clients concernés que la société servira pendant la fenêtre — Repère de l'année d'avant conservé : rien dans le carnet (lancement récent, EAP, 5 000 patients uniques en 5 semaines) ne justifie de changer la part des clients concernés servis pendant la fenêtre 20
+       33 % duree = 0.4 / 0.55 / 0.75 — durée de paiement d'un client, en ANNÉES — Repère conservé : durée de paiement ~6,6 mois (0,55 an) cohérente avec le cours typique de 7,2 mois (F39/F46) et la survie médiane 2L ; pas d'élément nouveau pour déplacer la fourchette.
+       18 % part_concernee = 0.6 / 0.85 / 0.95 — part de la population visée par la ligne — indice d'un périmètre voisin : F14 (plus_large : F14 est la part de — Repère conservé. F14 (92% hotspot RAS) est un périmètre plus large (tous stades PDAC), pas la part des 2L+ visés ; la ligne daraxonrasib cible les mutants RAS, proche de la quasi-totalité des PDAC, d'
+        1 % remise = 0.2 / 0.25 / 0.3 — Remise gouvernementale estimée sur le prix net des ventes Medicare (Part D) pour les médicaments anticancéreux — F43
+        0 % population = 1.9e+04 / 1.9e+04 / 1.9e+04 — Malades recevant chaque année une 2e ligne de traitement pour un cancer du pancréas métastatique aux États-Uni — F82
+        0 % prix = 4.776e+05 / 4.776e+05 / 4.776e+05 — Prix de liste (WAC) d'un approvisionnement de 30 jours de daraxonrasib — Rasonque (daraxonrasib), flacon de 30 — F19
+  contradiction : la même grandeur sur la même période a deux valeurs : 0.3 part (n° 99) et 0.316 part (n° 518)
+  contradiction : la même grandeur sur la même période a deux valeurs : 2460 unités sur 2040 jours (n° 1044) et 814 unités sur 2040 jours (n° 1045)
+  contradiction : la même grandeur sur la même période a deux valeurs : 0.49 part (n° 1046) et 0.17 part (n° 1047)
+  à chercher : clients_prix_duree.part_servie : part des clients concernés que la société servira pendant la fenêtre
+  à chercher : clients_prix_duree.duree : durée de paiement d'un client, en ANNÉES
+  à chercher : clients_prix_duree.part_concernee : part de la population visée par la ligne — indice d'un périmètre voisin : F14 (plus_large : F14 est la part de tous les 
+  ⇒ 907.1 M / 1.75 Md / 2.76 Md ; arrêt : recherche au dehors coupée ; 0 faits neufs ; modèle 0.0034 $, web et sources 0.0000 $
+
+## RVMD ('daraxonrasib', 'pdac 2l') — classeur 2595, carnet 483 → 483 notes (rangées)
+  A1    413.2 M / 638.3 M / 926.6 M   clients_prix_duree
+  A2    685.8 M / 1.59 Md / 2.69 Md   clients_prix_duree
+  A3    907.1 M / 1.75 Md / 2.76 Md   clients_prix_duree
+  A4    907.1 M / 1.75 Md / 2.76 Md   clients_prix_duree
+  A5    907.1 M / 1.75 Md / 2.76 Md   clients_prix_duree
+  signaux : ('A1 → A2 : multiplié (×2.49) : à regarder',) ; dépense 0.0153 $

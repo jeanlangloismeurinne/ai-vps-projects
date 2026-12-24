@@ -6,6 +6,7 @@
   [K3] l'évaluateur : majorité, preuve retrouvée mot pour mot, le silence n'est pas un accord
   [K4] l'atelier : corrige puis accepte ; rien ne sort sans accord ; jugements à la médiane, sans montrer ceux de l'analyste ;
        bornes ; chemins indépendants, conciliés ou signalés
+  [K5] les calculs types ; [K6] celui d'un produit pas encore vendu ; [K7] un jugement corrigé par le gérant
 """
 from __future__ import annotations
 
@@ -300,4 +301,79 @@ t5, _ = types([{"gabarit": "prolonger_les_ventes", "utilisable": True, "cases": 
 t6, _ = types([{"gabarit": "prolonger_les_ventes", "utilisable": True, "cases": cas(ventes_recentes=["F1"], croissances_observees=["F9"])}], {"croissance_par_trimestre": tr(.08, .13, .2)}, [N1, F["F9"]])
 chk(lambda: t5.trio is None and any("prévision des ventes" in x for x in t5.motifs) and t6.trio is None and any("il faut « croissance »" in x for x in t6.motifs),
     "[K5] une case refuse la prévision d'un tiers ou une autre unité")
+MUET = [MED[0], g("F2", .46, UN, "reçoivent une 2e ligne — États-Unis, base non dite", unite="part"), *MED[2:4]]
+def base_muette(faits):
+    return types([{**CPR, "cases": cas(population=["F1"], part_concernee=["F2"], prix=["F3"], duree=["F4"])}], {**JP, "part_concernee": tr(.3, .34, .4)}, faits)[0]
+chk(lambda: {x.id: (x.central, x.genre) for x in base_muette(MUET).retenus[0].termes}["part_concernee"] == (.34, C.JUGEMENT) and {x.id: x.genre for x in base_muette([*MED[:4]]).retenus[0].termes}["part_concernee"] == C.FAIT,
+    "[K5] « 46 % » dont on ne sait pas de qui : une indication, pas un multiplicateur")
+
+# [K6] Un produit pas encore vendu : chaque restriction a son nom et ne sert qu'une fois (cas de RVMD, 2026-12-24).
+QP = C.Question("Ventes au pic, supposé approuvé", FLUX, "2034-01-01", "2034-12-31", C.AU_PIC)
+POUMON = "approximately 60,000 patients with NSCLC, representing approximately 30% of NSCLC diagnoses"
+FP = [g("F1", 60000, (("an", -1), ("unite", 1), ("marche", 1)), "malades RAS mutés", origine=f"« {POUMON} »"), g("F2", .3, UN, "part RAS", unite="part", origine=f"« {POUMON} »"),
+      g("F3", .5, UN, "reçoivent une 2e ligne", unite="part"), g("F4", 477600, (("$", 1), ("an", -1), ("unite", -1)), "prix affiché"), g("F5", .6, (("an", 1),), "durée médiane"),
+      g("F6", 2, (("an", 1),), "durée maximale de traitement"), g("F7", 168720, (("$", 1), ("an", -1), ("unite", -1)), "Threshold price at $150,000/QALY")]
+
+
+def pic(cases=None, terr="États-Unis", jug=None, seg=""):
+    def c(fs, **z): return {"faits": fs, "combinaison": "", "nature": "observe", "ecart": "identique", "difference": "", **z}
+    cs = {"population": c(["F1"]), "profil": {"etat": "inclus", "mots": "malades RAS mutés", "faits": []}, "etape": c(["F3"], etat="fait"), "acces": {"etat": "a_juger", "faits": []}, "prix": c(["F4"]), "duree": c(["F5"]), **(cases or {})}
+    m = Joue((), [], [], {"gabarits": [{"gabarit": "clients_par_filtres", "utilisable": True, "territoire": terr, "cases": cs}]},
+             {"jugements": {"profil": tr(.2, .3, .4), "etape": tr(.3, .5, .6), "acces": tr(.6, .8, .9), "part_servie": tr(.3, .5, .6), "remise": tr(.1, .2, .3), "duree": tr(.4, .6, .8), "reste_du_monde": tr(0, .4, .8), "passage_prix": tr(.9, 1, 1.1), **(jug or {})}})
+    return asyncio.run(C.estimer(m, C.Question(QP.texte, FLUX, QP.debut, QP.fin, QP.jeu, seg), FP, UNITES)), m, c
+
+
+_, _, CC = pic()
+def ids(e): return {t.id: t.central for t in e.retenus[0].termes}
+p1, mp, _ = pic()
+chk(lambda: abs(p1.trio[1] / (60000 * .5 * .8 * .5 * 477600 * .8 * .6 * 1.4) - 1) < 1e-9 and "profil" not in ids(p1), "[K6] population × filtres nommés × part servie × durée × prix net, et le reste du monde")
+p2, _, _ = pic({"profil": CC(["F2"], etat="fait")})
+chk(lambda: p2.trio == p1.trio, "[K6] « représentant 30 % des cas » : déjà compris, ni multiplié ni rejugé")
+p3, _, _ = pic({"profil": CC(["F3"], etat="fait")})
+chk(lambda: p3.trio is None and any("ne se compte qu'une fois" in x for x in p3.motifs), "[K6] un même fait ne sert pas deux filtres")
+p4, _, _ = pic({"duree": CC(["F6"])})
+chk(lambda: ids(p4)["duree"] == .6 and p4.trio is not None, "[K6] une durée maximale éclaire le jugement, elle n'est pas la durée")
+p5, _, _ = pic({"prix": CC(["F7"])})
+chk(lambda: p5.trio is None and any("observé" in x for x in p5.motifs), "[K6] un prix seuil n'est pas un prix payé")
+p6, _, _ = pic({"etape": CC(["F3"], etat="fait", nature="suppose")})
+chk(lambda: any("à votre jugement" in x for x in p6.retenus[0].lectures) and [x.genre for x in p6.retenus[0].termes if x.id == "etape"] == [C.JUGEMENT], "[K6] un chiffre supposé ne remplit pas un filtre")
+chk(lambda: "reste_du_monde" not in ids(pic(terr="monde")[0]) and pic(terr="")[0].trio is None, "[K6] le territoire se dit ; une population mondiale n'a pas de reste du monde")
+chk(lambda: pic({"etape": {"faits": []}})[0].trio is None, "[K6] un filtre dont l'état n'est pas dit est renvoyé")
+chk(lambda: "profil" in ids(pic(seg="KRAS G12D")[0]) and "profil" not in ids(pic(seg="RAS G12 / KRAS mutés")[0]), "[K6] une famille de mutations n'est pas la mutation visée : ce filtre-là reste à juger")
+chk(lambda: any("se prouve" in x for x in pic({"profil": {"etat": "inclus", "mots": "tous stades", "faits": []}})[0].motifs), "[K6] « déjà inclus » se prouve par les mots de la population")
+chk(lambda: "malades RAS mutés" in next(x.quoi for x in p1.retenus[0].termes if x.id == "acces") and "profil, etape" in next(x.quoi for x in p1.retenus[0].termes if x.id == "acces"), "[K6] celui qui juge un filtre sait de quoi son pourcentage est la part")
+
+# [K7] Un jugement corrigé par vous : le chiffre se refait sans modèle.
+def range_(c): return {"nom": c.nom, "bas": c.bas, "central": c.central, "haut": c.haut, "termes": [{"id": x.id, "quoi": x.quoi, "genre": x.genre, "unite": x.unite, "bas": x.bas, "central": x.central, "haut": x.haut} for x in c.termes]}
+def non(mot, *a):
+    try:
+        C.recalculer(*a)
+    except C.FormuleRefusee as exc:
+        return mot in str(exc)
+    return False
+
+
+R1, RP, R2 = (range_(e.retenus[0]) if e.retenus else {"nom": "absent"} for e in (p1, t1, t2))
+chk(lambda: abs(C.recalculer(R1, {"part_servie": (.2, .25, .3)})["central"] / R1["central"] - .5) < 1e-9 and abs(C.recalculer(R2, {"part_servie": (.35, .55, .75)})["central"] / R2["central"] - 1) < 1e-9, "[K7] la part servie divisée par deux, les ventes aussi")
+chk(lambda: 1.0 < C.recalculer(RP, {"croissance_par_trimestre": (.08, .15, .2)})["central"] / RP["central"] < 1.15 and C.recalculer(RP, {})["bas"] == RP["bas"], "[K7] une croissance corrigée se compose sur la même distance")
+chk(lambda: non("pas un jugement", R2, {"population": (1, 2, 3)}) and non("de 0 à 1", R2, {"part_servie": (.5, .9, 1.2)}) and non("formule libre", {**R2, "nom": "x"}, {}) and non("ne redonne pas", {**R2, "central": 1e9}, {}), "[K7] ni un fait, ni une part impossible, ni un calcul qui ne redonne pas son chiffre")
+
+# [K8] Une année lointaine que rien de publié ne porte : l'année d'avant et une croissance qui s'use (ACIE de NVDA, 2026-12-24 : 390 Md$, puis rien, puis 89).
+def lointaine(avant, bornes=()):
+    m = Joue((), [], [], {"gabarits": [PROL]}, {"jugements": {"croissance_par_trimestre": tr(.05, .1, .15), "croissance_annuelle": tr(.05, .15, .25)}})
+    m.recus = []
+
+    async def ecoute(consigne, msg, t):
+        m.recus.append(msg)
+        return await m(consigne, msg, t)
+    return asyncio.run(C.estimer(ecoute, C.Question("la ligne dans quatre ans", FLUX, "2029-01-26", "2030-01-25"), [N1, N0, F["F3"]], UNITES, avant=avant, bornes=bornes)), m
+
+
+AV = ((2e11, 2.2e11, 2.4e11), (2.5e11, 3e11, 3.6e11))
+s8_, m8_ = lointaine(AV)
+chk(lambda: abs(s8_.trio[1] / 3.45e11 - 1) < 1e-9 and s8_.a_chercher == () and any("prolongée" in x for x in s8_.signaux) and s8_.trio[0] < 2.9e11, "[K8] l'année d'avant × une croissance jugée, sa fourchette comprise, et c'est dit")
+chk(lambda: any("+36 %" in x and "économie mondiale" in x for x in m8_.recus), "[K8] ceux qui jugent voient le ralentissement et où il mène")
+chk(lambda: lointaine(())[0].trio is None, "[K8] sans année d'avant, rien n'est inventé")
+R8 = range_(s8_.retenus[0]) if s8_.retenus else {"nom": "absent"}
+chk(lambda: abs(C.recalculer(R8, {"ventes_annee_avant": (1.25e11, 1.5e11, 1.8e11)})["central"] / R8["central"] - .5) < 1e-9, "[K8] l'année d'avant corrigée, celle-ci suit")
 sys.exit(B.summary())
