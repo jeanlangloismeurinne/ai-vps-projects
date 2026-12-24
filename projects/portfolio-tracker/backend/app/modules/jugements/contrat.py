@@ -16,7 +16,7 @@ from functools import lru_cache
 from pathlib import Path
 from typing import Any, Mapping, Sequence
 
-VERSION_CONTRAT = "1.6.0"   # 1.6.0 : la marge face aux comparables, une vraie chute, l'argent sans emploi ; 1.5.0 : la durée jugée sur ce qui est arrivé aux autres (fin du lot 4) ; 1.4.0 : ce que supposent les chiffres après l'année 5 (lot 4, partie gratuite) ; 1.3.0 : si la thèse est fausse (lot 3) ; 1.2.0 : les faits oubliés (lot 2) ; 1.1.0 : le cours daté, et ce que l'écran montre
+VERSION_CONTRAT = "1.7.0"   # 1.7.0 : ce qui décide, la thèse et ses débats ; 1.6.0 : la marge face aux comparables, une vraie chute, l'argent sans emploi ; 1.5.0 : la durée jugée sur ce qui est arrivé aux autres (fin du lot 4) ; 1.4.0 : ce que supposent les chiffres après l'année 5 (lot 4, partie gratuite) ; 1.3.0 : si la thèse est fausse (lot 3) ; 1.2.0 : les faits oubliés (lot 2) ; 1.1.0 : le cours daté, et ce que l'écran montre
 NOM_DU_MODULE = "jugements"
 
 Trio = tuple[float, float, float]
@@ -182,6 +182,20 @@ async def scenarios(depot: Any, emetteur: str, page: Mapping[str, Any], matiere:
     return await passages.etat_des_scenarios(await depot.passages(emetteur), page, matiere, refaire, maintenant=time.time())
 
 
+async def chercher_les_debats(depot: Any, emetteur: str, page: Mapping[str, Any], matiere: Mapping[str, Any], modele: Any, *, raison: str, le: str) -> Mapping[str, Any]:
+    """La thèse en une phrase, et pour chaque débat choisi par le code le fait pour et le fait contre ; notés au journal, ≈ 0,01 $. Hors transaction."""
+    from . import passages
+    return await passages.chercher_les_debats(depot, emetteur, page, matiere, modele, raison=raison, le=le)
+
+
+async def debats(depot: Any, emetteur: str, page: Mapping[str, Any], matiere: Mapping[str, Any] | None) -> dict[str, Any]:
+    """Ce qui décide, avec nos chiffres d'aujourd'hui. Rien de payant."""
+    import time
+
+    from . import passages
+    return passages.etat_des_debats(await depot.passages(emetteur), page, matiere, maintenant=time.time())
+
+
 async def rejuger(depot: Any, emetteur: str, matiere: Mapping[str, Any], faire: Any, *, le: str) -> Mapping[str, Any]:
     """Les cases de coût et de société rejugées avec les faits qu'elles n'avaient pas vus. `faire(aussi)` : M8 refait et range, rend (contenu, dépense)."""
     from . import passages
@@ -212,4 +226,4 @@ async def relever_le_cours(emetteur: str, *, recueil: Any, emetteurs: Any, outil
     return await bourse.relever(emetteur, recueil=recueil, emetteurs=emetteurs, outils=outils, le=le)
 
 
-__all__: Sequence[str] = ("VERSION_CONTRAT", "NOM_DU_MODULE", "Annee", "Plan", "Cours", "Chemin", "Jugement", "Argent", "argent", "plan_depuis", "referentiel", "eprouver", "cours_connu", "relever_le_cours", "relier", "depot_des_passages", "oublis", "chercher_les_oublis", "chercher_les_scenarios", "scenarios", "rejuger", "passage_refuse")
+__all__: Sequence[str] = ("VERSION_CONTRAT", "NOM_DU_MODULE", "Annee", "Plan", "Cours", "Chemin", "Jugement", "Argent", "argent", "plan_depuis", "referentiel", "eprouver", "cours_connu", "relever_le_cours", "relier", "depot_des_passages", "oublis", "chercher_les_oublis", "chercher_les_debats", "debats", "chercher_les_scenarios", "scenarios", "rejuger", "passage_refuse")

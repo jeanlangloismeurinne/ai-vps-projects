@@ -12,7 +12,16 @@ S=app/modules/jugements/passages.py
 N=app/modules/jugements/scenarios.py
 D=app/modules/jugements/duree.py
 O=app/modules/jugements/noir.py
+E=app/modules/jugements/debats.py
 mutations=(
+"$E¦max(xs, key=lambda j: j[\"effet\"])¦xs[0]¦[J15] les débats"
+"$E¦ and j[\"effet\"] >= float(r[\"poids_min\"]) * js[0][\"effet\"]¦¦[J15] les débats"
+"$E¦if n >= int(r[\"voix\"]) else¦if n >= 1 else¦[J15] deux voix"
+"$E¦        s = max(dites, key=lambda x: ((x[\"contre\"] == gagne[\"contre\"]) * 2 + (x[\"pour\"] == gagne[\"pour\"])))¦        s = dites[0]¦[J15] le fait que trois"
+"$E¦        p, k = (\"\", \"\") if p == k else (p, k)¦        pass¦[J15] le même fait"
+"$E¦ if not f[\"aux_comptes\"]), 1)}¦), 1)}¦[J15] les faits des comptes"
+"$E¦ if d and faits.get(d[z]) else None¦ if d and d[z] in faits else {\"rang\": 0} if d else None¦[J15] relu avec"
+"$S¦dernier[\"vu\"] == vu_des_debats(page, matiere)¦True¦[J15] au journal"
 "$D¦m.marge + u.garde * (d[0] - m.marge)¦d[0]¦[J12] au-dessus du métier"
 "$D¦juste + u.dispersion[0], juste + u.dispersion[1]¦juste, juste¦[J12] le central à la règle"
 "$D¦    n_central = juste if m_central > plafond else m_central¦    n_central = juste¦[J12] un central dans la fourchette"
@@ -50,7 +59,7 @@ mutations=(
 "$N¦ and not any(touche(x) <= touche(y) for y in out)¦¦[J10] une cause déjà comprise"
 "$S¦\"a_refaire\": len(vivants) - len(chiffres)¦\"a_refaire\": 0¦[J10] une page que M8 refuse"
 "$S¦ if any(f in faits for f in x[\"faits\"])]¦]¦[J10] le fait rayé"
-"$S¦(p for p in reversed(ps) if p[\"nature\"] != SCENARIOS)¦(p for p in reversed(ps))¦[J10] l'échec d'un passage"
+"$S¦if p[\"nature\"] in (LIENS, REJUGER)), None)¦if True), None)¦[J10] l'échec d'un passage"
 "$L¦    return str(r[\"ou_va\"][nature]) if nature in refusees else \"\"¦    return \"\"¦[J8] ce qu'on rend à un prêteur"
 "$L¦ and x.get(\"nature\") in NATURES¦¦[J8] la nature se dit"
 "$S¦        (ecartes if x.get(\"ecarte\") else ouverts).append¦        ouverts.append¦[J9] un financement ne se porte pas"

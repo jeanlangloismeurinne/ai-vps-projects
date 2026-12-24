@@ -42,7 +42,7 @@ role: >
 **À la fin de l'outil (rappelé par l'utilisateur le 2026-12-24)** : comprendre et modifier les jugements en langage naturel, par des remarques dans un chat. Les gestes sont prêts : le chat traduira une remarque en
 corrections de `recherche.page_de_synthese` (aperçu), et l'accord restera un clic (`donner_accord`).
 
-**Quinze faits de RVMD et quatre de NVDA rayés le 2026-12-24** (libellés faux, dont le n° 49), par arbitrage délégué ; motifs au carnet. Migrations appliquées jusqu'à **084** ; prochaine : **085**.
+**Quinze faits de RVMD et quatre de NVDA rayés le 2026-12-24** (libellés faux, dont le n° 49), par arbitrage délégué ; motifs au carnet. Migrations appliquées jusqu'à **085** ; prochaine : **086**.
 
 **Consignes fermes de l'utilisateur** : DeepSeek V4.1-Flash UNIQUEMENT ; UN SEUL passage par société en mise au point ; **porter un réglage mot pour mot, jamais le réécrire** ;
 exécuter la vision d'après la prise de recul (ne pas repartir des cases marché × part).

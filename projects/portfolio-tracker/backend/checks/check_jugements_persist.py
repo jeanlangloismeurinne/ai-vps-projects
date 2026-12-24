@@ -1,4 +1,4 @@
-"""Le journal des passages de M9 EN BASE (migrations 081 et 082), contre une VRAIE base où elle est appliquée ; transaction annulée, zéro résidu.
+"""Le journal des passages de M9 EN BASE (migrations 081, 082 et 085), contre une VRAIE base où elle est appliquée ; transaction annulée, zéro résidu.
 Rougi par `negatif_jugements_persist.sh`.
 
   [W0] la migration 081 est appliquée ici (sinon échec NOMMÉ) ; aucun résidu   [W1] le journal se relit en base comme en mémoire
@@ -60,6 +60,7 @@ async def main():
                 dit = await refuse(conn, lambda: conn.execute("UPDATE jugements_passages SET motif = 'x' WHERE rang = $1", r))
                 b.check("ajout seul" in dit or "permission denied" in dit, "[W2] un passage noté ne se réécrit pas")
                 b.check(await refuse(conn, lambda: d.ajouter({**BON, "nature": "scenarios"})) == "", "[W1] un passage de scénarios se range (migration 082)")
+                b.check(await refuse(conn, lambda: d.ajouter({**BON, "nature": "debats"})) == "", "[W1] un passage de débats se range (migration 085)")
                 for nom, x in (("une nature inconnue", {"nature": "autre"}), ("un échec sans motif", {"issue": "echec"}), ("un début qui coûte", {"issue": "commence"}), ("une dépense négative", {"usd": -1.0}),
                                ("un contenu qui n'est pas une liste", {"contenu": {}}), ("une date écrite autrement", {"le": "24/12/2026"})):
                     b.check(await refuse(conn, lambda: d.ajouter({**BON, **x})) == "jugements_passages_forme", f"[W3] la base refuse {nom}")

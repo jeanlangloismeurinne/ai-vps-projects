@@ -127,3 +127,9 @@ M9 contrôlait bien, contredisait mal. Quatre défauts, et ce qui en est sorti :
 sans ventes établies, aucune chute passée ne parle : c'est la molécule qui échoue, avec tous ses usages (93 % des ventes attendues). Refusés : une liste choisie par un modèle, un score de ressemblance, une probabilité affichée.
 
 **Limites.** La règle d'usure ne fait pas mieux que « marge inchangée » sur les seuls fabricants de puces ; elle ne se justifie que pour un départ très élevé. La table commence en 2009 : ni 2001 ni 2008, la chute est peut-être encore douce.
+
+## 9. Ce qui décide : la thèse et ses débats
+
+En tête de la synthèse (`debats.py`, migration 085). Le code choisit : les trois lignes que nos propres fourchettes déplacent le plus. Le modèle écrit la thèse en une phrase, la question à trancher, et désigne le meilleur
+fait pour et le pire fait contre dans la liste du carnet ; un fait que trois réponses sur cinq ne désignent pas n'est pas montré, et son absence se dit. Les débats de la carte (M6) restent ce qu'ils sont : des questions de rangement.
+**Reste à faire avec M10** : ce que le cours suppose, face à notre position sur chaque débat ; avec M11 : la surveillance des signes.

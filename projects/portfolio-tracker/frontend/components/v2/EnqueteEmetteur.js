@@ -183,6 +183,32 @@ function Oublis({ o, onLancer, occupe }) {
 }
 // ── Si la thèse est fausse (M9, lot 3) : une cause, les jugements qu'elle fait bouger ensemble, ce que la société devient ─
 const DE_A = { avant: 'aujourd’hui', apres: 'si cela arrive' }
+// Ce qui décide (M9, `debats`) : la thèse en une phrase, et les trois débats que nos propres fourchettes désignent, avec le meilleur fait pour et le pire fait contre.
+function Decide({ d, cols, onLancer, occupe }) {
+  const Fait = ({ mot, f, classe }) => <p className="text-gray-400"><span className={classe}>{mot} : </span>{f.quoi} : {f.publie} — « {f.phrase} » <a className={LIEN} href={f.adresse} target="_blank" rel="noreferrer">source</a></p>
+  return (
+    <div className="rounded-lg border border-emerald-900 p-3 space-y-2 text-xs">
+      <p className="text-xs font-semibold text-gray-400 uppercase tracking-wide">Ce qui décide</p>
+      {d.these && <p className="text-sm text-gray-200">{d.these}</p>}
+      {d.debats.map((x, i) => {
+        const vs = Object.entries(x.valeurs), [c, v] = vs[vs.length - 1]
+        return (
+          <div key={i} className="border-t border-gray-800 pt-2 space-y-1">
+            <p className="text-sm text-gray-200">{i + 1}. {x.question || x.nom}</p>
+            <p className="text-gray-300">Notre position : {x.nom}, {x.quoi} : {fourchette(v, x.unite)}{c ? ` (${nomAnnee(c, cols)})` : ''}. <span className="text-amber-300">± {dollars(x.effet / 2)} par an</span></p>
+            {x.pour && <Fait mot="Pour" f={x.pour} classe="text-emerald-300" />}
+            {x.contre ? <><Fait mot="Contre" f={x.contre} classe="text-red-300" />{x.parce_que && <p className="text-gray-300">{x.parce_que}</p>}</> : d.le && <p className="text-gray-500">Contre : aucun fait du carnet ne s’impose. Ce n’est pas une preuve : il manque peut-être au carnet.</p>}
+            {x.signe && <p className="text-gray-300"><span className="text-gray-500">Ce qu’on verrait en premier si nous nous trompons : </span>{x.signe}</p>}
+          </div>
+        )
+      })}
+      {d.echec && !d.en_cours && <p className="text-red-400">Le dernier passage a échoué : {d.echec}</p>}
+      {d.en_cours ? <p className="text-amber-300">Un passage est en cours, une minute ou deux…</p>
+        : !d.a_jour && <button type="button" className={`${BTN} bg-gray-700 hover:bg-gray-600`} disabled={occupe} onClick={() => onLancer('debats')}>{d.le ? 'Mettre à jour' : 'Chercher les faits pour et contre'} (≈ 0,01 $)</button>}
+    </div>
+  )
+}
+
 // Une vraie chute, telle que le métier en a connu (M9, `noir`) : calculée, sans modèle ; ou, sans ventes établies, le produit dont tout dépend.
 function Noir({ n }) {
   if (!n) return null
@@ -394,6 +420,7 @@ export default function EnqueteEmetteur({ emetteur }) {
       <CardBody className="space-y-4">
         {erreur && <p className="text-xs text-red-400">{erreur}</p>}
         {dit && <p className="text-xs text-emerald-300">{dit}</p>}
+        {vue.page.debats?.possible && <Decide d={vue.page.debats} cols={vue.page.ventes.colonnes} onLancer={eprouver} occupe={envoi} />}
         <AnneeQuiVient a={p.annee} avant={apercu ? apercu.avant.annee : null} />
         {p.exceptions.length > 0 && (
           <div className="rounded-lg border border-amber-800/60 bg-amber-950/20 p-3 space-y-1">

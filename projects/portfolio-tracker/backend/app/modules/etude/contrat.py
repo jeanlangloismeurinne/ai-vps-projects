@@ -279,6 +279,9 @@ async def eprouver_l_enquete(connexion: Any, dossier: str, nature: str, *, clef_
     passages = M9.depot_des_passages(connexion)
     if nature == "liens":
         return await M9.chercher_les_oublis(passages, dossier, matiere, modele, raison=raison, le=le)
+    if nature == "debats":
+        page = (await M8.page_de_synthese(ds, vue, le=le))["page"]
+        return await M9.chercher_les_debats(passages, dossier, page, matiere, modele, raison=raison, le=le)
     if nature == "scenarios":
         page = (await M8.page_de_synthese(ds, vue, le=le))["page"]
         return await M9.chercher_les_scenarios(passages, dossier, page, matiere, modele, raison=raison, le=le)

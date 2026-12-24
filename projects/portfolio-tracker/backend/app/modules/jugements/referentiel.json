@@ -1,5 +1,5 @@
 {
- "version": "1.5.0",
+ "version": "1.6.0",
  "_role": "M9, les jugements : éprouver ENSEMBLE les chiffres de l'enquête (M8). Lot 1 : l'argent. Aucune société, aucun secteur.",
  "cours": {
   "genre": "cours_de_bourse",
@@ -124,5 +124,16 @@
   "cas_montres": 5,
   "part_d_un_produit": 0.5,
   "_part_d_un_produit": "Au-delà de la moitié des ventes attendues, la société tient à un seul produit."
+ },
+ "debats": {
+  "_role": "Ce qui décide : la thèse et ses débats, choisis par le code, mis en mots par le modèle.",
+  "nombre": 3,
+  "_nombre": "Un comité discute trois questions, pas soixante.",
+  "poids_min": 0.1,
+  "_poids_min": "Une ligne dix fois plus légère que la première ne décide de rien.",
+  "reponses": 5,
+  "voix": 3,
+  "_voix": "Un fait pour ou contre se montre quand trois réponses sur cinq le désignent.",
+  "temperature": 0.3
  }
 }

@@ -17,7 +17,7 @@ from typing import Any, Awaitable, Callable, Mapping, Protocol, Sequence
 
 from . import contrat as C
 
-LIENS, REJUGER, SCENARIOS = "liens", "rejuger", "scenarios"
+LIENS, REJUGER, SCENARIOS, DEBATS = "liens", "rejuger", "scenarios", "debats"
 COMMENCE, FAIT, ECHEC = "commence", "fait", "echec"
 
 
@@ -81,7 +81,7 @@ def etat(ps: Sequence[Mapping[str, Any]], matiere: Mapping[str, Any] | None, *, 
             soldes += 1
             continue
         (ecartes if x.get("ecarte") else ouverts).append({**x, "dit": f["quoi"], "publie": f["publie"], "rang": f["rang"], "phrase": f["phrase"], "adresse": f["adresse"], "rejugeable": g == "societe"})
-    fin = next((p for p in reversed(ps) if p["nature"] != SCENARIOS), None)
+    fin = next((p for p in reversed(ps) if p["nature"] in (LIENS, REJUGER)), None)
     return {"possible": bool(matiere and matiere["cases"]), "liens": ouverts, "ecartes": ecartes, "soldes": soldes, "le": dernier["le"] if dernier else "", "a_jour": bool(dernier and matiere and dernier["vu"] == _vu(matiere)),
             "en_cours": _en_cours(ps, maintenant), "echec": fin["motif"] if fin and fin["issue"] == ECHEC else "", "usd": round(sum(p["usd"] for p in ps), 4),
             "montres": int(C.referentiel()["liens"]["montres"])}
@@ -164,6 +164,36 @@ async def etat_des_scenarios(ps: Sequence[Mapping[str, Any]], page: Mapping[str,
     fin = next((p for p in reversed(ps) if p["nature"] == SCENARIOS), None)
     return {"possible": bool(matiere and scenarios.postes(page) and page["ventes"]["total"]), "scenarios": scenarios.ranger(chiffres), "a_refaire": len(vivants) - len(chiffres), "le": dernier["le"] if dernier else "",
             "a_jour": bool(dernier and matiere and dernier["vu"] == vu_du_scenario(page, matiere)), "en_cours": _en_cours(ps, maintenant), "echec": fin["motif"] if fin and fin["issue"] == ECHEC else ""}
+
+
+def vu_des_debats(page: Mapping[str, Any], matiere: Mapping[str, Any]) -> str:
+    """Les débats choisis et les faits en vigueur : un chiffre qui bouge sans changer les débats se relit sans payer."""
+    from .debats import _cle, choisir
+    return hashlib.sha256(json.dumps([[_cle(j) for j in choisir(page)], sorted(f["cle"] for f in matiere["faits"])], ensure_ascii=False).encode()).hexdigest()
+
+
+async def chercher_les_debats(depot: Depot, emetteur: str, page: Mapping[str, Any], matiere: Mapping[str, Any], modele: Any, *, raison: str, le: str) -> Mapping[str, Any]:
+    from . import debats
+    depense = [0.0]
+
+    async def travail() -> tuple[list[Any], float]:
+        try:
+            return await debats.chercher(_appel(modele, depense), page, matiere, raison=raison), depense[0]
+        except Exception as exc:
+            exc.usd = depense[0]                # type: ignore[attr-defined]
+            raise
+    return await mener(depot, emetteur, DEBATS, matiere, travail, le=le, vu=vu_des_debats(page, matiere))
+
+
+def etat_des_debats(ps: Sequence[Mapping[str, Any]], page: Mapping[str, Any], matiere: Mapping[str, Any] | None, *, maintenant: float) -> dict[str, Any]:
+    from . import debats
+    if not matiere:
+        return {"possible": False}
+    dernier = next((p for p in reversed(ps) if p["nature"] == DEBATS and p["issue"] == FAIT), None)
+    fin = next((p for p in reversed(ps) if p["nature"] == DEBATS), None)
+    these, ds = debats.relire(dernier["contenu"] if dernier else (), page, matiere)
+    return {"possible": bool(ds), "these": these, "debats": ds, "le": dernier["le"] if dernier else "", "a_jour": bool(dernier and dernier["vu"] == vu_des_debats(page, matiere)),
+            "en_cours": _en_cours(ps, maintenant), "echec": fin["motif"] if fin and fin["issue"] == ECHEC else ""}
 
 
 async def chercher(depot: Depot, emetteur: str, matiere: Mapping[str, Any], modele: Any, *, raison: str, le: str) -> Mapping[str, Any]:

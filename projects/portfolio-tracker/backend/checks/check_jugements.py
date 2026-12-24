@@ -3,6 +3,7 @@
   [J1] les flux : ce qui ne sort pas de caisse est rajouté, un impôt ne se paie que sur un bénéfice, l'année entamée compte pour ce qui reste
   [J2] le besoin : une réserve d'avance ; au bas, les dépenses en montant ne baissent pas avec les ventes
   [J3] l'objection : elle nomme sa case, ce que l'enquête y a mis et ce que le plan demande ; un petit écart ne se dit pas ; un racheteur non plus
+  [J15] ce qui décide : débats choisis par le code, le fait pour et le fait contre par l'accord des réponses, relus avec nos chiffres du jour
   [J14] une vraie chute, telle que le métier en a connu ; sans ventes établies, la molécule et tous ses usages
   [J13] l'argent que le plan entasse sans emploi : dit au-delà d'un cinquième de la valeur en bourse, jamais proposé
   [J4] ce qui empêche de conclure est nommé ; aucune valeur inventée
@@ -439,6 +440,54 @@ dv = [{"ligne": ["mol", "u1"], "espere": 6.}, {"ligne": ["mol", "u2"], "espere":
 sans = NO.noir(n4, {"passe": []}, CH, dv)
 chk(lambda: (sans["genre"], sans["produit"], sans["usages"], sans["perte_a_venir"]) == ("produit", "mol", 2, 9.) and abs(sans["part"] - .9) < 1e-9, "[J14] sans ventes établies : la molécule tombe avec tous ses usages, jamais une chute de ventes")
 chk(lambda: all(x["genre"] == "" and x["pourquoi"] for x in (NO.noir(n4, trois, None), NO.noir(n4, {"passe": []}, CH), NO.noir(n4, {"passe": []}, CH, [{"ligne": [z, "u"], "espere": 1.} for z in "abc"]), NO.noir(plan(caisse=None), trois, CH))), "[J14] ce qui ne se dit pas dit pourquoi")
+
+# ── [J15] ──
+from app.modules.jugements import debats as DB_  # noqa: E402
+
+
+def jg(nom, effet, jugement="x", genre="ventes"):
+    return {"genre": genre, "ligne": [nom, ""], "nom": nom, "jugement": jugement, "quoi": f"quoi {jugement}", "unite": "part", "valeurs": {"A1": {"bas": .1, "central": .2, "haut": .3}}, "effet": effet, "rang": 1}
+
+
+PG = {"tous": [jg("a", 50., "x"), jg("a", 60., "y"), jg("b", 40.), jg("c", 30.), jg("d", 20.)]}
+chk(lambda: [(j["nom"], j["jugement"]) for j in DB_.choisir(PG)] == [("a", "y"), ("b", "x"), ("c", "x")] and [j["nom"] for j in DB_.choisir({"tous": [jg("a", 60.), jg("b", 5.)]})] == ["a"] and DB_.choisir({"tous": []}) == [], "[J15] les débats : les lignes qui pèsent le plus, une fois chacune, trois au plus, jamais une poussière")
+FA = {"faits": [f_("k1", 1.), f_("k2", 2.), f_("k3", 3.), f_("k4", 4., aux=True)]}
+
+
+def rep(*ds, these="Les clients achètent parce que cela dure."):
+    return {"these": these, "debats": [dict(zip(("debat", "question", "pour", "contre", "parce_que", "signe"), x)) for x in ds]}
+
+
+def lance(reps, fa=FA, pg=PG):
+    file = list(reps)
+
+    async def ap(_c, m_, _t):
+        lance.vu = m_
+        return file.pop(0)
+    return asyncio.run(DB_.chercher(ap, pg, fa, raison="X"))
+
+
+D1 = ("D1", "La demande tient-elle ?", "F1", "F2", "parce que deux", "un signe")
+AU = ("D1", "Une autre question ici ?", "F1", "F3", "parce que trois", "autre signe")
+db = lance([rep(AU), rep(D1), rep(D1), rep(D1), rep(AU)])[0]
+chk(lambda: (db["debats"][0]["pour"], db["debats"][0]["contre"], db["debats"][0]["question"], db["debats"][0]["parce_que"]) == ("k1", "k2", "La demande tient-elle ?", "parce que deux") and db["these"].startswith("Les clients") and len(db["debats"]) == 1, "[J15] le fait que trois réponses désignent, avec la phrase de l'une d'elles")
+chk(lambda: (lambda x: (x["pour"], x["contre"], x["parce_que"]))(lance([rep(AU), rep(D1), rep(D1), rep(AU), None])[0]["debats"][0]) == ("k1", "", ""), "[J15] deux voix ne suffisent pas : aucun fait contre, et aucune phrase sur lui")
+chk(lambda: lance([rep(("D1", "La demande tient-elle ?", "F1", "F1", "x", "s"), ("D9", "Hors de la liste ?", "F1", "F2", "x", "s"))] * 5)[0]["debats"][0] | {"cle": 0} == {"cle": 0, "question": "La demande tient-elle ?", "signe": "s", "parce_que": "", "pour": "", "contre": ""}, "[J15] le même fait des deux côtés n'en est aucun ; un débat inventé est écarté")
+chk(lambda: "F4" not in lance.vu and "0.2 (entre 0.1 et 0.3)" in lance.vu and lance([], fa={"faits": []}) == [], "[J15] les faits des comptes n'y sont pas ; sans fait, rien ne part")
+th, rl = DB_.relire([db], {"tous": [{**jg("a", 70., "y"), "valeurs": {"A1": {"bas": .4, "central": .5, "haut": .6}}}, jg("b", 40.)]}, {"faits": FA["faits"][:1]})
+chk(lambda: rl[0]["valeurs"]["A1"]["central"] == .5 and rl[0]["pour"]["rang"] == 1 and rl[0]["contre"] is None and rl[0]["parce_que"] == "" and rl[1]["question"] == "" and th, "[J15] relu avec nos chiffres d'aujourd'hui ; un fait rayé disparaît, un débat neuf attend ses faits")
+jr = J.depot_des_passages()
+
+
+class Mo:
+    async def completer(self, **_):
+        return rep(D1), N(total_usd=.001)
+
+
+asyncio.run(J.chercher_les_debats(jr, "X", PG, {**MAT, **FA}, Mo(), raison="X", le="2026-12-24"))
+ed = asyncio.run(J.debats(jr, "X", PG, {**MAT, **FA}))
+chk(lambda: ed["a_jour"] and ed["possible"] and ed["debats"][0]["contre"]["rang"] == 2 and not asyncio.run(J.debats(jr, "X", PG, {**MAT, "faits": FA["faits"][:2]}))["a_jour"] and asyncio.run(J.debats(jr, "X", PG, None)) == {"possible": False}
+    and asyncio.run(J.oublis(jr, "X", {**MAT, **FA}))["le"] == "", "[J15] au journal, à jour tant que les débats et les faits sont les mêmes, sans se mêler aux autres passages")
 
 mt = P.matiere(d)
 chk(lambda: any(c_["groupe"] == "societe" and c_["ligne"] == ["#couts", "cout_des_ventes"] for c_ in mt["cases"]) and set(mt) == {"monnaie", "cases", "vus", "faits"}, "[J5] les cases estimées et ce que chacune avait vu, lus de l'enquête")
