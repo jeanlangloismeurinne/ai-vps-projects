@@ -191,6 +191,34 @@ def resultat(d: Dossier, v: Mapping[str, Any]) -> list[dict[str, Any]]:
     return out
 
 
+def plan(d: Dossier) -> dict[str, Any] | None:
+    """Le plan chiffré de la société, pour qui l'éprouve d'ensemble (M9) : ventes et coûts de chaque année (bas, central, haut), trésorerie, fonds de
+    roulement et actions publiés. None tant que les ventes ou les coûts manquent."""
+    v, s = ventes(d), _valeurs(d.societe)
+    if v["manquent"] or not s:
+        return None
+    pub = lambda ligne, var: max(((c, x) for x in d.k.cases if x.ligne == ligne and x.variable == var and x.central is not None and (c := next((z for z in d.k.colonnes_publiees() if z.id == x.colonne), None))),  # noqa: E731
+                                 key=lambda z: z[0].fin, default=None)
+    caisse = pub(("#societe", "tresorerie"), "tresorerie_nette")
+    exercices = [c for c in d.k.colonnes_publiees() if c.id.startswith("FY")]
+    fr = next((x.central * (t if x.variable == "part_du_chiffre_affaires" else 1.0) for c in sorted(exercices, key=lambda z: z.fin, reverse=True) for x in d.k.cases
+               if x.ligne == ("#couts", "besoin_en_fonds_de_roulement") and x.colonne == c.id and x.central is not None
+               and (t := next((r.total for r in d.k.raccords if r.colonne == c.id), None)) is not None), None)
+    actions = next((x.central for x in d.k.cases if x.ligne == ("#societe", "actions") and x.variable == "nombre_d_actions" and x.central), None)
+    annees = []
+    for c in v["colonnes"]:
+        t = v["total"].get(c["id"])
+        if t is None:
+            return None
+        couts = {z[1]: ("part" if var in ("part_du_chiffre_affaires", "taux_d_impot") else "montant", list(val[c["id"]])) for (z, var), val in s.items()
+                 if z[0] == "#couts" and c["id"] in val and var in ("part_du_chiffre_affaires", "taux_d_impot", "montant_annuel")}
+        jours = (date.fromisoformat(c["fin"]) - date.fromisoformat(caisse[0].fin)).days if caisse else 365
+        annees.append({"id": c["id"], "fin": c["fin"], "ventes": list(_t(t)), "couts": couts, "dilution": list(s.get((("#societe", "actions"), "dilution_nette"), {}).get(c["id"], ())),
+                       "part_a_courir": min(1.0, max(0.0, jours / 365))})
+    return {"monnaie": CN.signe(d.k.monnaie), "annees": annees, "tresorerie": caisse[1].central if caisse else None, "tresorerie_le": caisse[0].fin if caisse else "", "fonds_de_roulement": fr,
+            "actions": actions, "hors_du_plan": [x.nom for x in en_developpement(d.k)]}
+
+
 # ── Les jugements et ce qu'ils pèsent ───────────────────────────────────────────────────────────────
 def _jugement(genre: str, rang: int, ligne: Any, nom: str, jug: str, quoi: str, unite: str, valeurs: Mapping[str, Trio], effet: float, appui: str, **kw: Any) -> dict[str, Any]:
     return {"genre": genre, "rang": rang, "ligne": list(ligne), "nom": nom, "jugement": jug, "quoi": quoi, "unite": unite, "valeurs": {i: dict(zip(CHAMPS, t)) for i, t in valeurs.items()},

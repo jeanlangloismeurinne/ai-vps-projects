@@ -18,7 +18,7 @@ from typing import Any, Mapping, Sequence
 from app.modules.classeur import contrat as m7
 from app.modules.recueil import contrat as m2
 
-VERSION_CONTRAT = "2.0.0"   # 2.0.0 (2026-12-24) : les lots 1 à 4b retirés (fiches, lecture case par case, décomposition ; étiquette `savepoint/m8-avant-tri`) ; 1.x : `git log`
+VERSION_CONTRAT = "2.1.0"   # 2.1.0 (2026-12-24) : `plan_chiffre`, pour M9 ; 2.0.0 (2026-12-24) : les lots 1 à 4b retirés (fiches, lecture case par case, décomposition ; étiquette `savepoint/m8-avant-tri`) ; 1.x : `git log`
 NOM_DU_MODULE = "recherche"
 
 
@@ -210,6 +210,13 @@ async def page_de_synthese(depots: Any, vue: m7.VueClasseur, *, le: str, cle: st
     """Ce que vous relisez avant votre accord (année à venir, cinq jugements, exceptions, sondage) ; avec des corrections, l'aperçu. Rien d'écrit."""
     from app.modules.recherche import page
     return await page.montrer(depots, vue, le=le, cle_=cle, corrections=corrections)
+
+
+async def plan_chiffre(depots: Any, vue: m7.VueClasseur, *, le: str) -> dict[str, Any] | None:
+    """Ventes et coûts de chaque année, trésorerie, actions : ce que M9 éprouve d'ensemble. None tant que des chiffres manquent."""
+    from app.modules.recherche import page
+    d = await page.ouvrir(depots, vue, le=le)
+    return page.plan(d) if d is not None else None
 
 
 async def donner_accord(depots: Any, vue: m7.VueClasseur, *, cle: str, corrections: Sequence[Any] = (), auteur: str, le: str) -> int:

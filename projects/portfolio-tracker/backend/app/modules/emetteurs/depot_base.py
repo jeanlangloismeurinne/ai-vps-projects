@@ -25,7 +25,7 @@ class DepotBase:
         self._c = connexion
 
     async def emetteurs(self) -> Sequence[str]:
-        lignes = await self._c.fetch("SELECT DISTINCT emetteur FROM emetteurs_fiches ORDER BY emetteur")
+        lignes = await self._c.fetch('SELECT emetteur FROM emetteurs_fiches GROUP BY emetteur ORDER BY emetteur COLLATE "C"')
         return [l["emetteur"] for l in lignes]
 
     async def fiches(self, emetteur: str) -> Sequence[Mapping[str, Any]]:

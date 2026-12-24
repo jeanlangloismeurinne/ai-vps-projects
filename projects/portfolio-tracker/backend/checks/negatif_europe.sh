@@ -12,6 +12,10 @@ C=app/modules/carnet/coeur.py
 H=app/modules/recherche/change.py
 T=app/modules/calcul/contrat.py
 mutations=(
+"$E¦key=lambda a: (a[\"period_end\"], str(¦key=lambda a: (0, str(¦[U1] le courrier"
+"app/modules/recueil/adaptateurs/site.py¦                if contenu is not None and regle.get(\"descendre\")¦                if False and regle.get(\"descendre\")¦[U1] une page qui liste"
+"app/modules/recueil/adaptateurs/site.py¦(lu is None or lu.startswith(b\"%PDF-\"))¦True¦[U1] sans document au bout"
+"$E¦            if lu.statut not in PASSAGERES:¦            if lu.statut != 429:¦[U1] un registre muet"
 "$K¦    if europeens and not any(¦    if False and not any(¦[U2] les semestres"
 "app/modules/emetteurs/regles.py¦    if not propose[\"cotations\"]:¦    if False:¦[U1] la fiche se complète"
 "$E¦        if len(trouves) > 1 and fiche.pays:¦        if False:¦[U1] des filiales"

@@ -1,0 +1,29 @@
+#!/usr/bin/env bash
+# TEST NÉGATIF de `check_jugements.py` — au moins une mutation par garde.   bash checks/negatif_jugements.sh
+set -u
+cd "$(dirname "$0")/.." || exit 1
+CHECK="checks/check_jugements.py"
+A=app/modules/jugements/argent.py
+P=app/modules/recherche/page.py
+mutations=(
+"$A¦ + sum(ch[p] for p in r[\"sans_sortie_d_argent\"])¦¦[J1] le flux"
+"$A¦max(resultat, 0.0) * taux[1]¦resultat * taux[1]¦[J1] le flux"
+"$A¦        flux.append(f * a.part_a_courir)¦        flux.append(f)¦[J1] l'année entamée"
+"$A¦            f -= niveau - avant¦            pass¦[J1] des ventes qui montent"
+"$A¦    return trio[1] * ventes if unite == \"part\" else trio[1]¦    return trio[1] * ventes if unite == \"part\" else trio[1] * ventes / 100¦[J2] au bas"
+"$A¦max(-suivant, 0.0) * r[\"mois_de_reserve\"] / 12 - solde¦-solde¦[J2] on lève avant"
+"$A¦quand or a.id¦a.id¦[J2] on lève avant"
+"$A¦        propose[a.id] = (min(salaries, demande[a.id]), demande[a.id], salaries + max(leve.values()))¦        propose[a.id] = (salaries, salaries + max(leve.values()), salaries + max(leve.values()))¦[J3] une levée du seul"
+"$A¦    if bas.besoin and not central.besoin:¦    if False:¦[J3] et le constat"
+"$A¦ if plan.hors_du_plan else \"\"¦ if False else \"\"¦[J3] ce que les totaux"
+"$A¦    if abs(ecart) < float(r[\"ecart_de_dilution\"]):¦    if False:¦[J3] un écart"
+"$A¦    if sum(t[1] for t in vu.values()) <= 0:¦    if False:¦[J3] une société qui rachète"
+"$A¦\"moins de dilution\" if ecart > 0 else \"plus de dilution\"¦\"moins de dilution\"¦[J3] un plan qui ne se finance pas"
+"$A¦        if absents:¦        ch = {p: m or 0.0 for p, m in ch.items()}\n        if False:¦[J4] un coût absent"
+"$A¦    manques = [] if plan.tresorerie is not None else¦    manques = [] if True else¦[J4] sans trésorerie"
+"$A¦    elif not cours or not plan.actions:¦    elif False:¦[J4] sans cours"
+"$P¦    if v[\"manquent\"] or not s:¦    if not s:¦[J5] des ventes manquent"
+"$P¦min(1.0, max(0.0, jours / 365))¦1.0¦[J5] coûts, dilution"
+)
+source "$(dirname "$0")/_negatif.sh"
+run_mutations

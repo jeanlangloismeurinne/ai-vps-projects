@@ -154,6 +154,41 @@ def site(genre):
 chk(lambda: site("comptes_intermediaires") == ["accounts-hy-results-2026"] and site("annonces_importantes") == ["release-q1-revenues-2026", "release-Q3-revenues-2026"],
     "[U1] sur le site : les comptes semestriels et les communiqués de ventes, sous les noms que l'Europe leur donne")
 
+
+der = lambda **r: asyncio.run(esef.dernier_depot(Fiche("x", **r), T({"/filings": js({"data": [depot(a) for a in (2024, 2025, 2023)]})}), ["derniers_comptes_annuels"]))  # noqa: E731
+chk(lambda: (der(lei=LEI).identifiant, der(lei=LEI).depose_le) == (f"{LEI}-2025", ANS[2025]) and der().identifiant == "", "[U1] le courrier : le dernier rapport annuel déposé en Europe est relevé")
+
+
+def annuel(liste, bout=b"%PDF-1.7 x"):
+    async def rien(i):
+        return {}
+    f = Fiche("x")
+    f.lieux = [N(genre="relations_investisseurs", adresse="ex.test/ir/")]
+    t = T({"/ir/": AD.Lu(200, b'<a href="/annual-reports/">Annual reports</a>', "text/html"), "/annual-reports/": AD.Lu(200, liste, "text/html"), "/files": AD.Lu(200, bout, "application/pdf" if bout[:1] == b"%" else "text/html")})
+    return [x.provenance.adresse.split("ex.test")[1] for x in asyncio.run(SiteEmetteur().chercher(AD.Appel(N(genre="derniers_comptes_annuels", depuis="", sujet="", adresse=""), f, {}, t, None, rien, "2026-12-24"))).trouves]
+
+
+LISTE = b'<a href="/annual-reports/">Annual reports</a><a href="/files?ref=vigilance">Plan</a><a href="/files?ref=2025-URD">Access the report</a>'
+chk(lambda: annuel(LISTE) == ["/files?ref=2025-URD"], "[U1] une page qui liste les rapports n'est pas le rapport : on suit son lien")
+chk(lambda: annuel(LISTE, b"<html>x</html>") == ["/annual-reports/"] and annuel(b"<p>rien</p>") == ["/annual-reports/"], "[U1] sans document au bout, la page reste, telle quelle")
+
+
+class Panne(T):
+    async def lire(self, adresse):
+        self.vues.append(adresse)
+        return AD.Lu(0) if len(self.vues) <= 2 else await super().lire(adresse)
+
+
+async def en_panne():
+    vraie, RE.asyncio.sleep = RE.asyncio.sleep, lambda s: vraie(0)
+    try:
+        async def d(i):
+            return {}
+        return await esef.chercher(AD.Appel(N(genre="derniers_comptes_annuels", depuis=""), Fiche("x", lei=LEI), {}, Panne({"/filings": js({"data": [depot(2025)]}), ".xhtml": AD.Lu(200, b"<html>x</html>", "application/xhtml+xml")}), None, d, "2026-12-24"))
+    finally:
+        RE.asyncio.sleep = vraie
+chk(lambda: len(asyncio.run(en_panne()).trouves) == 1, "[U1] un registre muet un instant est attendu, pas remplacé par une source plus faible")
+
 # ── [U2] ──────────────────────────────────────────────────────────────────────
 def etablir(rapports=RAPPORTS, plus=None):
     f = DS.reunir([DS.faits(c, ["us-gaap", "ifrs-full"], publie_le=ANS[a], depot=str(a)) for a, c in rapports.items()])

@@ -17,7 +17,7 @@ from urllib.parse import quote
 
 from ..contrat import Provenance
 from . import (
-    REGISTRE, Appel, Identification, Lu, Transport, Trouvaille, Trouve, lire_avec_reprise, lisible, referentiel_de,
+    PASSAGERES, REGISTRE, Appel, Dernier, Identification, Lu, Transport, Trouvaille, Trouve, lire_avec_reprise, lisible, referentiel_de,
 )
 
 
@@ -53,8 +53,8 @@ class RegistreEsef:
     async def _lire(self, transport: Transport, adresse: str) -> Lu:
         lu = await lire_avec_reprise(transport, adresse)
         for attente in _ref()["attentes_s"]:
-            if lu.statut != 429:
-                break
+            if lu.statut not in PASSAGERES:
+                break       # un refus de cadence ou une panne passagère : mieux vaut attendre que descendre à une source plus faible
             await asyncio.sleep(attente)
             lu = await transport.lire(adresse)
         return lu
@@ -95,6 +95,20 @@ class RegistreEsef:
         (lei, (nom, pays)), = trouves.items()
         return Identification("trouvee", ref["libelle"], raison_sociale=nom, pays=pays,
                               references=((ref["reference"], lei),))
+
+    async def dernier_depot(self, fiche: Any, transport: Transport, genres: Any) -> Dernier:
+        """Le relevé du courrier : le rapport annuel le plus récent (une lecture, gratuite)."""
+        ref = _ref()
+        numero = fiche.reference(ref["reference"])
+        if not numero or not any(self.sait(g) for g in genres):
+            return Dernier()
+        lu = await self._lire(transport, ref["adresses"]["depots"].format(numero=quote(numero)))
+        donnees = _objet(lu) if lu.statut == 200 else None
+        if donnees is None:
+            return Dernier(raison="" if lu.statut == 404 else "injoignable", detail="" if lu.statut == 404 else f"liste des dépôts : réponse {lu.statut}")
+        ds = [d.get("attributes") or {} for d in donnees.get("data") or []]
+        d = max((a for a in ds if a.get("json_url") and a.get("period_end") and a.get("fxo_id")), key=lambda a: (a["period_end"], str(a.get("date_added") or "")), default=None)
+        return Dernier() if d is None else Dernier(str(d["fxo_id"]), str(d.get("date_added") or "")[:10], "rapport annuel européen")
 
     async def chercher(self, appel: Appel) -> Trouvaille:
         ref = _ref()

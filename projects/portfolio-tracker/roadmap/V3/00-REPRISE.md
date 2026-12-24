@@ -32,7 +32,7 @@ role: >
 1. **Schneider jusqu'à M8 seulement** — en cours. La voie européenne est construite (#154, #155 ; `check_europe.py`) : comptes au format européen, tableau par secteur vérifié par addition,
    monnaie des comptes, montants convertis au cours de leur période. Fiche `SU` ; sa carte (M6) attend votre validation, comme toute carte.
 2. E9 : allumer `travail_de_fond` sur une société, vérifier la dépense déclarée au dossier.
-3. M9 (jugement) : il lira M8 par `contrat.py` seulement. Puis M10, M11.
+3. **M9** : spécifié dans `M9-jugements.md` (il n'estime rien une seconde fois : il éprouve ensemble les chiffres de M8 ; lot 1 « Argent », gratuit). Il lira M8 par `contrat.py` seulement. Puis M10, M11.
 4. TotalEnergies à la toute fin, sans y toucher avant : la seule vraie preuve de stabilité.
 5. Non bloquant, à vous (E7) : lire « Synthèse de l'enquête » de NVDA et RVMD. À trancher : ACIE dépasse le budget publié de ses clients dès l'année 2 ; la 2ᵉ ligne de RVMD n'est pas diminuée
    du passage du produit en 1ʳᵉ ligne ; la part de malades servie n'a aucun fait pour elle.

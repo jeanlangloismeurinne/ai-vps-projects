@@ -1,0 +1,85 @@
+---
+id: m9-jugements
+status: spécification proposée (2026-12-24) — lot 1 à construire ; rien n'est codé
+project: portfolio-tracker
+role: >
+  M9 : éprouver ENSEMBLE les chiffres de M8. Conçu par une analyse indépendante déroulée sur NVDA et RVMD (données réelles).
+---
+
+# M9 — Jugements
+
+## 1. Ce que ferait un vrai fonds
+
+L'analyste a chiffré ligne par ligne. Le directeur de la recherche ne rechiffre pas : il demande ce qui relie ces chiffres, combien de
+temps l'avantage dure, ce que devient l'argent, et à quoi ressemble le modèle si la thèse est fausse.
+
+## 2. Ce que M9 fait, et ne fait pas
+
+**M9 ne produit aucune seconde estimation.** Quatre questions, les mêmes pour toutes les sociétés :
+
+| Question | Ce qu'elle regarde |
+|---|---|
+| **Argent** | Les flux prévus financent-ils le plan, au central ET au bas ? Où va l'excédent ? → la dilution nette |
+| **Liens** | Quelles cases bougent ensemble ? Quel fait important n'a jamais été montré à la case qu'il touche ? |
+| **Thèse fausse** | Un récit contraire : un jeu cohérent de cases fixées ensemble |
+| **Durée** | Qu'est-ce qui use l'avantage après l'année 5 ? → niveau normal des coûts, long terme, fin d'exclusivité |
+
+Il ne fait pas : ventes, parts, prix, probabilités par produit (M8) ; la valeur (M10) ; une note de la direction sans case (M5, mémo). Si M8
+a déjà traité le mécanisme, M9 lui renvoie une **objection** et n'ajoute rien. Les anciennes questions des chapitres ne sont pas reprises.
+
+## 3. L'objet rendu
+
+Question ; mécanisme en une phrase ; cases (ligne, variable, années) ; sens ; valeur de M8 vue ; valeur proposée (bas, central, haut) ; nature ;
+condition ; pièces citées mot pour mot ; faits contraires ; accord des réponses ; effet en monnaie des comptes par an ; ce qui ferait changer
+d'avis ; état. Trois natures :
+
+- **objection** : remplace un jugement nommé de M8, par sa correction existante, avec aperçu ;
+- **lien** : « si A, alors B vaut… » ; le central ne bouge pas ;
+- **scénario** : une liste de cases fixées ensemble.
+
+**Contre le double compte.** Une case n'a qu'un trio en vigueur : M9 remplace, n'additionne ni ne multiplie jamais. Une pièce déjà montrée à la
+case est « déjà comptée », sauf objection. Une valeur dans la fourchette de M8 ne l'élargit pas ; dehors, il faut une pièce que M8 n'a pas vue.
+Dans un scénario, M10 fixe les cases nommées et n'y rejoue pas leur fourchette.
+
+**Contre l'ancrage.** Le modèle répond sans voir la valeur de M8 ; le code compare. Moins de quatre réponses sur cinq dans le même sens :
+« indécis », rien ne bouge. **Interrupteur** : M9 coupé, le classeur est exactement celui de M8.
+
+## 4. Les deux exemples déroulés (lu en base, calculé à la main ; à retrouver par le module)
+
+**NVDA.** Argent : 61 Md$ de rachats en neuf mois ; au cours du 23/12 le même budget retire environ 2,1 % des actions par an, contre 1,2 %
+retenu. Liens : 390 Md$ d'engagements fournisseurs n'ont jamais été montrés aux coûts ; ventes au bas et achats maintenus : −26 Md$ de résultat
+l'année 2. Rupture : « 39 % des contrats futurs des laboratoires, en baisse » vu par ACIE et pas par Hyperscale : déjà dans la fourchette,
+donc une objection, pas un ajout. Durée : coût des ventes normal calé sur trois exercices de forte demande.
+
+**RVMD.** Argent : dilution de 5, 4, 3, 3 % justifiée par le passé, alors que le plan demande environ 1,6 Md$ pour 3,65 Md$ de liquidités ;
+ventes au bas, il manque 3,4 Md$ de plus et une levée redevient nécessaire : **la dilution dépend du scénario**. Liens : si la 1ʳᵉ ligne est
+approuvée, jusqu'à 44 % des clients de la 2ᵉ disparaissent. Thèse fausse : cinq probabilités liées au même mécanisme.
+
+## 5. Acceptation
+
+| # | Critère |
+|---|---|
+| J1 | Chaque jugement nomme une case existante, sinon il est refusé ; un trou du classeur est listé à part |
+| J2 | M9 coupé : classeur identique au chiffre près |
+| J3 | Une pièce déjà montrée à la case, représentée comme neuve : refusée |
+| J4 | Objection puis scénario sur la même case : l'effet n'est compté qu'une fois |
+| J5 | RVMD : ventes au bas, la dilution monte ; au central, aucune levée sans motif |
+| J6 | NVDA : les 390 Md$ sont rattachés aux coûts ; les 39 % sortent en objection |
+| J7 | Deux passages à dossier égal : mêmes cases, mêmes sens ; un fait contraire change la réponse, un fait sans rapport non |
+| J8 | Société fictive sans kit, à un seul métier : les quatre questions passent ou se disent sans objet |
+| J9 | ≤ 0,30 $ par société ; rien au classeur sans votre accord |
+
+## 6. Les lots
+
+1. **Argent** (gratuit, code seul) : flux de M8 → besoin → dilution, au central et au bas, avec aperçu. **Si rien d'utile n'en sort sur NVDA et RVMD, on s'arrête là.**
+2. **Faits jamais montrés à la case qu'ils touchent** : le modèle classe en liste fermée, le code vérifie.
+3. **Liens et scénario contraire**, en partant des signaux déjà écrits par M8.
+4. **Durée**, avec une recherche de cas comparables ; sans eux, « indécis ».
+5. Écran ; le chat vient à la fin de l'outil.
+
+## 7. À trancher, et doutes
+
+- **Deux trous du classeur (M7)** : les redevances dues à un tiers n'ont pas de case ; un produit déjà vendu n'a pas de fin d'exclusivité. À décider avant le lot 4.
+- La convergence vers le long terme dure cinq ans pour toutes les sociétés : c'est peut-être la vraie case de la durée, et elle n'existe pas.
+- Dépense extrapolée de M8 (0,05 à 0,15 $), non mesurée. Tout repose sur des estimations de M8 non encore acceptées.
+- L'exemption « maladie rare » de la négociation des prix américains (RVMD) n'est pas vérifiée.

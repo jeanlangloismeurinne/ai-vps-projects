@@ -1,0 +1,16 @@
+{
+  "version": "1.0.0",
+  "_role": "M9, les jugements : éprouver ENSEMBLE les chiffres de l'enquête (M8). Lot 1 : l'argent. Aucune société, aucun secteur.",
+  "argent": {
+    "mois_de_reserve": 12,
+    "_mois_de_reserve": "Ce que ferait un vrai fonds : une société lève avant d'être à sec. Le besoin compte une réserve de tant de mois de la consommation de l'année suivante.",
+    "ecart_de_dilution": 0.01,
+    "_ecart_de_dilution": "En dessous d'un point par an entre la dilution retenue et celle que le plan demande, rien n'est dit : le cours seul bouge davantage.",
+    "charges": ["cout_des_ventes", "recherche_developpement", "frais_commerciaux_administratifs"],
+    "impot": "impot",
+    "investissements": "investissements_corporels",
+    "sans_sortie_d_argent": ["amortissements", "remuneration_en_actions"],
+    "actions_aux_salaries": "remuneration_en_actions",
+    "fonds_de_roulement": "besoin_en_fonds_de_roulement"
+  }
+}

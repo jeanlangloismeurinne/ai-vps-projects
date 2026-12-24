@@ -5,13 +5,14 @@
   "sujet_mot_min": 3,
   "lieux_parcourus": ["relations_investisseurs", "site"],
   "genres": {
-    "derniers_comptes_annuels": {"mots": ["annual report", "rapport annuel", "document d'enregistrement universel", "universal registration document", "jahresbericht", "geschäftsbericht"], "nombre": 1},
+    "derniers_comptes_annuels": {"mots": ["annual report", "rapport annuel", "document d'enregistrement universel", "universal registration document", "jahresbericht", "geschäftsbericht", "-urd"], "nombre": 1, "descendre": 3},
     "comptes_intermediaires": {"mots": ["quarterly report", "interim report", "half-year", "half year", "hy-results", "first half", "first-half", "rapport semestriel", "rapport financier semestriel", "quartalsbericht"], "nombre": 3},
     "annonces_importantes": {"mots": ["results release", "revenues release", "release-", "press release", "news release", "communiqué", "pressemitteilung"], "nombre": 5},
     "presentation_aux_investisseurs": {"mots": ["investor presentation", "presentation", "présentation"], "nombre": 3},
     "liste_des_programmes_ou_produits": {"mots": ["pipeline", "programs", "programmes", "products", "produits", "portfolio"], "nombre": 2},
     "page_web": {"adresse_de_la_demande": true}
   },
+  "_descendre": "Un lien du bon nom mène souvent à une page qui LISTE les rapports, pas au rapport (constaté le 2026-12-24, Schneider Electric) : quand la page retenue est du texte de site, on suit jusqu'à `descendre` de ses propres liens du même genre ; le premier document (PDF) trouvé la remplace. Aucun : la page reste, telle quelle.",
   "_formats_lus": "Un PDF se garde brut et se lit par la base de connaissance (lecteur 1.3.0) : présentations et tableaux de programmes sont publiés ainsi (M6 lot 3b, 2026-12-12).",
   "formats_lus": ["text/", "application/xhtml", "application/xml", "application/json", "application/pdf"]
 }

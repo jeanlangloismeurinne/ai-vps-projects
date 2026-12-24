@@ -97,7 +97,9 @@ class SiteEmetteur:
             for a in retenus:
                 if sum(1 for x in t.trouves) >= regle["nombre"]:
                     break
-                await self._page(appel, a, t, notes)
+                contenu = await self._page(appel, a, t, notes)
+                if contenu is not None and regle.get("descendre") and not contenu.startswith(b"%PDF-"):
+                    await self._descendre(appel, a, contenu, mots, int(regle["descendre"]), t)
             if t.trouves:
                 break
         if t.trouves:
@@ -107,6 +109,16 @@ class SiteEmetteur:
         r = self._raison(notes)
         r.rencontrees = t.rencontrees
         return r
+
+    async def _descendre(self, appel: Appel, page: str, contenu: bytes, mots: list[str], essais: int, t: Trouvaille) -> None:
+        """La page retenue liste-t-elle le document ? Le premier PDF au bout d'un de ses liens du genre la remplace dans `t`."""
+        suite = [a.split("#", 1)[0] for a, texte in liens(contenu, page) if any(m in (texte + " " + a).casefold() for m in mots)]
+        for a in [x for x in dict.fromkeys(suite) if x.rstrip("/") != page.rstrip("/")][:essais]:
+            dessous = Trouvaille()
+            lu = await self._page(appel, a, dessous, [])
+            if dessous.trouves and (lu is None or lu.startswith(b"%PDF-")):
+                t.trouves[-1:] = dessous.trouves
+                return
 
     @staticmethod
     def _raison(notes: list[str]) -> Trouvaille:
