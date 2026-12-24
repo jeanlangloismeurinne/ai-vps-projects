@@ -11,6 +11,7 @@ import { useState, useEffect, useCallback } from 'react'
 import { Card, CardHeader, CardBody, Badge, EmptyState } from './index'
 import Repli from './Repli'
 import TableauLignes, { geste, versServeur, QUALIFS } from './TableauLignes'
+import ConseilDecoupage from './ConseilDecoupage'
 import ChatCarte from './ChatCarte'
 
 const API = process.env.NEXT_PUBLIC_API_URL || 'http://localhost:8050'
@@ -72,6 +73,8 @@ const GESTES = {
   creer: (g, n) => `faire de « ${n(g.ligne)} » une ligne sous « ${n(g.vers)} »`,
   deplacer: (g, n) => g.vers ? `déplacer « ${n(g.ligne)} » sous « ${n(g.vers)} »` : `remonter « ${n(g.ligne)} » au premier niveau`,
   renommer: (g, n) => `renommer « ${n(g.ligne)} » en « ${g.noms[0]} »`,
+  decouper: (g, n) => g.noms.length ? `découper « ${n(g.ligne)} » en ${g.noms.map(x => `« ${x} »`).join(', ')}` : `tenir « ${n(g.ligne)} » en un bloc`,
+  retirer: (g, n) => `retirer « ${n(g.ligne)} » du tableau`,
   suivre: (g, n) => `suivre « ${g.noms[0]} » en axe de suivi pour « ${n(g.ligne)} » (les lignes ne changent pas)`,
 }
 
@@ -584,6 +587,8 @@ export default function CarteEmetteur({ emetteur }) {
   const [demande, setDemande] = useState(null)   // lot 5b-1 : « pourquoi ? » sur une ligne, envoyé au chat
   const [recherches, setRecherches] = useState([])   // lot 5b-2 : vos recherches ciblées (« il manque X »)
   useEffect(() => { setRecherches((vue && vue.recherches) || []) }, [vue])
+  const [conseil, setConseil] = useState(null)   // à part de la vue : le relever ne remet pas vos corrections en cours à zéro
+  useEffect(() => { setConseil((vue && vue.conseil) || null) }, [vue])
   const [conflits, setConflits] = useState([])
   const [abandons, setAbandons] = useState([])
   useEffect(() => {
@@ -659,6 +664,12 @@ export default function CarteEmetteur({ emetteur }) {
                     <Recherches recherches={recherches} />
                   </div>
                 </div>
+              </Repli>
+            )}
+            {conseil && (
+              <Repli niveau={2} ouvert titre="Faut-il chiffrer cette ligne à part ?" resume={conseil.le ? '' : 'pas encore cherché'}>
+                <ConseilDecoupage conseil={conseil} emetteur={emetteur} carte={c.empreinte} journal={journal} setJournal={setJournal}
+                  onFait={d => setConseil(d.conseil)} />
               </Repli>
             )}
             {(carte.metiers || []).length > 0 && (

@@ -30,10 +30,8 @@ role: >
 
 **À faire, dans l'ordre** (ordre des sociétés CONFIRMÉ par l'utilisateur le 2026-12-24 ; sa relecture des synthèses ne bloque rien) :
 1. **Schneider jusqu'à M8 seulement** (fiche `SU`) — **sa carte attend votre validation** (écran, « Carte des sources de profit »). Comptes, ventilation, filtres et carte faits ; en mémoire, son
-   classeur se construit en euros et boucle (40 152 M€). ⚠️ Les deux conseils donnés le 2026-12-24 (fondre le refroidissement, tenir l'automatisme en
-   bloc) étaient incomplets : le rapport annuel 2025 publie l'exposition par marché final, en part des commandes (Data Center & Networks 30 %, Buildings 29 %, Industry 27 %, Infrastructure 14 %), et la carte ne l'a pas
-   vue : elle découpe la Gestion de l'énergie par modèle économique (produits, systèmes, logiciels et services), qui vaut pour tout le groupe. À construire : pour chaque activité, montrer les découpages publiés avec leur poids et leur
-   croissance, et dire lequel change la prévision (part publiée, croissance différente du reste, poids suffisant). Ensuite : classeur, puis
+   classeur se construit en euros et boucle (40 152 M€). Le bloc « Faut-il chiffrer cette ligne à part ? » (carte, contrat 2.8.0) répond : énergie en **Data Center & Networks**
+   et reste, automatismes en bloc, « Critical Power, Cooling and Racks » retiré ; en mémoire, le classeur qui en sort a six lignes et tient. À vous : ajouter ces corrections, les qualifier, valider. Ensuite : classeur, puis
    `mesurer_enquete.sh SU …` (premier passage payant). La voie européenne : #154, #155, `check_europe.py`.
 2. E9 : allumer `travail_de_fond` sur une société, vérifier la dépense déclarée au dossier.
 3. **M9** : spécifié dans `M9-jugements.md` (il n'estime rien une seconde fois : il éprouve ensemble les chiffres de M8 ; lots 1 « Argent » et 2 « Faits oubliés » construits, sous la synthèse de l'enquête ; lot 3 « Et si la thèse est fausse ? » construit ; les redevances sont une dette, pas une case de plus (§ 7) ; lot 4, la durée : partie gratuite faite, suite : les cas comparables (l'ancien intitulé du lot 3 était « liens et scénario contraire »)). Il lira M8 par `contrat.py` seulement. Puis M10, M11.
@@ -44,7 +42,7 @@ role: >
 **À la fin de l'outil (rappelé par l'utilisateur le 2026-12-24)** : comprendre et modifier les jugements en langage naturel, par des remarques dans un chat. Les gestes sont prêts : le chat traduira une remarque en
 corrections de `recherche.page_de_synthese` (aperçu), et l'accord restera un clic (`donner_accord`).
 
-**Quinze faits de RVMD et quatre de NVDA rayés le 2026-12-24** (libellés faux, dont le n° 49), par arbitrage délégué ; motifs au carnet. Migrations appliquées jusqu'à **082** ; prochaine : **083**.
+**Quinze faits de RVMD et quatre de NVDA rayés le 2026-12-24** (libellés faux, dont le n° 49), par arbitrage délégué ; motifs au carnet. Migrations appliquées jusqu'à **083** ; prochaine : **084**.
 
 **Consignes fermes de l'utilisateur** : DeepSeek V4.1-Flash UNIQUEMENT ; UN SEUL passage par société en mise au point ; **porter un réglage mot pour mot, jamais le réécrire** ;
 exécuter la vision d'après la prise de recul (ne pas repartir des cases marché × part).
@@ -58,6 +56,7 @@ M0 à M6 acceptés ou en service, M7 clos sous réserve de votre regard sur l'é
 
 ## Reste ouvert (ne s'archive pas)
 
+- **Documents européens sans date** : `connaissance.date_ecrite` lit la date en tête ; seul le conseil de découpage s'en sert. À brancher avant l'enquête M8 sur Schneider (la fraîcheur d'un fait en dépend).
 - **Europe, limites connues (2026-12-24)** : comptes semestriels en texte seulement, hors de la grille ; amortissements et rémunération en actions de Schneider déposés sous des noms propres, donc « non déposés » ;
   seul le chiffre d'affaires est lu dans les notes, pas le résultat par secteur ; consensus hors de l'offre gratuite ; le dépôt européen est lent (≈ 3 min pour six exercices) et coupe sur les fichiers de 54 Mo :
   le rapport annuel lu est le PDF anglais du site, rangé sous le genre « convocation » (un même fichier ne porte qu'un genre). `tools/recollecter.sh SU derniers_comptes_annuels` pour réessayer, sans frais.

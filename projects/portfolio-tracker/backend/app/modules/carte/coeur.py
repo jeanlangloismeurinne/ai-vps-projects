@@ -116,7 +116,7 @@ def valider(r: Mapping[str, Any]) -> None:
         raise C.ReferentielInvalide("chat : recherches_max, au moins 0 (0 : aucune recherche depuis le chat)")
     if '"manque"' not in str(ch["consigne"]):   # lot 5b-2 : sans le champ, le chat ne proposerait jamais de recherche
         raise C.ReferentielInvalide("la consigne du chat ne nomme pas le champ \"manque\"")
-    for mot in C.GESTES:   # une consigne qui ne nomme pas un geste ferait écarter toutes ses propositions
+    for mot in C.GESTES_DU_CHAT:   # une consigne qui ne nomme pas un geste ferait écarter toutes ses propositions
         if f'"{mot}"' not in str(ch["consigne"]):
             raise C.ReferentielInvalide(f"la consigne du chat ne nomme pas le geste {mot!r}")
 

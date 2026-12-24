@@ -37,7 +37,7 @@ from typing import Any, Mapping, Protocol, Sequence
 from app.modules.chef_de_dossier.contrat import Depense
 from app.modules.comptes import contrat as m4
 
-VERSION_CONTRAT = "2.7.0"   # 2.7.0 (lot C quater) : `Carte.retrouver` — une ligne garde son identité d'une relève à l'autre ; 2.3.0 (lot 5b-1) : le chat de la relecture, sa dépense rangée ; 2.4.0 (lot 5b-2) :
+VERSION_CONTRAT = "2.8.0"   # 2.8.0 : le conseil de découpage, le geste `decouper` ; 2.7.0 (lot C quater) : `Carte.retrouver` — une ligne garde son identité d'une relève à l'autre ; 2.3.0 (lot 5b-1) : le chat de la relecture, sa dépense rangée ; 2.4.0 (lot 5b-2) :
 #                              « il manque X » — la recherche ciblée que vous demandez, relevé de nouveau à l'arrivée ;
 #                              2.5.0 (M4 rouvert, lot C bis) : « relever la carte avec ces documents » du courrier ;
 #                              2.6.0 (lot C ter) : une relève part de la carte validée — vos axes et débats reconduits,
@@ -102,7 +102,10 @@ GESTES_DES_DEBATS = (FONDRE, SCINDER, CREER, DEPLACER, RENOMMER, SUIVRE)   # ce 
 RETIRER = "retirer"        # la ligne sort du tableau (sans sous-lignes) ; son élément reste à l'inventaire
 RATTACHER = "rattacher"    # un élément non classé (`ligne`, clé de l'inventaire) reçoit le métier `vers` ; les
                            # lignes ne changent pas
-GESTES = (FONDRE, SCINDER, CREER, DEPLACER, RENOMMER, SUIVRE, RETIRER, RATTACHER)
+# Contrat 2.8.0 : refaire les sous-lignes d'une ligne sans toucher à la ligne, qui garde son lien aux ventes publiées.
+DECOUPER = "decouper"      # les sous-lignes de `ligne` sont remplacées par `noms` ; `noms` vide : elle se tient en bloc
+GESTES = (FONDRE, SCINDER, CREER, DEPLACER, RENOMMER, SUIVRE, RETIRER, RATTACHER, DECOUPER)
+GESTES_DU_CHAT = tuple(g for g in GESTES if g != DECOUPER)   # sa consigne nomme chaque geste qu'il peut proposer ; celui-ci vient du conseil
 GESTES_SANS_EFFET_SUR_LES_LIGNES = (SUIVRE, RATTACHER)
 
 # La qualification d'une correction (arbitrage du 2026-12-19) : le décompte du directeur de la recherche.
@@ -514,6 +517,17 @@ def appliquer(carte: "Carte", rangs: Sequence[Rangee], g: Geste, quoi: str) -> t
         if j > i + 1:
             raise GesteImpossible(f"{quoi} : la ligne a des sous-lignes — déplacez-les ou retirez-les d'abord")
         del rangs[i]
+    elif g.genre == DECOUPER:
+        noms = [x.strip() for x in g.noms if x.strip()]
+        if len(noms) == 1 or len({coeur.forme(x) for x in noms}) < len(noms):
+            raise GesteImpossible(f"{quoi} : au moins deux sous-lignes de noms différents, ou aucune (en bloc)")
+        r = rangs[i]
+        neuves = [Rangee((r.cle[0], coeur.forme(x)) if not r.cle[1] else (r.cle[0], f"{r.cle[1]}#{k}"), x, r.niveau + 1) for k, x in enumerate(noms, 1)]
+        borne(neuves)
+        prises = {x.cle for x in rangs[:i + 1] + rangs[j:]}
+        if any(x.cle in prises for x in neuves):
+            raise GesteImpossible(f"{quoi} : un de ces noms est déjà une ligne ailleurs")
+        rangs[i + 1:j] = neuves
     elif g.genre == RENOMMER:
         if len(g.noms) != 1 or not g.noms[0].strip():
             raise GesteImpossible(f"{quoi} : un nom, et un seul")
@@ -917,13 +931,18 @@ class Depot(Protocol):
 
     async def releves(self, emetteur: str) -> Sequence[Mapping[str, Any]]: ...
 
+    # contrat 2.8.0 (migration 083) : les découpages que la société publie, relevés à votre demande
+    async def ajouter_decoupages(self, ligne: Mapping[str, Any]) -> None: ...
+
+    async def decoupages(self, emetteur: str) -> Sequence[Mapping[str, Any]]: ...
+
 
 class DepotMemoire:
     """Le même rangement en mémoire (contrôles ; passage sans base). Ajout seul, ordre d'arrivée."""
 
     def __init__(self) -> None:
         self.lignes: dict[str, list[dict[str, Any]]] = {"cartes": [], "declarations": [], "validations": [],
-                                                        "questions": [], "recherches": [], "releves": []}
+                                                        "questions": [], "recherches": [], "releves": [], "decoupages": []}
 
     def _ajouter(self, table: str, ligne: Mapping[str, Any]) -> int:
         import json
@@ -973,6 +992,18 @@ class DepotMemoire:
 
     async def recherches(self, emetteur: str) -> Sequence[Mapping[str, Any]]:
         return [{k: v for k, v in l.items() if k != "rang"} for l in self._de("recherches", emetteur)]
+
+    async def ajouter_decoupages(self, ligne: Mapping[str, Any]) -> None:
+        self._ajouter("decoupages", ligne)
+
+    async def decoupages(self, emetteur: str) -> Sequence[Mapping[str, Any]]:
+        return self._de("decoupages", emetteur)
+
+    async def ajouter_decoupages(self, ligne: Mapping[str, Any]) -> None:
+        self._ajouter("decoupages", ligne)
+
+    async def decoupages(self, emetteur: str) -> Sequence[Mapping[str, Any]]:
+        return [{k: v for k, v in l.items() if k != "rang"} for l in self._de("decoupages", emetteur)]
 
     async def ajouter_releve(self, ligne: Mapping[str, Any]) -> None:
         self._ajouter("releves", ligne)
@@ -1144,7 +1175,20 @@ async def vue_ecran(depot: Depot, emetteur: str, *, connaissance: Any = None,
                                      recueil_depot=recueil_depot)
 
 
+async def demander_les_decoupages(depot: Depot, emetteur: str, *, connaissance: Any, fiche: Any, modele: Modele, carte: str, le: str) -> None:
+    """Relever, dans les documents d'un an, comment la société découpe elle-même ses ventes (≈ 0,002 $), et le ranger. `ValidationRefusee` si rien n'est à lire."""
+    from . import decoupages
+    await decoupages.demander(depot, emetteur, connaissance=connaissance, fiche=fiche, modele=modele, carte=carte, le=le)
+
+
+async def conseil_de_decoupage(depot: Depot, emetteur: str, comptes: m4.Comptes | None) -> dict[str, Any] | None:
+    """Faut-il chiffrer cette ligne à part ? Par activité : l'axe à retenir, le conseil pour chaque partie, et les gestes proposés. Gratuit ; rien n'est appliqué."""
+    from . import decoupages
+    return await decoupages.conseil(depot, emetteur, comptes)
+
+
 __all__ = [
+    "demander_les_decoupages", "conseil_de_decoupage",
     "VERSION_CONTRAT", "NOM_DU_MODULE", "DemandeDeLaCarte", "demandes_du_dossier", "VENDU", "EN_DEVELOPPEMENT", "ACCORD_NON_CONCLU", "PLATEFORME", "STATUTS",
     "ORIGINES", "LIGNE_PROPRE", "EN_PLATEFORME", "DANS_SON_METIER", "FONDU", "SANS_METIER", "TRAITEMENTS",
     "METIER_VENDU", "EN_CONSTRUCTION", "CANDIDAT", "STATUTS_METIER", "DE_LA_SYNTHESE", "DU_PLANCHER",
@@ -1158,7 +1202,7 @@ __all__ = [
     "ValidationRefusee", "CarteRangee", "DebatValide", "Validation", "VueCarte", "EnvoiCarte", "Depot",
     "DepotMemoire", "depot_base", "etablir_au_dossier", "pas_carte", "ranger_envoi", "carte_en_vigueur", "valider",
     "validation_en_vigueur", "vue_ecran", "documents_des_demandes",
-    "Geste", "Rangee", "GesteImpossible", "GESTES", "RETIRER", "RATTACHER", "QUALIFICATIONS", "PROPRE_AU_DOSSIER",
+    "Geste", "Rangee", "GesteImpossible", "GESTES", "RETIRER", "RATTACHER", "DECOUPER", "QUALIFICATIONS", "PROPRE_AU_DOSSIER",
     "CAUSE_DE_METHODE", "GESTES_DES_DEBATS", "apercu", "demander_au_chat", "QuestionRefusee",
     "demander_une_recherche", "RechercheRefusee", "demander_releve_courrier", "ReleveRefuse", "GesteValide", "Sort", "SORTS", "APPLIQUE", "DEJA_ACQUIS", "CONFLIT", "appliquer",
     "DEBAT_RECONDUIT", "Retenus", "retenus_de", "AxeValide", "AxeDeSuivi", "gestes_retenus",

@@ -238,6 +238,13 @@ async def relever_le_cours(connexion: Any, dossier: str, *, le: str) -> str:
     return await M9.relever_le_cours(dossier, recueil=monde.recueil, emetteurs=monde.emetteurs, outils=gratuits, le=le)
 
 
+async def relever_les_decoupages(monde: Monde, dossier: str, *, carte: str, modele: Any, le: str) -> None:
+    """« Faut-il chiffrer cette ligne à part ? » (M6) : relever les découpages que la société publie, avec la fiche de l'émetteur (≈ 0,002 $). À votre demande seulement."""
+    from app.modules.carte import contrat as CARTE
+    from app.modules.emetteurs import contrat as E
+    await CARTE.demander_les_decoupages(monde.cartes, dossier, connaissance=monde.connaissance, fiche=await E.lire_fiche(monde.emetteurs, dossier), modele=modele, carte=carte, le=le)
+
+
 async def eprouver_l_enquete(connexion: Any, dossier: str, nature: str, *, clef_modele: str, le: str) -> Mapping[str, Any]:
     """Un passage payant de M9 (≈ 0,01 $), à mener dans sa tâche, HORS transaction : `liens`, chercher les faits qu'une case n'a jamais vus ; `scenarios`, dire quelles causes rendraient la thèse fausse et ce que
     chacune touche ; `rejuger`, refaire avec
@@ -375,7 +382,7 @@ def lecture_humaine() -> dict[str, bool]:
 
 __all__ = [
     "VERSION_CONTRAT", "NOM_DU_MODULE", "UTILISATEUR", "AVANCE", "RIEN_DE_NEUF", "DEJA_EN_COURS", "NON_ETUDIE", "INTERROMPU",
-    "monde_en_base", "faire_en_base",
+    "monde_en_base", "faire_en_base", "relever_les_decoupages",
     "GesteRefuse", "Etude", "Passage", "EtudeLue", "Depot", "DepotMemoire", "depot_base", "Monde",
     "lire_etudes", "mettre_a_l_etude", "enqueter", "passer", "traiter_les_dossiers", "enregistrer_acte",
     "lever_pause", "relancer", "vue_ecran", "lecture_humaine", "intervalle_min",

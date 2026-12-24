@@ -119,6 +119,8 @@ def _decrire(carte: C.Carte, rangs: Sequence[C.Rangee], g: C.Geste) -> str:
         return f"renommer {n(g.ligne)} en « {g.noms[0] if g.noms else ''} »"
     if g.genre == C.SUIVRE:
         return f"suivre « {g.noms[0] if g.noms else ''} » pour {n(g.ligne)}"
+    if g.genre == C.DECOUPER:
+        return (f"refaire les sous-lignes de {n(g.ligne)} : " + ", ".join(f"« {x} »" for x in g.noms)) if g.noms else f"tenir {n(g.ligne)} en bloc"
     if g.genre == C.RETIRER:
         return f"retirer {n(g.ligne)} du tableau"
     return f"rattacher {n(g.ligne)} au métier {n(g.vers)}"
@@ -213,7 +215,7 @@ def _lire(carte: C.Carte, rangs: Sequence[C.Rangee], en_cours: Sequence[C.Geste]
             if not isinstance(g, Mapping):
                 raise C.GesteImpossible("pas un objet")
             genre = str(g.get("geste") or "")
-            if genre not in C.GESTES:
+            if genre not in C.GESTES_DU_CHAT:
                 raise C.GesteImpossible(f"geste inconnu {genre!r}")
             if str(g.get("ligne")) not in ids:
                 raise C.GesteImpossible(f"ligne inconnue {g.get('ligne')!r}")

@@ -314,7 +314,14 @@ def pas_lecture(nom: str, vue: VueLecture, *, apres: tuple[str, ...]) -> Pas:
     return coeur.pas_lecture(nom, vue, apres=apres)
 
 
+def date_ecrite(lignes: Sequence[str], *, au_plus: str) -> str:
+    """La date qu'un document écrit en tête, quand sa source n'en donne pas ; vide si aucune date complète n'y est, au plus tard `au_plus`."""
+    from . import dates
+    return dates.date_ecrite(lignes, au_plus=au_plus)
+
+
 __all__ = [
+    "date_ecrite",
     "VERSION_CONTRAT", "NOM_DU_MODULE", "LUE", "IMPOSSIBLE", "SANS_OBJET", "PieceRefusee", "Lecture",
     "Piece", "Valeur", "PieceLue", "Passage", "Connaissance", "Depot", "DepotMemoire", "depot_base",
     "passages_en_contexte", "lectures_lues", "documents_en_entier", "documents_non_admis",

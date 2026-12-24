@@ -255,3 +255,15 @@ de chaque métier que la société publie, puis va chercher ce qu'il n'a pas su 
   base jetable, code et migration mutés).
 - Société fictive et modèle simulé partagés : `checks/_carte_fictive.py`.
 - `checks/check_charte_modules.py` (accès, préfixe `profits_`).
+
+## Faut-il chiffrer cette ligne à part ? (contrat 2.8.0, migration 083, 2026-12-24)
+
+`decoupages.py`, réglé par `decoupages.json` (à part du référentiel, dont la version ferait relever les cartes). À votre demande (≈ 0,002 $), le modèle relève dans les documents d'un an les
+découpages que la société publie, phrase à l'appui ; le code vérifie chaque citation, puis conseille par activité, à chaque lecture de l'écran et gratuitement :
+- **chiffrer à part** : poids publié ≥ 10 % des ventes, et poids × écart de croissance avec l'ensemble ≥ 1 point ; **suivre** : une croissance sans poids, ou un poids que rien ne rattache à cette activité ;
+  sinon **fondre**. Un seul axe par activité, celui qui sépare le mieux les croissances ; des ventes publiées en montant l'emportent toujours.
+- Une part de tout le groupe se loge dans une activité entre max(0, part + activité − total) et min(part, activité). Une croissance en mots donne un intervalle, jamais un nombre ; « demande » n'est pas « ventes ».
+- Le geste `decouper` refait les sous-lignes d'une ligne sans rompre son lien aux ventes publiées (`noms` vide : en bloc). Le chat ne le propose pas encore (`GESTES_DU_CHAT`).
+
+**Limites.** Une activité naissante (légère mais qui double) est conseillée « fondre » ; la marge n'est pas regardée ; une société sans ventes par activité n'a pas de conseil.
+Contrôles : `check_decoupages.py`, `check_carte_persist.py` [B9].

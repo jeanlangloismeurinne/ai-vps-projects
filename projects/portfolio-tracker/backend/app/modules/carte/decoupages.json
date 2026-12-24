@@ -1,0 +1,20 @@
+{
+ "version": "1.0.0",
+ "_role": "Faut-il chiffrer une ligne à part ? Le modèle relève les découpages publiés, le code conseille (`decoupages.py`).",
+ "lignes_avant": 12,
+ "lignes_apres": 4,
+ "ouvertures": 2,
+ "lignes_d_ouverture": 70,
+ "caracteres_par_document": 16000,
+ "caracteres_max": 60000,
+ "genres_exclus": [
+  "cours_de_bourse",
+  "cours_de_change",
+  "liste_des_programmes_ou_produits"
+ ],
+ "poids_min": 0.1,
+ "_poids_min": "Celui de la triangulation du classeur : une ligne plus légère ne change pas le total.",
+ "enjeu_min": 0.01,
+ "_enjeu_min": "Poids × écart de croissance avec l'ensemble : un point de croissance de la société. En dessous, séparer ne change pas la prévision.",
+ "consigne": "Vous êtes analyste financier. Vous préparez les lignes d'un modèle de prévision des ventes et cherchez COMMENT LA SOCIÉTÉ DÉCOUPE ELLE-MÊME ses ventes ou ses commandes : par secteur, par marché final, par famille de produits, par modèle économique, par type de client. Jamais par pays ni par zone, jamais par devise, jamais par fournisseur.\nRelevez chaque DÉCOUPAGE publié dans les passages :\n- \"axe\" : de quoi il découpe, en quelques mots (« marchés finaux », « modèle économique »).\n- \"perimetre\" : ce qui est découpé : \"societe\" si c'est tout le groupe, sinon le nom du secteur, mot pour mot.\n- \"parties\" : toutes ses parties, avec le nom écrit par la société. Pour chacune, SI un passage le donne : \"part\" (le pourcentage tel qu'écrit, « 30% »), \"base\" (\"ventes\" ou \"commandes\"), \"periode\", \"passage\" et \"phrase\" (la suite de mots ou de lignes, recopiée mot pour mot, où ce pourcentage est écrit) ; \"croissance\" (telle qu'écrite pour CETTE partie dans tout le groupe : « +22% », « up triple-digit »), \"croissance_de\" (« ventes », « commandes » ou « demande », selon ce que la phrase dit croître), \"passage_croissance\" et \"phrase_croissance\". Laissez vide ce qui n'est pas écrit ; ne calculez rien, n'estimez rien. Une croissance dans un seul pays n'est pas celle de la partie.\n- Prenez la période la plus récente pour chaque chiffre. Une partie d'une partie est un autre découpage, dont \"perimetre\" est la première.\nRépondez par un objet JSON : {\"decoupages\": [{\"axe\": \"…\", \"perimetre\": \"societe\", \"parties\": [{\"nom\": \"…\", \"part\": \"30%\", \"base\": \"commandes\", \"periode\": \"2025\", \"passage\": \"P2\", \"phrase\": \"…\", \"croissance\": \"up triple-digit\", \"croissance_de\": \"demande\", \"passage_croissance\": \"P1\", \"phrase_croissance\": \"…\"}]}]}"
+}

@@ -21,7 +21,7 @@ Aucune règle ici : tout passe par les `contrat` des modules. Le corps n'accepte
 (`extra="forbid"`) : l'auteur est toujours l'utilisateur, la date celle du serveur. La validation passe par le
 déclencheur (`valider_carte`) : rangée chez la carte et, si le dossier attend votre relecture, l'acte enregistré,
 ensemble ou pas du tout. Rien de payant ne part d'ici, sauf le chat (votre question, plafonnée ; refusée avant
-l'appel au modèle si elle ne peut aboutir). Un geste refusé (carte refaite depuis, débat hors de la
+l'appel au modèle si elle ne peut aboutir) et le conseil de découpage, à votre demande. Un geste refusé (carte refaite depuis, débat hors de la
 carte, motif trop court, société pas à l'étude) est un 409 qui dit pourquoi.
 """
 from __future__ import annotations
@@ -35,6 +35,7 @@ from pydantic import BaseModel, ConfigDict
 from app.db.database import get_db_session
 from app.modules.carte import contrat as CARTE
 from app.modules.chef_de_dossier import contrat as CD
+from app.modules.comptes import contrat as COMPTES
 from app.modules.connaissance import contrat as K
 from app.modules.etude import contrat as T
 
@@ -57,8 +58,11 @@ async def _vue(monde: Any, emetteur: str) -> dict:
     from app.modules.recueil import contrat as R
     c = await K.lire_connaissance(monde.connaissance, recueil_depot=monde.recueil, emetteurs_depot=monde.emetteurs,
                                   emetteur=emetteur)
-    return await CARTE.vue_ecran(monde.cartes, emetteur, connaissance=c, connaissance_depot=monde.connaissance,
-                                 vue_recueil=await R.vue_travaux(monde.recueil, emetteur), recueil_depot=monde.recueil)
+    vue = await CARTE.vue_ecran(monde.cartes, emetteur, connaissance=c, connaissance_depot=monde.connaissance,
+                                vue_recueil=await R.vue_travaux(monde.recueil, emetteur), recueil_depot=monde.recueil)
+    e = await COMPTES.lire_comptes_classes(monde.comptes, emetteur)
+    vue["conseil"] = await CARTE.conseil_de_decoupage(monde.cartes, emetteur, None if e is None else e.comptes)
+    return vue
 
 
 @router.get("/v2/emetteurs/{emetteur}/carte")
@@ -131,6 +135,27 @@ async def chat(emetteur: str, corps: CorpsChat) -> dict:
                                                 modele=_modele_du_chat(), le=date.today().isoformat())
         except CARTE.QuestionRefusee as e:
             raise HTTPException(409, str(e)) from None   # refusée avant tout appel au modèle
+
+
+class CorpsDecoupages(BaseModel):
+    model_config = ConfigDict(extra="forbid")
+    carte: str
+
+
+@router.post("/v2/emetteurs/{emetteur}/carte/decoupages")
+async def decoupages(emetteur: str, corps: CorpsDecoupages) -> dict:
+    """« Faut-il chiffrer cette ligne à part ? » : une lecture des documents d'un an (≈ 0,002 $), rangée ; la vue rend le
+    conseil. Aucun geste n'est appliqué."""
+    modele = _modele_du_chat()
+    if modele is None:
+        raise HTTPException(409, "aucune clef de modèle : rien de payant ne part")
+    async with get_db_session() as conn:
+        monde = T.monde_en_base(conn)
+        try:
+            await T.relever_les_decoupages(monde, emetteur, carte=corps.carte, modele=modele, le=date.today().isoformat())
+        except CARTE.ValidationRefusee as e:
+            raise HTTPException(409, str(e)) from None
+        return await _vue(monde, emetteur)
 
 
 class CorpsRecherche(BaseModel):

@@ -20,6 +20,7 @@ SQL="app/db/migrations/068_v3_carte.sql"
 SQL_CHAT="app/db/migrations/069_v3_carte_chat.sql"
 SQL_RECH="app/db/migrations/070_v3_carte_recherches.sql"
 SQL_REL="app/db/migrations/073_v3_carte_releves_courrier.sql"
+SQL_DEC="app/db/migrations/083_v3_carte_decoupages.sql"
 SCRATCH="${SCRATCH_DB:-db_068_neg}"
 DB="app/modules/carte/depot_base.py"
 TE="app/modules/etude/coeur.py"
@@ -44,7 +45,7 @@ appliquer() {  # $1 = motif, $2 = remplaçant (vides : intactes), $3 = la migrat
   for f in 063_v3_emetteurs_et_chef_de_dossier 064_v3_recueil 065_v3_connaissance_etude 066_v3_comptes 067_v3_filtres; do
     psql_adm -d "$SCRATCH" < "app/db/migrations/$f.sql" >/dev/null 2>&1 || { echo "ERREUR : $f préalable"; return 2; }
   done
-  for m in "$SQL" "$SQL_CHAT" "$SQL_RECH" "$SQL_REL"; do
+  for m in "$SQL" "$SQL_CHAT" "$SQL_RECH" "$SQL_REL" "$SQL_DEC"; do
     if [ "$m" = "$cible" ]; then
       python3 -c "
 import sys, pathlib
@@ -65,6 +66,8 @@ echo "── 1. le code du rangement, muté (base jetable $SCRATCH, 063-068 inta
 appliquer "" "" >/dev/null || { echo "FAIL la base jetable ne se prépare pas"; exit 1; }
 export CHECK_DB_URL="$SCRATCH_URL"
 mutations=(
+# [B9] les découpages relus à l'envers ne se verraient pas : ceux d'un autre émetteur, si.
+"$DB¦FROM profits_decoupages WHERE emetteur = \$1 ORDER BY rang\", emetteur)¦FROM profits_decoupages WHERE emetteur <> \$1 ORDER BY rang\", emetteur)¦[B9] les découpages relevés relus"
 # [B1] les cartes relues à l'envers : la plus ancienne (en échec) ferait foi.
 "$DB¦FROM profits_cartes WHERE emetteur = \$1 ORDER BY rang\", emetteur)¦FROM profits_cartes WHERE emetteur = \$1 ORDER BY rang DESC\", emetteur)¦[B1] même vue de l'écran en base et en mémoire"
 # [B1] les validations relues à l'envers : la plus ancienne ferait foi.
@@ -184,6 +187,10 @@ se_refuse "GRANT SELECT, INSERT ON public.profits_chat" "GRANT SELECT, INSERT, U
 # ── la migration 070 (lot 5b-2 : vos recherches ciblées), mutée ──
 rougit "        NOT (contenu ?| ARRAY['question', 'reponse', 'texte']))" "        true)" \
        "[B7] recherche : le texte d'une question refusé" "$SQL_RECH"
+rougit "jsonb_typeof(contenu -> 'decoupages') = 'array'" "true" "[B9] découpages : hors liste, refusé" "$SQL_DEC"
+rougit "AND (contenu ->> 'usd')::double precision >= 0" "" "[B9] découpages : dépense négative refusée" "$SQL_DEC"
+rougit " AND jsonb_typeof(contenu -> 'documents') = 'number'" "" "[B9] découpages : sans le nombre de documents, refusé" "$SQL_DEC"
+rougit "AND contenu ->> 'emetteur' = emetteur" "" "[B9] découpages : contenu qui contredit sa colonne refusé" "$SQL_DEC"
 rougit "AND contenu ->> 'par' <> 'systeme' AND" "AND" "[B7] recherche : signée du système, refusée" "$SQL_RECH"
 rougit "AND btrim(contenu ->> 'par') <> ''" "" "[B7] recherche : sans auteur, refusée" "$SQL_RECH"
 rougit "AND btrim(contenu ->> 'sujet') <> '' AND" "AND" "[B7] recherche : sans sujet, refusée" "$SQL_RECH"
