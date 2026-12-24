@@ -1,6 +1,6 @@
 ---
 id: m9-jugements
-status: lots 1 et 2 construits et à l'écran (2026-12-24) ; lots 3 et 4 à faire ; pas encore accepté
+status: lots 1 à 3 construits et à l'écran (2026-12-24) ; lot 4 à faire ; pas encore accepté
 project: portfolio-tracker
 role: >
   M9 : éprouver ENSEMBLE les chiffres de M8. Conçu par une analyse indépendante déroulée sur NVDA et RVMD (données réelles).
@@ -80,6 +80,15 @@ approuvée, jusqu'à 44 % des clients de la 2ᵉ disparaissent. Thèse fausse : 
 **Fait le 2026-12-24.** Lot 1 : retrouve seul l'exemple RVMD (1 % demandé contre 4,2 % retenus ; 3,6 Md$ manquants au bas) ; rien à redire sur NVDA. Lot 2 : J3 et J7 tenus par
 le code et l'accord de quatre réponses sur cinq ; J6 à moitié : les 390 Md$ sont bien rattachés aux coûts ; les « 39 % » ne sortent plus, Hyperscale les ayant vus depuis. Rejugé, le coût des
 ventes de NVDA reste à 28 % : le modèle a pesé le fait et maintenu.
+
+Lot 3, « Et si la thèse est fausse ? » : le modèle nomme jusqu'à cinq causes, chacune appuyée sur un fait du carnet et avec le signe à guetter, puis dit (quatre réponses sur cinq) quels jugements de M8 elle touche
+et dans quel sens ; il ne donne aucun chiffre. Le code met chaque jugement touché au bout de SA fourchette (une chance de succès tranchée par l'événement va à 0 ou à 1), M8 refait la page, les trois plus coûteux
+s'affichent, et rien ne peut être signé depuis un scénario. Un effet se recalcule à chaque lecture. Mesuré : 0,004 à 0,011 $ par passage. **Stabilité (J7)** : sur NVDA, deux passages donnent la même première cause
+(néoclouds, mêmes trois jugements, 73 Md$ par an) et le frein des grands acheteurs ; la troisième change. Sur RVMD, les payeurs reviennent à chaque passage, les autres causes varient : lire ces scénarios comme des
+questions, pas comme une liste complète.
+
+En réel (2026-12-24, après déploiement) : coûts de RVMD rejugés sans les faits de redevance (n° 371, à relire ; coût des ventes 5 % des ventes, fourchette 2 à 9 %). Trésorerie nette 2 591 M$ : le plan ne se finance
+plus tout à fait seul au central (0,3 Md$ en 2030), et il manque 4,4 Md$ dès 2027 si les ventes sont au bas. La redevance de Royalty Pharma sort en « non retenu : relève de la dette ».
 
 ## 7. À trancher, et doutes
 

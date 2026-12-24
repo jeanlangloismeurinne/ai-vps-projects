@@ -1,6 +1,6 @@
 # Jugements (M9) — `app/modules/jugements/`
 
-Contrat **1.2.0** (2026-12-24 ; lot 1 : l'argent ; lot 2 : les faits oubliés). Spécification et lots : `roadmap/V3/M9-jugements.md`. **Pas encore accepté**, sans pas au chef de dossier ;
+Contrat **1.3.0** (2026-12-24 ; lot 1 : l'argent ; lot 2 : les faits oubliés ; lot 3 : `scenarios.py`, si la thèse est fausse). Spécification et lots : `roadmap/V3/M9-jugements.md`. **Pas encore accepté**, sans pas au chef de dossier ;
 montré sous la synthèse de l'enquête (« Les chiffres tiennent-ils ensemble ? »).
 
 *Ce que ferait un vrai fonds* : le directeur de la recherche ne rechiffre pas ; il demande si les chiffres de l'analyste tiennent ENSEMBLE.
@@ -31,6 +31,7 @@ remboursent un financeur. Depuis (référentiel 1.2.0), chaque lien dit la natur
 
 | Quatre réponses sur cinq ; jamais ce que la case a vu ni ce que les comptes disent | [J8] |
 | Un passage à la fois, sous plafond ; échec noté ; lien soldé à la lecture | [J9] |
+| Si la thèse est fausse : cause appuyée sur un fait, accord, bout de fourchette, effet refait par M8 (`recherche.contrat.pages_corrigees`) | [J10] |
 | Le journal en base : ajout seul, formes refusées | `check_jugements_persist.py` · `negatif_jugements_persist.sh` |
 
 Test négatif : `negatif_jugements.sh`.
