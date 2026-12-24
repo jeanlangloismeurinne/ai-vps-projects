@@ -132,6 +132,11 @@ async def startup():
         id="weekly_watchlist_peer_calendar_refresh", replace_existing=True,
     )
     scheduler.add_job(
+        _releve_des_cours,
+        CronTrigger(day_of_week="mon-fri", hour=22, minute=40, timezone="Europe/Paris"),
+        id="releve_des_cours", replace_existing=True,
+    )
+    scheduler.add_job(
         _check_price_alerts_v1,
         CronTrigger(minute="*/5", hour="9-17", day_of_week="mon-fri", timezone="Europe/Paris"),
         id="price_alerts_v1", replace_existing=True,
@@ -222,6 +227,24 @@ async def _passage_des_etudes():
         if p.issue != T.RIEN_DE_NEUF:
             logger.info("étude %s : %s%s%s", p.dossier, p.issue, f" — arrêt {p.arret}" if p.arret else "",
                         f" — {p.detail}" if p.detail else "")
+
+
+async def _releve_des_cours():
+    """Le dernier cours coté de chaque société à l'étude (M9), une fois par jour de bourse, après la clôture américaine. Gratuit."""
+    from datetime import datetime
+    from zoneinfo import ZoneInfo
+    from app.db.database import get_db_session
+    from app.modules.etude import contrat as T
+    le = datetime.now(ZoneInfo("Europe/Paris")).date().isoformat()
+    async with get_db_session() as conn:
+        for e in await T.lire_etudes(T.monde_en_base(conn)):
+            try:
+                async with conn.transaction():
+                    manque = await T.relever_le_cours(conn, e.etude.dossier, le=le)
+                if manque:
+                    logger.info("cours %s : %s", e.etude.dossier, manque)
+            except Exception:  # noqa: BLE001 — une société sans cours n'empêche pas les autres
+                logger.exception("cours %s : relevé en échec", e.etude.dossier)
 
 
 async def _travail_de_fond():

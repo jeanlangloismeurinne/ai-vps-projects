@@ -27,7 +27,7 @@ DELAI_S = 60
 class TransportReel:
     def __init__(self) -> None:
         self._politesse = {urlsplit(u).hostname: (r["en_tete_identification"], 1.0 / r["demandes_par_seconde"])
-                           for r in map(referentiel_de, ("registre_sec.json", "registre_esef.json", "banque_centrale.json"))
+                           for r in map(referentiel_de, ("registre_sec.json", "registre_esef.json", "banque_centrale.json", "bourse.json"))
                            for u in r["adresses"].values()}
         self._dernier: dict[str, float] = {}
         self._verrou = asyncio.Lock()

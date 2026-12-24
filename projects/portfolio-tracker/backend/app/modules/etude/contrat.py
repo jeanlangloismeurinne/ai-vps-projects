@@ -227,6 +227,17 @@ async def enqueter(monde: Monde, *, le: str, faire: Callable[[str], Any]) -> lis
     return await coeur.enqueter(monde, le=le, faire=faire)
 
 
+async def relever_le_cours(connexion: Any, dossier: str, *, le: str) -> str:
+    """Le dernier cours coté d'une société (M9), demandé à la collecte : registres et données de marché gratuites, jamais le moteur payant. Rend vide, ou
+    ce qui a manqué. À appeler dans une transaction."""
+    from app.modules.jugements import contrat as M9
+    from app.modules.recueil import contrat as R
+    monde = monde_en_base(connexion)
+    tous = R.outils_reels(clef_moteur="")
+    gratuits = R.OutilsReels(tous.transport, None, tuple(a for a in tous.adaptateurs if a.famille != "web"))
+    return await M9.relever_le_cours(dossier, recueil=monde.recueil, emetteurs=monde.emetteurs, outils=gratuits, le=le)
+
+
 def faire_en_base(connexion: Any, *, outils: Any, clef_modele: str, le: str) -> Callable[[str], Any]:
     """De quoi mener les travaux d'enquête d'une société (`enqueter`), tout en base sur la connexion de l'appelant."""
     from app.modules.connaissance import contrat as K

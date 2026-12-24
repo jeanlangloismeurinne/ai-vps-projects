@@ -4,6 +4,8 @@
   [J2] le besoin : une réserve d'avance ; au bas, les dépenses en montant ne baissent pas avec les ventes
   [J3] l'objection : elle nomme sa case, ce que l'enquête y a mis et ce que le plan demande ; un petit écart ne se dit pas ; un racheteur non plus
   [J4] ce qui empêche de conclure est nommé ; aucune valeur inventée
+  [J6] le cours : daté, dans la monnaie des comptes, sinon rien et pourquoi ; relevé par la collecte
+  [J7] ce que l'écran reçoit : une objection porte les corrections de M8 qui la soldent, et l'aperçu le montre
   [J5] le plan lu de l'enquête, sur le classeur réel de NVDA
 """
 from __future__ import annotations
@@ -104,4 +106,58 @@ tot = {x.colonne: x.total for x in k.raccords}
 der = max((x for x in pub if x.colonne.startswith("FY")), key=lambda x: x.colonne)
 chk(lambda: abs(pl["fonds_de_roulement"] - der.central * tot[der.colonne]) < 1, "[J5] le fonds de roulement publié, en montant")
 chk(lambda: J.argent(J.plan_depuis(json.loads(json.dumps(pl)))).chemins[0].tresorerie[-1] > 1e11, "[J5] le plan de l'enquête se lit tel quel par ce module")
+
+# ── [J6] ──
+from types import SimpleNamespace as N  # noqa: E402
+from app.modules.jugements import bourse  # noqa: E402
+from app.modules.recueil import adaptateurs as AD  # noqa: E402
+from app.modules.recueil.adaptateurs.bourse import Bourse  # noqa: E402
+
+
+def yahoo(prix=183.29, monnaie="USD", quand=1798059600):
+    return json.dumps({"chart": {"result": [{"meta": {"currency": monnaie, "symbol": "RVMD", "regularMarketTime": quand, "regularMarketPrice": prix}}], "error": None}}).encode()
+
+
+chk(lambda: bourse.lire(yahoo(), "USD") == (J.Cours(183.29, "2026-12-23"), "") and bourse.lire(yahoo(), "")[0] is not None, "[J6] le cours et sa séance")
+chk(lambda: bourse.lire(yahoo(monnaie="EUR"), "USD")[0] is None and "EUR" in bourse.lire(yahoo(monnaie="EUR"), "USD")[1], "[J6] un cours dans une autre monnaie n'est pas rapproché, et c'est dit")
+chk(lambda: bourse.lire(yahoo(2450., "GBp"), "GBP")[0].valeur == 24.5, "[J6] une place qui cote en centièmes")
+chk(lambda: bourse.lire(b"{}", "USD") == (None, "le cours rangé est illisible"), "[J6] une réponse illisible n'est pas un cours")
+
+
+class Reseau:
+    def __init__(self, lu):
+        self.lu, self.vues = lu, []
+
+    async def lire(self, adresse):
+        self.vues.append(adresse)
+        return self.lu
+
+
+def relever(lu, *cotations):
+    r = Reseau(lu)
+    t = asyncio.run(Bourse().chercher(AD.Appel(N(genre="cours_de_bourse", emetteur="SU"), N(cotations=[N(place=p, symbole=x) for p, x in cotations]), {}, r, None, None, "2026-12-24")))
+    return t, r
+
+
+chk(lambda: "SU.PA" in relever(AD.Lu(200, yahoo()), ("Euronext Paris", "SU"))[1].vues[0] and len(relever(AD.Lu(200, yahoo()), ("NASDAQ", "RVMD"))[0].trouves) == 1, "[J6] le symbole de SA place")
+chk(lambda: relever(AD.Lu(200, yahoo()))[0].raison == "non_applicable" and relever(AD.Lu(200, b'{"chart": {"result": [{"meta": {}}]}}'), ("NYSE", "X"))[0].raison == "illisible", "[J6] non cotée : non applicable ; une réponse sans cours n'est pas rangée")
+
+# ── [J7] ──
+brut = {"monnaie": "$", "rang": 127, "annees": [{"id": x.id, "fin": x.fin, "ventes": list(x.ventes), "couts": {k_: [u, list(t)] for k_, (u, t) in x.couts.items()}, "dilution": list(x.dilution), "part_a_courir": 1.0} for x in p0.annees],
+        "tresorerie": 500., "tresorerie_le": "2026-09-30", "fonds_de_roulement": 10., "actions": 100., "hors_du_plan": []}
+e = J.eprouver({"plan": brut}, COURS)
+cor = e["jugements"][0]["corrections"]
+chk(lambda: [(x["genre"], x["rang"], x["jugement"], x["annees"]) for x in cor] == [("societe", 127, "dilution_nette", [a_]) for a_ in ("A1", "A2", "A3")] and all(len(x["motif"]) >= 10 for x in cor), "[J7] une objection porte ses corrections, une par année, motivées")
+from app.modules.recherche import correction as CO  # noqa: E402
+hs = R.HypothesesRangees(127, "X", "2026-12-24", {"hypotheses": [{"ligne": ["#societe", "actions"], "variable": "dilution_nette", "appui": "", "calculees": [], "valeurs": [{"colonne": a_, "bas": .03, "central": .05, "haut": .08} for a_ in ("A1", "A2", "A3")]}]})
+
+
+def soldee():
+    corrige = CO.corriger_hypotheses(hs, k, [CO.lire(json.loads(json.dumps(x))) for x in cor])
+    apres = {v_["colonne"]: [v_["bas"], v_["central"], v_["haut"]] for v_ in corrige.contenu["hypotheses"][0]["valeurs"]}
+    return J.eprouver({"plan": {**brut, "annees": [{**x, "dilution": apres[x["id"]]} for x in brut["annees"]]}}, COURS)["jugements"] == []
+
+
+chk(soldee, "[J7] acceptées telles quelles par M8, elles soldent l'objection")
+chk(lambda: J.eprouver({"plan": None}, COURS) is None and any("aucun cours relevé" in x for x in J.eprouver({"plan": brut}, None, "aucun cours relevé")["manques"]), "[J7] sans plan : rien ; sans cours : la raison est à l'écran")
 sys.exit(B.summary())

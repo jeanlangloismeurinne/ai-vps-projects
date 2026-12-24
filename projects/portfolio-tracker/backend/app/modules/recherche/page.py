@@ -215,7 +215,7 @@ def plan(d: Dossier) -> dict[str, Any] | None:
         jours = (date.fromisoformat(c["fin"]) - date.fromisoformat(caisse[0].fin)).days if caisse else 365
         annees.append({"id": c["id"], "fin": c["fin"], "ventes": list(_t(t)), "couts": couts, "dilution": list(s.get((("#societe", "actions"), "dilution_nette"), {}).get(c["id"], ())),
                        "part_a_courir": min(1.0, max(0.0, jours / 365))})
-    return {"monnaie": CN.signe(d.k.monnaie), "annees": annees, "tresorerie": caisse[1].central if caisse else None, "tresorerie_le": caisse[0].fin if caisse else "", "fonds_de_roulement": fr,
+    return {"monnaie": CN.signe(d.k.monnaie), "rang": d.societe.rang, "annees": annees, "tresorerie": caisse[1].central if caisse else None, "tresorerie_le": caisse[0].fin if caisse else "", "fonds_de_roulement": fr,
             "actions": actions, "hors_du_plan": [x.nom for x in en_developpement(d.k)]}
 
 
@@ -428,7 +428,7 @@ def vue(d: Dossier, classeur: str) -> dict[str, Any]:
     for g, h in en_vigueur(d):
         gs = R.gestes(h)
         portes.append({"genre": g, "rang": h.rang, "le": h.le, "nom": " × ".join(h.ligne) if g == CO.VENTES else "coûts et société" if g == CO.SOCIETE else "produits à venir", "chiffres": len(gs), "au_classeur": _au_classeur(d, gs)})
-    return {"cle": k_, "signe": CN.signe(d.k.monnaie), "ventes": v, "annee": a, "resultat": resultat(d, v), "jugements": tete, "sondage": sondage, "autres": len(reste) - len(sondage), "tous": js, "developpement": developpement(d),
+    return {"cle": k_, "signe": CN.signe(d.k.monnaie), "monnaie": d.k.monnaie or "USD", "plan": plan(d), "ventes": v, "annee": a, "resultat": resultat(d, v), "jugements": tete, "sondage": sondage, "autres": len(reste) - len(sondage), "tous": js, "developpement": developpement(d),
             "exceptions": exceptions(d, v, a), "accord": portes, "a_accepter": sum(x["chiffres"] - x["au_classeur"] for x in portes)}
 
 

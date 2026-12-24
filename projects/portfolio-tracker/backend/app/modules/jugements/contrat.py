@@ -6,7 +6,7 @@ dilution retenue est-elle celle que ce plan demande ?
 
 Ce module n'estime rien une seconde fois et n'écrit rien : il rend des `Jugement`, chacun nommant une case du classeur, ce que M8 y a
 mis et ce que le plan implique. L'appliquer est une correction de M8, avec son aperçu, et votre accord.
-Pur : aucune base, aucun réseau, aucun modèle. Spécification : `roadmap/V3/M9-jugements.md`.
+Les calculs sont purs ; seul le cours daté se lit, au recueil de la collecte (M2). Spécification : `roadmap/V3/M9-jugements.md`.
 """
 from __future__ import annotations
 
@@ -16,7 +16,7 @@ from functools import lru_cache
 from pathlib import Path
 from typing import Any, Mapping, Sequence
 
-VERSION_CONTRAT = "1.0.0"
+VERSION_CONTRAT = "1.1.0"   # 1.1.0 : le cours daté, et ce que l'écran montre
 NOM_DU_MODULE = "jugements"
 
 Trio = tuple[float, float, float]
@@ -114,4 +114,34 @@ def plan_depuis(brut: Mapping[str, Any]) -> Plan:
                 brut["tresorerie"], brut["tresorerie_le"], brut["fonds_de_roulement"], brut["actions"], tuple(brut["hors_du_plan"]))
 
 
-__all__: Sequence[str] = ("VERSION_CONTRAT", "NOM_DU_MODULE", "Annee", "Plan", "Cours", "Chemin", "Jugement", "Argent", "argent", "plan_depuis", "referentiel")
+def eprouver(page: Mapping[str, Any], cours: Cours | None, sans_cours: str = "") -> dict[str, Any] | None:
+    """Ce que l'écran montre sous la synthèse de M8 (sa `page`, vos corrections comprises) : les deux chemins, les jugements, et pour une objection
+    les corrections de M8 qu'elle propose, prêtes pour l'aperçu. None tant que le plan n'est pas chiffré."""
+    plan = page.get("plan")
+    if not plan:
+        return None
+    a = argent(plan_depuis(plan), cours)
+    js = []
+    for j in a.jugements:
+        d = {k: getattr(j, k) for k in ("question", "nature", "variable", "sens", "mecanisme", "condition", "changerait")}
+        js.append({**d, "ligne": list(j.ligne), "annees": list(j.annees), "vu": {k: list(v) for k, v in j.vu.items()}, "propose": {k: list(v) for k, v in j.propose.items()} if j.propose else None,
+                   "corrections": [{"genre": "societe", "rang": plan["rang"], "ligne": list(j.ligne), "jugement": j.variable, "annees": [k], "bas": v[0], "central": v[1], "haut": v[2],
+                                    "motif": f"M9, l'argent : {j.mecanisme}"} for k, v in (j.propose or {}).items()]})
+    return {"version_contrat": VERSION_CONTRAT, "annees": [{"id": x["id"], "fin": x["fin"]} for x in plan["annees"]], "tresorerie": plan["tresorerie"], "tresorerie_le": plan["tresorerie_le"],
+            "chemins": [{"scenario": c.scenario, "flux": list(c.flux), "tresorerie": list(c.tresorerie), "besoin": c.besoin, "annee_du_besoin": c.annee_du_besoin} for c in a.chemins],
+            "jugements": js, "manques": [f"{m} ({sans_cours})" if sans_cours and "cours" in m else m for m in a.manques], "cours": {"valeur": cours.valeur, "le": cours.le} if cours else None}
+
+
+async def cours_connu(recueil_depot: Any, emetteur: str, monnaie: str) -> tuple[Cours | None, str]:
+    """Le dernier cours relevé par la collecte et sa date, dans la monnaie des comptes ; ou rien, et pourquoi."""
+    from . import bourse
+    return await bourse.connu(recueil_depot, emetteur, monnaie)
+
+
+async def relever_le_cours(emetteur: str, *, recueil: Any, emetteurs: Any, outils: Any, le: str) -> str:
+    """Demande le cours du jour à la collecte (gratuit). Rend vide, ou ce qui a manqué."""
+    from . import bourse
+    return await bourse.relever(emetteur, recueil=recueil, emetteurs=emetteurs, outils=outils, le=le)
+
+
+__all__: Sequence[str] = ("VERSION_CONTRAT", "NOM_DU_MODULE", "Annee", "Plan", "Cours", "Chemin", "Jugement", "Argent", "argent", "plan_depuis", "referentiel", "eprouver", "cours_connu", "relever_le_cours")

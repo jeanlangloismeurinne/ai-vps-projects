@@ -103,7 +103,7 @@ MODULES: tuple[Module, ...] = (
         # besoins initiaux des modules consommateurs ; les filtres (M5) et le geste « arrêter » du gérant ; la carte
         # (M6) : son pas, et votre validation de la carte et des débats ; le classeur (M7) : son pas ;
         # l'enquête (M8), menée à côté du passage.
-        lit=("chef_de_dossier", "emetteurs", "recueil", "connaissance", "comptes", "filtres", "carte", "classeur", "recherche"),
+        lit=("chef_de_dossier", "emetteurs", "recueil", "connaissance", "comptes", "filtres", "carte", "classeur", "recherche", "jugements"),
     ),
     Module(
         nom="carte",
@@ -133,7 +133,8 @@ MODULES: tuple[Module, ...] = (
     Module(
         nom="jugements",
         rend="Les jugements d'ensemble sur une société (M9) : chacun nomme une case du classeur, ce que l'enquête y a mis et ce "
-             "que le plan implique. Lot 1 : l'argent. Pur, n'écrit rien.",
+             "que le plan implique. Lot 1 : l'argent. N'écrit rien.",
+        lit=("recueil",),          # M2 : le cours daté, relevé et rangé par la collecte
     ),
     Module(
         nom="recherche",

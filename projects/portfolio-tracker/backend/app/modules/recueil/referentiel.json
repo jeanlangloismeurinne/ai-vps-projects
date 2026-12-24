@@ -1,5 +1,5 @@
 {
-  "version": "1.9.0",
+  "version": "1.10.0",
   "genres": {
     "derniers_comptes_annuels": {
       "libelle": "Les derniers comptes annuels audités publiés par la société.",
@@ -67,6 +67,7 @@
       "sujet": true,
       "sujet_obligatoire": true
     },
+    "cours_de_bourse": {"libelle": "Le dernier cours coté de la société, sa monnaie et son heure (rendu brut ; le lire n'est pas la collecte).", "nature": "mesure", "etendue": "dernier"},
     "cours_de_change": {"libelle": "Les cours de change mensuels moyens publiés par une banque centrale (rendus bruts ; leur emploi n'est pas la collecte).", "nature": "mesure", "etendue": "dernier"},
     "page_web": {
       "libelle": "Une page précise, à l'adresse donnée par la demande.",

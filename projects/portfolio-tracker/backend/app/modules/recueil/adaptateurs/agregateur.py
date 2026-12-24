@@ -22,11 +22,11 @@ def _ref() -> Mapping[str, Any]:
     return referentiel_de("agregateur.json")
 
 
-def symbole(fiche: Any, emetteur: str = "") -> tuple[str, str]:
+def symbole(fiche: Any, emetteur: str = "", places: Mapping[str, str] | None = None) -> tuple[str, str]:
     """Le symbole chez le fournisseur, parmi les cotations de la fiche à une place connue du référentiel : celle dont le
     symbole est le nom du dossier (RVMD, pas le bon de souscription RVMDW), à défaut la première de la fiche. Rend
     (symbole, "") ou ("", ce qui manque)."""
-    places = _ref()["places"]
+    places = _ref()["places"] if places is None else places
     cotations = list(getattr(fiche, "cotations", ()) or ())
     if not cotations:
         return "", "la fiche ne porte aucune cotation (société non cotée)"

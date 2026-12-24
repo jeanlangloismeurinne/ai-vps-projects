@@ -5,7 +5,16 @@ cd "$(dirname "$0")/.." || exit 1
 CHECK="checks/check_jugements.py"
 A=app/modules/jugements/argent.py
 P=app/modules/recherche/page.py
+B=app/modules/jugements/bourse.py
+C=app/modules/jugements/contrat.py
 mutations=(
+"$B¦    if sienne != (monnaie or \"USD\"):¦    if False:¦[J6] un cours dans une autre"
+"$B¦ * float(sous[1])¦¦[J6] une place qui cote"
+"app/modules/recueil/adaptateurs/bourse.py¦symbole(appel.fiche, appel.demande.emetteur, ref[\"places\"])¦(appel.demande.emetteur, \"\")¦[J6] le symbole de SA place"
+"app/modules/recueil/adaptateurs/bourse.py¦[\"meta\"][\"regularMarketPrice\"]¦¦[J6] non cotée"
+"$C¦\"rang\": plan[\"rang\"]¦\"rang\": 0¦[J7] une objection porte"
+"$C¦\"bas\": v[0], \"central\": v[1]¦\"bas\": v[0], \"central\": v[0] * 9¦[J7] acceptées telles"
+"$C¦f\"{m} ({sans_cours})\" if sans_cours and¦f\"{m}\" if sans_cours and¦[J7] sans plan"
 "$A¦ + sum(ch[p] for p in r[\"sans_sortie_d_argent\"])¦¦[J1] le flux"
 "$A¦max(resultat, 0.0) * taux[1]¦resultat * taux[1]¦[J1] le flux"
 "$A¦        flux.append(f * a.part_a_courir)¦        flux.append(f)¦[J1] l'année entamée"

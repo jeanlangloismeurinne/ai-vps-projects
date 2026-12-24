@@ -1,0 +1,33 @@
+{
+  "version": "1.0.0",
+  "_lisez_moi": "Référentiel de l'adaptateur « bourse » : le dernier cours coté, sa monnaie et son heure. Gratuit, sans clef, client nommé pour ce qu'il est (mesuré le 2026-12-24 : NVDA, RVMD et SU.PA rendus). La pièce est rangée brute.",
+  "fournisseur": "Yahoo Finance",
+  "adresses": {
+    "cours": "https://query1.finance.yahoo.com/v8/finance/chart/{symbole}?range=1d&interval=1d"
+  },
+  "genres": {
+    "cours_de_bourse": {
+      "partie": "cours"
+    }
+  },
+  "_places": "Le suffixe du symbole selon la place de cotation de la fiche (M1). Une place absente : l'adaptateur ne s'applique pas, nommé.",
+  "places": {
+    "NASDAQ": "",
+    "NYSE": "",
+    "NYSE American": "",
+    "NYSE Arca": "",
+    "CBOE": "",
+    "Euronext Paris": ".PA",
+    "Euronext Amsterdam": ".AS",
+    "Xetra": ".DE",
+    "London Stock Exchange": ".L",
+    "SIX Swiss Exchange": ".SW",
+    "Borsa Italiana": ".MI",
+    "Bolsa de Madrid": ".MC",
+    "Euronext Bruxelles": ".BR",
+    "Nasdaq Stockholm": ".ST",
+    "Nasdaq Copenhagen": ".CO"
+  },
+  "en_tete_identification": "comptes-annuels/1.0",
+  "demandes_par_seconde": 1
+}

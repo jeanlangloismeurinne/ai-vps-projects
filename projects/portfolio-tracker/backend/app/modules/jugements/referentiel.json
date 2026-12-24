@@ -1,6 +1,11 @@
 {
   "version": "1.0.0",
   "_role": "M9, les jugements : éprouver ENSEMBLE les chiffres de l'enquête (M8). Lot 1 : l'argent. Aucune société, aucun secteur.",
+  "cours": {
+    "genre": "cours_de_bourse",
+    "_sous_unites": "Une place qui cote en centièmes : la monnaie, et ce que vaut une unité cotée.",
+    "sous_unites": {"GBp": ["GBP", 0.01], "GBX": ["GBP", 0.01], "ZAc": ["ZAR", 0.01]}
+  },
   "argent": {
     "mois_de_reserve": 12,
     "_mois_de_reserve": "Ce que ferait un vrai fonds : une société lève avant d'être à sec. Le besoin compte une réserve de tant de mois de la consommation de l'année suivante.",
