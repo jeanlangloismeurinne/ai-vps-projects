@@ -4,7 +4,7 @@
                                                  exceptions, un sondage de trois autres, les produits à venir
   POST /v2/emetteurs/{emetteur}/enquete/apercu   la même page, vos corrections appliquées, et la page d'avant (rien d'écrit)
   POST /v2/emetteurs/{emetteur}/enquete/cours    relève le dernier cours coté (gratuit), puis la page
-  POST /v2/emetteurs/{emetteur}/enquete/eprouver/{liens|rejuger}   M9, payant (≈ 0,01 $), en tâche : la page se relit ensuite
+  POST /v2/emetteurs/{emetteur}/enquete/eprouver/{liens|rejuger|scenarios}   M9, payant (≈ 0,01 $), en tâche : la page se relit ensuite
   POST /v2/emetteurs/{emetteur}/enquete/accord   votre accord pour la société : corrections rangées, chiffres portés au classeur
 
 Aucune règle ici : tout passe par les `contrat` des modules. Le corps n'accepte NI auteur NI date. Seul `eprouver` dépense. Une page
@@ -36,8 +36,11 @@ async def _page(conn: Any, emetteur: str, **kw: Any) -> dict:
     vue = await M8.page_de_synthese(M8.depots_de_la_page(conn), await T.classeur_du_dossier(T.monde_en_base(conn), emetteur), le=date.today().isoformat(), **kw)
     if vue.get("page"):
         # M9 : les mêmes chiffres éprouvés ensemble, vos corrections comprises.
-        depots = M8.depots_de_la_page(conn)
-        vue["page"]["oublis"] = await M9.oublis(M9.depot_des_passages(conn), emetteur, await M8.matiere_a_eprouver(depots, await T.classeur_du_dossier(T.monde_en_base(conn), emetteur), le=date.today().isoformat()))
+        depots, classeur, passages, le = M8.depots_de_la_page(conn), await T.classeur_du_dossier(T.monde_en_base(conn), emetteur), M9.depot_des_passages(conn), date.today().isoformat()
+        matiere = await M8.matiere_a_eprouver(depots, classeur, le=le)
+        vue["page"]["oublis"] = await M9.oublis(passages, emetteur, matiere)
+        if not kw:                      # un aperçu garde les scénarios de la page qu'il corrige
+            vue["page"]["scenarios"] = await M9.scenarios(passages, emetteur, vue["page"], matiere, lambda jeux: M8.pages_corrigees(depots, classeur, jeux, le=le))
         vue["page"]["ensemble"] = M9.eprouver(vue["page"], *await M9.cours_connu(R.depot_base(conn), emetteur, vue["page"]["monnaie"]))
     return vue
 
@@ -88,7 +91,7 @@ async def _eprouver(emetteur: str, nature: str) -> None:
 
 
 @router.post("/v2/emetteurs/{emetteur}/enquete/eprouver/{nature}")
-async def eprouver(emetteur: str, nature: Literal["liens", "rejuger"]) -> dict:
+async def eprouver(emetteur: str, nature: Literal["liens", "rejuger", "scenarios"]) -> dict:
     if not settings.DEEPINFRA_API_KEY:
         raise HTTPException(409, detail="Aucune clef de modèle : rien de payant ne part.")
     t = asyncio.create_task(_eprouver(emetteur, nature))

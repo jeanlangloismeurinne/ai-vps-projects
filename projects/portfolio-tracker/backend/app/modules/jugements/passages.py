@@ -17,7 +17,7 @@ from typing import Any, Awaitable, Callable, Mapping, Protocol, Sequence
 
 from . import contrat as C
 
-LIENS, REJUGER = "liens", "rejuger"
+LIENS, REJUGER, SCENARIOS = "liens", "rejuger", "scenarios"
 COMMENCE, FAIT, ECHEC = "commence", "fait", "echec"
 
 
@@ -81,7 +81,7 @@ def etat(ps: Sequence[Mapping[str, Any]], matiere: Mapping[str, Any] | None, *, 
             soldes += 1
             continue
         (ecartes if x.get("ecarte") else ouverts).append({**x, "dit": f["quoi"], "publie": f["publie"], "rang": f["rang"], "phrase": f["phrase"], "adresse": f["adresse"], "rejugeable": g == "societe"})
-    fin = ps[-1] if ps else None
+    fin = next((p for p in reversed(ps) if p["nature"] != SCENARIOS), None)
     return {"possible": bool(matiere and matiere["cases"]), "liens": ouverts, "ecartes": ecartes, "soldes": soldes, "le": dernier["le"] if dernier else "", "a_jour": bool(dernier and matiere and dernier["vu"] == _vu(matiere)),
             "en_cours": _en_cours(ps, maintenant), "echec": fin["motif"] if fin and fin["issue"] == ECHEC else "", "usd": round(sum(p["usd"] for p in ps), 4),
             "montres": int(C.referentiel()["liens"]["montres"])}
@@ -97,7 +97,7 @@ def aussi(liens: Sequence[Mapping[str, Any]]) -> dict[str, list[tuple[str, str]]
 
 
 async def mener(depot: Depot, emetteur: str, nature: str, matiere: Mapping[str, Any], travail: Callable[[], Awaitable[tuple[list[Any], float]]], *, le: str,
-                horloge: Callable[[], float] = time.time) -> Mapping[str, Any]:
+                horloge: Callable[[], float] = time.time, vu: str = "") -> Mapping[str, Any]:
     """Un passage, noté au début et à la fin. `travail` rend (contenu, dépense). Refusé si un autre tourne ou si le plafond de la société est atteint ; un travail qui
     tombe est noté en échec, avec son motif et ce qu'il a coûté s'il le dit."""
     r = C.referentiel()["liens"]
@@ -107,7 +107,7 @@ async def mener(depot: Depot, emetteur: str, nature: str, matiere: Mapping[str, 
     recent = sum(p["usd"] for p in ps if (date.fromisoformat(le) - date.fromisoformat(p["le"])).days < int(r["plafond_jours"]))
     if recent >= float(r["plafond_usd"]):
         raise PassageRefuse(f"plafond atteint : {recent:.2f} $ en {r['plafond_jours']} jours pour cette société")
-    ligne = {"emetteur": emetteur, "nature": nature, "vu": _vu(matiere), "commence_a": horloge(), "le": le}
+    ligne = {"emetteur": emetteur, "nature": nature, "vu": vu or _vu(matiere), "commence_a": horloge(), "le": le}
     await depot.ajouter({**ligne, "issue": COMMENCE, "motif": "", "usd": 0.0, "contenu": []})
     try:
         contenu, usd = await travail()
@@ -118,21 +118,63 @@ async def mener(depot: Depot, emetteur: str, nature: str, matiere: Mapping[str, 
     return fin
 
 
-async def chercher(depot: Depot, emetteur: str, matiere: Mapping[str, Any], modele: Any, *, raison: str, le: str) -> Mapping[str, Any]:
-    from . import liens
-    r, usd = C.referentiel()["liens"], 0.0
+def _appel(modele: Any, depense: list[float]) -> Any:
+    r = C.referentiel()["liens"]
 
     async def appel(consigne: str, message: str, t: float) -> Any:
-        nonlocal usd
         o, d = await modele.completer(modele=r["modele"], consigne=consigne, message=message, temperature=t, max_jetons=int(r["max_jetons"]))
-        usd += d.total_usd
+        depense[0] += d.total_usd
         return o
+    return appel
+
+
+def vu_du_scenario(page: Mapping[str, Any], matiere: Mapping[str, Any]) -> str:
+    """Ce qu'une recherche de scénarios a regardé : les jugements de la liste et les faits en vigueur ; un chiffre qui bouge se relit sans payer."""
+    from .scenarios import postes
+    return hashlib.sha256(json.dumps([[j["genre"], *j["ligne"], j["jugement"]] for j in sorted(postes(page).values(), key=lambda j: (j["genre"], *j["ligne"], j["jugement"]))]
+                                     + [sorted(f["cle"] for f in matiere["faits"])], ensure_ascii=False).encode()).hexdigest()
+
+
+async def chercher_les_scenarios(depot: Depot, emetteur: str, page: Mapping[str, Any], matiere: Mapping[str, Any], modele: Any, *, raison: str, le: str) -> Mapping[str, Any]:
+    from . import scenarios
+    depense = [0.0]
 
     async def travail() -> tuple[list[Any], float]:
         try:
-            trouves = await liens.relier(appel, matiere, raison=raison)
+            return await scenarios.chercher(_appel(modele, depense), page, matiere, raison=raison), depense[0]
         except Exception as exc:
-            exc.usd = usd                       # type: ignore[attr-defined]
+            exc.usd = depense[0]                # type: ignore[attr-defined]
             raise
-        return [asdict(x) for x in trouves], usd
+    return await mener(depot, emetteur, SCENARIOS, matiere, travail, le=le, vu=vu_du_scenario(page, matiere))
+
+
+async def etat_des_scenarios(ps: Sequence[Mapping[str, Any]], page: Mapping[str, Any], matiere: Mapping[str, Any] | None, refaire: Callable[[list[Any]], Awaitable[list[Any]]], *, maintenant: float) -> dict[str, Any]:
+    """Le dernier passage relu : chaque scénario chiffré par M8 sur les estimations d'aujourd'hui. Un fait rayé emporte la cause qu'il était seul à appuyer ; un
+    jugement disparu, ou une correction que M8 refuse : le scénario est à refaire, et c'est dit."""
+    from . import scenarios
+    faits = {f["cle"]: f for f in matiere["faits"]} if matiere else {}
+    dernier = next((p for p in reversed(ps) if p["nature"] == SCENARIOS and p["issue"] == FAIT), None)
+    vivants = [x for x in (dernier["contenu"] if dernier else ()) if any(f in faits for f in x["faits"])]
+    jeux = [(x, scenarios.corrections(x, page)) for x in vivants]
+    bons = [(x, cs) for x, cs in jeux if cs]
+    pages = await refaire([cs for _, cs in bons]) if bons else []
+    ens = C.eprouver(page, None)
+    chiffres = [{**scenarios.chiffrer(x, page, p, ens, C.eprouver(p, None)),
+                 "faits": [{z: faits[f][z] for z in ("rang", "quoi", "publie", "phrase", "adresse")} for f in x["faits"] if f in faits]} for (x, _), p in zip(bons, pages) if p is not None]
+    fin = next((p for p in reversed(ps) if p["nature"] == SCENARIOS), None)
+    return {"possible": bool(matiere and scenarios.postes(page) and page["ventes"]["total"]), "scenarios": scenarios.ranger(chiffres), "a_refaire": len(vivants) - len(chiffres), "le": dernier["le"] if dernier else "",
+            "a_jour": bool(dernier and matiere and dernier["vu"] == vu_du_scenario(page, matiere)), "en_cours": _en_cours(ps, maintenant), "echec": fin["motif"] if fin and fin["issue"] == ECHEC else ""}
+
+
+async def chercher(depot: Depot, emetteur: str, matiere: Mapping[str, Any], modele: Any, *, raison: str, le: str) -> Mapping[str, Any]:
+    from . import liens
+    depense = [0.0]
+
+    async def travail() -> tuple[list[Any], float]:
+        try:
+            trouves = await liens.relier(_appel(modele, depense), matiere, raison=raison)
+        except Exception as exc:
+            exc.usd = depense[0]                # type: ignore[attr-defined]
+            raise
+        return [asdict(x) for x in trouves], depense[0]
     return await mener(depot, emetteur, LIENS, matiere, travail, le=le)

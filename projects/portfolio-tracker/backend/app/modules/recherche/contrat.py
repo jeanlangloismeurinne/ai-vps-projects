@@ -212,6 +212,12 @@ async def page_de_synthese(depots: Any, vue: m7.VueClasseur, *, le: str, cle: st
     return await page.montrer(depots, vue, le=le, cle_=cle, corrections=corrections)
 
 
+async def pages_corrigees(depots: Any, vue: m7.VueClasseur, jeux: Sequence[Sequence[Any]], *, le: str) -> list[dict[str, Any] | None]:
+    """La même page sous plusieurs jeux de corrections (M9, si la thèse est fausse) ; None pour un jeu qui ne s'applique plus. Rien d'écrit."""
+    from app.modules.recherche import page
+    return await page.refaire(depots, vue, jeux, le=le)
+
+
 async def plan_chiffre(depots: Any, vue: m7.VueClasseur, *, le: str) -> dict[str, Any] | None:
     """Ventes et coûts de chaque année, trésorerie, actions : ce que M9 éprouve d'ensemble. None tant que des chiffres manquent."""
     from app.modules.recherche import page

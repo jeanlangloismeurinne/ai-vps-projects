@@ -1,5 +1,5 @@
 {
-  "version": "1.2.0",
+  "version": "1.3.0",
   "_role": "M9, les jugements : éprouver ENSEMBLE les chiffres de l'enquête (M8). Lot 1 : l'argent. Aucune société, aucun secteur.",
   "cours": {
     "genre": "cours_de_bourse",
@@ -17,6 +17,16 @@
     "sans_sortie_d_argent": ["amortissements", "remuneration_en_actions"],
     "actions_aux_salaries": "remuneration_en_actions",
     "fonds_de_roulement": "besoin_en_fonds_de_roulement"
+  },
+  "scenarios": {
+    "_role": "Lot 3 : si la thèse est fausse. Le modèle nomme des causes et dit ce que chacune touche ; le code met chaque jugement touché au bout de sa fourchette et M8 refait la page.",
+    "jugements": 60,
+    "_jugements": "Les plus lourds des jugements de M8 : la liste fermée où la cause choisit.",
+    "causes": 5,
+    "reponses": 5,
+    "accord": 0.8,
+    "temperature": 0.3,
+    "montres": 3
   },
   "liens": {
     "_role": "Lot 2 : les faits importants jamais montrés à la case qu'ils touchent. Le modèle relie, le code écarte ce qui a déjà été vu.",

@@ -5,7 +5,8 @@
 set -u
 cd "$(dirname "$0")/.." || exit 1
 CHECK="checks/check_jugements_persist.py"
-SQL="app/db/migrations/081_v3_jugements.sql"
+BASE="app/db/migrations/081_v3_jugements.sql"          # appliquée intacte
+SQL="app/db/migrations/082_v3_jugements_scenarios.sql"  # reprend la forme : c'est elle qu'on mute
 SCRATCH="${SCRATCH_DB:-db_081_neg}"
 DB="app/modules/jugements/passages.py"
 
@@ -26,6 +27,7 @@ appliquer() {  # $1 = motif, $2 = remplaçant (vides : intacte) ; "SANS" en $1 :
   psql_adm -d postgres -c "DROP DATABASE IF EXISTS $SCRATCH;" -c "CREATE DATABASE $SCRATCH;" >/dev/null 2>&1 \
     || { echo "ERREUR : base jetable"; return 2; }
   [ "$1" = "SANS" ] && return 0
+  psql_adm -d "$SCRATCH" < "$BASE" >/dev/null 2>&1 || { echo "ERREUR : la 081 ne s'applique pas"; return 1; }
   python3 -c "
 import sys, pathlib
 s = pathlib.Path(sys.argv[1]).read_text(encoding='utf-8')
@@ -71,7 +73,7 @@ if out=$(appliquer "" "") && out=$(lancer_check) && printf '%s' "$out" | grep -q
   echo "  ok   [sat] la 081 non mutée : contrôle vert"; ok=$((ok+1))
 else echo "  FAIL [sat] la 081 non mutée ne passe pas : $(printf '%s' "$out" | tail -2)"; ko=$((ko+1)); fi
 
-rougit "nature IN ('liens', 'rejuger') AND " "" "[W3] la base refuse une nature inconnue"
+rougit "nature IN ('liens', 'rejuger', 'scenarios') AND " "" "[W3] la base refuse une nature inconnue"
 rougit "(issue <> 'echec' OR btrim(motif) <> '') AND " "" "[W3] la base refuse un échec sans motif"
 rougit " AND (issue <> 'commence' OR usd = 0)" "" "[W3] la base refuse un début qui coûte"
 rougit "usd >= 0 AND " "" "[W3] la base refuse une dépense négative"

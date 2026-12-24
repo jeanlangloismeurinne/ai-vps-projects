@@ -171,13 +171,50 @@ function Oublis({ o, onLancer, occupe }) {
       {o.liens.length > o.montres && <button type="button" className={LIEN} onClick={() => setTous(!tous)}>{tous ? 'n’en montrer que les premiers' : `voir les ${o.liens.length}`}</button>}
       {o.echec && !tourne && <p className="text-xs text-red-400">Le dernier passage a échoué : {o.echec}</p>}
       <div className="flex flex-wrap items-center gap-3">
-        {tourne ? <span className="text-xs text-amber-300">{o.en_cours === 'liens' ? 'Recherche' : 'Nouveau jugement'} en cours, une minute ou deux…</span> : <>
+        {tourne ? <span className="text-xs text-amber-300">{o.en_cours === 'rejuger' ? 'Nouveau jugement' : 'Recherche'} en cours, une minute ou deux…</span> : <>
           {!o.a_jour && <button type="button" className={`${BTN} bg-gray-700 hover:bg-gray-600`} disabled={occupe} onClick={() => onLancer('liens')}>Chercher (≈ 0,01 $)</button>}
           {rejugeables > 0 && <button type="button" className={`${BTN} bg-gray-700 hover:bg-gray-600`} disabled={occupe} onClick={() => onLancer('rejuger')}>Rejuger coûts et société avec ces faits (≈ 0,01 $)</button>}
         </>}
         {o.usd > 0 && <span className="text-xs text-gray-500">{nb(o.usd, 3)} $ dépensés</span>}
       </div>
       {rejugeables > 0 && !tourne && <p className="text-xs text-gray-500">Rejuger range une estimation de plus, à relire ici ; rien n’entre au classeur sans votre accord.</p>}
+    </div>
+  )
+}
+// ── Si la thèse est fausse (M9, lot 3) : une cause, les jugements qu'elle fait bouger ensemble, ce que la société devient ─
+const DE_A = { avant: 'aujourd’hui', apres: 'si cela arrive' }
+function Contraires({ s, cols, onLancer, occupe }) {
+  if (!s || !s.possible) return null
+  const tourne = s.en_cours !== ''
+  return (
+    <div className="space-y-3">
+      {s.le === '' && !tourne && <p className="text-xs text-gray-500">Pas encore cherché : quelle cause unique ferait céder plusieurs jugements d’un coup ?</p>}
+      {s.scenarios.map((x, i) => {
+        const fin = Object.keys(x.resultat).length ? x.resultat : x.ventes
+        const annees = Object.keys(fin)
+        return (
+          <div key={i} className="rounded-lg border border-gray-800 p-3 text-xs space-y-1.5">
+            <p className="text-sm text-gray-200">{i + 1}. {x.cause}</p>
+            <p className="text-amber-300">{[x.perte > 0 && `${dollars(x.perte)} de résultat par an en moins, en moyenne`, x.perte_a_venir > 0 && `${dollars(x.perte_a_venir)} de ventes au pic en moins sur les produits à venir, en espérance`].filter(Boolean).join(' ; ')}{x.a_lever[1] > (x.a_lever[0] || 0) ? `, et ${dollars(x.a_lever[1])} à lever` : ''}</p>
+            {x.perte !== 0 && <div className="overflow-x-auto"><table className="w-full">
+              <thead><tr className="text-gray-500"><th className="text-left pr-3">{Object.keys(x.resultat).length ? 'Résultat d’exploitation' : 'Ventes'}</th>{annees.map(c => <th key={c} className="text-right px-2 whitespace-nowrap">{(cols.find(z => z.id === c) || { fin: c }).fin.slice(0, 7)}</th>)}</tr></thead>
+              <tbody>{['avant', 'apres'].map((q, n) => <tr key={q} className="border-t border-gray-800"><td className="py-1 pr-3 text-gray-400">{DE_A[q]}</td>{annees.map(c => <td key={c} className="py-1 px-2 text-right whitespace-nowrap text-gray-200">{dollars(fin[c][n])}</td>)}</tr>)}</tbody>
+            </table></div>}
+            {x.perte_a_venir !== 0 && <p className="text-gray-300">Produits à venir, en espérance au pic : {dollars(x.espere[0])} → {dollars(x.espere[1])}</p>}
+            {x.touches.map((t, n) => {
+              const vs = Object.values(t.valeurs)
+              const [a, b] = vs[vs.length - 1]
+              return <p key={n} className="text-gray-400">{t.nom} — {t.quoi} : {lire(a, t.unite)} → {lire(b, t.unite)}<span className="text-gray-500">{vs.length > 1 ? ' (dernière année)' : ''}. {t.mecanisme}</span></p>
+            })}
+            <p className="text-gray-300"><span className="text-gray-500">Ce qu’on verrait en premier : </span>{x.signe}</p>
+            {x.faits.map(f => <p key={f.rang} className="text-gray-500">{f.quoi} : {f.publie} — « {f.phrase} » <a className={LIEN} href={f.adresse} target="_blank" rel="noreferrer">source</a></p>)}
+          </div>
+        )
+      })}
+      {s.le !== '' && <p className="text-xs text-gray-500">{s.scenarios.length ? 'Chaque jugement touché est mis au bout de sa propre fourchette ; rien ne change dans nos chiffres.' : 'Aucune cause trouvée qui coûte.'} Cherché le {s.le}{s.a_jour ? '' : ' — le dossier a changé depuis'}{s.a_refaire ? `, ${s.a_refaire} scénario(s) à refaire` : ''}.</p>}
+      {s.echec && !tourne && <p className="text-xs text-red-400">Le dernier passage a échoué : {s.echec}</p>}
+      {tourne ? <p className="text-xs text-amber-300">Un passage est en cours, une minute ou deux…</p>
+        : (!s.a_jour || s.a_refaire > 0) && <button type="button" className={`${BTN} bg-gray-700 hover:bg-gray-600`} disabled={occupe} onClick={() => onLancer('scenarios')}>Chercher (≈ 0,01 $)</button>}
     </div>
   )
 }
@@ -339,6 +376,7 @@ export default function EnqueteEmetteur({ emetteur }) {
         {p.jugements.length > 0 && <div><p className="text-xs font-semibold text-gray-400 uppercase tracking-wide">Les cinq jugements qui pèsent le plus</p>{rendre(p.jugements, true)}</div>}
         <Repli niveau={2} ouvert titre="Ventes et marge, année par année"><Ventes v={p.ventes} resultat={p.resultat} produits={p.developpement.length} /></Repli>
         <Repli niveau={2} ouvert titre="Les chiffres tiennent-ils ensemble ?" resume={p.ensemble && p.ensemble.jugements.some(j => j.nature === 'objection') ? 'une objection' : ''}><Ensemble e={p.ensemble} onProposer={proposer} onCours={releverCours} enCours={envoi} /><Oublis o={vue.page.oublis} onLancer={eprouver} occupe={envoi} /></Repli>
+        {vue.page.scenarios && vue.page.scenarios.possible && <Repli niveau={2} ouvert titre="Et si la thèse est fausse ?"><Contraires s={vue.page.scenarios} cols={vue.page.ventes.colonnes} onLancer={eprouver} occupe={envoi} /></Repli>}
         {p.developpement.length > 0 && <Repli niveau={2} ouvert titre="Produits à venir" resume={`${p.developpement.length}`}><Produits ds={p.developpement} /></Repli>}
         {p.sondage.length > 0 && <Repli niveau={2} ouvert titre="Sondage — trois autres, tirés au hasard">{rendre(p.sondage)}</Repli>}
         {p.autres > 0 && <Repli niveau={2} titre="Tous les autres jugements" resume={`${p.autres}`}>{rendre(p.tous.filter(j => !montres.has(id(j))))}</Repli>}

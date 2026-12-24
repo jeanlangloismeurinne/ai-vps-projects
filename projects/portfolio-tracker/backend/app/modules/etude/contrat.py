@@ -239,7 +239,8 @@ async def relever_le_cours(connexion: Any, dossier: str, *, le: str) -> str:
 
 
 async def eprouver_l_enquete(connexion: Any, dossier: str, nature: str, *, clef_modele: str, le: str) -> Mapping[str, Any]:
-    """Un passage payant de M9 (≈ 0,01 $), à mener dans sa tâche, HORS transaction : `liens`, chercher les faits qu'une case n'a jamais vus ; `rejuger`, refaire avec
+    """Un passage payant de M9 (≈ 0,01 $), à mener dans sa tâche, HORS transaction : `liens`, chercher les faits qu'une case n'a jamais vus ; `scenarios`, dire quelles causes rendraient la thèse fausse et ce que
+    chacune touche ; `rejuger`, refaire avec
     eux les cases de coût et de société (une estimation de plus, qui attend votre accord ; celle d'avant reste)."""
     from app.modules.connaissance import contrat as K
     from app.modules.emetteurs import contrat as E
@@ -256,6 +257,9 @@ async def eprouver_l_enquete(connexion: Any, dossier: str, nature: str, *, clef_
     passages = M9.depot_des_passages(connexion)
     if nature == "liens":
         return await M9.chercher_les_oublis(passages, dossier, matiere, modele, raison=raison, le=le)
+    if nature == "scenarios":
+        page = (await M8.page_de_synthese(ds, vue, le=le))["page"]
+        return await M9.chercher_les_scenarios(passages, dossier, page, matiere, modele, raison=raison, le=le)
 
     async def refaire(aussi: Mapping[str, Any]) -> Any:
         k = vue.rangee.classeur

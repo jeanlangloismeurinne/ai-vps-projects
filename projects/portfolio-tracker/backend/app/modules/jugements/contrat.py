@@ -16,10 +16,11 @@ from functools import lru_cache
 from pathlib import Path
 from typing import Any, Mapping, Sequence
 
-VERSION_CONTRAT = "1.2.0"   # 1.2.0 : les faits oubliés (lot 2) ; 1.1.0 : le cours daté, et ce que l'écran montre
+VERSION_CONTRAT = "1.3.0"   # 1.3.0 : si la thèse est fausse (lot 3) ; 1.2.0 : les faits oubliés (lot 2) ; 1.1.0 : le cours daté, et ce que l'écran montre
 NOM_DU_MODULE = "jugements"
 
 Trio = tuple[float, float, float]
+CHAMPS_DU_TRIO = ("bas", "central", "haut")
 CENTRAL, BAS = "central", "bas"
 OBJECTION, CONSTAT = "objection", "constat"      # une objection propose de remplacer une case ; un constat la commente
 
@@ -158,6 +159,20 @@ async def chercher_les_oublis(depot: Any, emetteur: str, matiere: Mapping[str, A
     return await passages.chercher(depot, emetteur, matiere, modele, raison=raison, le=le)
 
 
+async def chercher_les_scenarios(depot: Any, emetteur: str, page: Mapping[str, Any], matiere: Mapping[str, Any], modele: Any, *, raison: str, le: str) -> Mapping[str, Any]:
+    """Si la thèse est fausse : les causes possibles et les jugements de M8 (sa `page`) que chacune touche ; notées au journal, ≈ 0,01 $. Hors transaction."""
+    from . import passages
+    return await passages.chercher_les_scenarios(depot, emetteur, page, matiere, modele, raison=raison, le=le)
+
+
+async def scenarios(depot: Any, emetteur: str, page: Mapping[str, Any], matiere: Mapping[str, Any] | None, refaire: Any) -> dict[str, Any]:
+    """Les scénarios du dernier passage, chiffrés sur les estimations D'AUJOURD'HUI. `refaire(jeux de corrections)` : M8 rend une page par jeu, ou None."""
+    import time
+
+    from . import passages
+    return await passages.etat_des_scenarios(await depot.passages(emetteur), page, matiere, refaire, maintenant=time.time())
+
+
 async def rejuger(depot: Any, emetteur: str, matiere: Mapping[str, Any], faire: Any, *, le: str) -> Mapping[str, Any]:
     """Les cases de coût et de société rejugées avec les faits qu'elles n'avaient pas vus. `faire(aussi)` : M8 refait et range, rend (contenu, dépense)."""
     from . import passages
@@ -188,4 +203,4 @@ async def relever_le_cours(emetteur: str, *, recueil: Any, emetteurs: Any, outil
     return await bourse.relever(emetteur, recueil=recueil, emetteurs=emetteurs, outils=outils, le=le)
 
 
-__all__: Sequence[str] = ("VERSION_CONTRAT", "NOM_DU_MODULE", "Annee", "Plan", "Cours", "Chemin", "Jugement", "Argent", "argent", "plan_depuis", "referentiel", "eprouver", "cours_connu", "relever_le_cours", "relier", "depot_des_passages", "oublis", "chercher_les_oublis", "rejuger", "passage_refuse")
+__all__: Sequence[str] = ("VERSION_CONTRAT", "NOM_DU_MODULE", "Annee", "Plan", "Cours", "Chemin", "Jugement", "Argent", "argent", "plan_depuis", "referentiel", "eprouver", "cours_connu", "relever_le_cours", "relier", "depot_des_passages", "oublis", "chercher_les_oublis", "chercher_les_scenarios", "scenarios", "rejuger", "passage_refuse")

@@ -9,7 +9,26 @@ B=app/modules/jugements/bourse.py
 C=app/modules/jugements/contrat.py
 L=app/modules/jugements/liens.py
 S=app/modules/jugements/passages.py
+N=app/modules/jugements/scenarios.py
 mutations=(
+"$N¦        if fs and len(cause) >= 20 and len(signe) >= 10:¦        if cause:¦[J10] une cause sans fait"
+"$N¦ if m[0] in ps else¦ if False else¦[J10] une cause, son fait"
+"$N¦ if j.get(\"corrigeable\") is not False]¦]¦[J10] une liste fermée"
+"$N¦ and v >= float(r[\"accord\"]) * n]¦ and v > n / 2]¦[J10] quatre réponses"
+"$N¦ or (k[0], k[1], BAISSE if k[2] == HAUSSE else HAUSSE) not in out}¦ or True}¦[J10] quatre réponses"
+"$N¦ if tuple(t[\"ligne\"]) not in eteintes or t[\"sens\"] == NUL]¦]¦[J10] un essai raté annule"
+"$N¦            if v < float(r[\"accord\"]) * n:¦            if False:¦[J10] un échec dit par trop peu"
+"$N¦ and ps[str(t[\"jugement\"])][\"jugement\"] == CHANCE¦¦[J10] un échec dit par trop peu"
+"$N¦trio[\"bas\" if sens == BAISSE else \"haut\"]¦trio[\"central\"]¦[J10] chaque jugement fixé"
+"$N¦        if j.get(\"normal\"):¦        if False:¦[J10] chaque jugement fixé"
+"$N¦{NUL: 0.0, ACQUIS: 1.0}[sens]¦trio[\"bas\"]¦[J10] raté : zéro"
+"$N¦            return None¦            continue¦[J10] un jugement disparu"
+"$N¦\"perte_a_venir\": e0 - e1¦\"perte_a_venir\": 0.0¦[J10] l'effet vient"
+"$N¦        if poids(x) > 0 and¦        if¦[J10] une cause qui rapporte"
+"$N¦ and not any(touche(x) <= touche(y) for y in out)¦¦[J10] une cause déjà comprise"
+"$S¦\"a_refaire\": len(vivants) - len(chiffres)¦\"a_refaire\": 0¦[J10] une page que M8 refuse"
+"$S¦ if any(f in faits for f in x[\"faits\"])]¦]¦[J10] le fait rayé"
+"$S¦(p for p in reversed(ps) if p[\"nature\"] != SCENARIOS)¦(p for p in reversed(ps))¦[J10] l'échec d'un passage"
 "$L¦    return str(r[\"ou_va\"][nature]) if nature in refusees else \"\"¦    return \"\"¦[J8] ce qu'on rend à un prêteur"
 "$L¦ and x.get(\"nature\") in NATURES¦¦[J8] la nature se dit"
 "$S¦        (ecartes if x.get(\"ecarte\") else ouverts).append¦        ouverts.append¦[J9] un financement ne se porte pas"

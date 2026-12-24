@@ -9,6 +9,7 @@
   [J8] les faits oubliés : quatre réponses sur cinq, hors de ce que la case a vu — ce fait, ou le même chiffre d'une autre source
   [J9] le journal : un passage à la fois, sous plafond, un échec noté ; un lien se solde quand la case a vu le fait
   [J5] le plan lu de l'enquête, sur le classeur réel de NVDA
+  [J10] si la thèse est fausse : une cause appuyée sur un fait, l'accord des réponses, chaque jugement au bout de SA fourchette, l'effet refait par M8
 """
 from __future__ import annotations
 
@@ -264,6 +265,90 @@ epr = PS.etat(journal([("liens", prete, 0)])[0], MAT, maintenant=1001.)
 chk(lambda: epr["liens"] == [] and len(epr["ecartes"]) == 1 and PS.aussi(epr["liens"]) == {}, "[J9] un financement ne se porte pas à la ligne et ne la fait pas rejuger ; il reste lisible")
 pe, oe = journal([("liens", rate, 0)])
 chk(lambda: pe[-1]["issue"] == "echec" and "modèle muet" in PS.etat(pe, MAT, maintenant=1001.)["echec"], "[J9] un échec se note et se lit")
+
+# ── [J10] ──
+from app.modules.jugements import scenarios as SC  # noqa: E402
+
+
+def jug(genre, ligne, jugement, vals, nom="n", quoi="q", rang=1, **kw):
+    return {"genre": genre, "rang": rang, "ligne": ligne, "jugement": jugement, "nom": nom, "quoi": quoi, "unite": "part",
+            "valeurs": {c_: dict(zip(("bas", "central", "haut"), t_)) for c_, t_ in vals.items()}, "effet": 1., "corrigeable": True, **kw}
+
+
+VENDU = jug("ventes", ["a", "b"], "clients.part", {"A1": (.1, .2, .3), "A2": (.2, .3, .4)}, nom="ventes de A")
+COUT = jug("societe", ["#couts", "cout_des_ventes"], "part_du_chiffre_affaires", {"A1": (.2, .25, .35)}, nom="coût des ventes", normal={"bas": .3, "central": .4, "haut": .5})
+CHANCE_ = jug("developpement", ["c", "d"], "probabilite_de_succes", {"": (.4, .6, .8)}, nom="produit C")
+PRIX_C = jug("developpement", ["c", "d"], "clients.prix", {"": (1., 2., 3.)}, nom="produit C")
+FIXE = jug("ventes", ["z", ""], "x.y", {"A1": (1., 2., 3.)}, nom="ligne figée", corrigeable=False)
+
+
+def page_(ventes_=100., resultat_=30., espere=6.):
+    return {"tous": [VENDU, COUT, CHANCE_, PRIX_C, FIXE], "ventes": {"total": {"A1": {"bas": 1., "central": ventes_, "haut": 200.}}, "colonnes": [{"id": "A1", "fin": "2027-12-31"}]},
+            "resultat": [{"colonne": "A1", "resultat": resultat_}], "developpement": [{"espere": espere}, {}], "plan": None}
+
+
+CAUSE = {"cause": "le premier client de A bâtit sa propre usine, J1 en souffre", "faits": ["F1"], "signe": "un permis de construire publié"}
+
+
+def scen(touches, causes=(CAUSE,)):
+    """`touches` : une liste de (cause, jugement, sens) par réponse."""
+    vus = []
+
+    async def appel(consigne, message, t):
+        vus.append((consigne, message))
+        if consigne == SC.CAUSES:
+            return {"causes": list(causes)}
+        n_ = sum(c_ == SC.TOUCHES for c_, _ in vus) - 1
+        return {"causes": [{"cause": s_, "touches": [{"jugement": j_, "sens": x_, "mecanisme": "parce que"}]} for s_, j_, x_ in touches[n_ % len(touches)]]}
+    return asyncio.run(SC.chercher(appel, page_(), MAT, raison="X")), vus
+
+
+sc, vs_ = scen([[("S1", "J1", "baisse"), ("S1", "J2", "hausse")]])
+chk(lambda: [(t_["ligne"], t_["sens"]) for t_ in sc[0]["touches"]] == [(["a", "b"], "baisse"), (["#couts", "cout_des_ventes"], "hausse")] and sc[0]["faits"] == ["k1"] and "« ventes de A »" in sc[0]["cause"], "[J10] une cause, son fait, ce qu'elle touche ; aucun numéro de liste à l'écran")
+chk(lambda: "ligne figée" not in vs_[0][1] and "J4" in vs_[0][1] and "J5" not in vs_[0][1] and "0.25" not in vs_[1][1], "[J10] une liste fermée de jugements corrigeables, sans leurs valeurs")
+chk(lambda: scen([[("S1", "J1", "baisse")]], causes=({**CAUSE, "faits": ["F99"]}, {**CAUSE, "signe": ""}))[0] == [], "[J10] une cause sans fait de la liste, ou sans signe à guetter, ne sort pas")
+un = [("S1", "J1", "baisse")]
+chk(lambda: scen([un, un, un, [], []])[0] == [] and len(scen([un, un, un, un, []])[0]) == 1 and scen([[*un, ("S1", "J1", "hausse")]])[0] == [], "[J10] quatre réponses sur cinq ; un jugement dit à la hausse et à la baisse ne compte pas")
+nul, bas_ = [("S1", "J3", "nul"), ("S1", "J4", "baisse")], [("S1", "J3", "baisse"), ("S1", "J4", "baisse")]
+
+
+def sens_de(x):
+    return [t_["sens"] for t_ in scen(x)[0][0]["touches"]]
+
+
+chk(lambda: sens_de([nul]) == ["nul"], "[J10] un essai raté annule le produit : ni prix, ni date")
+chk(lambda: sens_de([nul, nul, bas_, bas_, bas_]) == ["baisse", "baisse"] and scen([[("S1", "J1", "nul")]])[0] == [], "[J10] un échec dit par trop peu n'est qu'une baisse ; des ventes ne s'annulent pas ainsi")
+cs_ = SC.corrections(sc[0], page_())
+chk(lambda: [(x["jugement"], x["annees"], x["bas"], x["central"], x["haut"]) for x in cs_] == [("clients.part", ["A1"], .1, .1, .1), ("clients.part", ["A2"], .2, .2, .2), ("part_normative", [], .5, .5, .5),
+    ("part_du_chiffre_affaires", ["A1"], .35, .35, .35)] and all(CO.lire(x) for x in cs_), "[J10] chaque jugement fixé au bout de SA fourchette, année par année, en corrections de M8")
+chk(lambda: SC.corrections(scen([nul])[0][0], page_())[0]["haut"] == 0. and SC.corrections(scen([[("S1", "J3", "acquis")]])[0][0], page_())[0]["bas"] == 1., "[J10] raté : zéro ; réussi : un")
+chk(lambda: SC.corrections(sc[0], {**page_(), "tous": [VENDU]}) is None, "[J10] un jugement disparu : pas de scénario inventé")
+
+
+def relu(pages, contenu=None, mat=MAT):
+    p_ = [{"rang": 1, "emetteur": "X", "nature": "scenarios", "vu": PS.vu_du_scenario(page_(), MAT), "issue": "fait", "motif": "", "usd": .01, "contenu": contenu or sc, "commence_a": 1000., "le": "2026-12-24"}]
+    jeux_ = []
+
+    async def refaire(jeux):
+        jeux_.append(jeux)
+        return pages[:len(jeux)]
+    return asyncio.run(PS.etat_des_scenarios(p_, page_(), mat, refaire, maintenant=1001.)), jeux_, p_
+
+
+def effet():
+    es, jx, _ = relu([page_(80., 10., 2.)])
+    x = es["scenarios"][0]
+    return es["a_jour"] and (x["perte"], x["perte_a_venir"], x["resultat"]) == (20., 4., {"A1": [30., 10.]}) and x["touches"][0]["valeurs"]["A2"] == [.3, .2] and len(jx[0][0]) == 4
+
+
+chk(effet, "[J10] l'effet vient de la page refaite par M8 ; les ventes à venir comptées à part")
+chk(lambda: relu([page_(120., 50., 6.)])[0]["scenarios"] == [], "[J10] une cause qui rapporte n'est pas une thèse fausse")
+chk(lambda: relu([None])[0]["a_refaire"] == 1, "[J10] une page que M8 refuse se dit à refaire")
+large = {**sc[0], "touches": sc[0]["touches"][:1]}
+chk(lambda: len(relu([page_(80., 10.), page_(90., 20.)], [sc[0], large])[0]["scenarios"]) == 1, "[J10] une cause déjà comprise dans un scénario plus coûteux laisse sa place")
+chk(lambda: relu([page_(80., 10.)], mat={**MAT, "faits": MAT["faits"][1:]})[0]["scenarios"] == [], "[J10] le fait rayé, la cause tombe")
+chk(lambda: PS.etat([{**relu([None])[2][0], "issue": "echec", "motif": "x"}], MAT, maintenant=1001.)["echec"] == "", "[J10] l'échec d'un passage de scénarios ne se lit pas comme celui des faits")
+
 mt = P.matiere(d)
 chk(lambda: any(c_["groupe"] == "societe" and c_["ligne"] == ["#couts", "cout_des_ventes"] for c_ in mt["cases"]) and set(mt) == {"monnaie", "cases", "vus", "faits"}, "[J5] les cases estimées et ce que chacune avait vu, lus de l'enquête")
 sys.exit(B.summary())

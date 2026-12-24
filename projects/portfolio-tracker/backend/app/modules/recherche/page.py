@@ -490,6 +490,18 @@ async def montrer(ds: Depots, vue_classeur: m7.VueClasseur, *, le: str, cle_: st
     return {**tete, "page": {**vue(corriger(d, corrections), c), "cle": cle_}, "avant": vue(d, c)}
 
 
+async def refaire(ds: Depots, vue_classeur: m7.VueClasseur, jeux: Sequence[Sequence[Any]], *, le: str) -> list[dict[str, Any] | None]:
+    """La page, une fois par jeu de corrections, depuis une seule lecture du dossier ; None pour un jeu qui ne s'applique plus. Rien d'écrit."""
+    d = await ouvrir(ds, vue_classeur, le=le)
+    out: list[dict[str, Any] | None] = []
+    for cs in jeux:
+        try:
+            out.append(vue(corriger(d, cs), vue_classeur.rangee.cle) if d is not None and vue_classeur.rangee is not None else None)
+        except (R.EstimationRefusee, Q.CA.FormuleRefusee):
+            out.append(None)
+    return out
+
+
 async def signer(ds: Depots, vue_classeur: m7.VueClasseur, *, cle_: str, corrections: Sequence[Any], auteur: str, le: str) -> int:
     """VOTRE accord, en un geste pour la société : vos corrections se rangent comme une estimation de plus, à votre nom, puis tout ce qui est en
     vigueur entre au classeur par les gestes de M7. Rend le nombre de chiffres entrés. À appeler dans une transaction : un refus annule tout."""
