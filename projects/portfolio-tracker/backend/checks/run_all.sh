@@ -62,6 +62,7 @@ BASE="
   check_carnet_persist
   check_estimations_persist
   check_travaux_persist
+  check_jugements_persist
   check_hypotheses_persist
   check_residu_persist
 "

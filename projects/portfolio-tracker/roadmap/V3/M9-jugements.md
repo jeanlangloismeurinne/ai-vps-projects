@@ -83,6 +83,10 @@ ventes de NVDA reste à 28 % : le modèle a pesé le fait et maintenu.
 
 ## 7. À trancher, et doutes
 
+- **À trancher en premier : une case « redevances dues à des tiers » au classeur (M7).** Constaté en réel sur RVMD : averti des redevances, M8 porte le coût des ventes de 10 à 55 M$ par an (85 M$ à
+  un essai précédent), alors que 4,55 % de 1,75 Md$ font 80 M$ ; et la société les comptabilise en charge d'intérêts sur un passif, pas en coût des ventes. Un pourcentage des ventes se CALCULE, il ne se
+  juge pas en montant. Tant que la case manque, le fait entre au mauvais endroit et pour un montant approximatif.
+
 - **Deux trous du classeur (M7)** : les redevances dues à un tiers n'ont pas de case ; un produit déjà vendu n'a pas de fin d'exclusivité. À décider avant le lot 4.
 - La convergence vers le long terme dure cinq ans pour toutes les sociétés : c'est peut-être la vraie case de la durée, et elle n'existe pas.
 - Dépense extrapolée de M8 (0,05 à 0,15 $), non mesurée. Tout repose sur des estimations de M8 non encore acceptées.
