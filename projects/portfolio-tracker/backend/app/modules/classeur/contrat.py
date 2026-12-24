@@ -19,7 +19,7 @@ from typing import Any, Mapping, Protocol, Sequence
 from app.modules.carte import contrat as m6
 from app.modules.comptes import contrat as m4
 
-VERSION_CONTRAT = "1.4.0"   # 1.1.0 (lot 2) : rangement par empreintes ; 1.2.0 (lot 3) : vos gestes, rejoués à la lecture ;
+VERSION_CONTRAT = "1.5.0"   # 1.5.0 (2026-12-24) : `monnaie` ; 1.1.0 (lot 2) : rangement par empreintes ; 1.2.0 (lot 3) : vos gestes, rejoués à la lecture ;
                             # 1.3.0 (lot 5) : bas du classeur, repères, approximations, calage, triangulation ;
                             # 1.4.0 (lot 7) : le consensus des analystes lu (origine « prévu par un tiers », clé)
 NOM_DU_MODULE = "classeur"
@@ -234,6 +234,7 @@ class Classeur:
     specialite: str
     version_referentiel: str
     version_contrat: str = VERSION_CONTRAT
+    monnaie: str = ""                           # 1.5.0 : celle des comptes (trois lettres ; vide : le dollar, avant la 1.5.0)
     consensus: str = ""                         # lot 7 : empreinte du document du consensus lu (vide : aucun)
 
     def case(self, ligne: tuple[str, str], variable: str, colonne: str) -> Case | None:

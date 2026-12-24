@@ -1,13 +1,13 @@
 {
-  "version": "1.2.0",
+  "version": "1.3.0",
   "_lisez_moi": "Référentiel de l'adaptateur « site de l'émetteur » : quels liens d'une page de la société mènent à un genre de document. Les mots sont cherchés dans le texte et l'adresse des liens, sans casse. Un genre absent d'ici n'est pas cherché sur le site.",
   "_sujet": "Une demande ciblée (sujet, contrat 1.1.0) retient les liens qui portent tous les mots du sujet d'au moins sujet_mot_min lettres, au lieu des mots du genre.",
   "sujet_mot_min": 3,
   "lieux_parcourus": ["relations_investisseurs", "site"],
   "genres": {
     "derniers_comptes_annuels": {"mots": ["annual report", "rapport annuel", "document d'enregistrement universel", "universal registration document", "jahresbericht", "geschäftsbericht"], "nombre": 1},
-    "comptes_intermediaires": {"mots": ["quarterly report", "interim report", "half-year", "rapport semestriel", "rapport financier semestriel", "quartalsbericht"], "nombre": 3},
-    "annonces_importantes": {"mots": ["press release", "news release", "communiqué", "pressemitteilung"], "nombre": 5},
+    "comptes_intermediaires": {"mots": ["quarterly report", "interim report", "half-year", "half year", "hy-results", "first half", "first-half", "rapport semestriel", "rapport financier semestriel", "quartalsbericht"], "nombre": 3},
+    "annonces_importantes": {"mots": ["results release", "revenues release", "release-", "press release", "news release", "communiqué", "pressemitteilung"], "nombre": 5},
     "presentation_aux_investisseurs": {"mots": ["investor presentation", "presentation", "présentation"], "nombre": 3},
     "liste_des_programmes_ou_produits": {"mots": ["pipeline", "programs", "programmes", "products", "produits", "portfolio"], "nombre": 2},
     "page_web": {"adresse_de_la_demande": true}

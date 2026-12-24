@@ -1,5 +1,5 @@
 {
-  "version": "1.5.0",
+  "version": "1.6.0",
   "_besoins_initiaux": "Ce que le module des comptes (M4) demande pour OUVRIR un dossier, dans le vocabulaire des genres de la collecte (M2). Arbitrage du 2026-11-21 : pour initialiser, le dernier rapport annuel et les données comptables structurées qui l'accompagnent ; le reste (trimestriels depuis la clôture, exercices antérieurs) sera demandé par M4 au fil de son travail, quand il saura ce qui lui manque. Un genre « depuis » une date porte son champ `depuis` (date ISO).",
   "besoins_initiaux": [
     {"genre": "derniers_comptes_annuels"},
@@ -83,6 +83,21 @@
     "seuil_acquisition_significative": 0.05
   },
 
+  "_notes_en_tableaux": "Les rapports annuels européens (2026-12-24) : seuls les états financiers y sont balisés, l'information par secteur est un tableau dans une note dont la NATURE, elle, est balisée. `notes` : la nature de la note → l'axe de la ventilation. Un tableau n'est retenu que si ses cases s'additionnent au chiffre d'affaires déposé (`concepts_du_total`), à l'arrondi près ; aucun mot du tableau n'est interprété (`adaptateurs/notes.py`).",
+  "notes_en_tableaux": {
+    "concepts_du_total": ["ifrs-full:Revenue", "ifrs-full:RevenueFromContractsWithCustomers"],
+    "max_cases": 14,
+    "notes": [
+      {"concept": "ifrs-full:DisclosureOfOperatingSegmentsExplanatory", "axe": "us-gaap:StatementBusinessSegmentsAxis"},
+      {"concept": "ifrs-full:DisclosureOfEntitysReportableSegmentsExplanatory", "axe": "us-gaap:StatementBusinessSegmentsAxis"},
+      {"concept": "ifrs-full:DisclosureOfGeographicalAreasExplanatory", "axe": "srt:StatementGeographicalAxis"},
+      {"concept": "ifrs-full:DisclosureOfProductsAndServicesExplanatory", "axe": "srt:ProductOrServiceAxis"},
+      {"concept": "ifrs-full:DisclosureOfDisaggregationOfRevenueFromContractsWithCustomersExplanatory", "axe": "srt:ProductOrServiceAxis"},
+      {"concept": "ifrs-full:DisclosureOfRevenueExplanatory", "axe": "srt:ProductOrServiceAxis"},
+      {"concept": "ifrs-full:DisclosureOfRevenueFromContractsWithCustomersExplanatory", "axe": "srt:ProductOrServiceAxis"}
+    ]
+  },
+
   "_decoupages_superposes": "Deux découpages superposés sur un même axe (une société publie sur l'axe des produits à la fois « Produits / Services » et « iPhone, Mac, iPad, accessoires, Services », sans hiérarchie déclarée) : la somme de tous les membres dépasse le total publié. Ils se reconnaissent PAR LES MONTANTS, jamais par les libellés : sur la ligne qui doit boucler (le chiffre d'affaires), chaque ensemble d'au moins deux membres dont la somme retombe sur le total est un découpage, retenu s'il retombe à TOUTES les périodes où ses membres sont publiés ; chaque découpage est rendu et raccordé à part, jamais additionné ; un membre d'aucun découpage est dit « hors découpage » (une vue transversale, comme un « cloud » qui recoupe plusieurs produits). `max_membres` borne la recherche (au-delà : non résolu, nommé, jamais un calcul sans fin).",
   "decoupages_superposes": {"max_membres": 14},
   "_periodes_refaites": "Réouverture du 2026-12-20 (`segments.periodes_refaites`). Un rapport publie le cumul depuis l'ouverture de l'exercice ET le trimestre seul : leur différence, dans le MÊME rapport, est le cumul précédent tel que ce rapport le voit. S'il diffère de plus d'1,5 unité d'arrondi (trois faits arrondis chacun à une demi-unité ; l'unité est lue sur les montants, au plus `arrondi_au_plus`) de la version d'un rapport plus ancien, la société a refait la période : la version récente fait foi, pour chaque membre que le rapport permet de déduire, et le refait est nommé. `jours_d_un_trimestre` : la durée d'un fait « trimestre seul » (bornes incluses).",
@@ -117,6 +132,6 @@
   "entrees": {
     "donnees_structurees": "donnees_comptables_structurees",
     "rapports_detailles": ["donnees_detaillees_du_rapport", "donnees_detaillees_des_rapports_annuels"],
-    "taxonomies": ["us-gaap"]
+    "taxonomies": ["us-gaap", "ifrs-full"]
   }
 }

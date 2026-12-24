@@ -42,7 +42,7 @@ from dataclasses import dataclass
 from pathlib import Path
 from typing import Any, Mapping, Protocol, Sequence
 
-VERSION_CONTRAT = "2.8.0"
+VERSION_CONTRAT = "2.9.0"
 NOM_DU_MODULE = "comptes"
 
 _REFERENTIEL = Path(__file__).resolve().parent / "referentiel.json"
@@ -338,12 +338,21 @@ class Comptes:
     version_referentiel: str = ""
     version_contrat: str = VERSION_CONTRAT
     entrees: tuple[str, ...] = ()     # 2.7.0 : les empreintes des pièces du recueil lues (triées)
+    monnaie: str = ""                 # 2.9.0 : la monnaie des comptes (trois lettres), celle de toutes les cases
 
     def case(self, ligne: str, periode: str) -> Case | None:
         for c in self.cases:
             if c.ligne == ligne and c.periode == periode:
                 return c
         return None
+
+
+_SIGNES = {"": "$", "USD": "$", "EUR": "€", "GBP": "£", "JPY": "¥"}
+
+
+def signe(monnaie: str) -> str:
+    """Comment s'écrit la monnaie des comptes à l'écran (vide : des comptes d'avant la 2.9.0, tous en dollars)."""
+    return _SIGNES.get(monnaie, monnaie)
 
 
 def besoins_initiaux() -> list[dict[str, Any]]:

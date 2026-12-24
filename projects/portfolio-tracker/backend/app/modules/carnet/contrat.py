@@ -20,7 +20,7 @@ from __future__ import annotations
 from dataclasses import dataclass
 from typing import Any, Mapping, Protocol, Sequence
 
-VERSION_CONTRAT = "1.3.0"   # 1.1.0 (2026-12-23) : la base d'une ligne ; 1.2.0 : les contradictions rendues par la lecture ;
+VERSION_CONTRAT = "1.4.0"   # 1.4.0 (2026-12-24) : la monnaie des comptes et les cours de change (`Cours`) ; 1.1.0 (2026-12-23) : la base d'une ligne ; 1.2.0 : les contradictions rendues par la lecture ;
 # 1.3.0 : une recherche payée se reconnaît à son besoin, pas seulement à ses mots
 NOM_DU_MODULE = "carnet"
 
@@ -48,6 +48,15 @@ class Preuve:
     publieur: str
     phrase: str
     passage: str
+
+
+@dataclass(frozen=True)
+class Cours:
+    """Les cours de change qu'un carnet emploie : pour chaque (monnaie, mois « AAAA-MM »), ce que vaut UNE unité de cette monnaie
+    dans la monnaie des comptes, en moyenne du mois ; et qui les publie. Construits par l'appelant depuis une pièce collectée."""
+    monnaie: str
+    valeurs: Mapping[tuple[str, str], float]
+    source: str = ""
 
 
 @dataclass(frozen=True)
@@ -162,11 +171,25 @@ def referentiel() -> dict[str, Any]:
 
 
 def etablir(releve: Mapping[str, Any], *, emetteur: str, preuve: Preuve, lignes_connues: Sequence[tuple[str, str]],
-            le: str) -> Fait:
-    """Un relevé (quoi, perimetre, periode, debut, fin, statut, portee, lignes, unite, nature, jours_couverts, echelle,
+            le: str, monnaie: str = "USD", cours: Cours | None = None) -> Fait:
+    """`monnaie` : celle des comptes de la société. Hors du dollar, le relevé dit la monnaie de chaque montant ; un montant écrit
+    dans une autre est converti par le code au cours moyen de sa période (`cours`), le chiffre publié et le cours restant écrits.
+
+    Un relevé (quoi, perimetre, periode, debut, fin, statut, portee, lignes, unite, nature, jours_couverts, echelle,
     ecrit ou ecrit_bas et ecrit_haut, prevoit_ses_ventes) et sa preuve → le `Fait`, ou `FaitRefuse`."""
     from . import coeur
-    return coeur.etablir(releve, emetteur=emetteur, preuve=preuve, lignes_connues=lignes_connues, le=le)
+    return coeur.etablir(releve, emetteur=emetteur, preuve=preuve, lignes_connues=lignes_connues, le=le, monnaie=monnaie, cours=cours)
+
+
+def signe(monnaie: str) -> str:
+    """Le signe d'une monnaie (« $ », « € », ou son code) ; vide ou inconnue : le dollar, ou le code lui-même."""
+    if not monnaie:
+        return "$"
+    return str((referentiel()["monnaies"].get(monnaie) or {"signe": monnaie})["signe"])
+
+
+def mot(monnaie: str) -> str:
+    return str((referentiel()["monnaies"].get(monnaie or "USD") or {"mot": monnaie})["mot"])
 
 
 async def noter(depot: Depot, fait: Fait) -> int | None:

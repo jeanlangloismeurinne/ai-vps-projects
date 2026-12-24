@@ -1,6 +1,6 @@
 # Comptes et segments — `app/modules/comptes/`
 
-Contrat **2.8.0** (2026-12-21 : le nombre d'actions, M7 lot 6 — voir « Les décomptes » ; 2.6.0 : périodes refaites, `roadmap/V3/M4-reouverture-refaits.md`). Module M4 du plan `roadmap/V3/07-avant-comite.md` ; tri, questions tranchées et
+Contrat **2.9.0** (2026-12-24 : `Comptes.monnaie` et les sociétés européennes, voir ci-dessous ; 2.8.0, 2026-12-21 : le nombre d'actions, M7 lot 6 — voir « Les décomptes » ; 2.6.0 : périodes refaites, `roadmap/V3/M4-reouverture-refaits.md`). Module M4 du plan `roadmap/V3/07-avant-comite.md` ; tri, questions tranchées et
 acceptation (C1-C12) : `roadmap/archive/V3-M4-comptes-segments.md`. **État : ACCEPTÉ le 2026-12-05** (C1-C12 tenus, passage réel NVDA, RVMD, SpaceX au contrat 2.5.1 ; relecture humaine laissée débrayée ; option C reportée, `roadmap/V3/07-avant-comite.md`).
 
 *Ce que ferait un vrai fonds* : quelqu'un remet les comptes au gabarit maison, chaque case avec son
@@ -41,6 +41,23 @@ publie_le, fichiers}) :
 Les **ratios maison** ne sont pas dans l'objet : `contrat.ratios(comptes)` les recalcule à chaque
 lecture ; `contrat.empreinte(comptes)` porte les versions du contrat, du gabarit, du référentiel et des
 ratios. `contrat.besoins_initiaux()` : ce que M4 demande pour ouvrir un dossier (lu par `etude`).
+
+## Une société européenne (2026-12-24)
+
+*Ce que ferait un vrai fonds* : l'Europe n'a pas de série unique tenue par un registre, mais un rapport annuel balisé par
+exercice. L'analyste les met bout à bout, recopie la note sectorielle (elle n'est pas balisée) et pose l'addition.
+
+- `adaptateurs/donnees_structurees.py` lit les deux formats ; `dossier.lire_entrees` réunit la dernière version de CHAQUE dépôt
+  (une seule pièce pour le registre américain, une par exercice pour l'Europe). Une fin de période à minuit se lit la veille.
+- Le gabarit (2.2.0) porte les concepts du référentiel international APRÈS les concepts américains, dans chaque recette.
+- `adaptateurs/notes.py` : un tableau d'une note n'est retenu que si ses cases s'additionnent au chiffre d'affaires déposé, d'une
+  seule façon ; aucun mot n'est interprété, sauf les titres des colonnes, recopiés. La nature de la note, balisée, dit l'axe.
+- `Comptes.monnaie` : celle du dernier total de l'actif ; une conversion « pour le lecteur » est écartée.
+- Garde : `check_europe.py` [U2] [U3] · `negatif_europe.sh`.
+
+**Limites.** Les comptes SEMESTRIELS européens ne sont pas balisés : le dernier bilan est celui du dernier exercice. Seul le chiffre
+d'affaires est lu dans les notes, pas le résultat par secteur. Des frais de développement immobilisés ne sont pas retirés du flux
+disponible. Des amortissements déposés sous un nom propre à la société restent « non déposés ».
 
 ## Les demandes au fil du dossier (lot 4, C8)
 

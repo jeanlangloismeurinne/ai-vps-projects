@@ -15,18 +15,28 @@ from app.knowledge import ventilation as VT
 from app.knowledge import ventilation_xbrl as VX
 
 from ..rapport_detaille import RapportIllisible, separer
+from . import notes
 
 
-def depots(rapports: Sequence[Mapping[str, Any]]) -> tuple[list[VT.Depot], dict[str, str], list[str]]:
+def depots(rapports: Sequence[Mapping[str, Any]], regles_des_notes: Mapping[str, Any] | None = None) -> tuple[list[VT.Depot], dict[str, str], list[str]]:
     """Chaque rapport → un dépôt du relevé repris : les faits de l'instance, les libellés et la hiérarchie
     des membres lus dans TOUS ses autres fichiers (fichier dédié ou schéma qui les embarque). Un membre
     déclaré sous deux parents par deux fichiers est un conflit, dit. Rend aussi dépôt → document de la
-    collecte, et les rapports illisibles."""
+    collecte, et les rapports illisibles. Un rapport annuel européen (`annuel_balise`) n'a pas ces fichiers :
+    ses tableaux de notes en tiennent lieu (`notes.py`)."""
     lus: list[VT.Depot] = []
     document_de: dict[str, str] = {}
     illisibles: list[str] = []
     for x in rapports:
         nom = x.get("depot") or x["document"]
+        if x.get("annuel_balise") is not None:      # rapport européen : la ventilation est dans les notes
+            depot, refus = notes.lire(x["annuel_balise"], regles_des_notes or {}, depot=nom,
+                                      publie_le=x.get("publie_le") or "")
+            illisibles += refus
+            if depot is not None:
+                lus.append(depot)
+                document_de[nom] = x["document"]
+            continue
         try:
             _, instance, autres = separer(x["fichiers"])
         except RapportIllisible as exc:

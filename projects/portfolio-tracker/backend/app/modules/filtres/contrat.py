@@ -16,7 +16,7 @@ from typing import Any, Mapping, Protocol, Sequence
 from app.modules.chef_de_dossier.contrat import Depense
 from app.modules.comptes import contrat as m4
 
-VERSION_CONTRAT = "1.2.0"
+VERSION_CONTRAT = "1.3.0"
 NOM_DU_MODULE = "filtres"
 
 # Le niveau d'un filtre. Aucun n'arrête le dossier (question 2 → b, 2026-12-06).
@@ -143,6 +143,7 @@ class Filtres:
     comptes_version_contrat: str
     version_referentiel: str
     version_contrat: str = VERSION_CONTRAT
+    signe: str = "$"                  # la monnaie des montants (1.3.0)
     lecture_modele: str = ""        # le modèle qui a lu les textes ; vide : lecture non faite
     lecture_le: str = ""
     depense: Depense = Depense()

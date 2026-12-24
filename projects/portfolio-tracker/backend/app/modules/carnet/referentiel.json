@@ -1,5 +1,5 @@
 {
-  "version": "1.1.0",
+  "version": "1.2.0",
   "_role": "Le carnet de faits d'une société (arbitrage de l'utilisateur, 2026-12-23 : conservé par société, lu par ligne). *Ce que ferait un vrai fonds* : l'analyste ne jette pas ses notes ; chaque chiffre relevé y reste avec sa source, sa date et son périmètre, et sert à toutes les lignes qu'il éclaire.",
   "unites": {
     "$": {"dimension": {"$": 1}, "facteur": 1},
@@ -18,6 +18,24 @@
     "jour": {"dimension": {"an": 1}, "facteur": 0.0027378507871321013}
   },
   "_unites": "La valeur gardée est ramenée à l'année par le code ; celle publiée reste écrite à côté.",
+  "_monnaies": "La monnaie des comptes d'une société : « $ » dans les unités ci-dessus et dans les dimensions veut dire CETTE monnaie, quelle qu'elle soit. `signe` : ce qu'on lit et écrit ; `mot` : son nom ; `avant`, `apres` : comment elle s'écrit collée à un nombre. Une monnaie sans cours à la banque centrale européenne se reconnaît, et son montant est refusé.",
+  "monnaies": {
+    "USD": {"signe": "$", "mot": "dollars", "avant": "(?<![A-Z])(?:US ?)?\\$|USD", "apres": "US ?\\$|\\$|USD|(?:U\\.?S\\.? )?dollars?"},
+    "EUR": {"signe": "€", "mot": "euros", "avant": "€|EUR", "apres": "€|EUR|euros?"},
+    "GBP": {"signe": "£", "mot": "livres sterling", "avant": "£|GBP", "apres": "£|GBP|pounds?|livres?"},
+    "JPY": {"signe": "¥", "mot": "yens", "avant": "¥|JPY", "apres": "¥|JPY|yens?"},
+    "CHF": {"signe": "CHF", "mot": "francs suisses", "avant": "CHF", "apres": "CHF|(?:swiss )?francs?(?: suisses)?"},
+    "CNY": {"signe": "CNY", "mot": "yuans", "avant": "CNY|RMB", "apres": "CNY|RMB|yuans?"},
+    "INR": {"signe": "INR", "mot": "roupies", "avant": "₹|INR", "apres": "₹|INR|rupees?|roupies?"},
+    "KRW": {"signe": "KRW", "mot": "wons", "avant": "₩|KRW", "apres": "₩|KRW|wons?"},
+    "SEK": {"signe": "SEK", "mot": "couronnes suédoises", "avant": "SEK", "apres": "SEK"},
+    "DKK": {"signe": "DKK", "mot": "couronnes danoises", "avant": "DKK", "apres": "DKK"},
+    "NOK": {"signe": "NOK", "mot": "couronnes norvégiennes", "avant": "NOK", "apres": "NOK"},
+    "CAD": {"signe": "CAD", "mot": "dollars canadiens", "avant": "CA?\\$|CAD", "apres": "CAD"},
+    "AUD": {"signe": "AUD", "mot": "dollars australiens", "avant": "AU?\\$|AUD", "apres": "AUD"},
+    "HKD": {"signe": "HKD", "mot": "dollars de Hong Kong", "avant": "HK\\$|HKD", "apres": "HKD"},
+    "TWD": {"signe": "TWD", "mot": "dollars de Taïwan", "avant": "NT\\$|TWD", "apres": "TWD"}
+  },
   "echelles": {"unite": 1, "millier": 1000, "million": 1000000, "milliard": 1000000000, "millier_de_milliards": 1000000000000, "pourcent": 0.01},
   "mots_d_echelle": {
     "millier": ["thousand", "thousands", "k", "millier", "milliers", "mille"],

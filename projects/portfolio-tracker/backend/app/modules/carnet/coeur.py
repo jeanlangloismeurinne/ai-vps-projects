@@ -87,8 +87,34 @@ def autre_monnaie(ecrit: str, phrase: str) -> bool:
     return bool(ici) and all(_AVANT.search(phrase[:m.start()]) or _APRES.match(phrase[m.end():]) for m in ici)
 
 
-def etablir(rel: Mapping[str, Any], *, emetteur: str, preuve: C.Preuve, lignes_connues: Sequence[tuple[str, str]], le: str
-            ) -> C.Fait:
+def monnaie_ecrite(ecrit: str, phrase: str) -> str:
+    """Le code de la monnaie dont le signe est collé au nombre dans la phrase ; vide si aucun, ou si deux se disputent le nombre."""
+    e = ecrit.strip().lstrip("-−+$€£¥₩₹").strip()
+    ici = list(re.finditer(r"(?<![\d.,])" + re.escape(e) + r"(?![\d])", phrase)) if e else []
+    echelle = r"\s*(?:-\s*)?(?:(?:billions?|millions?|thousands?|trillions?|bn|mn|m|k|b|milliards?|milliers?|mds?|mio|mrd)\b\.?\s*)?(?:d['’e]\s*|of\s+)?"
+    vues = {code for code, m in referentiel()["monnaies"].items() for x in ici
+            if re.search(rf"(?:{m['avant']})\s*$", phrase[:x.start()]) or re.match(rf"{echelle}(?:{m['apres']})(?![^\W\d_])", phrase[x.end():], re.I)}
+    return vues.pop() if len(vues) == 1 else ""
+
+
+def _cours_moyen(cours: C.Cours | None, monnaie: str, debut: str, fin: str, publie_le: str) -> tuple[float, str] | None:
+    """Le cours moyen de la période du fait ; pour une période à venir (ou non dite), celui du mois de la publication, à défaut le
+    dernier connu avant elle. None si rien ne le donne : un cours ne se devine pas."""
+    mois = sorted(m for c, m in (cours.valeurs if cours else {}) if c == monnaie)
+    if not mois:
+        return None
+    dans = [m for m in mois if (debut or fin)[:7] <= m <= fin[:7]] if fin and fin[:7] <= mois[-1] else []
+    if not dans:
+        repere = (publie_le or mois[-1])[:7] if not fin or fin[:7] > mois[-1] or fin[:7] > (publie_le or fin)[:7] else ""
+        dans = [m for m in mois if repere and m <= repere][-1:]
+    if not dans:
+        return None
+    v = sum(cours.valeurs[(monnaie, m)] for m in dans) / len(dans)
+    return v, dans[0] if len(dans) == 1 else f"{dans[0]} à {dans[-1]}"
+
+
+def etablir(rel: Mapping[str, Any], *, emetteur: str, preuve: C.Preuve, lignes_connues: Sequence[tuple[str, str]], le: str,
+            monnaie: str = "USD", cours: C.Cours | None = None) -> C.Fait:
     r = referentiel()
     quoi, perimetre = _net(rel.get("quoi")), _net(rel.get("perimetre"))
     if not quoi or not perimetre:
@@ -115,7 +141,17 @@ def etablir(rel: Mapping[str, Any], *, emetteur: str, preuve: C.Preuve, lignes_c
         if len(n) != 1 or n[0] not in dans:
             raise C.FaitRefuse(f"le chiffre {_net(e)!r} n'est pas écrit dans la phrase")
         vs.append(n[0] * (-1 if unite == "croissance" and _net(e).startswith(("-", "−")) else 1))
-    if "$" in r["unites"][unite]["dimension"] and any(autre_monnaie(_net(e), phrase) for e in ecrits):
+    en_argent = "$" in r["unites"][unite]["dimension"]
+    ecrite = monnaie
+    if en_argent and monnaie != "USD":
+        lues = {monnaie_ecrite(_net(e), phrase) for e in ecrits} - {""}
+        dite = _net(rel.get("monnaie")).upper()
+        if len(lues) > 1:
+            raise C.FaitRefuse("les deux bornes ne sont pas dans la même monnaie")
+        ecrite = lues.pop() if lues else dite
+        if ecrite not in r["monnaies"]:
+            raise C.FaitRefuse("dites dans « monnaie » le code à trois lettres de la monnaie du montant (la phrase, le tableau ou le document le dit)")
+    if en_argent and monnaie == "USD" and any(autre_monnaie(_net(e), phrase) for e in ecrits):
         raise C.FaitRefuse("ce montant n'est pas en dollars : le carnet ne tient que des dollars pour l'instant ; ne le convertissez pas, abandonnez-le")
     mots = r["mots_d_echelle"].get(echelle)
     if mots and _FIN_DE_PHRASE.search(phrase) and not _mots(phrase) & set(mots):
@@ -144,6 +180,13 @@ def etablir(rel: Mapping[str, Any], *, emetteur: str, preuve: C.Preuve, lignes_c
             raise C.FaitRefuse("un montant sur une période sans dates ni nombre de jours")
         vals, suite = [v * 365.25 / jours for v in vals], f" sur {jours:g} jours"
         dim["an"] = -1
+    change = ""
+    if ecrite != monnaie:
+        c = _cours_moyen(cours, ecrite, debut, fin, preuve.publie_le)
+        if c is None:
+            raise C.FaitRefuse(f"montant en {r['monnaies'][ecrite]['mot']} sans cours de change pour sa période : ne le convertissez pas, abandonnez-le")
+        vals = [v * c[0] for v in vals]
+        change = f", converti à 1 {r['monnaies'][ecrite]['signe']} = {c[0]:.4g} {C.signe(monnaie)} (moyenne {c[1]}{', ' + cours.source if cours.source else ''})"
     if not all(math.isfinite(v) for v in vals):
         raise C.FaitRefuse("valeur non finie")
     if unite == "part" and not all(0 <= v <= 1 for v in vals):
@@ -164,7 +207,7 @@ def etablir(rel: Mapping[str, Any], *, emetteur: str, preuve: C.Preuve, lignes_c
     if prevoit and (statut != C.PREVU or "$" not in dim):
         prevoit = False           # une croissance passée ou un nombre de clients ne prévoit pas des ventes
     fam = "$" if "$" in dim else "unite" if "unite" in dim else "an" if dim else unite
-    publie = f"{' à '.join(f'{v:g}' for v in publies)} {unite}{suite}"
+    publie = f"{' à '.join(f'{v:g}' for v in publies)} {unite.replace('$', r['monnaies'][ecrite]['signe']) if en_argent and ecrite in r['monnaies'] else unite}{suite}{change}"
     cle = hashlib.sha256(json.dumps([_plat(phrase), sorted(vs), unite, echelle], ensure_ascii=False).encode()).hexdigest()
     return C.Fait(emetteur=_net(emetteur), quoi=quoi, perimetre=perimetre, periode=_net(rel.get("periode")), debut=debut, fin=fin,
                   statut=statut, portee=portee, lignes=lignes, genre_d_unite=fam, dimension=tuple(sorted(dim.items())),

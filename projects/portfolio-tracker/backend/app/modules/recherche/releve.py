@@ -23,6 +23,7 @@ from app.modules.emetteurs import contrat as E
 from app.modules.recueil import contrat as m2
 
 from . import consignes_enquete as T
+from . import change as CH
 from . import contrat as C
 from . import dehors as DH
 from . import developpement as DV
@@ -51,6 +52,8 @@ class Moyens(Protocol):
     """Ce que l'enquête emprunte au dehors : le modèle, les documents, la collecte. Réel : `MoyensReels` ; joué dans les contrôles."""
 
     async def completer(self, *, consigne: str, message: str, temperature: float, max_jetons: int) -> tuple[Any, float]: ...
+
+    async def cours(self, monnaie: str) -> CN.Cours | None: ...            # demandé seulement hors du dollar
 
     async def dossier(self) -> C.Chemise: ...
 
@@ -161,6 +164,29 @@ class _Passage:
         self.modeles += usd
         return objet
 
+    # ── la monnaie des comptes
+    @property
+    def monnaie(self) -> str:
+        return self.k.monnaie or "USD"
+
+    def consigne_du_carnet(self) -> str:
+        """La consigne de relevé. Hors du dollar : les unités s'écrivent dans la monnaie des comptes, et chaque montant dit la sienne."""
+        unites = ", ".join(CN.referentiel()["unites"])
+        if self.monnaie == "USD":
+            return T.C_CARNET.replace("{max}", str(self.r["faits_par_lecture"])).replace("{unites}", unites).replace("{lignes}", self.noms)
+        s = CN.signe(self.monnaie)
+        return (T.C_CARNET.replace('"unite": "$"', f'"unite": "{s}", "monnaie": "{self.monnaie}"').replace("{max}", str(self.r["faits_par_lecture"]))
+                .replace("{unites}", unites.replace("$", s)).replace("{lignes}", self.noms)
+                + T.C_MONNAIE.replace("{mot}", CN.mot(self.monnaie)).replace("{signe}", s).replace("{code}", self.monnaie))
+
+    async def cours(self) -> CN.Cours | None:
+        """Les cours de change du passage, demandés une fois à la collecte ; aucun pour une société qui compte en dollars."""
+        if self.monnaie == "USD":
+            return None
+        if not hasattr(self, "_cours"):
+            self._cours = await self.moyens.cours(self.monnaie)
+        return self._cours
+
     # ── le carnet
     async def lu(self) -> CN.CarnetLu:
         c = await CN.lire(self.carnet, self.emetteur, le=self.le, ligne=self.ligne)
@@ -215,7 +241,7 @@ class _Passage:
             if not isinstance(f, Mapping):
                 continue
             quoi = f"{f.get('quoi')} ({f.get('perimetre')})"
-            f = {**f, "unite": self._unite(str(f.get("unite") or ""), str(f.get("echelle") or ""))}
+            f = {**f, "unite": self._unite(str(f.get("unite") or "").replace(CN.signe(self.monnaie), "$"), str(f.get("echelle") or ""))}
             ech = "unite" if str(f.get("echelle")) in ("unité", "unités") else str(f.get("echelle") or "")
             e0 = str(f.get("ecrit") or f.get("ecrit_bas") or "")
             if str(f.get("unite") or "").startswith("$") and str(f.get("document")) in docs and D.sans_mot_d_echelle(str(f.get("phrase") or "")):
@@ -250,7 +276,7 @@ class _Passage:
             try:
                 fait = CN.etablir({**f, "echelle": ech, "prevoit_ses_ventes": f.get("prevision_de_ventes_de_la_societe"),
                                    "lignes": [list(self.index[x]) for x in f.get("lignes") or () if x in self.index]},
-                                  emetteur=self.emetteur, lignes_connues=tuple(self.index.values()), le=self.le,
+                                  emetteur=self.emetteur, lignes_connues=tuple(self.index.values()), le=self.le, monnaie=self.monnaie, cours=await self.cours(),
                                   preuve=CN.Preuve(document=doc.empreinte, adresse=doc.adresse, publie_le=doc.publie_le, rang=piece.rang, publieur=piece.cabinet,
                                                    phrase=piece.extrait, passage=_contexte(list(await self.moyens.lignes(doc)), piece.extrait)))
             except CN.FaitRefuse as exc:
@@ -288,8 +314,7 @@ class _Passage:
         return n1 + n2
 
     def message(self, texte: str, faits: Sequence[CA.Grandeur]) -> str:
-        unites = ", ".join(CN.referentiel()["unites"])
-        return (f"SOCIÉTÉ : {self.raison}\n\n{texte}\n\n" + T.C_CARNET.replace("{max}", str(self.r["faits_par_lecture"])).replace("{unites}", unites).replace("{lignes}", self.noms)
+        return (f"SOCIÉTÉ : {self.raison}\n\n{texte}\n\n" + self.consigne_du_carnet()
                 + f"\n\nLE CALCUL AURA BESOIN, selon le chemin que les faits permettront, de :\n{CA.cases_a_remplir()}\nTraduisez ces besoins dans les termes "
                   "du métier de cette société avant de chercher (un « client » peut être un patient, un abonné, un opérateur ; « combien de temps "
                   f"il paie » : une durée de traitement, d'abonnement, d'usage).\n\nQUESTION\n{self.question.texte}"
@@ -375,7 +400,7 @@ class _Passage:
         if not a_faire:
             return 0
         faits = await self.faits()
-        o = await self.appel(T.C_MOTS, f"QUESTION DU MODÈLE\n{self.question.texte}\n\nCE QU'ON SAIT\n{CA.texte(faits[:20])}\n\nMANQUES\n"
+        o = await self.appel(T.C_MOTS, f"QUESTION DU MODÈLE\n{self.question.texte}\n\nCE QU'ON SAIT\n{CA.texte(faits[:20], self.question.monnaie)}\n\nMANQUES\n"
                              + json.dumps([{"id": f"M{n}", "manque": m.quoi} for n, m in enumerate(a_faire, 1)], ensure_ascii=False))
         rs = {x.get("id"): x for x in (o.get("recherches") or () if isinstance(o, Mapping) else ()) if isinstance(x, Mapping)}
         demandes, quoi, notes = [], [], []
@@ -507,6 +532,10 @@ class MoyensReels:
             return None, exc.depense.total_usd
         return o, d.total_usd
 
+    async def cours(self, monnaie: str) -> CN.Cours | None:
+        """Les cours de la banque centrale, tels que la collecte les a rangés ; collectés de nouveau quand ils ont vieilli d'un mois."""
+        return await CH.cours(self.m2, self.m1, self.outils, emetteur=self.emetteur, monnaie=monnaie, le=self.le)
+
     async def dossier(self) -> C.Chemise:
         return await C.chemise(self.m3, emetteur=self.emetteur, fiche_emetteur=await E.lire_fiche(self.m1, self.emetteur))
 
@@ -572,7 +601,7 @@ class _PassageSociete(_Passage):
         if any(n["genre"] == CN.RECHERCHE and n["contenu"]["cherchait"] == cherchait for n in await self.carnet.notes(self.emetteur)):
             return
         connus = await self.connus()
-        consigne = (T.C_CARNET.replace("{max}", str(self.r["faits_par_lecture"])).replace("{unites}", ", ".join(CN.referentiel()["unites"])).replace("{lignes}", self.noms))
+        consigne = self.consigne_du_carnet()
         neufs = await self.relever(
             f"SOCIÉTÉ : {self.raison}\n\n{ch.texte}\n\n{consigne}\n\nQUESTION\nQue coûteront l'activité et la société cet exercice, l'an prochain et à long terme ?"
             "\n\nNE RELEVEZ QUE ce qui éclaire les coûts et la société : (a) ce que la direction PRÉVOIT (marge brute, dépenses d'exploitation, taux d'impôt, investissements, "
@@ -592,11 +621,11 @@ async def juger_la_societe(k: m7.Classeur, *, emetteur: str, raison_sociale: str
     p = _PassageSociete(k, emetteur, raison_sociale, moyens, carnet, le, float(referentiel()["enquete"]["plafond_usd"]) if plafond_usd is None else plafond_usd)
     if lire_le_dossier:
         await p.lire_les_couts()
-    ventes = [f"{D._nom(k, e.ligne)} : " + " ; ".join(f"{a['colonne']} {a['central'] / 1e9:,.2f} Md$" for a in e.contenu["annees"]) for e in estimations if e.etat == "en_vigueur"]
+    ventes = [f"{D._nom(k, e.ligne)} : " + " ; ".join(f"{a['colonne']} {a['central'] / 1e9:,.2f} Md{CN.signe(p.monnaie)}" for a in e.contenu["annees"]) for e in estimations if e.etat == "en_vigueur"]
     r = referentiel()["repere"]
     cons = [(c.colonne, c.central) for c in k.cases if c.ligne == tuple(r["ligne"]) and c.variable == r["consensus"] and c.central]
     if cons:
-        ventes.append("toute la société, consensus des analystes : " + " ; ".join(f"{c} {v / 1e9:,.2f} Md$" for c, v in cons))
+        ventes.append("toute la société, consensus des analystes : " + " ; ".join(f"{c} {v / 1e9:,.2f} Md{CN.signe(p.monnaie)}" for c, v in cons))
     connus = await p.connus()
     par_annee = {f"{'×'.join(e.ligne)} {a['colonne']}": a["central"] for e in estimations if e.etat == "en_vigueur" for a in e.contenu["annees"]}
     anciennes = (derniere or {}).get("ventes_prevues") or par_annee

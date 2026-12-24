@@ -189,7 +189,7 @@ def _touche_un_axe(membres: tuple[tuple[str, str], ...], referentiel: Ventilatio
     return any(a in axes_connus for a, _ in membres)
 
 
-_PREFIXE_GABARIT = "us-gaap:"
+_PREFIXES_GABARIT = ("us-gaap:", "ifrs-full:")   # le référentiel international depuis le 2026-12-24
 
 
 def _ligne_du_concept(concept: str, concepts_ligne: dict[str, str]) -> Optional[str]:
@@ -197,9 +197,9 @@ def _ligne_du_concept(concept: str, concepts_ligne: dict[str, str]) -> Optional[
     `us-gaap:`, la seule que `fetch_company_facts`/le socle lisent) ; `FaitDimensionne.concept` est
     résolu AVEC son préfixe (#3 de `ventilation_xbrl`). On ôte le préfixe `us-gaap:` avant de
     chercher — un concept d'une autre taxonomie (`srt:`, `dei:`…) n'appartient à aucune recette."""
-    if not concept.startswith(_PREFIXE_GABARIT):
+    if not concept.startswith(_PREFIXES_GABARIT):
         return None
-    return concepts_ligne.get(concept[len(_PREFIXE_GABARIT):])
+    return concepts_ligne.get(concept.split(":", 1)[1])
 
 
 # ── §4 bis — les faits XBRL de regroupement d'entreprises, DÉJÀ LUS avec les dépôts ───────────────

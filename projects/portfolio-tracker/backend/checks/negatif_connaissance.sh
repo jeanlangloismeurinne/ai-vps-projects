@@ -98,6 +98,7 @@ mutations=(
 "$L¦        return Texte(IMPOSSIBLE, raison=\"pdf_sans_texte\"¦        return Texte(IMPOSSIBLE, raison=\"vide\"¦[K3] PDF sans texte"
 # [K3] un PDF chiffré n'est plus nommé.
 "$L¦        if lecteur.is_encrypted:¦        if False:¦[K3] PDF chiffré"
+"$L¦_USAGE_PRIVE.sub(\" \", brute)¦brute¦[K3] un caractère d'usage privé"
 # [K3] la version de la bibliothèque n'est plus vérifiée.
 "$L¦    if pypdf.__version__ != regle[\"version_bibliotheque\"]:¦    if False:¦[K3] bibliothèque PDF d'une autre version"
 # [K3] relue en JSON, une lecture de PDF ne revient plus à l'identique.

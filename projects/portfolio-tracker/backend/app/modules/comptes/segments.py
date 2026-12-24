@@ -303,7 +303,7 @@ def ventiler(socle: Mapping[str, Any], gabarit: SC.Gabarit, rapports: Sequence[M
     rapport lisible."""
     vref = referentiel_de_ventilation(ref)
     max_membres = int(ref["decoupages_superposes"]["max_membres"])
-    depots, document_de, illisibles = balisage.depots(rapports)
+    depots, document_de, illisibles = balisage.depots(rapports, ref.get("notes_en_tableaux"))
     if not depots:
         return None, illisibles
     releve = VT.relever(depots, gabarit, vref, dict(socle))

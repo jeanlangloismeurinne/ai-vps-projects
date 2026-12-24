@@ -276,7 +276,9 @@ def tous(*, clef_agregateur: str = "") -> list[Adaptateur]:
     """Les adaptateurs construits, dans un ordre stable. Le cœur les range par famille. La clef de l'agrégateur vient
     de l'appelant (la configuration du service) ; sans elle, l'agrégateur dit qu'il ne peut pas être consulté."""
     from .agregateur import Agregateur
+    from .banque_centrale import BanqueCentrale
+    from .registre_esef import RegistreEsef
     from .registre_sec import RegistreSec
     from .site import SiteEmetteur
     from .web import Web
-    return [RegistreSec(), SiteEmetteur(), Agregateur(clef_agregateur), Web()]
+    return [RegistreSec(), RegistreEsef(), BanqueCentrale(), SiteEmetteur(), Agregateur(clef_agregateur), Web()]

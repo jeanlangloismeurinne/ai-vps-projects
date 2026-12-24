@@ -12,16 +12,17 @@ const BTN = 'px-3 py-1.5 text-xs font-semibold rounded-lg text-white disabled:op
 const LIEN = 'text-xs text-emerald-400 hover:text-emerald-300'
 
 const nb = (v, d) => Number(v).toLocaleString('fr-FR', { minimumFractionDigits: 0, maximumFractionDigits: d })
+let signe = '$'   // la monnaie des comptes de la société affichée, posée au rendu
 function dollars(v) {
   if (v === null || v === undefined) return '—'
   const a = Math.abs(v)
-  return a >= 1e9 ? `${nb(v / 1e9, a >= 1e11 ? 0 : a >= 1e10 ? 1 : 2)} Md$` : `${nb(v / 1e6, a >= 1e8 ? 0 : 1)} M$`
+  return a >= 1e9 ? `${nb(v / 1e9, a >= 1e11 ? 0 : a >= 1e10 ? 1 : 2)} Md${signe}` : `${nb(v / 1e6, a >= 1e8 ? 0 : 1)} M${signe}`
 }
 // Comment un jugement se lit et se saisit, selon son unité : [facteur à l'écran, suffixe, décimales].
 function echelle(u) {
   if (['part', '%', '(0-1)', '%/an', 'ajout'].includes(u)) return [100, ' %', 1]
   if (u === 'croissance') return [100, ' % par trimestre', 1]
-  if (u === '$' || u === '$/an') return [1e-6, ' M$', 1]
+  if (u === '$' || u === '$/an') return [1e-6, ` M${signe}`, 1]
   if (u === 'année') return [1, '', 0]
   if (u === 'an') return [1, ' an', 2]
   return [1, '', 2]
@@ -225,6 +226,7 @@ export default function EnqueteEmetteur({ emetteur }) {
   if (!vue) return <p className="text-sm text-gray-500">Chargement de la synthèse…</p>
   if (!vue.page) return <EmptyState title="Pas encore de synthèse" description={vue.attente || vue.erreur || 'Le classeur doit être établi d’abord.'} />
   const p = (apercu || vue).page
+  signe = p.signe || '$'
   const cols = p.ventes.colonnes
   const ajouter = (c, j) => rejouer([...corrections, { c, dit: `${j.nom} — ${j.quoi}` }])
   const rendre = (js, numeroter) => js.map((j, i) => <Jugement key={id(j)} j={j} rang={numeroter ? i + 1 : null} cols={cols} motifMin={vue.motif_min} onAjouter={ajouter} />)

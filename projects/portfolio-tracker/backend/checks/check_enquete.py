@@ -45,7 +45,7 @@ def classeur(ventes, consensus=None, total=None):
     if consensus:
         cases.append(N(ligne=tuple(r["ligne"]), variable=r["consensus"], colonne="A2", bas=consensus * .9, central=consensus, haut=consensus * 1.1))
     lg = N(cle=L, nom="Alpha un", parent=None)
-    return N(colonnes=cols, cases=cases, colonnes_publiees=lambda: cols, ligne=lambda x: lg if x == L else None, raccords=[N(colonne="T3", total=total)],
+    return N(monnaie="", colonnes=cols, cases=cases, colonnes_publiees=lambda: cols, ligne=lambda x: lg if x == L else None, raccords=[N(colonne="T3", total=total)],
              case=lambda li, v, c: next((x for x in cases if (x.ligne, x.variable, x.colonne) == (tuple(li), v, c)), None))
 
 

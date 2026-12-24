@@ -18,9 +18,12 @@ from __future__ import annotations
 import copy
 import json
 import re
+from contextvars import ContextVar
 from datetime import date
 from pathlib import Path
 from typing import Any, Mapping
+
+from app.modules.comptes import contrat as m4
 
 from . import contrat as F
 
@@ -87,10 +90,13 @@ valider = _valider
 
 # ── Lecture des comptes ──────────────────────────────────────────────────────────────────────────────
 
+_SIGNE: ContextVar[str] = ContextVar("signe", default="$")      # la monnaie des comptes lus, posée par `etablir`
+
+
 def _m(v: float | None) -> str:
     if v is None:
         return "n.d."
-    return f"{v / 1e6:,.0f} M$".replace(",", " ")
+    return f"{v / 1e6:,.0f} M{_SIGNE.get()}".replace(",", " ")
 
 
 def _mois_entre(a: str, b: str) -> float:
@@ -423,6 +429,7 @@ def etablir(comptes: Any, *, specialite: str = "", prevision: F.Prevision | None
     if lu_autonomie is not None:
         prevision = _prevision_lue(lu_autonomie)
     lib = _libelles(ref)
+    _SIGNE.set(m4.signe(getattr(comptes, "monnaie", "")))
     par_id = {
         "autonomie": _textes_sans_comptes(_autonomie(comptes, ref, lib["autonomie"], prevision, lu_autonomie),
                                           lu_autonomie),
@@ -432,7 +439,7 @@ def etablir(comptes: Any, *, specialite: str = "", prevision: F.Prevision | None
         "competence": _competence(comptes, ref, lib["competence"], specialite),
     }
     return F.Filtres(emetteur=comptes.emetteur, filtres=tuple(par_id[f["id"]] for f in ref["filtres"]),
-                     comptes_document=comptes.document, comptes_version_contrat=comptes.version_contrat,
+                     signe=_SIGNE.get(), comptes_document=comptes.document, comptes_version_contrat=comptes.version_contrat,
                      version_referentiel=str(ref["version"]),
                      lecture_modele=lectures.modele if lectures else "", lecture_le=lectures.le if lectures else "",
                      depense=lectures.depense if lectures else F.Depense())

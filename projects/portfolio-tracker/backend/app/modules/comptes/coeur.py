@@ -20,6 +20,7 @@ Aucun concept comptable, formulaire ni société n'est écrit ici : ils sont dan
 from __future__ import annotations
 
 import json
+import re
 from dataclasses import asdict, replace
 from functools import lru_cache
 from pathlib import Path
@@ -63,6 +64,36 @@ def _familles() -> dict[str, dict[str, Any]]:
 @lru_cache(maxsize=4)
 def _gabarit(nom: str) -> SC.Gabarit:
     return SC.charger_gabarit(ICI / nom)
+
+
+# ── 0. La monnaie des comptes ───────────────────────────────────────────────────
+
+_MONNAIE = re.compile(r"^([A-Z]{3})(?:/shares)?$")
+
+
+def monnaie_des_comptes(faits: Mapping[str, Any]) -> tuple[str, dict[str, Any]]:
+    """La monnaie dans laquelle la société tient ses comptes : celle de son total de l'actif le plus récent (à
+    défaut, de son résultat net). Les montants déposés dans une autre (une conversion « pour la commodité du
+    lecteur ») sont écartés : une grille ne mélange pas deux monnaies. « » : aucune monnaie lisible, rien n'est
+    écarté. Rend (code à trois lettres, faits)."""
+    gabarit = _gabarit(_familles()[referentiel()["familles"]["par_defaut"]]["gabarit"])
+    monnaie = ""
+    for ancre in (LIGNE_ANCRE_BILAN, LIGNE_ANCRE_EXERCICES):
+        points = [(str(p.get("end") or ""), m.group(1)) for r in gabarit.lignes[ancre].recettes for c in r
+                  for p in faits.get(c) or () if (m := _MONNAIE.match(str(p.get("unit") or "")))]
+        if points:
+            derniere = max(fin for fin, _ in points)
+            du_jour = sorted(m for fin, m in points if fin == derniere)
+            monnaie = max(sorted(set(du_jour)), key=lambda m: (du_jour.count(m),
+                                                              sum(1 for _, x in points if x == m)))
+            break
+    if not monnaie:
+        return "", dict(faits)
+
+    def garde(p: Mapping[str, Any]) -> bool:
+        m = _MONNAIE.match(str(p.get("unit") or ""))
+        return m is None or m.group(1) == monnaie
+    return monnaie, {c: gardes for c, points in faits.items() if (gardes := [p for p in points or () if garde(p)])}
 
 
 # ── 1. La famille de comptes ──────────────────────────────────────────────────────────────────────
@@ -217,6 +248,8 @@ def _manques_des_comptes(socle: SC.SocleComptes, refus: list[str]) -> list[Manqu
 def _lire_rapports(rapports: Sequence[Mapping[str, Any]]) -> tuple[list[Rapport], list[str]]:
     lus, illisibles = [], []
     for x in rapports:
+        if x.get("annuel_balise") is not None:
+            continue                # rapport européen : ses titres sont une ligne de son bilan (`_titres`)
         try:
             lus.append(lire_rapport(x["fichiers"], document=x["document"], depot=x.get("depot") or "",
                                     publie_le=x.get("publie_le") or ""))
@@ -245,8 +278,8 @@ def _bilan_clos(r: Rapport, concepts_actif: tuple[str, ...]) -> str:
     return max((i for i in r.instants() if any(r.valeur(c, i) is not None for c in concepts_actif)), default="")
 
 
-def _titres(socle: SC.SocleComptes, gabarit: SC.Gabarit, rapports: list[Rapport], illisibles: list[str]
-            ) -> tuple[list[Participation], dict[tuple[str, str], SC.Cellule], list[Classement], list[Manque]]:
+def _titres(socle: SC.SocleComptes, gabarit: SC.Gabarit, rapports: list[Rapport], illisibles: list[str],
+            europeens: set[str] = frozenset()) -> tuple[list[Participation], dict[tuple[str, str], SC.Cellule], list[Classement], list[Manque]]:
     """La règle générale des titres de participation, instant par instant. Parmi les rapports qui
     couvrent le bilan, fait foi celui qui SITUE LE PLUS de titres (séparés, déjà hors du capital ou rangés
     dans une autre ligne : l'emplacement est lu) ; à égalité, celui qui en MENTIONNE le plus (un rapport
@@ -257,7 +290,9 @@ def _titres(socle: SC.SocleComptes, gabarit: SC.Gabarit, rapports: list[Rapport]
     de 2025 laisse 3 387 M sans emplacement que le rapport annuel suivant situe, en comparatif ; et le
     rapport annuel de 2023 ne dit rien de 288 M que le suivant nomme. Le critère est l'emplacement lu,
     pas la séparation : des titres déjà hors du capital comptent autant que des titres séparés. Un instant
-    sans rapport n'est pas touché (le côté prudent)."""
+    sans rapport n'est pas touché (le côté prudent). Un bilan lu dans un rapport EUROPÉEN (`europeens` : leurs
+    dépôts) n'est pas un manque : le référentiel international présente les titres mis en équivalence et les
+    actifs financiers à long terme sur leurs propres lignes, que la grille sort déjà du capital."""
     ref = referentiel()["titres_de_participation"]
     lib = referentiel()["manques"]
     racine = lambda cle: tuple(c for r in gabarit.lignes[ref["racines"][cle]].recettes for c in r)
@@ -269,6 +304,9 @@ def _titres(socle: SC.SocleComptes, gabarit: SC.Gabarit, rapports: list[Rapport]
     for p in (p for p in socle.periodes if p.cadrage == "instant"):
         couvrants = [r for r in rapports if any(r.valeur(c, p.fin) is not None for c in concepts_actif)]
         if not couvrants:
+            actif = socle.cellules.get((LIGNE_ANCRE_BILAN, p.id))
+            if actif is not None and any(l.get("accn") in europeens for l in actif.lectures):
+                continue
             non_lus.append(p.fin)
             continue
         lu_par = {l["concept"]: c.ligne for c in socle.cellules.values() if c.periode == p.id
@@ -335,6 +373,7 @@ def etablir(faits: Mapping[str, Any], *, emetteur: str, document: str, code_acti
                        manques=(Manque("sans_donnees_structurees", lib["sans_donnees_structurees"]["libelle"],
                                        "aucun concept lu", lib["sans_donnees_structurees"]["genre"] or ""),),
                        version_referentiel=version_ref)
+    monnaie, faits = monnaie_des_comptes(faits)
     famille = determiner_famille(faits, code_activite=code_activite, correction=correction)
     if not famille.a_un_gabarit:
         return Comptes(emetteur, FAMILLE_SANS_GABARIT, famille, document,
@@ -347,7 +386,8 @@ def etablir(faits: Mapping[str, Any], *, emetteur: str, document: str, code_acti
     periodes, refus = _periodes(faits, gabarit)
     socle = SC.reconstituer(dict(faits), gabarit, reclassements=reclassements, periodes=(periodes, refus))
     lus, illisibles = _lire_rapports(rapports)
-    titres, imposees, par_regle, manques_titres = _titres(socle, gabarit, lus, illisibles)
+    europeens = {x.get("depot") for x in rapports if x.get("annuel_balise") is not None}
+    titres, imposees, par_regle, manques_titres = _titres(socle, gabarit, lus, illisibles, europeens)
     if imposees:
         socle = SC.reconstituer(dict(faits), gabarit, reclassements=reclassements, periodes=(periodes, refus),
                                 imposees=imposees)
@@ -364,7 +404,7 @@ def etablir(faits: Mapping[str, Any], *, emetteur: str, document: str, code_acti
         periodes=tuple(Periode(p.id, p.nature, p.cadrage, p.fin, p.libelle) for p in socle.periodes),
         cases=cases, bouclages=bouclages, classements=classements, manques=tuple(manques),
         participations=tuple(titres),
-        version_gabarit=socle.version_gabarit, version_referentiel=version_ref)
+        version_gabarit=socle.version_gabarit, version_referentiel=version_ref, monnaie=monnaie)
     if etat != RECONSTITUES:
         return comptes
     ventilation, illisibles_v = SG.ventiler(_structure(comptes), gabarit, rapports, referentiel())

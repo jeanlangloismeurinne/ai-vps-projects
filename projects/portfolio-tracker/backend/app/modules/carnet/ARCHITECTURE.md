@@ -43,3 +43,11 @@ Arbitrage de l'utilisateur (2026-12-23) : **conservé par société, lu par lign
 - **Les faits du monde sont rangés chez la société qui les a cherchés** ; leur partage entre sociétés reste à faire.
 - Le document entier n'est pas gardé : si la page change, seuls la phrase et son passage prouvent.
 - Le périmètre est ce que la lecture en dit ; le code ne vérifie pas son sens.
+
+## La monnaie (contrat 1.4.0, 2026-12-24)
+
+*Ce que ferait un vrai fonds* : une étude de marché en dollars sert aussi pour une société en euros ; l'analyste garde le chiffre
+publié et note à côté sa conversion et le cours. Dans les unités et les dimensions, « $ » veut dire « la monnaie des comptes ». Pour
+une société hors dollar, chaque montant dit sa monnaie (le signe collé au nombre l'emporte) ; le code convertit au cours moyen de la
+période, ou du mois de publication pour une année à venir ; sans cours, il refuse. Une société en dollars : rien n'a changé.
+Garde : `check_europe.py` [U4].

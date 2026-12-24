@@ -878,7 +878,8 @@ def etablir(carte: m6.Carte, gestes: Sequence[m6.Geste], comptes: m4.Comptes | N
         raccords=tuple(raccords), contraintes=tuple(contraintes), ponts=tuple(ponts), suivis=tuple(suivis),
         commande=tuple(_commande(lignes, cases, cols, carte, ref, raccords)), ecartes=tuple(ecartes), signaux=tuple(signaux),
         raison=raison, carte=empreinte_de_la_carte(carte, gestes), comptes=empreinte_des_comptes(comptes),
-        specialite=specialite, version_referentiel=str(ref["version"]), consensus=empreinte_du_consensus(consensus))
+        specialite=specialite, version_referentiel=str(ref["version"]), consensus=empreinte_du_consensus(consensus),
+        monnaie=comptes.monnaie if comptes is not None else "")
 
 
 # ── Ce qui fait qu'un classeur est le même (lot 2 : la clé de son rangement) ───────────────────────

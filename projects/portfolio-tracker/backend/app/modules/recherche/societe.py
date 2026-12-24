@@ -15,6 +15,7 @@ from dataclasses import dataclass
 from typing import Any, Mapping, Sequence
 
 from app.modules.calcul import contrat as CA
+from app.modules.carnet import contrat as CN
 from app.modules.classeur import contrat as m7
 
 from . import coeur
@@ -75,18 +76,18 @@ def borne(variable: str, b: float, c: float, h: float) -> str:
     return ""
 
 
-def _n(x: float, variable: str) -> str:
-    return f"{x / 1e9:,.2f} Md$" if variable in ("montant_annuel", "depense_de_developpement") and abs(x) >= 1e9 else f"{x / 1e6:,.1f} M$" if variable in ("montant_annuel", "depense_de_developpement") else f"{100 * x:.2f} %"
+def _n(x: float, variable: str, s: str = "$") -> str:
+    return f"{x / 1e9:,.2f} Md{s}" if variable in ("montant_annuel", "depense_de_developpement") and abs(x) >= 1e9 else f"{x / 1e6:,.1f} M{s}" if variable in ("montant_annuel", "depense_de_developpement") else f"{100 * x:.2f} %"
 
 
-def message(ds: Sequence[Demande], *, raison: str, le: str, colonnes: Mapping[str, str], ventes: str, faits: str) -> str:
+def message(ds: Sequence[Demande], *, raison: str, le: str, colonnes: Mapping[str, str], ventes: str, faits: str, monnaie: str = "$") -> str:
     ref = m7.referentiel()["variables"]
     blocs = []
     for d in ds:
         v = d.moteur or "croissance_de_long_terme"
-        h = " ; ".join(f"{c} : {_n(x, d.moteur) if d.moteur else f'{x / 1e9:,.2f} Md$'}" for c, x in d.historique) or "rien de publié"
+        h = " ; ".join(f"{c} : {_n(x, d.moteur, monnaie) if d.moteur else f'{x / 1e9:,.2f} Md{monnaie}'}" for c, x in d.historique) or "rien de publié"
         lim = coeur.referentiel()["societe"]["bornes"].get(d.horizon) if d.horizon else None
-        blocs.append(f"{d.id} — {d.nom} : {ref[v]['libelle']} ({ref[v]['unite']}). {ref[v]['definition']}"
+        blocs.append(f"{d.id} — {d.nom} : {ref[v]['libelle']} ({ref[v]['unite'].replace('$', monnaie)}). {ref[v]['definition']}"
                      + (" Cette dépense fait PARTIE de la recherche et développement de la société, jamais en plus." if v == "depense_de_developpement" else "")
                      + f"\n   Historique : {h}\n   À donner : {', '.join(d.periodes)}" + (f" ({HORIZON[d.horizon]} : entre {lim[0]:g} et {lim[1]:g})" if lim else ""))
     return (f"SOCIÉTÉ : {raison}. Nous sommes le {le}.\nEXERCICES : " + " ; ".join(f"{c} = exercice clos le {f}" for c, f in colonnes.items())
@@ -178,8 +179,9 @@ async def juger(appel: Any, k: m7.Classeur, *, raison: str, le: str, ventes: str
     if not reste:
         return tuple(gardees[d.id] for d in ds), ()
     cols = {c.id: c.fin for c in k.colonnes if c.genre == m7.PROJECTION and any(c.id in d.periodes for d in ds)}
-    msg = message(reste, raison=raison, le=le, colonnes=cols, ventes=ventes, faits="\n".join(faits.values()))
+    msg = message(reste, raison=raison, le=le, colonnes=cols, ventes=ventes, faits="\n".join(faits.values()), monnaie=CN.signe(k.monnaie))
+    consigne = CONSIGNE if (k.monnaie or "USD") == "USD" else CONSIGNE.replace("un montant en dollars entiers", f"un montant en {CN.mot(k.monnaie)} entiers")
     n = int(coeur.referentiel()["societe"]["reponses"])
-    neuves, manques = retenir(k, reste, await asyncio.gather(*(appel(CONSIGNE, msg, 0.3) for _ in range(n))))
+    neuves, manques = retenir(k, reste, await asyncio.gather(*(appel(consigne, msg, 0.3) for _ in range(n))))
     par = {**gardees, **{j.demande.id: j for j in neuves}}
     return tuple(par[d.id] for d in ds if d.id in par), manques

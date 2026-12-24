@@ -20,7 +20,7 @@ from app.modules.chef_de_dossier.contrat import (
 from app.modules.recueil import contrat as R
 
 from . import coeur
-from .adaptateurs.donnees_structurees import DonneesIllisibles, faits as lire_faits
+from .adaptateurs.donnees_structurees import DonneesIllisibles, annuel_balise, faits as lire_faits, reunir
 from .contrat import RECONSTITUES, VueComptes
 from .rapport_detaille import RapportIllisible, separer
 
@@ -29,19 +29,22 @@ def _entrees() -> Mapping[str, Any]:
     return coeur.referentiel()["entrees"]
 
 
-async def _pieces(recueil_depot: Any, emetteur: str) -> tuple[Any, list[Any]]:
-    """Les pièces du recueil que M4 lit, sans leur contenu : les données structurées les plus récentes (ou
-    None) et les pièces des rapports détaillés. Détenteur unique (lecture et `entrees`)."""
+async def _pieces(recueil_depot: Any, emetteur: str) -> tuple[list[Any], list[Any]]:
+    """Les pièces du recueil que M4 lit, sans leur contenu : les données structurées, de la plus ancienne à la
+    plus récente (la dernière version de CHAQUE dépôt : le registre américain tient une série unique, l'Europe un
+    dépôt par exercice), et les pièces des rapports détaillés. Détenteur unique (lecture et `entrees`)."""
     ref = _entrees()
     recueil = await R.lire_recueil(recueil_depot, emetteur)
     documents = list({d.empreinte: d for rep in recueil.reponses for d in rep.documents}.values())
     structurees = sorted((d for d in documents if d.genre == ref["donnees_structurees"]),
                          key=lambda d: (d.provenance.publie_le, d.collecte_le, d.empreinte))
-    return (structurees[-1] if structurees else None), [d for d in documents if d.genre in ref["rapports_detailles"]]
+    par_depot = {d.provenance.identifiant or d.provenance.adresse: d for d in structurees}
+    gardees = sorted(par_depot.values(), key=lambda d: (d.provenance.publie_le, d.collecte_le, d.empreinte))
+    return gardees, [d for d in documents if d.genre in ref["rapports_detailles"]]
 
 
-def _signature(dernier: Any, pieces: Sequence[Any]) -> tuple[str, ...]:
-    return tuple(sorted({*([dernier.empreinte] if dernier is not None else []), *(d.empreinte for d in pieces)}))
+def _signature(structurees: Sequence[Any], pieces: Sequence[Any]) -> tuple[str, ...]:
+    return tuple(sorted({*(d.empreinte for d in structurees), *(d.empreinte for d in pieces)}))
 
 
 async def entrees(recueil_depot: Any, emetteur: str) -> tuple[str, ...]:
@@ -51,19 +54,23 @@ async def entrees(recueil_depot: Any, emetteur: str) -> tuple[str, ...]:
 
 
 async def lire_entrees(recueil_depot: Any, emetteur: str) -> tuple[dict[str, Any], str, list[dict[str, Any]]]:
-    """Ce que M4 lit dans le recueil : les faits des données structurées les plus récentes (et leur
-    document), et les rapports détaillés, un par dépôt (pièces réunies, chaque pièce une fois)."""
+    """Ce que M4 lit dans le recueil : les faits des données structurées (et le document le plus récent), et les rapports détaillés, un par dépôt (pièces réunies, chaque pièce une fois)."""
     ref = _entrees()
-    dernier, pieces = await _pieces(recueil_depot, emetteur)
-    faits: dict[str, Any] = {}
-    document = ""
-    if dernier is not None:
-        faits = lire_faits(await R.lire_contenu(recueil_depot, dernier.empreinte), ref["taxonomies"])
-        document = dernier.empreinte
+    structurees, pieces = await _pieces(recueil_depot, emetteur)
+    series, europeens = [], []
+    document = structurees[-1].empreinte if structurees else ""
+    for d in structurees:
+        contenu = await R.lire_contenu(recueil_depot, d.empreinte)
+        depot = d.provenance.identifiant or d.empreinte
+        series.append(lire_faits(contenu, ref["taxonomies"], publie_le=d.provenance.publie_le, depot=depot))
+        if annuel_balise(contenu):
+            europeens.append({"document": d.empreinte, "depot": depot, "formulaire": "",
+                              "publie_le": d.provenance.publie_le, "annuel_balise": contenu})
+    faits = reunir(series)
     par_depot: dict[str, list[Any]] = {}
     for d in pieces:
         par_depot.setdefault(d.provenance.identifiant or d.empreinte, []).append(d)
-    rapports = []
+    rapports = list(europeens)
     for depot, pieces in sorted(par_depot.items()):
         fichiers: dict[str, bytes] = {}
         empreinte_de: dict[str, str] = {}

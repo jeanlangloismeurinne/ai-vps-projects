@@ -17,9 +17,10 @@ from . import coeur as K
 from . import contrat as C
 from .contrat import FormuleRefusee as Non
 
+# « ¤ » : la monnaie des comptes de la société, dite par `contrat.dire` au bord du module (« $ », « € ») ; la dimension, elle, s'écrit toujours « $ ».
 # Les unités que les cases demandent : unité → (dimension,).
-_UNITES = {"$/an": ({"$": 1, "an": -1},), "unités": ({"unite": 1},), "unités/an": ({"unite": 1, "an": -1},), "$/unité": ({"$": 1, "unite": -1},),
-           "$/unité/an": ({"$": 1, "unite": -1, "an": -1},), "part": ({},), "croissance": ({},), "an": ({"an": 1},)}
+_UNITES = {"¤/an": ({"$": 1, "an": -1},), "unités": ({"unite": 1},), "unités/an": ({"unite": 1, "an": -1},), "¤/unité": ({"$": 1, "unite": -1},),
+           "¤/unité/an": ({"$": 1, "unite": -1, "an": -1},), "part": ({},), "croissance": ({},), "an": ({"an": 1},)}
 
 
 @dataclass(frozen=True)
@@ -66,12 +67,12 @@ def carnet_texte(F):
 FLUX={"$":1,"an":-1}
 GAB={
  "prolonger_les_ventes":{"quand":"l'activité se vend depuis au moins deux trimestres",
-   "cases":{"ventes_recentes":("$/an","le rythme de ventes de la LIGNE demandée, période publiée la plus récente",True),
+   "cases":{"ventes_recentes":("¤/an","le rythme de ventes de la LIGNE demandée, période publiée la plus récente",True),
             "croissances_observees":("croissance","les croissances d'un trimestre sur l'autre de cette ligne, les plus récentes",True)},
    "jugements":{"croissance_par_trimestre":("croissance","croissance moyenne PAR TRIMESTRE de la ligne, entre la dernière période publiée et le milieu de la fenêtre")}},
  "abonnes_prix":{"quand":"les clients paient en continu (abonnement, location, usage) et leur nombre est publié",
    "cases":{"base_de_clients":("unités","le nombre de clients actifs, le plus récent",True),
-            "prix":("$/unité/an","ce que paie un client par an, encaissé (ou affiché, avec la remise)",True),
+            "prix":("¤/unité/an","ce que paie un client par an, encaissé (ou affiché, avec la remise)",True),
             "remise":("part","la remise entre prix affiché et prix encaissé, si le prix est un prix affiché",False)},
    "jugements":{"evolution_de_la_base":("ratio","nombre moyen de clients pendant la fenêtre ÷ nombre actuel"),
                 "evolution_du_prix":("ratio","prix moyen encaissé par client pendant la fenêtre ÷ prix actuel (1 = inchangé)")}},
@@ -79,16 +80,16 @@ GAB={
    "cases":{"population":("unités/an","les clients possibles : combien de nouveaux par an",True),
             "part_concernee":("part","la part de cette population visée par la ligne demandée",False),
             "clients_deja_servis":("unités/an","les clients que la société a déjà servis sur cette ligne, sur une période dite",False),
-            "prix":("$/unité/an ou $/unité","le prix par client",True),
+            "prix":("¤/unité/an ou ¤/unité","le prix par client",True),
             "remise":("part","la remise entre prix affiché et prix encaissé, si le prix est un prix affiché",False),
             "duree":("an","combien de temps un client paie (un usage, un traitement, un contrat) — jamais une survie ni une garantie",False)},
    "jugements":{"part_servie":("part","part des clients concernés que la société servira pendant la fenêtre"),
                 "part_concernee":("part","part de la population visée par la ligne"),"remise":("part","remise entre prix affiché et encaissé"),
                 "duree":("an","durée de paiement d'un client, en ANNÉES")}},
  "depense_des_clients":{"quand":"on connaît le budget des clients pour la fenêtre et pour une période récente",
-   "cases":{"depense_visee":("$/an","le budget des clients pour la fenêtre demandée",True),
-            "depense_recente":("$/an","le MÊME budget, mêmes clients, pour l'année en cours",True),
-            "ventes_recentes":("$/an","les ventes de la LIGNE sur cette même année en cours",True)},
+   "cases":{"depense_visee":("¤/an","le budget des clients pour la fenêtre demandée",True),
+            "depense_recente":("¤/an","le MÊME budget, mêmes clients, pour l'année en cours",True),
+            "ventes_recentes":("¤/an","les ventes de la LIGNE sur cette même année en cours",True)},
    "jugements":{"evolution_de_la_part":("ratio","part du budget qui revient à la ligne pendant la fenêtre ÷ part actuelle (1 = inchangée)")}}}
 # Un produit pas encore vendu, supposé approuvé : chaque restriction de la population a son nom et ne sert qu'une fois.
 FILTRES={"profil":"la part qui a la caractéristique visée par ce produit (une mutation, une taille d'entreprise, un type de machine)",
@@ -97,7 +98,7 @@ FILTRES={"profil":"la part qui a la caractéristique visée par ce produit (une 
 PIC={"clients_par_filtres":{"quand":"un produit pas encore vendu, supposé approuvé, à l'année de ses plus hautes ventes",
    "cases":{"population":("unités/an","la population de départ : combien de clients possibles nouveaux par an, sur un territoire dit",True),
             **{k:("part",v,False) for k,v in FILTRES.items()},
-            "prix":("$/unité/an ou $/unité","le prix par client de ce produit ; à défaut celui, réellement pratiqué, du produit le plus proche",True),
+            "prix":("¤/unité/an ou ¤/unité","le prix par client de ce produit ; à défaut celui, réellement pratiqué, du produit le plus proche",True),
             "remise":("part","la remise entre prix affiché et prix encaissé, si le prix est un prix affiché",False),
             "duree":("an","combien de temps un client paie EN MOYENNE — jamais une survie, jamais une durée maximale",False)},
    "jugements":{**{k:("part",v) for k,v in FILTRES.items()},"part_servie":("part","part de ces clients que CE produit servira, face aux concurrents et aux autres produits de la société"),
@@ -105,7 +106,7 @@ PIC={"clients_par_filtres":{"quand":"un produit pas encore vendu, supposé appro
                 "reste_du_monde":("ajout","ventes que la société fera elle-même HORS du territoire de la population ÷ ventes sur ce territoire (0 : aucune ; prix et accès y diffèrent souvent beaucoup)")}}}
 # Au-delà de ce que les faits portent : l'année d'avant, et une croissance qui s'use. Jamais proposé au choix : seulement quand rien d'autre ne tient.
 SUITE={"suite_de_l_annee":{"quand":"aucun budget ni clientèle publié ne porte sur cette année",
-   "cases":{"ventes_annee_avant":("$/an","notre estimation de l'année d'avant",True)},
+   "cases":{"ventes_annee_avant":("¤/an","notre estimation de l'année d'avant",True)},
    "jugements":{"croissance_annuelle":("croissance","croissance de cette année sur la précédente ; une activité qui grandit vite ralentit d'année en année, et ne dépasse pas durablement ce que ses clients peuvent payer")}}}
 DEF={**GAB,**PIC,**SUITE}
 NATURES=("observe","maximum","seuil","suppose","provisoire")
@@ -156,7 +157,7 @@ Répondez par un objet JSON : {"gabarits": [{"gabarit": "…", "utilisable": tru
 C_JUGE="""Vous êtes analyste dans un fonds. Un calcul est posé ; il lui manque les JUGEMENTS listés. Pour chacun, donnez bas < central < haut : le central est votre meilleure estimation, bas et haut les valeurs que vous seriez surpris de voir dépassées. Partez des REPÈRES CALCULÉS et des faits ; ne contredisez un repère qu'avec une raison. Répondez par un objet JSON : {"jugements": {"<nom>": {"bas": 0, "central": 0, "haut": 0, "appui": "…"}}}"""
 def unites_ok(dim,attendu): return any(dim==_UNITES[u][0] for u in attendu.split(" ou "))
 def brut(t):
-    m=re.search(r"publié : ([-\d.,e+]+)( Md| M)? (\$|unités) sur ([\d.]+) jours",t.quoi)
+    m=re.search(r"publié : ([-\d.,e+]+)( Md| M)? ([$€£¤]|unités) sur ([\d.]+) jours",t.quoi)
     return None if not m else (float(m[1].replace(",",""))*{" Md":1e9," M":1e6,None:1}[m[2]],float(m[4]))
 def periode(t):
     return (date.fromisoformat(t.debut),date.fromisoformat(t.fin)) if t.debut and t.fin else None
@@ -199,7 +200,7 @@ def poser(g,F,segment=""):
             continue
         for f in fs:
             if f not in F: raise Non(f"{n} · {c} : {f} n'est pas au carnet")
-            if F[f].role in ("meme_grandeur","contexte") and nom(F[f].dim) in ("$/an","$"): raise Non(f"{n} · {c} : {f} est une prévision des ventes de la société, il n'entre dans aucune case")
+            if F[f].role in ("meme_grandeur","contexte") and nom(F[f].dim) in ("¤/an","$"): raise Non(f"{n} · {c} : {f} est une prévision des ventes de la société, il n'entre dans aucune case")
             if c in ("part_concernee",*FILTRES) and F[f].g is not None and F[f].g.propre: raise Non(f"{n} · {c} : {f} dit ce que la société sert, pas ce qu'est sa clientèle possible : il éclaire « part_servie », il ne restreint pas la population")
             if not unites_ok(F[f].dim,u): raise Non(f"{n} · {c} : {f} est en « {nom(F[f].dim)} », il faut « {u} »")
         ts=[F[f] for f in fs]
@@ -308,11 +309,11 @@ def reperes(n,o,F,milieu):
         r=[f"population de départ ({o['_territoire']}) : {md(o['population'][1])} par an ; après les filtres publiés : {md(p)}",
            "déjà compris dans la population, à ne PAS recompter : "+("; ".join(f"{k} ({FILTRES[k]})" for k in sorted(o["_inclus"])) or "rien")]
         if reste: r.append(f"restent à votre jugement : {', '.join(reste)} — chacun une seule restriction")
-    if n=="abonnes_prix": r=[f"au nombre et au prix actuels : {md(o['base_de_clients'][1]*o['prix'][1]*(1-(o['remise'][1] if 'remise' in o else 0)))} $/an"]
+    if n=="abonnes_prix": r=[f"au nombre et au prix actuels : {md(o['base_de_clients'][1]*o['prix'][1]*(1-(o['remise'][1] if 'remise' in o else 0)))} ¤/an"]
     if n=="depense_des_clients":
         pa=o["ventes_recentes"][1]/o["depense_recente"][1]; o["_part"]=pa
         r=[f"part actuelle du budget des clients qui revient à la ligne : {100*pa:.0f} %",f"budget de la fenêtre ÷ budget récent : × {o['depense_visee'][1]/o['depense_recente'][1]:.2f}",
-           f"à part inchangée, la ligne ferait {md(o['depense_visee'][1]*pa)} $/an"]
+           f"à part inchangée, la ligne ferait {md(o['depense_visee'][1]*pa)} ¤/an"]
     return r
 def calculer(n,o,J):
     """Central, puis chaque terme bougé seul, écarts composés en racine des carrés."""
@@ -411,7 +412,7 @@ async def suite(appel,q,faits,avant,N,bornes=(),tenus=None,appuis=None):
     o={"ventes_annee_avant":(*v,{"$":1,"an":-1},["AVANT"],{"ecart":"identique","difference":""}),
        "_reperes":[f"nos estimations d'année en année : {' ; '.join(md(x[1]) for x in avant)}"]+([f"croissances d'une année sur l'autre, de la plus ancienne à la plus récente : {', '.join(f'{100*(b[1]/a[1]-1):+.0f} %' for a,b in zip(avant,avant[1:]))}"] if len(avant)>1 else [])
                   +["à long terme, aucune activité ne croît plus vite que l'économie mondiale, environ 4 à 6 % par an : la croissance de cette année est sur le chemin qui y mène"]
-                  +[f"{b.nom} : {md(b.valeur)} $" for b in bornes]}
+                  +[f"{b.nom} : {md(b.valeur)} ¤" for b in bornes]}
     J,rp=await juger(appel,q.texte,n,o,F,milieu,N,None,tenus,appuis)
     b,m,h,w,t=calculer(n,o,J)
     ts=[C.Grandeur(c,quoi_juger(n,c,o)[1],*t[c],(),unite="croissance",genre=C.JUGEMENT,origine=J[c][4][0] if J[c][4] else "") if c in J else

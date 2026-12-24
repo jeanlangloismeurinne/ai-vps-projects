@@ -23,6 +23,11 @@ VENTES = "chiffre_affaires_de_la_ligne"
 FLUX = (("$", 1), ("an", -1))
 
 
+def signe(k: m7.Classeur) -> str:
+    """Le signe de la monnaie dans laquelle la société tient ses comptes."""
+    return CN.signe(k.monnaie)
+
+
 def acquis(k: m7.Classeur, ligne: tuple[str, str], fin: str) -> tuple[float, str] | None:
     """Ce que la ligne a DÉJÀ vendu dans les douze mois clos `fin`, et jusqu'à quand : les périodes publiées bout à bout depuis le
     début de la fenêtre. None si rien n'y est publié."""
@@ -48,8 +53,8 @@ def bout_a_bout(xs: Sequence[tuple[Any, float]], fin: str) -> tuple[float, str] 
 def reste(q: CA.Question, deja: tuple[float, str]) -> CA.Question:
     """La question d'une année entamée : seulement les jours qui restent, au rythme annuel."""
     debut = (date.fromisoformat(deja[1]) + timedelta(days=1)).isoformat()
-    return CA.Question(f"{q.texte} ATTENTION : l'année est entamée. Les ventes du {q.debut} au {deja[1]} sont publiées ({_md(deja[0])} $) et déjà comptées. Estimez "
-                       f"SEULEMENT la période qui reste, du {debut} au {q.fin}, exprimée au rythme annuel ; cette période est désormais la fenêtre.", q.dimension, debut, q.fin)
+    return CA.Question(f"{q.texte} ATTENTION : l'année est entamée. Les ventes du {q.debut} au {deja[1]} sont publiées ({_md(deja[0])} {q.monnaie}) et déjà comptées. Estimez "
+                       f"SEULEMENT la période qui reste, du {debut} au {q.fin}, exprimée au rythme annuel ; cette période est désormais la fenêtre.", q.dimension, debut, q.fin, monnaie=q.monnaie)
 
 
 def total(trio: tuple[float, float, float], q: CA.Question, deja: tuple[float, str] | None) -> tuple[float, float, float]:
@@ -78,7 +83,7 @@ def question(k: m7.Classeur, ligne: tuple[str, str], fin: str, *, raison_sociale
     debut = (f - timedelta(days=364)).isoformat()
     ou = f" (dans {_nom(k, lg.parent)})" if lg.parent else ""
     milieu = f - timedelta(days=183)
-    texte = (f"Chiffre d'affaires de {raison_sociale} sur la ligne « {lg.nom} »{ou}, pour les douze mois clos le {fin}, en $ par an. Nous sommes le {le}. "
+    texte = (f"Chiffre d'affaires de {raison_sociale} sur la ligne « {lg.nom} »{ou}, pour les douze mois clos le {fin}, en {signe(k)} par an. Nous sommes le {le}. "
              f"La fenêtre va du {debut} au {fin} ; son milieu est le {milieu}. L'année civile {milieu.year} convient pour cette fenêtre, l'année civile "
              f"{milieu.year - 1} pour « l'année en cours ».")
     if suppose_approuve:
@@ -91,7 +96,7 @@ def question(k: m7.Classeur, ligne: tuple[str, str], fin: str, *, raison_sociale
                   "trimestres. Une évolution se juge sur cette distance.")
     else:
         texte += f" Son milieu est à {(milieu - date.fromisoformat(le)).days / 30.4:.0f} mois d'aujourd'hui."
-    return CA.Question(texte, FLUX, debut, fin, CA.AU_PIC if suppose_approuve else "", segment="".join(re.findall(r"\[([^\]]+)\]", lg.nom)[-1:]))
+    return CA.Question(texte, FLUX, debut, fin, CA.AU_PIC if suppose_approuve else "", monnaie=signe(k), segment="".join(re.findall(r"\[([^\]]+)\]", lg.nom)[-1:]))
 
 
 def _ventes(k: m7.Classeur, ligne: tuple[str, str]) -> tuple[list[tuple[m7.Colonne, float]], bool]:
@@ -140,8 +145,8 @@ def _md(x: float) -> str:
     return f"{x / 1e9:,.2f} Md" if a >= 1e9 else f"{x / 1e6:,.2f} M" if a >= 1e6 else f"{x:,.4g}"
 
 
-def _publie(v: float, debut: str, fin: str) -> str:
-    return f"publié : {_md(v)} $ sur {_jours(debut, fin)} jours, ramené à l'année par le code"
+def _publie(v: float, debut: str, fin: str, monnaie: str = "$") -> str:
+    return f"publié : {_md(v)} {monnaie} sur {_jours(debut, fin)} jours, ramené à l'année par le code"
 
 
 def _annee_en_cours(ventes: list[tuple[m7.Colonne, float]], annee: int) -> tuple[float, str] | None:
@@ -167,11 +172,11 @@ def _annee_en_cours(ventes: list[tuple[m7.Colonne, float]], annee: int) -> tuple
 
 def _brut(publie: str, dollars: bool) -> str:
     """Ce qui a été publié, quand le code l'a ramené à l'année : le nombre et ses jours restent sous les yeux."""
-    m = re.match(r"([-\d.e+]+)(?: à ([-\d.e+]+))? \S+ sur ([\d.]+) jours", publie)
+    m = re.match(r"([-\d.e+]+)(?: à ([-\d.e+]+))? (\S+) sur ([\d.]+) jours(.*)", publie)
     if not m:
         return ""
     v = (float(m[1]) + float(m[2] or m[1])) / 2
-    return f" ; publié : {_md(v)} {'$' if dollars else 'unités'} sur {float(m[3]):g} jours, ramené à l'année par le code"
+    return f" ; publié : {_md(v)} {m[3].split('/')[0] if dollars else 'unités'} sur {float(m[4]):g} jours, ramené à l'année par le code{m[5]}"
 
 
 def _a_montrer(faits: Sequence[Any], n: int) -> list[Any]:
@@ -201,11 +206,11 @@ def grandeurs(k: m7.Classeur, carnet: CN.CarnetLu, base: CN.Base | None, ligne: 
     depart = max(trimestres or ventes, key=lambda z: z[0].fin, default=None)
     for c, v in ventes:
         r = _annuel(v, c.debut, c.fin)
-        ajoute(f"ventes de la ligne du {c.debut} au {c.fin} — {_publie(v, c.debut, c.fin)}", r, r, r, FLUX, debut=c.debut, fin=c.fin, origine=comptes, source=CA.COMPTES,
+        ajoute(f"ventes de la ligne du {c.debut} au {c.fin} — {_publie(v, c.debut, c.fin, signe(k))}", r, r, r, FLUX, debut=c.debut, fin=c.fin, origine=comptes, source=CA.COMPTES,
                depart=depart is not None and c.id == depart[0].id)
     if depart is None and base is not None and not naissance:   # une ligne qui vient de naître n'a pas de rythme de départ
         v = base.central * _jours(base.debut, base.fin) / 365.25
-        ajoute(f"BASE DE LA LIGNE, du {base.debut} au {base.fin} : ce que la ligne exacte a vendu — {_publie(v, base.debut, base.fin)}", base.bas, base.central,
+        ajoute(f"BASE DE LA LIGNE, du {base.debut} au {base.fin} : ce que la ligne exacte a vendu — {_publie(v, base.debut, base.fin, signe(k))}", base.bas, base.central,
                base.haut, FLUX, debut=base.debut, fin=base.fin, origine=f"établie une fois au carnet : {base.motif}", depart=True, source=CA.BASE,
                cles=(*base.contient, *(c for c, _ in base.retranche)))
     for (c0, v0), (c1, v1) in zip(trimestres, trimestres[1:]):

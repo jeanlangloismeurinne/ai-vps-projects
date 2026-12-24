@@ -1,0 +1,22 @@
+{
+  "version": "1.0.0",
+  "_lisez_moi": "Référentiel de l'adaptateur « banque centrale » : les cours de référence de l'euro, moyennes mensuelles, gratuits et sans clef.",
+  "registre": "bce",
+  "libelle": "Banque centrale européenne, cours de référence",
+  "adresses": {
+    "cours": "https://data-api.ecb.europa.eu/service/data/EXR/M.USD+GBP+JPY+CHF+CNY+INR+KRW+SEK+DKK+NOK+CAD+AUD+HKD.EUR.SP00.A?startPeriod={debut}&format=csvdata&detail=dataonly"
+  },
+  "annees": 6,
+  "genres": {
+    "cours_de_change": {
+      "lecture": "cours"
+    }
+  },
+  "colonne_attendue": "OBS_VALUE",
+  "formats_lus": [
+    "text/",
+    "application/vnd.sdmx.data+csv"
+  ],
+  "en_tete_identification": "comptes-annuels/1.0",
+  "demandes_par_seconde": 1
+}

@@ -1,0 +1,28 @@
+{
+  "version": "1.0.0",
+  "_lisez_moi": "Référentiel de l'adaptateur « dépôt européen des comptes » : les rapports financiers annuels que les sociétés cotées de l'Union européenne et du Royaume-Uni déposent au format électronique unique, réunis par l'organisme international du standard de balisage. Seuls les rapports ANNUELS y sont : les comptes semestriels d'une société européenne ne sont pas balisés, ils se cherchent sur son site.",
+  "registre": "esef",
+  "libelle": "dépôt européen des comptes annuels (format électronique unique)",
+  "reference": "lei",
+  "_reference": "L'identifiant d'entité juridique (20 caractères, norme internationale) : le même au registre mondial des entités et au dépôt européen.",
+  "sauf_references": ["sec_cik"],
+  "_sauf_references": "Une société déjà identifiée au registre américain n'est pas cherchée ici par son nom : ses comptes y sont, et une filiale européenne du même nom serait prise pour elle. Un numéro LEI écrit à la fiche l'emporte.",
+  "adresses": {
+    "entites": "https://api.gleif.org/api/v1/lei-records?filter%5Bentity.legalName%5D={nom}&page%5Bsize%5D=50",
+    "depots": "https://filings.xbrl.org/api/entities/{numero}/filings?page%5Bsize%5D=100",
+    "fichier": "https://filings.xbrl.org{chemin}"
+  },
+  "statut_actif": "ACTIVE",
+  "_formes_sociales": "Retirées à la fin d'un nom avant de le comparer (la fiche dit « Schneider Electric », le registre « SCHNEIDER ELECTRIC SE ») : liste générale des formes de sociétés cotées européennes, aucune société.",
+  "formes_sociales": ["SE", "SA", "S.A.", "SCA", "S.C.A.", "AG", "NV", "N.V.", "PLC", "SPA", "S.P.A.", "AB", "ASA", "OYJ", "A/S", "KGAA", "SAS"],
+  "genres": {
+    "donnees_comptables_structurees": {"lecture": "donnees", "champ": "json_url", "nombre": 6,
+      "_nombre": "Un dépôt porte un exercice et son comparatif : six dépôts donnent les cinq exercices du gabarit et le bilan d'ouverture du premier."},
+    "derniers_comptes_annuels": {"lecture": "rapport", "champ": "report_url", "nombre": 1}
+  },
+  "formats_lus": ["text/", "application/json", "application/xhtml", "application/xml"],
+  "en_tete_identification": "comptes-annuels/1.0",
+  "_cadence": "Mesuré le 2026-11-22 : le dépôt refuse (429) après environ six demandes rapprochées. Une demande toutes les deux secondes et demie passe ; sur un refus, on attend puis on redemande (`attentes_s`).",
+  "demandes_par_seconde": 0.4,
+  "attentes_s": [15, 30]
+}

@@ -38,7 +38,9 @@ const GESTES = { changer_methode: 'changer de méthode', saisir: 'saisir une hyp
 
 const fr = (v, d = 0) => (v === null || v === undefined ? '—'
   : Number(v).toLocaleString('fr-FR', { minimumFractionDigits: d, maximumFractionDigits: d }))
-const montant = v => (v === null || v === undefined ? '—' : `${fr(v / 1e6, Math.abs(v) < 1e8 ? 1 : 0)} M$`)
+const SIGNES = { USD: '$', EUR: '€', GBP: '£', JPY: '¥' }
+let signe = '$'   // la monnaie des comptes de la société affichée, posée au rendu
+const montant = v => (v === null || v === undefined ? '—' : `${fr(v / 1e6, Math.abs(v) < 1e8 ? 1 : 0)} M${signe}`)
 const k2 = c => `${c[0]}␟${c[1]}`
 
 function detailDe(data, code) {
@@ -275,6 +277,7 @@ export default function ClasseurEmetteur({ emetteur }) {
   if (erreur && !vue) return <p className="text-sm text-red-400">{erreur}</p>
   if (!vue) return <p className="text-sm text-gray-500">Chargement du classeur…</p>
   const k = vue.classeur
+  signe = SIGNES[k.monnaie] || k.monnaie || '$'
   const ref = vue.referentiel
   const libVar = v => (ref.variables[v] || {}).libelle || v
   const noms = {}

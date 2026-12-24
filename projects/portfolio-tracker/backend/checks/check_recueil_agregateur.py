@@ -144,7 +144,7 @@ def main() -> int:
     b.check(ag.sait(GENRE) and not any(ag.sait(x) for x in ref["genres"] if x != GENRE),
             "[G1] l'agrégateur ne sait que le consensus")
     suivis = [a.famille for a in RC._adaptateurs(Outils(Transport({}), AD.tous(clef_agregateur=CLEF)))]
-    b.check(suivis == [AD.REGISTRE, AD.SITE, AD.AGREGATEUR, AD.WEB],
+    b.check(list(dict.fromkeys(suivis)) == [AD.REGISTRE, AD.SITE, AD.AGREGATEUR, AD.WEB] and suivis.count(AD.SITE) == suivis.count(AD.WEB) == 1,
             "[G1] la famille de l'agrégateur vient après le site et avant le web")
     o = R.outils_reels(clef_moteur="x", clef_agregateur=CLEF)
     b.check(any(getattr(a, "_clef", None) == CLEF for a in o.adaptateurs if a.famille == AD.AGREGATEUR),

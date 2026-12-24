@@ -13,8 +13,8 @@ from typing import Any, Mapping
 from . import contrat as C
 
 Dim = dict[str, int]
-_NOMS = {(): "sans unité", (("$", 1),): "$", (("unite", 1),): "unités", (("an", 1),): "an", (("$", 1), ("an", -1)): "$/an",
-         (("an", -1), ("unite", 1)): "unités/an", (("$", 1), ("unite", -1)): "$/unité", (("$", 1), ("an", -1), ("unite", -1)): "$/unité/an"}
+_NOMS = {(): "sans unité", (("$", 1),): "¤", (("unite", 1),): "unités", (("an", 1),): "an", (("$", 1), ("an", -1)): "¤/an",
+         (("an", -1), ("unite", 1)): "unités/an", (("$", 1), ("unite", -1)): "¤/unité", (("$", 1), ("an", -1), ("unite", -1)): "¤/unité/an"}
 BRIQUES = {"prolonger": "prolonger(F, J) : le rythme F, observé sur une période datée, amené au milieu de la fenêtre avec la croissance J PAR TRIMESTRE",
            "suivre": "suivre(BUDGET_FENETRE, BUDGET_RECENT, VENTES, J) : le budget des clients pour la fenêtre × la part que la ligne en reçoit (VENTES ÷ BUDGET_RECENT, "
                      "sur la MÊME période) × J, l'évolution de cette part (unité « ratio »)",

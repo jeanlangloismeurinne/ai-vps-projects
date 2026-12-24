@@ -314,7 +314,7 @@ def exceptions(d: Dossier, v: Mapping[str, Any], a: Mapping[str, Any]) -> list[d
     for c in v["colonnes"]:                            # le consensus porte souvent deux années : la suivante se confronte aussi
         t, k_ = v["total"].get(c["id"]), d.k.case(tuple(r["ligne"]), r["consensus"], c["id"])
         if c["id"] != a.get("colonne") and t and k_ is not None and k_.central is not None and not v["manquent"] and not k_.bas <= t["central"] <= k_.haut:
-            out.append({"ou": f"Exercice clos le {c['fin']}", "quoi": f"notre total ({t['central'] / 1e9:,.1f} Md$) sort de la fourchette du consensus ({k_.bas / 1e9:,.1f} à {k_.haut / 1e9:,.1f} Md$)"})
+            out.append({"ou": f"Exercice clos le {c['fin']}", "quoi": f"notre total ({t['central'] / 1e9:,.1f} Md{CN.signe(d.k.monnaie)}) sort de la fourchette du consensus ({k_.bas / 1e9:,.1f} à {k_.haut / 1e9:,.1f} Md{CN.signe(d.k.monnaie)})"})
     for e in d.ventes:
         if e.etat == R.EN_VIGUEUR:
             nom = next((x["nom"] for x in v["lignes"] if tuple(x["ligne"]) == e.ligne), " × ".join(e.ligne))
@@ -400,7 +400,7 @@ def vue(d: Dossier, classeur: str) -> dict[str, Any]:
     for g, h in en_vigueur(d):
         gs = R.gestes(h)
         portes.append({"genre": g, "rang": h.rang, "le": h.le, "nom": " × ".join(h.ligne) if g == CO.VENTES else "coûts et société" if g == CO.SOCIETE else "produits à venir", "chiffres": len(gs), "au_classeur": _au_classeur(d, gs)})
-    return {"cle": k_, "ventes": v, "annee": a, "resultat": resultat(d, v), "jugements": tete, "sondage": sondage, "autres": len(reste) - len(sondage), "tous": js, "developpement": developpement(d),
+    return {"cle": k_, "signe": CN.signe(d.k.monnaie), "ventes": v, "annee": a, "resultat": resultat(d, v), "jugements": tete, "sondage": sondage, "autres": len(reste) - len(sondage), "tous": js, "developpement": developpement(d),
             "exceptions": exceptions(d, v, a), "accord": portes, "a_accepter": sum(x["chiffres"] - x["au_classeur"] for x in portes)}
 
 

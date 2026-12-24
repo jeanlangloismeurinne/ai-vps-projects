@@ -543,7 +543,8 @@ EXPECT = {
 # Les lectures réelles ont été copiées de la production sous le lecteur 1.2.0. Le lecteur 1.3.0 (M6 lot 3b) n'a
 # changé que la lecture des PDF : les lignes d'un document HTML ou texte sont les mêmes. Elles valent donc lecture
 # courante ; une copie faite sous une autre version échoue ici, nommée, au lieu de passer pour courante.
-MEMES_LIGNES_HTML = {"1.2.0", "1.3.0"}
+# Le lecteur 1.4.0 ne change que les lignes qui portent un caractère d'usage privé : la copie n'en porte aucun, vérifié ici.
+MEMES_LIGNES_HTML = {"1.2.0", "1.3.0"} | ({"1.4.0"} if not any("\ue000" <= c <= "\uf8ff" for x in REELLES for c in json.dumps(x, ensure_ascii=False)) else set())
 
 
 async def _reel(em):

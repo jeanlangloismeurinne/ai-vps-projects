@@ -3893,3 +3893,25 @@ sont notés (une coupure se voit), sa dépense se déclare au passage du chef de
 Conséquence pratique : un seul outil de mesure à la fois, jamais pendant la suite.
 
 **Construit.** `recherche/fond.py`, migration 080. Preuve : `check_fond.py`, `check_travaux_persist.py`.
+
+### #154 la monnaie des comptes : une seule dans la grille, dite à chaque frontière, convertie par le code (M2-M8, 2026-12-24)
+
+**Règle.** Une société compte dans UNE monnaie (`Comptes.monnaie`). À l'intérieur, la dimension « $ » veut dire « la monnaie des comptes » ;
+aux frontières (consigne, écran), son signe se dit. Un montant publié dans une autre monnaie garde son chiffre et reçoit à côté sa
+conversion, au cours moyen de SA période (banque centrale), jamais convertie par le modèle ; sans cours, il est refusé. Un texte de
+document n'est jamais retraduit : le module `calcul` écrit « ¤ », remplacé au bord.
+
+**Ce que ferait un vrai fonds.** Une étude de marché en dollars sert aussi pour une société en euros : l'analyste note le chiffre publié, la
+conversion et le cours. Une grille ne mélange pas deux monnaies.
+
+**Mesuré.** Les 258 consignes envoyées pour des sociétés en dollars sont identiques, octet pour octet, avant et après.
+
+**Construit.** `comptes/coeur.monnaie_des_comptes`, `carnet/coeur.etablir`, `calcul/contrat.dire`, `recherche/change.py`,
+`recueil/adaptateurs/{registre_esef,banque_centrale}.py`. Preuve : `check_europe.py`, `negatif_europe.sh`.
+
+### #155 un tableau en texte se recopie s'il s'additionne, et seulement s'il s'additionne (M4, 2026-12-24)
+
+**Règle.** Un rapport européen ne balise pas l'information par secteur. Une rangée d'un tableau est celle du chiffre d'affaires quand une case
+vaut le total DÉPOSÉ et que d'autres s'y additionnent, d'une seule façon. Deux additions possibles, un titre absent : rien n'est retenu.
+
+**Construit.** `comptes/adaptateurs/notes.py`. Preuve : `check_europe.py` [U3].

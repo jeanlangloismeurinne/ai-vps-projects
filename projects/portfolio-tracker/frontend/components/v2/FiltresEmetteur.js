@@ -35,12 +35,13 @@ function Titre({ children }) {
 }
 
 // Une valeur de mesure : un montant en dollars se lit en millions, un nombre de mois ou un taux tel quel.
+let signe = '$'   // la monnaie des comptes de la société affichée, posée au rendu
 function valeurMesure(cle, v) {
   if (v === null || v === undefined || v === '') return '—'
   if (typeof v === 'number') {
     if (/mois/.test(cle)) return `${fr(v, 1)} mois`
     if (/taux|part|hausse|acceleration|ratio|annees/.test(cle)) return fr(v, 2)
-    if (Math.abs(v) >= 1e5) return `${fr(v / 1e6)} M$`
+    if (Math.abs(v) >= 1e5) return `${fr(v / 1e6)} M${signe}`
     return fr(v, 2)
   }
   if (typeof v === 'boolean') return v ? 'oui' : 'non'
@@ -73,7 +74,7 @@ function Piece({ p }) {
           {o.genre ? `${o.genre} · ` : ''}{o.publie_le ? `publié le ${o.publie_le} · ` : ''}
           {o.lignes ? `lignes ${o.lignes} · ` : ''}{p.periode ? `période ${p.periode} · ` : ''}
           {o.adresse ? <a href={o.adresse} target="_blank" rel="noreferrer" className="text-sky-400 hover:underline">document</a> : 'document sans adresse'}
-          {p.valeur !== null && p.valeur !== undefined ? ` · montant relevé ${fr(p.valeur / 1e6)} M$` : ''}
+          {p.valeur !== null && p.valeur !== undefined ? ` · montant relevé ${fr(p.valeur / 1e6)} M${signe}` : ''}
         </p>
       </li>
     )
@@ -169,6 +170,7 @@ export default function FiltresEmetteur({ emetteur }) {
 
   const v = vue && vue.version
   const f = v && v.filtres
+  signe = (f && f.signe) || '$'
   return (
     <Card>
       <CardHeader title="Filtres de tri"

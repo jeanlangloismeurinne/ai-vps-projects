@@ -41,6 +41,14 @@
 # égale, le dépôt le plus récent (une division d'action refait l'historique) ; douze mois glissants = le trimestre
 # clos à leur date. Un décompte n'entre dans aucune équation ni aucun calcul (refusé au chargement).
 #
+# 2.2.0 (2026-12-24, première société européenne) : les concepts du référentiel comptable INTERNATIONAL viennent
+# APRÈS les concepts américains dans chaque recette (une société dépose dans un seul des deux : aucune ligne
+# d'une société américaine ne bouge). Trois lectures à connaître :
+#   · les titres mis en équivalence et les actifs financiers à long terme sont des placements : hors du capital ;
+#   · « autres passifs financiers courants » ne sert de dette courante qu'à défaut des concepts d'emprunt ;
+#   · les frais de développement immobilisés ne sont pas des investissements CORPORELS : le flux disponible d'une
+#     société qui en immobilise est surestimé d'autant (à traiter en valorisation, M10).
+#
 # Conventions de signe : chaque montant est gardé TEL QUE DÉPOSÉ (une charge est positive, un
 # décaissement d'investissement aussi) ; c'est l'équation qui porte le signe.
 #
@@ -48,7 +56,7 @@
 # activité à l'étranger ne dépose pas d'effet de change). La cellule, elle, reste « non déposée » :
 # le zéro est une hypothèse de l'équation, jamais un chiffre publié.
 
-version: 2.1.0
+version: 2.2.0
 
 etats:
 
@@ -63,6 +71,8 @@ etats:
           - [Revenues]
           - [RevenueFromContractWithCustomerIncludingAssessedTax]
           - [SalesRevenueNet]
+          - [Revenue]
+          - [RevenueFromContractsWithCustomers]
         absent_vaut_zero: true
       - id: cout_des_ventes
         libelle: Coût des ventes
@@ -70,6 +80,7 @@ etats:
           - [CostOfRevenue]
           - [CostOfGoodsAndServicesSold]
           - [CostOfGoodsSold]
+          - [CostOfSales]
         absent_vaut_zero: true
       - id: marge_brute
         libelle: Marge brute
@@ -94,11 +105,14 @@ etats:
         libelle: Résultat d'exploitation
         recettes:
           - [OperatingIncomeLoss]
+          - [ProfitLossFromOperatingActivities]
       - id: produits_financiers
         libelle: Produits financiers (intérêts reçus)
         recettes:
           - [InvestmentIncomeInterest]
           - [InvestmentIncomeInterestAndDividend]
+          - [FinanceIncome]
+          - [InterestIncomeOnCashAndCashEquivalents]
         absent_vaut_zero: true
       - id: charges_financieres
         libelle: Charges d'intérêts
@@ -106,6 +120,7 @@ etats:
           - [InterestExpense]
           - [InterestExpenseNonoperating]
           - [InterestExpenseDebt]
+          - [FinanceCosts]
         absent_vaut_zero: true
       - id: autres_elements_financiers
         libelle: Autres produits et charges hors exploitation (solde du bouclage)
@@ -114,10 +129,12 @@ etats:
         recettes:
           - [IncomeLossFromContinuingOperationsBeforeIncomeTaxesExtraordinaryItemsNoncontrollingInterest]
           - [IncomeLossFromContinuingOperationsBeforeIncomeTaxesMinorityInterestAndIncomeLossFromEquityMethodInvestments]
+          - [ProfitLossBeforeTax]
       - id: impot
         libelle: Impôt sur les résultats
         recettes:
           - [IncomeTaxExpenseBenefit]
+          - [IncomeTaxExpenseContinuingOperations]
         absent_vaut_zero: true
       - id: autres_elements_apres_impot
         libelle: Activités abandonnées, minoritaires et autres (solde du bouclage)
@@ -125,6 +142,7 @@ etats:
         libelle: Résultat net part du groupe
         recettes:
           - [NetIncomeLoss]
+          - [ProfitLossAttributableToOwnersOfParent]
           - [ProfitLoss]
     equations:
       - total: marge_brute
@@ -147,6 +165,7 @@ etats:
         libelle: Trésorerie et équivalents
         recettes:
           - [CashAndCashEquivalentsAtCarryingValue]
+          - [CashAndCashEquivalents]
         absent_vaut_zero: true
       - id: placements_court_terme
         libelle: Placements financiers à court terme
@@ -161,11 +180,14 @@ etats:
         libelle: Créances clients
         recettes:
           - [AccountsReceivableNetCurrent]
+          - [CurrentTradeReceivables]
+          - [TradeAndOtherCurrentReceivables]
         absent_vaut_zero: true
       - id: stocks
         libelle: Stocks
         recettes:
           - [InventoryNet]
+          - [Inventories]
         absent_vaut_zero: true
       - id: participations_courantes
         libelle: Participations cotées détenues, présentées à l'actif courant
@@ -177,23 +199,32 @@ etats:
         libelle: Actif courant
         recettes:
           - [AssetsCurrent]
+          - [CurrentAssets]
       - id: placements_long_terme
         libelle: Placements financiers à long terme
         recettes:
           - [LongTermInvestments]
           - [MarketableSecuritiesNoncurrent]
           - [AvailableForSaleSecuritiesDebtSecuritiesNoncurrent]
+          - [NoncurrentFinancialAssets, InvestmentAccountedForUsingEquityMethod]
+          - [OtherNoncurrentFinancialAssets, InvestmentAccountedForUsingEquityMethod]
+          - [NoncurrentFinancialAssets]
+          - [OtherNoncurrentFinancialAssets]
+          - [InvestmentAccountedForUsingEquityMethod]
         absent_vaut_zero: true
       - id: immobilisations_corporelles
         libelle: Immobilisations corporelles nettes
         recettes:
           - [PropertyPlantAndEquipmentNet]
           - [PropertyPlantAndEquipmentAndFinanceLeaseRightOfUseAssetAfterAccumulatedDepreciationAndAmortization]
+          - [PropertyPlantAndEquipment]
+          - [PropertyPlantAndEquipmentIncludingRightofuseAssets]
         absent_vaut_zero: true
       - id: droits_d_utilisation
         libelle: Droits d'utilisation (baux)
         recettes:
           - [OperatingLeaseRightOfUseAsset]
+          - [RightofuseAssets]
         absent_vaut_zero: true
       - id: ecarts_d_acquisition
         libelle: Écarts d'acquisition
@@ -205,6 +236,7 @@ etats:
         recettes:
           - [IntangibleAssetsNetExcludingGoodwill]
           - [FiniteLivedIntangibleAssetsNet]
+          - [IntangibleAssetsOtherThanGoodwill]
         absent_vaut_zero: true
       - id: participations
         libelle: Participations non cotées et titres détenus à long terme
@@ -220,6 +252,8 @@ etats:
         libelle: Dettes fournisseurs
         recettes:
           - [AccountsPayableCurrent]
+          - [TradeAndOtherCurrentPayablesToTradeSuppliers]
+          - [TradeAndOtherCurrentPayables]
         absent_vaut_zero: true
       - id: dette_financiere_courante
         libelle: Dette financière à moins d'un an
@@ -227,11 +261,15 @@ etats:
           - [LongTermDebtCurrent]
           - [DebtCurrent]
           - [ConvertibleNotesPayableCurrent]
+          - [CurrentBorrowingsAndCurrentPortionOfNoncurrentBorrowings]
+          - [ShorttermBorrowings]
+          - [OtherCurrentFinancialLiabilities]
         absent_vaut_zero: true
       - id: obligations_locatives_courantes
         libelle: Obligations locatives à moins d'un an
         recettes:
           - [OperatingLeaseLiabilityCurrent]
+          - [CurrentLeaseLiabilities]
         absent_vaut_zero: true
       - id: autres_passifs_courants
         libelle: Autres passifs courants (solde du bouclage)
@@ -239,6 +277,7 @@ etats:
         libelle: Passif courant
         recettes:
           - [LiabilitiesCurrent]
+          - [CurrentLiabilities]
       - id: dette_financiere_non_courante
         libelle: Dette financière à plus d'un an
         recettes:
@@ -246,6 +285,8 @@ etats:
           - [ConvertibleLongTermNotesPayable]
           - [ConvertibleNotesPayableNoncurrent]
           - [ConvertibleDebtNoncurrent]
+          - [LongtermBorrowings]
+          - [NoncurrentPortionOfNoncurrentBorrowings]
         absent_vaut_zero: true
       - id: autres_financements_portant_interet
         libelle: Autres financements portant intérêt (dette)
@@ -255,6 +296,7 @@ etats:
         libelle: Obligations locatives à plus d'un an
         recettes:
           - [OperatingLeaseLiabilityNoncurrent]
+          - [NoncurrentLeaseLiabilities]
         absent_vaut_zero: true
       - id: autres_passifs_non_courants
         libelle: Autres passifs non courants (solde du bouclage)
@@ -262,15 +304,19 @@ etats:
         libelle: Total des dettes
         recettes:
           - [Liabilities]
+          - [NoncurrentLiabilities, CurrentLiabilities, LiabilitiesIncludedInDisposalGroupsClassifiedAsHeldForSale]
+          - [NoncurrentLiabilities, CurrentLiabilities]
       - id: capitaux_propres
         libelle: Capitaux propres (minoritaires compris)
         recettes:
           - [StockholdersEquityIncludingPortionAttributableToNoncontrollingInterest]
           - [StockholdersEquity]
+          - [Equity]
       - id: total_passif_et_capitaux_propres
         libelle: Total du passif et des capitaux propres
         recettes:
           - [LiabilitiesAndStockholdersEquity]
+          - [EquityAndLiabilities]
       - id: capital_employe
         libelle: Capital employé dans l'exploitation (convention maison)
         calcul: [+total_actif, -tresorerie, -placements_court_terme, -placements_long_terme,
@@ -311,12 +357,15 @@ etats:
           - [DepreciationAmortizationAndAccretionNet]
           - [DepreciationAndAmortization]
           - [Depreciation]
+          - [AdjustmentsForDepreciationAndAmortisationExpense]
+          - [DepreciationAndAmortisationExpense]
         absent_vaut_zero: true
       - id: remuneration_en_actions
         libelle: Rémunération en actions
         recettes:
           - [ShareBasedCompensation]
           - [AllocatedShareBasedCompensationExpense]
+          - [AdjustmentsForSharebasedPayments]
         absent_vaut_zero: true
       - id: autres_elements_exploitation
         libelle: Variation du besoin en fonds de roulement et autres éléments (solde du bouclage)
@@ -325,16 +374,19 @@ etats:
         recettes:
           - [NetCashProvidedByUsedInOperatingActivities]
           - [NetCashProvidedByUsedInOperatingActivitiesContinuingOperations]
+          - [CashFlowsFromUsedInOperatingActivities]
       - id: investissements_corporels
         libelle: Investissements corporels (décaissés)
         recettes:
           - [PaymentsToAcquirePropertyPlantAndEquipment]
           - [PaymentsToAcquireProductiveAssets]
+          - [PurchaseOfPropertyPlantAndEquipmentClassifiedAsInvestingActivities]
         absent_vaut_zero: true
       - id: acquisitions
         libelle: Acquisitions de sociétés, nettes de la trésorerie acquise
         recettes:
           - [PaymentsToAcquireBusinessesNetOfCashAcquired]
+          - [CashFlowsUsedInObtainingControlOfSubsidiariesOrOtherBusinessesClassifiedAsInvestingActivities]
         absent_vaut_zero: true
       - id: autres_flux_investissement
         libelle: Autres flux d'investissement, dont placements (solde du bouclage)
@@ -343,22 +395,27 @@ etats:
         recettes:
           - [NetCashProvidedByUsedInInvestingActivities]
           - [NetCashProvidedByUsedInInvestingActivitiesContinuingOperations]
+          - [CashFlowsFromUsedInInvestingActivities]
       - id: emissions_d_actions
         libelle: Émissions d'actions
         recettes:
           - [ProceedsFromIssuanceOfCommonStock]
           - [ProceedsFromStockPlans]
+          - [ProceedsFromIssuingShares]
         absent_vaut_zero: true
       - id: rachats_d_actions
         libelle: Rachats d'actions
         recettes:
           - [PaymentsForRepurchaseOfCommonStock]
+          - [PaymentsToAcquireOrRedeemEntitysShares]
         absent_vaut_zero: true
       - id: dividendes_verses
         libelle: Dividendes versés
         recettes:
           - [PaymentsOfDividends]
           - [PaymentsOfDividendsCommonStock]
+          - [DividendsPaidClassifiedAsFinancingActivities]
+          - [DividendsPaidToEquityHoldersOfParentClassifiedAsFinancingActivities]
         absent_vaut_zero: true
       - id: autres_flux_financement
         libelle: Autres flux de financement, dont dette (solde du bouclage)
@@ -367,18 +424,21 @@ etats:
         recettes:
           - [NetCashProvidedByUsedInFinancingActivities]
           - [NetCashProvidedByUsedInFinancingActivitiesContinuingOperations]
+          - [CashFlowsFromUsedInFinancingActivities]
       - id: effet_de_change
         libelle: Effet des variations de change
         recettes:
           - [EffectOfExchangeRateOnCashCashEquivalentsRestrictedCashAndRestrictedCashEquivalents]
           - [EffectOfExchangeRateOnCashAndCashEquivalents]
           - [EffectOfExchangeRateOnCashCashEquivalentsRestrictedCashAndRestrictedCashEquivalentsIncludingDisposalGroupAndDiscontinuedOperations]
+          - [EffectOfExchangeRateChangesOnCashAndCashEquivalents]
         absent_vaut_zero: true
       - id: variation_de_tresorerie
         libelle: Variation de la trésorerie
         recettes:
           - [CashCashEquivalentsRestrictedCashAndRestrictedCashEquivalentsPeriodIncreaseDecreaseIncludingExchangeRateEffect]
           - [CashAndCashEquivalentsPeriodIncreaseDecrease]
+          - [IncreaseDecreaseInCashAndCashEquivalents]
       - id: flux_de_tresorerie_disponible
         libelle: Flux de trésorerie disponible (exploitation − investissements corporels)
         calcul: [+flux_exploitation, -investissements_corporels]
@@ -404,12 +464,14 @@ etats:
         decompte: true
         recettes:
           - [WeightedAverageNumberOfSharesOutstandingBasic]
+          - [WeightedAverageShares]
       - id: actions_moyennes_diluees
         libelle: Nombre moyen d'actions, dilué
         decompte: true
         recettes:
           - [WeightedAverageNumberOfDilutedSharesOutstanding]
           - [WeightedAverageNumberOfShareOutstandingBasicAndDiluted]
+          - [AdjustedWeightedAverageShares]
 
   - id: actions_au_bilan
     libelle: Actions en circulation (en actions)
@@ -420,3 +482,4 @@ etats:
         decompte: true
         recettes:
           - [CommonStockSharesOutstanding]
+          - [NumberOfSharesOutstanding]

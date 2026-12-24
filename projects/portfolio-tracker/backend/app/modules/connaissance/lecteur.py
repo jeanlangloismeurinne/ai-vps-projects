@@ -127,6 +127,10 @@ def _decoder(contenu: bytes, decodages: list[str]) -> str:
 _BLANCS = re.compile(r"[\t\n\r\f\v]")
 _BLANCS_PREFORMATES = re.compile(r"[\t\f\v]")
 
+# La zone d'usage privé n'a aucun sens hors de la police qui l'emploie : une espace dessinée, une puce, une icône. Relevé sur un
+# rapport annuel européen réel (14 782 fois, une ligne sur sept) : « 40,2\ue060Md€ », qu'on cite « 40,2 Md€ » (lecteur 1.4.0).
+_USAGE_PRIVE = re.compile("[\ue000-\uf8ff]")
+
 _DEVISES = "$€£¥"
 _OUVRANTS = "([" + _DEVISES
 _NEANT = frozenset({"—", "–", "-", "‒", "―"})
@@ -139,7 +143,7 @@ def _ligne(brute: str) -> str:
     suit, le reste (« % », « ) ») à la cellule d'avant — relevé sur un 8-K réel : « 20 », « % » dans
     deux cellules. Un tiret seul n'est pas une ponctuation : c'est une VALEUR (« néant ») et il garde sa
     cellule — relevé sur une procuration réelle : « 11,356,054 », « — », « 11,356,054 » (lecteur 1.2.0)."""
-    cellules = [c for c in (" ".join(c.split()) for c in brute.split("\t")) if c]
+    cellules = [c for c in (" ".join(c.split()) for c in _USAGE_PRIVE.sub(" ", brute).split("\t")) if c]
     recollees: list[str] = []
     devant = ""
     for c in cellules:

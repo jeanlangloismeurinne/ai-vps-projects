@@ -222,3 +222,12 @@ elle s'ouvre sur décision de l'utilisateur.
   relire » / « jamais relire » (principe 3). Avant de l'écrire : relever ce que la fiche d'un document
   porte déjà (adaptateur, partie/formulaire, qualification) pour fonder le doute sur des champs qui
   existent.
+
+## Deux registres de plus (2026-12-24, référentiel 1.9.0)
+
+- **Dépôt européen des comptes** (`adaptateurs/registre_esef.py`) : l'identité au registre mondial des entités (la raison sociale, à la
+  forme sociale près ; jamais une société déjà au registre américain ; un homonyme n'est pas tranché), puis un dépôt par exercice.
+  Gratuit ; une demande toutes les 2,5 s, sinon refus (429).
+- **Banque centrale européenne** (`adaptateurs/banque_centrale.py`, genre `cours_de_change`) : cours mensuels moyens, gratuits. Demandés
+  par M8 pour une société qui ne compte pas en dollars.
+- Garde : `check_europe.py` [U1] [U4] · `negatif_europe.sh`.

@@ -267,6 +267,9 @@ def main() -> int:
     b.check(nuls == [("Revenue\ufffd $12",)] * 2,
             "[K3] un caractère nul se lit « \ufffd » (comme un navigateur) : la base peut ranger la lecture", f"{nuls}")
 
+    espace = KL.lire("<p>Chiffre d'affaires\ue060: 40,2\ue060Md€</p><p>\uf0b7 Une puce</p>".encode(), "application/xhtml+xml", regles).lignes
+    b.check(espace == ("Chiffre d'affaires : 40,2 Md€", "Une puce"), "[K3] un caractère d'usage privé (espace dessinée, puce) se lit comme une espace", f"{espace}")
+
     # PDF (lecteur 1.3.0) : le tableau des programmes réel, puis les cas qu'on ne sait pas lire.
     import io
     import pypdf

@@ -23,6 +23,11 @@
     ],
     "consensus": "consensus_des_analystes"
   },
+  "change": {
+    "_role": "Une société qui ne compte pas en dollars : un montant publié dans une autre monnaie est converti au cours moyen de sa période. La pièce des cours, collectée par M2, sert `valable_jours`.",
+    "genre": "cours_de_change",
+    "valable_jours": 35
+  },
   "synthese": {
     "_role": "Arbitrage n° 2 (pilotage senior) : les `moteurs` hypothèses les plus lourdes montrées avec leurs trois valeurs et leur source ; `sondage` hypothèses entrées seules tirées au hasard hors des moteurs, dont vos verdicts donnent le taux d'erreur.",
     "moteurs": 5,

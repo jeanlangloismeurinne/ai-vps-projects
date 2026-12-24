@@ -17,10 +17,10 @@ Ni base, ni réseau : le modèle est un appel reçu (`Appel`). Rien n'est propre
 """
 from __future__ import annotations
 
-from dataclasses import dataclass, field
+from dataclasses import dataclass, field, fields, is_dataclass, replace
 from typing import Any, Awaitable, Callable, Mapping, Sequence
 
-VERSION_CONTRAT = "1.5.0"   # 1.5.0 (2026-12-24) : `derniere`, une estimation se révise ; 1.4.0 : `recalculer`, un jugement corrigé sans modèle ; `Question.jeu`, le calcul par filtres d'un produit pas encore vendu ; 1.3.0 : un terme garde la clé des faits du carnet dont il vient (`cles`) ; 1.2.0 (2026-12-23) : un seul modèle par ligne, déroulé d'année en année (`choix`, `precedent`) ; 1.1.0 (2026-12-23) : un manque porte un besoin stable, trié par ce qu'il changerait
+VERSION_CONTRAT = "1.6.0"   # 1.6.0 (2026-12-24) : `Question.monnaie`, une société qui compte en euros ; 1.5.0 (2026-12-24) : `derniere`, une estimation se révise ; 1.4.0 : `recalculer`, un jugement corrigé sans modèle ; `Question.jeu`, le calcul par filtres d'un produit pas encore vendu ; 1.3.0 : un terme garde la clé des faits du carnet dont il vient (`cles`) ; 1.2.0 (2026-12-23) : un seul modèle par ligne, déroulé d'année en année (`choix`, `precedent`) ; 1.1.0 (2026-12-23) : un manque porte un besoin stable, trié par ce qu'il changerait
 NOM_DU_MODULE = "calcul"
 
 FAIT, PREVISION, JUGEMENT = "fait", "prevision", "jugement"
@@ -66,6 +66,7 @@ class Question:
     fin: str
     jeu: str = ""                         # AU_PIC : un produit pas encore vendu, sa population filtrée restriction par restriction
     segment: str = ""                     # le profil de clients que la ligne vise, tel que la carte le nomme (« KRAS G12D »)
+    monnaie: str = "$"                    # le signe de la monnaie des comptes de la société : ce que le modèle lit et écrit
 
 
 @dataclass(frozen=True)
@@ -130,28 +131,58 @@ def referentiel() -> dict[str, Any]:
     return coeur.referentiel()
 
 
+def dire(x: Any, monnaie: str) -> Any:
+    """Les textes de ce module écrivent « ¤ » pour la monnaie des comptes : la voici dite, dans tout l'objet. Un texte venu
+    d'un document garde ses propres signes."""
+    if isinstance(x, str):
+        return x.replace("¤", monnaie)
+    if is_dataclass(x) and not isinstance(x, type):
+        return replace(x, **{f.name: dire(getattr(x, f.name), monnaie) for f in fields(x) if f.init})
+    if isinstance(x, Mapping):
+        return {dire(k, monnaie): dire(v, monnaie) for k, v in x.items()}
+    if isinstance(x, (list, tuple)):
+        return type(x)(dire(v, monnaie) for v in x)
+    return x
+
+
+def _unites_lues(x: Any, monnaie: str) -> Any:
+    """La réponse du modèle, ses unités ramenées à celles du module (« €/an » → « ¤/an »)."""
+    if isinstance(x, Mapping):
+        return {k: v.replace(monnaie, "¤") if k == "unite" and isinstance(v, str) else _unites_lues(v, monnaie) for k, v in x.items()}
+    return [_unites_lues(v, monnaie) for v in x] if isinstance(x, list) else x
+
+
+def _dans(appel: Appel, monnaie: str) -> Appel:
+    async def parler(consigne: str, message: str, *a: Any, **kw: Any) -> Any:
+        return _unites_lues(await appel(dire(consigne, monnaie), dire(message, monnaie), *a, **kw), monnaie)
+    return parler
+
+
 def cases_a_remplir() -> str:
     """Ce dont les calculs types ont besoin, pour qui lit des documents."""
     from . import gabarits
     return "\n".join(f"- {n} ({v['quand']}) : " + " ; ".join(x[1] for x in v["cases"].values()) for n, v in gabarits.GAB.items())
 
 
-def texte(faits: Sequence[Grandeur]) -> str:
+def texte(faits: Sequence[Grandeur], monnaie: str = "$") -> str:
     """Le carnet tel que le modèle le lit."""
     from . import gabarits
-    return gabarits.carnet_texte({g.id: gabarits._vers(g) for g in faits})
+    return dire(gabarits.carnet_texte({g.id: gabarits._vers(g) for g in faits}), monnaie)
 
 
 def calculer(nom: str, formule: str, grandeurs: Mapping[str, Grandeur], question: Question, *, raisonnement: str = "") -> Calcul:
     """La formule calculée, ou `FormuleRefusee`. Fourchette : chaque terme bougé seul, écarts composés en racine des carrés."""
     from . import coeur
-    return coeur.calculer(nom, formule, grandeurs, question, raisonnement=raisonnement)
+    try:
+        return dire(coeur.calculer(nom, formule, grandeurs, question, raisonnement=raisonnement), question.monnaie)
+    except FormuleRefusee as exc:
+        raise FormuleRefusee(dire(str(exc), question.monnaie)) from None
 
 
 async def evaluer(appel: Appel, question: Question, calcul: Calcul) -> Avis:
     """Le directeur de la recherche : la construction est-elle juste ? Une faute sans preuve retrouvée ne compte pas."""
     from . import atelier
-    return await atelier.evaluer(appel, question, calcul)
+    return dire(await atelier.evaluer(_dans(appel, question.monnaie), question, calcul), question.monnaie)
 
 
 async def estimer(appel: Appel, question: Question, faits: Sequence[Grandeur], unites: Mapping[str, Mapping[str, Any]],
@@ -164,7 +195,8 @@ async def estimer(appel: Appel, question: Question, faits: Sequence[Grandeur], u
     estimations des années précédentes, dont la dernière porte une année que rien de publié ne chiffre. `derniere` : ce
     qu'on avait retenu pour cette même période ; un jugement qu'aucun fait neuf ne touche est gardé tel quel, sans modèle ; les autres se rejugent à neuf. `unites` : celles du carnet (unité → dimension, facteur)."""
     from . import atelier
-    return await atelier.estimer(appel, question, faits, unites, bornes=bornes, choix=choix, precedent=precedent, avant=avant, derniere=derniere)
+    e = await atelier.estimer(_dans(appel, question.monnaie), question, faits, {u.replace("$", "¤"): x for u, x in unites.items()}, bornes=bornes, choix=choix, precedent=precedent, avant=avant, derniere=derniere)
+    return dire(e, question.monnaie)
 
 
 def recalculer(calcul: Mapping[str, Any], jugements: Mapping[str, tuple[float, float, float]]) -> dict[str, Any]:
@@ -179,7 +211,8 @@ def concilier(trios: Sequence[tuple[float, float, float]]) -> tuple[float, float
     return coeur.concilier(list(trios))
 
 
-async def touches(appel: Appel, question: str, elements: Mapping[str, str], neufs: Mapping[str, str]) -> dict[str, list[str]]:
+async def touches(appel: Appel, question: str, elements: Mapping[str, str], neufs: Mapping[str, str],
+                  monnaie: str = "$") -> dict[str, list[str]]:
     """Quels éléments d'une estimation des faits neufs obligent à rouvrir (élément → faits) : le modèle dit ce qui est touché, jamais de combien."""
     from . import gabarits
-    return await gabarits.touches(appel, question, elements, neufs)
+    return await gabarits.touches(_dans(appel, monnaie), question, elements, neufs)
