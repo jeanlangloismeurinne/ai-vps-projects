@@ -1,5 +1,5 @@
 {
-  "version": "1.6.0",
+  "version": "1.7.0",
   "_besoins_initiaux": "Ce que le module des comptes (M4) demande pour OUVRIR un dossier, dans le vocabulaire des genres de la collecte (M2). Arbitrage du 2026-11-21 : pour initialiser, le dernier rapport annuel et les données comptables structurées qui l'accompagnent ; le reste (trimestriels depuis la clôture, exercices antérieurs) sera demandé par M4 au fil de son travail, quand il saura ce qui lui manque. Un genre « depuis » une date porte son champ `depuis` (date ISO).",
   "besoins_initiaux": [
     {"genre": "derniers_comptes_annuels"},
@@ -110,6 +110,7 @@
     "sans_exercice": {"libelle": "comptes annuels : aucune donnée structurée, comptes publiés en texte à ressaisir", "genre": null},
     "exercices_incomplets": {"libelle": "moins d'exercices clos que le gabarit n'en demande dans les données structurées", "genre": null},
     "douze_mois": {"libelle": "douze derniers mois non reconstitués", "genre": "comptes_intermediaires"},
+    "intermediaires_en_texte": {"libelle": "comptes intermédiaires publiés en texte seulement, hors de la grille (le dépôt européen ne porte que les exercices)", "genre": "comptes_intermediaires"},
     "dernier_bilan": {"libelle": "aucun bilan déposé", "genre": "donnees_comptables_structurees"},
     "titres_non_lus": {"libelle": "titres de participation non séparés : pas de données détaillées du rapport pour ces bilans", "genre": "donnees_detaillees_du_rapport"},
     "titres_non_localises": {"libelle": "titres de participation dont l'emplacement au bilan n'a pas pu être lu ou séparé", "genre": null},
@@ -122,6 +123,10 @@
     "regles": [
       {"id": "pieces_depuis_la_cloture", "genre": "comptes_intermediaires", "quand": "periodes_intermediaires",
        "motif": "les douze derniers mois et le dernier bilan viennent des comptes intermédiaires publiés depuis la clôture"},
+      {"id": "intermediaires_en_texte", "genre": "comptes_intermediaires", "quand": "manque_depuis_la_cloture",
+       "manques": ["intermediaires_en_texte"]},
+      {"id": "communiques_depuis_la_cloture", "genre": "annonces_importantes", "quand": "manque_depuis_la_cloture",
+       "manques": ["intermediaires_en_texte"]},
       {"id": "rapports_depuis_la_cloture", "genre": "donnees_detaillees_du_rapport", "quand": "manque_depuis_la_cloture",
        "manques": ["titres_non_lus", "ventilation_non_lue"]},
       {"id": "rapports_annuels_anterieurs", "genre": "donnees_detaillees_des_rapports_annuels", "quand": "manque_avant_la_cloture",

@@ -99,7 +99,10 @@ async def completee():
     await E.etablir_fiche(d, "SU", raison_sociale="Schneider Electric", pays="FR", auteur=E.UTILISATEUR, motif="ouverture", le="2026-12-24", cotations=[("Euronext Paris", "SU")])
     await E.completer_identite(d, "SU", raison_sociale=i1.raison_sociale, pays=i1.pays, cotations=list(i1.cotations), references=list(i1.references), auteur="systeme:documentation", motif="identité lue au dépôt européen", le="2026-12-24")
     return await E.lire_fiche(d, "SU")
-fc = asyncio.run(completee())
+try:
+    fc = asyncio.run(completee())
+except Exception as exc:  # noqa: BLE001 — l'assert qui suit le dit
+    fc = N(reference=lambda r, e=exc: str(e), raison_sociale="", cotations=())
 chk(lambda: fc.reference("lei") == LEI and fc.raison_sociale == "SCHNEIDER ELECTRIC SE" and [(x.place, x.symbole) for x in fc.cotations] == [("Euronext Paris", "SU")], "[U1] la fiche se complète ; un registre muet sur les cotations ne les efface pas")
 
 
@@ -168,7 +171,8 @@ chk(lambda: all(abs(x.ecart) <= 20e6 for x in c.bouclages if x.statut != "ok") a
 chk(lambda: DS.bornes("2025-01-01T00:00:00/2026-01-01T00:00:00") == ("2025-01-01", "2025-12-31") and DS.bornes("2026-01-01T00:00:00") == (None, "2025-12-31"), "[U2] une fin de période à minuit se lit la veille")
 brut25 = DS.faits(RAPPORTS[2025], ["ifrs-full"], publie_le="p", depot="d")
 chk(lambda: {p["val"] for p in brut25["Equity"] if p["end"] == "2025-12-31"} == {24455e6}, "[U2] une composante des capitaux propres n'est pas pour leur total")
-chk(lambda: c.monnaie == "EUR" and not c.manques, "[U2] la monnaie des comptes est l'euro ; rien ne manque")
+chk(lambda: c.monnaie == "EUR" and [m.objet for m in c.manques] == ["intermediaires_en_texte"], "[U2] la monnaie des comptes est l'euro ; ne manque que ce qui n'est publié qu'en texte")
+chk(lambda: {(d.genre, d.depuis) for d in K4.demandes_au_fil(c)} == {("comptes_intermediaires", "2025-12-31"), ("annonces_importantes", "2025-12-31")}, "[U2] les semestres et les communiqués depuis la clôture sont demandés à la collecte")
 usd = [{"start": "2025-01-01", "end": "2025-12-31", "val": 45e9, "unit": "USD", "filed": "2026-05-01", "form": "20-F", "fp": "FY", "accn": "z"}] * 60
 chk(lambda: v("chiffre_affaires", "FY2025-12-31", etablir(plus={"RevenueFromContractsWithCustomers": usd})) == 40152e6, "[U2] une conversion « pour le lecteur » ne se mêle pas aux comptes")
 chk(lambda: Z.depuis_dict(json.loads(json.dumps(Z.vers_dict(c)))) == c, "[U2] rangés puis relus : identiques")

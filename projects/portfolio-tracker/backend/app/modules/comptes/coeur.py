@@ -398,6 +398,11 @@ def etablir(faits: Mapping[str, Any], *, emetteur: str, document: str, code_acti
         for c in socle.cellules.values())
     bouclages = tuple(Bouclage(c.equation, c.periode, c.statut, c.ecart) for c in socle.controles)
     manques = _manques_des_comptes(socle, list(socle.refus)) + manques_titres
+    if europeens and not any(p.nature in _natures_intermediaires() for p in socle.periodes):
+        # Un semestre ou un trimestre européen n'existe qu'en texte : la grille s'arrête à l'exercice, le dossier non.
+        clos = max((p.fin for p in socle.periodes if p.nature == "exercice"), default="")
+        m = lib["intermediaires_en_texte"]
+        manques.append(Manque("intermediaires_en_texte", m["libelle"], f"depuis le {clos}", m["genre"], periodes=(clos,) if clos else ()))
     etat = RECONSTITUES if socle.periodes else SANS_DONNEES
     comptes = Comptes(
         emetteur, etat, famille, document,
