@@ -16,7 +16,7 @@ role: >
 > éclairée par la pratique d'un VRAI fonds ; un raffinement se débraye vers la règle simple ; **tout
 > développement vaut pour toutes les entreprises : on corrige la cause, jamais l'exemple**).
 
-## ➜ Prochain pas — M8 « L'enquête » : votre lecture des deux synthèses
+## ➜ Prochain pas — Schneider jusqu'à M8, puis M9
 
 **Lire `M8-recherche-ciblee.md`** (§ 10 : résultats du jour). Ancienne note des lots 1 à 4b : `roadmap/archive/V3-M8-recherche-ciblee-lots-1-4b.md`.
 
@@ -28,21 +28,22 @@ role: >
 | 6. Acceptation | E1 à E6, E8, E10 tenus ; E7 et E9 attendent un geste (voir ci-dessous) |
 | 7. Tri de l'ancien code | fait (contrat 2.0.0 ; l'ancien se relit à l'étiquette git `savepoint/m8-avant-tri`) |
 
-**À faire, dans l'ordre** :
-1. **Vous** (E7) : lire « Synthèse de l'enquête » de NVDA et de RVMD, corriger ou donner votre accord. À trancher : ACIE dépasse le budget publié de ses clients dès l'année 2 ; la 2ᵉ ligne de RVMD n'est pas
-   diminuée du passage du produit en 1ʳᵉ ligne ; la part de malades servie n'a aucun fait pour elle.
+**À faire, dans l'ordre** (ordre des sociétés CONFIRMÉ par l'utilisateur le 2026-12-24 ; sa relecture des synthèses ne bloque rien) :
+1. **Schneider jusqu'à M8 seulement** — en cours. La voie européenne est construite (#154, #155 ; `check_europe.py`) : comptes au format européen, tableau par secteur vérifié par addition,
+   monnaie des comptes, montants convertis au cours de leur période. Fiche `SU` ; sa carte (M6) attend votre validation, comme toute carte.
 2. E9 : allumer `travail_de_fond` sur une société, vérifier la dépense déclarée au dossier.
-3. Schneider jusqu'à M8 (à confirmer) ; avant : faire porter la monnaie par le classeur (M7) et le carnet ; depuis le 2026-12-24, un montant en euros est refusé au lieu d'entrer en dollars.
-4. M9 (jugement) : il lira M8 par `contrat.py` seulement.
+3. M9 (jugement) : il lira M8 par `contrat.py` seulement. Puis M10, M11.
+4. TotalEnergies à la toute fin, sans y toucher avant : la seule vraie preuve de stabilité.
+5. Non bloquant, à vous (E7) : lire « Synthèse de l'enquête » de NVDA et RVMD. À trancher : ACIE dépasse le budget publié de ses clients dès l'année 2 ; la 2ᵉ ligne de RVMD n'est pas diminuée
+   du passage du produit en 1ʳᵉ ligne ; la part de malades servie n'a aucun fait pour elle.
 
 **À la fin de l'outil (rappelé par l'utilisateur le 2026-12-24)** : comprendre et modifier les jugements en langage naturel, par des remarques dans un chat. Les gestes sont prêts : le chat traduira une remarque en
 corrections de `recherche.page_de_synthese` (aperçu), et l'accord restera un clic (`donner_accord`).
-**Sociétés nouvelles, question ouverte** (posée le 2026-12-24) : proposé, Schneider jusqu'à M8 seulement, juste après l'acceptation de M8 ; TotalEnergies gardée intacte pour la fin. À confirmer par l'utilisateur.
 
 **Quinze faits de RVMD et quatre de NVDA rayés le 2026-12-24** (libellés faux, dont le n° 49), par arbitrage délégué ; motifs au carnet. Migrations appliquées jusqu'à **080** ; prochaine : **081**.
 
 **Consignes fermes de l'utilisateur** : DeepSeek V4.1-Flash UNIQUEMENT ; UN SEUL passage par société en mise au point ; **porter un réglage mot pour mot, jamais le réécrire** ;
-exécuter la vision d'après la prise de recul (ne pas repartir des cases marché × part) ; Schneider et TotalEnergies seulement quand tout est construit.
+exécuter la vision d'après la prise de recul (ne pas repartir des cases marché × part).
 
 ## Les autres modules
 
@@ -112,7 +113,7 @@ M0 à M6 acceptés ou en service, M7 clos sous réserve de votre regard sur l'é
 
 - **Suite** : `JOBS=2 QUIET=1 bash backend/checks/run_all.sh` (≈ 4 min) ; un seul rouge connu, `check_signature_modele_persist` (données de l'ancien enchaînement) ; chiffre du dernier passage :
   `backend/checks/LIGNE_DE_BASE.md`. Les négatifs se lancent DEPUIS `backend/`. Un contrôle isolé demande `--env-file checks/env.checks` et `PYTHONPATH=/app`, sinon il rougit à tort.
-- **Arbitrages** : `CONVENTIONS.md` #129-#153 ; ceux de M8 dans sa spec. État mesuré en octobre : archive, même section.
+- **Arbitrages** : `CONVENTIONS.md` #129-#155 ; ceux de M8 dans sa spec. État mesuré en octobre : archive, même section.
 
 ## Outils (tous dans `backend/tools/`, gratuits sauf mention)
 
