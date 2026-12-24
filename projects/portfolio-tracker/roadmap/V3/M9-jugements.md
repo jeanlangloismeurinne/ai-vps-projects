@@ -111,3 +111,19 @@ coûts, les « 39 % » ont été vus depuis ; J7 : scénarios stables sur NVDA, 
 - La convergence vers le long terme dure cinq ans pour toutes les sociétés : c'est peut-être la vraie case de la durée, et elle n'existe pas.
 - Dépense extrapolée de M8 (0,05 à 0,15 $), non mesurée. Tout repose sur des estimations de M8 non encore acceptées.
 - L'exemption « maladie rare » de la négociation des prix américains (RVMD) n'est pas vérifiée.
+
+## 8. Relu face à un vrai fonds (2026-12-24, à la demande de l'utilisateur)
+
+M9 contrôlait bien, contredisait mal. Quatre défauts, et ce qui en est sorti :
+
+| Défaut | Correction |
+|---|---|
+| Le scénario noir poussait chaque prévision au bas de SA fourchette : les ventes de NVDA doublaient encore | `noir.py` : la chute du quart le plus touché du métier, dépenses figées. NVDA : 324 Md$ de ventes la 3ᵉ année au lieu de 908 |
+| 1 840 Md$ de caisse en cinq ans, « rien à redire » | Constat « de l'argent sans emploi » au-delà d'un cinquième de la valeur en bourse |
+| Comparaison à toute société partie de la même marge (l'utilisateur : « entre comparables, concurrents ») | Module `comparables` : liste relevée dans les documents, relue par l'utilisateur. Marge à dix ans = marge du métier + part gardée de l'écart (59 %, sur 184 sociétés). NVDA : 45 % au central, 37 au bas, contre 62 et 58 |
+| Les débats de la carte portent sur le rangement des lignes, pas sur ce qui fait gagner | Thèse et débats de M9, à part (§ 9) |
+
+**Arbitré avec un sous-agent (directeur de la recherche)** : les rivaux disent où se situe le métier et de combien il chute ; aucun n'étant parti de 60 % de marge, la vitesse d'usure reste lue sur l'échantillon large. Pour RVMD,
+sans ventes établies, aucune chute passée ne parle : c'est la molécule qui échoue, avec tous ses usages (93 % des ventes attendues). Refusés : une liste choisie par un modèle, un score de ressemblance, une probabilité affichée.
+
+**Limites.** La règle d'usure ne fait pas mieux que « marge inchangée » sur les seuls fabricants de puces ; elle ne se justifie que pour un départ très élevé. La table commence en 2009 : ni 2001 ni 2008, la chute est peut-être encore douce.

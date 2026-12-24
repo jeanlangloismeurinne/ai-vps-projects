@@ -84,13 +84,14 @@ chk(lambda: "propre usage" in sort["Amazon"] and "salaires" in sort["General Foo
 V = {"genre": "relecture", "emetteur": "X", "le": "2026-12-25", "auteur": "u", "retirer": [{"nom": "HPE Hewlett Packard Enterprise", "motif": "serveurs"}, {"nom": "Hewlett Packard Enterprise", "motif": "serveurs"}], "ajouter": [{"nom": "Qualcomm", "motif": "puces"}, {"nom": "Amazon", "motif": "je la veux"}]}
 v = L.etat([R, V], FICHE)
 chk(lambda: sorted(v["retenues"]) == ["2", "3", "4", "5"] and v["relue_le"] == "2026-12-25" and "retiré par vous : serveurs" == {y["nom"]: y["hors"] for y in v["societes"]}["Hewlett Packard Enterprise"], "[Q3] vos retraits et vos ajouts l'emportent, motif gardé")
+chk(lambda: L.etat([R, {**V, "retirer": [{"nom": "Qualcomm", "motif": "x"}], "ajouter": []}], FICHE)["otees"] == ["4", "5"], "[Q3] un retrait vaut aussi pour une société que la liste ne nomme pas : elle ne revient pas par l'industrie")
 chk(lambda: sorted(L.etat([R, V, {**R, "le": "2026-12-26"}], FICHE)["retenues"]) == ["2", "3", "4", "5"], "[Q7] votre relecture survit à un nouveau relevé")
 etranger = N(raison_sociale="Etrangère SE", references=(N(registre="lei", valeur="X"),))
 chk(lambda: L.etat([R], etranger)["industrie"] in ("3674",) and L.etat([], etranger)["industrie"] == "" and L.etat([], etranger)["le"] == "" and L.etat([{**R, "societes": R["societes"][-1:]}], etranger)["industrie"] == "", "[Q3] une société hors des États-Unis prend l'industrie que deux au moins de sa liste partagent")
 
 # ── [Q4] ──
 def etat(retenues=(), industrie="3674", soi="1", hors=()):
-    return {"retenues": list(retenues), "industrie": industrie, "industrie_dite": "Semiconductors", "soi": soi, "societes": [{"numero": n, "hors": "retiré par vous"} for n in hors]}
+    return {"retenues": list(retenues), "industrie": industrie, "industrie_dite": "Semiconductors", "soi": soi, "societes": [], "otees": list(hors)}
 
 
 ind = {f"i{k}": soc(f"Puce {k}", plat(m=.1 * k)) for k in range(1, 8)}
@@ -193,6 +194,10 @@ refuse(relever)
 chk(lambda: "Vieille" not in mo.vu and "Alpha" not in mo.vu and "Qualcomm" in mo.vu and asyncio.run(C.lire(dep, "X", FICHE))["retenues"] == ["2"], "[Q7] le document le plus récent de chaque genre, et lui seul")
 refuse(relever)
 chk(lambda: "plafond" in refuse(relever), "[Q7] au plafond du mois, rien ne part")
+MUET = ({"genre": "derniers_comptes_annuels", "publie_le": "2026-06-01", "adresse": "https://x/muet"}, ["Rien sur les autres."])
+SANS_DATE = ({"genre": "derniers_comptes_annuels", "publie_le": "", "adresse": "https://x/sansdate"}, ["Annual report", "March 25, 2026", "Our competitors include AMD, Broadcom, and Intel Corp"])
+ps_ = asyncio.run(L.passages(Kn({"v": VIEUX, "m": MUET, "s": SANS_DATE}), "X", "2026-12-24"))
+chk(lambda: [(p["adresse"], p["le"]) for p in ps_] == [("https://x/sansdate", "2026-03-25")], "[Q7] un document qui ne nomme personne laisse la place ; sans date du site, celle qu'il écrit")
 dep = C.DepotMemoire()
 chk(lambda: "ajoutez-les" in refuse(lambda: relever(Kn({"a": AUTRE}))) and asyncio.run(dep.lignes("X")) == [], "[Q7] rien à lire : refusé en clair, sans dépense")
 chk(lambda: "motif" in refuse(lambda: asyncio.run(C.relire(dep, "X", retirer=[{"nom": "AMD", "motif": ""}], ajouter=[], auteur="u", le="2026-12-24"))), "[Q7] un retrait sans motif est refusé")

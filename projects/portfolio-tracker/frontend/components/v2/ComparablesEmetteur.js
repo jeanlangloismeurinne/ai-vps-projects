@@ -13,7 +13,7 @@ function Societe({ y, roles, onRetirer }) {
   const [motif, setMotif] = useState(null)
   return (
     <div className="border-t border-gray-800 py-1.5 space-y-0.5">
-      <p className="text-gray-200">{y.nom} <span className="text-gray-500">— {[...new Set(y.roles)].map(r => roles[r]).join(' ; ')}{y.depose && y.depose.toLowerCase() !== y.nom.toLowerCase() ? ` · dans la table : ${y.depose}` : ''}</span>
+      <p className="text-gray-200">{y.nom} <span className="text-gray-500">— {y.dit || [...new Set(y.roles)].map(r => roles[r]).join(' ; ')}{y.depose && y.depose.toLowerCase() !== y.nom.toLowerCase() ? ` · dans la table : ${y.depose}` : ''}</span>
         {!y.hors && motif === null && <> · <button type="button" className={LIEN} onClick={() => setMotif('')}>retirer</button></>}</p>
       {y.hors && <p className="text-amber-300">Hors du calcul : {y.hors}.</p>}
       {y.pieces.filter(p => p.adresse).slice(0, 2).map((p, i) => <p key={i} className="text-gray-600 break-words">« {p.phrase} » <a className={LIEN} href={p.adresse} target="_blank" rel="noreferrer">source</a></p>)}
@@ -58,6 +58,8 @@ export default function ComparablesEmetteur({ emetteur }) {
         {v.metier ? <p className="text-gray-200">Marge d’exploitation médiane du métier : {pc(v.metier.marge)}, sur {v.metier.societes} sociétés{v.metier.complete ? `, dont ${v.metier.nommees} de la liste ; les autres ont le même code d’industrie (${v.metier.industrie})` : ''}. Meilleure année de la liste : {v.metier.meilleure[0]}, {pc(v.metier.meilleure[2])} en {v.metier.meilleure[1]}.</p>
           : <p className="text-gray-500">Marge du métier : non conclu, moins de huit sociétés ont cinq ans de comptes dans la table.</p>}
         {v.chute && <p className="text-gray-200">Chutes de ventes d’au moins 15 % en trois ans ou moins : {v.chute.tombees} sociétés sur {v.chute.societes}. Le quart le plus touché est tombé à {pc(Math.min(...v.chute.trajectoire))} de ses ventes d’avant.</p>}
+        {v.chute && <details><summary className="cursor-pointer text-gray-400">Les plus touchées ({v.chute.cas.length}) — retirez celles d’un autre métier</summary>
+          {v.chute.cas.filter(c => !retirer.some(r => r.nom === c[0])).map(c => <Societe key={c[0]} y={{ nom: c[0], roles: [], pieces: [], hors: '', depose: '', dit: `${pc(c[2])} depuis ${c[1]}` }} roles={v.roles_dits} onRetirer={r => setRetirer(x => [...x, r])} />)}</details>}
         {v.le === '' && <p className="text-gray-500">Liste pas encore relevée. L’outil lit le rapport annuel et le document de convocation, et y relève les sociétés que celle-ci nomme elle-même.</p>}
         <div>{dedans.filter(y => !parti(y)).map(y => <Societe key={y.nom} y={y} roles={v.roles_dits} onRetirer={r => setRetirer(x => [...x, r])} />)}</div>
         {dehors.length > 0 && <details><summary className="cursor-pointer text-gray-400">{dehors.length} nommées, hors du calcul</summary>{dehors.map(y => <Societe key={y.nom} y={y} roles={v.roles_dits} />)}</details>}

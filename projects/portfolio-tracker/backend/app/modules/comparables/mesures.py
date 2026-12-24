@@ -50,7 +50,8 @@ def _industrie(etat: Mapping[str, Any]) -> list[str]:
 
 
 def _otees(etat: Mapping[str, Any]) -> set[str]:
-    return {y["numero"] for y in etat["societes"] if y["hors"] and y["numero"]}
+    """Ce qui ne revient pas par le code d'industrie : vos retraits, et qui fait ces produits pour lui-même."""
+    return set(etat["otees"])
 
 
 def _marge(n: str) -> float | None:

@@ -34,7 +34,7 @@ role: >
    et reste, automatismes en bloc, « Critical Power, Cooling and Racks » retiré ; en mémoire, le classeur qui en sort a six lignes et tient. À vous : ajouter ces corrections, les qualifier, valider. Ensuite : classeur, puis
    `mesurer_enquete.sh SU …` (premier passage payant). La voie européenne : #154, #155, `check_europe.py`.
 2. E9 : allumer `travail_de_fond` sur une société, vérifier la dépense déclarée au dossier.
-3. **M9** : spécifié dans `M9-jugements.md` (il n'estime rien une seconde fois : il éprouve ensemble les chiffres de M8 ; lots 1 « Argent » et 2 « Faits oubliés » construits, sous la synthèse de l'enquête ; lot 3 « Et si la thèse est fausse ? » construit ; les redevances sont une dette, pas une case de plus (§ 7) ; lot 4, la durée, jugée sur toutes les sociétés cotées aux États-Unis : construit ; reste votre acceptation). Il lira M8 par `contrat.py` seulement. Puis M10, M11.
+3. **M9** : spécifié dans `M9-jugements.md` (il n'estime rien une seconde fois : il éprouve ensemble les chiffres de M8 ; lots 1 « Argent » et 2 « Faits oubliés » construits, sous la synthèse de l'enquête ; lot 3 « Et si la thèse est fausse ? » construit ; les redevances sont une dette, pas une case de plus (§ 7) ; lot 4, la durée, jugée sur les COMPARABLES (module `comparables`, liste à relire par l'utilisateur ; M9 § 8) : construit ; reste votre acceptation). Il lira M8 par `contrat.py` seulement. Puis M10, M11.
 4. TotalEnergies à la toute fin, sans y toucher avant : la seule vraie preuve de stabilité.
 5. Non bloquant, à vous (E7) : lire « Synthèse de l'enquête » de NVDA et RVMD. À trancher : ACIE dépasse le budget publié de ses clients dès l'année 2 ; la 2ᵉ ligne de RVMD n'est pas diminuée
    du passage du produit en 1ʳᵉ ligne ; la part de malades servie n'a aucun fait pour elle.
@@ -42,7 +42,7 @@ role: >
 **À la fin de l'outil (rappelé par l'utilisateur le 2026-12-24)** : comprendre et modifier les jugements en langage naturel, par des remarques dans un chat. Les gestes sont prêts : le chat traduira une remarque en
 corrections de `recherche.page_de_synthese` (aperçu), et l'accord restera un clic (`donner_accord`).
 
-**Quinze faits de RVMD et quatre de NVDA rayés le 2026-12-24** (libellés faux, dont le n° 49), par arbitrage délégué ; motifs au carnet. Migrations appliquées jusqu'à **083** ; prochaine : **084**.
+**Quinze faits de RVMD et quatre de NVDA rayés le 2026-12-24** (libellés faux, dont le n° 49), par arbitrage délégué ; motifs au carnet. Migrations appliquées jusqu'à **084** ; prochaine : **085**.
 
 **Consignes fermes de l'utilisateur** : DeepSeek V4.1-Flash UNIQUEMENT ; UN SEUL passage par société en mise au point ; **porter un réglage mot pour mot, jamais le réécrire** ;
 exécuter la vision d'après la prise de recul (ne pas repartir des cases marché × part).

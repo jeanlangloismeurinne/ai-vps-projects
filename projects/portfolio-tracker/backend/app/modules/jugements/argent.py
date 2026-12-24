@@ -54,7 +54,8 @@ def _chemin(plan: C.Plan, scenario: str, r: dict) -> tuple[C.Chemin | None, list
 
 
 def _md(x: float, m: str) -> str:
-    return f"{x / 1e9:,.2f} Md{m}" if abs(x) >= 1e9 else f"{x / 1e6:,.0f} M{m}"
+    dit = f"{x / 1e9:,.{0 if abs(x) >= 1e11 else 2}f} Md{m}" if abs(x) >= 1e9 else f"{x / 1e6:,.0f} M{m}"
+    return dit.replace(",", " ").replace(".", ",")
 
 
 def _an(plan: C.Plan, i: str) -> str:

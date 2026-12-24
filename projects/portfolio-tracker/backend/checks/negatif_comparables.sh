@@ -6,6 +6,7 @@ CHECK="checks/check_comparables.py"
 L=app/modules/comparables/liste.py
 M=app/modules/comparables/mesures.py
 mutations=(
+"$L¦sorted({k for k in otes if k in ss} |¦sorted(set() |¦[Q3] un retrait vaut aussi"
 "$L¦ or nom not in phrase or¦ or¦[Q1] chaque nom retrouvé"
 "$L¦ or phrase not in _norme(p[\"texte\"]):¦:¦[Q1] chaque nom retrouvé"
 "$L¦        if any(y[\"role\"] == x[\"role\"] and cle(y[\"nom\"]) == cle(nom) for y in out):¦        if False:¦[Q1] chaque nom retrouvé"
@@ -31,7 +32,9 @@ mutations=(
 "$M¦int(r[\"duree_max\"])¦9¦[Q6] quatre chutes"
 "$M¦    if len(quart) < int(r[\"societes_min\"]):¦    if not quart:¦[Q6] quatre chutes"
 "$M¦x[VENTES] * 1e6 >= ventes * .5 and¦¦[Q6] la croissance"
-"$L¦(m.get(\"publie_le\") or \"\", lecteur, e, m)¦(\"\", lecteur, e, m)¦[Q7] le document le plus récent"
+"$L¦reverse=True):¦reverse=False):¦[Q7] le document le plus récent"
+"$L¦            if ws:¦            if True:¦[Q7] un document qui"
+"$L¦ or K.date_ecrite(lignes, au_plus=le) or \"\"¦ or \"\"¦[Q7] un document qui"
 "$L¦    if sum(l[\"usd\"] for l in recents) >= float(r[\"plafond_usd\"]):¦    if False:¦[Q7] au plafond"
 "$L¦    if not ps:¦    if False:¦[Q7] rien à lire"
 "$L¦ or len(_norme(x.get(\"motif\"))) < 3:¦:¦[Q7] un retrait sans motif"

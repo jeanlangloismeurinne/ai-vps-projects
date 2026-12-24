@@ -29,28 +29,28 @@ def fenetres(lignes: Sequence[str]) -> list[tuple[int, int]]:
     return out
 
 
-async def passages(depot: Any, emetteur: str) -> list[dict[str, Any]]:
-    """Où la société en nomme d'autres : le document le plus récent de chaque genre. Gratuit."""
+async def passages(depot: Any, emetteur: str, le: str) -> list[dict[str, Any]]:
+    """Où la société en nomme d'autres : par genre, le document le plus récent QUI EN NOMME. Un site qui ne date pas ses documents : la date écrite en tête. Gratuit."""
     from app.modules.connaissance import contrat as K
     r = C.referentiel()
-    derniers: dict[str, tuple[str, str, str, Mapping[str, Any]]] = {}
+    docs: dict[str, list[tuple[str, str, str, Mapping[str, Any], Sequence[str]]]] = {}
     for (e, lecteur), m in (await K.lectures_lues(depot, emetteur)).items():
-        g = m.get("genre")
-        if g in r["genres"]:
-            derniers[g] = max(derniers.get(g, ("", "", "", {})), (m.get("publie_le") or "", lecteur, e, m), key=lambda z: z[:3])
+        if m.get("genre") in r["genres"]:
+            lignes = await K.lire_lignes(depot, e, lecteur)
+            docs.setdefault(m["genre"], []).append((m.get("publie_le") or K.date_ecrite(lignes, au_plus=le) or "", lecteur, e, m, lignes))
     out, total, vus = [], 0, set()
     for g in r["genres"]:
-        if g not in derniers:
-            continue
-        le, lecteur, e, m = derniers[g]
-        lignes = await K.lire_lignes(depot, e, lecteur)
-        for a, b in fenetres(lignes):
-            texte = "\n".join(lignes[a:b])
-            if texte in vus or total + len(texte) > int(r["caracteres_max"]):
-                continue
-            vus.add(texte)
-            total += len(texte)
-            out.append({"id": f"P{len(out) + 1}", "genre": g, "le": le, "adresse": m.get("adresse"), "texte": texte})
+        for quand, _, _, m, lignes in sorted(docs.get(g, ()), key=lambda z: z[:3], reverse=True):
+            ws = fenetres(lignes)
+            for a, b in ws:
+                texte = "\n".join(lignes[a:b])
+                if texte in vus or total + len(texte) > int(r["caracteres_max"]):
+                    continue
+                vus.add(texte)
+                total += len(texte)
+                out.append({"id": f"P{len(out) + 1}", "genre": g, "le": quand, "adresse": m.get("adresse"), "texte": texte})
+            if ws:
+                break
     return out
 
 
@@ -122,7 +122,7 @@ async def relever(depot: C.Depot, emetteur: str, *, connaissance: Any, fiche: An
     recents = [l for l in await depot.lignes(emetteur) if l["genre"] == "releve" and time.time() - l["a"] < float(r["plafond_jours"]) * 86400]
     if sum(l["usd"] for l in recents) >= float(r["plafond_usd"]):
         raise C.ListeRefusee("le plafond de dépense du mois est atteint pour cette société")
-    ps = await passages(connaissance, emetteur)
+    ps = await passages(connaissance, emetteur, le)
     if not ps:
         raise C.ListeRefusee("ni les comptes annuels ni le document de convocation lus ne nomment d'autres sociétés : ajoutez-les vous-même")
     message = f"SOCIÉTÉ : {fiche.raison_sociale}\n\nPASSAGES\n\n" + "\n\n".join(f"[{p['id']}] ({p['genre'].replace('_', ' ')})\n{p['texte']}" for p in ps)
@@ -164,5 +164,5 @@ def etat(lignes: Sequence[Mapping[str, Any]], fiche: Any) -> dict[str, Any]:
     retenues = [y["numero"] for y in societes if not y["hors"]]
     codes = Counter(ss[n]["sic"] for n in retenues if ss[n]["sic"])
     code = ss[soi]["sic"] if soi else next((c for c, n in codes.most_common(1) if n >= 2), "")          # hors des États-Unis : le code que deux d'entre elles partagent au moins
-    return {"le": releve["le"] if releve else "", "relue_le": relecture["le"] if relecture else "", "retraits": list(relecture["retirer"]) if relecture else [], "ajouts": list(relecture["ajouter"]) if relecture else [], "societes": societes, "retenues": retenues, "soi": soi, "industrie": code,
+    return {"le": releve["le"] if releve else "", "relue_le": relecture["le"] if relecture else "", "retraits": list(relecture["retirer"]) if relecture else [], "ajouts": list(relecture["ajouter"]) if relecture else [], "societes": societes, "retenues": retenues, "otees": sorted({k for k in otes if k in ss} | {y["numero"] for y in societes if y["pour_soi"] and y["hors"] and y["numero"]}), "soi": soi, "industrie": code,
             "industrie_dite": mesures.table()["metiers"].get(code, ""), "usd": sum(l.get("usd", 0.0) for l in lignes)}
