@@ -31,7 +31,12 @@ role: >
 1. **Vous** : lire « Synthèse de l'enquête » de NVDA et de RVMD (page de la société), corriger ou donner votre accord. À trancher : ACIE dépasse le budget publié de ses clients dès l'année 2 ; la 2ᵉ ligne de RVMD n'est pas
    diminuée du passage du produit en 1ʳᵉ ligne ; la part de malades servie n'a aucun fait pour elle.
 2. E3 : un second passage sur le même carnet (≈ 0,05 $), écart de 15 % au plus. À craindre : la part servie de RVMD a bougé de 0,45 à 0,55 entre deux passages.
-3. Allumer `travail_de_fond` sur une société, vérifier la dépense déclarée (E9), puis le tri du § 9.
+3. **Relire le carnet de NVDA fait par fait** (E2) : seul celui de RVMD l'a été, le 2026-12-24 ; NVDA a reçu 77 notes neuves ce jour-là. RVMD n° 819 : libellé douteux, laissé en vigueur.
+4. Allumer `travail_de_fond` sur une société, vérifier la dépense déclarée (E9), puis le tri du § 9.
+
+**À la fin de l'outil (rappelé par l'utilisateur le 2026-12-24)** : comprendre et modifier les jugements en langage naturel, par des remarques dans un chat. Les gestes sont prêts : le chat traduira une remarque en
+corrections de `recherche.page_de_synthese` (aperçu), et l'accord restera un clic (`donner_accord`).
+**Sociétés nouvelles, question ouverte** (posée le 2026-12-24) : proposé, Schneider jusqu'à M8 seulement, juste après l'acceptation de M8 ; TotalEnergies gardée intacte pour la fin. À confirmer par l'utilisateur.
 
 **Onze faits de RVMD rayés le 2026-12-24** (libellés faux, dont le n° 49), par arbitrage que l'utilisateur a délégué à un sous-agent ; motifs au carnet. Migrations appliquées jusqu'à **080** ; prochaine : **081**.
 
