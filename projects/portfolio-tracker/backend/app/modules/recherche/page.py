@@ -10,6 +10,7 @@ from __future__ import annotations
 import hashlib
 import json
 import math
+import re
 import statistics
 from dataclasses import dataclass
 from datetime import date
@@ -335,7 +336,20 @@ def exceptions(d: Dossier, v: Mapping[str, Any], a: Mapping[str, Any]) -> list[d
     if d.developpement and d.developpement.etat == R.EN_VIGUEUR:
         out += [{"ou": x.nom, "quoi": "ventes au pic non chiffrées"} for x in en_developpement(d.k) if x.cle not in vus]
     out += [{"ou": "Carnet de faits", "quoi": z.motif} for z in d.carnet.contradictions if _employes(d) & {f.fait.cle for f in d.carnet.faits if f.rang in (z.a, z.b)}]
+    out = [{z: en_clair(t, d.k) for z, t in x.items()} for x in out]
     return [dict(x) for x in dict.fromkeys(tuple(sorted(x.items())) for x in out)]
+
+
+NOMS_DES_CALCULS = {"prolonger_les_ventes": "prolongation des ventes récentes", "abonnes_prix": "abonnés × prix", "clients_prix_duree": "clients × part × durée × prix",
+                    "depense_des_clients": "budget des clients × part", "suite_de_l_annee": "prolongation depuis l'année d'avant", "clients_par_filtres": "clients filtrés × part × durée × prix"}
+
+
+def en_clair(texte: str, k: m7.Classeur) -> str:
+    """Un signal dit avec les mots du gérant : le nom du calcul, l'exercice."""
+    for c, n in NOMS_DES_CALCULS.items():
+        texte = texte.replace(c, n)
+    fins = {c.id: f"exercice {c.fin[:7]}" for c in k.colonnes if c.genre == m7.PROJECTION}
+    return re.sub(r"\b[AC]\d{1,2}\b", lambda m: fins.get(m[0], m[0]), texte)
 
 
 def _employes(d: Dossier) -> set[str]:

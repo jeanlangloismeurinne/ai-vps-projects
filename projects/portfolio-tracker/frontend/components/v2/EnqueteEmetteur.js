@@ -59,7 +59,7 @@ function AnneeQuiVient({ a, avant }) {
         <tbody>
           {ligne('Notre estimation', a.estime)}
           {avant && avant.estime && avant.estime.central !== (a.estime || {}).central && ligne('avant vos corrections', avant.estime)}
-          {ligne('Consensus', a.consensus, a.consensus && a.consensus.dit)}
+          {ligne(a.consensus && a.consensus.dit.startsWith('médiane') ? 'Courtiers' : 'Consensus', a.consensus, a.consensus && a.consensus.dit)}
           {(a.direction || []).map((x, i) => <FragmentDirection key={i} x={x} ligne={ligne} />)}
         </tbody>
       </table></div>
@@ -95,7 +95,7 @@ function Ventes({ v, resultat, produits }) {
             {v.colonnes.map(c => <td key={c.id} className="py-1 px-2 text-right whitespace-nowrap text-gray-200">{v.total[c.id] ? dollars(v.total[c.id].central) : '—'}</td>)}</tr>
           {resultat.length > 0 && resultat[0].postes.map((p, i) => (
             <tr key={i} className="border-t border-gray-800"><td className="py-1 pr-3 text-gray-400">{p.nom}</td>
-              {v.colonnes.map(c => { const r = resultat.find(x => x.colonne === c.id); return <td key={c.id} className="py-1 px-2 text-right whitespace-nowrap text-gray-400">{r ? dollars(-r.postes[i].montant) : '—'}</td> })}</tr>
+              {v.colonnes.map(c => { const r = resultat.find(x => x.colonne === c.id); return <td key={c.id} className="py-1 px-2 text-right whitespace-nowrap text-gray-400">{r ? dollars(r.postes[i].montant ? -r.postes[i].montant : 0) : '—'}</td> })}</tr>
           ))}
           {resultat.length > 0 && (
             <tr className="border-t border-gray-600 font-semibold"><td className="py-1 pr-3 text-gray-300">Résultat d'exploitation</td>

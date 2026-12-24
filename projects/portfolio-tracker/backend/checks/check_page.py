@@ -155,7 +155,7 @@ chk(lambda: abs(h0["effet"] - 2e11 * .3 * .63) < 1e6, "[P2] l'effet : ce que la 
 am, cv = next(x for x in js if x["nom"].startswith("amortis")), next(x for x in js if x["nom"].startswith("coût des ventes"))
 chk(lambda: cv["normal"] and cv["effet"] > 20 * am["effet"] * (.28 / .03) / 10 and len([x for x in js if x["nom"] == cv["nom"]]) == 1, "[P2] un amortissement ne pèse que par l'impôt ; le niveau normal se lit avec sa ligne")
 
-chk(lambda: [x["quoi"] for x in p["exceptions"] if x["ou"] == "Hyperscale"] == ["A3 → A4 : à regarder"] and any(x["ou"] == "ACIE" for x in p2["exceptions"]), "[P3] ce que l'estimation signale, ce qui manque")
+chk(lambda: [x["quoi"] for x in p["exceptions"] if x["ou"] == "Hyperscale"] == [f"exercice {COLS[2].fin[:7]} → exercice {COLS[3].fin[:7]} : à regarder"] and P.en_clair("clients_prix_duree : A100", KN) == "clients × part × durée × prix : A100" and any(x["ou"] == "ACIE" for x in p2["exceptions"]), "[P3] ce que l'estimation signale, ce qui manque")
 d3, v3, rf3 = monde()
 run(CN.rayer(d3.carnet, E, rang=rf3, motif="mauvaise étiquette", auteur="gerant", le=LE))
 p3 = page(d3, v3)["page"]
