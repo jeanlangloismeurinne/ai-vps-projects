@@ -27,6 +27,7 @@ from app.modules.etude import contrat as T
 from app.modules.jugements import contrat as M9
 from app.modules.recherche import contrat as M8
 from app.modules.recueil import contrat as R
+from app.modules.valorisation import contrat as M10
 
 logger = logging.getLogger(__name__)
 router = APIRouter(tags=["enquete-v2"])
@@ -42,8 +43,29 @@ async def _page(conn: Any, emetteur: str, **kw: Any) -> dict:
         vue["page"]["debats"] = await M9.debats(passages, emetteur, vue["page"], matiere)
         if not kw:                      # un aperçu garde les scénarios de la page qu'il corrige
             vue["page"]["scenarios"] = await M9.scenarios(passages, emetteur, vue["page"], matiere, lambda jeux: M8.pages_corrigees(depots, classeur, jeux, le=le))
-        vue["page"]["ensemble"] = M9.eprouver(vue["page"], *await M9.cours_connu(R.depot_base(conn), emetteur, vue["page"]["monnaie"]), comparables=await T.comparables_du_dossier(conn, emetteur))
+        cours_, sans_cours = await M9.cours_connu(R.depot_base(conn), emetteur, vue["page"]["monnaie"])
+        comparables = await T.comparables_du_dossier(conn, emetteur)
+        vue["page"]["ensemble"] = M9.eprouver(vue["page"], cours_, sans_cours, comparables=comparables)
+        await _valeur(vue, {"valeur": cours_.valeur, "le": cours_.le} if cours_ else None, comparables, kw.get("corrections") or [], lambda jeux: M8.pages_corrigees(depots, classeur, jeux, le=le))
     return vue
+
+
+async def _valeur(vue: dict, cours_: dict | None, comparables: Any, corrections: list, refaire: Any) -> None:
+    """M10 : ce que valent ces chiffres. Une objection de M9 que vous n'avez pas tranchée, et chaque scénario, sont la même page corrigée en conséquence."""
+    page = vue["page"]
+    quoi, jeux = [], []
+    for j in (page["ensemble"] or {}).get("jugements", ()):
+        if j["nature"] == M9.OBJECTION and j["corrections"]:
+            quoi.append({"genre": "objection", "dit": f"l'objection sur {M9.QUESTIONS.get(j['question'], j['question'])}", "cases": [c["ligne"] for c in j["corrections"]]})
+            jeux.append(j["corrections"])
+    for s in (page.get("scenarios") or {}).get("scenarios", ()):
+        if cs := M9.corrections_du_scenario(s, page):
+            quoi.append({"genre": "scenario", "dit": s["cause"]})
+            jeux.append(cs)
+    pages = await refaire([[*corrections, *x] for x in jeux]) if jeux else []
+    page["valeur"] = M10.valoriser(page, cours_, comparables, variantes=list(zip(quoi, pages)))
+    if vue.get("avant"):
+        page["valeur"]["avant"] = M10.valeur_seule(vue["avant"], cours_, comparables)
 
 
 @router.get("/v2/emetteurs/{emetteur}/enquete")

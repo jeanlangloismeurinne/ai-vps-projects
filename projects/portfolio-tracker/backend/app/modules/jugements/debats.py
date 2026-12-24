@@ -104,6 +104,6 @@ def relire(contenu: Sequence[Mapping[str, Any]], page: Mapping[str, Any], matier
     for j in choisir(page):
         d = dits.get(tuple(_cle(j)))
         fait = lambda z: {k: faits[d[z]][k] for k in ("rang", "quoi", "publie", "phrase", "adresse")} if d and faits.get(d[z]) else None  # noqa: E731, B023
-        out.append({"nom": j["nom"], "quoi": j["quoi"], "unite": j["unite"], "autres": j["autres"], "valeurs": j["valeurs"], "effet": j["effet"], "question": d["question"] if d else "", "signe": d["signe"] if d else "",
+        out.append({"genre": j["genre"], "ligne": list(j["ligne"]), "nom": j["nom"], "quoi": j["quoi"], "unite": j["unite"], "autres": j["autres"], "valeurs": j["valeurs"], "effet": j["effet"], "question": d["question"] if d else "", "signe": d["signe"] if d else "",
                     "parce_que": d["parce_que"] if d and fait("contre") else "", "pour": fait("pour"), "contre": fait("contre")})
     return contenu[0]["these"] if contenu else "", out

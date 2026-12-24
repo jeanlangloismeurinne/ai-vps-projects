@@ -1,6 +1,6 @@
 # Comparables — `app/modules/comparables/`
 
-Contrat **1.0.0** (2026-12-24, demandé par l'utilisateur). À qui cette société se compare-t-elle ? Une liste par société, lue par M9 (marge, chute), et plus tard par M10 (multiples). Table
+Contrat **1.1.0** (2026-12-24, demandé par l'utilisateur). À qui cette société se compare-t-elle ? Une liste par société, lue par M9 (marge, chute), et par M10 (marge, usure, marge avant recherche ; pas de multiples boursiers). Table
 `comparables_listes` (migration 084, ajout seul). Écran : « Sociétés comparables », au-dessus de la synthèse de l'enquête.
 
 *Ce que ferait un vrai fonds* : l'analyste tient sa liste une fois, et chaque question y prend ceux qui lui parlent. Les rivaux disent où se situe le métier et de combien ses ventes chutent ;
@@ -8,7 +8,7 @@ ils ne disent pas à quelle vitesse une marge exceptionnelle s'use, faute d'en a
 
 - `liste.py` : le modèle relève les noms que la société ÉCRIT (derniers comptes annuels, document de convocation), rôle et phrase à l'appui ; le code vérifie la citation, rattache le nom à un
   déposant (jamais deviné entre deux) et dit pourquoi un nom reste hors du calcul. Votre relecture (retraits, ajouts, motifs) l'emporte et survit à un nouveau relevé.
-- `mesures.py` : pur. `metier` (marge médiane ; moins de huit suivies, le code d'industrie complète), `usure` (ce qu'une société de recherche garde de son écart dix ans après), `chute` (le quart
+- `mesures.py` : pur. `avant_recherche` (ce que laisse un produit réussi : la marge avant recherche, quart le meilleur), `metier` (marge médiane ; moins de huit suivies, le code d'industrie complète), `usure` (ce qu'une société de recherche garde de son écart dix ans après), `chute` (le quart
   le plus touché), `croissances` (l'échelle).
 - `societes_cotees.json` : tout déposant à la SEC au-dessus d'un milliard de ventes, 2009 à 2025, avec son industrie et ses autres noms ; à refaire une fois l'an (`tools/relever_societes_cotees.sh`,
   avril), la dernière année restant exclue tant qu'elle est incomplète. Un résultat d'exploitation jamais déposé est remplacé par celui d'avant impôt et intérêts.

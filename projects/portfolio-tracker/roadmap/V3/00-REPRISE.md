@@ -2,7 +2,7 @@
 id: reprise-cartes-provenance
 status: prompt-de-reprise
 created: 2026-08-19
-updated: 2026-12-24 (M8 : étape 4 refaite, étape 5 construite) — historique des mises à jour : `git log` de ce fichier
+updated: 2026-12-24 (M10 construit ; M9 relu face à un vrai fonds ; comparables) — historique des mises à jour : `git log` de ce fichier
 project: portfolio-tracker
 role: >
   Prompt de reprise du chantier V3. Ne porte que l'ÉTAT, le PROCHAIN PAS et les pointeurs. Récit →
@@ -16,47 +16,35 @@ role: >
 > éclairée par la pratique d'un VRAI fonds ; un raffinement se débraye vers la règle simple ; **tout
 > développement vaut pour toutes les entreprises : on corrige la cause, jamais l'exemple**).
 
-## ➜ Prochain pas — Schneider jusqu'à M8, puis M9
+## ➜ Prochain pas — vos lectures, Schneider jusqu'à M8, puis M11
 
-**Lire `M8-recherche-ciblee.md`** (§ 10 : résultats du jour). Ancienne note des lots 1 à 4b : `roadmap/archive/V3-M8-recherche-ciblee-lots-1-4b.md`.
-
-| Étape | État |
+| Module | État au 2026-12-24 |
 |---|---|
-| 1 à 3. Enquête, cinq ans, coûts et société | construites |
-| 4. Produits à venir | refaite le 2026-12-24 (filtres nommés, nature des chiffres, marché partagé) |
-| 5. Page de synthèse, corrections, accord ; travail de fond | construites ; `travail_de_fond` **coupé** (référentiel de l'étude) |
-| 6. Acceptation | E1 à E6, E8, E10 tenus ; E7 et E9 attendent un geste (voir ci-dessous) |
-| 7. Tri de l'ancien code | fait (contrat 2.0.0 ; l'ancien se relit à l'étiquette git `savepoint/m8-avant-tri`) |
+| M0 à M7 | acceptés ou en service (M7 : votre regard sur l'écran du classeur, H12) |
+| M8, l'enquête (`M8-recherche-ciblee.md`) | construite ; E7 (votre accord à l'écran) et E9 (travail de fond, **coupé**) attendent un geste |
+| Comparables (demandé le 2026-12-24) | en ligne ; listes de NVDA, RVMD et SU relevées, **à relire et signer par vous** |
+| M9, les jugements (`M9-jugements.md`) | construit (argent, faits oubliés, thèse fausse, durée, vraie chute, débats) ; reste votre acceptation |
+| M10, la valeur (`M10-valorisation.md`) | construit le 2026-12-24 ; sans modèle ni coût ; reste votre acceptation |
+| M11, mémo et décision | à concevoir |
 
-**À faire, dans l'ordre** (ordre des sociétés CONFIRMÉ par l'utilisateur le 2026-12-24 ; sa relecture des synthèses ne bloque rien) :
-1. **Schneider jusqu'à M8 seulement** (fiche `SU`) — **sa carte attend votre validation** (écran, « Carte des sources de profit »). Comptes, ventilation, filtres et carte faits ; en mémoire, son
-   classeur se construit en euros et boucle (40 152 M€). Le bloc « Faut-il chiffrer cette ligne à part ? » (carte, contrat 2.8.0) répond : énergie en **Data Center & Networks**
-   et reste, automatismes en bloc, « Critical Power, Cooling and Racks » retiré ; en mémoire, le classeur qui en sort a six lignes et tient. À vous : ajouter ces corrections, les qualifier, valider. Ensuite : classeur, puis
-   `mesurer_enquete.sh SU …` (premier passage payant). La voie européenne : #154, #155, `check_europe.py`.
-2. E9 : allumer `travail_de_fond` sur une société, vérifier la dépense déclarée au dossier.
-3. **M9** : spécifié dans `M9-jugements.md` (il n'estime rien une seconde fois : il éprouve ensemble les chiffres de M8 ; lots 1 « Argent » et 2 « Faits oubliés » construits, sous la synthèse de l'enquête ; lot 3 « Et si la thèse est fausse ? » construit ; les redevances sont une dette, pas une case de plus (§ 7) ; lot 4, la durée, jugée sur les COMPARABLES (module `comparables`, liste à relire par l'utilisateur ; M9 § 8) : construit ; reste votre acceptation). Il lira M8 par `contrat.py` seulement. Puis M10, M11.
-4. TotalEnergies à la toute fin, sans y toucher avant : la seule vraie preuve de stabilité.
-5. Non bloquant, à vous (E7) : lire « Synthèse de l'enquête » de NVDA et RVMD. À trancher : ACIE dépasse le budget publié de ses clients dès l'année 2 ; la 2ᵉ ligne de RVMD n'est pas diminuée
-   du passage du produit en 1ʳᵉ ligne ; la part de malades servie n'a aucun fait pour elle.
+**À faire, dans l'ordre** (ordre des sociétés CONFIRMÉ par l'utilisateur le 2026-12-24 ; ses relectures ne bloquent rien) :
+1. **Schneider jusqu'à M8 seulement** (fiche `SU`) : **sa carte attend votre validation** (bloc « Faut-il chiffrer cette ligne à part ? » : ajouter les 3 corrections, les qualifier, valider). Ensuite : brancher
+   `connaissance.date_ecrite` dans l'enquête, classeur, puis `mesurer_enquete.sh SU …` (premier passage payant). M10 s'y essaiera en euros sans rien changer.
+2. **M11** : le mémo (thèse, débats, valeur, ce que le cours suppose), votre décision au procès-verbal, la surveillance des signes que M9 écrit déjà.
+3. E9 : allumer `travail_de_fond` sur une société, vérifier la dépense déclarée au dossier.
+4. **TotalEnergies à la toute fin**, sans y toucher avant : la seule vraie preuve de stabilité.
+5. **Le chat en langage naturel, à la fin** : une remarque traduite en corrections de `recherche.page_de_synthese` (aperçu, valeur comprise) ; l'accord reste un clic.
 
-**À la fin de l'outil (rappelé par l'utilisateur le 2026-12-24)** : comprendre et modifier les jugements en langage naturel, par des remarques dans un chat. Les gestes sont prêts : le chat traduira une remarque en
-corrections de `recherche.page_de_synthese` (aperçu), et l'accord restera un clic (`donner_accord`).
+**À vous, non bloquant** : retirer First Solar et Enphase des comparables de NVDA ; trancher l'objection sur sa marge (45 % à dix ans au lieu de 62) ; ACIE au-dessus du budget publié de ses clients dès
+l'année 2 ; la 2ᵉ ligne de RVMD non diminuée du passage du produit en 1ʳᵉ ligne ; sa part de malades servie, sans aucun fait pour elle ; la recherche de RVMD après l'année 5 (69 ou 22 $ par action).
 
-**Quinze faits de RVMD et quatre de NVDA rayés le 2026-12-24** (libellés faux, dont le n° 49), par arbitrage délégué ; motifs au carnet. Migrations appliquées jusqu'à **085** ; prochaine : **086**.
+Migrations appliquées jusqu'à **085** ; prochaine : **086**. En réserve : décomposer un coût en parties (option 4), à rouvrir si une société publie une partie de coût chiffrée, à règle propre et qui pèse.
 
-**Consignes fermes de l'utilisateur** : DeepSeek V4.1-Flash UNIQUEMENT ; UN SEUL passage par société en mise au point ; **porter un réglage mot pour mot, jamais le réécrire** ;
-exécuter la vision d'après la prise de recul (ne pas repartir des cases marché × part).
-
-## Les autres modules
-
-M0 à M6 acceptés ou en service, M7 clos sous réserve de votre regard sur l'écran du classeur (H12). Récit de M5 à M7 : archive, « 2026-12-23 — sorti de la reprise : M5 à M7 ».
-- **M6** : acceptation légère du chat par vous sur NVDA, quand vous le souhaitez ; RVMD et SpaceX à valider avec au moins une correction. ⚠️ Le dossier NVDA était arrêté au pas « carte » le
-  2026-12-19 : vérifier son état à l'écran avant d'attendre un passage de fond.
-- **Direction** : reconstruction module par module, l'ancien code est une carrière (`07-avant-comite.md`, `EVALUATION-ARCHITECTURE-2026-11-13.md`). Chaque module expose des gestes typés avec aperçu.
+**Consignes fermes de l'utilisateur** : DeepSeek V4.1-Flash UNIQUEMENT ; UN SEUL passage par société en mise au point ; **porter un réglage mot pour mot, jamais le réécrire** ; pas une ligne de plus au
+classeur à chaque cas ; exécuter la vision d'après la prise de recul. Direction : reconstruction module par module, l'ancien code est une carrière (`07-avant-comite.md`).
 
 ## Reste ouvert (ne s'archive pas)
 
-- **Documents européens sans date** : `connaissance.date_ecrite` lit la date en tête ; seul le conseil de découpage s'en sert. À brancher avant l'enquête M8 sur Schneider (la fraîcheur d'un fait en dépend).
 - **Europe, limites connues (2026-12-24)** : comptes semestriels en texte seulement, hors de la grille ; amortissements et rémunération en actions de Schneider déposés sous des noms propres, donc « non déposés » ;
   seul le chiffre d'affaires est lu dans les notes, pas le résultat par secteur ; consensus hors de l'offre gratuite ; le dépôt européen est lent (≈ 3 min pour six exercices) et coupe sur les fichiers de 54 Mo :
   le rapport annuel lu est le PDF anglais du site, rangé sous le genre « convocation » (un même fichier ne porte qu'un genre). `tools/recollecter.sh SU derniers_comptes_annuels` pour réessayer, sans frais.
@@ -70,22 +58,11 @@ M0 à M6 acceptés ou en service, M7 clos sous réserve de votre regard sur l'é
   de référence d'un geste étant la carte en vigueur à sa date (`classeur/gestes.py`). 0 geste en production au
   2026-12-20.
 
-- **Suite de tests, leviers non faits (audit du 2026-12-19)** : 14 négatifs portent encore leur propre boucle au
-  lieu de `_negatif.sh` (#65 ; ils ignorent `JOBS`/`QUIET`, dont `negatif_frameworks_definitions`, 4 min 30) ; un
-  conteneur par négatif plutôt que par mutation (~0,8 s × 1 776 mutations) ; XML reparsé (~35 s de
-  `check_connaissance_persist`) et comptes désérialisés 169× (17 s de `check_carte_dossier`), à mesurer.
-  `negatif_emetteurs_persist` [B1] rouge sur un autre assert (« EcritureConcurrente » sur la fiche RVMD réelle) —
-  identique au tag `savepoint/perf-tests-2026-12-19`, donc antérieur : dépend de l'état de la base.
+- **Suite de tests** : leviers non faits listés à l'archive (« Suite de tests, leviers non faits »).
 
 - **slidedeck.co : EN SUSPENS, à votre arbitrage** (tiers qui recopie sans auteur les présentations de toutes les
   sociétés ; content.spacex.com admise acte 52, spacex.com et starlink.com admises niveau C actes 53-54).
-- **M6, stabilité du classement (constaté au lot 4b bis)** : deux relevés d'un même titre ne concordent pas
-  toujours sur le LIBELLÉ du marché (SpaceX : « AI coding » / « AI », « AI infrastructure » / « cloud services » ;
-  RVMD : une région « EU » ajoutée, et 6/8 au lieu de 7/8 sur un passage — zoldonrasib × NSCLC 1L), ni sur le nom
-  d'un métier (« SI » / « Super Intelligence (“SI”) »). La structure (métiers, découpage, produits) tient. À
-  traiter avant d'exiger « deux passages identiques » (piste : comparer par produit, le marché en variation ; ou
-  fixer le nom d'un métier sur le segment publié). Signaux « non couvert » sur NVDA : à relire sous 2.1.0
-  (anciens noms d'Edge ajoutés). Débats : doublons sur RVMD.
+- **M6, stabilité du classement** : le LIBELLÉ d'un marché ou d'un métier varie d'un relevé à l'autre (la structure tient) ; à traiter avant d'exiger deux passages identiques. Détail à l'archive.
 
 - **M1** : reste à l'écran — admettre, révoquer, corriger sur de vraies décisions, puis archiver `M1-fiche-emetteur.md`.
 - **À FAIRE : lignes surlignées dans le document et valeur de la source à l'écran** (reste de K12/K14 après M5) ;

@@ -5,6 +5,7 @@
 import { useState, useEffect, useCallback } from 'react'
 import { Card, CardHeader, CardBody, Badge, EmptyState } from './index'
 import Repli from './Repli'
+import ValeurAction, { SeulDebat } from './ValeurAction'
 
 const API = process.env.NEXT_PUBLIC_API_URL || 'http://localhost:8050'
 const INPUT = 'w-full rounded-lg bg-gray-950 border border-gray-700 px-2 py-1 text-sm text-gray-200 focus:outline-none focus:border-emerald-600'
@@ -184,7 +185,7 @@ function Oublis({ o, onLancer, occupe }) {
 // ── Si la thèse est fausse (M9, lot 3) : une cause, les jugements qu'elle fait bouger ensemble, ce que la société devient ─
 const DE_A = { avant: 'aujourd’hui', apres: 'si cela arrive' }
 // Ce qui décide (M9, `debats`) : la thèse en une phrase, et les trois débats que nos propres fourchettes désignent, avec le meilleur fait pour et le pire fait contre.
-function Decide({ d, cols, onLancer, occupe }) {
+function Decide({ d, valeur, cols, onLancer, occupe }) {
   const Fait = ({ mot, f, classe }) => <p className="text-gray-400"><span className={classe}>{mot} : </span>{f.quoi} : {f.publie} — « {f.phrase} » <a className={LIEN} href={f.adresse} target="_blank" rel="noreferrer">source</a></p>
   return (
     <div className="rounded-lg border border-emerald-900 p-3 space-y-2 text-xs">
@@ -198,6 +199,7 @@ function Decide({ d, cols, onLancer, occupe }) {
             <p className="text-gray-300">Notre position : {x.nom}, {x.quoi} : {fourchette(v, x.unite)}{c ? ` (${nomAnnee(c, cols)})` : ''}. <span className="text-amber-300">± {dollars(x.effet / 2)} par an</span>{x.autres.length > 0 && <span className="text-gray-500"> · pèsent aussi : {x.autres.join(' ; ')}</span>}</p>
             {x.pour && <Fait mot="Pour" f={x.pour} classe="text-emerald-300" />}
             {x.contre ? <><Fait mot="Contre" f={x.contre} classe="text-red-300" />{x.parce_que && <p className="text-gray-300">{x.parce_que}</p>}</> : d.le && <p className="text-gray-500">Contre : aucun fait du carnet ne s’impose. Ce n’est pas une preuve : il manque peut-être au carnet.</p>}
+            <SeulDebat d={(valeur?.debats || []).find(z => z.nom === x.nom)} dollars={dollars} />
             {x.signe && <p className="text-gray-300"><span className="text-gray-500">Ce qu’on verrait en premier si nous nous trompons : </span>{x.signe}</p>}
           </div>
         )
@@ -420,7 +422,8 @@ export default function EnqueteEmetteur({ emetteur }) {
       <CardBody className="space-y-4">
         {erreur && <p className="text-xs text-red-400">{erreur}</p>}
         {dit && <p className="text-xs text-emerald-300">{dit}</p>}
-        {vue.page.debats?.possible && <Decide d={vue.page.debats} cols={vue.page.ventes.colonnes} onLancer={eprouver} occupe={envoi} />}
+        {vue.page.debats?.possible && <Decide d={vue.page.debats} valeur={p.valeur} cols={vue.page.ventes.colonnes} onLancer={eprouver} occupe={envoi} />}
+        <ValeurAction v={p.valeur} signe={signe} dollars={dollars} />
         <AnneeQuiVient a={p.annee} avant={apercu ? apercu.avant.annee : null} />
         {p.exceptions.length > 0 && (
           <div className="rounded-lg border border-amber-800/60 bg-amber-950/20 p-3 space-y-1">

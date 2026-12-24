@@ -1,6 +1,6 @@
 # Jugements (M9) — `app/modules/jugements/`
 
-Contrat **1.7.0** (2026-12-24 ; lot 1 : l'argent ; lot 2 : les faits oubliés ; lot 3 : `scenarios.py`, si la thèse est fausse ; lot 4 : `duree.py`, jugée sur le module `comparables` ; `noir.py`, une vraie chute). Spécification et lots : `roadmap/V3/M9-jugements.md`. **Pas encore accepté**, sans pas au chef de dossier ;
+Contrat **1.8.0** (2026-12-24 ; lot 1 : l'argent ; lot 2 : les faits oubliés ; lot 3 : `scenarios.py`, si la thèse est fausse ; lot 4 : `duree.py`, jugée sur le module `comparables` ; `noir.py`, une vraie chute). Spécification et lots : `roadmap/V3/M9-jugements.md`. **Pas encore accepté**, sans pas au chef de dossier ;
 montré sous la synthèse de l'enquête (« Les chiffres tiennent-ils ensemble ? »).
 
 *Ce que ferait un vrai fonds* : le directeur de la recherche ne rechiffre pas ; il demande si les chiffres de l'analyste tiennent ENSEMBLE.

@@ -24,6 +24,8 @@ mutations=(
 "$M¦    ms, complete = dict(nommees), False¦    ms, complete = {}, False¦[Q4] huit nommées"
 "$M¦ for n in _industrie(etat) if n not in _otees(etat) and¦ for n in _industrie(etat) if¦[Q4] ce que vous retirez"
 "$M¦ if len(ms) >= int(C.referentiel()[\"metier\"][\"annees_min\"]) else None¦ if ms else None¦[Q4] trois années"
+"$M¦        xs = [x[MARGE] + x[RECHERCHE] for x¦        xs = [x[MARGE] for x¦[Q4] la marge avant recherche"
+"$M¦    if len(xs) < mini:¦    if len(xs) < 2:¦[Q4] la marge avant recherche"
 "$M¦    return statistics.median(ms) if¦    return max(ms) if¦[Q4] l'industrie complète"
 "$M¦             and y[a][RECHERCHE] >= float(r[\"recherche_min\"]) and¦             and¦[Q5] une foncière"
 "$M¦ for p, q in paires if p >= float(r[\"depart_haut\"])]¦ for p, q in paires]¦[Q5] ce qu'une société"

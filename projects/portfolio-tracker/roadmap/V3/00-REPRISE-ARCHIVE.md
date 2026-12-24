@@ -7558,3 +7558,59 @@ payante avant le module M6 (carte).**
 
 Le détail : `CONVENTIONS.md` #129-#139 ; séance du 2026-10-17 : `roadmap/archive/V3-08-seance-arbitrages.md` ; liste du 2026-10-16
 au 2026-10-18 : archive, section « 2026-10-19 — sortis de la reprise (arbitrages récents) ».
+
+## 2026-12-24 — sorti de la reprise : M8 à M10
+
+### ➜ Prochain pas — Schneider jusqu'à M8, puis M9
+
+**Lire `M8-recherche-ciblee.md`** (§ 10 : résultats du jour). Ancienne note des lots 1 à 4b : `roadmap/archive/V3-M8-recherche-ciblee-lots-1-4b.md`.
+
+| Étape | État |
+|---|---|
+| 1 à 3. Enquête, cinq ans, coûts et société | construites |
+| 4. Produits à venir | refaite le 2026-12-24 (filtres nommés, nature des chiffres, marché partagé) |
+| 5. Page de synthèse, corrections, accord ; travail de fond | construites ; `travail_de_fond` **coupé** (référentiel de l'étude) |
+| 6. Acceptation | E1 à E6, E8, E10 tenus ; E7 et E9 attendent un geste (voir ci-dessous) |
+| 7. Tri de l'ancien code | fait (contrat 2.0.0 ; l'ancien se relit à l'étiquette git `savepoint/m8-avant-tri`) |
+
+**À faire, dans l'ordre** (ordre des sociétés CONFIRMÉ par l'utilisateur le 2026-12-24 ; sa relecture des synthèses ne bloque rien) :
+1. **Schneider jusqu'à M8 seulement** (fiche `SU`) — **sa carte attend votre validation** (écran, « Carte des sources de profit »). Comptes, ventilation, filtres et carte faits ; en mémoire, son
+   classeur se construit en euros et boucle (40 152 M€). Le bloc « Faut-il chiffrer cette ligne à part ? » (carte, contrat 2.8.0) répond : énergie en **Data Center & Networks**
+   et reste, automatismes en bloc, « Critical Power, Cooling and Racks » retiré ; en mémoire, le classeur qui en sort a six lignes et tient. À vous : ajouter ces corrections, les qualifier, valider. Ensuite : classeur, puis
+   `mesurer_enquete.sh SU …` (premier passage payant). La voie européenne : #154, #155, `check_europe.py`.
+2. E9 : allumer `travail_de_fond` sur une société, vérifier la dépense déclarée au dossier.
+3. **M9** : spécifié dans `M9-jugements.md` (il n'estime rien une seconde fois : il éprouve ensemble les chiffres de M8 ; lots 1 « Argent » et 2 « Faits oubliés » construits, sous la synthèse de l'enquête ; lot 3 « Et si la thèse est fausse ? » construit ; les redevances sont une dette, pas une case de plus (§ 7) ; lot 4, la durée, jugée sur les COMPARABLES (module `comparables`, liste à relire par l'utilisateur ; M9 § 8) : construit ; reste votre acceptation). Il lira M8 par `contrat.py` seulement. Puis M10, M11.
+4. TotalEnergies à la toute fin, sans y toucher avant : la seule vraie preuve de stabilité.
+5. Non bloquant, à vous (E7) : lire « Synthèse de l'enquête » de NVDA et RVMD. À trancher : ACIE dépasse le budget publié de ses clients dès l'année 2 ; la 2ᵉ ligne de RVMD n'est pas diminuée
+   du passage du produit en 1ʳᵉ ligne ; la part de malades servie n'a aucun fait pour elle.
+
+**À la fin de l'outil (rappelé par l'utilisateur le 2026-12-24)** : comprendre et modifier les jugements en langage naturel, par des remarques dans un chat. Les gestes sont prêts : le chat traduira une remarque en
+corrections de `recherche.page_de_synthese` (aperçu), et l'accord restera un clic (`donner_accord`).
+
+**Quinze faits de RVMD et quatre de NVDA rayés le 2026-12-24** (libellés faux, dont le n° 49), par arbitrage délégué ; motifs au carnet. Migrations appliquées jusqu'à **085** ; prochaine : **086**.
+
+**Consignes fermes de l'utilisateur** : DeepSeek V4.1-Flash UNIQUEMENT ; UN SEUL passage par société en mise au point ; **porter un réglage mot pour mot, jamais le réécrire** ;
+exécuter la vision d'après la prise de recul (ne pas repartir des cases marché × part).
+
+### Les autres modules
+
+M0 à M6 acceptés ou en service, M7 clos sous réserve de votre regard sur l'écran du classeur (H12). Récit de M5 à M7 : archive, « 2026-12-23 — sorti de la reprise : M5 à M7 ».
+- **M6** : acceptation légère du chat par vous sur NVDA, quand vous le souhaitez ; RVMD et SpaceX à valider avec au moins une correction. ⚠️ Le dossier NVDA était arrêté au pas « carte » le
+  2026-12-19 : vérifier son état à l'écran avant d'attendre un passage de fond.
+- **Direction** : reconstruction module par module, l'ancien code est une carrière (`07-avant-comite.md`, `EVALUATION-ARCHITECTURE-2026-11-13.md`). Chaque module expose des gestes typés avec aperçu.
+
+- **Suite de tests, leviers non faits (audit du 2026-12-19)** : 14 négatifs portent encore leur propre boucle au
+  lieu de `_negatif.sh` (#65 ; ils ignorent `JOBS`/`QUIET`, dont `negatif_frameworks_definitions`, 4 min 30) ; un
+  conteneur par négatif plutôt que par mutation (~0,8 s × 1 776 mutations) ; XML reparsé (~35 s de
+  `check_connaissance_persist`) et comptes désérialisés 169× (17 s de `check_carte_dossier`), à mesurer.
+  `negatif_emetteurs_persist` [B1] rouge sur un autre assert (« EcritureConcurrente » sur la fiche RVMD réelle) —
+  identique au tag `savepoint/perf-tests-2026-12-19`, donc antérieur : dépend de l'état de la base.
+
+- **M6, stabilité du classement (constaté au lot 4b bis)** : deux relevés d'un même titre ne concordent pas
+  toujours sur le LIBELLÉ du marché (SpaceX : « AI coding » / « AI », « AI infrastructure » / « cloud services » ;
+  RVMD : une région « EU » ajoutée, et 6/8 au lieu de 7/8 sur un passage — zoldonrasib × NSCLC 1L), ni sur le nom
+  d'un métier (« SI » / « Super Intelligence (“SI”) »). La structure (métiers, découpage, produits) tient. À
+  traiter avant d'exiger « deux passages identiques » (piste : comparer par produit, le marché en variation ; ou
+  fixer le nom d'un métier sur le segment publié). Signaux « non couvert » sur NVDA : à relire sous 2.1.0
+  (anciens noms d'Edge ajoutés). Débats : doublons sur RVMD.
+

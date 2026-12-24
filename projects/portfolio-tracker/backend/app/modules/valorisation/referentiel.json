@@ -1,0 +1,40 @@
+{
+ "version": "1.0.0",
+ "_role": "M10, la valeur d'une action depuis les chiffres de l'enquête (M8), et ce que le cours suppose. Aucune société, aucun secteur. Méthode arbitrée le 2026-12-24 (roadmap/V3/M10-valorisation.md).",
+ "taux": {
+  "_role": "Un taux par monnaie, le même pour toutes les sociétés, revu une fois l'an : emprunt d'État à dix ans + prime, arrondi au demi-point. Ni bêta, ni surprime pour une biotech : l'échec est déjà dans ses probabilités.",
+  "prime": 0.045,
+  "arrondi": 0.005,
+  "monnaies": {
+   "USD": {"etat_10_ans": 0.0504, "le": "2026-12-24", "source": "Trésor américain", "impot_legal": 0.21},
+   "EUR": {"etat_10_ans": 0.0328, "le": "2026-12-22", "source": "Banque centrale européenne", "impot_legal": 0.25}
+  },
+  "_impot_legal": "Sert seulement quand l'enquête a prévu l'impôt en montant (une société en pertes) : ses bénéfices d'après paient le taux légal, pertes du plan déduites."
+ },
+ "au_dela": {
+  "annees_de_convergence": 5,
+  "garde_de_la_croissance": 0.5,
+  "_garde_de_la_croissance": "Années 6 à 10 : chaque année garde la moitié de l'écart entre la croissance de l'année d'avant et celle de long terme. Mesuré sur la table des sociétés cotées : après +20 %, les cinq années suivantes multiplient les ventes par 1,40 ; la règle donne 1,36, une baisse en ligne droite 1,62.",
+  "croissance_finale_max": 0.03,
+  "recherche_min": 0.03,
+  "_recherche_min": "L'usure d'une marge exceptionnelle est mesurée sur des sociétés de recherche : elle ne s'applique qu'à elles."
+ },
+ "produits": {
+  "apres_la_fin": [0.3, 0.1],
+  "_apres_la_fin": "Ce qui reste des ventes la première et la deuxième année après la fin de protection, puis rien. Une convention."
+ },
+ "fourchette": {
+  "alerte": [0.5, 2.0],
+  "_alerte": "Une valeur hors de la moitié au double du cours se relit avant de se croire.",
+  "part_apres_dix_ans": 0.75,
+  "leviers": 8
+ },
+ "charges": ["cout_des_ventes", "recherche_developpement", "frais_commerciaux_administratifs"],
+ "recherche": "recherche_developpement",
+ "cout_des_ventes": "cout_des_ventes",
+ "frais": "frais_commerciaux_administratifs",
+ "impot": "impot",
+ "investissements": "investissements_corporels",
+ "amortissements": "amortissements",
+ "fonds_de_roulement": "besoin_en_fonds_de_roulement"
+}

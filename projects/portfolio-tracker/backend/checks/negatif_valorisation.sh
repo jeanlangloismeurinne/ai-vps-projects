@@ -1,0 +1,62 @@
+#!/usr/bin/env bash
+# TEST NÉGATIF de `check_valorisation.py` — au moins une mutation par garde.   bash checks/negatif_valorisation.sh
+set -u
+cd "$(dirname "$0")/.." || exit 1
+CHECK="checks/check_valorisation.py"
+F=app/modules/valorisation/flux.py
+W=app/modules/valorisation/vue.py
+C=app/modules/valorisation/contrat.py
+Q=app/modules/comparables/mesures.py
+mutations=(
+"$F¦        flux = (resultat - impot - net¦        flux = (resultat + montant(\"remuneration_en_actions\", k, V[k]) - impot - net¦[V1] la rémunération"
+"$F¦            impot = max(resultat, 0.0) * t¦            impot = resultat * t¦[V1] aucun impôt"
+"$F¦(niveau - bfr)) * entame¦(niveau - bfr))¦[V1] l'année entamée"
+"$F¦net - (niveau - bfr))¦net - niveau)¦[V1] le fonds de roulement"
+"$F¦(max(resultat, 0.0) - employe) * m.impot_legal)¦0.0)¦[V1] un impôt prévu en montant"
+"$F¦            pertes -= employe¦            pertes = pertes¦[V1] un impôt prévu en montant"
+"$F¦ / 2 / 365)¦ / 365)¦[V2] valeur d'une activité stable"
+"$F¦    total = m.tresorerie + sum(¦    total = sum(¦[V2] la trésorerie nette"
+"$F¦            g = longue + (g - longue) * garde¦            g = longue¦[V2] la croissance garde"
+"$F¦min(k - n + 1, h - n) / (h - n)¦1¦[V2] les coûts rejoignent"
+"$F¦min(r[\"au_dela\"][\"croissance_finale_max\"], m.etat_10_ans, ¦min(1.0, ¦[V2] aucune société"
+"$F¦        ge = (1 + g) * m.garde - 1¦        ge = g¦[V3] la marge du métier dure"
+"$F¦min(marge, m.marge_du_metier) if s_use¦m.marge_du_metier if s_use¦[V3] une marge sous"
+"$F¦ and en_part(r[\"recherche\"]) >= float(r[\"au_dela\"][\"recherche_min\"])¦¦[V3] l'usure ne vaut"
+"$F¦usure.garde ** (1 / usure.annees)¦usure.garde¦[V3] ce que le métier garde"
+"$F¦        if metier is None:¦        if False:¦[V3] ce que le métier garde"
+"$F¦(an - lancement + 1) / (sommet - lancement + 1)¦(an - lancement) / (sommet - lancement)¦[V4] montée régulière"
+"$F¦    return apres[k] if 0 <= k < len(apres) else 0.0¦    return apres[min(max(k, 0), len(apres) - 1)]¦[V4] montée régulière"
+"$F¦        s = chance * p.ventes¦        s = p.ventes¦[V4] ventes du produit"
+"$F¦ + cout_de_vente * VD[k])¦)¦[V4] un produit réussi"
+"$F¦charges = max(structure, cout_de_vente * V[k]) if an0 + k <= dernier_sommet else cout_de_vente * V[k]¦charges = structure¦[V4] un produit réussi"
+"$F¦        if m.methode == C.PRODUITS and l.fin is not None:¦        if False:¦[V4] une ligne déjà vendue"
+"$F¦ part, longue, tx, r) if durable else 0.0¦ part, longue, tx, r)¦[V4] aucune valeur finale"
+"$F¦ if z.recherche_continue and V[k] > 0 else 0.0¦ if False else 0.0¦[V4] la recherche sans"
+"$F¦ and par_action > m.cours:¦:¦[V5] lever sous"
+"$F¦        par_action = (total + leve) / (m.actions + leve / m.cours)¦        par_action = par_action¦[V5] lever sous"
+"$W¦        return math.hypot(*reste.values()) if reste else 0.0¦        return sum(reste.values())¦[V6] les écarts se combinent"
+"$W¦    return max(0.0, central - combine(¦    return (central - combine(¦[V6] une action ne vaut"
+"$W¦                    reste[k] = 0.0¦                    pass¦[V6] une objection remplace"
+"$W¦            if signe * o[\"ecart\"] > math.hypot(*(reste[k] for k in pris)):¦            if signe * o[\"ecart\"] > 0:¦[V6] une objection remplace"
+"$W¦    return sorted(out, key=lambda x: (x[\"moins\"] - x[\"plus\"], x[\"nom\"]))¦    return sorted(out, key=lambda x: x[\"plus\"] - x[\"moins\"])¦[V6] chaque famille"
+"$W¦            mettre(p.cle[0], v, (p.cle, v))¦            mettre(\"tout\", v, (p.cle, v))¦[V6] les usages"
+"$W¦    w = F.valoriser(m, Reglage(part=part))¦    w = F.valoriser(m, Reglage(part=part / 2))¦[V7] ces ventes-là"
+"$W¦\"il_faudrait\": None if x is None else x * c,¦\"il_faudrait\": None if x is None else c,¦[V7] un débat de ventes"
+"$W¦\"il_faudrait\": nous - x if¦\"il_faudrait\": nous if¦[V7] un débat de coûts"
+"$W¦    if fa * fb > 0:¦    if False:¦[V7] un débat trop léger"
+"$W¦Reglage(taux=t)).par_action, m.cours, v.croissance_finale + 0.01 if¦Reglage(taux=t / 2)).par_action, m.cours, 2 * v.croissance_finale + 0.02 if¦[V7] le rendement"
+"$W¦    if not m.cours:¦    if False:¦[V7] sans cours"
+"$F¦    if not plan:¦    if False:¦[V8] pas de plan"
+"$F¦    if tx is None:¦    if False:¦[V8] une monnaie"
+"$F¦    if absents:¦    if False:¦[V8] un poste jamais"
+"$F¦    if not durable and not produits:¦    if False:¦[V8] ni niveau normal"
+"$F¦    if plan[\"tresorerie\"] is None or¦    if¦[V8] sans trésorerie"
+"$F¦            tus.append(d[\"nom\"])¦            pass¦[V8] un produit sans ventes"
+"$W¦        if x is None or abs(x - central) < 0.005 * abs(central):¦        if x is None:¦[V8] une variante"
+"$C¦r[\"prime\"]) / r[\"arrondi\"]) * r[\"arrondi\"], 6)¦r[\"prime\"]) / r[\"arrondi\"]) * r[\"arrondi\"] + .01, 6)¦[V9] emprunt"
+"$F¦        if z.chute and z.chute[0] < k < n and p not in¦        if False and p not in¦[V10] une vraie chute"
+"$W¦        gros = max(par, key=¦        gros = min(par, key=¦[V10] l'échec de la molécule"
+"$F¦        fins[p.cle[0]] = max(¦        fins[p.nom] = max(¦[V4] une ligne déjà vendue"
+)
+source "$(dirname "$0")/_negatif.sh"
+JOBS=2 QUIET=1 run_mutations

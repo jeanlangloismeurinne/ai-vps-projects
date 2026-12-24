@@ -102,6 +102,7 @@ de chaque module.
 | `carnet` (2026-12-23) | Le carnet de faits d'une société, conservé et lu par ligne : chiffres avec preuve, confirmations, ratures, recherches payées | `check_carnet.py`, `check_carnet_persist.py` | `app/modules/carnet/ARCHITECTURE.md` |
 | `comparables` (2026-12-24) | À qui la société se compare : les noms qu'elle écrit, rattachés à un déposant et relus par vous ; marge du métier, usure, chute des ventes | `check_comparables.py`, `check_comparables_persist.py` | `app/modules/comparables/ARCHITECTURE.md` |
 | `jugements` (2026-12-24, M9 lot 1) | Les chiffres de l'enquête éprouvés ensemble : le plan se finance-t-il, la dilution retenue est-elle la sienne ? Pur, n'écrit rien | `check_jugements.py` | `app/modules/jugements/ARCHITECTURE.md` |
+| `valorisation` (2026-12-24, M10) | La valeur d'une action d'après l'enquête, sa fourchette, ce que le cours suppose ligne par ligne ; pur, sans modèle | `check_valorisation.py` | `app/modules/valorisation/ARCHITECTURE.md` |
 | `ordres` (2026-12-23, M8 lot 4b-4) | Le contrôle des ordres de grandeur : une estimation posée contre des planchers, plafonds et repères de même périmètre nommés par l'appelant (refus, signaux, rapports) ; pur, sans grandeur propre | `check_recherche.py` [L19] | `app/modules/ordres/ARCHITECTURE.md` |
 | `etude` (déclencheur, construit hors ligne le 2026-11-21) | Les sociétés mises à l'étude et le passage de leurs dossiers : relever, lire, avancer, ranger ensemble ; rien de payant en pause | `check_etude.py` | `app/modules/etude/ARCHITECTURE.md` |
 

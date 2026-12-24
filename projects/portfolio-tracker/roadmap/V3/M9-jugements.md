@@ -132,4 +132,4 @@ sans ventes établies, aucune chute passée ne parle : c'est la molécule qui é
 
 En tête de la synthèse (`debats.py`, migration 085). Le code choisit : les trois lignes que nos propres fourchettes déplacent le plus. Le modèle écrit la thèse en une phrase, la question à trancher, et désigne le meilleur
 fait pour et le pire fait contre dans la liste du carnet ; un fait que trois réponses sur cinq ne désignent pas n'est pas montré, et son absence se dit. Les débats de la carte (M6) restent ce qu'ils sont : des questions de rangement.
-**Reste à faire avec M10** : ce que le cours suppose, face à notre position sur chaque débat ; avec M11 : la surveillance des signes.
+**Fait avec M10** (`M10-valorisation.md`) : sous chaque débat, où il devrait se trancher, seul, pour que le cours soit juste. **Reste avec M11** : la surveillance des signes.

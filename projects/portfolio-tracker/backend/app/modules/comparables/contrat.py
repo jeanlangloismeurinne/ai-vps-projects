@@ -14,7 +14,7 @@ from functools import lru_cache
 from pathlib import Path
 from typing import Any, Mapping, Protocol, Sequence
 
-VERSION_CONTRAT = "1.0.0"
+VERSION_CONTRAT = "1.1.0"   # 1.1.0 : la marge avant recherche (M10)
 NOM_DU_MODULE = "comparables"
 RIVAL, PANEL, REMUNERATION, AJOUTE = "rival", "panel", "remuneration", "ajoute"
 ROLES = {RIVAL: "rival nommé par la société", PANEL: "groupe auquel elle compare son action", REMUNERATION: "groupe de rémunération des dirigeants", AJOUTE: "ajouté par vous"}
@@ -123,6 +123,13 @@ def metier(etat: Mapping[str, Any]) -> Metier | None:
     return mesures.metier(etat)
 
 
+def avant_recherche(etat: Mapping[str, Any]) -> tuple[float, float, float] | None:
+    """La marge d'exploitation AVANT recherche des mêmes sociétés : la médiane, le quart le meilleur, et autant au-dessus. Ce que laisse un produit réussi une fois ses ventes et sa structure payées :
+    le quart le meilleur, parce qu'on ne pose la question que d'un produit supposé réussi."""
+    from . import mesures
+    return mesures.avant_recherche(etat)
+
+
 def usure() -> Usure | None:
     from . import mesures
     return mesures.usure()
@@ -140,4 +147,4 @@ def croissances(ventes: float, annees: int, multiple: float) -> tuple[int, int, 
 
 
 __all__: Sequence[str] = ("VERSION_CONTRAT", "NOM_DU_MODULE", "RIVAL", "PANEL", "REMUNERATION", "AJOUTE", "ROLES", "ListeRefusee", "Metier", "Usure", "Chute", "Depot", "DepotMemoire", "DepotBase",
-                          "depot_base", "referentiel", "relever", "relire", "lire", "metier", "usure", "chute", "croissances")
+                          "depot_base", "referentiel", "relever", "relire", "lire", "metier", "avant_recherche", "usure", "chute", "croissances")

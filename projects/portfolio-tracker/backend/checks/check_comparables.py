@@ -111,6 +111,11 @@ poser(avec(**{f"n{k}": soc(f"Nom {k}", plat(m=.5), "9998") for k in range(8)}))
 chk(lambda: (lambda z: (z.societes, z.complete, z.marge))(M.metier(etat([f"n{k}" for k in range(8)]))) == (8, False, .5), "[Q4] huit nommées suffisent : l'industrie ne dilue pas")
 
 # ── [Q5] ──
+poser({"metiers": {}, "societes": {f"s{k}": soc(f"S{k}", plat(m=.05 * k, rd=.05)) for k in range(1, 10)} | {"bord": soc("Bord", {2026: (2000, .1, .1, 0)}, "9999")}})
+ar = M.avant_recherche(etat([f"s{k}" for k in range(1, 10)]))
+chk(lambda: all(abs(x - y) < 1e-9 for x, y in zip(ar, (.30, .40, .50))) and M.avant_recherche(etat([f"s{k}" for k in range(1, 6)], industrie="")) is None, "[Q4] la marge avant recherche : médiane, quart le meilleur et autant au-dessus ; trop peu de sociétés, rien")
+
+
 def dix(d, a, rd=.1):
     return {2010: (2000, d, rd, 0), 2020: (2000, a, rd, 0)}
 

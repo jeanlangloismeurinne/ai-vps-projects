@@ -16,7 +16,7 @@ from functools import lru_cache
 from pathlib import Path
 from typing import Any, Mapping, Sequence
 
-VERSION_CONTRAT = "1.7.0"   # 1.7.0 : ce qui décide, la thèse et ses débats ; 1.6.0 : la marge face aux comparables, une vraie chute, l'argent sans emploi ; 1.5.0 : la durée jugée sur ce qui est arrivé aux autres (fin du lot 4) ; 1.4.0 : ce que supposent les chiffres après l'année 5 (lot 4, partie gratuite) ; 1.3.0 : si la thèse est fausse (lot 3) ; 1.2.0 : les faits oubliés (lot 2) ; 1.1.0 : le cours daté, et ce que l'écran montre
+VERSION_CONTRAT = "1.8.0"   # 1.8.0 : un débat dit sa ligne, un scénario se rend en corrections (pour M10) ; 1.7.0 : ce qui décide, la thèse et ses débats ; 1.6.0 : la marge face aux comparables, une vraie chute, l'argent sans emploi ; 1.5.0 : la durée jugée sur ce qui est arrivé aux autres (fin du lot 4) ; 1.4.0 : ce que supposent les chiffres après l'année 5 (lot 4, partie gratuite) ; 1.3.0 : si la thèse est fausse (lot 3) ; 1.2.0 : les faits oubliés (lot 2) ; 1.1.0 : le cours daté, et ce que l'écran montre
 NOM_DU_MODULE = "jugements"
 
 Trio = tuple[float, float, float]
@@ -194,6 +194,12 @@ async def debats(depot: Any, emetteur: str, page: Mapping[str, Any], matiere: Ma
 
     from . import passages
     return passages.etat_des_debats(await depot.passages(emetteur), page, matiere, maintenant=time.time())
+
+
+def corrections_du_scenario(scenario: Mapping[str, Any], page: Mapping[str, Any]) -> list[dict[str, Any]] | None:
+    """Un scénario montré, en corrections de M8 : pour qui veut dire ce que la société vaudrait alors (M10). None si un jugement touché n'existe plus."""
+    from . import scenarios as S
+    return S.corrections(scenario, page)
 
 
 async def rejuger(depot: Any, emetteur: str, matiere: Mapping[str, Any], faire: Any, *, le: str) -> Mapping[str, Any]:

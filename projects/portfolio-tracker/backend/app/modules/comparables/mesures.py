@@ -74,6 +74,23 @@ def metier(etat: Mapping[str, Any]) -> C.Metier | None:
     return C.Metier(statistics.median(ms.values()), len(ms), len(nommees), complete, etat["industrie_dite"], meilleure)
 
 
+def avant_recherche(etat: Mapping[str, Any]) -> tuple[float, float, float] | None:
+    """Les sociétés de `metier`, et la même règle pour les compléter : une voix chacune, par la médiane de ses années."""
+    mini, ans = int(C.referentiel()["metier"]["societes_min"]), int(C.referentiel()["metier"]["annees_min"])
+
+    def une(n: str) -> float | None:
+        xs = [x[MARGE] + x[RECHERCHE] for x in _ans(n).values() if x[MARGE] is not None]
+        return statistics.median(xs) if len(xs) >= ans else None
+    noms = list(etat["retenues"])
+    if sum(une(n) is not None for n in noms) < mini:
+        noms = list(dict.fromkeys((*noms, *(n for n in _industrie(etat) if n not in _otees(etat)))))
+    xs = [x for n in noms if (x := une(n)) is not None]
+    if len(xs) < mini:
+        return None
+    _, milieu, haut = statistics.quantiles(xs, n=4, method="inclusive")
+    return milieu, haut, min(2 * haut - milieu, 1.0)
+
+
 @lru_cache(maxsize=1)
 def usure() -> C.Usure | None:
     """Sur toutes les sociétés de recherche suivies `horizon` ans : arrivée = normale + `garde` × (départ − normale). Les rivaux seuls ne le disent pas : aucun n'est parti d'assez haut."""

@@ -145,6 +145,13 @@ MODULES: tuple[Module, ...] = (
         lit=("recueil", "comparables"),          # M2 : le cours daté, relevé et rangé par la collecte ; le métier et ses chutes
     ),
     Module(
+        nom="valorisation",
+        rend="La valeur d'une action d'après les chiffres de l'enquête (M10) : centrale, fourchette, ce que le cours suppose ligne par ligne, "
+             "ce qui pèse le plus ; pur, sans modèle, rien d'écrit.",
+        prefixe_tables=None,
+        lit=("comparables",),                    # la marge du métier, son usure, la marge d'un produit réussi
+    ),
+    Module(
         nom="recherche",
         rend="La recherche ciblée d'un émetteur (M8) : pour chaque hypothèse commandée par le classeur, trois valeurs "
              "avec leur pièce, ou la méthode qui les a produites, ou les recherches faites et une méthode de rechange ; "
