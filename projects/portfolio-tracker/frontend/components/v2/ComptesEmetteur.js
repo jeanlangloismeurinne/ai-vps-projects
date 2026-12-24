@@ -259,7 +259,7 @@ function Axe({ axe, v, lignes }) {
   }
   const decoupages = v.decoupages.filter(d => d.axe === axe)
   const perimetres = v.perimetres.filter(p => p.axe === axe)
-  const raccords = v.raccords.filter(r => r.axe === axe && r.niveau === 'total' && r.statut !== 'ok')
+  const raccords = v.raccords.filter(r => r.axe === axe && r.niveau === 'total' && ['non_ventile', 'incomplet'].includes(r.statut))
   return (
     <div className="space-y-2">
       <p className="text-xs font-semibold text-gray-300">{axe}</p>
