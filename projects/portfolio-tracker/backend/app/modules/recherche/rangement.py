@@ -232,7 +232,9 @@ async def lire(depot: Depot, carnet: CN.Depot, k: m7.Classeur, emetteur: str) ->
     for e in derniere.values():
         motif = _perime(e.contenu, k, rayes)
         out.append(replace(e, etat=PERIMEE if motif else EN_VIGUEUR, motif=motif))
-    return tuple(out)
+    from . import partage
+    tous = {e.ligne: e for e in out}
+    return tuple(replace(e, etat=PERIMEE, motif=m) if e.etat == EN_VIGUEUR and (m := partage.perime(e, tous, k)) else e for e in out)
 
 
 async def reprendre(depot: Depot, e: "EstimationRangee | HypothesesRangees", *, auteur: str, le: str, estimations: Sequence[int] | None = None) -> int:

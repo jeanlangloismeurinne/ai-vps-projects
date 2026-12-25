@@ -134,6 +134,23 @@ async def trajectoire(classeur: m7.Classeur, *, emetteur: str, ligne: tuple[str,
 
 
 # ── Ranger, relire, accepter (étape 2b, 2026-12-23 ; migration 078) ─────────────────────────────────
+def groupe_publie(classeur: m7.Classeur, ligne: tuple[str, str]) -> Any:
+    """L'activité publiée dont cette ligne est une part non publiée (parent, parts, montant du dernier exercice) ; None si la ligne se chiffre par elle-même."""
+    from . import partage
+    return partage.groupe(classeur, ligne)
+
+
+async def partager(classeur: m7.Classeur, **kw: Any) -> Any:
+    """Les lignes non publiées d'une activité publiée, toutes ensemble : (contenus à ranger, modèle, web). Payant (≈ 0,02 $, plus une recherche)."""
+    from . import partage
+    return await partage.partager(classeur, **kw)
+
+
+async def ranger_partage(depot: Any, parts: Any, *, emetteur: str, le: str, usd: float) -> list[int | None]:
+    from . import partage
+    return await partage.ranger(depot, parts, emetteur=emetteur, le=le, usd=usd)
+
+
 def depot_des_estimations(connexion: Any = None) -> Any:
     """Le rangement des estimations : en base sur la connexion de l'appelant, en mémoire sans connexion."""
     from app.modules.recherche import rangement

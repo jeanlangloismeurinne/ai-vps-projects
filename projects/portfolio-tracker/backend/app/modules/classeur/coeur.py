@@ -531,6 +531,15 @@ def _ratio_de(comptes: m4.Comptes, spec: Mapping[str, Any], e: str, den_id: str
     return (None if absents else num), (None if d is None else d[0]), tuple(pieces), absents
 
 
+def _jamais_depose(comptes: m4.Comptes, spec: Mapping[str, Any]) -> bool:
+    """Une charge que la société n'a JAMAIS déposée sous un nom reconnu. « Compté zéro » ne vaut que dans les équations des comptes, où le reste la porte ; ailleurs, elle est inconnue
+    (constaté le 2026-12-25 : les amortissements d'un groupe industriel lus à 0 %, donc prévus à 0 %). Un coût qui naît avec les ventes est vraiment nul avant elles."""
+    if len(spec.get("numerateur", [spec["id"]])) != 1 or spec.get("suit_les_ventes"):
+        return False
+    etats = {c.etat for c in comptes.cases if c.ligne == spec.get("numerateur", [spec["id"]])[0] and _EXERCICE.match(c.periode)}
+    return etats == {"compte_zero"}
+
+
 def _couts(comptes: m4.Comptes, base: C.Colonne, proj: Sequence[C.Colonne], ref: Mapping[str, Any]
            ) -> tuple[list[C.Ligne], list[C.Case], list[str]]:
     """Les lignes de la société (coûts, impôt, besoin en fonds de roulement…). Chacune est un ratio des comptes de
@@ -550,8 +559,13 @@ def _couts(comptes: m4.Comptes, base: C.Colonne, proj: Sequence[C.Colonne], ref:
         mid_ratio = str(spec.get("methode", "part_du_chiffre_affaires"))
         genre = str(spec.get("genre", C.COUT))
         num, den, _, _ = _ratio_de(comptes, spec, base.periode_m4, den_id)
-        en_ratio = num is not None and den is not None and den > 0 and abs(num) / den <= float(k["part_au_plus"])
+        inconnu = _jamais_depose(comptes, spec)
+        if inconnu:
+            num = None
+        en_ratio = den is not None and den > 0 and (inconnu or num is not None and abs(num) / den <= float(k["part_au_plus"]))
         suit = bool(spec.get("suit_les_ventes")) and not en_ratio
+        if inconnu:
+            signaux.append(f"« {spec['libelle']} » : aucun exercice ne le porte sous un nom que la reconstitution reconnaît ; inconnu, pas nul : à estimer sans historique")
         mid = mid_ratio if en_ratio or suit else "montant_annuel"
         motif = "" if en_ratio else (f"dernier exercice : {den_id} nul, négatif ou non relevé, ou ratio au-delà de "
                                      f"{float(k['part_au_plus']):.0%}"
@@ -563,7 +577,7 @@ def _couts(comptes: m4.Comptes, base: C.Colonne, proj: Sequence[C.Colonne], ref:
         methode_ = lignes[-1].methode
         var = ref["methodes_des_couts"][mid]["moteurs"][0]
         for e in exercices:
-            if suit:
+            if suit or inconnu:
                 continue        # une case vide serait commandée : un exercice clos ne s'estime pas
             n, d, pieces, absents = _ratio_de(comptes, spec, e, den_id)
             if n is None or (en_ratio and (d is None or not d > 0)):

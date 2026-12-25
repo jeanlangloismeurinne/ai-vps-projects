@@ -27,6 +27,7 @@ from . import change as CH
 from . import contrat as C
 from . import dehors as DH
 from . import developpement as DV
+from . import partage as PA
 from . import rangement
 from . import relecture as RL
 from . import dossier as D
@@ -625,13 +626,13 @@ async def juger_la_societe(k: m7.Classeur, *, emetteur: str, raison_sociale: str
     p.aussi = frozenset(aussi or ()) | frozenset((derniere or {}).get("faits") or ())      # ce qui a été montré une fois le reste
     if lire_le_dossier:
         await p.lire_les_couts()
-    ventes = [f"{D._nom(k, e.ligne)} : " + " ; ".join(f"{a['colonne']} {a['central'] / 1e9:,.2f} Md{CN.signe(p.monnaie)}" for a in e.contenu["annees"]) for e in estimations if e.etat == "en_vigueur"]
+    ventes = [f"{D._nom(k, e.ligne)} : " + " ; ".join(f"{a['colonne']} {a['central'] / 1e9:,.2f} Md{CN.signe(p.monnaie)}" for a in e.contenu["annees"]) for e in PA.feuilles(k, estimations) if e.etat == "en_vigueur"]
     r = referentiel()["repere"]
     cons = [(c.colonne, c.central) for c in k.cases if c.ligne == tuple(r["ligne"]) and c.variable == r["consensus"] and c.central]
     if cons:
         ventes.append("toute la société, consensus des analystes : " + " ; ".join(f"{c} {v / 1e9:,.2f} Md{CN.signe(p.monnaie)}" for c, v in cons))
     connus = await p.connus()
-    par_annee = {f"{'×'.join(e.ligne)} {a['colonne']}": a["central"] for e in estimations if e.etat == "en_vigueur" for a in e.contenu["annees"]}
+    par_annee = {f"{'×'.join(e.ligne)} {a['colonne']}": a["central"] for e in PA.feuilles(k, estimations) if e.etat == "en_vigueur" for a in e.contenu["annees"]}
     anciennes = (derniere or {}).get("ventes_prevues") or par_annee
     total = {c: (sum(v for i, v in x.items() if i.endswith(f" {c}")) for x in (par_annee, anciennes)) for c in {i.rpartition(" ")[2] for i in par_annee}}
     changees = any(b <= 0 or abs(a / b - 1) > 0.1 for a, b in total.values())       # des coûts se jugent sur des ventes : au dixième près, ils tiennent

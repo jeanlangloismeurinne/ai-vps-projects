@@ -9,12 +9,22 @@ git `savepoint/m8-avant-tri`.
 | `coeur.py` | référentiel, périmètre d'un passage, ligne de coût sans pente | `check_recherche` [L1]-[L3] |
 | `dossier.py`, `dehors.py` | les documents montrés, la citation d'un chiffre, qui en répond | `check_recherche` [L9], [L11] |
 | `releve.py`, `enquete.py`, `consignes_enquete.py` | l'enquête d'une ligne, de bout en bout | `check_enquete` |
+| `partage.py` | les lignes non publiées d'une activité publiée, chiffrées ensemble | `check_partage.py` |
 | `relecture.py` | la seconde lecture de chaque fait | `check_enquete` [Q4] |
 | `societe.py` | coûts, impôt, dilution, long terme | `check_hypotheses` |
 | `developpement.py` | les produits à venir | `check_developpement` |
 | `rangement.py` | ranger, périmer, porter au classeur | `check_estimations`, `check_hypotheses`, `*_persist` |
 | `page.py`, `correction.py` | la synthèse, vos corrections, votre accord | `check_page` |
 | `fond.py` | le travail de fond et son pas | `check_fond`, `check_travaux_persist` |
+
+## Une activité publiée, des lignes qui ne le sont pas (`partage.py`, 2026-12-25)
+
+- L'activité se prévoit comme toute ligne publiée ; son dernier exercice se partage UNE fois (part de chaque ligne, puis sa croissance) ; une ligne, choisie par le modèle à la majorité, se **déduit**.
+  Le code tient les sommes : au central, les lignes font exactement l'activité, chaque année. Cinq réponses, médianes ; ≈ 0,002 $.
+- Au total de la société, l'activité se compte une fois, avec sa propre fourchette ; ses lignes entrent au classeur, pas elle. Corriger une ligne déplace celle qui se déduit, pas le total.
+- **Mesuré** (Schneider, trois passages) : centres de données 9,4 puis 9,5 Md€ en 2026 à consigne égale ; 11,7 une fois la croissance de l'activité montrée. Estimées seules, les deux lignes donnaient 7,8 et
+  10,9 puis 39 Md€, pour une activité publiée à 33.
+- **Limite** : la part de départ n'est appuyée que par une part des commandes ; c'est le premier jugement à relire.
 
 ## La seconde lecture (`relecture.py`, 2026-12-24)
 

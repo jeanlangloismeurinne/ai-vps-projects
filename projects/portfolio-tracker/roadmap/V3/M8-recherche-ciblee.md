@@ -165,3 +165,20 @@ Dépense de la journée : ≈ 1,1 $ (ACIE 0,38 ; quatre passages du pipeline de 
 - **Preuves du calendrier** : une phrase réelle, mais pas toujours du bon produit (le brevet de RASONQUE cité pour zoldonrasib).
 - **Verrou** : un outil de mesure tient une transaction ouverte pendant tout son passage et bloque les écritures des autres (constaté le 2026-12-24) ; un seul à la fois, et jamais pendant la suite.
 - **Lenteur** : cinq lignes en développement prennent 25 à 45 minutes ; lancer en arrière-plan.
+
+## 12. Schneider, première société européenne (2026-12-25)
+
+Carte validée par l'utilisateur le 2026-12-24. Dépense : ≈ 0,60 $ (dont 0,46 pour les passages rejetés). Rien n'est accepté.
+
+| Md€ | 2025 publié | 2026 | 2027 | 2028 | 2029 | 2030 |
+|---|---|---|---|---|---|---|
+| Gestion de l'énergie (activité publiée) | 33,1 | 39,1 | 45,4 | 49,5 | 52,9 | 56,6 |
+| · Centres de données et réseaux | non publié | 11,7 | 13,8 | 15,8 | 17,7 | 19,6 |
+| · Le reste (déduit) | non publié | 27,4 | 31,5 | 33,7 | 35,3 | 37,0 |
+| Automatismes industriels | 7,0 | 7,5 | 7,9 | 8,4 | 8,9 | 9,4 |
+
+**Ce que la première européenne a révélé, corrigé à la cause pour toutes** : une croissance sur un an prolongée comme trimestrielle ; des lignes sœurs non publiées estimées chacune seule ; un budget sans année
+rejoué chaque année ; un fait décisif (30 % des commandes) caché par le tri des faits ; une charge jamais déposée lue à zéro ; un document sans date.
+
+**Reste** : la part des centres de données (29 % de l'activité, entre 24 et 34) n'est appuyée que par une part des commandes ; les ventes trimestrielles de Schneider sont au carnet mais pas au classeur, donc l'année 2026
+part de l'exercice 2025 ; le plateau d'Hyperscale chez NVIDIA (462 Md$ deux ans de suite) vient d'un facteur gardé d'une année sur l'autre au lieu de se cumuler : à corriger seul, car cela changera NVIDIA.

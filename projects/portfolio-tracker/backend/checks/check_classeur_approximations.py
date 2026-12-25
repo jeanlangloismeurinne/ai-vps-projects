@@ -300,6 +300,16 @@ check({c.variable for c in rep} == {"prevision_de_la_direction", "consensus_des_
       "[P4] fictif : prévision de la direction et consensus, vides, pèsent tout le chiffre d'affaires, sans "
       "triangulation", str(rep))
 
+# Une charge que la société n'a jamais déposée sous un nom reconnu : inconnue, pas nulle ; déposée une seule fois, le zéro des autres années vaut.
+AM = ("#couts", "amortissements")
+_c = comptes()
+_z = lambda p, v_=None: case("amortissements", p, v_, etat="compte_zero" if v_ is None else "depose")  # noqa: E731
+km, _ = essai(K.etablir, CARTE, (), replace(_c, cases=(*_c.cases, _z("FY2024-12-31"), _z(FY))))
+kd, _ = essai(K.etablir, CARTE, (), replace(_c, cases=(*_c.cases, _z("FY2024-12-31", 40.0), _z(FY))))
+check(km is not None and not [c for c in km.cases if c.ligne == AM and c.colonne.startswith("FY")] and km.ligne(AM).methode.id == "part_du_chiffre_affaires" and any("inconnu, pas nul" in x for x in km.signaux)
+      and any(c.ligne == AM for c in km.commande), "[P4] une charge jamais déposée : sans historique, à estimer, et dite", str([c for c in km.cases if c.ligne == AM][:2]) if km else "")
+check(kd is not None and {c.colonne: c.central for c in kd.cases if c.ligne == AM and c.colonne.startswith("FY")} == {"FY2024-12-31": 0.05, FY: 0.0}, "[P4] déposée une année, son zéro d'une autre année est un zéro")
+
 # ── [P5] la triangulation ─────────────────────────────────────────────────────────────────────────
 seuil = REF["triangulation"]["poids_min"]
 mal = [c for c in k.commande if c.ligne != ("#societe", "reperes")

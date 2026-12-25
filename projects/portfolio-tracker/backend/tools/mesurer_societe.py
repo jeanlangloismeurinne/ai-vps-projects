@@ -44,7 +44,7 @@ async def main(emetteur: str, conserver: bool, lire: bool, ranger: bool) -> None
                 async with conn.transaction():
                     k, _ = await T._classeur(conn, emetteur)
                     est = await M8.estimations(M8.depot_des_estimations(conn), memoire, k, emetteur)
-                    moyens = M8.moyens_reels(emetteur=emetteur, connaissance=M3.depot_base(conn), recueil=R.depot_base(conn), emetteurs=E.depot_base(conn), outils=None, evaluateur=None,
+                    moyens = M8.moyens_reels(emetteur=emetteur, connaissance=M3.depot_base(conn), recueil=R.depot_base(conn), emetteurs=E.depot_base(conn), outils=R.outils_reels(clef_moteur=""), evaluateur=None,
                                              modele=R.modele_reel(R.outils_reels(clef_moteur=""), clef_modele=os.environ["DEEPINFRA_API_KEY"]), le=le)
                     hyp = M8.depot_des_hypotheses(conn)
                     derniere = None if "--neuf" in sys.argv else await M8.derniers_jugements(hyp, emetteur)

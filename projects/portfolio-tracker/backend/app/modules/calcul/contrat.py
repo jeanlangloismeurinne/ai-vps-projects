@@ -199,6 +199,13 @@ async def estimer(appel: Appel, question: Question, faits: Sequence[Grandeur], u
     return dire(e, question.monnaie)
 
 
+def calculer_type(nom: str, termes: Mapping[str, tuple[float, float, float]]) -> tuple[float, float, float, dict[str, float]]:
+    """Un calcul type posé par le code, sans modèle : (bas, central, haut, poids de chaque terme dans l'incertitude)."""
+    from . import gabarits
+    b, c, h, poids, _ = gabarits.calculer(nom, dict(termes), {})
+    return b, c, h, dict(poids)
+
+
 def recalculer(calcul: Mapping[str, Any], jugements: Mapping[str, tuple[float, float, float]]) -> dict[str, Any]:
     """Un calcul rangé (nom, bas, central, haut, termes) dont un gérant change des jugements : le même, recalculé, ou `FormuleRefusee`."""
     from . import recalcul

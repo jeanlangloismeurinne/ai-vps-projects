@@ -176,3 +176,8 @@ remplie par l'enquête de M8 (`recherche.trajectoire`). `marche_et_part` et les 
 - `suit_les_ventes` (coût des ventes) : quand les ventes publiées sont nulles ou négligeables, la ligne reste une PART des ventes, sans historique montré. En montant, avec un passé
   « nul », le jugement répondait zéro une fois sur deux à la veille d'un lancement. Aucune case vide n'est créée pour les exercices clos : elle serait commandée.
 Contrôles : `check_classeur_approximations.py` [P3].
+
+## Une charge jamais déposée est inconnue, pas nulle (1.6.0, 2026-12-25)
+
+M4 compte zéro une ligne absente DANS SES ÉQUATIONS, où le reste la porte. Le classeur la lisait comme un zéro mesuré : les amortissements d'un groupe européen, déposés sous un nom propre, étaient prévus à 0 %.
+Une charge qu'aucun exercice ne porte n'a plus d'historique : elle est à estimer, et le classeur le dit. Déposée une seule fois, ses autres zéros valent. Garde : `check_classeur_approximations.py` [P4].

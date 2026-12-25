@@ -12,6 +12,8 @@ choisit les faits qui les remplissent, juge ce que personne ne publie, et confro
   consignes n'ont pas bougé.
 - **Une part que la société sert** (« 22 % des éligibles prennent notre produit ») ne restreint jamais la population : elle compterait deux fois (`Grandeur.propre`).
 - **Réviser** (`derniere`, `reviser`) : ce qu'aucun fait neuf ne touche est gardé ; voir `recherche/ARCHITECTURE.md`.
+- **Une croissance publiée est sur un an**, sauf si elle se dit séquentielle : le code la ramène au trimestre avant de la montrer (2026-12-25 : +8 % sur un an prolongés comme +8 % par trimestre, sur la première société européenne).
+- **Un budget sans année ne sert pas** : il rendrait le même chiffre chaque année. Le budget visé doit suivre le budget récent.
 - **Une année lointaine sans rien de publié** (`suite_de_l_annee`) : l'année d'avant × une croissance qui s'use, signalée.
 - **Recalculer** (`recalcul.py`) : un jugement changé par le gérant, sans modèle ; refusé si le calcul rangé ne redonne pas d'abord son chiffre.
 - **La formule libre en secours** (`coeur.py`, `atelier.py`), quand aucun calcul type ne tient : le modèle écrit la formule, le code la

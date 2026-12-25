@@ -108,7 +108,11 @@ PIC={"clients_par_filtres":{"quand":"un produit pas encore vendu, supposé appro
 SUITE={"suite_de_l_annee":{"quand":"aucun budget ni clientèle publié ne porte sur cette année",
    "cases":{"ventes_annee_avant":("¤/an","notre estimation de l'année d'avant",True)},
    "jugements":{"croissance_annuelle":("croissance","croissance de cette année sur la précédente ; une activité qui grandit vite ralentit d'année en année, et ne dépasse pas durablement ce que ses clients peuvent payer")}}}
-DEF={**GAB,**PIC,**SUITE}
+# Une part d'une activité publiée, et celle qui s'en déduit : posées par la méthode du partage (module recherche), jamais proposées au choix.
+PARTAGE={"part_du_parent":{"quand":"","cases":{"ventes_publiees_du_parent":("¤/an","les ventes publiées de l'activité dont la ligne est une part",True)},
+   "jugements":{"part_de_depart":("part","part de la ligne dans l'activité publiée, le dernier exercice"),"croissance_annuelle":("croissance","croissance de cette année sur la précédente")}},
+ "solde_du_parent":{"quand":"","cases":{"ventes_du_parent":("¤/an","les ventes prévues de l'activité publiée",True),"autres_lignes":("¤/an","les ventes prévues de ses autres lignes",True)},"jugements":{}}}
+DEF={**GAB,**PIC,**SUITE,**PARTAGE}
 NATURES=("observe","maximum","seuil","suppose","provisoire")
 _NON_OBSERVE=re.compile(r"\bthreshold|\bseuil|\bassum(?:ed|ption)|\bsuppos|\bhypoth[eè]|\bmaxim(?:um|al)\w*|\bup to\b|\bcost-effective price",re.I)
 C_PIC="""
@@ -253,8 +257,9 @@ def a_la_fenetre(n,o,F,q):
         if nq<=0: raise Non(f"{n} : la fenêtre n'est pas postérieure au dernier rythme publié")
     if n=="depense_des_clients":
         v,r=(_annee(F,o[c][4]) for c in ("depense_visee","depense_recente"))
-        if v is not None and v==r: raise Non(f"{n} : les deux budgets sont ceux de la même année {v}")
-        if v is not None and v!=milieu.year:
+        if v is None: raise Non(f"{n} : on ne sait pas de quelle année est le budget visé ; il servirait le même chiffre à chaque année")
+        if r is not None and v<=r: raise Non(f"{n} : le budget visé ({v}) doit suivre le budget récent ({r})")
+        if v!=milieu.year:
             x=o["depense_visee"]; o["_autre_annee"]=True
             o["depense_visee"]=(*x[:5],{**x[5],"difference":f"ce budget est celui de {v} ; il faut celui de {milieu.year} : son évolution d'ici là, plafonnée par ce que ces clients peuvent payer"})
 def par_les_comptes(n,o,F,annee):
@@ -336,6 +341,8 @@ def calculer(n,o,J):
     def f(x):
         x={k:v*x.get(f"passage_{k}",1) for k,v in x.items()}
         if n=="prolonger_les_ventes": return x["ventes_recentes"]*(1+x["croissance_par_trimestre"])**o["_trimestres"]
+        if n=="part_du_parent": return x["ventes_publiees_du_parent"]*x["part_de_depart"]*(1+x["croissance_annuelle"])
+        if n=="solde_du_parent": return x["ventes_du_parent"]-x["autres_lignes"]
         if n=="suite_de_l_annee": return x["ventes_annee_avant"]*(1+x["croissance_annuelle"])
         if n=="depense_des_clients": return x["depense_visee"]*x["ventes_recentes"]/x["depense_recente"]*x["evolution_de_la_part"]
         if n=="abonnes_prix": return x["base_de_clients"]*x["evolution_de_la_base"]*x["prix"]*(1-x.get("remise",0))*x["evolution_du_prix"]
@@ -416,6 +423,7 @@ FORMULES = {"prolonger_les_ventes": "ventes récentes × (1 + croissance par tri
             "clients_prix_duree": "clients possibles × part concernée × part servie × durée × prix net",
             "depense_des_clients": "budget des clients × (ventes récentes ÷ budget récent) × évolution de cette part",
             "suite_de_l_annee": "ventes de l'année d'avant × (1 + croissance de l'année)",
+            "part_du_parent": "ventes publiées du parent × part × (1 + croissance de l'année)", "solde_du_parent": "ventes du parent − ses autres lignes",
             "clients_par_filtres": "clients possibles × profil × étape × accès × part servie × durée × prix net × (1 + reste du monde)"}
 
 

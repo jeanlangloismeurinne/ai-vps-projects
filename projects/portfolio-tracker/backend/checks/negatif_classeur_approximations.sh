@@ -12,9 +12,12 @@ G="app/modules/classeur/gestes.py"
 J="app/modules/classeur/referentiel.json"
 
 mutations=(
+"$C¦    return etats == {\"compte_zero\"}¦    return False¦[P4] une charge jamais déposée"
+"$C¦    return etats == {\"compte_zero\"}¦    return \"compte_zero\" in etats¦[P4] déposée une année"
+"$C¦            if suit or inconnu:¦            if suit:¦[P4] une charge jamais déposée"
 # [P3] un coût né des ventes repasse en montant, avec son passé nul.
 "$J¦        \"suit_les_ventes\": true¦        \"suit_ignore\": true¦[P3] fictif : presque rien n'est encore vendu"
-"$C¦            if suit:¦            if False:¦[P3] fictif : presque rien n'est encore vendu"
+"$C¦            if suit or inconnu:¦            if inconnu:¦[P3] fictif : presque rien n'est encore vendu"
 # [P3] un financement portant intérêt oublié de la dette.
 "$J¦      \"dette_financiere_non_courante\",¦      \"dette_financiere_non_courante\"], \"ignore\": [¦[P3] la dette du classeur est celle des filtres"
 # [P1] les dimensions ne sont plus comparées.
@@ -34,7 +37,7 @@ mutations=(
 # [P3] l'impôt rapporté au chiffre d'affaires.
 "$J¦\"denominateur\": \"resultat_avant_impot\",¦\"denominateur_ignore\": \"resultat_avant_impot\",¦[P3] fictif : l'impôt en taux du résultat avant impôt"
 # [P3] un dénominateur négatif passe pour un ratio.
-"$C¦        en_ratio = num is not None and den is not None and den > 0 and abs(num) / den¦        en_ratio = num is not None and den is not None and den != 0 and abs(num) / den¦[P3] fictif : résultat avant impôt négatif → l'impôt en montant, motivé"
+"$C¦        en_ratio = den is not None and den > 0 and (¦        en_ratio = den is not None and den != 0 and (¦[P3] fictif : résultat avant impôt négatif → l'impôt en montant, motivé"
 # [P3] les postes de bilan lus à l'exercice (date de flux).
 "$C¦    per = _instant(e) if spec.get(\"instant\") else e¦    per = e¦[P3] fictif : besoin en fonds de roulement"
 # [P3] « -x » ne se soustrait plus.

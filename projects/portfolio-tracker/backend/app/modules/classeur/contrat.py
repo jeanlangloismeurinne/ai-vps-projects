@@ -19,7 +19,7 @@ from typing import Any, Mapping, Protocol, Sequence
 from app.modules.carte import contrat as m6
 from app.modules.comptes import contrat as m4
 
-VERSION_CONTRAT = "1.5.0"   # 1.5.0 (2026-12-24) : `monnaie` ; 1.1.0 (lot 2) : rangement par empreintes ; 1.2.0 (lot 3) : vos gestes, rejoués à la lecture ;
+VERSION_CONTRAT = "1.6.0"   # 1.6.0 (2026-12-25) : une charge jamais déposée est inconnue, pas nulle ; 1.5.0 (2026-12-24) : `monnaie` ; 1.1.0 (lot 2) : rangement par empreintes ; 1.2.0 (lot 3) : vos gestes, rejoués à la lecture ;
                             # 1.3.0 (lot 5) : bas du classeur, repères, approximations, calage, triangulation ;
                             # 1.4.0 (lot 7) : le consensus des analystes lu (origine « prévu par un tiers », clé)
 NOM_DU_MODULE = "classeur"

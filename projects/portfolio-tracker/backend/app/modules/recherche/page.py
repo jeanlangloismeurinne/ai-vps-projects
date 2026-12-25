@@ -19,7 +19,7 @@ from typing import Any, Mapping, Sequence
 from app.modules.carnet import contrat as CN
 from app.modules.classeur import contrat as m7
 
-from . import coeur, correction as CO, enquete as Q, rangement as R
+from . import coeur, correction as CO, enquete as Q, partage as PA, rangement as R
 from .developpement import PIC, lignes as en_developpement
 
 Trio = tuple[float, float, float]
@@ -114,7 +114,7 @@ def ventes(d: Dossier) -> dict[str, Any]:
     poids = coeur._poids_des_lignes(d.k)
     est = {e.ligne: e for e in d.ventes}
     dans = {tuple(c.ligne) for c in coeur.perimetre(d.k).dans}
-    out, tot, manquent, petites = [], {c.id: [0.0, 0.0, 0.0] for c in cols}, [], {}
+    out, tot, manquent, petites, groupes = [], {c.id: [0.0, 0.0, 0.0] for c in cols}, [], {}, {}
     for lg in _lignes_de_revenu(d):
         if lg.cle in dev:
             continue
@@ -132,6 +132,8 @@ def ventes(d: Dossier) -> dict[str, Any]:
                 tot[c.id] = [a + b for a, b in zip(tot[c.id], par[c.id])]
         if not par:
             manquent.append({"ligne": list(lg.cle), "nom": lg.nom, "poids": p[0], "au_plus": p[1]})
+        if par and (g := e.contenu.get("partage")):     # une part d'une activité publiée : c'est l'activité qui se compte, avec sa propre fourchette
+            groupes.setdefault(tuple(g["parent"]), []).append(lg.cle)
         out.append({"ligne": list(lg.cle), "nom": lg.nom, "poids": p[0], "au_plus": p[1], "rang": e.rang if e else None, "etat": e.etat if e else "absente", "motif": e.motif if e else "pas encore estimée",
                     "annees": {i: dict(zip(CHAMPS, t)) for i, t in par.items()}, "tiers": {c.id: previsions(d, c, lg.cle) for c in cols}})
     for ou, ls in petites.items():
@@ -144,9 +146,17 @@ def ventes(d: Dossier) -> dict[str, Any]:
             manquent.append({"ligne": list(ou), "nom": nom, "poids": poids_, "au_plus": False})
         out.append({"ligne": list(ou), "nom": nom, "poids": poids_, "au_plus": False, "rang": None, "etat": "tendance" if par else "absente",
                     "motif": "petite ligne, gardée au rythme de son dernier trimestre publié" if par else "pas de ventes publiées à cette maille", "annees": {i: dict(zip(CHAMPS, t)) for i, t in par.items()}, "tiers": {}})
-    couvert = sum(x["poids"] or 0 for x in out if x["annees"])
+    parents_ = []
+    for ou in groupes:
+        an = {a["colonne"]: _t(a) for a in est[ou].contenu["annees"]}
+        siens = [x for x in out if (lg := d.k.ligne(tuple(x["ligne"]))) is not None and lg.parent == ou and x["annees"]]
+        for i, t in an.items():
+            tot[i] = [a - sum(x["annees"][i][z] for x in siens if i in x["annees"]) + v for a, z, v in zip(tot[i], CHAMPS, t)]
+        parents_.append({"ligne": list(ou), "nom": d.k.ligne(ou).nom, "annees": {i: dict(zip(CHAMPS, t)) for i, t in an.items()}})
+    couvert = sum(p or 0 for p in {**{tuple(x["ligne"]): x["poids"] for x in out if x["annees"] and not any(tuple(x["ligne"]) in g for g in groupes.values())},
+                                   **{ou: max(x["poids"] or 0 for x in out if tuple(x["ligne"]) in g) for ou, g in groupes.items()}}.values())
     return {"colonnes": [{"id": c.id, "fin": c.fin} for c in cols], "lignes": out, "total": {i: dict(zip(CHAMPS, t)) for i, t in tot.items() if any(i in x["annees"] for x in out)}, "couverture": couvert if couvert else None,
-            "manquent": manquent}
+            "manquent": manquent, "parents": parents_}
 
 
 def annee_qui_vient(d: Dossier, v: Mapping[str, Any]) -> dict[str, Any]:
@@ -204,7 +214,7 @@ def _au_dela(d: Dossier, s: Mapping[tuple[Any, str], Mapping[str, Trio]]) -> dic
         if var == "fin_d_exclusivite":
             fins[li[0]] = max(fins.get(li[0], 0.0), val[""][1])
     noms = {x.cle: x.nom for x in d.k.lignes}
-    grosse = max((e for e in d.ventes if e.etat == R.EN_VIGUEUR and e.contenu.get("annees")), key=lambda e: e.contenu["annees"][-1]["central"], default=None)
+    grosse = max((e for e in PA.feuilles(d.k, d.ventes) if e.etat == R.EN_VIGUEUR and e.contenu.get("annees")), key=lambda e: e.contenu["annees"][-1]["central"], default=None)
     return {"ligne_principale": list(grosse.ligne) if grosse else [], "noms": {x.cle[1]: x.nom for x in d.k.lignes if x.cle[0] == "#couts"}, "normal": {li[1]: list(val[""]) for (li, var), val in s.items() if li[0] == "#couts" and var == "part_normative" and "" in val},
             "passe": [{"fin": exercices[c], "parts": p} for c, p in sorted(passe.items())],
             "sans_fin": [{"ligne": list(e.ligne), "nom": noms.get(e.ligne, " × ".join(e.ligne)), "croissance": g[""][1], "fin": fins[e.ligne[0]]} for e in d.ventes
@@ -303,7 +313,8 @@ def jugements(d: Dossier, v: Mapping[str, Any]) -> list[dict[str, Any]]:
                     if t["genre"] == "jugement":
                         z = par.setdefault((c["nom"], t["id"]), {"quoi": t["quoi"], "unite": t["unite"], "valeurs": {}, "effet": 0.0, "appui": t["appui"]})
                         z["valeurs"][a["colonne"]] = _t(t)
-                        z["effet"] += _dans_un_calcul(a, c["nom"], t) * marge.get(a["colonne"], 1.0) / n
+                        # Une part qui grandit prend sur sa ligne sœur : le total de la société, celui du parent, ne bouge pas.
+                        z["effet"] += 0.0 if e.contenu.get("partage") else _dans_un_calcul(a, c["nom"], t) * marge.get(a["colonne"], 1.0) / n
         out += [_jugement(CO.VENTES, e.rang, e.ligne, noms.get(e.ligne, " × ".join(e.ligne)), f"{c}.{t}", z["quoi"], z["unite"], z["valeurs"], z["effet"], z["appui"],
                           corrigeable=c != "" and not c[0].isupper() and " " not in c) for (c, t), z in par.items()]
     if d.societe and d.societe.etat == R.EN_VIGUEUR:
@@ -388,7 +399,7 @@ def exceptions(d: Dossier, v: Mapping[str, Any], a: Mapping[str, Any]) -> list[d
             out.append({"ou": f"Exercice clos le {c['fin']}", "quoi": f"notre total ({t['central'] / 1e9:,.1f} Md{CN.signe(d.k.monnaie)}) sort de la fourchette du consensus ({k_.bas / 1e9:,.1f} à {k_.haut / 1e9:,.1f} Md{CN.signe(d.k.monnaie)})"})
     for e in d.ventes:
         if e.etat == R.EN_VIGUEUR:
-            nom = next((x["nom"] for x in v["lignes"] if tuple(x["ligne"]) == e.ligne), " × ".join(e.ligne))
+            nom = next((x["nom"] for x in v["lignes"] if tuple(x["ligne"]) == e.ligne), PA._nom(d.k, e.ligne))
             out += [{"ou": nom, "quoi": s} for s in e.contenu["signaux"]]
             out += [{"ou": f"{nom}, {z['colonne']}", "quoi": s} for z in e.contenu["annees"] for s in z["signaux"]]
             out += [{"ou": f"{nom}, {z['colonne']}", "quoi": "aucune estimation : " + " ; ".join(z["motifs"])[:300]} for z in e.contenu["manquent"]]
@@ -412,7 +423,7 @@ def exceptions(d: Dossier, v: Mapping[str, Any], a: Mapping[str, Any]) -> list[d
 
 
 NOMS_DES_CALCULS = {"prolonger_les_ventes": "prolongation des ventes récentes", "abonnes_prix": "abonnés × prix", "clients_prix_duree": "clients × part × durée × prix",
-                    "depense_des_clients": "budget des clients × part", "suite_de_l_annee": "prolongation depuis l'année d'avant", "clients_par_filtres": "clients filtrés × part × durée × prix"}
+                    "depense_des_clients": "budget des clients × part", "suite_de_l_annee": "prolongation depuis l'année d'avant", "part_du_parent": "part de l'activité publiée", "solde_du_parent": "ce qui reste de l'activité publiée", "clients_par_filtres": "clients filtrés × part × durée × prix"}
 
 
 def en_clair(texte: str, k: m7.Classeur) -> str:
@@ -435,7 +446,7 @@ def _au_classeur(d: Dossier, gs: Sequence[Mapping[str, Any]]) -> int:
 
 def en_vigueur(d: Dossier) -> list[tuple[str, Any]]:
     """Ce que votre accord porterait au classeur : genre et objet, dans l'ordre."""
-    return [*((CO.VENTES, e) for e in d.ventes if e.etat == R.EN_VIGUEUR), *((g, h) for g, h in ((CO.SOCIETE, d.societe), (CO.DEVELOPPEMENT, d.developpement)) if h is not None and h.etat == R.EN_VIGUEUR)]
+    return [*((CO.VENTES, e) for e in PA.feuilles(d.k, d.ventes) if e.etat == R.EN_VIGUEUR), *((g, h) for g, h in ((CO.SOCIETE, d.societe), (CO.DEVELOPPEMENT, d.developpement)) if h is not None and h.etat == R.EN_VIGUEUR)]
 
 
 def corriger(d: Dossier, corrections: Sequence[Any]) -> Dossier:
@@ -455,7 +466,7 @@ def corriger(d: Dossier, corrections: Sequence[Any]) -> Dossier:
         hs[g] = CO.corriger_hypotheses(h, d.k, siens) if siens else h
     if restent:
         raise R.EstimationRefusee(f"« {restent[0].jugement} » : l'estimation que vous corrigez n'est plus celle-là, rechargez la page")
-    return replace(d, ventes=tuple(ventes_), societe=hs[CO.SOCIETE], developpement=hs[CO.DEVELOPPEMENT])
+    return replace(d, ventes=tuple(PA.suivre(ventes_, d.k)), societe=hs[CO.SOCIETE], developpement=hs[CO.DEVELOPPEMENT])
 
 
 def vue(d: Dossier, classeur: str) -> dict[str, Any]:

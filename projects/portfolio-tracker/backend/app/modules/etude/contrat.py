@@ -301,7 +301,7 @@ async def eprouver_l_enquete(connexion: Any, dossier: str, nature: str, *, clef_
     async def refaire(aussi: Mapping[str, Any]) -> Any:
         k = vue.rangee.classeur
         hyp, carnet = M8.depot_des_hypotheses(connexion), ds.carnet
-        moyens = M8.moyens_reels(emetteur=dossier, connaissance=K.depot_base(connexion), recueil=R.depot_base(connexion), emetteurs=m1, outils=None, evaluateur=None, modele=modele, le=le)
+        moyens = M8.moyens_reels(emetteur=dossier, connaissance=K.depot_base(connexion), recueil=R.depot_base(connexion), emetteurs=m1, outils=R.outils_reels(clef_moteur=""), evaluateur=None, modele=modele, le=le)
         s = await M8.juger_la_societe(k, emetteur=dossier, raison_sociale=raison, moyens=moyens, carnet=carnet, le=le, lire_le_dossier=False, aussi=aussi,
                                       estimations=await M8.estimations(ds.estimations, carnet, k, dossier), derniere=await M8.derniers_jugements(hyp, dossier))
         rang = await M8.ranger_hypotheses(hyp, k, s, emetteur=dossier, le=le)

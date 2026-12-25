@@ -15,7 +15,7 @@ from typing import Any, Awaitable, Callable, Mapping, Protocol, Sequence
 from app.modules.chef_de_dossier import contrat as CD
 from app.modules.classeur import contrat as m7
 
-from . import coeur, page as P, rangement as R
+from . import coeur, page as P, partage as PA, rangement as R
 from .developpement import lignes as en_developpement
 
 VENTES, SOCIETE, DEVELOPPEMENT = "ventes", "societe", "developpement"
@@ -91,7 +91,20 @@ def manquent(d: P.Dossier) -> tuple[Tache, ...]:
     if not P._annees(d.k):
         return ()
     en_vigueur = {e.ligne for e in d.ventes if e.etat == R.EN_VIGUEUR}
-    out = [Tache(VENTES, li, x.nom, R.ventes_vues(d.k, li)) for li, x in _perimetre(d).items() if li not in en_vigueur]
+    out: list[Tache] = []
+    for li, x in _perimetre(d).items():
+        g = PA.groupe(d.k, li)
+        if li in en_vigueur or g is not None and any(t.ligne in g.parts for t in out):      # un partage chiffre toutes les parts d'un coup
+            continue
+        if g is None:
+            out.append(Tache(VENTES, li, x.nom, R.ventes_vues(d.k, li)))
+            continue
+        # Une part d'une activité publiée : l'activité d'abord, ses lignes publiées ensuite, puis le partage.
+        parent = next((e for e in d.ventes if e.ligne == g.parent), None)
+        if g.parent not in en_vigueur:
+            out.append(Tache(VENTES, g.parent, PA._nom(d.k, g.parent), R.ventes_vues(d.k, g.parent)))
+        out.append(Tache(VENTES, li, f"partage de {PA._nom(d.k, g.parent)}", R._empreinte([[R.ventes_vues(d.k, p) for p in g.parts], g.montant, parent.rang if parent else 0])))
+    out.sort(key=lambda t: PA.groupe(d.k, t.ligne) is not None)
     if d.societe is None or d.societe.etat != R.EN_VIGUEUR:
         out.append(Tache(SOCIETE, ("", ""), "coûts et société", R._empreinte([R._vu(d.k), sorted(e.rang for e in d.ventes)])))
     if en_developpement(d.k) and (d.developpement is None or d.developpement.etat != R.EN_VIGUEUR):
@@ -162,6 +175,16 @@ def faire_reel(ds: P.Depots, *, emetteur: str, raison_sociale: str, moyens: Any,
 
     async def faire(x: Tache, d: P.Dossier, plafond: float) -> tuple[str, str, float, float]:
         kw = {"emetteur": emetteur, "raison_sociale": raison_sociale, "moyens": moyens, "carnet": ds.carnet, "le": le}
+        if x.nature == VENTES and (g := PA.groupe(d.k, x.ligne)) is not None:
+            en_vigueur = {e.ligne: e.contenu for e in d.ventes if e.etat == R.EN_VIGUEUR}
+            if g.parent not in en_vigueur:
+                return ECHEC, "l'activité publiée n'est pas encore estimée", 0.0, 0.0
+            try:
+                parts, m, w = await PA.partager(d.k, parent=en_vigueur[g.parent], publies=en_vigueur, ligne=x.ligne, plafond_usd=plafond, **kw)
+            except R.EstimationRefusee as exc:
+                return ECHEC, str(exc), 0.0, 0.0
+            await PA.ranger(ds.estimations, parts, emetteur=emetteur, le=le, usd=m + w)
+            return FAIT, "", m, w
         if x.nature == VENTES:
             t = await releve.trajectoire(d.k, ligne=x.ligne, colonnes=[c.id for c in P._annees(d.k)], plafond_usd=plafond,
                                          derniere=await R.derniere_estimation(ds.estimations, emetteur, x.ligne), **kw)

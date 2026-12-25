@@ -265,7 +265,9 @@ l2 = loin(2031, [DEP], {**JD, "passage_depense_visee": tr(1.2, 1.5, 1.8)}, BUDS)
 l3 = loin(2028, [DEP], JD, BUDS)
 chk(lambda: abs(l2.trio[1] / l3.trio[1] - 1.5) < 1e-6 and any("celui de 2030" in x.quoi for x in l2.a_chercher), "[K5] un budget d'une autre année demande son évolution, et se cherche")
 l4 = loin(2028, [{**DEP, "cases": cas(depense_visee=["M1"], depense_recente=["M1"])}], JD, BUDS)
-chk(lambda: any("même année" in x for x in l4.motifs), "[K5] deux budgets de la même année ne disent aucune évolution")
+SANS = loin(2028, [DEP], JD, [N1, N0, F["F3"], BUD[0], g("M2", 13e11, FLUX, "budget du dernier exercice")])
+chk(lambda: any("on ne sait pas de quelle année est le budget visé" in x for x in SANS.motifs) and l3.trio is not None, "[K5] un budget sans année ne sert pas : il rendrait le même chiffre chaque année")
+chk(lambda: any("doit suivre le budget récent" in x for x in l4.motifs), "[K5] deux budgets de la même année ne disent aucune évolution")
 def suite(prec=None, choix=None, faits=(N0, F["F3"], N1)):
     m = Joue([], [], [], None, {"jugements": {"croissance_par_trimestre": tr(.08, .13, .2), "evolution_de_la_part": tr(.8, .9, 1.1)}})
     m.recus = []

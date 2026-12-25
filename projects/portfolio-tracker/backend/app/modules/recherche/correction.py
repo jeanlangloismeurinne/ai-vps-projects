@@ -88,6 +88,8 @@ def recalculer(x: Mapping[str, Any], c: Correction, *, avec_total: Any = total) 
 
 
 def corriger_ventes(e: EstimationRangee, cs: Sequence[Correction]) -> EstimationRangee:
+    if (e.contenu.get("partage") or {}).get("solde"):
+        raise EstimationRefusee("cette ligne se déduit de l'activité publiée et de ses autres lignes : corrigez l'une d'elles, elle suivra")
     an = {a["colonne"]: a for a in e.contenu["annees"]}
     for c in cs:
         visees = c.annees or tuple(i for i, a in an.items() if c.jugement == ENTIER or any(z["nom"] == c.jugement.partition(".")[0] for z in a["calculs"]))

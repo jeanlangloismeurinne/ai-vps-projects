@@ -5,7 +5,7 @@ cd "$(dirname "$0")/.." || exit 1
 CHECK="checks/check_fond.py"
 F=app/modules/recherche/fond.py
 mutations=(
-"$F¦    out = [Tache(VENTES, li, x.nom, R.ventes_vues(d.k, li)) for li, x in _perimetre(d).items() if li not in en_vigueur]¦    out = []¦[F1] chaque ligne"
+"$F¦            out.append(Tache(VENTES, li, x.nom, R.ventes_vues(d.k, li)))¦            pass¦[F1] chaque ligne"
 "$F¦    await depot.ajouter({**note, \"issue\": COMMENCE,¦    0 and await depot.ajouter({**note, \"issue\": COMMENCE,¦[F1] le début"
 "$F¦    if en_developpement(d.k) and¦    if False and¦[F1] une société qui"
 "$F¦        if vains:¦        if False:¦[F2] un travail vain"

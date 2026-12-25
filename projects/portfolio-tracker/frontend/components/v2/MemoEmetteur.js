@@ -21,8 +21,16 @@ const EST_PART = v => v !== 'chiffre_affaires_de_la_ligne' && v !== 'montant_ann
 const NIVEAU = { rien_a_signaler: ['rien à signaler', 'text-gray-400'], a_surveiller: ['à surveiller', 'text-amber-300'], alerte: ['alerte', 'text-red-300'], non_examine: ['non examiné', 'text-gray-500'] }
 const ETATS = { aucune: ['Pas encore de décision', 'text-gray-400'], en_vigueur: ['Décision en vigueur', 'text-emerald-300'], a_revoir: ['Décision à revoir', 'text-amber-300'], close: ['Dossier clos par votre décision', 'text-gray-400'] }
 
+// « 1.3e+12 $ sur 365 jours », « 0.8 part » : le chiffre du carnet, écrit comme on le lit.
+function lisible(publie) {
+  const m = /^(-?[\d.]+(?:e[+-]?\d+)?)(?: à (-?[\d.]+(?:e[+-]?\d+)?))? (\S+)(.*)$/.exec(publie || '')
+  if (!m) return publie
+  const dire = x => (['part', 'croissance', 'ratio'].includes(m[3]) ? pc(Number(x), 1) : /^[$€£]$/.test(m[3]) ? argent(m[3])(Number(x)) : `${nb(Number(x), 2)} ${m[3]}`)
+  return `${dire(m[1])}${m[2] ? ` à ${dire(m[2])}` : ''}${m[4]}`
+}
+
 function Fait({ mot, f, classe }) {
-  return <p className="text-gray-400"><span className={classe}>{mot} : </span>{f.quoi} : {f.publie} — « {f.phrase} »{f.publie_le && `, ${f.publie_le}`} <a className={LIEN} href={f.adresse} target="_blank" rel="noreferrer">source</a></p>
+  return <p className="text-gray-400"><span className={classe}>{mot} : </span>{f.quoi} : {lisible(f.publie)} — « {f.phrase} »{f.publie_le && `, ${f.publie_le}`} <a className={LIEN} href={f.adresse} target="_blank" rel="noreferrer">source</a></p>
 }
 
 function Bloc({ titre, children, classe = 'border-gray-800' }) {
@@ -90,7 +98,7 @@ function Memo({ m, dollars, prix }) {
         {(m.valeur.alertes || []).map(x => <p key={x} className="text-amber-300">À relire : {x}.</p>)}
         {m.filtres.filter(f => f.niveau !== 'rien_a_signaler').map(f => <p key={f.libelle} className={(NIVEAU[f.niveau] || ['', 'text-gray-300'])[1]}>{f.libelle.split(' — ')[0]} : {(NIVEAU[f.niveau] || [f.niveau])[0]}{f.niveau !== 'non_examine' && f.motifs[0] ? `, ${f.motifs[0]}` : ''}</p>)}
         {m.exceptions.map(g => <Repli key={g.ou} niveau={2} titre={`${g.ou} (${g.quoi.length})`}>{g.quoi.map((q, i) => <p key={i} className="text-gray-400">{q}</p>)}</Repli>)}
-        {m.oublies.length > 0 && <Repli niveau={2} titre={`Des faits que nos prévisions n’ont jamais eus sous les yeux (${m.oublies.length})`}>{m.oublies.map((o, i) => <p key={i} className="text-gray-400">{o.dit} : {o.publie}. {o.mecanisme} <a className={LIEN} href={o.adresse} target="_blank" rel="noreferrer">source</a></p>)}</Repli>}
+        {m.oublies.length > 0 && <Repli niveau={2} titre={`Des faits que nos prévisions n’ont jamais eus sous les yeux (${m.oublies.length})`}>{m.oublies.map((o, i) => <p key={i} className="text-gray-400">{o.dit} : {lisible(o.publie)}. {o.mecanisme} <a className={LIEN} href={o.adresse} target="_blank" rel="noreferrer">source</a></p>)}</Repli>}
         <p className="text-gray-500">Jamais examiné par l’outil : {m.non_examine.join(' ; ')}.{m.manques.length > 0 && ` À savoir : ${m.manques.join(' ; ')}.`}</p>
       </Bloc>
     </div>
@@ -98,7 +106,7 @@ function Memo({ m, dollars, prix }) {
 }
 
 // Un signe à guetter : la phrase, et pour un chiffre publié ce que l'outil compare. Le seuil se saisit en millions ou en pour cent.
-function Point({ p, m, v, onChange, onRetirer }) {
+function Point({ p, m, v, revue, onChange, onRetirer }) {
   const lignes = [...m.lignes, ...m.couts], cle = x => `${x.ligne.join('|')}|${x.variable}`
   const part = p.lecture !== 'niveau' || EST_PART(p.variable), f = part ? 100 : 1e-6
   const poser = x => onChange({ ...p, ...x })
@@ -106,16 +114,16 @@ function Point({ p, m, v, onChange, onRetirer }) {
     <div className="border-t border-gray-800 pt-2 space-y-1">
       <div className="flex gap-2"><textarea rows={2} className={INPUT} value={p.phrase} onChange={e => poser({ phrase: e.target.value })} aria-label="Ce qu’on verrait, et où" /><button type="button" className={LIEN} onClick={onRetirer}>retirer</button></div>
       <div className="flex flex-wrap items-center gap-2">
-        <select className={`${INPUT} !w-auto`} value={p.sorte} aria-label="Qui le lit" onChange={e => poser(e.target.value === 'chiffre' && !p.ligne && lignes.length ? { sorte: 'chiffre', ligne: lignes[0].ligne, variable: lignes[0].variable, periode: 'trimestre', lecture: 'niveau', sens: 'sous', seuil: 0 } : { sorte: e.target.value })}>
+        <select className={`${INPUT} !w-auto max-w-full`} value={p.sorte} aria-label="Qui le lit" onChange={e => poser(e.target.value === 'chiffre' && !p.ligne && lignes.length ? { sorte: 'chiffre', ligne: lignes[0].ligne, variable: lignes[0].variable, periode: 'trimestre', lecture: 'niveau', sens: 'sous', seuil: 0 } : { sorte: e.target.value })}>
           {Object.entries(v.sortes_dites).map(([k, x]) => <option key={k} value={k}>{x}</option>)}</select>
         {p.sorte === 'chiffre' && <>
-          <select className={`${INPUT} !w-auto`} aria-label="Ligne" value={cle(p)} onChange={e => { const x = lignes.find(z => cle(z) === e.target.value); poser({ ligne: x.ligne, variable: x.variable, periode: x.variable === 'chiffre_affaires_de_la_ligne' ? p.periode : 'exercice' }) }}>{lignes.map(x => <option key={cle(x)} value={cle(x)}>{x.nom}</option>)}</select>
-          <select className={`${INPUT} !w-auto`} aria-label="Période" value={p.periode} onChange={e => poser({ periode: e.target.value })}><option value="trimestre">au trimestre</option><option value="exercice">à l’année</option></select>
-          <select className={`${INPUT} !w-auto`} aria-label="Lecture" value={p.lecture} onChange={e => poser({ lecture: e.target.value, seuil: 0 })}>{Object.entries(v.lectures_dites).map(([k, x]) => <option key={k} value={k}>{x}</option>)}</select>
-          <select className={`${INPUT} !w-auto`} aria-label="Sens" value={p.sens} onChange={e => poser({ sens: e.target.value })}><option value="sous">sous</option><option value="au_dessus">au-dessus de</option></select>
+          <select className={`${INPUT} !w-auto max-w-full`} aria-label="Ligne" value={cle(p)} onChange={e => { const x = lignes.find(z => cle(z) === e.target.value); poser({ ligne: x.ligne, variable: x.variable, periode: x.variable === 'chiffre_affaires_de_la_ligne' ? p.periode : 'exercice' }) }}>{lignes.map(x => <option key={cle(x)} value={cle(x)}>{x.nom}</option>)}</select>
+          <select className={`${INPUT} !w-auto max-w-full`} aria-label="Période" value={p.periode} onChange={e => poser({ periode: e.target.value })}><option value="trimestre">au trimestre</option><option value="exercice">à l’année</option></select>
+          <select className={`${INPUT} !w-auto max-w-full`} aria-label="Lecture" value={p.lecture} onChange={e => poser({ lecture: e.target.value, seuil: 0 })}>{Object.entries(v.lectures_dites).map(([k, x]) => <option key={k} value={k}>{x}</option>)}</select>
+          <select className={`${INPUT} !w-auto max-w-full`} aria-label="Sens" value={p.sens} onChange={e => poser({ sens: e.target.value })}><option value="sous">sous</option><option value="au_dessus">au-dessus de</option></select>
           <input type="number" step="any" className={`${INPUT} !w-28`} aria-label="Seuil" value={Number((p.seuil * f).toFixed(part ? 2 : 0))} onChange={e => poser({ seuil: Number(e.target.value) / f })} /><span className="text-gray-400">{part ? '%' : `M${m.signe}`}</span>
         </>}
-        <label className="text-gray-500 flex items-center gap-1">au plus tard le <input type="date" className={`${INPUT} !w-auto`} value={p.attendu_le || ''} onChange={e => poser({ attendu_le: e.target.value })} /></label>
+        <label className="text-gray-500 flex items-center gap-1">au plus tard le <input type="date" className={`${INPUT} !w-auto max-w-full`} value={p.attendu_le || revue} onChange={e => poser({ attendu_le: e.target.value })} /></label>
       </div>
     </div>
   )
@@ -141,9 +149,9 @@ function Decider({ v, m, prix, appeler, onSigne, occupe }) {
       <div className="flex flex-wrap gap-2" role="group" aria-label="Décision">{choix.map(([k, mot]) => <button key={k} type="button" aria-pressed={s.decision === k} className={`${BTN} ${s.decision === k ? 'bg-emerald-700' : 'bg-gray-700 hover:bg-gray-600'}`} onClick={() => poser({ decision: k })}>{mot}</button>)}</div>
       {s.decision && <>
         <div className="flex flex-wrap items-center gap-3">
-          <label className="flex items-center gap-2 text-gray-400">Conviction <select className={`${INPUT} !w-auto`} value={s.conviction} onChange={e => poser({ conviction: e.target.value })}><option value="">choisir</option>{['faible', 'moyenne', 'forte'].map(c => <option key={c}>{c}</option>)}</select></label>
+          <label className="flex items-center gap-2 text-gray-400">Conviction <select className={`${INPUT} !w-auto max-w-full`} value={s.conviction} onChange={e => poser({ conviction: e.target.value })}><option value="">choisir</option>{['faible', 'moyenne', 'forte'].map(c => <option key={c}>{c}</option>)}</select></label>
           <label className="flex items-center gap-2 text-gray-400">Marge exigée sous notre valeur <input type="number" className={`${INPUT} !w-20`} value={s.marge} onChange={e => poser({ marge: e.target.value })} /> %</label>
-          {suivie && <label className="flex items-center gap-2 text-gray-400">Revue le <input type="date" className={`${INPUT} !w-auto`} value={s.revue_le} onChange={e => poser({ revue_le: e.target.value })} /></label>}
+          {suivie && <label className="flex items-center gap-2 text-gray-400">Revue le <input type="date" className={`${INPUT} !w-auto max-w-full`} value={s.revue_le} onChange={e => poser({ revue_le: e.target.value })} /></label>}
         </div>
         {Math.abs(Number(s.marge) / 100 - v.regles.marge_exigee) > 1e-9 && <input className={INPUT} placeholder={`Pourquoi une marge différente de ${pc(v.regles.marge_exigee)} ?`} value={s.motif_marge} onChange={e => poser({ motif_marge: e.target.value })} />}
         <textarea rows={3} className={INPUT} placeholder="Votre motif, en quelques phrases" aria-label="Votre motif" value={s.motif} onChange={e => poser({ motif: e.target.value })} />
@@ -153,7 +161,7 @@ function Decider({ v, m, prix, appeler, onSigne, occupe }) {
             <div className="flex flex-wrap gap-2">{[['retenue', 'Je la retiens'], ['repoussee', 'Je la repousse']].map(([k, mot]) => <button key={k} type="button" aria-pressed={r.reponse === k} className={`${BTN} ${r.reponse === k ? 'bg-emerald-700' : 'bg-gray-700 hover:bg-gray-600'}`} onClick={() => dire({ reponse: k })}>{mot}</button>)}</div>
             {r.reponse === 'repoussee' && <input className={INPUT} placeholder="Pourquoi ?" value={r.motif || ''} onChange={e => dire({ motif: e.target.value })} />}</div>) })}
         {suivie && <div className="space-y-2"><p className="text-gray-300">Les signes à guetter ({s.points.length} sur {v.regles.points_max}). Pour un chiffre publié, le seuil proposé est ce que le bas de notre fourchette laisse encore à faire.</p>
-          {s.points.map((p, i) => <Point key={i} p={p} m={m} v={v} onChange={z => poser({ points: s.points.map((q, j) => (j === i ? z : q)) })} onRetirer={() => poser({ points: s.points.filter((_, j) => j !== i) })} />)}
+          {s.points.map((p, i) => <Point key={i} p={p} m={m} v={v} revue={s.revue_le} onChange={z => poser({ points: s.points.map((q, j) => (j === i ? z : q)) })} onRetirer={() => poser({ points: s.points.filter((_, j) => j !== i) })} />)}
           {s.points.length < v.regles.points_max && <button type="button" className={LIEN} onClick={() => poser({ points: [...s.points, { phrase: '', sorte: 'dehors', origine: '' }] })}>ajouter un signe</button>}</div>}
         {x && <div className="rounded-lg bg-gray-950 p-2 space-y-1">
           {x.prix_max !== null && <p className="text-sm text-gray-200">Prix maximal : {nb(x.prix_max, 2)} {m.signe}{m.cours && ` (cours : ${nb(m.cours.valeur, 2)})`}</p>}
