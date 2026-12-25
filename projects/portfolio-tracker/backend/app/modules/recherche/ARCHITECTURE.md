@@ -15,6 +15,7 @@ git `savepoint/m8-avant-tri`.
 | `developpement.py` | les produits à venir | `check_developpement` |
 | `rangement.py` | ranger, périmer, porter au classeur | `check_estimations`, `check_hypotheses`, `*_persist` |
 | `page.py`, `correction.py` | la synthèse, vos corrections, votre accord | `check_page` |
+| `publies.py` | les trimestres publiés en texte seulement, prouvés par l'addition | `check_publies` |
 | `fond.py` | le travail de fond et son pas | `check_fond`, `check_travaux_persist` |
 
 ## Une activité publiée, des lignes qui ne le sont pas (`partage.py`, 2026-12-25)
@@ -110,10 +111,19 @@ calcul. Consignes copiées du prototype réglé. Le dehors passe par `Moyens` (r
 - **Signer** : sur la page que vous avez vue (`cle`), par un humain ; vos corrections se rangent comme une estimation de plus, à votre nom, puis tout entre par les gestes de M7. Rien d'autre n'écrit au classeur.
 - Contrôle : `check_page.py` [P1]-[P5].
 
+### Ce que la société ne publie qu'en texte (`publies.py`, contrat 2.2.0, 2026-12-25)
+
+- **Une période entre quand elle se prouve** : dans un même document, une vente de chaque activité de premier niveau et un total qui tombent juste. Une région tombe juste aussi : la plus grande somme compte, et
+  elle doit peser ce que pèse le dernier exercice. Jamais le libellé. Rien n'est rangé : `page.ouvrir` et `classeur_complete` recalculent à chaque lecture ; un nouveau trimestre périme donc les estimations.
+- **La croissance que la direction prévoit** (`page.croissance_prevue`) devient des ventes depuis le dernier exercice publié ; la dernière annonce seule ; « organique » dit ce qu'il laisse dehors (change, périmètre).
+  Sans consensus publié, elle sert de repère à l'année en cours.
+- Contrôle : `check_publies.py` [U1]-[U6], `negatif_publies.sh`.
+
 ### Le travail de fond (`fond.py`, migration 080)
 
 - Un travail (une ligne vendue, les coûts, les produits à venir) à la fois, **à côté** du passage de l'étude, sans transaction : il dure un quart d'heure et un verrou tenu si longtemps bloque les autres
   (constaté le 2026-12-24 avec les outils de mesure, qui en tiennent une).
 - Le journal `enquete_travaux` note le début et la fin : un travail vain ne se reprend pas avant 30 jours, sauf si ce qu'il regarde change ; deux coupures l'arrêtent ; le plafond de la société aussi.
-- Le pas `enquete` du chef de dossier lit l'avancement et déclare la dépense une fois. **Interrupteur `travail_de_fond` de l'étude : coupé** jusqu'à l'acceptation de M8.
+- Le pas `enquete` du chef de dossier lit l'avancement et déclare la dépense une fois. **Interrupteur `travail_de_fond` de l'étude : coupé** jusqu'à l'acceptation de M8 ; le réglage
+  de service `ENQUETE_DE_FOND` (`backend/.env`, des sociétés séparées par des virgules) l'allume pour quelques-unes.
 - Contrôles : `check_fond.py` [F1]-[F4], `check_travaux_persist.py` [W0]-[W3].

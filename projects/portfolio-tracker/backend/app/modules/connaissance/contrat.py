@@ -208,6 +208,15 @@ async def lire_connaissance(depot: Depot, *, recueil_depot: Any, emetteurs_depot
                                          emetteurs_depot=emetteurs_depot, emetteur=emetteur)
 
 
+async def lire_un_texte(contenu: bytes, type_media: str) -> tuple[tuple[str, ...], str]:
+    """Les lignes d'un document qui n'est pas rangé (M11 : lu le soir de sa parution), par le même lecteur ; ou aucune, et pourquoi."""
+    import asyncio
+
+    from . import coeur, lecteur
+    t = await asyncio.to_thread(lecteur.lire, contenu, type_media, coeur.referentiel()["lecteur"])
+    return (t.lignes, "") if t.statut == LUE else ((), f"{t.raison} {t.detail}".strip() or t.statut)
+
+
 async def lire_lignes(depot: Depot, empreinte: str, lecteur: str, debut: int = 1,
                       fin: int | None = None) -> tuple[str, ...]:
     """Les lignes [debut, fin] (numérotées à partir de 1) d'une lecture. `KeyError` si elle n'existe pas."""
@@ -326,6 +335,6 @@ __all__ = [
     "Piece", "Valeur", "PieceLue", "Passage", "Connaissance", "Depot", "DepotMemoire", "depot_base",
     "passages_en_contexte", "lectures_lues", "documents_en_entier", "documents_non_admis",
     "lire_connaissance", "lire_lignes", "lire_documents", "citer", "chercher", "vue_ecran",
-    "VueLecture", "vue_lecture", "pas_lecture", "normaliser", "extrait_introuvable", "etablir_extraits",
+    "VueLecture", "vue_lecture", "pas_lecture", "lire_un_texte", "normaliser", "extrait_introuvable", "etablir_extraits",
     "EXTRAIT_MIN_CARS", "CONTEXTE_MAX_CARS",
 ]

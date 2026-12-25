@@ -14,6 +14,7 @@ et ses chiffres ; il ne redessine pas les métiers de la société, sauf si elle
   [C6] un document du courrier ne change pas la clé de relevé de la carte ; un segment publié nouveau la change ;
        au dossier, la carte n'est pas relevée de nouveau
   [C7] l'écran de la carte nomme les documents du courrier arrivés depuis elle
+  [C9] M11 lit ce qui est listé : un dépôt s'ouvre avec son communiqué joint, sans rien ranger ; sans registre, la page de relations investisseurs dit ses publications
   [C8] la veille d'une société décidée (M11) liste les dépôts depuis une date, sans rien collecter ; registre en panne ou absent : dit
 
 Lot C bis — « relever la carte avec ces documents » (votre bouton, migration 073) :
@@ -86,6 +87,33 @@ async def veille():
     t.pages[RC.u_depots(N)] = [RC.AD.Lu(503)]
     panne = await lire("2026-09-01")
     return tout, panne, list(await rd.travaux(EM)), [u for u in t.lectures if "/Archives/" in u]
+
+
+async def ouverture():
+    """Un dépôt listé, ouvert ; puis une société sans registre, par sa page de relations investisseurs."""
+    from app.modules.connaissance import contrat as K
+    ed, rd = E.DepotMemoire(), R.DepotMemoire()
+    await RC.fiches(ed)
+    IR = "https://ir.fictive-privee.example"
+    t = RC.Transport({**RC.monde(), RC.u_soum(N, "0009000002-26-000015"): RC.soumission(("8-K", "fanc-8k.htm", b"<html><p>Item 7.01</p></html>"), ("EX-99.1", "press.htm", b"<html><p>Results release</p></html>"),
+                                                                                         ("GRAPHIC", "logo.jpg", b"\xff\xd8")),
+                      IR: RC.html('<a href="/pdf/release-q3">Read more</a><a href="/pdf/release-q3#p2">bis</a><a href="/pdf/42">Q3 Transcript</a><a href="/careers">Careers</a>'), f"{IR}/pdf/release-q3": RC.html("<p>Q3 release</p>")})
+    o = RC.Outils(t)
+    ouvrir = lambda em, d: R.ouvrir_un_document(emetteurs_depot=ed, outils=o, emetteur=em, depot=d)  # noqa: E731
+    d = {"identifiant": "0009000002-26-000015", "depose_le": "2026-11-12", "formulaire": "8-K", "genre": "annonces_importantes", "adresse": RC.u_doc(N, "0009000002-26-000015", "fanc-8k.htm")}
+    t.pages[RC.u_depots(N)] = [lister(NOUVEAU2, AMENDEMENT, ILLISIBLE)]
+    avant = lambda x: R.rapport_precedent(emetteurs_depot=ed, outils=o, emetteur=EM, depot=x)  # noqa: E731
+    q = {"genre": "comptes_intermediaires", "depose_le": NOUVEAU2[1]}
+    precedent = [(await avant(q))[0], await avant(d), await avant({**q, "depose_le": "2001-01-01"})]
+    t.pages[RC.u_depots(N)] = [RC.AD.Lu(503)]
+    precedent.append(await avant(q))
+    depot, absent = await ouvrir(EM, d), await ouvrir(EM, {**d, "identifiant": "0009000002-26-000099"})
+    prive = await R.depots_depuis(emetteurs_depot=ed, outils=o, emetteur="FICTIVE-PRIVEE", depuis="2026-09-01")
+    page = await ouvrir("FICTIVE-PRIVEE", prive["publications"][0])
+    t.pages[IR] = [RC.AD.Lu(503)]
+    coupe = await R.depots_depuis(emetteurs_depot=ed, outils=o, emetteur="FICTIVE-PRIVEE", depuis="2026-09-01")
+    lisible, illisible = await K.lire_un_texte(page["parties"][0]["contenu"], page["parties"][0]["type_media"]), await K.lire_un_texte(b"%PDF-1.4 casse", "application/pdf")
+    return depot, absent, prive, page, coupe, lisible, illisible, list(await rd.travaux(EM)), IR, precedent
 
 
 async def scenario():
@@ -459,6 +487,16 @@ def main() -> int:
             and tout["panne"] == "", "[C8] les dépôts depuis la date, amendements compris ; ni les plus anciens, ni les opérations des initiés", str(tout))
     b.check(tout["depots"][0]["adresse"] == RC.u_doc(N, "0009000002-26-000015", "fanc-8k.htm") and travaux == [] and lus == [], "[C8] chacun avec son adresse ; rien n'est demandé ni téléchargé", str(lus))
     b.check(panne["depots"] == [] and "503" in panne["panne"] and panne["registre"] != "", "[C8] un registre injoignable est une panne dite, pas une absence de nouvelle", str(panne))
+    depot, absent, prive, page, coupe, lu, non_lu, rangs, ir, prec = RC.run(ouverture(), n=10)
+    b.check([p["partie"] for p in depot["parties"]] == ["8-K", "EX-99.1 press.htm"] and b"Results release" in depot["parties"][1]["contenu"] and depot["panne"] == "" and rangs == [],
+            "[C9] un dépôt s'ouvre avec son communiqué joint, sans l'image, et rien n'est rangé", str(depot))
+    b.check(prec[0]["depose_le"] < NOUVEAU2[1] and prec[0]["genre"] in ("comptes_intermediaires", "derniers_comptes_annuels") and prec[1] == (None, "") and prec[2] == (None, "") and prec[3][0] is None and "503" in prec[3][1],
+            "[C9] le rapport d'avant se retrouve ; une annonce n'en a pas ; un registre muet se dit", str(prec))
+    b.check(absent["parties"] == [] and "injoignable" in absent["panne"], "[C9] un dépôt qui ne s'ouvre pas est une panne dite", str(absent))
+    b.check(prive["registre"] == "" and prive["depots"] == [] and [x["adresse"] for x in prive["publications"]] == [f"{ir}/pdf/release-q3", f"{ir}/pdf/42"],
+            "[C9] sans registre, les publications de sa page, une fois chacune ; ni les autres liens", str(prive))
+    b.check(coupe["publications"] == [] and "503" in coupe["panne"], "[C9] une page en panne se dit, ce n'est pas « rien de publié »", str(coupe))
+    b.check(lu == (("Q3 release",), "") and page["panne"] == "" and non_lu[0] == () and non_lu[1] != "", "[C9] une publication se lit en lignes ; illisible, elle dit pourquoi", str((lu, non_lu)))
     api = (BACKEND / "app" / "api" / "carte_v2.py").read_text(encoding="utf-8")
     b.check('"/v2/emetteurs/{emetteur}/carte/releve"' in api and "CARTE.demander_releve_courrier(" in api
             and "CARTE.ReleveRefuse" in api, "[L6] la route du bouton existe et dit ses refus")

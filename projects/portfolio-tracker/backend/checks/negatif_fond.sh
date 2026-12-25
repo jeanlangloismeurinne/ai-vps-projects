@@ -16,7 +16,8 @@ mutations=(
 "$F¦ECHEC, f\"panne : {type(exc).__name__}: {exc}\"[:500]¦ECHEC, \"panne\"¦[F3] une panne"
 "$F¦if r not in envoi.declarees]¦]¦[F3] la dépense"
 "$F¦            return CD.Resultat(CD.INDISPONIBLE, depense=depense,¦            return CD.Resultat(CD.EN_COURS, depense=depense,¦[F3] en cours"
-"app/modules/etude/coeur.py¦    if not bool(referentiel()[\"travail_de_fond\"]) or monde.travaux is None:¦    if monde.travaux is None:¦[F4] coupé"
+"app/modules/etude/coeur.py¦(bool(referentiel()[\"travail_de_fond\"]) or dossier in monde.de_fond)¦True¦[F4] coupé"
+"app/modules/etude/coeur.py¦ or dossier in monde.de_fond)¦)¦[F4] allumé pour une seule"
 "app/modules/etude/coeur.py¦            continue                                    # votre pause¦            pass                                    # votre pause¦[F4] votre pause"
 )
 source "$(dirname "$0")/_negatif.sh"

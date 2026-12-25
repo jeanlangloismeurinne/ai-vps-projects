@@ -67,7 +67,7 @@ def refuse(chg):
 
 
 # ── [L1] ────────────────────────────────────────────────────────────────────────────────────────────
-chk(lambda: REF["version"] == "2.0.0", "[L1] le référentiel se charge et se valide")
+chk(lambda: REF["version"] == "2.1.0", "[L1] le référentiel se charge et se valide")
 for quoi, chg in (("couverture nulle", lambda r: r["perimetre"].update(couverture=0)), ("aucun jugement en tête", lambda r: r["synthese"].update(moteurs=0)),
                   ("cassure ≤ 1", lambda r: r["pente"].update(cassure=1)), ("pente vers une variable étrangère", lambda r: r["pente"]["methodes"].update(part_du_chiffre_affaires="ventes_au_pic")),
                   ("genre de document en double", lambda r: r["dossier"]["genres"].append(r["dossier"]["genres"][0])), ("échelle sans mot", lambda r: r["dossier"]["mots_d_echelle"].pop("million")),

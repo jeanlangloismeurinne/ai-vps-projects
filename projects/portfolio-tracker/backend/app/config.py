@@ -66,6 +66,9 @@ class Settings(BaseSettings):
     # le tour qui cesse de chercher en écrivait jusqu'à 7 677 (185 s) que la clôture jette.
     WEB_TOUR_MAX_TOKENS: int = 2048
 
+    # Les sociétés à l'étude dont l'enquête (M8) se mène seule, séparées par des virgules ; vide : aucune, sauf si l'interrupteur général `travail_de_fond` est allumé. Dépense plafonnée par société.
+    ENQUETE_DE_FOND: str = ""
+
     class Config:
         env_file = None  # Coolify injecte les variables
 

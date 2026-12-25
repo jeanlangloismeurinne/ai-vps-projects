@@ -110,6 +110,34 @@ class SiteEmetteur:
         r.rencontrees = t.rencontrees
         return r
 
+    async def publications(self, fiche: Any, transport: Any, mots: tuple[str, ...]) -> tuple[list[dict[str, str]], str] | None:
+        """Ce que les pages de relations investisseurs de la société proposent AUJOURD'HUI à la lecture (communiqués, présentations, transcriptions), listé sans rien ouvrir. Une page ne dit pas la date de ses
+        liens : à l'appelant de reconnaître les nouveaux. None : la fiche ne déclare aucune page de ce genre."""
+        lieux = [_url(l.adresse) for l in fiche.lieux if l.genre == "relations_investisseurs"]
+        if not lieux:
+            return None
+        vus: dict[str, dict[str, str]] = {}
+        notes = []
+        for url in lieux:
+            lu = await lire_avec_reprise(transport, url)
+            if lu.statut != 200:
+                notes.append(f"injoignable {url} ({lu.statut})")
+                continue
+            for a, texte in liens(lu.contenu, url):
+                a = a.split("#", 1)[0]
+                if any(m in (texte + " " + a).casefold() for m in mots):
+                    vus.setdefault(a, {"identifiant": a, "adresse": a, "titre": " ".join(texte.split())[:160]})
+        return list(vus.values()), " ; ".join(notes)
+
+    async def ouvrir_une_publication(self, transport: Any, adresse: str) -> Trouvaille:
+        """Une publication listée, telle quelle ; rien n'est rangé."""
+        lu = await lire_avec_reprise(transport, adresse)
+        if lu.statut != 200:
+            return Trouvaille(raison="injoignable", detail=f"{adresse} : réponse {lu.statut}")
+        if pourquoi := lisible(lu, _ref()["formats_lus"]):
+            return Trouvaille(raison="illisible", detail=f"{adresse} : {pourquoi}")
+        return Trouvaille(trouves=[Trouve(Provenance(adaptateur=self.nom, adresse=adresse, identifiant=adresse, partie=PARTIE), lu.contenu, lu.type_media or "text/html")])
+
     async def _descendre(self, appel: Appel, page: str, contenu: bytes, mots: list[str], essais: int, t: Trouvaille) -> None:
         """La page retenue liste-t-elle le document ? Le premier PDF au bout d'un de ses liens du genre la remplace dans `t`."""
         suite = [a.split("#", 1)[0] for a, texte in liens(contenu, page) if any(m in (texte + " " + a).casefold() for m in mots)]

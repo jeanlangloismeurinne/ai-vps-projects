@@ -226,7 +226,7 @@ async def _passage_des_etudes():
         async with get_db_session() as conn:
             passages = await T.traiter_les_dossiers(T.monde_en_base(conn, outils=outils, evaluateur=evaluateur,
                                                                        lecteur_filtres=lecteur_filtres,
-                                                                       lecteur_carte=lecteur_carte), le=le)
+                                                                       lecteur_carte=lecteur_carte, de_fond=settings.ENQUETE_DE_FOND), le=le)
     except Exception:  # noqa: BLE001 — la tâche suivante repassera ; la panne se lit au journal du service
         logger.exception("passage des études : la tâche a échoué")
         return
@@ -255,12 +255,14 @@ async def _releve_des_cours():
 
 
 async def _veille_des_decisions():
-    """M11 : chaque société sur laquelle vous avez décidé, une fois par jour de bourse, après le relevé des cours. Gratuit : rien n'est collecté ni lu par un modèle."""
+    """M11 : chaque société sur laquelle vous avez décidé, une fois par jour de bourse, après le relevé des cours : ce qui est arrivé (gratuit), la lecture des documents neufs (plafonnée), puis un message
+    s'il y a du neuf. Une société en panne se dit aussi : une surveillance muette ressemblerait à une société sans histoire."""
     from datetime import datetime
     from zoneinfo import ZoneInfo
-    from app.api.seance_v2 import veiller
+    from app.api.seance_v2 import lire_les_documents, prevenir, veiller
     from app.db.database import get_db_session
     from app.modules.seance import contrat as S
+    from app.notifications.envoi import poster
     le = datetime.now(ZoneInfo("Europe/Paris")).date().isoformat()
     async with get_db_session() as conn:
         for e in await S.depot_base(conn).emetteurs():
@@ -268,8 +270,16 @@ async def _veille_des_decisions():
                 for c in await veiller(conn, e, le=le):
                     if c["niveau"] != S.DIT:
                         logger.info("veille %s : %s — %s", e, c["niveau"], c["dit"])
-            except Exception:  # noqa: BLE001 — une société en panne n'empêche pas les autres
+                await lire_les_documents(conn, e, le=le)
+            except Exception as exc:  # noqa: BLE001 — une société en panne n'empêche pas les autres
                 logger.exception("veille %s : passage en échec", e)
+                await poster(f"⚠️ *{e}* : la surveillance de ce soir a échoué ({type(exc).__name__}). Elle repassera au prochain jour de bourse.")
+            try:
+                n = await prevenir(conn, e, le=le)
+                if n:
+                    logger.info("veille %s : %s constat(s) envoyé(s)", e, n)
+            except Exception:  # noqa: BLE001 — ce qui n'est pas parti repartira
+                logger.exception("veille %s : alerte en échec", e)
 
 
 async def _travail_de_fond():
@@ -286,7 +296,7 @@ async def _travail_de_fond():
     le = datetime.now(ZoneInfo("Europe/Paris")).date().isoformat()
     try:
         async with get_db_session() as conn:
-            travaux = await T.enqueter(T.monde_en_base(conn), le=le, faire=T.faire_en_base(conn, outils=outils, clef_modele=settings.DEEPINFRA_API_KEY, le=le))
+            travaux = await T.enqueter(T.monde_en_base(conn, de_fond=settings.ENQUETE_DE_FOND), le=le, faire=T.faire_en_base(conn, outils=outils, clef_modele=settings.DEEPINFRA_API_KEY, le=le))
     except Exception:  # noqa: BLE001 — la tâche suivante repassera ; la panne se lit au journal du service
         logger.exception("enquête de fond : la tâche a échoué")
         return

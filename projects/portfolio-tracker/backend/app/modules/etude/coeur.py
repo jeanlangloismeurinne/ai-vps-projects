@@ -357,7 +357,7 @@ async def _passer(monde: Monde, dossier: str, *, le: str) -> Passage:
 
     # 3 sexies. Où en est l'enquête (M8) : lue ici, jamais menée ici — un travail dure plus longtemps qu'un passage.
     vue_enquete = envoi_enquete = None
-    if bool(referentiel()["travail_de_fond"]) and monde.travaux is not None:
+    if _de_fond(monde, dossier):
         envoi_enquete = M8.envoi_enquete()
         try:
             if vue_classeur is not None:
@@ -451,13 +451,18 @@ async def traiter_les_dossiers(monde: Monde, *, le: str, delai_par_dossier_s: fl
     return rendus
 
 
+def _de_fond(monde: Monde, dossier: str) -> bool:
+    """L'enquête de cette société se mène-t-elle seule ? Pour toutes par le référentiel, ou pour celle-ci par le réglage du service."""
+    return monde.travaux is not None and (bool(referentiel()["travail_de_fond"]) or dossier in monde.de_fond)
+
+
 async def enqueter(monde: Monde, *, le: str, faire: Any) -> list[Mapping[str, Any]]:
     """Voir `contrat.enqueter`."""
     rendus: list[Mapping[str, Any]] = []
-    if not bool(referentiel()["travail_de_fond"]) or monde.travaux is None:
-        return rendus
     for e in await monde.etude.etudes():
         dossier = e["dossier"]
+        if not _de_fond(monde, dossier):
+            continue
         etat = await _peek(monde, dossier)
         if etat.arret is not None and etat.arret.motif == CD.ARRET_PAUSE_DEPENSE:
             continue                                    # votre pause : rien de payant

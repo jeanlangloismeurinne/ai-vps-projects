@@ -18,7 +18,7 @@ from typing import Any, Mapping, Sequence
 from app.modules.classeur import contrat as m7
 from app.modules.recueil import contrat as m2
 
-VERSION_CONTRAT = "2.1.0"   # 2.1.0 (2026-12-24) : `plan_chiffre`, pour M9 ; 2.0.0 (2026-12-24) : les lots 1 à 4b retirés (fiches, lecture case par case, décomposition ; étiquette `savepoint/m8-avant-tri`) ; 1.x : `git log`
+VERSION_CONTRAT = "2.2.0"   # 2.2.0 (2026-12-25) : `classeur_complete`, les trimestres publiés en texte ; 2.1.0 (2026-12-24) : `plan_chiffre`, pour M9 ; 2.0.0 (2026-12-24) : les lots 1 à 4b retirés (fiches, lecture case par case, décomposition ; étiquette `savepoint/m8-avant-tri`) ; 1.x : `git log`
 NOM_DU_MODULE = "recherche"
 
 
@@ -217,6 +217,13 @@ async def ranger_developpement(depot: Any, classeur: m7.Classeur, developpement_
 
 
 # ── La page de synthèse (étape 5, 2026-12-24) ───────────────────────────────────────────────────────
+async def classeur_complete(depot_carnet: Any, classeur: m7.Classeur, emetteur: str, *, le: str) -> m7.Classeur:
+    """Le classeur tel que l'enquête le lit : avec les ventes de l'exercice en cours que la société n'a publiées qu'en texte, quand l'addition les prouve."""
+    from app.modules.carnet import contrat as CN
+    from app.modules.recherche import publies
+    return publies.completer(classeur, await CN.lire(depot_carnet, emetteur, le=le))
+
+
 def depots_de_la_page(connexion: Any) -> Any:
     from app.modules.carnet import contrat as CN
     from app.modules.recherche import page

@@ -180,5 +180,8 @@ Carte validée par l'utilisateur le 2026-12-24. Dépense : ≈ 0,60 $ (dont 0,46
 **Ce que la première européenne a révélé, corrigé à la cause pour toutes** : une croissance sur un an prolongée comme trimestrielle ; des lignes sœurs non publiées estimées chacune seule ; un budget sans année
 rejoué chaque année ; un fait décisif (30 % des commandes) caché par le tri des faits ; une charge jamais déposée lue à zéro ; un document sans date.
 
+**Corrigé le 2026-12-25** : le facteur de budget se cumule (NVIDIA Hyperscale : 353, 485, puis 546 et 616 Md$ au lieu de 462 deux fois) ; les trois trimestres 2026 de Schneider entrent, prouvés par l'addition ; sa prévision
+« +12 % à +14 % organique » donne 45,0 à 45,8 Md€ et sert de repère. Le paragraphe qui suit dit l'état d'avant.
+
 **Reste** : la part des centres de données (29 % de l'activité, entre 24 et 34) n'est appuyée que par une part des commandes ; les ventes trimestrielles de Schneider sont au carnet mais pas au classeur, donc l'année 2026
 part de l'exercice 2025 ; le plateau d'Hyperscale chez NVIDIA (462 Md$ deux ans de suite) vient d'un facteur gardé d'une année sur l'autre au lieu de se cumuler : à corriger seul, car cela changera NVIDIA.

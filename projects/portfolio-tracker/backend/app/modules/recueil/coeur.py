@@ -13,7 +13,7 @@ from __future__ import annotations
 import hashlib
 import json
 from dataclasses import asdict
-from datetime import date
+from datetime import date, timedelta
 from functools import lru_cache
 from pathlib import Path
 from typing import Any, Mapping, Sequence
@@ -438,7 +438,36 @@ async def depots_depuis(*, emetteurs_depot: Any, outils: Any, emetteur: str, dep
             lu = await a.depots_depuis(fiche, outils.transport, tuple(referentiel()["veille"]["genres"]), depuis)
             if lu is not None:
                 return {"registre": a.nom, "depots": lu[0], "panne": lu[1]}
+    for a in _adaptateurs(outils):
+        if hasattr(a, "publications"):
+            lu = await a.publications(fiche, outils.transport, tuple(m.casefold() for m in referentiel()["veille"]["mots_des_publications"]))
+            if lu is not None:
+                return {"registre": "", "depots": [], "panne": lu[1], "publications": lu[0]}
     return {"registre": "", "depots": [], "panne": ""}
+
+
+async def rapport_precedent(*, emetteurs_depot: Any, outils: Any, emetteur: str, depot: Mapping[str, str]) -> tuple[dict[str, str] | None, str]:
+    r = referentiel()["veille"]
+    if depot.get("genre") not in r["periodiques"]:
+        return None, ""
+    depuis = (date.fromisoformat(depot["depose_le"]) - timedelta(days=int(r["precedent_jours"]))).isoformat()
+    lu = await depots_depuis(emetteurs_depot=emetteurs_depot, outils=outils, emetteur=emetteur, depuis=depuis)
+    return max((x for x in lu["depots"] if x["genre"] in r["periodiques"] and x["depose_le"] < depot["depose_le"]), key=lambda x: x["depose_le"], default=None), lu["panne"]
+
+
+async def ouvrir(*, emetteurs_depot: Any, outils: Any, emetteur: str, depot: Mapping[str, str]) -> dict[str, Any]:
+    fiche = await E.lire_fiche(emetteurs_depot, emetteur)
+    t = None
+    for a in _adaptateurs(outils):
+        if depot.get("formulaire") and hasattr(a, "ouvrir_un_depot"):
+            t = await a.ouvrir_un_depot(fiche, outils.transport, depot)
+        elif not depot.get("formulaire") and hasattr(a, "ouvrir_une_publication"):
+            t = await a.ouvrir_une_publication(outils.transport, depot["adresse"])
+        if t is not None and t.raison != "non_applicable":
+            break
+    if t is None or t.raison or not t.trouves:
+        return {"parties": [], "panne": f"{t.raison} : {t.detail}" if t is not None else "aucun moyen d'ouvrir ce document"}
+    return {"parties": [{"partie": x.provenance.partie, "contenu": x.contenu, "type_media": x.type_media} for x in t.trouves if x.contenu is not None], "panne": ""}
 
 
 async def documents_du_courrier(depot: Depot, emetteur: str) -> dict[str, dict[str, str]]:

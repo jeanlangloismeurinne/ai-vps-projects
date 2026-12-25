@@ -7,7 +7,7 @@
   POST /v2/emetteurs/{emetteur}/seance/veille     le passage du jour, tout de suite (gratuit)
   GET  /v2/seances                                toutes vos décisions en vigueur, celles à revoir d'abord
 
-Aucune règle ici : tout passe par les `contrat` des modules. Le corps n'accepte NI auteur NI date. Rien ne dépense. Une signature impossible : 409, avec toutes ses raisons.
+Aucune règle ici : tout passe par les `contrat` des modules. Le corps n'accepte NI auteur NI date. Ces appels ne dépensent rien ; seule la lecture du soir (`lire_les_documents`, tâche planifiée) appelle un modèle. Une signature impossible : 409, avec toutes ses raisons.
 """
 from __future__ import annotations
 
@@ -18,18 +18,23 @@ from fastapi import APIRouter, HTTPException
 from pydantic import BaseModel, ConfigDict
 
 from app.api.enquete_v2 import page_du_dossier
+from app.config import settings
 from app.db.database import get_db_session
 from app.modules.etude import contrat as T
 from app.modules.filtres import contrat as F
 from app.modules.recherche import contrat as M8
+from app.modules.recueil import contrat as R
 from app.modules.seance import contrat as S
+from app.notifications.envoi import poster
 
 router = APIRouter(tags=["seance-v2"])
+SITE = "https://portfolio.jlmvpscode.duckdns.org"
 
 
 async def _publies(conn: Any, emetteur: str) -> tuple[Any, list[dict[str, Any]]]:
     vue = await T.classeur_du_dossier(T.monde_en_base(conn), emetteur)
-    return vue, S.publies(vue.rangee.classeur if vue.rangee else None)
+    # Les trimestres publiés en texte comptent aussi : sans eux, une société européenne ne se surveillerait qu'une fois l'an.
+    return vue, S.publies(await M8.classeur_complete(M8.depots_de_la_page(conn).carnet, vue.rangee.classeur, emetteur, le=date.today().isoformat()) if vue.rangee else None)
 
 
 async def _memo(conn: Any, emetteur: str) -> tuple[dict | None, str]:
@@ -129,6 +134,28 @@ async def veiller(conn: Any, emetteur: str, *, le: str) -> list[dict]:
         etat |= {"cours": page["valeur"].get("cours") or (page["ensemble"] or {}).get("cours"), "valeur": page["valeur"].get("central"), "rangs": page["accord"]}
     async with conn.transaction():
         return await S.veiller(depot, emetteur, etat, le=le)
+
+
+async def lire_les_documents(conn: Any, emetteur: str, *, le: str) -> list[dict]:
+    """La lecture du soir : les documents neufs, par un modèle, sous le plafond du référentiel. Sans transaction ouverte. Sans clef, rien ne part et les documents vous restent à lire."""
+    if not settings.DEEPINFRA_API_KEY:
+        return []
+    r, modele = S.referentiel()["lecture"], R.modele_reel(R.outils_reels(clef_moteur=""), clef_modele=settings.DEEPINFRA_API_KEY)
+
+    async def appel(consigne: str, message: str, temperature: float) -> tuple[Any, float]:
+        try:
+            o, d = await modele.completer(modele=r["modele"], consigne=consigne, message=message, temperature=temperature, max_jetons=int(r["max_jetons"]))
+        except Exception as exc:  # noqa: BLE001 — un appel en échec est payé et ne rend rien ; toute autre erreur remonte
+            if getattr(exc, "depense", None) is None:
+                raise
+            return None, exc.depense.total_usd
+        return o, d.total_usd
+    return await S.lire_les_documents(S.depot_base(conn), emetteur, ouvrir=lambda depot: T.ouvrir_un_depot(conn, emetteur, depot), avant=lambda depot: T.rapport_precedent(conn, emetteur, depot), appel=appel,
+                                      raison_sociale=await T.raison_sociale_du_dossier(conn, emetteur), le=le)
+
+
+async def prevenir(conn: Any, emetteur: str, *, le: str) -> int:
+    return await S.prevenir(S.depot_base(conn), emetteur, poster, raison_sociale=await T.raison_sociale_du_dossier(conn, emetteur), adresse=f"{SITE}/v2/emetteurs/{emetteur}/memo", le=le)
 
 
 @router.post("/v2/emetteurs/{emetteur}/seance/veille")

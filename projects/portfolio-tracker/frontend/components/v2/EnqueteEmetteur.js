@@ -61,7 +61,7 @@ function AnneeQuiVient({ a, avant }) {
         <tbody>
           {ligne('Notre estimation', a.estime)}
           {avant && avant.estime && avant.estime.central !== (a.estime || {}).central && ligne('avant vos corrections', avant.estime)}
-          {ligne(a.consensus && a.consensus.dit.startsWith('médiane') ? 'Courtiers' : 'Consensus', a.consensus, a.consensus && a.consensus.dit)}
+          {a.consensus && a.consensus.dit.startsWith('aucun') ? null : ligne(a.consensus && a.consensus.dit.startsWith('médiane') ? 'Courtiers' : 'Consensus', a.consensus, a.consensus && a.consensus.dit)}
           {(a.direction || []).map((x, i) => <FragmentDirection key={i} x={x} ligne={ligne} />)}
         </tbody>
       </table></div>

@@ -112,7 +112,7 @@ p2 = C.pas_enquete("enquete", run(C.vue_au_dossier(m2[3], m2[1], m2[2], le=LE)),
 chk(lambda: p0.issue == CD.EN_COURS and "coûts et société" in p0.motif and p2.issue == CD.INDISPONIBLE and "aucun calcul ne tient" in p2.motif, "[F3] en cours : ce qui reste ; bloqué : pourquoi, et le dossier continue")
 
 # [F4]
-def etude(allume=True, arret=None, gerant=False):
+def etude(allume=True, arret=None, gerant=False, de_fond=()):
     k, ds, v, tr = monde()
     f, vus_ = joue(k, ds)
 
@@ -125,7 +125,7 @@ def etude(allume=True, arret=None, gerant=False):
     ref = {**TC.referentiel(), "travail_de_fond": allume}
     TC.referentiel, TC._peek, TC.classeur_du_dossier, TC.FILTRES.arrete = (lambda: ref), etat, classeur, arrete
     try:
-        run(TC.enqueter(N(travaux=tr, pages=ds, etude=N(etudes=une), filtres=1), le=LE, faire=pour))
+        run(TC.enqueter(N(travaux=tr, pages=ds, etude=N(etudes=une), filtres=1, de_fond=frozenset(de_fond)), le=LE, faire=pour))
     finally:
         TC.referentiel, TC._peek, TC.classeur_du_dossier, TC.FILTRES.arrete = garde
     return len(vus_)
@@ -133,5 +133,6 @@ def etude(allume=True, arret=None, gerant=False):
 
 chk(lambda: etude() == 1 and etude(arret=CD.ARRET_PARCOURS_TERMINE) == 1, "[F4] allumé : un travail par passage de fond, même sur un dossier terminé")
 chk(lambda: etude(allume=False) == 0 and TC.referentiel()["travail_de_fond"] is False, "[F4] coupé, rien ne part ; il est coupé aujourd'hui")
+chk(lambda: etude(allume=False, de_fond=(E,)) == 1 and etude(allume=False, de_fond=("AUTRE",)) == 0, "[F4] allumé pour une seule société, il ne part que pour elle")
 chk(lambda: etude(arret=CD.ARRET_PAUSE_DEPENSE) == 0 and etude(gerant=True) == 0, "[F4] votre pause et votre arrêt retiennent la dépense")
 sys.exit(B.summary())

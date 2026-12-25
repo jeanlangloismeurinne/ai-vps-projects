@@ -154,9 +154,9 @@ MODULES: tuple[Module, ...] = (
     Module(
         nom="seance",
         rend="Le mémo d'une société (projection de M8, M9 et M10 par le code), votre décision au procès-verbal avec la photo de ce que vous avez lu, et ce que la "
-             "surveillance a constaté depuis (M11) ; sans modèle ni dépense.",
+             "surveillance a constaté depuis, documents neufs lus compris (M11).",
         prefixe_tables="seance_",    # `memo_`, `decision_` et `comite_` percutent l'ancien code
-        lit=(),                      # la page et le classeur lui sont donnés par l'appelant
+        lit=("connaissance",),       # la vérification d'une phrase citée ; la page, le classeur, les documents et le modèle lui sont donnés par l'appelant
     ),
     Module(
         nom="recherche",

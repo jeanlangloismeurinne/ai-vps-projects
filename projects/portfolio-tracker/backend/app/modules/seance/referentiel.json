@@ -1,5 +1,5 @@
 {
-  "version": "1.0.0",
+  "version": "1.1.0",
   "_lisez_moi": "M11, la séance : les règles de forme d'une décision et de sa surveillance. Aucune ne dit quoi décider. Arbitrées le 2026-12-25 (roadmap/V3/M11-memo-decision.md).",
   "marge_exigee": 0.30,
   "_marge_exigee": "Proposée pour toutes les sociétés : le tiers de décote qu'un fonds concentré demande avant d'acheter. Une autre se saisit, avec son motif.",
@@ -12,5 +12,18 @@
   "ecart_de_valeur": 0.10,
   "_ecart_de_valeur": "Au-delà, notre valeur n'est plus celle sur laquelle vous avez décidé : la décision est à revoir. En deçà, à lire.",
   "exercice_jours_min": 300,
-  "trimestre_jours": [75, 110]
+  "trimestre_jours": [75, 110],
+  "lecture": {
+    "_lisez_moi": "La lecture des documents publiés depuis la décision. `actif` faux : ils sont seulement listés, à lire par vous. `lectures` : passages de relevé par partie, réunis ; `avis` : jugements indépendants par phrase, gardée à la majorité. `plafond_usd` : par société et par soir, vérifié avant d'ouvrir un document de plus.",
+    "actif": true,
+    "modele": "deepseek-ai/DeepSeek-V4.1-Flash-1017",
+    "max_jetons": 8000,
+    "caracteres_par_partie": 120000,
+    "lectures": 2,
+    "releves_max": 12,
+    "phrases_max": 10,
+    "avis": 5,
+    "essais_max": 3,
+    "plafond_usd": 0.2
+  }
 }

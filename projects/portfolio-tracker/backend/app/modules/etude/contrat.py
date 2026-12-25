@@ -183,6 +183,7 @@ class Monde:
     classeurs: Any = None   # le rangement du classeur (M7) ; absent : rangé en mémoire le temps du passage
     travaux: Any = None     # le journal des travaux de l'enquête (M8) ; absent : le dossier n'a pas de pas d'enquête
     pages: Any = None       # les rangements de l'enquête (M8 : estimations, hypothèses, carnet, classeurs)
+    de_fond: frozenset[str] = frozenset()  # les sociétés dont l'enquête se mène seule, en plus de l'interrupteur général (`travail_de_fond`) : un réglage du service, pas de la méthode
 
 
 # ── LA lecture ──────────────────────────────────────────────────────────────────────────────
@@ -257,6 +258,38 @@ async def depots_du_dossier(connexion: Any, dossier: str, *, depuis: str) -> dic
     return await R.depots_depuis(emetteurs_depot=E.depot_base(connexion), outils=R.outils_reels(clef_moteur=""), emetteur=dossier, depuis=depuis)
 
 
+async def ouvrir_un_depot(connexion: Any, dossier: str, depot: Mapping[str, str]) -> tuple[list[dict[str, Any]], str]:
+    """Le texte d'un dépôt ou d'une publication listés (M11) : une partie par pièce lisible, en lignes ; ou aucune, et pourquoi. Gratuit, rien n'est rangé."""
+    from app.modules.connaissance import contrat as K
+    from app.modules.emetteurs import contrat as E
+    from app.modules.recueil import contrat as R
+    lu = await R.ouvrir_un_document(emetteurs_depot=E.depot_base(connexion), outils=R.outils_reels(clef_moteur=""), emetteur=dossier, depot=depot)
+    parties, pannes = [], [lu["panne"]] if lu["panne"] else []
+    for p in lu["parties"]:
+        lignes, pourquoi = await K.lire_un_texte(p["contenu"], p["type_media"])
+        if lignes:
+            parties.append({"partie": p["partie"], "lignes": lignes})
+        else:
+            pannes.append(f"{p['partie']} : {pourquoi}")
+    return parties, "" if parties else " ; ".join(pannes)
+
+
+async def rapport_precedent(connexion: Any, dossier: str, depot: Mapping[str, str]) -> tuple[str, ...]:
+    """Les lignes du dernier rapport périodique déposé AVANT celui-ci ; vide si ce dépôt n'en est pas un, ou s'il n'y en a pas d'autre depuis un an. Un registre qui ne répond pas lève : comparer à rien ferait
+    passer de vieilles phrases pour neuves."""
+    from app.modules.emetteurs import contrat as E
+    from app.modules.recueil import contrat as R
+    avant, panne = await R.rapport_precedent(emetteurs_depot=E.depot_base(connexion), outils=R.outils_reels(clef_moteur=""), emetteur=dossier, depot=depot)
+    if panne:
+        raise RuntimeError(f"rapport précédent non retrouvé : {panne}")
+    if avant is None:
+        return ()
+    parties, panne = await ouvrir_un_depot(connexion, dossier, avant)
+    if panne:
+        raise RuntimeError(f"rapport précédent illisible : {panne}")
+    return tuple(z for p in parties for z in p["lignes"])
+
+
 async def comparables_du_dossier(connexion: Any, dossier: str) -> dict[str, Any]:
     """À qui la société se compare (module « Comparables ») : la liste d'aujourd'hui, avec la fiche de l'émetteur. Rien de payant."""
     from app.modules.comparables import contrat as Q
@@ -299,8 +332,8 @@ async def eprouver_l_enquete(connexion: Any, dossier: str, nature: str, *, clef_
         return await M9.chercher_les_scenarios(passages, dossier, page, matiere, modele, raison=raison, le=le)
 
     async def refaire(aussi: Mapping[str, Any]) -> Any:
-        k = vue.rangee.classeur
         hyp, carnet = M8.depot_des_hypotheses(connexion), ds.carnet
+        k = await M8.classeur_complete(carnet, vue.rangee.classeur, dossier, le=le)
         moyens = M8.moyens_reels(emetteur=dossier, connaissance=K.depot_base(connexion), recueil=R.depot_base(connexion), emetteurs=m1, outils=R.outils_reels(clef_moteur=""), evaluateur=None, modele=modele, le=le)
         s = await M8.juger_la_societe(k, emetteur=dossier, raison_sociale=raison, moyens=moyens, carnet=carnet, le=le, lire_le_dossier=False, aussi=aussi,
                                       estimations=await M8.estimations(ds.estimations, carnet, k, dossier), derniere=await M8.derniers_jugements(hyp, dossier))
@@ -325,7 +358,7 @@ def faire_en_base(connexion: Any, *, outils: Any, clef_modele: str, le: str) -> 
 
 
 def monde_en_base(connexion: Any, *, outils: Any = None, evaluateur: Any = None,
-                  lecteur_filtres: Any = None, lecteur_carte: Any = None) -> Monde:
+                  lecteur_filtres: Any = None, lecteur_carte: Any = None, de_fond: str = "") -> Monde:
     """Le monde de la tâche planifiée : tous les dépôts en base sur UNE connexion que l'appelant
     possède (les transactions du passage s'y ouvrent). `outils` et `evaluateur` : ceux de la collecte
     (`recueil.outils_reels`, `recueil.evaluateur_reel`), construits par l'appelant avec les clefs du
@@ -345,7 +378,7 @@ def monde_en_base(connexion: Any, *, outils: Any = None, evaluateur: Any = None,
                  comptes=COMPTES.depot_base(connexion), filtres=FILTRES.depot_base(connexion),
                  lecteur_filtres=lecteur_filtres, cartes=CARTE.depot_base(connexion), lecteur_carte=lecteur_carte,
                  classeurs=CLASSEUR.depot_base(connexion), travaux=M8.depot_des_travaux(connexion),
-                 pages=M8.depots_de_la_page(connexion))
+                 pages=M8.depots_de_la_page(connexion), de_fond=frozenset(x.strip() for x in de_fond.split(",") if x.strip()))
 
 
 async def valider_carte(monde: Monde, dossier: str, *, carte: str, auteur: str, motif: str, le: str,

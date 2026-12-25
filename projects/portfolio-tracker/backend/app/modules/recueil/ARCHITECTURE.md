@@ -231,3 +231,9 @@ elle s'ouvre sur décision de l'utilisateur.
 - **Banque centrale européenne** (`adaptateurs/banque_centrale.py`, genre `cours_de_change`) : cours mensuels moyens, gratuits. Demandés
   par M8 pour une société qui ne compte pas en dollars.
 - Garde : `check_europe.py` [U1] [U4] · `negatif_europe.sh`.
+
+## La veille d'une société décidée (M11, 2026-12-25)
+
+- `depots_depuis` : au registre, les dépôts depuis une date ; sans registre, `publications`, les liens de ses pages de relations investisseurs (mots au référentiel, `veille`), sans date : l'appelant reconnaît les nouveaux.
+- `ouvrir_un_document` : un document listé, ouvert avec ses pièces jointes lisibles, **sans le ranger** : le ranger rouvrirait ce qui dépend du recueil. Gratuit.
+- Garde : `check_courrier.py` [C8] [C9] · `negatif_courrier.sh`.

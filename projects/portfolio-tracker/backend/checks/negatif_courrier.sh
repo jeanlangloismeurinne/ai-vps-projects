@@ -16,6 +16,13 @@ RG="app/modules/carte/rangement.py"
 ET="app/modules/etude/coeur.py"
 
 mutations=(
+"app/modules/recueil/coeur.py¦ and x[\"depose_le\"] < depot[\"depose_le\"])¦)¦[C9] le rapport d'avant"
+"app/modules/recueil/coeur.py¦for x in t.trouves if x.contenu is not None], \"panne\": \"\"}¦for x in t.trouves[:1] if x.contenu is not None], \"panne\": \"\"}¦[C9] un dépôt s'ouvre"
+"app/modules/recueil/coeur.py¦\"panne\": f\"{t.raison} : {t.detail}\" if t is not None else¦\"panne\": \"\" if t is not None else¦[C9] un dépôt qui ne"
+"app/modules/recueil/adaptateurs/site.py¦                a = a.split(\"#\", 1)[0]¦                a = a[:]¦[C9] sans registre"
+"app/modules/recueil/adaptateurs/site.py¦                if any(m in (texte + \" \" + a).casefold() for m in mots):¦                if True:¦[C9] sans registre"
+"app/modules/recueil/coeur.py¦\"panne\": lu[1], \"publications\": lu[0]}¦\"panne\": \"\", \"publications\": lu[0]}¦[C9] une page en panne"
+"app/modules/connaissance/contrat.py¦else ((), f\"{t.raison} {t.detail}\".strip() or t.statut)¦else ((), \"\")¦[C9] une publication se lit"
 "$SEC¦if l[\"filingDate\"] >= depuis and l¦if l¦[C8] les dépôts depuis la date"
 "$SEC¦ and l[\"form\"].removesuffix(ref[\"suffixe_amendement\"]) in genre], \"\"¦ and l[\"form\"] in genre], \"\"¦[C8] les dépôts depuis la date"
 "$SEC¦            return [], ou¦            return [], \"\"¦[C8] un registre injoignable"

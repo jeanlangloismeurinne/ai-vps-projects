@@ -214,6 +214,19 @@ def _des_publications(dec: Mapping[str, Any], publies_: Sequence[Mapping[str, An
     return out
 
 
+def _des_publications_du_site(deja: Sequence[Mapping[str, Any]], depots: Mapping[str, Any], le: str) -> list[tuple[str, dict[str, Any]]]:
+    """Une société sans registre : sa page de publications ne date pas ses liens, un lien est neuf s'il n'y était pas au premier passage. Une page en panne ce jour-là ne sert pas de point de départ : tout y
+    paraîtrait neuf le lendemain."""
+    xs = depots.get("publications")
+    if xs is None:
+        return []
+    connus = next((set(c["liens"]) for c in deja if c["genre"] == "publications"), None)
+    if connus is None:
+        return [] if depots["panne"] else [("publications", {"genre": "publications", "niveau": C.DIT, "liens": sorted(x["identifiant"] for x in xs), "dit": f"{len(xs)} publications déjà en ligne sur le site de la société"})]
+    return [(f"depot:{x['identifiant']}", {"genre": "depot", "niveau": C.A_LIRE, "dit": f"publié sur le site de la société, vu le {le} : {x['titre'] or x['adresse'].rstrip('/').rpartition('/')[2]}", "adresse": x["adresse"], "depose_le": le,
+                                          "depot": dict(x)}) for x in xs if x["identifiant"] not in connus]
+
+
 async def veiller(depot: C.Depot, emetteur: str, etat: Mapping[str, Any], *, le: str) -> list[dict[str, Any]]:
     ds = await depot.decisions(emetteur)
     if not ds or ds[-1]["decision"] not in C.SUIVIES:
@@ -249,9 +262,10 @@ async def veiller(depot: C.Depot, emetteur: str, etat: Mapping[str, Any], *, le:
     depots = etat.get("depots") or {"registre": "", "depots": [], "panne": ""}
     if depots["panne"]:
         pannes.append(f"dépôts de la société non relevés : {depots['panne']}")
-    elif not depots["registre"]:
+    elif not depots["registre"] and depots.get("publications") is None:
         pannes.append("aucun registre ne liste les annonces de cette société : elles sont à lire sur son site")
-    faits += [(f"depot:{x['identifiant']}", {"genre": "depot", "niveau": C.A_LIRE, "dit": f"déposé le {x['depose_le']} : {x['formulaire']}", "adresse": x["adresse"], "depose_le": x["depose_le"]}) for x in depots["depots"]]
+    faits += [(f"depot:{x['identifiant']}", {"genre": "depot", "niveau": C.A_LIRE, "dit": f"déposé le {x['depose_le']} : {x['formulaire']}", "adresse": x["adresse"], "depose_le": x["depose_le"], "depot": dict(x)}) for x in depots["depots"]]
+    faits += _des_publications_du_site(deja, depots, le)
     if le >= dec["revue_le"]:
         faits.append(("revue", {"genre": "revue", "niveau": C.REVUE, "dit": f"la revue était fixée au {dec['revue_le']}"}))
     vus = {c["point"] for c in (*deja, *(f for _, f in faits)) if c["genre"] in ("point", "vous")}
@@ -285,9 +299,10 @@ async def lire(depot: C.Depot, emetteur: str, *, le: str) -> dict[str, Any]:
     resume = lambda d: {k: d[k] for k in ("rang", "decision", "conviction", "motif", "marge_exigee", "prix_max", "revue_le", "le", "auteur", "reserves", "conditions")} | {  # noqa: E731
         "cours": d["photo"]["cours"], "valeur": {k: d["photo"]["valeur"].get(k) for k in ("bas", "central", "haut")}}
     if not ds:
-        return {"etat": "aucune", "decision": None, "avant": [], "points": [], "a_lire": [], "revues": [], "dits": [], "passage": None}
+        return {"etat": "aucune", "decision": None, "avant": [], "points": [], "a_lire": [], "revues": [], "dits": [], "passage": None, "lectures": []}
     dec, cs = ds[-1], await depot.constats(ds[-1]["rang"])
     lus = {c["constat"] for c in cs if c["genre"] == "lu"}
+    vus = {c["document"] for c in cs if c["genre"] == "lecture"}          # lus en entier par l'outil : ce qu'ils apportent est à lire, plus eux
     revues = [c for c in cs if c["niveau"] == C.REVUE]
     suivie = dec["decision"] in C.SUIVIES
     if suivie and le >= dec["revue_le"] and not any(c["genre"] == "revue" for c in revues):      # la date est passée, même si aucun passage n'a tourné depuis
@@ -295,5 +310,6 @@ async def lire(depot: C.Depot, emetteur: str, *, le: str) -> dict[str, Any]:
     return {"etat": "close" if not suivie else "a_revoir" if revues else "en_vigueur", "decision": resume(dec) | {"points": dec["points"], "reponses": dec["reponses"], "photo": dec["photo"]},
             "avant": [resume(d) for d in reversed(ds[:-1])],
             "points": [p | {"dernier": next((c for c in reversed(cs) if c.get("point") == p["rang"]), None)} for p in dec["points"]],
-            "a_lire": [c for c in cs if c["niveau"] == C.A_LIRE and c["rang"] not in lus], "revues": revues,
-            "dits": [c for c in cs if c["niveau"] == C.DIT and c["genre"] not in ("passage", "lu")], "passage": next((c for c in reversed(cs) if c["genre"] == "passage"), None)}
+            "a_lire": [c for c in cs if c["niveau"] == C.A_LIRE and c["rang"] not in lus and not (c["genre"] == "depot" and c["cle"] in vus)], "revues": revues,
+            "dits": [c for c in cs if c["niveau"] == C.DIT and c["genre"] not in ("passage", "lu", "lecture", "lecture_manquee", "envoi", "publications")], "passage": next((c for c in reversed(cs) if c["genre"] == "passage"), None),
+            "lectures": [{**c, "titre": next((d["dit"] for d in cs if d["cle"] == c["document"]), "")} for c in cs if c["genre"] in ("lecture", "lecture_manquee")]}

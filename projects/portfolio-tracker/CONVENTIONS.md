@@ -3915,3 +3915,28 @@ conversion et le cours. Une grille ne mélange pas deux monnaies.
 vaut le total DÉPOSÉ et que d'autres s'y additionnent, d'une seule façon. Deux additions possibles, un titre absent : rien n'est retenu.
 
 **Construit.** `comptes/adaptateurs/notes.py`. Preuve : `check_europe.py` [U3].
+
+### #156 ce qui grandit se juge sur un an et le code cumule ; un niveau se garde (M8, 2026-12-25)
+
+**Règle.** Le modèle voit le jugement de l'année d'avant et le garde volontiers. C'est juste pour un NIVEAU (une part de marché, un prix), faux pour ce qui GRANDIT (le budget des clients, un nombre d'abonnés) :
+gardé, il s'arrête. On demande alors l'évolution d'UNE année, et le code multiplie. Une évolution annuelle n'est jamais présentée comme « à garder » : elle ferait l'inverse, une croissance qui ne s'use pas.
+
+**Ce que ferait un vrai fonds.** Un analyste écrit un taux de croissance par an dans sa grille, pas un multiple depuis une année de départ.
+
+**Construit.** `calcul/gabarits.py` (`CUMULES`), `recherche/correction.py` (`_suivre`). Preuve : `check_calcul.py` [K9], `check_page.py` [P4].
+
+### #157 une vente lue en texte entre aux publiés si l'addition la prouve (M8, 2026-12-25)
+
+**Règle.** Suite de #155, au carnet : une période n'est publiée que si, dans un même document, chaque activité de premier niveau et un total de la société tombent juste. Une région tombe juste aussi : la plus grande somme de la
+période, et au poids du dernier exercice. Rien n'est rangé, tout se recalcule à la lecture.
+
+**Construit.** `recherche/publies.py`. Preuve : `check_publies.py`.
+
+### #158 un modèle qui lit la nouvelle signale, il ne décide pas ; et ce qui était déjà écrit n'est pas une nouvelle (M11, 2026-12-25)
+
+**Règle.** Le modèle relève, le code retrouve la phrase mot pour mot, plusieurs avis la jugent, l'utilisateur confirme. Un rapport périodique recopie ses mises en garde d'un trimestre à l'autre : une phrase du rapport précédent ne
+s'annonce pas. Un modèle muet laisse le document à lire ; une alerte partie s'inscrit après l'envoi, jamais avant.
+
+**Ce que ferait un vrai fonds.** L'analyste compare le rapport au précédent et souligne ce qui a changé ; il prévient le gérant, qui décide.
+
+**Construit.** `seance/lecture.py`, `seance/alerte.py`, `notifications/envoi.py`. Preuve : `check_seance_lecture.py`.

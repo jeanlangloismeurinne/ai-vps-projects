@@ -1,4 +1,4 @@
-# Module « Calcul d'une estimation » (`calcul`, contrat 1.5.0, référentiel 1.0.0 ; 2026-12-24)
+# Module « Calcul d'une estimation » (`calcul`, contrat 1.7.0, référentiel 1.0.0 ; 2026-12-25)
 
 *Ce que ferait un vrai fonds* : l'analyste ne réinvente pas son tableur à chaque ligne. Il a quelques calculs éprouvés ; il
 choisit les faits qui les remplissent, juge ce que personne ne publie, et confronte deux chemins quand il le peut.
@@ -14,6 +14,9 @@ choisit les faits qui les remplissent, juge ce que personne ne publie, et confro
 - **Réviser** (`derniere`, `reviser`) : ce qu'aucun fait neuf ne touche est gardé ; voir `recherche/ARCHITECTURE.md`.
 - **Une croissance publiée est sur un an**, sauf si elle se dit séquentielle : le code la ramène au trimestre avant de la montrer (2026-12-25 : +8 % sur un an prolongés comme +8 % par trimestre, sur la première société européenne).
 - **Un budget sans année ne sert pas** : il rendrait le même chiffre chaque année. Le budget visé doit suivre le budget récent.
+- **Ce qui grandit se juge sur un an, le code cumule** (`CUMULES`, 1.7.0) : le budget des clients, le nombre d'abonnés. Demandé « depuis le chiffre publié », le facteur d'une année était gardé pour la
+  suivante, et les ventes s'arrêtaient (NVIDIA Hyperscale : 462 Md$ deux ans de suite). La première année se juge comme avant ; les suivantes portent `deja_retenu` et une évolution d'un an. Un NIVEAU (une
+  part, un prix) se garde, lui, d'une année à l'autre. Une correction entraîne les années suivantes (`cumul`).
 - **Une année lointaine sans rien de publié** (`suite_de_l_annee`) : l'année d'avant × une croissance qui s'use, signalée.
 - **Recalculer** (`recalcul.py`) : un jugement changé par le gérant, sans modèle ; refusé si le calcul rangé ne redonne pas d'abord son chiffre.
 - **La formule libre en secours** (`coeur.py`, `atelier.py`), quand aucun calcul type ne tient : le modèle écrit la formule, le code la
@@ -46,6 +49,7 @@ formule ; NVDA et SpaceX à un seul chemin). RVMD y avait aussi donné 1,30 Md$,
 | Distance, croissance, remise, volume du marché, budget des clients : tenus par le code | [K2] |
 | Une faute compte à la majorité, avec une preuve retrouvée ; le silence n'est pas un accord | [K3] |
 | Rien ne sort sans accord ; jugements à la médiane ; chemins indépendants | [K4] |
+| Ce qui grandit se cumule, l'incertitude aussi | [K9] |
 | Calculs types d'abord ; point de départ imposé ; pas moins de clients que déjà servis | [K5] |
 
 ## Limites

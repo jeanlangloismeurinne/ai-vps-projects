@@ -1,5 +1,5 @@
 {
-  "version": "2.0.0",
+  "version": "2.1.0",
   "_role": "Le référentiel de l'enquête (M8) : ce que le code tient pour vrai sans modèle. 2.0.0 (2026-12-24) : les sections des lots 1 à 4b retirées.",
   "perimetre": {
     "_role": "Arbitrage n° 1 : par poids jusqu'à couvrir `couverture` du chiffre d'affaires (une part non publiée compte par son parent, une seule fois), plus les hypothèses touchées par un débat ; toujours, quel que soit leur poids, les lignes de coûts et de la société et les lignes de dépense (plateformes, `statuts_toujours`) (ce que la valorisation lira du classeur). Le reste reçoit la tendance passée publiée, marquée comme telle.",
@@ -22,6 +22,13 @@
       "reperes"
     ],
     "consensus": "consensus_des_analystes"
+  },
+  "publies_en_texte": {
+    "_role": "Les ventes de l'exercice en cours lues dans un communiqué : admises si les activités s'additionnent au total de la société à `tolerance` près (l'arrondi), et si ce total, à l'année, pèse entre `poids_min` et `poids_max` fois le dernier exercice publié (une région ou un autre poste s'additionne aussi).",
+    "tolerance": 0.0005,
+    "poids_min": 0.6,
+    "poids_max": 2.5,
+    "trimestre_jours": [75, 110]
   },
   "change": {
     "_role": "Une société qui ne compte pas en dollars : un montant publié dans une autre monnaie est converti au cours moyen de sa période. La pièce des cours, collectée par M2, sert `valable_jours`.",

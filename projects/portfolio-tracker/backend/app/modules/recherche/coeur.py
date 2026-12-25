@@ -20,7 +20,7 @@ def valider(r: Mapping[str, Any]) -> None:
     def exige(cond: bool, quoi: str) -> None:
         if not cond:
             raise C.ReferentielInvalide(quoi)
-    for k in ("version", "perimetre", "repere", "synthese", "pente", "dossier", "dehors", "enquete", "fond", "societe"):
+    for k in ("version", "perimetre", "repere", "publies_en_texte", "synthese", "pente", "dossier", "dehors", "enquete", "fond", "societe"):
         exige(k in r, f"section absente : {k}")
     p = r["perimetre"]
     exige(0 < float(p["couverture"]) <= 1, "perimetre.couverture hors de ]0, 1]")
@@ -39,6 +39,8 @@ def valider(r: Mapping[str, Any]) -> None:
     exige(int(d["caracteres_max"]) > 0 and int(r["dehors"]["caracteres_max"]) > 0, "caracteres_max ≤ 0")
     exige(set(r["dehors"]["rang_par_critere"].values()) <= {C.TIERS_PUBLIE, C.CABINET_CITE}, "dehors.rang_par_critere : critère d'admission de M1 → tiers_publie ou cabinet_cite")
     exige(set(r["societe"]["bornes"]) <= set(variables), "societe.bornes : variable inconnue du classeur")
+    t = r["publies_en_texte"]
+    exige(0 < float(t["tolerance"]) < 0.01 and 0.5 < float(t["poids_min"]) < 1 < float(t["poids_max"]), "publies_en_texte : une tolérance d'arrondi, un poids autour de 1")
     f = r["fond"]
     exige(int(f["jours"]) > 0 and int(f["interruptions_max"]) >= 1 and 0 < float(f["plafond_d_un_travail"]) <= float(p["plafond_dollars_par_passage"]), "fond : durées ou plafond")
 

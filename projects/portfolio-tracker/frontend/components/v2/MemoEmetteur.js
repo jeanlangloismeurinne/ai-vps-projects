@@ -89,7 +89,7 @@ function Memo({ m, dollars, prix }) {
         {p.constats.length > 0 && <Repli niveau={2} titre={`Ce que nos chiffres supposent ensemble (${p.constats.length})`}>{p.constats.map((c, i) => <p key={i} className="text-gray-400">{c.sens} : {c.mecanisme}</p>)}</Repli>}
       </Bloc>
       <Bloc titre="L’année en cours">
-        {a.estime ? <p className="text-gray-300">Nos ventes : {dollars(a.estime.central)}, entre {dollars(a.estime.bas)} et {dollars(a.estime.haut)}. {a.consensus ? `Analystes : ${dollars(a.consensus.central)}. ` : 'Aucun consensus connu. '}{(a.direction || []).map(d => `Direction : ${dollars(d.central)}. `).join('')}</p> : null}
+        {a.estime ? <p className="text-gray-300">Nos ventes : {dollars(a.estime.central)}, entre {dollars(a.estime.bas)} et {dollars(a.estime.haut)}. {a.consensus && !a.consensus.dit.startsWith('aucun') ? `Analystes : ${dollars(a.consensus.central)}. ` : 'Aucun consensus connu. '}{(a.direction || []).map(d => `Direction : ${dollars(d.central)}. `).join('')}</p> : null}
         <p className={a.hors ? 'text-amber-300' : 'text-gray-400'}>Verdict : {a.verdict}.</p>
       </Bloc>
       <Bloc titre="Ce qui sort de l’ordinaire">
@@ -187,7 +187,7 @@ function Suivi({ v, prix, dollars, appeler, onFait, occupe }) {
   if (!d) return null
   const faire = async (chemin, corps) => { setErr(''); try { onFait(await appeler(chemin, corps)) } catch (e) { setErr(e.message) } }
   const val = c => (c.variable && EST_PART(c.variable) ? z => pc(z, 1) : dollars)
-  const Ligne = ({ c, couleur }) => <div className="border-t border-gray-800 py-1 flex justify-between gap-3"><p className={couleur}>{c.nom ? `${c.nom} : ` : ''}{c.dit}{c.variable && c.observe !== null ? ` — ${val(c)(c.observe)}${c.bas !== null ? `, attendu entre ${val(c)(c.bas)} et ${val(c)(c.haut)}` : ''}` : ''} <span className="text-gray-500">{c.le}</span> {c.adresse && <a className={LIEN} href={c.adresse} target="_blank" rel="noreferrer">lire</a>}</p>
+  const Ligne = ({ c, couleur }) => <div className="border-t border-gray-800 py-1 flex justify-between gap-3"><p className={couleur}>{c.nom ? `${c.nom} : ` : ''}{c.dit}{c.variable && c.observe !== null ? ` — ${val(c)(c.observe)}${c.bas !== null ? `, attendu entre ${val(c)(c.bas)} et ${val(c)(c.haut)}` : ''}` : ''} <span className="text-gray-500">{c.le}</span> {c.adresse && <a className={LIEN} href={c.adresse} target="_blank" rel="noreferrer">lire</a>}{c.phrase && [c.phrase, ...(c.autres || [])].map((p, i) => <span key={i} className="block text-gray-500">« {p} »</span>)}{c.voix && <span className="block text-gray-600">Relevé par un modèle, {c.voix} avis sur {c.avis} ; phrase retrouvée mot pour mot dans le document.</span>}</p>
     {c.niveau === 'a_lire' && <button type="button" className={LIEN} disabled={occupe} onClick={() => faire('/reponse', { constat: c.rang, reponse: 'lu' })}>lu</button>}</div>
   return (
     <Bloc titre={mot} classe={s.etat === 'a_revoir' ? 'border-amber-700' : 'border-gray-700'}>
@@ -202,7 +202,7 @@ function Suivi({ v, prix, dollars, appeler, onFait, occupe }) {
         const l = lu[p.rang] ?? '', k = p.dernier
         return <div key={p.rang} className="border-t border-gray-800 py-1 space-y-1">
           <p className="text-gray-200">{p.phrase}</p>
-          <p className="text-gray-500">{p.sorte === 'chiffre' ? `L’outil lit ${p.nom}, ${v.lectures_dites[p.lecture]} ${p.periode === 'trimestre' ? 'du trimestre' : 'de l’année'} : alerte ${p.sens === 'sous' ? 'sous' : 'au-dessus de'} ${p.lecture !== 'niveau' || EST_PART(p.variable) ? pc(p.seuil, 1) : dollars(p.seuil)}` : 'À lire par vous'}, au plus tard le {p.attendu_le}.</p>
+          <p className="text-gray-500">{p.sorte === 'chiffre' ? `L’outil lit ${p.nom}, ${v.lectures_dites[p.lecture]} ${p.periode === 'trimestre' ? 'du trimestre' : 'de l’année'} : alerte ${p.sens === 'sous' ? 'sous' : 'au-dessus de'} ${p.lecture !== 'niveau' || EST_PART(p.variable) ? pc(p.seuil, 1) : dollars(p.seuil)}` : 'L’outil le cherche dans les documents de la société ; à confirmer par vous'}, au plus tard le {p.attendu_le}.</p>
           <p className={k && (k.franchi || k.niveau !== 'dit') ? 'text-amber-300' : 'text-gray-400'}>{k ? `${k.le} : ${k.genre === 'vous' ? (k.franchi ? 'constaté par vous, ' : 'pas constaté, ') : ''}${k.dit}` : 'Rien lu à ce jour.'}</p>
           {p.sorte !== 'chiffre' && s.etat !== 'close' && <div className="flex flex-wrap items-center gap-2"><input className={`${INPUT} !w-64`} placeholder="Où l’avez-vous lu ?" aria-label="Où l’avez-vous lu ?" value={l} onChange={e => setLu({ ...lu, [p.rang]: e.target.value })} />
             <button type="button" className={LIEN} disabled={occupe || l.trim().length < 10} onClick={() => faire('/reponse', { point: p.rang, reponse: 'constate', motif: l })}>constaté</button>
@@ -210,8 +210,9 @@ function Suivi({ v, prix, dollars, appeler, onFait, occupe }) {
         </div>
       })}</Repli>}
       {s.dits.length > 0 && <Repli niveau={2} titre={`Lu sans rien à signaler (${s.dits.length})`}>{s.dits.map(c => <Ligne key={c.rang} c={c} couleur="text-gray-400" />)}</Repli>}
+      {s.lectures.length > 0 && <Repli niveau={2} titre={`Documents ouverts par l’outil (${s.lectures.length})`}>{s.lectures.map(c => <p key={c.rang} className={`border-t border-gray-800 py-1 ${c.genre === 'lecture' ? 'text-gray-400' : 'text-amber-300'}`}>{c.titre} : {c.dit} <span className="text-gray-600">{c.le}</span> {c.adresse && <a className={LIEN} href={c.adresse} target="_blank" rel="noreferrer">lire</a>}</p>)}<p className="text-gray-500">Dépensé en lecture : {nb(s.lectures.reduce((t, c) => t + (c.usd || 0), 0), 3)} $.</p></Repli>}
       {s.etat !== 'close' && <div className="flex flex-wrap items-center gap-3"><button type="button" className={`${BTN} bg-gray-700 hover:bg-gray-600`} disabled={occupe} onClick={() => faire('/veille', {})}>Vérifier maintenant (gratuit)</button>
-        <span className="text-gray-500">{s.passage ? `Dernier passage : ${s.passage.le}.` : 'Aucun passage encore ; un par jour de bourse, à 22 h 55.'}</span></div>}
+        <span className="text-gray-500">{s.passage ? `Dernier passage : ${s.passage.le}.` : 'Aucun passage encore ; un par jour de bourse, à 22 h 55, avec lecture des documents neufs et message Slack s’il y a du neuf.'}</span></div>}
       {(s.passage?.pannes || []).map(p => <p key={p} className="text-amber-300">Non surveillé : {p}.</p>)}
       {s.avant.length > 0 && <Repli niveau={2} titre={`Décisions précédentes (${s.avant.length})`}>{s.avant.map(a => <p key={a.rang} className="text-gray-400">{a.le} : {v.decisions_dites[a.decision]}, conviction {a.conviction}. {a.motif}</p>)}</Repli>}
       {err && <p className="text-red-400">{err}</p>}

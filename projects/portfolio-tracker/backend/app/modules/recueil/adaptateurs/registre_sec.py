@@ -12,7 +12,7 @@ import json
 import re
 from typing import Any, Mapping, Sequence
 
-from ..contrat import Provenance
+from ..contrat import Demande, Provenance
 from . import (
     REGISTRE,
     Appel,
@@ -208,6 +208,17 @@ class RegistreSec:
         return [{"identifiant": l["accessionNumber"], "depose_le": l["filingDate"], "formulaire": l["form"], "genre": genre[l["form"].removesuffix(ref["suffixe_amendement"])],
                  "adresse": ref["adresses"]["document"].format(numero=int(numero), dossier=l["accessionNumber"].replace("-", ""), document=l["primaryDocument"])}
                 for l in self._lignes(depots) if l["filingDate"] >= depuis and l["form"].removesuffix(ref["suffixe_amendement"]) in genre], ""
+
+    async def ouvrir_un_depot(self, fiche: Any, transport: Transport, depot: Mapping[str, str]) -> Trouvaille:
+        """Un dépôt que `depots_depuis` a listé, ouvert avec ses pièces jointes lisibles (le communiqué est dans une pièce jointe, pas dans le formulaire) ; rien n'est rangé."""
+        async def rien(_: str) -> Mapping[str, str]:
+            return {}
+        numero, regle = self._numero(fiche), _ref()["genres"][depot["genre"]]
+        if numero is None:
+            return Trouvaille(raison="non_applicable", detail="aucun numéro à ce registre sur la fiche")
+        ligne = {"accessionNumber": depot["identifiant"], "filingDate": depot["depose_le"], "reportDate": "", "form": depot["formulaire"], "primaryDocument": depot["adresse"].rsplit("/", 1)[-1]}
+        appel = Appel(Demande(emetteur=fiche.emetteur, genre=depot["genre"], depuis=depot["depose_le"]), fiche, {}, transport, None, rien, depot["depose_le"])
+        return await self._lire_depot(appel, numero, ligne, regle, [], "")
 
     def _lignes(self, depots: Mapping[str, Any]) -> list[dict[str, str]]:
         r = (depots.get("filings") or {}).get("recent") or {}

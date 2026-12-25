@@ -19,7 +19,7 @@ from typing import Any, Mapping, Sequence
 from app.modules.carnet import contrat as CN
 from app.modules.classeur import contrat as m7
 
-from . import coeur, correction as CO, enquete as Q, partage as PA, rangement as R
+from . import coeur, correction as CO, enquete as Q, partage as PA, publies as PU, rangement as R
 from .developpement import PIC, lignes as en_developpement
 
 Trio = tuple[float, float, float]
@@ -85,6 +85,29 @@ def previsions(d: Dossier, col: m7.Colonne, ligne: tuple[str, str] | None) -> li
         out.append({"qui": "la direction" if ligne is None else f.preuve.publieur or "un tiers", "bas": t[0], "central": t[1], "haut": t[2], "publie_le": f.preuve.publie_le,
                     "quoi": f.quoi + ("" if 330 <= j <= 400 else ", ajoutée à ce qui est déjà vendu"), "fait": x.rang})
     return out
+
+
+_VENTES_DITES = re.compile(r"\brevenues?\b|\bsales\b|\bturnover\b|chiffre d.affaires|\bventes\b", re.I)
+_RESULTAT_DIT = re.compile(r"\bebit\w*|\bearnings\b|\bincome\b|\bprofit\w*|\bmargin\w*|\br[ée]sultat|\bb[ée]n[ée]fice|\bmarge|\beps\b|\bcash|\border|\bcommande|\bbacklog", re.I)
+
+
+def croissance_prevue(d: Dossier, col: m7.Colonne) -> list[dict[str, Any]]:
+    """La croissance que la DIRECTION prévoit pour toute la société, ramenée en ventes depuis le dernier exercice publié (constaté sur Schneider : « +12 % à +14 % organic », jamais un montant). La dernière
+    annonce seule compte. Une croissance organique laisse dehors le change et le périmètre : c'est dit, pas corrigé."""
+    exercices = sorted((c for c in d.k.colonnes_publiees() if c.genre == m7.EXERCICE), key=lambda c: c.fin)
+    base = next((x.total for x in d.k.raccords if exercices and x.colonne == exercices[-1].id), None)
+    if not base or not 330 <= (date.fromisoformat(col.fin) - date.fromisoformat(exercices[-1].fin)).days <= 400:
+        return []
+    xs = [x for x in d.carnet.faits if (f := x.fait).statut == CN.PREVU and f.portee == CN.SOCIETE and f.preuve.rang == "societe" and not f.lignes and f.genre_d_unite == "croissance" and f.debut and f.fin
+          and 330 <= (date.fromisoformat(f.fin) - date.fromisoformat(f.debut)).days + 1 <= 400 and abs((date.fromisoformat(f.fin) - date.fromisoformat(col.fin)).days) <= 45
+          and _VENTES_DITES.search(f.preuve.phrase) and not _RESULTAT_DIT.search(f"{f.quoi} {f.preuve.phrase}")]
+    if not xs:
+        return []
+    x = max(xs, key=lambda z: (z.fait.preuve.publie_le, z.rang))
+    f, organique = x.fait, re.search(r"\borgani(?:c|que)", f"{x.fait.quoi} {x.fait.preuve.phrase}", re.I)
+    dit = f"+{100 * f.bas:g} %" if f.bas == f.haut else f"de {100 * f.bas:+g} % à {100 * f.haut:+g} %"
+    return [{"qui": "la direction", "bas": base * (1 + f.bas), "central": base * (1 + f.central), "haut": base * (1 + f.haut), "publie_le": f.preuve.publie_le, "fait": x.rang,
+             "quoi": f"croissance {'organique ' if organique else ''}des ventes {dit}, sur l'exercice clos le {exercices[-1].fin}" + (" ; change et périmètre non compris" if organique else "")}]
 
 
 def _lignes_de_revenu(d: Dossier) -> list[m7.Ligne]:
@@ -172,7 +195,10 @@ def annee_qui_vient(d: Dossier, v: Mapping[str, Any]) -> dict[str, Any]:
     if tiers:
         ts = [x["central"] for x in tiers]
         cons = {"bas": min(ts), "central": statistics.median(ts), "haut": max(ts), "dit": f"médiane de {len(ts)} prévision(s) de courtiers : {', '.join(sorted({x['qui'] for x in tiers}))}"}
-    direction = previsions(d, col, None)
+    direction = previsions(d, col, None) or croissance_prevue(d, col)
+    if cons is None and direction:                      # personne d'autre ne prévoit : la direction est le seul repère
+        x = max(direction, key=lambda z: z["publie_le"])
+        cons = {**{z: x[z] for z in CHAMPS}, "dit": f"aucun consensus publié ; ce que la direction prévoit : {x['quoi']}"}
     complet = not v["manquent"] or (v["couverture"] or 0) >= float(r["couverture_min"])
     verdict = ("aucune estimation" if t is None else "partiel : des lignes ne sont pas encore estimées" if not complet else "aucun repère publié" if cons is None else
                "dans la fourchette" if cons["bas"] <= t["central"] <= cons["haut"] else "au-dessus de toutes les prévisions" if t["central"] > cons["haut"] else "au-dessous de toutes les prévisions")
@@ -501,10 +527,11 @@ async def ouvrir(ds: Depots, vue_classeur: m7.VueClasseur, *, le: str) -> Dossie
     if vue_classeur.rangee is None:
         return None
     k, em = vue_classeur.rangee.classeur, vue_classeur.emetteur
+    lu = await CN.lire(ds.carnet, em, le=le)
     retenu, _ = m7.retenir(k, [i.geste for i in m7.gestes_en_vigueur(await m7.journal(ds.classeurs, em))])
+    k = PU.completer(k, lu)                       # les trimestres publiés en texte ; vos gestes, eux, portent sur le classeur rangé
     es = await R.lire(ds.estimations, ds.carnet, k, em)
-    return Dossier(k, retenu, es, await R.lire_hypotheses(ds.hypotheses, ds.carnet, k, em, es), await R.lire_hypotheses(ds.hypotheses, ds.carnet, k, em, es, R.DEVELOPPEMENT),
-                   await CN.lire(ds.carnet, em, le=le))
+    return Dossier(k, retenu, es, await R.lire_hypotheses(ds.hypotheses, ds.carnet, k, em, es), await R.lire_hypotheses(ds.hypotheses, ds.carnet, k, em, es, R.DEVELOPPEMENT), lu)
 
 
 async def montrer(ds: Depots, vue_classeur: m7.VueClasseur, *, le: str, cle_: str = "", corrections: Sequence[Any] = ()) -> dict[str, Any]:

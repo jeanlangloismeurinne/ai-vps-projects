@@ -5,9 +5,12 @@ plus, la date de revue et trois à cinq indicateurs chiffrés. Ensuite l'analyst
 
 - **Le mémo** est la projection, par le code, de ce que M8, M9 et M10 disent déjà : un second texte écrit par un modèle ferait une deuxième version, sans source. Le seul texte neuf est votre motif.
 - **La décision** fige une photo entière du mémo que vous avez lu. Accepter des chiffres et décider sont deux signatures : on n'investit pas sur un brouillon.
-- **La surveillance** compare ce qui arrive à cette photo, gratuitement, chaque jour de bourse. Elle demande une revue ; elle ne vend, ne rachète et ne dépense jamais rien.
+- **La surveillance** compare ce qui arrive à cette photo, gratuitement, chaque jour de bourse. Elle demande une revue ; elle ne vend et ne rachète jamais rien.
+- **La lecture** des documents neufs (demandée le 2026-12-25) : un modèle relève des phrases que le code retrouve mot pour mot, puis cinq avis disent ce qu'elles changent à vos signes et à vos débats. Elle
+  vous est signalée, elle ne rouvre rien ; `lecture.actif` la débraye, la liste des documents à lire revient alors telle quelle.
+- **L'alerte** : un message par société et par soir, seulement s'il y a du neuf, chaque constat une seule fois.
 
-Dossier : `roadmap/V3/M11-memo-decision.md`. Aucun modèle, aucune dépense.
+Dossier : `roadmap/V3/M11-memo-decision.md`. Seule la lecture appelle un modèle et dépense, sous un plafond par société et par soir.
 """
 from __future__ import annotations
 
@@ -16,7 +19,7 @@ from functools import lru_cache
 from pathlib import Path
 from typing import Any, Mapping, Protocol, Sequence
 
-VERSION_CONTRAT = "1.0.0"
+VERSION_CONTRAT = "1.1.0"   # 1.1.0 (2026-12-25) : `lire_les_documents`, `prevenir`
 NOM_DU_MODULE = "seance"
 
 INVESTIR, ATTENDRE, ECARTER, SORTIR = "investir", "attendre", "ecarter", "sortir"
@@ -152,6 +155,19 @@ async def veiller(depot: Depot, emetteur: str, etat: Mapping[str, Any], *, le: s
     return await suivi.veiller(depot, emetteur, etat, le=le)
 
 
+async def lire_les_documents(depot: Depot, emetteur: str, *, ouvrir: Any, avant: Any, appel: Any, raison_sociale: str, le: str) -> list[dict[str, Any]]:
+    """Les documents listés depuis la décision et pas encore lus. `ouvrir` : dépôt → (parties, panne) ; `avant` : dépôt → les lignes du rapport périodique précédent ; `appel` : (consigne, message, température) → (objet, dollars). À appeler SANS transaction ouverte :
+    chaque document prend des minutes et s'inscrit à mesure. Rend les constats neufs."""
+    from . import lecture
+    return await lecture.lire_les_documents(depot, emetteur, ouvrir=ouvrir, avant=avant, appel=appel, raison_sociale=raison_sociale, le=le)
+
+
+async def prevenir(depot: Depot, emetteur: str, poster: Any, *, raison_sociale: str, adresse: str, le: str) -> int:
+    """Envoie ce qui vous revient et ne vous a pas encore été dit. `poster` : texte → vrai si c'est parti."""
+    from . import alerte
+    return await alerte.prevenir(depot, emetteur, poster, raison_sociale=raison_sociale, adresse=adresse, le=le)
+
+
 async def repondre(depot: Depot, emetteur: str, *, point: int = 0, constat: int = 0, reponse: str, motif: str, auteur: str, le: str) -> None:
     """Votre lecture : un point « constaté » ou « pas constaté » à ce jour, ou un constat « lu »."""
     from . import suivi
@@ -166,4 +182,4 @@ async def lire(depot: Depot, emetteur: str, *, le: str) -> dict[str, Any]:
 
 __all__: Sequence[str] = ("VERSION_CONTRAT", "NOM_DU_MODULE", "INVESTIR", "ATTENDRE", "ECARTER", "SORTIR", "DECISIONS", "SUIVIES", "CONVICTIONS", "CHIFFRE", "DOCUMENT", "DEHORS", "SORTES", "LECTURES",
                           "SOUS", "AU_DESSUS", "DIT", "A_LIRE", "REVUE", "DecisionRefusee", "Depot", "DepotMemoire", "DepotBase", "depot_base", "referentiel", "publies", "memo", "points_proposes", "examiner",
-                          "decider", "veiller", "repondre", "lire")
+                          "decider", "veiller", "lire_les_documents", "prevenir", "repondre", "lire")

@@ -16,6 +16,7 @@ import logging
 
 from app.db.database import get_db_session
 from app.nasdaq import valeur
+from app.notifications.envoi import poster
 
 logger = logging.getLogger(__name__)
 
@@ -43,24 +44,9 @@ def message(ticker: str, name: str | None, r: dict) -> str:
             f"ni mieux ni moins bien que les autres titres.\n<{SITE}?t={ticker}|Ouvrir la fiche>")
 
 
-async def _post(text: str) -> bool:
-    from app.config import settings
-    if not settings.SLACK_BOT_TOKEN or not settings.SLACK_PORTFOLIO_CHANNEL_ID:
-        logger.warning("alerte nasdaq non envoyée : Slack non configuré")
-        return False
-    from slack_sdk.web.async_client import AsyncWebClient
-    try:
-        await AsyncWebClient(token=settings.SLACK_BOT_TOKEN).chat_postMessage(
-            channel=settings.SLACK_PORTFOLIO_CHANNEL_ID, text=text)
-        return True
-    except Exception as e:  # noqa: BLE001 — le message repartira au job suivant
-        logger.error(f"alerte nasdaq : Slack en erreur ({e})")
-        return False
-
-
 async def run(post=None) -> dict:
     """Appelé en fin de job quotidien, après le rafraîchissement du Nasdaq et du CAC 40."""
-    post = post or _post
+    post = post or poster
     async with get_db_session() as conn:
         tickers = [r["ticker"] for r in await conn.fetch("SELECT ticker FROM nasdaq_watchlist")]
         open_ = {r["ticker"] for r in await conn.fetch(

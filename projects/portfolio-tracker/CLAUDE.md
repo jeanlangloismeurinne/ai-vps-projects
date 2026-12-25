@@ -7,7 +7,7 @@
 > |---|---|
 > | Comment décider et poser un arbitrage — **à lire à chaque session, en premier** | `roadmap/V3/PRINCIPES-FONDATEURS.md` |
 > | Où on en est, prochain pas | `roadmap/V3/00-REPRISE.md` |
-> | Texte INTÉGRAL d'une convention (#1 → #155) | **`CONVENTIONS.md`** — `grep -n "#NN" CONVENTIONS.md` |
+> | Texte INTÉGRAL d'une convention (#1 → #158) | **`CONVENTIONS.md`** — `grep -n "#NN" CONVENTIONS.md` |
 > | V0/V1, schéma, liste des migrations, endpoints, scheduling, DataService, env | **`REFERENCE.md`** |
 > | Les règles durables (charte d'un module, garde-fous) | `roadmap/V3/principe-directeur.md` |
 > | Le plan (modules M0-M11) et le schéma des blocs | `roadmap/V3/07-avant-comite.md`, `roadmap/V3/ARCHITECTURE-CIBLE.md` |
@@ -210,3 +210,6 @@ vit dans `roadmap/V3/` ; l'historique V0/V1/V2 sous `roadmap/archive/`. Protocol
 - #153 un travail long ne tient ni passage ni transaction : sa tâche, sa connexion, son journal ; un seul outil de mesure à la fois, jamais pendant la suite
 - #154 une seule monnaie dans la grille d'une société, dite à chaque frontière ; un montant dans une autre est converti par le code au cours de sa période, le publié restant écrit
 - #155 un tableau de note non balisé se recopie s'il s'additionne au total déposé, d'une seule façon ; sinon rien
+- #156 ce qui grandit (budget des clients, abonnés) se juge sur UN an et le code cumule ; un niveau (part, prix) se garde
+- #157 une vente lue en texte entre aux publiés si activités et total s'additionnent dans un même document ; recalculée, jamais rangée
+- #158 un modèle qui lit un document neuf signale, l'utilisateur confirme ; une phrase du rapport précédent n'est pas une nouvelle ; une alerte s'inscrit après l'envoi
