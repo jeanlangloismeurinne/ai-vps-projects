@@ -94,7 +94,7 @@ function Memo({ m, dollars, prix }) {
       </Bloc>
       <Bloc titre="Ce qui sort de l’ordinaire">
         {m.arret && <p className="text-amber-300">Dossier arrêté : {m.arret}.</p>}
-        {m.perimes.map(x => <p key={x} className="text-amber-300">Fait sur des chiffres d’avant : {x}.</p>)}
+        {m.perimes.map(x => <p key={x} className="text-amber-300">{x[0].toUpperCase() + x.slice(1)}.</p>)}
         {(m.valeur.alertes || []).map(x => <p key={x} className="text-amber-300">À relire : {x}.</p>)}
         {m.filtres.filter(f => f.niveau !== 'rien_a_signaler').map(f => <p key={f.libelle} className={(NIVEAU[f.niveau] || ['', 'text-gray-300'])[1]}>{f.libelle.split(' — ')[0]} : {(NIVEAU[f.niveau] || [f.niveau])[0]}{f.niveau !== 'non_examine' && f.motifs[0] ? `, ${f.motifs[0]}` : ''}</p>)}
         {m.exceptions.map(g => <Repli key={g.ou} niveau={2} titre={`${g.ou} (${g.quoi.length})`}>{g.quoi.map((q, i) => <p key={i} className="text-gray-400">{q}</p>)}</Repli>)}
@@ -107,7 +107,7 @@ function Memo({ m, dollars, prix }) {
 
 // Un signe à guetter : la phrase, et pour un chiffre publié ce que l'outil compare. Le seuil se saisit en millions ou en pour cent.
 function Point({ p, m, v, revue, onChange, onRetirer }) {
-  const lignes = [...m.lignes, ...m.couts], cle = x => `${x.ligne.join('|')}|${x.variable}`
+  const lignes = [...m.lignes, ...m.activites, ...m.couts], cle = x => `${x.ligne.join('|')}|${x.variable}`
   const part = p.lecture !== 'niveau' || EST_PART(p.variable), f = part ? 100 : 1e-6
   const poser = x => onChange({ ...p, ...x })
   return (

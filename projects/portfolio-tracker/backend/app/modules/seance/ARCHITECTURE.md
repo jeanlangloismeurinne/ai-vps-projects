@@ -24,6 +24,7 @@ modèle de langage, aucune dépense. Écran : `/v2/emetteurs/<société>/memo`. 
 | Une alerte par franchissement, jamais deux fois la même | [S9] |
 | Chiffres refaits, fait rayé, dépôt nouveau, date de revue | [S10] |
 | Votre lecture ; une revue ne se solde que par une décision | [S11] |
+| Une ligne jamais publiée se guette par l'activité publiée qui la contient | [S13] |
 | Deux cas réels contre un déroulé fait à la main avant le code | [S12] |
 
 En base : `check_seance_persist.py` (`negatif_seance_persist.sh`). Les dépôts listés : `check_courrier.py` [C8].

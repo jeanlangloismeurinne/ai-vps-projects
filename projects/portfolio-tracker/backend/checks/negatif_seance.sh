@@ -8,6 +8,10 @@ D=app/modules/seance/decision.py
 V=app/modules/seance/suivi.py
 C=app/modules/seance/contrat.py
 mutations=(
+"$V¦        if any(z.get(\"ligne\") == ligne and z[\"variable\"] == v for z in out): ¦        if False: ¦[S13] une ligne jamais publiée"
+"$M¦ if x.get('le') else 'pas encore cherché'¦ if True else ''¦[S1] un passage fait"
+"$V¦        if au_dessus:¦        if False:¦[S13] une ligne jamais publiée"
+"$V¦    debattues |= {¦    debattues or {¦[S13] cette activité close"
 "$M¦\"these\": debats.get(\"these\", \"\")¦\"these\": \"\"¦[S1] la thèse"
 "$M¦s = seuls.get((\"\", d[\"nom\"])) or seuls.get((\"marge\", d[\"nom\"]))¦s = None¦[S1] chaque débat"
 "$M¦str(x[\"ou\"]).split(\", exercice \")¦[str(x[\"ou\"])]¦[S1] les exceptions"

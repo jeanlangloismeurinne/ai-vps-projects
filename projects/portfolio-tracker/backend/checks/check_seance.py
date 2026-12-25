@@ -11,6 +11,7 @@
   [S9] une alerte par franchissement ; jamais deux fois la même
   [S10] nos chiffres refaits, un fait rayé, un dépôt nouveau, la revue
   [S11] votre lecture ; la revue ne se solde que par une décision
+  [S13] une ligne jamais publiée se guette par l'activité publiée qui la contient
   [S12] deux cas réels, contre un déroulé à la main (arbitrage du 2026-12-25)
 """
 from __future__ import annotations
@@ -82,7 +83,7 @@ nue = {"page": {**{k: copy.deepcopy(NV["page"][k]) for k in ("cle", "signe", "mo
                 "ensemble": None, "valeur": {"possible": False, "pourquoi": "rien d'estimé"}}, "publies": []}
 N = memo(nue)
 chk(lambda: N["debats"] == [] and S.points_proposes(N) == [] and N["non_examine"] and N["valeur"]["pourquoi"] == "rien d'estimé", "[S1] une société sans débat ni valeur a son mémo, avec ses manques")
-chk(lambda: dit(ex(change(lambda p: p["debats"].update(a_jour=False)), S.INVESTIR)["reserves"], "ce qui décide"), "[S1] un passage fait sur des chiffres d'avant se dit")
+chk(lambda: dit(ex(change(lambda p: p["debats"].update(a_jour=False)), S.INVESTIR)["reserves"], "ce qui décide") and dit(memo({**PRETE, "page": {**PRETE["page"], "debats": {**PRETE["page"]["debats"], "a_jour": False, "le": ""}}})["perimes"], "pas encore cherché"), "[S1] un passage fait sur des chiffres d'avant se dit")
 chk(lambda: ex(N)["refus"] == [] and dit(ex(N)["reserves"], "pas de valeur : rien d'estimé") and dit(ex(N)["reserves"], "aucun signe") and dit(ex(N, S.INVESTIR)["refus"], "pas de valeur"), "[S1] sans valeur, on attend, on n'investit pas")
 
 # ── [S2] ──
@@ -256,6 +257,16 @@ except Exception:  # noqa: BLE001 — un déroulé qui casse est un rouge de cha
 chk(lambda: R11[0] == 4, "[S11] une lecture dit quel signe, et où vous l'avez lu")
 chk(lambda: R11[1] == [] and R11[2] == "en_vigueur", "[S11] ce que vous avez lu ne reste pas à lire")
 chk(lambda: R11[3] == "a_revoir" and R11[4] == "u" and R11[5] == "a_revoir" and R11[6] == "en_vigueur" and R11[7] == [] and R11[8] == 5, "[S11] un signe que vous constatez demande une revue ; seule une nouvelle décision la solde, et la surveillance repart")
+
+# ── [S13] ── Une activité publiée, deux lignes qui ne le sont pas : Data Center devient l'activité, Hyperscale n'a plus de ventes à elle.
+MUET = copy.deepcopy(PRETE)
+MUET["page"]["ventes"]["parents"] = [{"ligne": ["data center", ""], "nom": "Data Center", "lignes": [HY, AC], "annees": {i: {z: sum(x["annees"][i][z] for x in MUET["page"]["ventes"]["lignes"] if x["ligne"] in (HY, AC)) for z in ("bas", "central", "haut")} for i in ("A1", "A2", "A3", "A4", "A5")}}]
+MUET["publies"] = [p for p in MUET["publies"] if p["ligne"] not in (HY, AC)]
+U = memo(MUET)
+DC = ["data center", ""]
+dc = sum(p["valeur"] for p in MUET["publies"] if p["ligne"] == DC and p["genre"] == "trimestre")
+chk(lambda: [p.get("ligne") for p in S.points_proposes(U)].count(DC) == 1 and S.points_proposes(U)[0]["ligne"] == DC and S.points_proposes(U)[0]["nom"] == "Data Center" and ex(U)["refus"] == [], "[S13] une ligne jamais publiée se guette par l'activité publiée qui la contient")
+chk(lambda: par(ferme(U, ("2027-03-02", etat(U, publies=[annuel(DC, dc + 80e9)])))[0], "publie")[0]["niveau"] == S.REVUE, "[S13] cette activité close hors de sa fourchette demande une revue")
 
 # ── [S12] ── Déroulé à la main par le sous-agent, avant que ce code existe.
 s12 = S.points_proposes(M)

@@ -152,7 +152,7 @@ def ventes(d: Dossier) -> dict[str, Any]:
         siens = [x for x in out if (lg := d.k.ligne(tuple(x["ligne"]))) is not None and lg.parent == ou and x["annees"]]
         for i, t in an.items():
             tot[i] = [a - sum(x["annees"][i][z] for x in siens if i in x["annees"]) + v for a, z, v in zip(tot[i], CHAMPS, t)]
-        parents_.append({"ligne": list(ou), "nom": d.k.ligne(ou).nom, "annees": {i: dict(zip(CHAMPS, t)) for i, t in an.items()}})
+        parents_.append({"ligne": list(ou), "nom": d.k.ligne(ou).nom, "lignes": [x["ligne"] for x in siens], "annees": {i: dict(zip(CHAMPS, t)) for i, t in an.items()}})
     couvert = sum(p or 0 for p in {**{tuple(x["ligne"]): x["poids"] for x in out if x["annees"] and not any(tuple(x["ligne"]) in g for g in groupes.values())},
                                    **{ou: max(x["poids"] or 0 for x in out if tuple(x["ligne"]) in g) for ou, g in groupes.items()}}.values())
     return {"colonnes": [{"id": c.id, "fin": c.fin} for c in cols], "lignes": out, "total": {i: dict(zip(CHAMPS, t)) for i, t in tot.items() if any(i in x["annees"] for x in out)}, "couverture": couvert if couvert else None,

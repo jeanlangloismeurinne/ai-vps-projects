@@ -2,7 +2,7 @@
 id: reprise-cartes-provenance
 status: prompt-de-reprise
 created: 2026-08-19
-updated: 2026-12-24 (M10 construit ; M9 relu face à un vrai fonds ; comparables) — historique des mises à jour : `git log` de ce fichier
+updated: 2026-12-25 (M11 construit : les modules M0 à M11 existent ; Schneider chiffrée en euros) — historique des mises à jour : `git log` de ce fichier
 project: portfolio-tracker
 role: >
   Prompt de reprise du chantier V3. Ne porte que l'ÉTAT, le PROCHAIN PAS et les pointeurs. Récit →
@@ -16,36 +16,38 @@ role: >
 > éclairée par la pratique d'un VRAI fonds ; un raffinement se débraye vers la règle simple ; **tout
 > développement vaut pour toutes les entreprises : on corrige la cause, jamais l'exemple**).
 
-## ➜ Prochain pas — vos lectures, Schneider jusqu'à M8, puis M11
+## ➜ Prochain pas — la chaîne va du titre à la décision ; vos lectures, puis M8 à consolider, le chat, TotalEnergies
 
-| Module | État au 2026-12-24 |
+| Module | État au 2026-12-25 |
 |---|---|
 | M0 à M7 | acceptés ou en service (M7 : votre regard sur l'écran du classeur, H12) |
-| M8, l'enquête (`M8-recherche-ciblee.md`) | construite ; E7 (votre accord à l'écran) et E9 (travail de fond, **coupé**) attendent un geste |
-| Comparables (demandé le 2026-12-24) | en ligne ; listes de NVDA, RVMD et SU relevées, **à relire et signer par vous** |
-| M9, les jugements (`M9-jugements.md`) | construit (argent, faits oubliés, thèse fausse, durée, vraie chute, débats) ; reste votre acceptation |
-| M10, la valeur (`M10-valorisation.md`) | construit le 2026-12-24 ; sans modèle ni coût ; reste votre acceptation |
-| M11, mémo et décision | à concevoir |
+| M8, l'enquête (`M8-recherche-ciblee.md`, § 12 pour Schneider) | construite ; E7 (votre accord à l'écran) et E9 (travail de fond, **coupé**) attendent un geste |
+| Comparables | en ligne ; listes de NVDA, RVMD et SU **à relire et signer par vous** |
+| M9, M10 (`M9-jugements.md`, `M10-valorisation.md`) | construits ; M10 essayé en euros sur Schneider (278 € pour un cours de 236) ; reste votre acceptation |
+| M11, mémo, décision, surveillance (`M11-memo-decision.md`) | construit le 2026-12-25, sans modèle ni coût ; écran `/v2/emetteurs/<société>/memo` ; **aucune décision signée : c'est votre geste** |
 
-**À faire, dans l'ordre** (ordre des sociétés CONFIRMÉ par l'utilisateur le 2026-12-24 ; ses relectures ne bloquent rien) :
-1. **Schneider jusqu'à M8 seulement** (fiche `SU`) : **sa carte attend votre validation** (bloc « Faut-il chiffrer cette ligne à part ? » : ajouter les 3 corrections, les qualifier, valider). Ensuite : brancher
-   `connaissance.date_ecrite` dans l'enquête, classeur, puis `mesurer_enquete.sh SU …` (premier passage payant). M10 s'y essaiera en euros sans rien changer.
-2. **M11** : le mémo (thèse, débats, valeur, ce que le cours suppose), votre décision au procès-verbal, la surveillance des signes que M9 écrit déjà.
-3. E9 : allumer `travail_de_fond` sur une société, vérifier la dépense déclarée au dossier.
-4. **TotalEnergies à la toute fin**, sans y toucher avant : la seule vraie preuve de stabilité.
-5. **Le chat en langage naturel, à la fin** : une remarque traduite en corrections de `recherche.page_de_synthese` (aperçu, valeur comprise) ; l'accord reste un clic.
+L'utilisateur a demandé le 2026-12-25 de **laisser de côté les questions de fond sur les lignes** et de construire de bout en bout.
 
-**À vous, non bloquant** : retirer First Solar et Enphase des comparables de NVDA ; trancher l'objection sur sa marge (45 % à dix ans au lieu de 62) ; ACIE au-dessus du budget publié de ses clients dès
-l'année 2 ; la 2ᵉ ligne de RVMD non diminuée du passage du produit en 1ʳᵉ ligne ; sa part de malades servie, sans aucun fait pour elle ; la recherche de RVMD après l'année 5 (68 ou 22 $ par action).
+**À faire, dans l'ordre** :
+1. **M8, trois causes connues, à corriger une par une** : (a) le facteur `passage_depense_visee` se garde d'une année sur l'autre au lieu de se cumuler (plateau d'Hyperscale, 462 Md$ deux ans de suite) — **changera NVIDIA**, à
+   mesurer seul ; (b) les ventes trimestrielles publiées en texte (Schneider) sont au carnet, pas au classeur : l'année en cours part de l'exercice clos ; (c) une prévision de croissance de la direction (Schneider : +12 à
+   +14 % organique) ne sert pas de repère à l'année en cours, seul un montant le fait.
+2. E9 : allumer `travail_de_fond` sur une société, vérifier la dépense déclarée au dossier. Le partage d'une activité publiée y est branché, jamais joué en réel par ce chemin.
+3. **Le chat en langage naturel** : une remarque traduite en corrections de `recherche.page_de_synthese` (aperçu, valeur et mémo compris) ; l'accord et la décision restent un clic.
+4. M11, lot suivant si l'usage le demande : un modèle lit les seuls documents nouveaux pour les signes non chiffrés ; une alerte hors de l'écran.
+5. **TotalEnergies à la toute fin**, sans y toucher avant : la seule vraie preuve de stabilité. Schneider s'arrête à M8 (décision du 2026-12-24) : ses passages payants de M9 n'ont pas été lancés.
 
-Migrations appliquées jusqu'à **085** ; prochaine : **086**. En réserve : décomposer un coût en parties (option 4), à rouvrir si une société publie une partie de coût chiffrée, à règle propre et qui pèse.
+**À vous, non bloquant** : confirmer la marge exigée de 30 % et le refus d'investir tant que vos chiffres n'ont pas votre accord (M11) ; retirer First Solar et Enphase des comparables de NVDA ; l'objection sur sa marge ;
+ACIE au-dessus du budget publié de ses clients ; la 2ᵉ ligne de RVMD et sa part de malades servie ; la recherche de RVMD après l'année 5 (68 ou 22 $) ; la part des centres de données chez Schneider (29 %, entre 24 et 34).
+
+Migrations appliquées jusqu'à **086** ; prochaine : **087**. En réserve : décomposer un coût en parties (option 4), à rouvrir si une société publie une partie de coût chiffrée, à règle propre et qui pèse.
 
 **Consignes fermes de l'utilisateur** : DeepSeek V4.1-Flash UNIQUEMENT ; UN SEUL passage par société en mise au point ; **porter un réglage mot pour mot, jamais le réécrire** ; pas une ligne de plus au
 classeur à chaque cas ; exécuter la vision d'après la prise de recul. Direction : reconstruction module par module, l'ancien code est une carrière (`07-avant-comite.md`).
 
 ## Reste ouvert (ne s'archive pas)
 
-- **Europe, limites connues (2026-12-24)** : comptes semestriels en texte seulement, hors de la grille ; amortissements et rémunération en actions de Schneider déposés sous des noms propres, donc « non déposés » ;
+- **Europe, limites connues (2026-12-24)** : comptes semestriels en texte seulement, hors de la grille ; amortissements et rémunération en actions de Schneider déposés sous des noms propres, donc inconnus et estimés sans historique ;
   seul le chiffre d'affaires est lu dans les notes, pas le résultat par secteur ; consensus hors de l'offre gratuite ; le dépôt européen est lent (≈ 3 min pour six exercices) et coupe sur les fichiers de 54 Mo :
   le rapport annuel lu est le PDF anglais du site, rangé sous le genre « convocation » (un même fichier ne porte qu'un genre). `tools/recollecter.sh SU derniers_comptes_annuels` pour réessayer, sans frais.
 - **M6** : un métier « candidat » relevé des pages produits n'est pas confronté aux secteurs publiés quand ceux-ci couvrent déjà 100 % des ventes. À corriger à la cause si votre validation le confirme.
@@ -103,7 +105,7 @@ classeur à chaque cas ; exécuter la vision d'après la prise de recul. Directi
 
 ## Outils (tous dans `backend/tools/`, gratuits sauf mention)
 
-- **M8** (révisent la dernière estimation ; `--neuf` pour repartir de zéro) : `mesurer_enquete.sh TICKER "groupe|ligne" A1,A2,A3,A4,A5 [--conserver] [--ranger] [--sans-web]` ; `mesurer_societe.sh TICKER` ; `mesurer_developpement.sh TICKER` ;
+- **M8** (révisent la dernière estimation ; `--neuf` pour repartir de zéro) : `mesurer_enquete.sh TICKER "groupe|ligne" A1,A2,A3,A4,A5 [--conserver] [--ranger] [--sans-web]` ; `mesurer_societe.sh TICKER` ; `mesurer_developpement.sh TICKER` ; `mesurer_partage.sh TICKER "groupe|ligne"` (les lignes non publiées d'une activité déjà estimée, toutes ensemble) ;
   `mesurer_relecture.sh TICKER` (la seconde lecture sur un carnet, ≈ 0,01 $). **Un seul à la fois, jamais pendant la suite : ils tiennent une transaction (#153).** Tous dans une transaction annulée ; `--conserver` range les notes du carnet, `--ranger` les estimations.
 - `montrer_parcours.sh TICKER` (dossier, manques, notes de qualité) · `montrer_socle.sh TICKER…` (comptes
   reconstitués) · `recouper_nombres.sh TICKER framework` (chaque nombre d'une réponse retrouvé dans ses

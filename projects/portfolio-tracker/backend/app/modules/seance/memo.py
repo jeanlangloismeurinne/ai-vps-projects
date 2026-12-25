@@ -44,12 +44,14 @@ def memo(page: Mapping[str, Any], *, raison_sociale: str, publies: Sequence[Mapp
         "annee": {k: page["annee"].get(k) for k in ("colonne", "fin", "estime", "consensus", "direction", "verdict", "hors")},
         "annees": page["ventes"]["colonnes"],
         "lignes": [{"ligne": x["ligne"], "nom": x["nom"], "annees": x["annees"], "variable": "chiffre_affaires_de_la_ligne"} for x in page["ventes"]["lignes"] if x["annees"]],
+        # Une activité publiée dont les lignes ne le sont pas : c'est elle qui se compare à ce que la société publiera.
+        "activites": [{"ligne": x["ligne"], "nom": x["nom"], "annees": x["annees"], "variable": "chiffre_affaires_de_la_ligne", "lignes": x["lignes"]} for x in page["ventes"].get("parents") or ()],
         "couts": [{"ligne": j["ligne"], "nom": j["nom"], "annees": j["valeurs"], "variable": j["jugement"]} for j in page["tous"] if j["genre"] == "societe" and j["ligne"][0] == "#couts"],
         "resultat": [{k: r[k] for k in ("colonne", "ventes", "resultat", "marge")} for r in page["resultat"]],
         "a_venir": [{"nom": d["nom"], "espere": d["espere"], "probabilite_de_succes": d["probabilite_de_succes"], "annee_de_lancement": d["annee_de_lancement"]} for d in page.get("developpement") or ()],
         "publies": [dict(p) for p in publies], "filtres": [dict(f) for f in filtres],
         "exceptions": _groupes(page["exceptions"]), "oublies": [{k: o[k] for k in ("dit", "publie", "nom", "mecanisme", "poids", "adresse")} for o in oublis.get("liens") or ()],
-        "perimes": [n for n, x in (("ce qui décide", debats), ("si la thèse est fausse", scen), ("les faits oubliés", oublis)) if x.get("possible") and not x.get("a_jour")],
+        "perimes": [f"{n} : {'fait sur des chiffres d’avant' if x.get('le') else 'pas encore cherché'}" for n, x in (("ce qui décide", debats), ("si la thèse est fausse", scen), ("les faits oubliés", oublis)) if x.get("possible") and not x.get("a_jour")],
         "arret": arret, "non_examine": list(NON_EXAMINE), "manques": [*(e.get("manques") or ()), *(v.get("manques") or ())],
     }
     return m | {"empreinte": hashlib.sha256(json.dumps([m, C.VERSION_CONTRAT], ensure_ascii=False, sort_keys=True).encode()).hexdigest()[:24]}

@@ -70,7 +70,7 @@ def examiner(memo: Mapping[str, Any], saisie: Mapping[str, Any], en_vigueur: Map
         reserves.append(f"{len(memo['oublies'])} faits que nos prévisions n'ont jamais eus sous les yeux")
     if memo["annee"]["hors"]:
         reserves.append(f"l'année en cours : {memo['annee']['verdict']}")
-    reserves += [f"à relire : {a}" for a in v.get("alertes") or ()] + [f"fait sur des chiffres d'avant : {p}" for p in memo["perimes"]] + ([f"dossier arrêté : {memo['arret']}"] if memo["arret"] else [])
+    reserves += [f"à relire : {a}" for a in v.get("alertes") or ()] + list(memo["perimes"]) + ([f"dossier arrêté : {memo['arret']}"] if memo["arret"] else [])
     points = []
     if d in C.SUIVIES or d not in C.DECISIONS:
         points, fautes = suivi.verifier(s["points"], memo, revue_le=s["revue_le"], le=le)

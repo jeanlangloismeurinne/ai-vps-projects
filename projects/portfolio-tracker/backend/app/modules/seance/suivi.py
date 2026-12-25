@@ -72,7 +72,7 @@ def reunir(avant: Sequence[Mapping[str, Any]], apres: Sequence[Mapping[str, Any]
 
 # ── Nos chiffres en face ───────────────────────────────────────────────────────────────────────────
 def _prevu(memo: Mapping[str, Any], ligne: Sequence[str], variable: str) -> Mapping[str, Any] | None:
-    return next((x for x in (*memo["lignes"], *memo["couts"]) if list(x["ligne"]) == list(ligne) and x["variable"] == variable), None)
+    return next((x for x in (*memo["lignes"], *memo["activites"], *memo["couts"]) if list(x["ligne"]) == list(ligne) and x["variable"] == variable), None)
 
 
 def attendu(memo: Mapping[str, Any], prevu: Mapping[str, Any], p: Mapping[str, Any], serie: Sequence[Mapping[str, Any]]) -> tuple[float, float, int] | None:
@@ -118,6 +118,10 @@ def proposer(memo: Mapping[str, Any]) -> list[dict[str, Any]]:
         quoi = {"phrase": d["signe"] or f"{d['nom']} : hors de notre fourchette", "origine": d["question"] or d["nom"]}
         ligne = list(d["ligne"])
         v = _VENTES if ligne[0] != "#couts" else next((x["variable"] for x in memo["couts"] if x["ligne"] == ligne), "")
+        # Une ligne que la société ne publie pas ne se guette pas : l'activité publiée qui la contient, si (constaté le 2026-12-25 : Schneider ne publie jamais ses ventes aux centres de données).
+        au_dessus = next((x for x in memo["activites"] if ligne in x["lignes"]), None) if not _serie(memo["publies"], ligne, v) else None
+        if au_dessus:
+            ligne = list(au_dessus["ligne"])
         prevu, serie = _prevu(memo, ligne, v), _serie(memo["publies"], ligne, v)
         if prevu is None or not serie or d["genre"] == "developpement":
             out.append(quoi | {"sorte": C.DOCUMENT})
@@ -128,8 +132,10 @@ def proposer(memo: Mapping[str, Any]) -> list[dict[str, Any]]:
         if a is None:
             out.append(quoi | {"sorte": C.DOCUMENT})
             continue
+        if any(z.get("ligne") == ligne and z["variable"] == v for z in out):      # deux débats sur deux lignes d'une même activité : un seul chiffre à lire
+            continue
         haut = ligne[0] == "#couts"
-        out.append(quoi | {"sorte": C.CHIFFRE, "ligne": ligne, "nom": d["nom"], "variable": v, "periode": genre, "lecture": "niveau", "sens": C.AU_DESSUS if haut else C.SOUS, "seuil": a[1] if haut else a[0]})
+        out.append(quoi | {"sorte": C.CHIFFRE, "ligne": ligne, "nom": prevu["nom"], "variable": v, "periode": genre, "lecture": "niveau", "sens": C.AU_DESSUS if haut else C.SOUS, "seuil": a[1] if haut else a[0]})
     out += [{"phrase": s["signe"], "origine": s["cause"], "sorte": C.DEHORS} for s in memo["pertes"]["scenarios"] if s["signe"]]
     return out[:int(C.referentiel()["points_max"])]
 
@@ -181,6 +187,7 @@ def _des_publications(dec: Mapping[str, Any], publies_: Sequence[Mapping[str, An
     memo, out = dec["photo"], []
     tous, connus = reunir(memo["publies"], publies_), {_cle(p) for p in reunir(memo["publies"], ())}
     debattues = {tuple(d["ligne"]) for d in memo["debats"]}
+    debattues |= {tuple(x["ligne"]) for x in memo["activites"] if debattues & {tuple(z) for z in x["lignes"]}}
     for p in tous:
         prevu = _prevu(memo, p["ligne"], p["variable"])
         serie = _serie(tous, p["ligne"], p["variable"])

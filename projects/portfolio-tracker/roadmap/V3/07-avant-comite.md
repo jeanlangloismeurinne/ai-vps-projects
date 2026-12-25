@@ -60,7 +60,7 @@ règle simple, l'automatisation son raffinement).
 | M8 | **L'enquête** (ex « recherche ciblée ») | Pour chaque ligne du classeur : le chiffre d'affaires de cinq ans avec son calcul, ses faits et ses jugements ; les coûts et leur niveau normal ; effort selon le poids et les débats | Aucune cellule de poids sans pièce ; petites lignes sur leur tendance tant que leur somme reste sous 10 % | payant |
 | M9 | **Jugements** (spécifié le 2026-12-24 : `M9-jugements.md`) | Pour chaque jugement : l'hypothèse qu'il déplace, le sens, la pièce | Chaque jugement nomme une cellule du classeur | payant |
 | M10 | **Valorisation** | Valeur centrale, fourchette, ce que le prix suppose, marge de sécurité au cours daté | Changer une hypothèse recalcule sans appel de modèle | 0 |
-| M11 | **Mémo et comité** | Mémo organisé autour de la thèse et des débats ; **décision du comité** au procès-verbal : décision, conviction, fourchette signée, marge de sécurité, conditions, indicateurs de suivi, date de revue | La décision NVDA se lit sans ouvrir aucune table de l'ancien système ; le comité ne voit que les exceptions | 0 |
+| M11 | **Mémo et comité** (construit le 2026-12-25 : `M11-memo-decision.md`) | Mémo organisé autour de la thèse et des débats ; **décision du comité** au procès-verbal : décision, conviction, fourchette signée, marge de sécurité, conditions, indicateurs de suivi, date de revue | La décision NVDA se lit sans ouvrir aucune table de l'ancien système ; le comité ne voit que les exceptions | 0 |
 
 Deux fonctions **transverses** grandissent avec les modules :
 
