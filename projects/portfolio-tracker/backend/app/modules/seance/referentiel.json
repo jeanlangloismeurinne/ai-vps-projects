@@ -1,0 +1,16 @@
+{
+  "version": "1.0.0",
+  "_lisez_moi": "M11, la séance : les règles de forme d'une décision et de sa surveillance. Aucune ne dit quoi décider. Arbitrées le 2026-12-25 (roadmap/V3/M11-memo-decision.md).",
+  "marge_exigee": 0.30,
+  "_marge_exigee": "Proposée pour toutes les sociétés : le tiers de décote qu'un fonds concentré demande avant d'acheter. Une autre se saisit, avec son motif.",
+  "cours_jours_max": 7,
+  "revue_jours": 90,
+  "_revue_jours": "Proposée : une revue par trimestre publié. Au plus tard un an.",
+  "revue_jours_max": 370,
+  "motif_min": 10,
+  "points_max": 5,
+  "ecart_de_valeur": 0.10,
+  "_ecart_de_valeur": "Au-delà, notre valeur n'est plus celle sur laquelle vous avez décidé : la décision est à revoir. En deçà, à lire.",
+  "exercice_jours_min": 300,
+  "trimestre_jours": [75, 110]
+}

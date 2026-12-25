@@ -477,7 +477,7 @@ chk(lambda: (lambda x: (x["pour"], x["contre"], x["parce_que"]))(lance([rep(AU),
 chk(lambda: lance([rep(("D1", "La demande tient-elle ?", "F1", "F1", "x", "s"), ("D9", "Hors de la liste ?", "F1", "F2", "x", "s"))] * 5)[0]["debats"][0] | {"cle": 0} == {"cle": 0, "question": "La demande tient-elle ?", "signe": "s", "parce_que": "", "pour": "", "contre": ""}, "[J15] le même fait des deux côtés n'en est aucun ; un débat inventé est écarté")
 chk(lambda: "F4" not in lance.vu and "0.2 (entre 0.1 et 0.3)" in lance.vu and lance([], fa={"faits": []}) == [], "[J15] les faits des comptes n'y sont pas ; sans fait, rien ne part")
 th, rl = DB_.relire([db], {"tous": [{**jg("a", 70., "y"), "valeurs": {"A1": {"bas": .4, "central": .5, "haut": .6}}}, jg("b", 40.)]}, {"faits": FA["faits"][:1]})
-chk(lambda: rl[0]["valeurs"]["A1"]["central"] == .5 and rl[0]["pour"]["rang"] == 1 and rl[0]["contre"] is None and rl[0]["parce_que"] == "" and rl[1]["question"] == "" and th, "[J15] relu avec nos chiffres d'aujourd'hui ; un fait rayé disparaît, un débat neuf attend ses faits")
+chk(lambda: rl[0]["valeurs"]["A1"]["central"] == .5 and rl[0]["pour"]["rang"] == 1 and rl[0]["pour"]["publie_le"] == "2026-11-20" and rl[0]["contre"] is None and rl[0]["parce_que"] == "" and rl[1]["question"] == "" and th, "[J15] relu avec nos chiffres d'aujourd'hui ; un fait rayé disparaît, un débat neuf attend ses faits")
 jr = J.depot_des_passages()
 
 

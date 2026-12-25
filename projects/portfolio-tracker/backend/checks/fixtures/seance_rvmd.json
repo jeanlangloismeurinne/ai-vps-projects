@@ -1,0 +1,2168 @@
+{
+"page": {
+"cle": "b9f6d06ecc0a308b4cca3d3d",
+"signe": "$",
+"monnaie": "USD",
+"ventes": {
+"colonnes": [
+{
+"id": "A1",
+"fin": "2026-12-31"
+},
+{
+"id": "A2",
+"fin": "2027-12-31"
+},
+{
+"id": "A3",
+"fin": "2028-12-31"
+},
+{
+"id": "A4",
+"fin": "2029-12-31"
+},
+{
+"id": "A5",
+"fin": "2030-12-31"
+}
+],
+"lignes": [
+{
+"ligne": [
+"daraxonrasib",
+"pdac 2l"
+],
+"nom": "daraxonrasib × PDAC · 2L+",
+"poids": 1.0,
+"au_plus": false,
+"rang": 148,
+"etat": "en_vigueur",
+"motif": "",
+"annees": {
+"A1": {
+"bas": 413177926.51309514,
+"central": 638338197.5359343,
+"haut": 926550422.7115853
+},
+"A2": {
+"bas": 685832655.5502884,
+"central": 1590855750.0000002,
+"haut": 2693139561.7040625
+},
+"A3": {
+"bas": 907085910.0386621,
+"central": 1749941325.0000002,
+"haut": 2763973323.8929777
+},
+"A4": {
+"bas": 907085910.0386621,
+"central": 1749941325.0000002,
+"haut": 2763973323.8929777
+},
+"A5": {
+"bas": 907085910.0386621,
+"central": 1749941325.0000002,
+"haut": 2763973323.8929777
+}
+},
+"tiers": {
+"A1": [
+{
+"qui": "Leerink",
+"bas": 637559000.0,
+"central": 637559000.0,
+"haut": 637559000.0,
+"publie_le": "2026-11-05",
+"quoi": "Prévision de ventes de RASONQUE pour le quatrième trimestre, ajoutée à ce qui est déjà vendu",
+"fait": 87
+},
+{
+"qui": "Truist",
+"bas": 484559000.0,
+"central": 484559000.0,
+"haut": 484559000.0,
+"publie_le": "2026-11-20",
+"quoi": "Prévision de ventes de RASONQUE pour le quatrième trimestre 2026, ajoutée à ce qui est déjà vendu",
+"fait": 95
+}
+],
+"A2": [
+{
+"qui": "Truist",
+"bas": 1270869863.0136986,
+"central": 1270869863.0136986,
+"haut": 1270869863.0136986,
+"publie_le": "2026-11-20",
+"quoi": "Prévision de ventes de RASONQUE pour l'année 2027",
+"fait": 96
+}
+],
+"A3": [],
+"A4": [],
+"A5": []
+}
+}
+],
+"total": {
+"A1": {
+"bas": 413177926.51309514,
+"central": 638338197.5359343,
+"haut": 926550422.7115853
+},
+"A2": {
+"bas": 685832655.5502884,
+"central": 1590855750.0000002,
+"haut": 2693139561.7040625
+},
+"A3": {
+"bas": 907085910.0386621,
+"central": 1749941325.0000002,
+"haut": 2763973323.8929777
+},
+"A4": {
+"bas": 907085910.0386621,
+"central": 1749941325.0000002,
+"haut": 2763973323.8929777
+},
+"A5": {
+"bas": 907085910.0386621,
+"central": 1749941325.0000002,
+"haut": 2763973323.8929777
+}
+},
+"couverture": 1.0,
+"manquent": []
+},
+"annee": {
+"colonne": "A1",
+"fin": "2026-12-31",
+"estime": {
+"bas": 413177926.51309514,
+"central": 638338197.5359343,
+"haut": 926550422.7115853
+},
+"couverture": 1.0,
+"consensus": {
+"bas": 484559000.0,
+"central": 561059000.0,
+"haut": 637559000.0,
+"dit": "médiane de 2 prévision(s) de courtiers : Leerink, Truist"
+},
+"direction": [],
+"verdict": "au-dessus de toutes les prévisions",
+"hors": true
+},
+"accord": [
+{
+"genre": "ventes",
+"rang": 148,
+"le": "2026-12-24",
+"nom": "daraxonrasib × pdac 2l",
+"chiffres": 5,
+"au_classeur": 0
+},
+{
+"genre": "societe",
+"rang": 371,
+"le": "2026-12-24",
+"nom": "coûts et société",
+"chiffres": 59,
+"au_classeur": 0
+},
+{
+"genre": "developpement",
+"rang": 129,
+"le": "2026-12-24",
+"nom": "produits à venir",
+"chiffres": 25,
+"au_classeur": 0
+}
+],
+"a_accepter": 89,
+"exceptions": [
+{
+"ou": "L'année qui vient",
+"quoi": "au-dessus de toutes les prévisions (médiane de 2 prévision(s) de courtiers : Leerink, Truist)"
+},
+{
+"ou": "daraxonrasib × PDAC · 2L+",
+"quoi": "exercice 2026-12 → exercice 2027-12 : multiplié (×2.49) : à regarder"
+},
+{
+"ou": "Produits à venir",
+"quoi": "« daraxonrasib × PDAC · 2L+ » : si « daraxonrasib × PDAC · 1L » est approuvé (probabilité 60%, vers 2029), jusqu'à 44% des clients auront déjà été servis plus tôt ; à retirer de cette ligne au-delà. Le daraxonrasib en 1L de PDAC (P3) sert le patient avant une éventuelle 2L+ (P2) ; un patient déjà traité en 1L par daraxonrasib ne sera plus éligible à un traitement ultérieur par le même produit en "
+},
+{
+"ou": "Produits à venir",
+"quoi": "« daraxonrasib × PDAC · 2L+ » : si « daraxonrasib × PDAC · adjuvant » est approuvé (probabilité 52%, vers 2030), jusqu'à 55% des clients auront déjà été servis plus tôt ; à retirer de cette ligne au-delà. Le daraxonrasib en adjuvant (P4) précède une rechute traitée en 2L+ (P2) ; un patient déjà exposé au daraxonrasib en adjuvant ne sera plus servi par ce même produit à l'étape suivante."
+},
+{
+"ou": "Produits à venir",
+"quoi": "« daraxonrasib × PDAC · 1L » : si « daraxonrasib × PDAC · adjuvant » est approuvé (probabilité 52%, vers 2030), jusqu'à 55% des clients auront déjà été servis plus tôt ; à retirer de cette ligne au-delà. Le daraxonrasib adjuvant (P4) précède une éventuelle 1L métastatique (P3) ; un patient déjà traité par daraxonrasib en adjuvant ne sera plus éligible au même produit en 1L."
+}
+],
+"debats": {
+"possible": true,
+"these": "Les oncologues américains prescrivent le daraxonrasib en 2L de PDAC mutant RAS parce qu'il double la survie face à la chimiothérapie, et cette adoption tient car les payeurs remboursent déjà massivement et la durée de traitement dépasse six mois.",
+"debats": [
+{
+"genre": "developpement",
+"ligne": [
+"daraxonrasib",
+"pdac 1l"
+],
+"nom": "daraxonrasib × PDAC · 1L",
+"quoi": "probabilité de succès",
+"unite": "(0-1)",
+"autres": [
+"daraxonrasib × PDAC · 1L, part de ces clients que CE produit servira, face aux concurrents et aux autres produits de la société",
+"daraxonrasib × PDAC · 1L, la part de ceux-là qui achète ou reçoit réellement un produit de ce genre, quel que soit le fournisseur"
+],
+"valeurs": {
+"": {
+"bas": 0.45,
+"central": 0.6,
+"haut": 0.75
+}
+},
+"effet": 1471849151.1721878,
+"question": "Le daraxonrasib, associé à la chimiothérapie en 1re ligne de PDAC, obtiendra-t-il un jour l'approbation réglementaire aux États-Unis ?",
+"signe": "Des durées de traitement et des taux de réponse décevants dans les mises à jour des essais de 1L, lisibles dans les communiqués de la société et les notes d'analystes.",
+"parce_que": "Les durées de traitement observées en 1L avec les combinaisons restent courtes (moins de cinq mois), ce qui suggère un bénéfice clinique limité et fragilise la thèse d'un passage réussi en 1re ligne.",
+"pour": {
+"rang": 791,
+"quoi": "Taux de réponse objective (ORR) daraxonrasib + chimiothérapie en 1L PDAC mutant RAS",
+"publie": "0.55 part",
+"phrase": "an ORR and DCR of (i) 47% and 89%, respectively, for patients who received the daraxonrasib monotherapy, and (ii) 55% and 90%, respectively, for patients who received the daraxonrasib plus chemotherapy combination",
+"adresse": "https://www.sec.gov/Archives/edgar/data/1628171/000119312526071563/rvmd-20251231.htm"
+},
+"contre": {
+"rang": 1214,
+"quoi": "Durée médiane de traitement par zoldonrasib en combinaison avec mFFX en 1L PDAC (proxy de durée d'usage jusqu'à progression)",
+"publie": "3.9 mois",
+"phrase": "Data cutoff: 8 Feb 2026. Median (range) treatment duration for zoldonrasib is 3.9 (0.2-10.3) months.",
+"adresse": "https://www.revmed.com/wp-content/uploads/2026/07/ESMO-GI_Zoldon-Chemo_11-FINAL.pdf"
+}
+},
+{
+"genre": "ventes",
+"ligne": [
+"daraxonrasib",
+"pdac 2l"
+],
+"nom": "daraxonrasib × PDAC · 2L+",
+"quoi": "part des clients concernés que la société servira pendant la fenêtre",
+"unite": "part",
+"autres": [
+"daraxonrasib × PDAC · 2L+, durée de paiement d'un client, en ANNÉES",
+"daraxonrasib × PDAC · 2L+, part de la population visée par la ligne"
+],
+"valeurs": {
+"A1": {
+"bas": 0.3,
+"central": 0.55,
+"haut": 0.8
+},
+"A2": {
+"bas": 0.25,
+"central": 0.5,
+"haut": 0.75
+},
+"A3": {
+"bas": 0.35,
+"central": 0.55,
+"haut": 0.75
+},
+"A4": {
+"bas": 0.35,
+"central": 0.55,
+"haut": 0.75
+},
+"A5": {
+"bas": 0.35,
+"central": 0.55,
+"haut": 0.75
+}
+},
+"effet": 1100928510.4652977,
+"question": "Le daraxonrasib conservera-t-il, sur plusieurs années, plus de la moitié des patients traités en 2e ligne de PDAC aux États-Unis ?",
+"signe": "Une érosion du nombre de patients uniques traités et des parts de prescriptions en 2L, lisible dans les rapports trimestriels et les données de remboursement.",
+"parce_que": "",
+"pour": {
+"rang": 30,
+"quoi": "Prise en charge par les plans de santé américains des prescriptions de RASONQUE",
+"publie": "0.9 part",
+"phrase": "RASONQUE claims have been reimbursed across health plans collectively representing greater than 90% of U.S. PDAC covered lives while formal coverage policies continue to develop.",
+"adresse": "https://www.sec.gov/Archives/edgar/data/1628171/000119312526447193/0001193125-26-447193.txt"
+},
+"contre": null
+},
+{
+"genre": "developpement",
+"ligne": [
+"daraxonrasib",
+"pdac adjuvant"
+],
+"nom": "daraxonrasib × PDAC · adjuvant",
+"quoi": "part de ces clients que CE produit servira, face aux concurrents et aux autres produits de la société",
+"unite": "part",
+"autres": [
+"daraxonrasib × PDAC · adjuvant, durée MOYENNE de paiement d'un client, en ANNÉES",
+"daraxonrasib × PDAC · adjuvant, probabilité de succès"
+],
+"valeurs": {
+"": {
+"bas": 0.35,
+"central": 0.55,
+"haut": 0.75
+}
+},
+"effet": 1076889749.0832002,
+"question": "Le daraxonrasib adjuvant obtiendra-t-il l'approbation et une part significative des patients réséqués porteurs d'une mutation RAS ?",
+"signe": "Un recrutement lent de l'essai adjuvant et des signaux de survie sans récidive peu convaincants, lisibles dans les publications d'essais et les présentations en congrès.",
+"parce_que": "Seuls 15 à 25 % des patients sont résécables au diagnostic, ce qui réduit fortement la population adressable de l'adjuvant même si la récidive est fréquente.",
+"pour": {
+"rang": 855,
+"quoi": "Part des patients qui développent une récidive dans les 2 ans malgré chimiothérapie néoadjuvante et/ou adjuvante",
+"publie": "0.8 part",
+"phrase": "outcomes remain\npoor, with 80% of patients developing recurrent disease within 2\nyears despite neoadjuvant and/or adjuvant chemotherapy",
+"adresse": "https://www.revmed.com/wp-content/uploads/2026/07/ESMO_GI_2026_Ducreux_PDAC_RAS304_TiP_poster_print_version-FINAL.pdf"
+},
+"contre": {
+"rang": 853,
+"quoi": "Part des patients PDAC qui présentent une maladie résécable ou borderline résécable",
+"publie": "0.15 à 0.25 part",
+"phrase": "Approximately 15-25% of patients with PDAC present with resectable\nor borderline resectable disease",
+"adresse": "https://www.revmed.com/wp-content/uploads/2026/07/ESMO_GI_2026_Ducreux_PDAC_RAS304_TiP_poster_print_version-FINAL.pdf"
+}
+}
+],
+"le": "2026-12-24",
+"a_jour": true,
+"en_cours": "",
+"echec": ""
+},
+"scenarios": {
+"possible": true,
+"scenarios": [
+{
+"cause": "L'essai adjuvant RASolute 304 échoue à montrer un bénéfice de survie sans récidive chez les patients réséqués, car la majorité rechute dans les deux ans et le traitement limité à deux ans ne suffit pas à changer l'histoire naturelle.",
+"faits": [
+{
+"rang": 850,
+"quoi": "Durée maximale de traitement adjuvant par daraxonrasib",
+"publie": "2 an",
+"phrase": "Patients randomized to daraxonrasib will continue to receive treatment\nfor a maximum of 2 years or until unacceptable toxicity or disease\nrecurrence, or withdrawal of consent, loss to follow-up, or death,\nwhichever occurs first",
+"adresse": "https://www.revmed.com/wp-content/uploads/2026/07/ESMO_GI_2026_Ducreux_PDAC_RAS304_TiP_poster_print_version-FINAL.pdf"
+},
+{
+"rang": 851,
+"quoi": "Justification de la durée maximale de 2 ans : part des patients qui récidivent dans la première année après chirurgie",
+"publie": "0.5 part",
+"phrase": "≈50% of patients experience\ndisease recurrence within the first year after surgery",
+"adresse": "https://www.revmed.com/wp-content/uploads/2026/07/ESMO_GI_2026_Ducreux_PDAC_RAS304_TiP_poster_print_version-FINAL.pdf"
+},
+{
+"rang": 852,
+"quoi": "Part des patients qui récidivent en deuxième année après chirurgie",
+"publie": "0.25 part",
+"phrase": "an\nadditional ≈25% relapse during the second year, after which the\nrecurrence rate tapers off",
+"adresse": "https://www.revmed.com/wp-content/uploads/2026/07/ESMO_GI_2026_Ducreux_PDAC_RAS304_TiP_poster_print_version-FINAL.pdf"
+}
+],
+"signe": "Absence de séparation des courbes de survie sans récidive à la première analyse intermédiaire ; à lire dans les communiqués de la société et les présentations en congrès.",
+"touches": [
+{
+"nom": "daraxonrasib × PDAC · adjuvant",
+"quoi": "probabilité de succès",
+"sens": "nul",
+"genre": "developpement",
+"ligne": [
+"daraxonrasib",
+"pdac adjuvant"
+],
+"accord": 1.0,
+"jugement": "probabilite_de_succes",
+"mecanisme": "La cause EST l'échec de l'essai adjuvant à montrer un bénéfice de SSP : la probabilité de succès du programme adjuvant tombe à zéro.",
+"unite": "(0-1)",
+"valeurs": {
+"": [
+0.52,
+0.0
+]
+}
+}
+],
+"ventes": {
+"A1": [
+638338197.5359343,
+638338197.5359343
+],
+"A2": [
+1590855750.0000002,
+1590855750.0000002
+],
+"A3": [
+1749941325.0000002,
+1749941325.0000002
+],
+"A4": [
+1749941325.0000002,
+1749941325.0000002
+],
+"A5": [
+1749941325.0000002,
+1749941325.0000002
+]
+},
+"resultat": {
+"A1": [
+-1463578712.3408623,
+-1463578712.3408623
+],
+"A2": [
+-760454654.9999998,
+-760454654.9999998
+],
+"A3": [
+-741444499.7499998,
+-741444499.7499998
+],
+"A4": [
+-843388878.9999998,
+-843388878.9999998
+],
+"A5": [
+-965333258.2499998,
+-965333258.2499998
+]
+},
+"espere": [
+6147706683.34125,
+4581724233.88125
+],
+"caisse": [
+312805821.6017561,
+312805821.6017561
+],
+"a_lever": [
+292527436.64824367,
+292527436.64824367
+],
+"perte": -0.0,
+"perte_a_venir": 1565982449.46
+},
+{
+"cause": "Le daraxonrasib en 1re ligne de PDAC métastatique déçoit à l'essai de phase 3 : la combinaison avec chimiothérapie n'apporte pas le gain de survie observé en 2e ligne, ce qui fait s'effondrer la prévision de ventes de 2,3 milliards de dollars en 2028 et repousse le pic.",
+"faits": [
+{
+"rang": 88,
+"quoi": "Estimation de ventes annuelles de RASONQUE en cas d'extension en 1re ligne PDAC",
+"publie": "2.3e+09 $ sur 365 jours",
+"phrase": "A future expansion of Rasonque into first-line pancreatic ductal adenocarcinoma could set Revolution Medicines up to hit $2.3 billion in sales by 2028, according to Truist Securities.",
+"adresse": "https://www.biospace.com/business/revmeds-rasonque-shatters-analyst-estimates-with-198m-quarter"
+},
+{
+"rang": 810,
+"quoi": "Patients traités par daraxonrasib + GnP en 1L PDAC (effectif d'essai)",
+"publie": "61 unités",
+"phrase": "All treated\npatients\n(n=61)",
+"adresse": "https://www.revmed.com/wp-content/uploads/2026/11/2026-ENA-Daraxon-GnP-_-ORAL-_Nov-17-2026-1.pdf"
+},
+{
+"rang": 813,
+"quoi": "Durée médiane de traitement par daraxonrasib en 1L PDAC (combinaison avec GnP)",
+"publie": "11.3 mois",
+"phrase": "Median (range) treatment duration on daraxonrasib, 11.3 (0.5 - 23.4) months.",
+"adresse": "https://www.revmed.com/wp-content/uploads/2026/11/2026-ENA-Daraxon-GnP-_-ORAL-_Nov-17-2026-1.pdf"
+}
+],
+"signe": "Survie globale médiane de la combinaison 1L inférieure à celle attendue et non-infériorité seulement face à la chimiothérapie ; à lire dans les résultats de l'essai de phase 3 et les notes d'analystes.",
+"touches": [
+{
+"nom": "daraxonrasib × PDAC · 1L",
+"quoi": "part de ces clients que CE produit servira, face aux concurrents et aux autres produits de la société",
+"sens": "baisse",
+"genre": "developpement",
+"ligne": [
+"daraxonrasib",
+"pdac 1l"
+],
+"accord": 1.0,
+"jugement": "clients_par_filtres.part_servie",
+"mecanisme": "Sans gain de survie en 1L, la part de marché 1L que le produit servira face aux concurrents baisse.",
+"unite": "part",
+"valeurs": {
+"": [
+0.435,
+0.32499999999999996
+]
+}
+},
+{
+"nom": "daraxonrasib × PDAC · 1L",
+"quoi": "probabilité de succès",
+"sens": "baisse",
+"genre": "developpement",
+"ligne": [
+"daraxonrasib",
+"pdac 1l"
+],
+"accord": 1.0,
+"jugement": "probabilite_de_succes",
+"mecanisme": "La déception de la phase 3 en 1L réduit la probabilité de succès du programme 1L.",
+"unite": "(0-1)",
+"valeurs": {
+"": [
+0.6,
+0.45
+]
+}
+},
+{
+"nom": "daraxonrasib × PDAC · 1L",
+"quoi": "année du pic",
+"sens": "hausse",
+"genre": "developpement",
+"ligne": [
+"daraxonrasib",
+"pdac 1l"
+],
+"accord": 0.8,
+"jugement": "annee_du_pic",
+"mecanisme": "Le report du pic de ventes 1L repousse l'année du pic.",
+"unite": "année",
+"valeurs": {
+"": [
+2034.0,
+2036.0
+]
+}
+}
+],
+"ventes": {
+"A1": [
+638338197.5359343,
+638338197.5359343
+],
+"A2": [
+1590855750.0000002,
+1590855750.0000002
+],
+"A3": [
+1749941325.0000002,
+1749941325.0000002
+],
+"A4": [
+1749941325.0000002,
+1749941325.0000002
+],
+"A5": [
+1749941325.0000002,
+1749941325.0000002
+]
+},
+"resultat": {
+"A1": [
+-1463578712.3408623,
+-1463578712.3408623
+],
+"A2": [
+-760454654.9999998,
+-760454654.9999998
+],
+"A3": [
+-741444499.7499998,
+-741444499.7499998
+],
+"A4": [
+-843388878.9999998,
+-843388878.9999998
+],
+"A5": [
+-965333258.2499998,
+-965333258.2499998
+]
+},
+"espere": [
+6147706683.34125,
+4778974643.169374
+],
+"caisse": [
+312805821.6017561,
+312805821.6017561
+],
+"a_lever": [
+292527436.64824367,
+292527436.64824367
+],
+"perte": -0.0,
+"perte_a_venir": 1368732040.171876
+},
+{
+"cause": "Le programme d'accès élargi de la FDA, ouvert aux patients atteints de PDAC précédemment traités avant même l'approbation, siphonne la demande de 2e ligne et plus : les patients qui auraient constitué le marché commercial reçoivent le produit gratuitement ou à coût nul, et les stocks constitués par les distributeurs lors du lancement se dégonflent ensuite.",
+"faits": [
+{
+"rang": 26,
+"quoi": "Patients ayant reçu daraxonrasib via le programme d'accès élargi (EAP) FDA",
+"publie": "2000 unités sur 97 jours",
+"phrase": "Since opening the EAP, daraxonrasib has been distributed to physicians on behalf of more than 2,000 patients through participating academic cancer centers and community oncology practices across nearly all 50 U.S. states and Puerto Rico.",
+"adresse": "https://www.sec.gov/Archives/edgar/data/1628171/000119312526335039/0001193125-26-335039.txt"
+},
+{
+"rang": 914,
+"quoi": "Patients ayant reçu daraxonrasib via le programme d'accès élargi (EAP) aux États-Unis",
+"publie": "2000 unités sur 97 jours",
+"phrase": "daraxonrasib has been distributed to physicians on behalf of more than 2,000 patients through participating academic cancer centers and community oncology practices",
+"adresse": "https://www.sec.gov/Archives/edgar/data/1628171/000119312526335039/0001193125-26-335039.txt"
+},
+{
+"rang": 957,
+"quoi": "Patients ayant reçu daraxonrasib via le programme d'accès élargi américain",
+"publie": "2000 unités sur 97 jours",
+"phrase": "daraxonrasib has been distributed to physicians on behalf of more than 2,000 patients through participating academic cancer centers and community oncology practices across nearly all 50 U.S. states and Puerto Rico.",
+"adresse": "https://www.sec.gov/Archives/edgar/data/1628171/000119312526335039/0001193125-26-335039.txt"
+}
+],
+"signe": "Écart entre les patients uniques servis et les ventes reconnues, puis ralentissement brutal des ventes trimestrielles après le premier trimestre ; à lire dans les états financiers trimestriels et les commentaires de la direction sur les stocks de distribution.",
+"touches": [
+{
+"nom": "daraxonrasib × PDAC · 2L+",
+"quoi": "part des clients concernés que la société servira pendant la fenêtre",
+"sens": "baisse",
+"genre": "ventes",
+"ligne": [
+"daraxonrasib",
+"pdac 2l"
+],
+"accord": 1.0,
+"jugement": "clients_prix_duree.part_servie",
+"mecanisme": "Les patients 2L+ reçoivent le produit gratuitement via l'EAP au lieu de l'acheter, réduisant la part du marché commercial que la société sert réellement.",
+"unite": "part",
+"valeurs": {
+"A1": [
+0.55,
+0.3
+],
+"A2": [
+0.5,
+0.25
+],
+"A3": [
+0.55,
+0.35
+],
+"A4": [
+0.55,
+0.35
+],
+"A5": [
+0.55,
+0.35
+]
+}
+},
+{
+"nom": "daraxonrasib × PDAC · 2L+",
+"quoi": "part de la population visée par la ligne",
+"sens": "baisse",
+"genre": "ventes",
+"ligne": [
+"daraxonrasib",
+"pdac 2l"
+],
+"accord": 1.0,
+"jugement": "clients_prix_duree.part_concernee",
+"mecanisme": "La demande adressable en 2L+ est siphonnée par l'EAP avant approbation, réduisant la population visée par la ligne.",
+"unite": "part",
+"valeurs": {
+"A1": [
+0.85,
+0.7
+],
+"A2": [
+0.85,
+0.6
+],
+"A3": [
+0.85,
+0.6
+],
+"A4": [
+0.85,
+0.6
+],
+"A5": [
+0.85,
+0.6
+]
+}
+},
+{
+"nom": "daraxonrasib × PDAC · 2L+",
+"quoi": "croissance à l'horizon",
+"sens": "baisse",
+"genre": "societe",
+"ligne": [
+"daraxonrasib",
+"pdac 2l"
+],
+"accord": 1.0,
+"jugement": "croissance_de_long_terme",
+"mecanisme": "Le dégonflement des stocks de lancement et le siphonnage EAP réduisent la croissance des ventes 2L+ à l'horizon.",
+"unite": "%/an",
+"valeurs": {
+"": [
+0.02,
+0.0
+]
+}
+}
+],
+"ventes": {
+"A1": [
+638338197.5359343,
+395556072.6899384
+],
+"A2": [
+1590855750.0000002,
+561478500.0
+],
+"A3": [
+1749941325.0000002,
+786069899.9999999
+],
+"A4": [
+1749941325.0000002,
+786069899.9999999
+],
+"A5": [
+1749941325.0000002,
+786069899.9999999
+]
+},
+"resultat": {
+"A1": [
+-1463578712.3408623,
+-1694221730.9445586
+],
+"A2": [
+-760454654.9999998,
+-1737219290.0
+],
+"A3": [
+-741444499.7499998,
+-1654980417.0
+],
+"A4": [
+-843388878.9999998,
+-1755853828.0
+],
+"A5": [
+-965333258.2499998,
+-1876727239.0
+]
+},
+"espere": [
+6147706683.34125,
+6147706683.34125
+],
+"caisse": [
+312805821.6017561,
+-3459488339.0599985
+],
+"a_lever": [
+292527436.64824367,
+4976215578.0599985
+],
+"perte": 788960500.1207395,
+"perte_a_venir": 0.0
+}
+],
+"a_refaire": 0,
+"le": "2026-12-24",
+"a_jour": true,
+"en_cours": "",
+"echec": ""
+},
+"resultat": [
+{
+"colonne": "A1",
+"ventes": 638338197.5359343,
+"resultat": -1463578712.3408623,
+"marge": -2.292795132721902
+},
+{
+"colonne": "A2",
+"ventes": 1590855750.0000002,
+"resultat": -760454654.9999998,
+"marge": -0.47801609605396317
+},
+{
+"colonne": "A3",
+"ventes": 1749941325.0000002,
+"resultat": -741444499.7499998,
+"marge": -0.4236967772333736
+},
+{
+"colonne": "A4",
+"ventes": 1749941325.0000002,
+"resultat": -843388878.9999998,
+"marge": -0.48195266146994936
+},
+{
+"colonne": "A5",
+"ventes": 1749941325.0000002,
+"resultat": -965333258.2499998,
+"marge": -0.5516375003316181
+}
+],
+"tous": [
+{
+"genre": "societe",
+"ligne": [
+"#couts",
+"recherche_developpement"
+],
+"nom": "recherche et développement",
+"jugement": "montant_annuel",
+"valeurs": {
+"A1": {
+"bas": 1450000000.0,
+"central": 1550000000.0,
+"haut": 1650000000.0
+},
+"A2": {
+"bas": 1500000000.0,
+"central": 1650000000.0,
+"haut": 1800000000.0
+},
+"A3": {
+"bas": 1500000000.0,
+"central": 1700000000.0,
+"haut": 1900000000.0
+},
+"A4": {
+"bas": 1500000000.0,
+"central": 1750000000.0,
+"haut": 2000000000.0
+},
+"A5": {
+"bas": 1500000000.0,
+"central": 1800000000.0,
+"haut": 2050000000.0
+}
+}
+},
+{
+"genre": "societe",
+"ligne": [
+"#couts",
+"recherche_developpement"
+],
+"nom": "recherche et développement",
+"jugement": "croissance_de_long_terme",
+"valeurs": {
+"": {
+"bas": 0.0,
+"central": 0.03,
+"haut": 0.06
+}
+}
+},
+{
+"genre": "societe",
+"ligne": [
+"#couts",
+"frais_commerciaux_administratifs"
+],
+"nom": "frais commerciaux et administratifs",
+"jugement": "montant_annuel",
+"valeurs": {
+"A1": {
+"bas": 480000000.0,
+"central": 520000000.0,
+"haut": 560000000.0
+},
+"A2": {
+"bas": 550000000.0,
+"central": 620000000.0,
+"haut": 700000000.0
+},
+"A3": {
+"bas": 600000000.0,
+"central": 700000000.0,
+"haut": 800000000.0
+},
+"A4": {
+"bas": 650000000.0,
+"central": 750000000.0,
+"haut": 880000000.0
+},
+"A5": {
+"bas": 650000000.0,
+"central": 820000000.0,
+"haut": 950000000.0
+}
+}
+},
+{
+"genre": "societe",
+"ligne": [
+"#couts",
+"frais_commerciaux_administratifs"
+],
+"nom": "frais commerciaux et administratifs",
+"jugement": "croissance_de_long_terme",
+"valeurs": {
+"": {
+"bas": 0.02,
+"central": 0.04,
+"haut": 0.06
+}
+}
+},
+{
+"genre": "societe",
+"ligne": [
+"#couts",
+"cout_des_ventes"
+],
+"nom": "coût des ventes",
+"jugement": "part_du_chiffre_affaires",
+"valeurs": {
+"A1": {
+"bas": 0.02,
+"central": 0.05,
+"haut": 0.09
+},
+"A2": {
+"bas": 0.021111111111111112,
+"central": 0.051111111111111114,
+"haut": 0.09111111111111111
+},
+"A3": {
+"bas": 0.022222222222222223,
+"central": 0.052222222222222225,
+"haut": 0.09222222222222222
+},
+"A4": {
+"bas": 0.023333333333333334,
+"central": 0.05333333333333334,
+"haut": 0.09333333333333334
+},
+"A5": {
+"bas": 0.024444444444444442,
+"central": 0.05444444444444445,
+"haut": 0.09444444444444444
+}
+}
+},
+{
+"genre": "societe",
+"ligne": [
+"#couts",
+"besoin_en_fonds_de_roulement"
+],
+"nom": "besoin en fonds de roulement",
+"jugement": "montant_annuel",
+"valeurs": {
+"A1": {
+"bas": -80000000.0,
+"central": -60000000.0,
+"haut": -40000000.0
+},
+"A2": {
+"bas": -120000000.0,
+"central": -80000000.0,
+"haut": -50000000.0
+},
+"A3": {
+"bas": -150000000.0,
+"central": -100000000.0,
+"haut": -60000000.0
+},
+"A4": {
+"bas": -150000000.0,
+"central": -110000000.0,
+"haut": -60000000.0
+},
+"A5": {
+"bas": -160000000.0,
+"central": -120000000.0,
+"haut": -70000000.0
+}
+}
+},
+{
+"genre": "societe",
+"ligne": [
+"#couts",
+"remuneration_en_actions"
+],
+"nom": "rémunération en actions",
+"jugement": "montant_annuel",
+"valeurs": {
+"A1": {
+"bas": 270000000.0,
+"central": 280000000.0,
+"haut": 290000000.0
+},
+"A2": {
+"bas": 280000000.0,
+"central": 310000000.0,
+"haut": 340000000.0
+},
+"A3": {
+"bas": 290000000.0,
+"central": 330000000.0,
+"haut": 370000000.0
+},
+"A4": {
+"bas": 300000000.0,
+"central": 350000000.0,
+"haut": 400000000.0
+},
+"A5": {
+"bas": 310000000.0,
+"central": 370000000.0,
+"haut": 420000000.0
+}
+}
+},
+{
+"genre": "societe",
+"ligne": [
+"#couts",
+"remuneration_en_actions"
+],
+"nom": "rémunération en actions",
+"jugement": "croissance_de_long_terme",
+"valeurs": {
+"": {
+"bas": 0.02,
+"central": 0.04,
+"haut": 0.06
+}
+}
+},
+{
+"genre": "societe",
+"ligne": [
+"#couts",
+"investissements_corporels"
+],
+"nom": "investissements corporels",
+"jugement": "montant_annuel",
+"valeurs": {
+"A1": {
+"bas": 18000000.0,
+"central": 25000000.0,
+"haut": 40000000.0
+},
+"A2": {
+"bas": 20000000.0,
+"central": 35000000.0,
+"haut": 55000000.0
+},
+"A3": {
+"bas": 22000000.0,
+"central": 40000000.0,
+"haut": 60000000.0
+},
+"A4": {
+"bas": 23000000.0,
+"central": 40000000.0,
+"haut": 60000000.0
+},
+"A5": {
+"bas": 24000000.0,
+"central": 40000000.0,
+"haut": 60000000.0
+}
+}
+},
+{
+"genre": "societe",
+"ligne": [
+"#couts",
+"besoin_en_fonds_de_roulement"
+],
+"nom": "besoin en fonds de roulement",
+"jugement": "croissance_de_long_terme",
+"valeurs": {
+"": {
+"bas": 0.0,
+"central": 0.03,
+"haut": 0.06
+}
+}
+},
+{
+"genre": "societe",
+"ligne": [
+"#couts",
+"amortissements"
+],
+"nom": "amortissements",
+"jugement": "montant_annuel",
+"valeurs": {
+"A1": {
+"bas": 10000000.0,
+"central": 13000000.0,
+"haut": 17000000.0
+},
+"A2": {
+"bas": 12000000.0,
+"central": 16000000.0,
+"haut": 22000000.0
+},
+"A3": {
+"bas": 15000000.0,
+"central": 20000000.0,
+"haut": 26000000.0
+},
+"A4": {
+"bas": 18000000.0,
+"central": 24000000.0,
+"haut": 30000000.0
+},
+"A5": {
+"bas": 20000000.0,
+"central": 28000000.0,
+"haut": 35000000.0
+}
+}
+},
+{
+"genre": "societe",
+"ligne": [
+"#couts",
+"impot"
+],
+"nom": "impôt sur le résultat",
+"jugement": "montant_annuel",
+"valeurs": {
+"A1": {
+"bas": 0.0,
+"central": 1000000.0,
+"haut": 3000000.0
+},
+"A2": {
+"bas": 0.0,
+"central": 2000000.0,
+"haut": 5000000.0
+},
+"A3": {
+"bas": 0.0,
+"central": 3000000.0,
+"haut": 8000000.0
+},
+"A4": {
+"bas": 0.0,
+"central": 5000000.0,
+"haut": 12000000.0
+},
+"A5": {
+"bas": 0.0,
+"central": 8000000.0,
+"haut": 18000000.0
+}
+}
+},
+{
+"genre": "societe",
+"ligne": [
+"#couts",
+"investissements_corporels"
+],
+"nom": "investissements corporels",
+"jugement": "croissance_de_long_terme",
+"valeurs": {
+"": {
+"bas": 0.0,
+"central": 0.03,
+"haut": 0.06
+}
+}
+},
+{
+"genre": "societe",
+"ligne": [
+"#couts",
+"amortissements"
+],
+"nom": "amortissements",
+"jugement": "croissance_de_long_terme",
+"valeurs": {
+"": {
+"bas": 0.02,
+"central": 0.04,
+"haut": 0.06
+}
+}
+},
+{
+"genre": "societe",
+"ligne": [
+"#couts",
+"impot"
+],
+"nom": "impôt sur le résultat",
+"jugement": "croissance_de_long_terme",
+"valeurs": {
+"": {
+"bas": 0.0,
+"central": 0.03,
+"haut": 0.06
+}
+}
+}
+],
+"developpement": [
+{
+"nom": "daraxonrasib × PDAC · 1L",
+"espere": 3113194444.3125005,
+"probabilite_de_succes": {
+"bas": 0.45,
+"central": 0.6,
+"haut": 0.75
+},
+"annee_de_lancement": {
+"bas": 2028.0,
+"central": 2029.0,
+"haut": 2030.0
+}
+},
+{
+"nom": "daraxonrasib × PDAC · adjuvant",
+"espere": 1565982449.46,
+"probabilite_de_succes": {
+"bas": 0.4,
+"central": 0.52,
+"haut": 0.65
+},
+"annee_de_lancement": {
+"bas": 2029.0,
+"central": 2030.0,
+"haut": 2031.0
+}
+},
+{
+"nom": "daraxonrasib × NSCLC · 2L+ [RAS G12 / RAS mutant]",
+"espere": 1026780300.0,
+"probabilite_de_succes": {
+"bas": 0.45,
+"central": 0.6,
+"haut": 0.75
+},
+"annee_de_lancement": {
+"bas": 2028.0,
+"central": 2029.0,
+"haut": 2030.0
+}
+},
+{
+"nom": "zoldonrasib × PDAC · 1L",
+"espere": 344506584.8812499,
+"probabilite_de_succes": {
+"bas": 0.4,
+"central": 0.55,
+"haut": 0.7
+},
+"annee_de_lancement": {
+"bas": 2028.0,
+"central": 2029.0,
+"haut": 2030.0
+}
+},
+{
+"nom": "zoldonrasib × CRC · 1L [KRAS G12D]",
+"espere": 97242904.6875,
+"probabilite_de_succes": {
+"bas": 0.3,
+"central": 0.45,
+"haut": 0.6
+},
+"annee_de_lancement": {
+"bas": 2029.0,
+"central": 2030.0,
+"haut": 2031.0
+}
+}
+],
+"oublis": {
+"possible": true,
+"liens": [
+{
+"dit": "Durée médiane de traitement par daraxonrasib dans l'essai pivot (proxy de durée d'usage par patient)",
+"publie": "6.2 mois",
+"nom": "ventes de « daraxonrasib × PDAC · 2L+ », cinq prochaines années",
+"mecanisme": "La durée médiane de traitement de 6,2 mois dans l'essai pivot plafonne le nombre de mois facturés par patient en 2L+ PDAC, donc le chiffre d'affaires par patient traité.",
+"poids": "decisif",
+"adresse": "https://www.biopharmabusinessintelligenceunit.com/medicinepharma/fdadaraxonrasib-and-the-expansion-of-ras-targeted-therapy"
+},
+{
+"dit": "Survie globale médiane daraxonrasib vs chimiothérapie dans RASolute 302",
+"publie": "13.2 mois",
+"nom": "ventes de « daraxonrasib × PDAC · 2L+ », cinq prochaines années",
+"mecanisme": "La survie globale de 13,2 mois contre 6,7 mois en 2L PDAC établit l'efficacité du daraxonrasib et soutient l'adoption et le prix dans cette indication, ce qui relève la prévision de ventes.",
+"poids": "decisif",
+"adresse": "https://www.sec.gov/Archives/edgar/data/1628171/000119312526152039/0001193125-26-152039.txt"
+},
+{
+"dit": "Durée maximale de traitement adjuvant par daraxonrasib",
+"publie": "2 an",
+"nom": "ventes de « daraxonrasib × PDAC · 2L+ », cinq prochaines années",
+"mecanisme": "Une durée maximale de traitement adjuvant de 2 ans limite la durée d'usage par patient dans l'indication adjuvante, ce qui plafonne les ventes par patient.",
+"poids": "notable",
+"adresse": "https://www.revmed.com/wp-content/uploads/2026/07/ESMO_GI_2026_Ducreux_PDAC_RAS304_TiP_poster_print_version-FINAL.pdf"
+},
+{
+"dit": "Prise en charge par les plans de santé américains des prescriptions de RASONQUE",
+"publie": "0.9 part",
+"nom": "ventes de « daraxonrasib × PDAC · 2L+ », cinq prochaines années",
+"mecanisme": "Le remboursement par des plans couvrant plus de 90 % des vies PDAC assurées aux États-Unis lève l'obstacle d'accès qui plafonnait le volume de prescriptions remboursées de RASONQUE.",
+"poids": "notable",
+"adresse": "https://www.sec.gov/Archives/edgar/data/1628171/000119312526447193/0001193125-26-447193.txt"
+},
+{
+"dit": "Deux clients représentant la part des ventes nettes de produits",
+"publie": "0.71 part",
+"nom": "besoin en fonds de roulement (montant annuel), cinq prochaines années et niveau normal",
+"mecanisme": "Deux clients concentrant 71 % des ventes nettes rendent le besoin en fonds de roulement dépendant de leurs délais de paiement et de leur poids dans les créances.",
+"poids": "notable",
+"adresse": "https://www.sec.gov/Archives/edgar/data/1628171/000119312526447253/rvmd-20260930.htm"
+},
+{
+"dit": "Deux clients représentant la part des comptes clients",
+"publie": "0.72 part",
+"nom": "besoin en fonds de roulement (montant annuel), cinq prochaines années et niveau normal",
+"mecanisme": "Deux clients représentant 72 % des comptes clients concentrent le risque et le niveau des créances, donc le besoin en fonds de roulement.",
+"poids": "notable",
+"adresse": "https://www.sec.gov/Archives/edgar/data/1628171/000119312526447253/rvmd-20260930.htm"
+},
+{
+"dit": "Part des patients exposés à RASONQUE 6 mois ou plus",
+"publie": "0.52 part",
+"nom": "ventes de « daraxonrasib × PDAC · 2L+ », cinq prochaines années",
+"mecanisme": "52% des patients exposés 6 mois ou plus allonge la durée moyenne d'usage et donc les ventes par patient.",
+"poids": "notable",
+"adresse": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=13a65923-d072-4dac-8620-8eabbf8c3641"
+},
+{
+"dit": "Part de KRAS G12X dans le PDAC",
+"publie": "0.857 part",
+"nom": "ventes de « daraxonrasib × PDAC · 2L+ », cinq prochaines années",
+"mecanisme": "La part de 85,7 % de KRAS G12X dans le PDAC délimite la population éligible au daraxonrasib en 2L+ PDAC, donc le plafond du marché adressable de cette case.",
+"poids": "notable",
+"adresse": "https://www.revmed.com/wp-content/uploads/2025/01/2025-ASCO-GI-Mutation-Frequency-poster-13Jan2025-FINAL-for-uploading.pdf"
+},
+{
+"dit": "Part des patients recevant une deuxième ligne parmi ceux ayant reçu une première ligne",
+"publie": "0.57 part",
+"nom": "ventes de « daraxonrasib × PDAC · 2L+ », cinq prochaines années",
+"mecanisme": "La part de 57 % des patients MPC passant en 2L fixe le réservoir de patients atteignables par le daraxonrasib en 2L+ PDAC.",
+"poids": "notable",
+"adresse": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5553956/"
+},
+{
+"dit": "Part des patients recevant une deuxième ligne parmi ceux ayant reçu une première ligne",
+"publie": "0.49 part",
+"nom": "ventes de « daraxonrasib × PDAC · 2L+ », cinq prochaines années",
+"mecanisme": "La part de 49 % des patients MPC recevant une 2L plafonne le nombre de patients traités par le daraxonrasib en 2L+ PDAC.",
+"poids": "notable",
+"adresse": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5553956/"
+},
+{
+"dit": "Part des patients PDAC métastatique n'ayant reçu aucun traitement systémique anticancéreux dans les 180 jours du diagnostic métastatique (complément du taux traité en 1L)",
+"publie": "0.335 part",
+"nom": "ventes de « daraxonrasib × PDAC · 2L+ », cinq prochaines années",
+"mecanisme": "Un tiers des patients mPAC ne reçoit aucun traitement systémique, ce qui réduit le réservoir de patients pouvant un jour atteindre la 2L+ et donc le plafond de ventes du daraxonrasib.",
+"poids": "notable",
+"adresse": "https://www.frontiersin.org/journals/oncology/articles/10.3389/fonc.2026.1844261/full"
+}
+],
+"ecartes": [],
+"soldes": 0,
+"le": "2026-12-24",
+"a_jour": true,
+"en_cours": "",
+"echec": "",
+"usd": 0.0341,
+"montres": 8
+},
+"ensemble": {
+"jugements": [
+{
+"question": "argent",
+"nature": "objection",
+"variable": "dilution_nette",
+"sens": "moins de dilution",
+"mecanisme": "le plan demande 293 M$ dès 2030-12 ; avec les actions des salariés, il demande 1.0 % d'actions nouvelles par an, l'enquête en retient 4.2 % (cours de 184.72 $ le 2026-12-24)",
+"condition": "",
+"changerait": "une acquisition, une levée de précaution à un cours élevé, ou des dépenses au-dessus du plan ; ces totaux ne comptent pas daraxonrasib × PDAC · 1L, daraxonrasib × PDAC · adjuvant, daraxonrasib × NSCLC · 2L+ [RAS G12 / RAS mutant], zoldonrasib × CRC · 1L [KRAS G12D], zoldonrasib × PDAC · 1L",
+"nom": "",
+"ligne": [
+"#societe",
+"actions"
+],
+"annees": [
+"A1",
+"A2",
+"A3",
+"A4",
+"A5"
+],
+"vu": {
+"A1": [
+0.03,
+0.06,
+0.1
+],
+"A2": [
+0.02,
+0.05,
+0.08
+],
+"A3": [
+0.02,
+0.04,
+0.07
+],
+"A4": [
+0.01,
+0.03,
+0.06
+],
+"A5": [
+0.01,
+0.03,
+0.05
+]
+},
+"propose": {
+"A1": [
+0.00700946151320427,
+0.00700946151320427,
+0.00700946151320427
+],
+"A2": [
+0.007760475246761871,
+0.007760475246761871,
+0.1178061391979211
+],
+"A3": [
+0.008261151069133605,
+0.008261151069133605,
+0.008261151069133605
+],
+"A4": [
+0.008761826891505337,
+0.008761826891505337,
+0.008761826891505337
+],
+"A5": [
+0.009262502713877071,
+0.0165855734593848,
+0.0165855734593848
+]
+},
+"avec": [],
+"corrections": [
+{
+"genre": "societe",
+"rang": 371,
+"ligne": [
+"#societe",
+"actions"
+],
+"jugement": "dilution_nette",
+"annees": [
+"A1"
+],
+"bas": 0.00700946151320427,
+"central": 0.00700946151320427,
+"haut": 0.00700946151320427,
+"motif": "M9, l'argent : le plan demande 293 M$ dès 2030-12 ; avec les actions des salariés, il demande 1.0 % d'actions nouvelles par an, l'enquête en retient 4.2 % (cours de 184.72 $ le 2026-12-24)"
+},
+{
+"genre": "societe",
+"rang": 371,
+"ligne": [
+"#societe",
+"actions"
+],
+"jugement": "dilution_nette",
+"annees": [
+"A2"
+],
+"bas": 0.007760475246761871,
+"central": 0.007760475246761871,
+"haut": 0.1178061391979211,
+"motif": "M9, l'argent : le plan demande 293 M$ dès 2030-12 ; avec les actions des salariés, il demande 1.0 % d'actions nouvelles par an, l'enquête en retient 4.2 % (cours de 184.72 $ le 2026-12-24)"
+},
+{
+"genre": "societe",
+"rang": 371,
+"ligne": [
+"#societe",
+"actions"
+],
+"jugement": "dilution_nette",
+"annees": [
+"A3"
+],
+"bas": 0.008261151069133605,
+"central": 0.008261151069133605,
+"haut": 0.008261151069133605,
+"motif": "M9, l'argent : le plan demande 293 M$ dès 2030-12 ; avec les actions des salariés, il demande 1.0 % d'actions nouvelles par an, l'enquête en retient 4.2 % (cours de 184.72 $ le 2026-12-24)"
+},
+{
+"genre": "societe",
+"rang": 371,
+"ligne": [
+"#societe",
+"actions"
+],
+"jugement": "dilution_nette",
+"annees": [
+"A4"
+],
+"bas": 0.008761826891505337,
+"central": 0.008761826891505337,
+"haut": 0.008761826891505337,
+"motif": "M9, l'argent : le plan demande 293 M$ dès 2030-12 ; avec les actions des salariés, il demande 1.0 % d'actions nouvelles par an, l'enquête en retient 4.2 % (cours de 184.72 $ le 2026-12-24)"
+},
+{
+"genre": "societe",
+"rang": 371,
+"ligne": [
+"#societe",
+"actions"
+],
+"jugement": "dilution_nette",
+"annees": [
+"A5"
+],
+"bas": 0.009262502713877071,
+"central": 0.0165855734593848,
+"haut": 0.0165855734593848,
+"motif": "M9, l'argent : le plan demande 293 M$ dès 2030-12 ; avec les actions des salariés, il demande 1.0 % d'actions nouvelles par an, l'enquête en retient 4.2 % (cours de 184.72 $ le 2026-12-24)"
+}
+]
+},
+{
+"question": "duree",
+"nature": "constat",
+"variable": "croissance_de_long_terme",
+"sens": "un produit sans fin",
+"mecanisme": "« daraxonrasib × PDAC · 2L+ » croît de 2 % par an sans limite, alors que le même produit perd sa protection vers 2043 dans ses autres usages",
+"condition": "copies autorisées vers 2043",
+"changerait": "une protection propre à cet usage, plus longue que les autres",
+"nom": "",
+"ligne": [
+"daraxonrasib",
+"pdac 2l"
+],
+"annees": [
+""
+],
+"vu": {},
+"propose": null,
+"avec": [],
+"corrections": []
+}
+],
+"noir": {
+"genre": "produit",
+"pourquoi": "",
+"produit": "daraxonrasib",
+"usages": 3,
+"perte_a_venir": 5705957193.772501,
+"part": 0.9281440198235578
+},
+"manques": [
+"la marge de dans dix ans ne se lit pas : pas de niveau normal en part des ventes pour recherche et développement, frais commerciaux et administratifs"
+],
+"cours": {
+"valeur": 184.72,
+"le": "2026-12-24"
+}
+},
+"valeur": {
+"version_contrat": "1.0.0",
+"possible": true,
+"pourquoi": "",
+"methode": "produits",
+"methode_dite": "des produits qui ont chacun une fin : leurs ventes, chances comprises, jusqu'à la fin de leur protection, et rien après",
+"taux": {
+"etat_10_ans": 0.0504,
+"le": "2026-12-24",
+"source": "Trésor américain",
+"impot_legal": 0.21,
+"prime": 0.045,
+"taux": 0.095
+},
+"bas": 22.10685081400206,
+"central": 68.5011525258747,
+"haut": 123.27539261165967,
+"cours": {
+"valeur": 184.72,
+"le": "2026-12-24"
+},
+"marge_de_securite": -1.6965969649959738,
+"rendement_au_cours": -0.005826971980779805,
+"suppose": {
+"an": 2042,
+"au_sommet": true,
+"ventes": 20267097696.805885,
+"nous": 8323832812.132027,
+"bas": null,
+"haut": null
+},
+"debats": [
+{
+"nom": "daraxonrasib × PDAC · 1L",
+"genre": "sommet",
+"an": 2034,
+"nous": 3113194444.3125005,
+"il_faudrait": 16558780862.633537,
+"bas": 1463839665.6143835,
+"haut": 7277539939.637225
+},
+{
+"nom": "daraxonrasib × PDAC · 2L+",
+"genre": "ventes",
+"an": 2030,
+"nous": 1749941325.0000002,
+"il_faudrait": 7177579961.321424,
+"bas": 907085910.0386621,
+"haut": 2763973323.8929777
+},
+{
+"nom": "daraxonrasib × PDAC · adjuvant",
+"genre": "sommet",
+"an": 2035,
+"nous": 1565982449.46,
+"il_faudrait": 16959892516.241703,
+"bas": 563220367.8724712,
+"haut": 5297810566.037868
+}
+],
+"leviers": [
+{
+"nom": "daraxonrasib : les ventes",
+"moins": -41.080639181028495,
+"plus": 50.03502462961157
+},
+{
+"nom": "la marge d'un produit réussi, avant recherche",
+"moins": -14.010626717096379,
+"plus": 13.996731005847792
+},
+{
+"nom": "daraxonrasib : les chances de succès",
+"moins": -11.70408552254731,
+"plus": 11.923320526854852
+},
+{
+"nom": "daraxonrasib : le calendrier",
+"moins": -8.700148871062524,
+"plus": 10.030059830922582
+},
+{
+"nom": "daraxonrasib : la fin de protection",
+"moins": -6.017892206093258,
+"plus": 5.074761299960372
+},
+{
+"nom": "recherche et développement",
+"moins": -2.828408831536507,
+"plus": 2.938443544663727
+},
+{
+"nom": "zoldonrasib : les ventes",
+"moins": -2.0330152308217464,
+"plus": 3.191961698130285
+},
+{
+"nom": "daraxonrasib : la croissance de long terme",
+"moins": -1.6940902532355153,
+"plus": 3.016059596321
+}
+],
+"objections": [],
+"scenarios": [
+{
+"dit": "L'essai adjuvant RASolute 304 échoue à montrer un bénéfice de survie sans récidive chez les patients réséqués, car la majorité rechute dans les deux ans et le traitement limité à deux ans ne suffit pas à changer l'histoire naturelle.",
+"valeur": 56.660688617278495
+},
+{
+"dit": "Le daraxonrasib en 1re ligne de PDAC métastatique déçoit à l'essai de phase 3 : la combinaison avec chimiothérapie n'apporte pas le gain de survie observé en 2e ligne, ce qui fait s'effondrer la prévision de ventes de 2,3 milliards de dollars en 2028 et repousse le pic.",
+"valeur": 54.92338556758499
+},
+{
+"dit": "Le programme d'accès élargi de la FDA, ouvert aux patients atteints de PDAC précédemment traités avant même l'approbation, siphonne la demande de 2e ligne et plus : les patients qui auraient constitué le marché commercial reçoivent le produit gratuitement ou à coût nul, et les stocks constitués par les distributeurs lors du lancement se dégonflent ensuite.",
+"valeur": 45.47809193173522
+}
+],
+"issues": [
+{
+"dit": "daraxonrasib échoue dans tous ses usages à venir",
+"valeur": 20.651799505394518
+},
+{
+"dit": "tous les produits à venir réussissent",
+"valeur": 106.47655814376063
+},
+{
+"dit": "tous réussissent, avec des ventes au haut de nos fourchettes",
+"valeur": 160.04366671014748
+},
+{
+"dit": "la recherche continue au rythme prévu sans rien trouver de plus",
+"valeur": 22.09127149922141
+}
+],
+"morceaux": {
+"caisse": 11.982307853974746,
+"plan": -10.493915017845277,
+"suite": 31.450494923729867,
+"apres": 35.56226476601536
+},
+"part_apres_dix_ans": 0.5191484150953891,
+"benefice_annee_2": null,
+"croissance_finale": 0.0,
+"marge_du_metier": 0.1605,
+"alertes": [
+"notre valeur est très loin du cours : relire d'abord daraxonrasib : les ventes ; la marge d'un produit réussi, avant recherche ; daraxonrasib : les chances de succès"
+],
+"manques": [
+"une dépense sans vente chiffrée en face est supposée valoir ce qu'elle coûte après la cinquième année : programmes précoces et plateforme de « RAS(ON) Inhibitors »"
+]
+}
+},
+"publies": [
+{
+"ligne": [
+"#couts",
+"amortissements"
+],
+"nom": "amortissements",
+"variable": "montant_annuel",
+"debut": "2023-01-01",
+"fin": "2023-12-31",
+"genre": "exercice",
+"valeur": 5042000.0
+},
+{
+"ligne": [
+"#couts",
+"amortissements"
+],
+"nom": "amortissements",
+"variable": "montant_annuel",
+"debut": "2024-01-02",
+"fin": "2024-12-31",
+"genre": "exercice",
+"valeur": 6559000.0
+},
+{
+"ligne": [
+"#couts",
+"amortissements"
+],
+"nom": "amortissements",
+"variable": "montant_annuel",
+"debut": "2025-01-01",
+"fin": "2025-12-31",
+"genre": "exercice",
+"valeur": 7780000.0
+},
+{
+"ligne": [
+"#couts",
+"besoin_en_fonds_de_roulement"
+],
+"nom": "besoin en fonds de roulement",
+"variable": "montant_annuel",
+"debut": "2023-01-01",
+"fin": "2023-12-31",
+"genre": "exercice",
+"valeur": -61788000.0
+},
+{
+"ligne": [
+"#couts",
+"besoin_en_fonds_de_roulement"
+],
+"nom": "besoin en fonds de roulement",
+"variable": "montant_annuel",
+"debut": "2024-01-02",
+"fin": "2024-12-31",
+"genre": "exercice",
+"valeur": -54427000.0
+},
+{
+"ligne": [
+"#couts",
+"besoin_en_fonds_de_roulement"
+],
+"nom": "besoin en fonds de roulement",
+"variable": "montant_annuel",
+"debut": "2025-01-01",
+"fin": "2025-12-31",
+"genre": "exercice",
+"valeur": -64616000.0
+},
+{
+"ligne": [
+"#couts",
+"frais_commerciaux_administratifs"
+],
+"nom": "frais commerciaux et administratifs",
+"variable": "montant_annuel",
+"debut": "2023-01-01",
+"fin": "2023-12-31",
+"genre": "exercice",
+"valeur": 75621000.0
+},
+{
+"ligne": [
+"#couts",
+"frais_commerciaux_administratifs"
+],
+"nom": "frais commerciaux et administratifs",
+"variable": "montant_annuel",
+"debut": "2024-01-02",
+"fin": "2024-12-31",
+"genre": "exercice",
+"valeur": 97299000.0
+},
+{
+"ligne": [
+"#couts",
+"frais_commerciaux_administratifs"
+],
+"nom": "frais commerciaux et administratifs",
+"variable": "montant_annuel",
+"debut": "2025-01-01",
+"fin": "2025-12-31",
+"genre": "exercice",
+"valeur": 195037000.0
+},
+{
+"ligne": [
+"#couts",
+"impot"
+],
+"nom": "impôt sur le résultat",
+"variable": "montant_annuel",
+"debut": "2023-01-01",
+"fin": "2023-12-31",
+"genre": "exercice",
+"valeur": 3524000.0
+},
+{
+"ligne": [
+"#couts",
+"impot"
+],
+"nom": "impôt sur le résultat",
+"variable": "montant_annuel",
+"debut": "2024-01-02",
+"fin": "2024-12-31",
+"genre": "exercice",
+"valeur": 753000.0
+},
+{
+"ligne": [
+"#couts",
+"impot"
+],
+"nom": "impôt sur le résultat",
+"variable": "montant_annuel",
+"debut": "2025-01-01",
+"fin": "2025-12-31",
+"genre": "exercice",
+"valeur": 0.0
+},
+{
+"ligne": [
+"#couts",
+"investissements_corporels"
+],
+"nom": "investissements corporels",
+"variable": "montant_annuel",
+"debut": "2023-01-01",
+"fin": "2023-12-31",
+"genre": "exercice",
+"valeur": 7729000.0
+},
+{
+"ligne": [
+"#couts",
+"investissements_corporels"
+],
+"nom": "investissements corporels",
+"variable": "montant_annuel",
+"debut": "2024-01-02",
+"fin": "2024-12-31",
+"genre": "exercice",
+"valeur": 10308000.0
+},
+{
+"ligne": [
+"#couts",
+"investissements_corporels"
+],
+"nom": "investissements corporels",
+"variable": "montant_annuel",
+"debut": "2025-01-01",
+"fin": "2025-12-31",
+"genre": "exercice",
+"valeur": 15990000.0
+},
+{
+"ligne": [
+"#couts",
+"recherche_developpement"
+],
+"nom": "recherche et développement",
+"variable": "montant_annuel",
+"debut": "2023-01-01",
+"fin": "2023-12-31",
+"genre": "exercice",
+"valeur": 423144000.0
+},
+{
+"ligne": [
+"#couts",
+"recherche_developpement"
+],
+"nom": "recherche et développement",
+"variable": "montant_annuel",
+"debut": "2024-01-02",
+"fin": "2024-12-31",
+"genre": "exercice",
+"valeur": 592225000.0
+},
+{
+"ligne": [
+"#couts",
+"recherche_developpement"
+],
+"nom": "recherche et développement",
+"variable": "montant_annuel",
+"debut": "2025-01-01",
+"fin": "2025-12-31",
+"genre": "exercice",
+"valeur": 987332000.0
+},
+{
+"ligne": [
+"#couts",
+"remuneration_en_actions"
+],
+"nom": "rémunération en actions",
+"variable": "montant_annuel",
+"debut": "2023-01-01",
+"fin": "2023-12-31",
+"genre": "exercice",
+"valeur": 61772000.0
+},
+{
+"ligne": [
+"#couts",
+"remuneration_en_actions"
+],
+"nom": "rémunération en actions",
+"variable": "montant_annuel",
+"debut": "2024-01-02",
+"fin": "2024-12-31",
+"genre": "exercice",
+"valeur": 79197000.0
+},
+{
+"ligne": [
+"#couts",
+"remuneration_en_actions"
+],
+"nom": "rémunération en actions",
+"variable": "montant_annuel",
+"debut": "2025-01-01",
+"fin": "2025-12-31",
+"genre": "exercice",
+"valeur": 118389000.0
+},
+{
+"ligne": [
+"#societe",
+"actions"
+],
+"nom": "actions et dilution",
+"variable": "dilution_nette",
+"debut": "2024-01-02",
+"fin": "2024-12-31",
+"genre": "exercice",
+"valeur": 0.48243805744043766
+},
+{
+"ligne": [
+"#societe",
+"actions"
+],
+"nom": "actions et dilution",
+"variable": "dilution_nette",
+"debut": "2025-01-01",
+"fin": "2025-12-31",
+"genre": "exercice",
+"valeur": 0.13349107408620764
+},
+{
+"ligne": [
+"#societe",
+"actions"
+],
+"nom": "actions et dilution",
+"variable": "emissions_nettes_d_actions",
+"debut": "2023-01-01",
+"fin": "2023-12-31",
+"genre": "exercice",
+"valeur": 323706000.0
+},
+{
+"ligne": [
+"#societe",
+"actions"
+],
+"nom": "actions et dilution",
+"variable": "emissions_nettes_d_actions",
+"debut": "2024-01-02",
+"fin": "2024-12-31",
+"genre": "exercice",
+"valeur": 727620000.0
+},
+{
+"ligne": [
+"#societe",
+"actions"
+],
+"nom": "actions et dilution",
+"variable": "emissions_nettes_d_actions",
+"debut": "2025-01-01",
+"fin": "2025-12-31",
+"genre": "exercice",
+"valeur": 0.0
+},
+{
+"ligne": [
+"#societe",
+"flux_disponible"
+],
+"nom": "flux de trésorerie disponible",
+"variable": "flux_de_tresorerie_disponible",
+"debut": "2023-01-01",
+"fin": "2023-12-31",
+"genre": "exercice",
+"valeur": -358301000.0
+},
+{
+"ligne": [
+"#societe",
+"flux_disponible"
+],
+"nom": "flux de trésorerie disponible",
+"variable": "flux_de_tresorerie_disponible",
+"debut": "2024-01-02",
+"fin": "2024-12-31",
+"genre": "exercice",
+"valeur": -567744000.0
+},
+{
+"ligne": [
+"#societe",
+"flux_disponible"
+],
+"nom": "flux de trésorerie disponible",
+"variable": "flux_de_tresorerie_disponible",
+"debut": "2025-01-01",
+"fin": "2025-12-31",
+"genre": "exercice",
+"valeur": -913731000.0
+},
+{
+"ligne": [
+"#societe",
+"tresorerie"
+],
+"nom": "trésorerie et financement",
+"variable": "mois_de_survie",
+"debut": "2026-01-01",
+"fin": "2026-09-30",
+"genre": "periode",
+"valeur": 47.95352242618451
+},
+{
+"ligne": [
+"#societe",
+"tresorerie"
+],
+"nom": "trésorerie et financement",
+"variable": "tresorerie_nette",
+"debut": "2026-01-01",
+"fin": "2026-09-30",
+"genre": "periode",
+"valeur": 2591194000.0
+},
+{
+"ligne": [
+"daraxonrasib",
+"pdac 2l"
+],
+"nom": "daraxonrasib × PDAC · 2L+",
+"variable": "chiffre_affaires_de_la_ligne",
+"debut": "2025-01-01",
+"fin": "2025-12-31",
+"genre": "exercice",
+"valeur": 0.0
+},
+{
+"ligne": [
+"daraxonrasib",
+"pdac 2l"
+],
+"nom": "daraxonrasib × PDAC · 2L+",
+"variable": "chiffre_affaires_de_la_ligne",
+"debut": "2026-01-01",
+"fin": "2026-09-30",
+"genre": "periode",
+"valeur": 197559000.0
+},
+{
+"ligne": [
+"ras on inhibitors",
+""
+],
+"nom": "RAS(ON) Inhibitors",
+"variable": "chiffre_affaires_de_la_ligne",
+"debut": "2025-01-01",
+"fin": "2025-12-31",
+"genre": "exercice",
+"valeur": 0.0
+},
+{
+"ligne": [
+"ras on inhibitors",
+""
+],
+"nom": "RAS(ON) Inhibitors",
+"variable": "chiffre_affaires_de_la_ligne",
+"debut": "2026-01-01",
+"fin": "2026-09-30",
+"genre": "periode",
+"valeur": 197559000.0
+}
+]
+}

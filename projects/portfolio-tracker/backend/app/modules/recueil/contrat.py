@@ -324,6 +324,13 @@ async def relever_le_courrier(*, depot: Depot, emetteurs_depot: Any, outils: Out
                                            emetteur=emetteur, le=le)
 
 
+async def depots_depuis(*, emetteurs_depot: Any, outils: Outils, emetteur: str, depuis: str) -> dict[str, Any]:
+    """Ce que la société a déposé à partir de cette date (rapports, annonces importantes, convocation), listé sans rien collecter ni payer (M11) : `registre` vide si aucun registre
+    officiel ne liste les annonces de cette société, `panne` si celui qui les liste n'a pas répondu — jamais confondu avec « rien de nouveau »."""
+    from . import coeur
+    return await coeur.depots_depuis(emetteurs_depot=emetteurs_depot, outils=outils, emetteur=emetteur, depuis=depuis)
+
+
 async def documents_du_courrier(depot: Depot, emetteur: str) -> dict[str, dict[str, str]]:
     """Les documents arrivés par le relevé du courrier (empreinte → courrier, genre, identifiant, dates) : ceux que
     la carte ne compte pas dans sa clé de relevé et qu'elle nomme à l'écran."""
@@ -484,7 +491,7 @@ __all__ = [
     "pas_evaluation", "sujet_mots_max", "OutilsReels", "outils_reels", "evaluateur_reel", "modele_reel", "genres",
     "VERSION_CONTRAT", "VERSIONS_LUES", "Demande", "Provenance", "Qualification", "Document", "Indisponibilite",
     "Reponse", "Recueil", "Depot", "DepotMemoire", "depot_base", "lire_recueil", "lire_contenu", "collecter",
-    "traiter_les_travaux", "relever_le_courrier", "documents_du_courrier", "evaluer_les_sources_rencontrees", "vue_ecran", "pas_collecte", "Envoi",
+    "traiter_les_travaux", "relever_le_courrier", "depots_depuis", "documents_du_courrier", "evaluer_les_sources_rencontrees", "vue_ecran", "pas_collecte", "Envoi",
     "VueTravaux", "vue_travaux", "ranger_envoi", "DemandeRefusee", "Contexte", "Resultat", "FAIT",
     "INDISPONIBLE", "EN_COURS", "ECHEC",
 ]

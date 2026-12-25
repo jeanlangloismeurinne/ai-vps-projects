@@ -16,6 +16,10 @@ RG="app/modules/carte/rangement.py"
 ET="app/modules/etude/coeur.py"
 
 mutations=(
+"$SEC¦if l[\"filingDate\"] >= depuis and l¦if l¦[C8] les dépôts depuis la date"
+"$SEC¦ and l[\"form\"].removesuffix(ref[\"suffixe_amendement\"]) in genre], \"\"¦ and l[\"form\"] in genre], \"\"¦[C8] les dépôts depuis la date"
+"$SEC¦            return [], ou¦            return [], \"\"¦[C8] un registre injoignable"
+"$SEC¦dossier=l[\"accessionNumber\"].replace(\"-\", \"\")¦dossier=l[\"accessionNumber\"]¦[C8] chacun avec son adresse"
 # [C1] un dépôt déjà rangé est relancé quand même.
 "$RC¦        if await depot.parties_rangees(emetteur, adaptateur.nom, d.identifiant):¦        if False:¦[C1] le dernier rapport périodique déjà rangé : rien relancé"
 # [C1] tous les travaux répondus sont relancés, quel que soit leur genre.

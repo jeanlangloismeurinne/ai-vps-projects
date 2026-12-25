@@ -33,7 +33,7 @@ logger = logging.getLogger(__name__)
 router = APIRouter(tags=["enquete-v2"])
 
 
-async def _page(conn: Any, emetteur: str, **kw: Any) -> dict:
+async def page_du_dossier(conn: Any, emetteur: str, **kw: Any) -> dict:
     vue = await M8.page_de_synthese(M8.depots_de_la_page(conn), await T.classeur_du_dossier(T.monde_en_base(conn), emetteur), le=date.today().isoformat(), **kw)
     if vue.get("page"):
         # M9 : les mêmes chiffres éprouvés ensemble, vos corrections comprises.
@@ -71,7 +71,7 @@ async def _valeur(vue: dict, cours_: dict | None, comparables: Any, corrections:
 @router.get("/v2/emetteurs/{emetteur}/enquete")
 async def vue_enquete(emetteur: str) -> dict:
     async with get_db_session() as conn:
-        return await _page(conn, emetteur)
+        return await page_du_dossier(conn, emetteur)
 
 
 class Corps(BaseModel):
@@ -84,7 +84,7 @@ class Corps(BaseModel):
 async def apercu(emetteur: str, corps: Corps) -> dict:
     async with get_db_session() as conn:
         try:
-            return await _page(conn, emetteur, cle=corps.cle, corrections=corps.corrections)
+            return await page_du_dossier(conn, emetteur, cle=corps.cle, corrections=corps.corrections)
         except M8.accord_refuse() as e:
             raise HTTPException(409, detail=str(e)) from None
 
@@ -96,7 +96,7 @@ async def cours(emetteur: str) -> dict:
             manque = await T.relever_le_cours(conn, emetteur, le=date.today().isoformat())
         if manque:
             raise HTTPException(409, detail=f"Aucun cours relevé : {manque}")
-        return await _page(conn, emetteur)
+        return await page_du_dossier(conn, emetteur)
 
 
 _TACHES: set[asyncio.Task] = set()
@@ -132,4 +132,4 @@ async def accord(emetteur: str, corps: Corps) -> dict:
                                            auteur=T.UTILISATEUR, le=date.today().isoformat())
         except (M8.accord_refuse(), CLASSEUR.GesteRefuse) as e:
             raise HTTPException(409, detail=str(e)) from None
-        return {**await _page(conn, emetteur), "entres": n}
+        return {**await page_du_dossier(conn, emetteur), "entres": n}

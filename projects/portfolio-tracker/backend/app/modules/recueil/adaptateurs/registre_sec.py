@@ -195,6 +195,20 @@ class RegistreSec:
         d = max(lignes, key=lambda l: (l["filingDate"], l["accessionNumber"]))
         return Dernier(identifiant=d["accessionNumber"], depose_le=d["filingDate"], formulaire=d["form"])
 
+    async def depots_depuis(self, fiche: Any, transport: Transport, genres: Sequence[str], depuis: str) -> tuple[list[dict[str, str]], str] | None:
+        """La veille d'un titre décidé : les dépôts de ces genres faits à partir de `depuis`, amendements compris, listés sans être collectés (une lecture, gratuite) ; et ce qui a
+        manqué. None : la société n'est pas à ce registre."""
+        ref, numero = _ref(), self._numero(fiche)
+        if numero is None:
+            return None
+        depots, ou = await self._depots(transport, numero)
+        if depots is None:
+            return [], ou
+        genre = {f: g for g in reversed(genres) if g in ref["genres"] for f in ref["genres"][g].get("formulaires", ())}
+        return [{"identifiant": l["accessionNumber"], "depose_le": l["filingDate"], "formulaire": l["form"], "genre": genre[l["form"].removesuffix(ref["suffixe_amendement"])],
+                 "adresse": ref["adresses"]["document"].format(numero=int(numero), dossier=l["accessionNumber"].replace("-", ""), document=l["primaryDocument"])}
+                for l in self._lignes(depots) if l["filingDate"] >= depuis and l["form"].removesuffix(ref["suffixe_amendement"]) in genre], ""
+
     def _lignes(self, depots: Mapping[str, Any]) -> list[dict[str, str]]:
         r = (depots.get("filings") or {}).get("recent") or {}
         n = len(r.get("accessionNumber") or [])

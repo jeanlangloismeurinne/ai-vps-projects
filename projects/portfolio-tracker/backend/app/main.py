@@ -59,7 +59,7 @@ app.include_router(portfolio_v2.router)
 app.include_router(calendar_v2.router)
 
 # V2 routers (flow_version='v2', espace disjoint — chaîne d'analyse curator→research→bull/bear→synthèse)
-from app.api import analysis_v2, carte_v2, classeur_v2, comparables_v2, comptes_v2, emetteurs_v2, enquete_v2, etude_v2, filtres_v2, knowledge_v2, parcours_v2, valorisation_v2, nasdaq as nasdaq_api
+from app.api import analysis_v2, carte_v2, classeur_v2, comparables_v2, comptes_v2, emetteurs_v2, enquete_v2, etude_v2, filtres_v2, knowledge_v2, parcours_v2, seance_v2, valorisation_v2, nasdaq as nasdaq_api
 app.include_router(analysis_v2.router)
 app.include_router(knowledge_v2.router)
 app.include_router(parcours_v2.router)
@@ -72,6 +72,7 @@ app.include_router(carte_v2.router)
 app.include_router(classeur_v2.router)
 app.include_router(enquete_v2.router)
 app.include_router(comparables_v2.router)
+app.include_router(seance_v2.router)
 app.include_router(nasdaq_api.router)
 
 
@@ -136,6 +137,11 @@ async def startup():
         _releve_des_cours,
         CronTrigger(day_of_week="mon-fri", hour=22, minute=40, timezone="Europe/Paris"),
         id="releve_des_cours", replace_existing=True,
+    )
+    scheduler.add_job(
+        _veille_des_decisions,
+        CronTrigger(day_of_week="mon-fri", hour=22, minute=55, timezone="Europe/Paris"),
+        id="veille_des_decisions", replace_existing=True,
     )
     scheduler.add_job(
         _check_price_alerts_v1,
@@ -246,6 +252,24 @@ async def _releve_des_cours():
                     logger.info("cours %s : %s", e.etude.dossier, manque)
             except Exception:  # noqa: BLE001 — une société sans cours n'empêche pas les autres
                 logger.exception("cours %s : relevé en échec", e.etude.dossier)
+
+
+async def _veille_des_decisions():
+    """M11 : chaque société sur laquelle vous avez décidé, une fois par jour de bourse, après le relevé des cours. Gratuit : rien n'est collecté ni lu par un modèle."""
+    from datetime import datetime
+    from zoneinfo import ZoneInfo
+    from app.api.seance_v2 import veiller
+    from app.db.database import get_db_session
+    from app.modules.seance import contrat as S
+    le = datetime.now(ZoneInfo("Europe/Paris")).date().isoformat()
+    async with get_db_session() as conn:
+        for e in await S.depot_base(conn).emetteurs():
+            try:
+                for c in await veiller(conn, e, le=le):
+                    if c["niveau"] != S.DIT:
+                        logger.info("veille %s : %s — %s", e, c["niveau"], c["dit"])
+            except Exception:  # noqa: BLE001 — une société en panne n'empêche pas les autres
+                logger.exception("veille %s : passage en échec", e)
 
 
 async def _travail_de_fond():

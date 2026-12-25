@@ -154,6 +154,15 @@ chk(lambda: "L2: Revenue for the quarter was $260.0 million." in CH.texte and "=
 petit = copy.deepcopy(REF)
 petit["dossier"]["caracteres_max"] = 700
 CHP = (run(dossier(referentiel_=petit)) or (None, None))[1]
+
+
+async def sans_date():
+    d = M3.DepotMemoire()
+    for x in (lecture("doc-n", "annonces_importantes", "", ["Next release: February 26, 2099", "Rueil, October 16, 2026"]), lecture("doc-o", "annonces_importantes", "2026-10-01", ["Issued November 9, 2026"]),
+              lecture("doc-p", "annonces_importantes", "", ["No date here"])):
+        await d.ranger_lecture(*x)
+    return [(x.empreinte, x.publie_le) for x in (await R.chemise(d, emetteur="Fictive")).documents]
+chk(lambda: asyncio.run(sans_date()) == [("doc-n", "2026-10-16"), ("doc-o", "2026-10-01"), ("doc-p", "")], "[L9] un document que son site ne date pas prend la date qu'il écrit en tête, et sa place ; celle de la source prime")
 chk(lambda: any(e == "doc-d" and "plafond" in m for e, _, m in CHP.omis) and "doc-b" in {x.empreinte for x in CHP.documents}, "[L9] au-delà du plafond : omis en entier, nommé, jamais coupé")
 
 

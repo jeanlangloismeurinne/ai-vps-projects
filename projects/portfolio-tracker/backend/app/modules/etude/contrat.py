@@ -245,6 +245,18 @@ async def relever_les_decoupages(monde: Monde, dossier: str, *, carte: str, mode
     await CARTE.demander_les_decoupages(monde.cartes, dossier, connaissance=monde.connaissance, fiche=await E.lire_fiche(monde.emetteurs, dossier), modele=modele, carte=carte, le=le)
 
 
+async def raison_sociale_du_dossier(connexion: Any, dossier: str) -> str:
+    from app.modules.emetteurs import contrat as E
+    return (await E.lire_fiche(E.depot_base(connexion), dossier)).raison_sociale
+
+
+async def depots_du_dossier(connexion: Any, dossier: str, *, depuis: str) -> dict[str, Any]:
+    """Ce que la société a déposé à son registre à partir de cette date (M11) : listé, gratuit, rien n'est collecté."""
+    from app.modules.emetteurs import contrat as E
+    from app.modules.recueil import contrat as R
+    return await R.depots_depuis(emetteurs_depot=E.depot_base(connexion), outils=R.outils_reels(clef_moteur=""), emetteur=dossier, depuis=depuis)
+
+
 async def comparables_du_dossier(connexion: Any, dossier: str) -> dict[str, Any]:
     """À qui la société se compare (module « Comparables ») : la liste d'aujourd'hui, avec la fiche de l'émetteur. Rien de payant."""
     from app.modules.comparables import contrat as Q

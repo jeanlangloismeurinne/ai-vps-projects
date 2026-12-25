@@ -14,6 +14,7 @@ D=app/modules/jugements/duree.py
 O=app/modules/jugements/noir.py
 E=app/modules/jugements/debats.py
 mutations=(
+"$E¦\"adresse\", \"publie_le\")} if d¦\"adresse\")} if d¦[J15] relu avec nos chiffres"
 "$E¦        xs = sorted(xs, key=_poids, reverse=True)¦        pass¦[J15] les débats"
 "$E¦(\"#couts\",) if j[\"ligne\"][0] == \"#couts\" else¦¦[J15] les coûts ne font"
 "$E¦float(f\"{j['effet']:.1e}\")¦j[\"effet\"]¦[J15] les coûts ne font"

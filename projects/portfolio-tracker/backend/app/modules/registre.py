@@ -152,6 +152,13 @@ MODULES: tuple[Module, ...] = (
         lit=("comparables",),                    # la marge du métier, son usure, la marge d'un produit réussi
     ),
     Module(
+        nom="seance",
+        rend="Le mémo d'une société (projection de M8, M9 et M10 par le code), votre décision au procès-verbal avec la photo de ce que vous avez lu, et ce que la "
+             "surveillance a constaté depuis (M11) ; sans modèle ni dépense.",
+        prefixe_tables="seance_",    # `memo_`, `decision_` et `comite_` percutent l'ancien code
+        lit=(),                      # la page et le classeur lui sont donnés par l'appelant
+    ),
+    Module(
         nom="recherche",
         rend="La recherche ciblée d'un émetteur (M8) : pour chaque hypothèse commandée par le classeur, trois valeurs "
              "avec leur pièce, ou la méthode qui les a produites, ou les recherches faites et une méthode de rechange ; "

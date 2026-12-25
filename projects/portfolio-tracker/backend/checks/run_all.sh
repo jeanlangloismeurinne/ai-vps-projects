@@ -64,6 +64,7 @@ BASE="
   check_travaux_persist
   check_jugements_persist
   check_comparables_persist
+  check_seance_persist
   check_hypotheses_persist
   check_residu_persist
 "

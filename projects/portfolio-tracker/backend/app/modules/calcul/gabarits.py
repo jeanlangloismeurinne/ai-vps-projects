@@ -288,6 +288,12 @@ def a_juger(n,o):
     if o.get("_autre_annee"): j=j+["passage_depense_visee"]; sans=sans|{"depense_visee"}
     return j+[f"passage_{c}" for c,v in o.items() if c not in sans and not c.startswith("_") and c in DEF[n]["cases"] and v[5]["ecart"]!="identique"
               and c not in ("croissances_observees","clients_deja_servis")]
+_SEQUENTIELLE=re.compile(r"s[ée]quenti|trimestre sur l.autre|trimestre pr[ée]c[ée]dent|(?:previous|prior|preceding) quarter|quarter.over.quarter|\bq/q\b|\bqoq\b",re.I)
+_SUR_UN_AN=re.compile(r"annuel|sur un an|year.over.year|year.on.year|a year ago|\by/y\b|\byoy\b",re.I)
+def sur_un_an(g):
+    """Une croissance publiée se mesure sur la même période de l'an passé, sauf si elle dit « séquentielle » (constaté le 2026-12-25 : +8 % sur un an, prolongés comme +8 % PAR TRIMESTRE)."""
+    if g.comptes: return False                       # calculée par le code, d'un trimestre sur l'autre
+    return True if _SUR_UN_AN.search(g.quoi) else not (_SEQUENTIELLE.search(g.quoi) or _SEQUENTIELLE.search(g.origine))
 def reperes(n,o,F,milieu):
     r=list(o.get("_reperes") or ())
     if n=="prolonger_les_ventes":
@@ -295,6 +301,15 @@ def reperes(n,o,F,milieu):
         nq=((milieu-(pr[0]+(pr[1]-pr[0])/2)).days/91.3) if pr else 3.0
         o["_trimestres"]=nq
         gs=[F[f].central for f in o["croissances_observees"][4]]
+        ans=[g.central for g in (F[f] for f in o["croissances_observees"][4]) if sur_un_an(g)]
+        if ans:                                      # deux mesures différentes ne se lisent pas dans la même liste : celle sur un an est ramenée au trimestre
+            t=lambda g: (1+max(g,-.9))**.25-1
+            suite=[F[f].central for f in o["croissances_observees"][4] if not sur_un_an(F[f])]
+            m=st.median(ans)
+            return [f"croissances publiées SUR UN AN (chacune face à la même période de l'année d'avant, jamais d'un trimestre sur l'autre) : {', '.join(f'{100*g:+.0f} %' for g in ans)} ; "
+                    f"le rythme PAR TRIMESTRE qui y mène : {', '.join(f'{100*t(g):+.1f} %' for g in ans)}",
+                    *([f"croissances observées d'un trimestre sur l'autre : {', '.join(f'{100*g:+.0f} %' for g in suite)}"] if suite else []),
+                    f"distance à couvrir : {nq:.1f} trimestres ; {100*t(m):+.1f} % par trimestre donne × {(1+t(m))**nq:.2f}, le double × {(1+2*t(m))**nq:.2f}, zéro × 1.00"]
         r=[f"croissances observées d'un trimestre sur l'autre, de la plus récente à la plus ancienne si le carnet le dit : {', '.join(f'{100*g:+.0f} %' for g in gs)}",
            f"distance à couvrir : {nq:.1f} trimestres ; +5 % par trimestre donne × {1.05**nq:.2f}, +10 % × {1.1**nq:.2f}, +20 % × {1.2**nq:.2f}"]
     if n=="clients_prix_duree":

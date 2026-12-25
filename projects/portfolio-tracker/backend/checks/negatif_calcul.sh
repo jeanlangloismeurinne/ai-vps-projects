@@ -4,6 +4,11 @@ set -u
 cd "$(dirname "$0")/.." || exit 1
 CHECK="checks/check_calcul.py"
 mutations=(
+"app/modules/calcul/gabarits.py¦        if ans: ¦        if False: ¦[K5] une croissance publiée sans"
+"app/modules/calcul/gabarits.py¦            t=lambda g: (1+max(g,-.9))**.25-1¦            t=lambda g: g¦[K5] une croissance publiée sans"
+"app/modules/calcul/gabarits.py¦    return True if _SUR_UN_AN.search(g.quoi) else not¦    return not¦[K5] une croissance publiée sans"
+"app/modules/calcul/gabarits.py¦not (_SEQUENTIELLE.search(g.quoi) or _SEQUENTIELLE.search(g.origine))¦True¦[K5] dite séquentielle"
+"app/modules/calcul/gabarits.py¦    if g.comptes: return False ¦    if False: return False ¦[K5] dite séquentielle"
 "app/modules/calcul/coeur.py¦            if n.value != 1 or isinstance(n.value, bool):¦            if False:¦[K1] nombre écrit"
 "app/modules/calcul/coeur.py¦    if d != dict(question.dimension):¦    if False:¦[K1] une durée oubliée"
 "app/modules/calcul/coeur.py¦    if not any(t[k].genre == C.FAIT for k in util):¦    if False:¦[K1] une formule sans fait"

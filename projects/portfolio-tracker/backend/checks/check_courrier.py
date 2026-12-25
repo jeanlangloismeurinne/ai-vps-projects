@@ -14,6 +14,7 @@ et ses chiffres ; il ne redessine pas les métiers de la société, sauf si elle
   [C6] un document du courrier ne change pas la clé de relevé de la carte ; un segment publié nouveau la change ;
        au dossier, la carte n'est pas relevée de nouveau
   [C7] l'écran de la carte nomme les documents du courrier arrivés depuis elle
+  [C8] la veille d'une société décidée (M11) liste les dépôts depuis une date, sans rien collecter ; registre en panne ou absent : dit
 
 Lot C bis — « relever la carte avec ces documents » (votre bouton, migration 073) :
   [L1] votre demande nomme les documents du courrier non lus par la carte en vigueur ; refusée, rien rangé, si la
@@ -70,6 +71,21 @@ async def relever(rd, ed, outils, em=EM):
 
 async def statuts(rd, em=EM):
     return {t["demande"]["genre"]: t for t in await rd.travaux(em)}
+
+
+async def veille():
+    """Un autre monde, où rien n'est demandé : la veille ne lit que la liste des dépôts."""
+    ed, rd = E.DepotMemoire(), R.DepotMemoire()
+    await RC.fiches(ed)
+    t = RC.Transport(RC.monde())
+    ETRANGER = ("4", "2026-11-10", "2026-11-09", "0009000002-26-000014", "initie.xml")
+    ANNONCE = ("8-K", "2026-11-12", "2026-11-12", "0009000002-26-000015", "fanc-8k.htm")
+    lire = lambda depuis, em=EM: R.depots_depuis(emetteurs_depot=ed, outils=RC.Outils(t), emetteur=em, depuis=depuis)  # noqa: E731
+    t.pages[RC.u_depots(N)] = [lister(ANNONCE, ETRANGER, NOUVEAU2, AMENDEMENT, ILLISIBLE)]
+    tout = await lire("2026-09-01")
+    t.pages[RC.u_depots(N)] = [RC.AD.Lu(503)]
+    panne = await lire("2026-09-01")
+    return tout, panne, list(await rd.travaux(EM)), [u for u in t.lectures if "/Archives/" in u]
 
 
 async def scenario():
@@ -438,6 +454,11 @@ def main() -> int:
             "[L6] l'écran dit la carte relevée après votre demande", str(ra))
     b.check([d["empreinte"] for d in ol["ecran_apres"].get("non_lus", [])] == ["doc-apres"],
             "[L6] le courrier arrivé après est nommé, à demander de nouveau", str(ol["ecran_apres"].get("non_lus", [])))
+    tout, panne, travaux, lus = RC.run(veille(), n=4)
+    b.check([(d["identifiant"], d["genre"]) for d in tout["depots"]] == [("0009000002-26-000015", "annonces_importantes"), (NOUVEAU2[3], "comptes_intermediaires"), (AMENDEMENT[3], "comptes_intermediaires")]
+            and tout["panne"] == "", "[C8] les dépôts depuis la date, amendements compris ; ni les plus anciens, ni les opérations des initiés", str(tout))
+    b.check(tout["depots"][0]["adresse"] == RC.u_doc(N, "0009000002-26-000015", "fanc-8k.htm") and travaux == [] and lus == [], "[C8] chacun avec son adresse ; rien n'est demandé ni téléchargé", str(lus))
+    b.check(panne["depots"] == [] and "503" in panne["panne"] and panne["registre"] != "", "[C8] un registre injoignable est une panne dite, pas une absence de nouvelle", str(panne))
     api = (BACKEND / "app" / "api" / "carte_v2.py").read_text(encoding="utf-8")
     b.check('"/v2/emetteurs/{emetteur}/carte/releve"' in api and "CARTE.demander_releve_courrier(" in api
             and "CARTE.ReleveRefuse" in api, "[L6] la route du bouton existe et dit ses refus")

@@ -431,6 +431,16 @@ async def relever_le_courrier(*, depot: Depot, emetteurs_depot: Any, outils: Any
     return []
 
 
+async def depots_depuis(*, emetteurs_depot: Any, outils: Any, emetteur: str, depuis: str) -> dict[str, Any]:
+    fiche = await E.lire_fiche(emetteurs_depot, emetteur)
+    for a in _adaptateurs(outils):
+        if hasattr(a, "depots_depuis"):
+            lu = await a.depots_depuis(fiche, outils.transport, tuple(referentiel()["veille"]["genres"]), depuis)
+            if lu is not None:
+                return {"registre": a.nom, "depots": lu[0], "panne": lu[1]}
+    return {"registre": "", "depots": [], "panne": ""}
+
+
 async def documents_du_courrier(depot: Depot, emetteur: str) -> dict[str, dict[str, str]]:
     """Les documents ARRIVÉS par le relevé du courrier : ceux dont la première réponse qui les cite porte la marque
     d'un dépôt. empreinte → {courrier, genre, identifiant, publie_le, collecte_le}."""

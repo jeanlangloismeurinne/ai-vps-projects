@@ -301,6 +301,12 @@ t5, _ = types([{"gabarit": "prolonger_les_ventes", "utilisable": True, "cases": 
 t6, _ = types([{"gabarit": "prolonger_les_ventes", "utilisable": True, "cases": cas(ventes_recentes=["F1"], croissances_observees=["F9"])}], {"croissance_par_trimestre": tr(.08, .13, .2)}, [N1, F["F9"]])
 chk(lambda: t5.trio is None and any("prévision des ventes" in x for x in t5.motifs) and t6.trio is None and any("il faut « croissance »" in x for x in t6.motifs),
     "[K5] une case refuse la prévision d'un tiers ou une autre unité")
+def lues(quoi, v=.08, **kw):
+    r = types([PROL], {"croissance_par_trimestre": tr(.01, .02, .03)}, [N1, N0, g("F3", v, UN, quoi, unite="croissance", debut="2026-07-01", fin="2026-09-30", **kw)])[0].retenus
+    return r[0].lectures if r else ("",)
+AN = lues("Croissance organique du chiffre d'affaires au T3")
+chk(lambda: "SUR UN AN" in AN[0] and "+1.9 %" in AN[0] and "SUR UN AN" in lues("croissance annuelle", origine="« up 21% from the previous quarter and up 110% from a year ago »")[0], "[K5] une croissance publiée sans autre mention est sur un an : le code la ramène au trimestre")
+chk(lambda: all("SUR UN AN" not in x[0] and "+8 %" in x[0] for x in (lues("croissance séquentielle"), lues("croissance", origine="« up 8% from the previous quarter »"), lues("croissance", source=C.COMPTES))), "[K5] dite séquentielle, ou calculée par le code, elle se lit telle quelle")
 MUET = [MED[0], g("F2", .46, UN, "reçoivent une 2e ligne — États-Unis, base non dite", unite="part"), *MED[2:4]]
 def base_muette(faits):
     return types([{**CPR, "cases": cas(population=["F1"], part_concernee=["F2"], prix=["F3"], duree=["F4"])}], {**JP, "part_concernee": tr(.3, .34, .4)}, faits)[0]

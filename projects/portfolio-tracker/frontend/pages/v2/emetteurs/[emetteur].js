@@ -330,7 +330,10 @@ export default function FicheEmetteur() {
     <div className="space-y-6">
       <div>
         <Link href="/v2/emetteurs" className="text-xs text-gray-500 hover:text-gray-300">← Émetteurs et sources</Link>
-        <h1 className="text-xl font-bold text-white mt-1">Fiche de l&apos;émetteur</h1>
+        <div className="flex flex-wrap items-center justify-between gap-2">
+          <h1 className="text-xl font-bold text-white mt-1">Fiche de l&apos;émetteur</h1>
+          {emetteur && <Link href={`/v2/emetteurs/${encodeURIComponent(emetteur)}/memo`} className={BTN}>Mémo et décision</Link>}
+        </div>
       </div>
 
       {err && <ErrorState detail={err} />}

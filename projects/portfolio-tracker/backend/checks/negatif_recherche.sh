@@ -8,6 +8,9 @@ DO=app/modules/recherche/dossier.py
 DH=app/modules/recherche/dehors.py
 OG=app/modules/ordres/contrat.py
 mutations=(
+"$DO¦x.get(\"publie_le\") or K.date_ecrite(textes[x[\"empreinte\"]], au_plus=str(x.get(\"lue_le\") or \"\"))¦x.get(\"publie_le\")¦[L9] un document que son site"
+"$DO¦x.get(\"publie_le\") or K.date_ecrite(textes[x[\"empreinte\"]], au_plus=str(x.get(\"lue_le\") or \"\"))¦K.date_ecrite(textes[x[\"empreinte\"]], au_plus=str(x.get(\"lue_le\") or \"\")) or x.get(\"publie_le\")¦[L9] un document que son site"
+"$DO¦au_plus=str(x.get(\"lue_le\") or \"\")¦au_plus=\"2999-01-01\"¦[L9] un document que son site"
 "$CO¦    exige(0 < float(p[\"couverture\"]) <= 1,¦    exige(True,¦[L1] refusé : couverture nulle"
 "$CO¦    exige(int(r[\"synthese\"][\"moteurs\"]) >= 1 and¦    exige(True or¦[L1] refusé : aucun jugement en tête"
 "$CO¦    exige(float(r[\"pente\"][\"cassure\"]) > 1,¦    exige(True,¦[L1] refusé : cassure"

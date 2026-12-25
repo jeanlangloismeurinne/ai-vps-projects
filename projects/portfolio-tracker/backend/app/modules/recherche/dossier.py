@@ -55,12 +55,15 @@ async def chemise(depot: Any, *, emetteur: str, fiche_emetteur: Any = None,
     tous, om = await K.documents_en_entier(depot, emetteur=emetteur, genres=tuple(d["genres"]), lecture=sans_plafond,
                                            exclues=exclues)
     omis += list(om)
+    # Un site de société ne date pas toujours ses fichiers : la date que le document écrit en tête, jamais après sa lecture.
+    textes = {x["empreinte"]: await K.lire_lignes(depot, x["empreinte"], x["lecteur"]) for x in tous}
+    tous = [x | {"publie_le": x.get("publie_le") or K.date_ecrite(textes[x["empreinte"]], au_plus=str(x.get("lue_le") or ""))} for x in tous]
     plafond = int(d["caracteres_max"])
     montres: list[C.DocumentMontre] = []
     blocs: list[str] = []
     total = 0
     for x in ordonner(tous, d["genres"]):
-        lignes = await K.lire_lignes(depot, x["empreinte"], x["lecteur"])
+        lignes = textes[x["empreinte"]]
         i = f"D{len(montres) + 1}"
         bloc = "\n".join([_en_tete(i, x)] + [f"L{n}: {l}" for n, l in enumerate(lignes, 1)])
         if total + len(bloc) > plafond:

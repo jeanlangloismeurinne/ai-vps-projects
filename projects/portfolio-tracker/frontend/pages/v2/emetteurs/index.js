@@ -314,11 +314,23 @@ function EnSuspens({ sources, referentiel, onFait }) {
   )
 }
 
+function Decision({ s, dites, emetteur }) {
+  const vers = `/v2/emetteurs/${encodeURIComponent(emetteur)}/memo`
+  if (!s) return <Link href={vers} className="text-gray-500 hover:text-gray-300">mémo</Link>
+  return (
+    <Link href={vers} className={s.etat === 'a_revoir' ? 'text-amber-300 hover:text-amber-200' : 'text-gray-200 hover:text-white'} title={s.revues.join(' ; ')}>
+      {dites[s.decision]}, le {s.le}{s.etat === 'a_revoir' ? ' — à revoir' : ''}{s.a_lire > 0 ? ` · ${s.a_lire} à lire` : ''}
+    </Link>
+  )
+}
+
 export default function EmetteursV2() {
   const [vue, setVue] = useState(null)
   const [err, setErr] = useState(null)
+  const [seances, setSeances] = useState(null)   // vos décisions en vigueur (M11) ; leur panne n'empêche pas la liste
 
   const charger = useCallback(() => {
+    fetch(`${API}/v2/seances`).then(r => r.ok ? r.json() : null).then(setSeances).catch(() => setSeances(null))
     fetch(`${API}/v2/emetteurs`)
       .then(r => r.ok ? r.json() : Promise.reject(`code ${r.status}`))
       .then(d => { setVue(d); setErr(null) })
@@ -350,7 +362,7 @@ export default function EmetteursV2() {
                 <table className="w-full text-sm">
                   <thead className="bg-gray-900 text-xs text-gray-400">
                     <tr>
-                      {['Identifiant', 'Raison sociale', 'Spécialité', 'Révision', 'Date'].map(h => (
+                      {['Identifiant', 'Raison sociale', 'Votre décision', 'Spécialité', 'Révision', 'Date'].map(h => (
                         <th key={h} className="py-2 px-3 text-left font-medium">{h}</th>
                       ))}
                     </tr>
@@ -363,6 +375,7 @@ export default function EmetteursV2() {
                             className="font-mono text-emerald-400 hover:text-emerald-300">{e.emetteur}</Link>
                         </td>
                         <td className="py-2 px-3 text-gray-200">{e.raison_sociale}</td>
+                        <td className="py-2 px-3 text-xs"><Decision s={seances && seances.seances.find(x => x.emetteur === e.emetteur)} dites={seances && seances.decisions_dites} emetteur={e.emetteur} /></td>
                         <td className="py-2 px-3 text-gray-400">{e.specialite || 'généraliste'}</td>
                         <td className="py-2 px-3 text-gray-400">n° {e.revision}</td>
                         <td className="py-2 px-3 text-gray-400">{e.le}</td>

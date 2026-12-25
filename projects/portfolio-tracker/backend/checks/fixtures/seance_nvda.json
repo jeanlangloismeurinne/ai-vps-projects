@@ -1,0 +1,2413 @@
+{
+"page": {
+"cle": "0581874574549f36deb339ff",
+"signe": "$",
+"monnaie": "USD",
+"ventes": {
+"colonnes": [
+{
+"id": "A1",
+"fin": "2027-01-25"
+},
+{
+"id": "A2",
+"fin": "2028-01-25"
+},
+{
+"id": "A3",
+"fin": "2029-01-25"
+},
+{
+"id": "A4",
+"fin": "2030-01-25"
+},
+{
+"id": "A5",
+"fin": "2031-01-25"
+}
+],
+"lignes": [
+{
+"ligne": [
+"data center",
+"hyperscale"
+],
+"nom": "Hyperscale",
+"poids": 0.5191119091191603,
+"au_plus": false,
+"rang": 149,
+"etat": "en_vigueur",
+"motif": "",
+"annees": {
+"A1": {
+"bas": 208051220177.94116,
+"central": 220278152886.22952,
+"haut": 235167358937.09628
+},
+"A2": {
+"bas": 314411910305.9504,
+"central": 353420361910.6747,
+"haut": 397268513433.62854
+},
+"A3": {
+"bas": 404781432190.9824,
+"central": 484750438739.40356,
+"haut": 580518198639.0509
+},
+"A4": {
+"bas": 367948411243.1369,
+"central": 462314566920.2993,
+"haut": 576078223759.4983
+},
+"A5": {
+"bas": 367948411243.1369,
+"central": 462314566920.2993,
+"haut": 576078223759.4983
+}
+},
+"tiers": {
+"A1": [],
+"A2": [
+{
+"qui": "Barclays",
+"bas": 401274657534.2466,
+"central": 401274657534.2466,
+"haut": 401274657534.2466,
+"publie_le": "2026-10-01",
+"quoi": "Revenu hyperscaler de Nvidia impliqué par le calcul de Barclays",
+"fait": 160
+},
+{
+"qui": "Barclays",
+"bas": 370253424657.53424,
+"central": 370253424657.53424,
+"haut": 370253424657.53424,
+"publie_le": "2026-10-01",
+"quoi": "Prévision Barclays de revenu hyperscaler de Nvidia",
+"fait": 161
+}
+],
+"A3": [],
+"A4": [],
+"A5": []
+}
+},
+{
+"ligne": [
+"data center",
+"acie"
+],
+"nom": "ACIE",
+"poids": 0.4098097441386692,
+"au_plus": false,
+"rang": 150,
+"etat": "en_vigueur",
+"motif": "",
+"annees": {
+"A1": {
+"bas": 172760729869.20392,
+"central": 175629857612.6966,
+"haut": 178498497546.03644
+},
+"A2": {
+"bas": 266123405483.0493,
+"central": 310989887229.8106,
+"haut": 382551329797.8305
+},
+"A3": {
+"bas": 274925172470.5451,
+"central": 389956809956.8447,
+"haut": 581195281182.8833
+},
+"A4": {
+"bas": 330410792202.3143,
+"central": 475747308147.3506,
+"haut": 734882094952.3264
+},
+"A5": {
+"bas": 397330623377.2202,
+"central": 580411715939.7677,
+"haut": 915819967862.599
+}
+},
+"tiers": {
+"A1": [],
+"A2": [],
+"A3": [],
+"A4": [],
+"A5": []
+}
+},
+{
+"ligne": [
+"edge computing",
+""
+],
+"nom": "Edge Computing",
+"poids": 0.0710783467421705,
+"au_plus": false,
+"rang": null,
+"etat": "tendance",
+"motif": "petite ligne, gardée au rythme de son dernier trimestre publié",
+"annees": {
+"A1": {
+"bas": 28240989010.98901,
+"central": 30126483516.483517,
+"haut": 32564097232.646454
+},
+"A2": {
+"bas": 25563486263.736263,
+"central": 33049104395.604397,
+"haut": 42726695806.78389
+},
+"A3": {
+"bas": 25563486263.736263,
+"central": 33049104395.604397,
+"haut": 42726695806.78389
+},
+"A4": {
+"bas": 25563486263.736263,
+"central": 33049104395.604397,
+"haut": 42726695806.78389
+},
+"A5": {
+"bas": 25563486263.736263,
+"central": 33049104395.604397,
+"haut": 42726695806.78389
+}
+},
+"tiers": {}
+}
+],
+"total": {
+"A1": {
+"bas": 409052939058.1341,
+"central": 426034494015.40967,
+"haut": 446229953715.7792
+},
+"A2": {
+"bas": 606098802052.7358,
+"central": 697459353536.0897,
+"haut": 822546539038.2429
+},
+"A3": {
+"bas": 705270090925.2638,
+"central": 907756353091.8527,
+"haut": 1204440175628.718
+},
+"A4": {
+"bas": 723922689709.1874,
+"central": 971110979463.2543,
+"haut": 1353687014518.6086
+},
+"A5": {
+"bas": 790842520884.0934,
+"central": 1075775387255.6714,
+"haut": 1534624887428.881
+}
+},
+"couverture": 1.0,
+"manquent": []
+},
+"annee": {
+"colonne": "A1",
+"fin": "2027-01-25",
+"estime": {
+"bas": 409052939058.1341,
+"central": 426034494015.40967,
+"haut": 446229953715.7792
+},
+"couverture": 1.0,
+"consensus": {
+"bas": 406915351562.0,
+"central": 423569006789.0,
+"haut": 433336340444.0,
+"dit": "moyenne de 43 analyste(s) pour l'exercice clos le 2027-01-25 ; bas = la prévision la plus basse, haut = la plus haute ; relevé le 2026-12-21"
+},
+"direction": [
+{
+"qui": "la direction",
+"bas": 423681000000.0,
+"central": 423681000000.0,
+"haut": 423681000000.0,
+"publie_le": "2026-11-17",
+"quoi": "Prévision de chiffre d'affaires total de NVIDIA pour le quatrième trimestre fiscal 2027, ajoutée à ce qui est déjà vendu",
+"fait": 110
+}
+],
+"verdict": "dans la fourchette",
+"hors": false
+},
+"accord": [
+{
+"genre": "ventes",
+"rang": 149,
+"le": "2026-12-24",
+"nom": "data center × hyperscale",
+"chiffres": 5,
+"au_classeur": 0
+},
+{
+"genre": "ventes",
+"rang": 150,
+"le": "2026-12-24",
+"nom": "data center × acie",
+"chiffres": 5,
+"au_classeur": 0
+},
+{
+"genre": "societe",
+"rang": 128,
+"le": "2026-12-24",
+"nom": "coûts et société",
+"chiffres": 55,
+"au_classeur": 0
+}
+],
+"a_accepter": 65,
+"exceptions": [
+{
+"ou": "Hyperscale",
+"quoi": "exercice 2029-01 → exercice 2030-01 : baisse (0.95) : à regarder"
+},
+{
+"ou": "ACIE, exercice 2028-01",
+"quoi": "prolongation des ventes récentes : toute la fourchette (266 Md – 383 Md) est au-dessus de « plus gros budget de ses clients connu pour cette date (Prévision de capex des opérateurs néoclouds (CoreWeave, Nebius, Nscale, Iren et développeurs de datacenters) —) » (189 Md)"
+},
+{
+"ou": "ACIE, exercice 2029-01",
+"quoi": "prolongation des ventes récentes : toute la fourchette (275 Md – 581 Md) est au-dessus de « plus gros budget de ses clients connu pour cette date (Prévision de capex des opérateurs néoclouds (CoreWeave, Nebius, Nscale, Iren et développeurs de datacenters) —) » (189 Md)"
+},
+{
+"ou": "ACIE, exercice 2030-01",
+"quoi": "prolongation depuis l'année d'avant : toute la fourchette (330 Md – 735 Md) est au-dessus de « plus gros budget de ses clients connu pour cette date (Prévision de capex des opérateurs néoclouds (CoreWeave, Nebius, Nscale, Iren et développeurs de datacenters) —) » (189 Md)"
+},
+{
+"ou": "ACIE, exercice 2030-01",
+"quoi": "aucun budget ni clientèle publié ne porte sur cette année : prolongée depuis l'année d'avant"
+},
+{
+"ou": "ACIE, exercice 2031-01",
+"quoi": "prolongation depuis l'année d'avant : toute la fourchette (397 Md – 916 Md) est au-dessus de « plus gros budget de ses clients connu pour cette date (Prévision de capex des opérateurs néoclouds (CoreWeave, Nebius, Nscale, Iren et développeurs de datacenters) —) » (189 Md)"
+},
+{
+"ou": "ACIE, exercice 2031-01",
+"quoi": "aucun budget ni clientèle publié ne porte sur cette année : prolongée depuis l'année d'avant"
+}
+],
+"debats": {
+"possible": true,
+"these": "Les hyperscalers continuent d'acheter massivement des GPU Nvidia pour leurs data centers IA, et cette demande se prolonge car leurs budgets 2027 restent en forte hausse, soutenus par le crédit et la capacité de payer de leurs clients.",
+"debats": [
+{
+"genre": "ventes",
+"ligne": [
+"data center",
+"hyperscale"
+],
+"nom": "Hyperscale",
+"quoi": "part du budget qui revient à la ligne pendant la fenêtre ÷ part actuelle (1 = inchangée)",
+"unite": "ratio",
+"autres": [
+"Hyperscale, croissance moyenne PAR TRIMESTRE de la ligne, entre la dernière période publiée et le milieu de la fenêtre",
+"Hyperscale, ajustement du chiffre publié à ce que la ligne demande : ce budget est celui de 2027 ; il faut celui de 2026 : son évolution d'ici là, plafonnée par ce que ces clients peuvent payer"
+],
+"valeurs": {
+"A1": {
+"bas": 0.95,
+"central": 1.05,
+"haut": 1.18
+},
+"A2": {
+"bas": 0.85,
+"central": 1.0,
+"haut": 1.15
+},
+"A3": {
+"bas": 0.85,
+"central": 1.0,
+"haut": 1.15
+},
+"A4": {
+"bas": 0.85,
+"central": 1.0,
+"haut": 1.15
+},
+"A5": {
+"bas": 0.85,
+"central": 1.0,
+"haut": 1.15
+}
+},
+"effet": 60749376592.37941,
+"question": "La part du budget hyperscale qui revient à Nvidia reste-t-elle stable ou en hausse sur la fenêtre de prévision ?",
+"signe": "Une baisse séquentielle du chiffre d'affaires Hyperscale, lue dans le tableau des sous-marchés du prochain trimestre.",
+"parce_que": "Les accélérateurs custom des hyperscalers (TPU, Trainium, Maia, MTIA) montent en volume et peuvent prendre des parts dans le budget hyperscale, ce qui éroderait notre ratio proche de 1.",
+"pour": {
+"rang": 158,
+"quoi": "Dépenses des cinq premiers hyperscalers attendues par la CFO Colette Kress",
+"publie": "1.3e+12 $ sur 365 jours",
+"phrase": "Colette Kress has said the top five hyperscalers are on a path toward nearly $800 billion of spending in calendar 2026 and about $1.3 trillion in 2027.",
+"adresse": "https://www.useluminix.com/reports/company-overviews/nvidia-q3-fy2027-what-guidance-says/source/2"
+},
+"contre": {
+"rang": 168,
+"quoi": "Déploiements cumulés d'accélérateurs custom des hyperscalers",
+"publie": "1.9e+06 unités",
+"phrase": "A May 2026 industry tracker put combined hyperscaler custom deployments near 1.9 million accelerators in 2026 (roughly 900k Google TPU, 600k AWS Trainium/Inferentia, 250k Maia, 180k MTIA).",
+"adresse": "https://www.useluminix.com/reports/company-overviews/nvidia-q3-fy2027-what-guidance-says/source/2"
+}
+},
+{
+"genre": "societe",
+"ligne": [
+"data center",
+"acie"
+],
+"nom": "ACIE",
+"quoi": "croissance à l'horizon",
+"unite": "%/an",
+"autres": [
+"ACIE, croissance moyenne PAR TRIMESTRE de la ligne, entre la dernière période publiée et le milieu de la fenêtre",
+"ACIE, croissance de cette année sur la précédente ; une activité qui grandit vite ralentit d'année en année, et ne dépasse pas durablement ce que ses clients peuvent payer"
+],
+"valeurs": {
+"": {
+"bas": 0.0,
+"central": 0.025,
+"haut": 0.05
+}
+},
+"effet": 58086861023.84389,
+"question": "La croissance d'ACIE tient-elle à un rythme annuel d'environ 2,5% à l'horizon, sans décélération plus brutale ?",
+"signe": "Une décélération marquée de la croissance séquentielle ACIE, lue dans le tableau des sous-marchés trimestriels.",
+"parce_que": "Si 80% des fournisseurs néoclouds cessent leurs opérations indépendantes d'ici 2030, une partie de la base de clients ACIE se contracte, ce qui menace la croissance retenue.",
+"pour": {
+"rang": 122,
+"quoi": "Chiffre d'affaires ACIE du troisième trimestre fiscal 2027, croissance annuelle",
+"publie": "1.95 croissance",
+"phrase": "AI Clouds, Industrial, & Enterprise\t47.5\t40.3\t16.1\t18%\t195%",
+"adresse": "https://www.sec.gov/Archives/edgar/data/1045810/000104581026000088/0001045810-26-000088.txt"
+},
+"contre": {
+"rang": 1183,
+"quoi": "Part des fournisseurs néoclouds qui cesseront leurs opérations indépendantes",
+"publie": "0.8 part",
+"phrase": "Gartner predicts 80% of neocloud providers will cease independent operations by 2030.",
+"adresse": "https://diesignal.com/articles/neoclouds-face-515-billion-shortfall-as-bloomberg-slashes-capex-forecast"
+}
+},
+{
+"genre": "societe",
+"ligne": [
+"#couts",
+"cout_des_ventes"
+],
+"nom": "coût des ventes",
+"quoi": "part du chiffre d'affaires",
+"unite": "%",
+"autres": [
+"recherche et développement, part du chiffre d'affaires",
+"besoin en fonds de roulement, part du chiffre d'affaires"
+],
+"valeurs": {
+"A1": {
+"bas": 0.27,
+"central": 0.285,
+"haut": 0.3
+},
+"A2": {
+"bas": 0.2688888888888889,
+"central": 0.28444444444444444,
+"haut": 0.3
+},
+"A3": {
+"bas": 0.2677777777777778,
+"central": 0.28388888888888886,
+"haut": 0.3
+},
+"A4": {
+"bas": 0.26666666666666666,
+"central": 0.2833333333333333,
+"haut": 0.3
+},
+"A5": {
+"bas": 0.26555555555555554,
+"central": 0.2827777777777778,
+"haut": 0.3
+}
+},
+"effet": 26630909747.98082,
+"question": "Le coût des ventes reste-t-il autour de 28,5% du chiffre d'affaires, sans dégradation de la marge brute ?",
+"signe": "Une marge brute réalisée sous 71%, lue dans le compte de résultat du prochain trimestre.",
+"parce_que": "Des engagements fournisseurs de 390 Md$ et des prépaiements de 8 Md$ pèsent sur les coûts si les volumes ou les prix mémoire se retournent, ce qui comprimerait la marge.",
+"pour": {
+"rang": 737,
+"quoi": "Marge brute réalisée",
+"publie": "0.748 ratio",
+"phrase": "Gross margin\t74.8%\t75.0%\t73.4%\t-0.2 pts\t1.4 pts",
+"adresse": "https://www.sec.gov/Archives/edgar/data/1045810/000104581026000101/nvda-20261025.htm"
+},
+"contre": {
+"rang": 1124,
+"quoi": "Engagements d'approvisionnement et de capacité",
+"publie": "3.9e+11 $",
+"phrase": "increasing supply commitments to $390 billion and had $8 billion of prepaid assets with certain suppliers as of October 25, 2026",
+"adresse": "https://www.sec.gov/Archives/edgar/data/1045810/000104581026000101/nvda-20261025.htm"
+}
+}
+],
+"le": "2026-12-24",
+"a_jour": true,
+"en_cours": "",
+"echec": ""
+},
+"scenarios": {
+"possible": true,
+"scenarios": [
+{
+"cause": "Nvidia ne parvient plus à sécuriser la mémoire HBM et les capacités de fonderie nécessaires, ses engagements fournisseurs devenant un fardeau : les livraisons glissent, les clients se tournent vers des alternatives et les marges se compriment.",
+"faits": [
+{
+"rang": 1124,
+"quoi": "Engagements d'approvisionnement et de capacité",
+"publie": "3.9e+11 $",
+"phrase": "increasing supply commitments to $390 billion and had $8 billion of prepaid assets with certain suppliers as of October 25, 2026",
+"adresse": "https://www.sec.gov/Archives/edgar/data/1045810/000104581026000101/nvda-20261025.htm"
+},
+{
+"rang": 1125,
+"quoi": "Engagements totaux futurs par exercice fiscal (supply, cloud, baux, investissements, capex)",
+"publie": "5.18e+11 $",
+"phrase": "Total\t$82\t$222\t$103\t$22\t$16\t$73\t$518",
+"adresse": "https://www.sec.gov/Archives/edgar/data/1045810/000104581026000101/nvda-20261025.htm"
+},
+{
+"rang": 168,
+"quoi": "Déploiements cumulés d'accélérateurs custom des hyperscalers",
+"publie": "1.9e+06 unités",
+"phrase": "A May 2026 industry tracker put combined hyperscaler custom deployments near 1.9 million accelerators in 2026 (roughly 900k Google TPU, 600k AWS Trainium/Inferentia, 250k Maia, 180k MTIA).",
+"adresse": "https://www.useluminix.com/reports/company-overviews/nvidia-q3-fy2027-what-guidance-says/source/2"
+}
+],
+"signe": "Des délais de livraison allongés annoncés par les fabricants de serveurs, des préannonces de pénurie de HBM chez les fournisseurs de mémoire, et un carnet de commandes qui se transforme en reports, lisibles dans les résultats des équipementiers et de SK Hynix/Micron.",
+"touches": [
+{
+"nom": "Hyperscale",
+"quoi": "croissance moyenne PAR TRIMESTRE de la ligne, entre la dernière période publiée et le milieu de la fenêtre",
+"sens": "baisse",
+"genre": "ventes",
+"ligne": [
+"data center",
+"hyperscale"
+],
+"accord": 1.0,
+"jugement": "prolonger_les_ventes.croissance_par_trimestre",
+"mecanisme": "Les livraisons glissent et les clients se tournent vers des alternatives, ce qui réduit directement la croissance moyenne par trimestre de la ligne Hyperscale.",
+"unite": "croissance",
+"valeurs": {
+"A1": [
+0.16,
+0.1
+],
+"A2": [
+0.13,
+0.08
+],
+"A3": [
+0.11,
+0.07
+]
+}
+},
+{
+"nom": "ACIE",
+"quoi": "croissance moyenne PAR TRIMESTRE de la ligne, entre la dernière période publiée et le milieu de la fenêtre",
+"sens": "baisse",
+"genre": "ventes",
+"ligne": [
+"data center",
+"acie"
+],
+"accord": 1.0,
+"jugement": "prolonger_les_ventes.croissance_par_trimestre",
+"mecanisme": "Même mécanisme de glissement des livraisons et de report vers des alternatives, qui réduit directement la croissance moyenne par trimestre de l'ACIE.",
+"unite": "croissance",
+"valeurs": {
+"A1": [
+0.16,
+0.1
+],
+"A2": [
+0.15,
+0.1
+],
+"A3": [
+0.1,
+0.05
+]
+}
+},
+{
+"nom": "coût des ventes",
+"quoi": "part du chiffre d'affaires",
+"sens": "hausse",
+"genre": "societe",
+"ligne": [
+"#couts",
+"cout_des_ventes"
+],
+"accord": 1.0,
+"jugement": "part_du_chiffre_affaires",
+"mecanisme": "Les engagements fournisseurs deviennent un fardeau et les marges se compriment : le coût des ventes monte directement en part du chiffre d'affaires.",
+"unite": "%",
+"valeurs": {
+"A1": [
+0.285,
+0.3
+],
+"A2": [
+0.28444444444444444,
+0.3
+],
+"A3": [
+0.28388888888888886,
+0.3
+],
+"A4": [
+0.2833333333333333,
+0.3
+],
+"A5": [
+0.2827777777777778,
+0.3
+]
+}
+}
+],
+"ventes": {
+"A1": [
+426034494015.40967,
+420635913823.33514
+],
+"A2": [
+697459353536.0897,
+617783966376.7897
+],
+"A3": [
+907756353091.8527,
+711970964630.0828
+],
+"A4": [
+971110979463.2543,
+830772381729.9689
+],
+"A5": [
+1075775387255.6714,
+904562298021.0631
+]
+},
+"resultat": {
+"A1": [
+264141386289.55402,
+254484727863.11777
+],
+"A2": [
+433819717899.44775,
+374651654276.05756
+],
+"A3": [
+565532207976.2242,
+432087267645.50134
+],
+"A4": [
+605973251185.0707,
+504555759837.3344
+],
+"A5": [
+671283841647.539,
+548868301054.78064
+]
+},
+"espere": [
+0,
+0
+],
+"caisse": [
+1838289095454.737,
+1523726370821.083
+],
+"a_lever": [
+0.0,
+0.0
+],
+"perte": 85220538864.20879,
+"perte_a_venir": 0
+},
+{
+"cause": "Les grands opérateurs de cloud GPU spécialisés (néoclouds) qui achètent massivement des GPU à Nvidia se financent mal et coupent leurs plans de construction de data centers, réduisant d'un coup la demande adressée à Nvidia sur sa ligne ACIE et sur la partie non-hyperscale de ses ventes.",
+"faits": [
+{
+"rang": 1181,
+"quoi": "Prévision de capex des opérateurs néoclouds (CoreWeave, Nebius, Nscale, Iren et développeurs de datacenters) — révision à la baisse de 40%",
+"publie": "7.548e+11 $ sur 1461 jours",
+"phrase": "Bloomberg Intelligence cut its 2027-30 neocloud capex forecast by 40% to $754.8 billion, citing financing, permitting and energy bottlenecks plus Nvidia's stricter chip-supply terms.",
+"adresse": "https://diesignal.com/articles/neoclouds-face-515-billion-shortfall-as-bloomberg-slashes-capex-forecast"
+},
+{
+"rang": 1183,
+"quoi": "Part des fournisseurs néoclouds qui cesseront leurs opérations indépendantes",
+"publie": "0.8 part",
+"phrase": "Gartner predicts 80% of neocloud providers will cease independent operations by 2030.",
+"adresse": "https://diesignal.com/articles/neoclouds-face-515-billion-shortfall-as-bloomberg-slashes-capex-forecast"
+},
+{
+"rang": 1151,
+"quoi": "Capex restant de IREN sur l'exercice fiscal 2027, dont part non financée",
+"publie": "1.5e+10 $ sur 273 jours",
+"phrase": "Remaining fiscal 2027 capex ~$15B, of which management has identified ~$9B and still needs ~$6B.",
+"adresse": "https://www.useluminix.com/reports/industry-analysis/ai-capex-2027-what-is-committed/source/3"
+}
+],
+"signe": "Des guidances de capex néocloud revues à la baisse trimestre après trimestre, des tours de financement reportés et des retards de livraison annoncés par CoreWeave, Nebius ou IREN, lisibles dans leurs communiqués de résultats et dans la presse spécialisée.",
+"touches": [
+{
+"nom": "ACIE",
+"quoi": "croissance à l'horizon",
+"sens": "baisse",
+"genre": "societe",
+"ligne": [
+"data center",
+"acie"
+],
+"accord": 1.0,
+"jugement": "croissance_de_long_terme",
+"mecanisme": "Même mécanisme : la croissance à l'horizon de l'ACIE dépend de la demande néocloud, qui baisse.",
+"unite": "%/an",
+"valeurs": {
+"": [
+0.025,
+0.0
+]
+}
+},
+{
+"nom": "ACIE",
+"quoi": "croissance moyenne PAR TRIMESTRE de la ligne, entre la dernière période publiée et le milieu de la fenêtre",
+"sens": "baisse",
+"genre": "ventes",
+"ligne": [
+"data center",
+"acie"
+],
+"accord": 1.0,
+"jugement": "prolonger_les_ventes.croissance_par_trimestre",
+"mecanisme": "Les néoclouds sont une composante majeure de la ligne ACIE ; couper leurs plans de data centers réduit directement la demande adressée à Nvidia sur cette ligne, donc sa croissance moyenne par trimestre.",
+"unite": "croissance",
+"valeurs": {
+"A1": [
+0.16,
+0.1
+],
+"A2": [
+0.15,
+0.1
+],
+"A3": [
+0.1,
+0.05
+]
+}
+},
+{
+"nom": "ACIE",
+"quoi": "croissance de cette année sur la précédente ; une activité qui grandit vite ralentit d'année en année, et ne dépasse pas durablement ce que ses clients peuvent payer",
+"sens": "baisse",
+"genre": "ventes",
+"ligne": [
+"data center",
+"acie"
+],
+"accord": 1.0,
+"jugement": "suite_de_l_annee.croissance_annuelle",
+"mecanisme": "La croissance de cette année sur la précédente de l'ACIE est directement amputée par la réduction de la demande néocloud.",
+"unite": "croissance",
+"valeurs": {
+"A4": [
+0.22,
+0.1
+],
+"A5": [
+0.22,
+0.1
+]
+}
+}
+],
+"ventes": {
+"A1": [
+426034494015.40967,
+423165366271.917
+],
+"A2": [
+697459353536.0897,
+652592871789.3284
+],
+"A3": [
+907756353091.8527,
+792724715605.5531
+],
+"A4": [
+971110979463.2543,
+797781361033.5034
+],
+"A5": [
+1075775387255.6714,
+828023130005.2634
+]
+},
+"resultat": {
+"A1": [
+264141386289.55402,
+262362527088.58853
+],
+"A2": [
+433819717899.44775,
+405912766252.9622
+],
+"A3": [
+565532207976.2242,
+493867497822.25964
+],
+"A4": [
+605973251185.0707,
+497815569284.9061
+],
+"A5": [
+671283841647.539,
+516686433123.28436
+]
+},
+"espere": [
+0,
+0
+],
+"caisse": [
+1838289095454.737,
+1587893236000.976
+],
+"a_lever": [
+0.0,
+0.0
+],
+"perte": 72821122285.16695,
+"perte_a_venir": 0
+},
+{
+"cause": "Les quatre ou cinq plus grands hyperscalers, qui représentent la moitié du chiffre d'affaires de Nvidia, ralentissent brutalement leurs budgets d'investissement en data centers et en puces après une année de croissance exceptionnelle, cassant la trajectoire de la ligne Hyperscale.",
+"faits": [
+{
+"rang": 158,
+"quoi": "Dépenses des cinq premiers hyperscalers attendues par la CFO Colette Kress",
+"publie": "1.3e+12 $ sur 365 jours",
+"phrase": "Colette Kress has said the top five hyperscalers are on a path toward nearly $800 billion of spending in calendar 2026 and about $1.3 trillion in 2027.",
+"adresse": "https://www.useluminix.com/reports/company-overviews/nvidia-q3-fy2027-what-guidance-says/source/2"
+},
+{
+"rang": 152,
+"quoi": "Dépenses cumulées de capex data centers/chips/équipements des quatre plus grands hyperscalers (Amazon, Alphabet, Microsoft, Meta)",
+"publie": "2.07e+11 $ sur 92 jours",
+"phrase": "In the September 2026 quarter the four largest (Amazon, Alphabet, Microsoft, Meta) spent about $207 billion on data centers, chips, and equipment, nearly double the prior year's $112 billion",
+"adresse": "https://www.useluminix.com/reports/company-overviews/nvidia-q3-fy2027-what-guidance-says/source/2"
+},
+{
+"rang": 562,
+"quoi": "Capex des cinq hyperscalers (Amazon, Alphabet, Microsoft, Meta, Oracle) en achats de biens et équipements, quatre trimestres clos le 30 septembre 2026",
+"publie": "6.91e+11 $ sur 365 jours",
+"phrase": "Amazon, Alphabet, Microsoft, Meta and Oracle spent $691.0 billion on property and equipment in the four quarters to September 30, 2026; Amazon alone spent $215.2 billion.",
+"adresse": "https://www.amcompute.com/insights/hyperscaler-capex-by-company-2026-to-2032"
+}
+],
+"signe": "Des guidances de capex 2027 inférieures aux attentes lors des publications trimestrielles de Microsoft, Amazon, Alphabet et Meta, et des commentaires de dirigeants sur une pause dans les commandes de GPU.",
+"touches": [
+{
+"nom": "Hyperscale",
+"quoi": "part du budget qui revient à la ligne pendant la fenêtre ÷ part actuelle (1 = inchangée)",
+"sens": "baisse",
+"genre": "ventes",
+"ligne": [
+"data center",
+"hyperscale"
+],
+"accord": 1.0,
+"jugement": "depense_des_clients.evolution_de_la_part",
+"mecanisme": "Si les hyperscalers ralentissent leurs budgets de puces, la part du budget qui revient à Nvidia pendant la fenêtre baisse par rapport à la part actuelle.",
+"unite": "ratio",
+"valeurs": {
+"A1": [
+1.05,
+0.95
+],
+"A2": [
+1.0,
+0.85
+],
+"A3": [
+1.0,
+0.85
+],
+"A4": [
+1.0,
+0.85
+],
+"A5": [
+1.0,
+0.85
+]
+}
+},
+{
+"nom": "Hyperscale",
+"quoi": "croissance moyenne PAR TRIMESTRE de la ligne, entre la dernière période publiée et le milieu de la fenêtre",
+"sens": "baisse",
+"genre": "ventes",
+"ligne": [
+"data center",
+"hyperscale"
+],
+"accord": 1.0,
+"jugement": "prolonger_les_ventes.croissance_par_trimestre",
+"mecanisme": "Les hyperscalers font la moitié du CA (F58) ; un ralentissement brutal de leurs budgets casse directement la croissance moyenne par trimestre de la ligne Hyperscale.",
+"unite": "croissance",
+"valeurs": {
+"A1": [
+0.16,
+0.1
+],
+"A2": [
+0.13,
+0.08
+],
+"A3": [
+0.11,
+0.07
+]
+}
+},
+{
+"nom": "Hyperscale",
+"quoi": "ajustement du chiffre publié à ce que la ligne demande : ce budget est celui de 2027 ; il faut celui de 2026 : son évolution d'ici là, plafonnée par ce que ces clients peuvent payer",
+"sens": "baisse",
+"genre": "ventes",
+"ligne": [
+"data center",
+"hyperscale"
+],
+"accord": 1.0,
+"jugement": "depense_des_clients.passage_depense_visee",
+"mecanisme": "L'ajustement du chiffre publié à ce que la ligne demande dépend de ce que ces clients peuvent payer ; un ralentissement brutal de leurs budgets abaisse ce plafond.",
+"unite": "ratio",
+"valeurs": {
+"A1": [
+0.62,
+0.55
+],
+"A3": [
+1.35,
+1.15
+],
+"A4": [
+1.35,
+1.15
+],
+"A5": [
+1.35,
+1.15
+]
+}
+},
+{
+"nom": "Hyperscale",
+"quoi": "croissance à l'horizon",
+"sens": "baisse",
+"genre": "societe",
+"ligne": [
+"data center",
+"hyperscale"
+],
+"accord": 1.0,
+"jugement": "croissance_de_long_terme",
+"mecanisme": "Même mécanisme : la croissance à l'horizon de la ligne Hyperscale est directement amputée par le coup d'arrêt des budgets hyperscalers.",
+"unite": "%/an",
+"valeurs": {
+"": [
+0.02,
+0.0
+]
+}
+}
+],
+"ventes": {
+"A1": [
+426034494015.40967,
+412545798915.4531
+],
+"A2": [
+697459353536.0897,
+647377113803.4432
+],
+"A3": [
+907756353091.8527,
+789521364982.3099
+],
+"A4": [
+971110979463.2543,
+843546404516.7272
+],
+"A5": [
+1075775387255.6714,
+948210812309.1442
+]
+},
+"resultat": {
+"A1": [
+264141386289.55402,
+255778395327.58096
+],
+"A2": [
+433819717899.44775,
+402668564785.7417
+],
+"A3": [
+565532207976.2242,
+491871810383.9791
+],
+"A4": [
+605973251185.0707,
+526372956418.43774
+],
+"A5": [
+671283841647.539,
+591683546880.906
+]
+},
+"espere": [
+0,
+0
+],
+"caisse": [
+1838289095454.737,
+1640514495214.6968
+],
+"a_lever": [
+0.0,
+0.0
+],
+"perte": 54475026240.23802,
+"perte_a_venir": 0
+}
+],
+"a_refaire": 0,
+"le": "2026-12-24",
+"a_jour": true,
+"en_cours": "",
+"echec": ""
+},
+"resultat": [
+{
+"colonne": "A1",
+"ventes": 426034494015.40967,
+"resultat": 264141386289.55402,
+"marge": 0.6200000000000001
+},
+{
+"colonne": "A2",
+"ventes": 697459353536.0897,
+"resultat": 433819717899.44775,
+"marge": 0.6219999999999999
+},
+{
+"colonne": "A3",
+"ventes": 907756353091.8527,
+"resultat": 565532207976.2242,
+"marge": 0.623
+},
+{
+"colonne": "A4",
+"ventes": 971110979463.2543,
+"resultat": 605973251185.0707,
+"marge": 0.624
+},
+{
+"colonne": "A5",
+"ventes": 1075775387255.6714,
+"resultat": 671283841647.539,
+"marge": 0.624
+}
+],
+"tous": [
+{
+"genre": "societe",
+"ligne": [
+"#couts",
+"recherche_developpement"
+],
+"nom": "recherche et développement",
+"jugement": "part_du_chiffre_affaires",
+"valeurs": {
+"A1": {
+"bas": 0.06,
+"central": 0.075,
+"haut": 0.09
+},
+"A2": {
+"bas": 0.06,
+"central": 0.07555555555555556,
+"haut": 0.09111111111111111
+},
+"A3": {
+"bas": 0.06,
+"central": 0.07611111111111112,
+"haut": 0.09222222222222222
+},
+"A4": {
+"bas": 0.06,
+"central": 0.07666666666666666,
+"haut": 0.09333333333333334
+},
+"A5": {
+"bas": 0.06,
+"central": 0.07722222222222222,
+"haut": 0.09444444444444444
+}
+}
+},
+{
+"genre": "societe",
+"ligne": [
+"#couts",
+"cout_des_ventes"
+],
+"nom": "coût des ventes",
+"jugement": "part_du_chiffre_affaires",
+"valeurs": {
+"A1": {
+"bas": 0.27,
+"central": 0.285,
+"haut": 0.3
+},
+"A2": {
+"bas": 0.2688888888888889,
+"central": 0.28444444444444444,
+"haut": 0.3
+},
+"A3": {
+"bas": 0.2677777777777778,
+"central": 0.28388888888888886,
+"haut": 0.3
+},
+"A4": {
+"bas": 0.26666666666666666,
+"central": 0.2833333333333333,
+"haut": 0.3
+},
+"A5": {
+"bas": 0.26555555555555554,
+"central": 0.2827777777777778,
+"haut": 0.3
+}
+}
+},
+{
+"genre": "societe",
+"ligne": [
+"#couts",
+"besoin_en_fonds_de_roulement"
+],
+"nom": "besoin en fonds de roulement",
+"jugement": "part_du_chiffre_affaires",
+"valeurs": {
+"A1": {
+"bas": 0.2,
+"central": 0.23,
+"haut": 0.26
+},
+"A2": {
+"bas": 0.2,
+"central": 0.2288888888888889,
+"haut": 0.2588888888888889
+},
+"A3": {
+"bas": 0.2,
+"central": 0.22777777777777777,
+"haut": 0.2577777777777778
+},
+"A4": {
+"bas": 0.2,
+"central": 0.22666666666666668,
+"haut": 0.25666666666666665
+},
+"A5": {
+"bas": 0.2,
+"central": 0.22555555555555556,
+"haut": 0.25555555555555554
+}
+}
+},
+{
+"genre": "societe",
+"ligne": [
+"#couts",
+"impot"
+],
+"nom": "impôt sur le résultat",
+"jugement": "taux_d_impot",
+"valeurs": {
+"A1": {
+"bas": 0.16,
+"central": 0.17,
+"haut": 0.18
+},
+"A2": {
+"bas": 0.16,
+"central": 0.17,
+"haut": 0.18
+},
+"A3": {
+"bas": 0.16,
+"central": 0.17,
+"haut": 0.18
+},
+"A4": {
+"bas": 0.16,
+"central": 0.17,
+"haut": 0.18
+},
+"A5": {
+"bas": 0.16,
+"central": 0.17,
+"haut": 0.18
+}
+}
+},
+{
+"genre": "societe",
+"ligne": [
+"#couts",
+"remuneration_en_actions"
+],
+"nom": "rémunération en actions",
+"jugement": "part_du_chiffre_affaires",
+"valeurs": {
+"A1": {
+"bas": 0.02,
+"central": 0.025,
+"haut": 0.03
+},
+"A2": {
+"bas": 0.01977777777777778,
+"central": 0.02488888888888889,
+"haut": 0.03
+},
+"A3": {
+"bas": 0.019555555555555555,
+"central": 0.02477777777777778,
+"haut": 0.03
+},
+"A4": {
+"bas": 0.019333333333333334,
+"central": 0.024666666666666667,
+"haut": 0.03
+},
+"A5": {
+"bas": 0.01911111111111111,
+"central": 0.024555555555555556,
+"haut": 0.03
+}
+}
+},
+{
+"genre": "societe",
+"ligne": [
+"#couts",
+"investissements_corporels"
+],
+"nom": "investissements corporels",
+"jugement": "part_du_chiffre_affaires",
+"valeurs": {
+"A1": {
+"bas": 0.025,
+"central": 0.03,
+"haut": 0.035
+},
+"A2": {
+"bas": 0.024444444444444446,
+"central": 0.029444444444444443,
+"haut": 0.034444444444444444
+},
+"A3": {
+"bas": 0.02388888888888889,
+"central": 0.028888888888888888,
+"haut": 0.03388888888888889
+},
+"A4": {
+"bas": 0.023333333333333334,
+"central": 0.028333333333333332,
+"haut": 0.03333333333333333
+},
+"A5": {
+"bas": 0.02277777777777778,
+"central": 0.027777777777777776,
+"haut": 0.03277777777777778
+}
+}
+},
+{
+"genre": "societe",
+"ligne": [
+"#couts",
+"frais_commerciaux_administratifs"
+],
+"nom": "frais commerciaux et administratifs",
+"jugement": "part_du_chiffre_affaires",
+"valeurs": {
+"A1": {
+"bas": 0.015,
+"central": 0.02,
+"haut": 0.024
+},
+"A2": {
+"bas": 0.013,
+"central": 0.018,
+"haut": 0.023
+},
+"A3": {
+"bas": 0.012,
+"central": 0.017,
+"haut": 0.022
+},
+"A4": {
+"bas": 0.011,
+"central": 0.016,
+"haut": 0.021
+},
+"A5": {
+"bas": 0.011,
+"central": 0.016,
+"haut": 0.021
+}
+}
+},
+{
+"genre": "societe",
+"ligne": [
+"#couts",
+"amortissements"
+],
+"nom": "amortissements",
+"jugement": "part_du_chiffre_affaires",
+"valeurs": {
+"A1": {
+"bas": 0.008,
+"central": 0.011,
+"haut": 0.014
+},
+"A2": {
+"bas": 0.008222222222222223,
+"central": 0.011222222222222222,
+"haut": 0.01411111111111111
+},
+"A3": {
+"bas": 0.008444444444444445,
+"central": 0.011444444444444445,
+"haut": 0.014222222222222223
+},
+"A4": {
+"bas": 0.008666666666666666,
+"central": 0.011666666666666665,
+"haut": 0.014333333333333333
+},
+"A5": {
+"bas": 0.008888888888888889,
+"central": 0.011888888888888888,
+"haut": 0.014444444444444444
+}
+}
+}
+],
+"developpement": [],
+"oublis": {
+"possible": true,
+"liens": [
+{
+"dit": "Engagements d'investissements en actions (equity investments) par exercice fiscal",
+"publie": "2e+10 $",
+"nom": "investissements corporels (part du chiffre d'affaires), cinq prochaines années et niveau normal",
+"mecanisme": "Les engagements d'equity investments de 20 Md$ sont des sorties de trésorerie d'investissement qui s'ajoutent au capex corporel de NVIDIA.",
+"poids": "notable",
+"adresse": "https://www.sec.gov/Archives/edgar/data/1045810/000104581026000101/nvda-20261025.htm"
+},
+{
+"dit": "Engagements d'approvisionnement et de capacité",
+"publie": "3.9e+11 $",
+"nom": "coût des ventes (part du chiffre d'affaires), cinq prochaines années et niveau normal",
+"mecanisme": "390 Md$ d'engagements d'approvisionnement (mémoire, fabs) et 8 Md$ de prépaiements pèsent sur le coût des ventes via les achats engagés et la montée en coût de la mémoire.",
+"poids": "notable",
+"adresse": "https://www.sec.gov/Archives/edgar/data/1045810/000104581026000101/nvda-20261025.htm"
+}
+],
+"ecartes": [],
+"soldes": 0,
+"le": "2026-12-24",
+"a_jour": true,
+"en_cours": "",
+"echec": "",
+"usd": 0.0132,
+"montres": 8
+},
+"ensemble": {
+"jugements": [
+{
+"question": "argent",
+"nature": "constat",
+"variable": "dilution_nette",
+"sens": "de l'argent sans emploi",
+"mecanisme": "au central, le plan fait entrer 1 817 Md$ d'ici 2031-01 ; les rachats d'actions retenus en emploient 268 Md$ au dernier cours. Le reste, 1 549 Md$, fait 45 % de la valeur en bourse d'aujourd'hui et n'a pas d'emploi : ou il revient aux actionnaires et il faut le compter, ou les ventes et les marges prévues sont trop hautes",
+"condition": "",
+"changerait": "un programme de rachats, un dividende ou une acquisition annoncés à cette échelle",
+"nom": "",
+"ligne": [
+"#societe",
+"actions"
+],
+"annees": [
+"A1",
+"A2",
+"A3",
+"A4",
+"A5"
+],
+"vu": {
+"A1": [
+-0.02,
+-0.012,
+-0.005
+],
+"A2": [
+-0.02,
+-0.012,
+-0.005
+],
+"A3": [
+-0.02,
+-0.012,
+-0.005
+],
+"A4": [
+-0.02,
+-0.012,
+-0.005
+],
+"A5": [
+-0.02,
+-0.012,
+-0.005
+]
+},
+"propose": null,
+"avec": [],
+"corrections": []
+},
+{
+"question": "duree",
+"nature": "objection",
+"variable": "part_normative",
+"sens": "une marge qui s'use",
+"mecanisme": "dans dix ans, nos chiffres gardent 62 % de marge d'exploitation, 58 % au bas, pour 62 % aujourd'hui. La marge médiane de 10 comparables est de 21 %. Une société de recherche garde en moyenne 59 % de son écart à la normale dix ans après (184 sociétés suivies) : cela mène à 45 %, entre 37 et 53 %. Aucun comparable n'est jamais parti d'aussi haut (la meilleure année : Broadcom Inc., 45 % en 2023) : ce chiffre est prolongé, pas observé. Le central proposé coûterait 185 Md$ de résultat par an sur les ventes de la cinquième année",
+"condition": "",
+"changerait": "une raison propre à la société de tenir mieux que son métier : contrats longs, norme de fait, coûts de sortie du client",
+"nom": "coût des ventes",
+"ligne": [
+"#couts",
+"cout_des_ventes"
+],
+"annees": [
+""
+],
+"vu": {
+"": [
+0.26,
+0.28,
+0.3
+]
+},
+"propose": {
+"": [
+0.3672289968223019,
+0.4079504303432626,
+0.45350551905303926
+]
+},
+"avec": [
+{
+"ligne": [
+"#couts",
+"recherche_developpement"
+],
+"nom": "recherche et développement",
+"vu": {
+"": [
+0.06,
+0.08,
+0.1
+]
+},
+"propose": {
+"": [
+0.0906368562349434,
+0.11655726581236076,
+0.14385871972943978
+]
+}
+},
+{
+"ligne": [
+"#couts",
+"frais_commerciaux_administratifs"
+],
+"nom": "frais commerciaux et administratifs",
+"vu": {
+"": [
+0.011,
+0.016,
+0.021
+]
+},
+"propose": {
+"": [
+0.017127371246988682,
+0.02331145316247215,
+0.029771743945887958
+]
+}
+}
+],
+"corrections": [
+{
+"genre": "societe",
+"rang": 128,
+"ligne": [
+"#couts",
+"cout_des_ventes"
+],
+"jugement": "part_normative",
+"annees": [],
+"bas": 0.3672289968223019,
+"central": 0.4079504303432626,
+"haut": 0.45350551905303926,
+"motif": "M9, la durée : dans dix ans, nos chiffres gardent 62 % de marge d'exploitation, 58 % au bas, pour 62 % aujourd'hui. La marge médiane de 10 comparables est de 21 %. Une société de recherche garde en moyenne 59 % de son écart à la normale dix ans après (184 sociétés suivies) : cela mène à 45 %, entre 37 et 53 %. Aucun comparable n'est jamais parti d'aussi haut (la meilleure année : Broadcom Inc., 45 % en 2023) : ce chiffre est prolongé, pas observé. Le central proposé coûterait 185 Md$ de résultat par an sur les ventes de la cinquième année"
+},
+{
+"genre": "societe",
+"rang": 128,
+"ligne": [
+"#couts",
+"recherche_developpement"
+],
+"jugement": "part_normative",
+"annees": [],
+"bas": 0.0906368562349434,
+"central": 0.11655726581236076,
+"haut": 0.14385871972943978,
+"motif": "M9, la durée : dans dix ans, nos chiffres gardent 62 % de marge d'exploitation, 58 % au bas, pour 62 % aujourd'hui. La marge médiane de 10 comparables est de 21 %. Une société de recherche garde en moyenne 59 % de son écart à la normale dix ans après (184 sociétés suivies) : cela mène à 45 %, entre 37 et 53 %. Aucun comparable n'est jamais parti d'aussi haut (la meilleure année : Broadcom Inc., 45 % en 2023) : ce chiffre est prolongé, pas observé. Le central proposé coûterait 185 Md$ de résultat par an sur les ventes de la cinquième année"
+},
+{
+"genre": "societe",
+"rang": 128,
+"ligne": [
+"#couts",
+"frais_commerciaux_administratifs"
+],
+"jugement": "part_normative",
+"annees": [],
+"bas": 0.017127371246988682,
+"central": 0.02331145316247215,
+"haut": 0.029771743945887958,
+"motif": "M9, la durée : dans dix ans, nos chiffres gardent 62 % de marge d'exploitation, 58 % au bas, pour 62 % aujourd'hui. La marge médiane de 10 comparables est de 21 %. Une société de recherche garde en moyenne 59 % de son écart à la normale dix ans après (184 sociétés suivies) : cela mène à 45 %, entre 37 et 53 %. Aucun comparable n'est jamais parti d'aussi haut (la meilleure année : Broadcom Inc., 45 % en 2023) : ce chiffre est prolongé, pas observé. Le central proposé coûterait 185 Md$ de résultat par an sur les ventes de la cinquième année"
+}
+]
+},
+{
+"question": "duree",
+"nature": "constat",
+"variable": "chiffre_affaires_estime",
+"sens": "une croissance sans précédent",
+"mecanisme": "nos ventes sont multipliées par 2.5 en 4 ans ; aucune des 9 sociétés cotées aux États-Unis parties d'une taille comparable ne l'a fait depuis 2009 (la meilleure, Amazon.Com, Inc., × 2.2 à partir de 2018)",
+"condition": "",
+"changerait": "des commandes fermes couvrant ces années, ou un marché dont la taille est déjà financée",
+"nom": "",
+"ligne": [
+"data center",
+"acie"
+],
+"annees": [
+"A1",
+"A2",
+"A3",
+"A4",
+"A5"
+],
+"vu": {},
+"propose": null,
+"avec": [],
+"corrections": []
+}
+],
+"noir": {
+"genre": "chute",
+"pourquoi": "",
+"annees": [
+{
+"id": "A1",
+"fin": "2027-01-25",
+"ventes": [
+426034494015.40967,
+426034494015.40967
+],
+"resultat": [
+264141386289.55402,
+264141386289.55402
+],
+"caisse": [
+64963907957.26241,
+64963907957.26241
+]
+},
+{
+"id": "A2",
+"fin": "2028-01-25",
+"ventes": [
+697459353536.0897,
+339936968334.2737
+],
+"resultat": [
+433819717899.44775,
+178043860608.41803
+],
+"caisse": [
+368031239984.88385,
+235476657875.59677
+]
+},
+{
+"id": "A3",
+"fin": "2029-01-25",
+"ventes": [
+907756353091.8527,
+324457184833.4636
+],
+"resultat": [
+565532207976.2242,
+162564077107.60797
+],
+"caisse": [
+796953824132.94,
+376864707267.89307
+]
+},
+{
+"id": "A4",
+"fin": "2030-01-25",
+"ventes": [
+971110979463.2543,
+320706399267.7798
+],
+"resultat": [
+605973251185.0707,
+158813291541.92413
+],
+"caisse": [
+1294328746644.8389,
+512446632256.48584
+]
+},
+{
+"id": "A5",
+"fin": "2031-01-25",
+"ventes": [
+1075775387255.6714,
+317272952873.6202
+],
+"resultat": [
+671283841647.539,
+155379845147.76453
+],
+"caisse": [
+1838289095454.737,
+645098884045.7587
+]
+}
+],
+"a_partir_de": "A2",
+"perte": 1621807944302.567,
+"a_lever": [
+0.0,
+0.0
+],
+"recul": -0.25528811086797953,
+"societes": 52,
+"tombees": 21,
+"retenues": 13,
+"appuis": [
+13,
+13,
+12,
+7
+],
+"industrie": "Semiconductors & Related Devices",
+"cas": [
+{
+"nom": "Micron Technology, Inc.",
+"annee": 2022,
+"recul": -0.4947655894401457
+},
+{
+"nom": "MICROCHIP TECHNOLOGY INCORPORATED",
+"annee": 2022,
+"recul": -0.4783742149543785
+},
+{
+"nom": "First Solar, Inc.",
+"annee": 2015,
+"recul": -0.4544128373450036
+},
+{
+"nom": "Enphase Energy, Inc.",
+"annee": 2022,
+"recul": -0.4294294294294294
+},
+{
+"nom": "DIODES INC /DEL/",
+"annee": 2022,
+"recul": -0.3448275862068966
+}
+]
+},
+"manques": [],
+"cours": {
+"valeur": 141.83,
+"le": "2026-12-24"
+}
+},
+"valeur": {
+"version_contrat": "1.0.0",
+"possible": true,
+"pourquoi": "",
+"methode": "etablie",
+"methode_dite": "une activité qui dure : dix ans de flux, puis une croissance lente et une marge qui revient vers celle du métier",
+"taux": {
+"etat_10_ans": 0.0504,
+"le": "2026-12-24",
+"source": "Trésor américain",
+"impot_legal": 0.21,
+"prime": 0.045,
+"taux": 0.095
+},
+"bas": 164.74877377283138,
+"central": 251.58676762621286,
+"haut": 361.167362302358,
+"cours": {
+"valeur": 141.83,
+"le": "2026-12-24"
+},
+"marge_de_securite": 0.4362581095253806,
+"rendement_au_cours": 0.16399901371267156,
+"suppose": {
+"an": 2031,
+"au_sommet": false,
+"ventes": 619505851392.7985,
+"nous": 1075775387255.6714,
+"bas": 790842520884.0934,
+"haut": 1534624887428.881
+},
+"debats": [
+{
+"nom": "Hyperscale",
+"genre": "ventes",
+"an": 2031,
+"nous": 462314566920.2993,
+"il_faudrait": null,
+"bas": 367948411243.1369,
+"haut": 576078223759.4983
+},
+{
+"nom": "ACIE",
+"genre": "ventes",
+"an": 2031,
+"nous": 580411715939.7677,
+"il_faudrait": 125508741148.0851,
+"bas": 397330623377.2202,
+"haut": 915819967862.599
+},
+{
+"nom": "coût des ventes",
+"genre": "marge",
+"an": 2031,
+"nous": 0.624,
+"il_faudrait": 0.33642575242226813
+}
+],
+"leviers": [
+{
+"nom": "data center : les ventes",
+"moins": -63.49182520177254,
+"plus": 105.28227366583934
+},
+{
+"nom": "data center : la croissance de long terme",
+"moins": -34.56341557522384,
+"plus": 28.117991430474603
+},
+{
+"nom": "coût des ventes",
+"moins": -7.183050713259888,
+"plus": 7.183050713259888
+},
+{
+"nom": "recherche et développement",
+"moins": -7.183050713259888,
+"plus": 7.183050713259888
+},
+{
+"nom": "impôt sur le résultat",
+"moins": -3.2243149022987723,
+"plus": 3.2243149022987723
+},
+{
+"nom": "investissements corporels",
+"moins": -3.110517394192499,
+"plus": 3.110517394192442
+},
+{
+"nom": "frais commerciaux et administratifs",
+"moins": -1.9230610740641225,
+"plus": 1.9267462121846677
+},
+{
+"nom": "edge computing : les ventes",
+"moins": -1.4294111515652048,
+"plus": 1.8486785420581384
+}
+],
+"objections": [
+{
+"dit": "l'objection sur la durée",
+"valeur": 203.75519232548953
+}
+],
+"scenarios": [
+{
+"dit": "Nvidia ne parvient plus à sécuriser la mémoire HBM et les capacités de fonderie nécessaires, ses engagements fournisseurs devenant un fardeau : les livraisons glissent, les clients se tournent vers des alternatives et les marges se compriment.",
+"valeur": 203.09086101704926
+},
+{
+"dit": "Les grands opérateurs de cloud GPU spécialisés (néoclouds) qui achètent massivement des GPU à Nvidia se financent mal et coupent leurs plans de construction de data centers, réduisant d'un coup la demande adressée à Nvidia sur sa ligne ACIE et sur la partie non-hyperscale de ses ventes.",
+"valeur": 176.11633027075877
+},
+{
+"dit": "Les quatre ou cinq plus grands hyperscalers, qui représentent la moitié du chiffre d'affaires de Nvidia, ralentissent brutalement leurs budgets d'investissement en data centers et en puces après une année de croissance exceptionnelle, cassant la trajectoire de la ligne Hyperscale.",
+"valeur": 215.80780442430552
+}
+],
+"issues": [
+{
+"dit": "les ventes chutent comme elles sont déjà tombées dans ce métier",
+"valeur": 73.45761935723297
+}
+],
+"morceaux": {
+"caisse": 0.8741007194244604,
+"plan": 58.369251147690534,
+"suite": 70.21820483299487,
+"apres": 122.12521092610298
+},
+"part_apres_dix_ans": 0.48541984969395,
+"benefice_annee_2": {
+"valeur": 16.899134554805062,
+"cours": 9.526750061310773
+},
+"croissance_finale": 0.022475051822430526,
+"marge_du_metier": 0.20800000000000002,
+"alertes": [],
+"manques": [
+"croissance de long terme non jugée, supposée nulle : Edge Computing"
+]
+}
+},
+"publies": [
+{
+"ligne": [
+"#couts",
+"amortissements"
+],
+"nom": "amortissements",
+"variable": "part_du_chiffre_affaires",
+"debut": "2023-01-29",
+"fin": "2024-01-28",
+"genre": "exercice",
+"valeur": 0.024752962804898065
+},
+{
+"ligne": [
+"#couts",
+"amortissements"
+],
+"nom": "amortissements",
+"variable": "part_du_chiffre_affaires",
+"debut": "2024-01-28",
+"fin": "2025-01-26",
+"genre": "exercice",
+"valeur": 0.014283853268657517
+},
+{
+"ligne": [
+"#couts",
+"amortissements"
+],
+"nom": "amortissements",
+"variable": "part_du_chiffre_affaires",
+"debut": "2025-01-27",
+"fin": "2026-01-25",
+"genre": "exercice",
+"valeur": 0.013165816113884541
+},
+{
+"ligne": [
+"#couts",
+"besoin_en_fonds_de_roulement"
+],
+"nom": "besoin en fonds de roulement",
+"variable": "part_du_chiffre_affaires",
+"debut": "2023-01-29",
+"fin": "2024-01-28",
+"genre": "exercice",
+"valeur": 0.20652637799153015
+},
+{
+"ligne": [
+"#couts",
+"besoin_en_fonds_de_roulement"
+],
+"nom": "besoin en fonds de roulement",
+"variable": "part_du_chiffre_affaires",
+"debut": "2024-01-28",
+"fin": "2025-01-26",
+"genre": "exercice",
+"valeur": 0.20563691119336078
+},
+{
+"ligne": [
+"#couts",
+"besoin_en_fonds_de_roulement"
+],
+"nom": "besoin en fonds de roulement",
+"variable": "part_du_chiffre_affaires",
+"debut": "2025-01-27",
+"fin": "2026-01-25",
+"genre": "exercice",
+"valeur": 0.23181190897387213
+},
+{
+"ligne": [
+"#couts",
+"cout_des_ventes"
+],
+"nom": "coût des ventes",
+"variable": "part_du_chiffre_affaires",
+"debut": "2023-01-29",
+"fin": "2024-01-28",
+"genre": "exercice",
+"valeur": 0.27282426709563046
+},
+{
+"ligne": [
+"#couts",
+"cout_des_ventes"
+],
+"nom": "coût des ventes",
+"variable": "part_du_chiffre_affaires",
+"debut": "2024-01-28",
+"fin": "2025-01-26",
+"genre": "exercice",
+"valeur": 0.2501130294183008
+},
+{
+"ligne": [
+"#couts",
+"cout_des_ventes"
+],
+"nom": "coût des ventes",
+"variable": "part_du_chiffre_affaires",
+"debut": "2025-01-27",
+"fin": "2026-01-25",
+"genre": "exercice",
+"valeur": 0.28931915642452927
+},
+{
+"ligne": [
+"#couts",
+"frais_commerciaux_administratifs"
+],
+"nom": "frais commerciaux et administratifs",
+"variable": "part_du_chiffre_affaires",
+"debut": "2023-01-29",
+"fin": "2024-01-28",
+"genre": "exercice",
+"valeur": 0.043563901382095135
+},
+{
+"ligne": [
+"#couts",
+"frais_commerciaux_administratifs"
+],
+"nom": "frais commerciaux et administratifs",
+"variable": "part_du_chiffre_affaires",
+"debut": "2024-01-28",
+"fin": "2025-01-26",
+"genre": "exercice",
+"valeur": 0.026751572833091947
+},
+{
+"ligne": [
+"#couts",
+"frais_commerciaux_administratifs"
+],
+"nom": "frais commerciaux et administratifs",
+"variable": "part_du_chiffre_affaires",
+"debut": "2025-01-27",
+"fin": "2026-01-25",
+"genre": "exercice",
+"valeur": 0.021205160740582946
+},
+{
+"ligne": [
+"#couts",
+"impot"
+],
+"nom": "impôt sur le résultat",
+"variable": "taux_d_impot",
+"debut": "2023-01-29",
+"fin": "2024-01-28",
+"genre": "exercice",
+"valeur": 0.1199952687917677
+},
+{
+"ligne": [
+"#couts",
+"impot"
+],
+"nom": "impôt sur le résultat",
+"variable": "taux_d_impot",
+"debut": "2024-01-28",
+"fin": "2025-01-26",
+"genre": "exercice",
+"valeur": 0.13264941803727417
+},
+{
+"ligne": [
+"#couts",
+"impot"
+],
+"nom": "impôt sur le résultat",
+"variable": "taux_d_impot",
+"debut": "2025-01-27",
+"fin": "2026-01-25",
+"genre": "exercice",
+"valeur": 0.1511700247437257
+},
+{
+"ligne": [
+"#couts",
+"investissements_corporels"
+],
+"nom": "investissements corporels",
+"variable": "part_du_chiffre_affaires",
+"debut": "2023-01-29",
+"fin": "2024-01-28",
+"genre": "exercice",
+"valeur": 0.017547027346442992
+},
+{
+"ligne": [
+"#couts",
+"investissements_corporels"
+],
+"nom": "investissements corporels",
+"variable": "part_du_chiffre_affaires",
+"debut": "2024-01-28",
+"fin": "2025-01-26",
+"genre": "exercice",
+"valeur": 0.024797504923484832
+},
+{
+"ligne": [
+"#couts",
+"investissements_corporels"
+],
+"nom": "investissements corporels",
+"variable": "part_du_chiffre_affaires",
+"debut": "2025-01-27",
+"fin": "2026-01-25",
+"genre": "exercice",
+"valeur": 0.027980253591308617
+},
+{
+"ligne": [
+"#couts",
+"recherche_developpement"
+],
+"nom": "recherche et développement",
+"variable": "part_du_chiffre_affaires",
+"debut": "2023-01-29",
+"fin": "2024-01-28",
+"genre": "exercice",
+"valeur": 0.14239519385443683
+},
+{
+"ligne": [
+"#couts",
+"recherche_developpement"
+],
+"nom": "recherche et développement",
+"variable": "part_du_chiffre_affaires",
+"debut": "2024-01-28",
+"fin": "2025-01-26",
+"genre": "exercice",
+"valeur": 0.0989601293516326
+},
+{
+"ligne": [
+"#couts",
+"recherche_developpement"
+],
+"nom": "recherche et développement",
+"variable": "part_du_chiffre_affaires",
+"debut": "2025-01-27",
+"fin": "2026-01-25",
+"genre": "exercice",
+"valeur": 0.08565884652076058
+},
+{
+"ligne": [
+"#couts",
+"remuneration_en_actions"
+],
+"nom": "rémunération en actions",
+"variable": "part_du_chiffre_affaires",
+"debut": "2023-01-29",
+"fin": "2024-01-28",
+"genre": "exercice",
+"valeur": 0.05825481763566528
+},
+{
+"ligne": [
+"#couts",
+"remuneration_en_actions"
+],
+"nom": "rémunération en actions",
+"variable": "part_du_chiffre_affaires",
+"debut": "2024-01-28",
+"fin": "2025-01-26",
+"genre": "exercice",
+"valeur": 0.03629968505023104
+},
+{
+"ligne": [
+"#couts",
+"remuneration_en_actions"
+],
+"nom": "rémunération en actions",
+"variable": "part_du_chiffre_affaires",
+"debut": "2025-01-27",
+"fin": "2026-01-25",
+"genre": "exercice",
+"valeur": 0.029573303448211987
+},
+{
+"ligne": [
+"#societe",
+"actions"
+],
+"nom": "actions et dilution",
+"variable": "dilution_nette",
+"debut": "2024-01-28",
+"fin": "2025-01-26",
+"genre": "exercice",
+"valeur": -0.0054530874097834525
+},
+{
+"ligne": [
+"#societe",
+"actions"
+],
+"nom": "actions et dilution",
+"variable": "dilution_nette",
+"debut": "2025-01-27",
+"fin": "2026-01-25",
+"genre": "exercice",
+"valeur": -0.01169166263505883
+},
+{
+"ligne": [
+"#societe",
+"actions"
+],
+"nom": "actions et dilution",
+"variable": "emissions_nettes_d_actions",
+"debut": "2023-01-29",
+"fin": "2024-01-28",
+"genre": "exercice",
+"valeur": -9130000000.0
+},
+{
+"ligne": [
+"#societe",
+"actions"
+],
+"nom": "actions et dilution",
+"variable": "emissions_nettes_d_actions",
+"debut": "2024-01-28",
+"fin": "2025-01-26",
+"genre": "exercice",
+"valeur": -33216000000.0
+},
+{
+"ligne": [
+"#societe",
+"actions"
+],
+"nom": "actions et dilution",
+"variable": "emissions_nettes_d_actions",
+"debut": "2025-01-27",
+"fin": "2026-01-25",
+"genre": "exercice",
+"valeur": -39442000000.0
+},
+{
+"ligne": [
+"#societe",
+"flux_disponible"
+],
+"nom": "flux de trésorerie disponible",
+"variable": "flux_de_tresorerie_disponible",
+"debut": "2023-01-29",
+"fin": "2024-01-28",
+"genre": "exercice",
+"valeur": 27021000000.0
+},
+{
+"ligne": [
+"#societe",
+"flux_disponible"
+],
+"nom": "flux de trésorerie disponible",
+"variable": "flux_de_tresorerie_disponible",
+"debut": "2024-01-28",
+"fin": "2025-01-26",
+"genre": "exercice",
+"valeur": 60853000000.0
+},
+{
+"ligne": [
+"#societe",
+"flux_disponible"
+],
+"nom": "flux de trésorerie disponible",
+"variable": "flux_de_tresorerie_disponible",
+"debut": "2025-01-27",
+"fin": "2026-01-25",
+"genre": "exercice",
+"valeur": 96676000000.0
+},
+{
+"ligne": [
+"#societe",
+"tresorerie"
+],
+"nom": "trésorerie et financement",
+"variable": "tresorerie_nette",
+"debut": "2026-07-27",
+"fin": "2026-10-25",
+"genre": "trimestre",
+"valeur": 21141000000.0
+},
+{
+"ligne": [
+"data center",
+""
+],
+"nom": "Data Center",
+"variable": "chiffre_affaires_de_la_ligne",
+"debut": "2025-01-27",
+"fin": "2026-01-25",
+"genre": "exercice",
+"valeur": 193737000000.0
+},
+{
+"ligne": [
+"data center",
+""
+],
+"nom": "Data Center",
+"variable": "chiffre_affaires_de_la_ligne",
+"debut": "2026-01-26",
+"fin": "2026-04-26",
+"genre": "trimestre",
+"valeur": 75246000000.0
+},
+{
+"ligne": [
+"data center",
+""
+],
+"nom": "Data Center",
+"variable": "chiffre_affaires_de_la_ligne",
+"debut": "2026-04-27",
+"fin": "2026-07-26",
+"genre": "trimestre",
+"valeur": 89023000000.0
+},
+{
+"ligne": [
+"data center",
+""
+],
+"nom": "Data Center",
+"variable": "chiffre_affaires_de_la_ligne",
+"debut": "2026-07-27",
+"fin": "2026-10-25",
+"genre": "trimestre",
+"valeur": 107610000000.0
+},
+{
+"ligne": [
+"data center",
+"acie"
+],
+"nom": "ACIE",
+"variable": "chiffre_affaires_de_la_ligne",
+"debut": "2026-01-26",
+"fin": "2026-04-26",
+"genre": "trimestre",
+"valeur": 32195000000.0
+},
+{
+"ligne": [
+"data center",
+"acie"
+],
+"nom": "ACIE",
+"variable": "chiffre_affaires_de_la_ligne",
+"debut": "2026-04-27",
+"fin": "2026-07-26",
+"genre": "trimestre",
+"valeur": 40313000000.0
+},
+{
+"ligne": [
+"data center",
+"acie"
+],
+"nom": "ACIE",
+"variable": "chiffre_affaires_de_la_ligne",
+"debut": "2026-07-27",
+"fin": "2026-10-25",
+"genre": "trimestre",
+"valeur": 47474000000.0
+},
+{
+"ligne": [
+"data center",
+"hyperscale"
+],
+"nom": "Hyperscale",
+"variable": "chiffre_affaires_de_la_ligne",
+"debut": "2026-01-26",
+"fin": "2026-04-26",
+"genre": "trimestre",
+"valeur": 43051000000.0
+},
+{
+"ligne": [
+"data center",
+"hyperscale"
+],
+"nom": "Hyperscale",
+"variable": "chiffre_affaires_de_la_ligne",
+"debut": "2026-04-27",
+"fin": "2026-07-26",
+"genre": "trimestre",
+"valeur": 48710000000.0
+},
+{
+"ligne": [
+"data center",
+"hyperscale"
+],
+"nom": "Hyperscale",
+"variable": "chiffre_affaires_de_la_ligne",
+"debut": "2026-07-27",
+"fin": "2026-10-25",
+"genre": "trimestre",
+"valeur": 60136000000.0
+},
+{
+"ligne": [
+"edge computing",
+""
+],
+"nom": "Edge Computing",
+"variable": "chiffre_affaires_de_la_ligne",
+"debut": "2025-01-27",
+"fin": "2026-01-25",
+"genre": "exercice",
+"valeur": 22201000000.0
+},
+{
+"ligne": [
+"edge computing",
+""
+],
+"nom": "Edge Computing",
+"variable": "chiffre_affaires_de_la_ligne",
+"debut": "2026-01-26",
+"fin": "2026-04-26",
+"genre": "trimestre",
+"valeur": 6369000000.0
+},
+{
+"ligne": [
+"edge computing",
+""
+],
+"nom": "Edge Computing",
+"variable": "chiffre_affaires_de_la_ligne",
+"debut": "2026-04-27",
+"fin": "2026-07-26",
+"genre": "trimestre",
+"valeur": 7199000000.0
+},
+{
+"ligne": [
+"edge computing",
+""
+],
+"nom": "Edge Computing",
+"variable": "chiffre_affaires_de_la_ligne",
+"debut": "2026-07-27",
+"fin": "2026-10-25",
+"genre": "trimestre",
+"valeur": 8234000000.0
+}
+]
+}

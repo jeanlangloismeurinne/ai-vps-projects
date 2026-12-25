@@ -193,6 +193,6 @@ async def entiers(depot: Any, *, emetteur: str, genres: Sequence[str], lecture: 
             continue
         total += len(texte)
         passages.append({"id": f"D{len(passages) + 1}", "empreinte": empreinte, "lecteur": l["lecteur"],
-                         "genre": l["genre"], "publie_le": l["publie_le"], "adresse": l["adresse"], "debut": 1,
+                         "genre": l["genre"], "publie_le": l["publie_le"], "lue_le": l.get("lue_le", ""), "adresse": l["adresse"], "debut": 1,
                          "fin": len(lignes), "texte": texte, "coupe": coupe})
     return passages, tuple(omis)
