@@ -2,8 +2,8 @@
 
 Ce fichier est **réécrit par `checks/run_all.sh`** à chaque passage. Aucun autre document ne recopie le total.
 
-- Date : 2026-12-25T14:36Z
-- Total d'assertions : 9416
+- Date : 2026-12-25T16:41Z
+- Total d'assertions : 9451
 - Sortie du lanceur : 1 (0 = aucun échec)
-- Scripts joués : 138 présents, hors contrôles « live »
-- Commit : 19c839d
+- Scripts joués : 140 présents, hors contrôles « live »
+- Commit : 5309cb8

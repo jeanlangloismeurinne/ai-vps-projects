@@ -345,6 +345,12 @@ async def ouvrir_un_document(*, emetteurs_depot: Any, outils: Outils, emetteur: 
     return await coeur.ouvrir(emetteurs_depot=emetteurs_depot, outils=outils, emetteur=emetteur, depot=depot)
 
 
+async def consensus_du_jour(*, emetteurs_depot: Any, outils: Outils, emetteur: str, le: str) -> tuple[dict[str, Any] | None, str]:
+    """({fournisseur, lignes} tel que l'agrégateur gratuit le rend aujourd'hui, ce qui a manqué). Lu, RIEN n'est rangé : au dossier, il changerait chaque jour la clé du classeur et rouvrirait ce qui en dépend."""
+    from . import coeur
+    return await coeur.consensus_du_jour(emetteurs_depot=emetteurs_depot, outils=outils, emetteur=emetteur, le=le)
+
+
 async def documents_du_courrier(depot: Depot, emetteur: str) -> dict[str, dict[str, str]]:
     """Les documents arrivés par le relevé du courrier (empreinte → courrier, genre, identifiant, dates) : ceux que
     la carte ne compte pas dans sa clé de relevé et qu'elle nomme à l'écran."""
@@ -505,7 +511,7 @@ __all__ = [
     "pas_evaluation", "sujet_mots_max", "OutilsReels", "outils_reels", "evaluateur_reel", "modele_reel", "genres",
     "VERSION_CONTRAT", "VERSIONS_LUES", "Demande", "Provenance", "Qualification", "Document", "Indisponibilite",
     "Reponse", "Recueil", "Depot", "DepotMemoire", "depot_base", "lire_recueil", "lire_contenu", "collecter",
-    "traiter_les_travaux", "relever_le_courrier", "depots_depuis", "ouvrir_un_document", "rapport_precedent", "documents_du_courrier", "evaluer_les_sources_rencontrees", "vue_ecran", "pas_collecte", "Envoi",
+    "traiter_les_travaux", "relever_le_courrier", "depots_depuis", "ouvrir_un_document", "rapport_precedent", "consensus_du_jour", "documents_du_courrier", "evaluer_les_sources_rencontrees", "vue_ecran", "pas_collecte", "Envoi",
     "VueTravaux", "vue_travaux", "ranger_envoi", "DemandeRefusee", "Contexte", "Resultat", "FAIT",
     "INDISPONIBLE", "EN_COURS", "ECHEC",
 ]

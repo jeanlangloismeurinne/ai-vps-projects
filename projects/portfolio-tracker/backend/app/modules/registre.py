@@ -159,6 +159,12 @@ MODULES: tuple[Module, ...] = (
         lit=("connaissance",),       # la vérification d'une phrase citée ; la page, le classeur, les documents et le modèle lui sont donnés par l'appelant
     ),
     Module(
+        nom="chronique",
+        rend="Jour après jour, le cours d'un émetteur, notre valeur avec les chiffres qui l'ont donnée, et le consensus des analystes ; ajout seul, sans modèle.",
+        prefixe_tables="chronique_",   # 0 occurrence dans `app/` et `tools/` au 2026-12-25
+        lit=(),                      # la page, les comparables et le consensus lui sont donnés par l'appelant
+    ),
+    Module(
         nom="recherche",
         rend="La recherche ciblée d'un émetteur (M8) : pour chaque hypothèse commandée par le classeur, trois valeurs "
              "avec leur pièce, ou la méthode qui les a produites, ou les recherches faites et une méthode de rechange ; "

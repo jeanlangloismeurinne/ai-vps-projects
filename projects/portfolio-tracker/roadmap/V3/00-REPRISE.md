@@ -2,7 +2,7 @@
 id: reprise-cartes-provenance
 status: prompt-de-reprise
 created: 2026-08-19
-updated: 2026-12-25 (M11 lit les documents neufs et prévient sur Slack ; M8 : trois causes corrigées ; ARRÊT AVANT LE CHAT, à concevoir ensemble) — historique des mises à jour : `git log` de ce fichier
+updated: 2026-12-25 (chronique du soir en service ; chat et écrans EN CONCEPTION, maquette à valider ; M11 lit les documents neufs et prévient sur Slack ; M8 : trois causes corrigées ; ARRÊT AVANT LE CHAT, à concevoir ensemble) — historique des mises à jour : `git log` de ce fichier
 project: portfolio-tracker
 role: >
   Prompt de reprise du chantier V3. Ne porte que l'ÉTAT, le PROCHAIN PAS et les pointeurs. Récit →
@@ -24,11 +24,14 @@ role: >
 | M8, l'enquête (`M8-recherche-ciblee.md`, § 12 pour Schneider) | construite ; E9 tenu le 2026-12-25 (Schneider menée seule, 0,06 $, déclarée) ; reste E7, votre accord à l'écran. `ENQUETE_DE_FOND=SU` dans `backend/.env` : allumé pour Schneider seule |
 | Comparables | en ligne ; listes de NVDA, RVMD et SU **à relire et signer par vous** |
 | M9, M10 (`M9-jugements.md`, `M10-valorisation.md`) | construits ; M10 essayé en euros sur Schneider (278 € pour un cours de 236) ; reste votre acceptation |
+| Chronique (`app/modules/chronique/`) | en service le 2026-12-25 : chaque soir à 22 h 47, cours, notre valeur avec ses chiffres, consensus ; consensus servi gratuitement pour NVIDIA seule |
 | M11, mémo, décision, surveillance (`M11-memo-decision.md`) | construit le 2026-12-25 ; chaque soir de bourse à 22 h 55 : constats, lecture des documents neufs (§ 4 bis), message Slack ; écran `/v2/emetteurs/<société>/memo` ; **aucune décision signée : c'est votre geste** |
 
 L'utilisateur a demandé le 2026-12-25 de **laisser de côté les questions de fond sur les lignes** et de construire de bout en bout.
 
 **À faire, dans l'ordre** :
+0. **Chat, agent et écrans : conception en cours avec l'utilisateur (2026-12-25)**, maquette https://claude.ai/artifact/8EvuFZZDTF9bGDvRh3iKb3 : partir du résultat et descendre jusqu'à la phrase du document ; un bloc agent permanent à droite,
+   qui se souvient par société ; un accueil fait d'une barre de demande et d'un tableau de bord ; la hausse du cours découpée en rattrapage, faits nouveaux, inexpliqué. Rien à construire avant son accord.
 1. **Le chat en langage naturel : S'ARRÊTER, l'utilisateur veut y réfléchir avec vous avant toute construction** (2026-12-25). Matière : une remarque traduite en corrections de `recherche.page_de_synthese` (aperçu, valeur et mémo
    compris) ; l'accord et la décision restent un clic.
 2. **TotalEnergies à la toute fin**, sans y toucher avant : la seule vraie preuve de stabilité. Schneider s'arrête à M8 (décision du 2026-12-24).
@@ -41,7 +44,7 @@ annoncée par la direction sert de repère ; la saison n'est plus prise pour la 
 ACIE au-dessus du budget publié de ses clients ; la 2ᵉ ligne de RVMD et sa part de malades servie ; la recherche de RVMD après l'année 5 (68 ou 22 $) ; la part des centres de données chez Schneider (28 %) et sa croissance : 15 % en 2027 contre 19 % pour le reste d'Energy Management, l'inverse de ce que disent les faits
 (elle bouge d'un passage à l'autre ; question de fond laissée de côté).
 
-Migrations appliquées jusqu'à **086** ; prochaine : **087**. En réserve : décomposer un coût en parties (option 4), à rouvrir si une société publie une partie de coût chiffrée, à règle propre et qui pèse.
+Migrations appliquées jusqu'à **087** ; prochaine : **088**. En réserve : décomposer un coût en parties (option 4), à rouvrir si une société publie une partie de coût chiffrée, à règle propre et qui pèse.
 
 **Consignes fermes de l'utilisateur** : DeepSeek V4.1-Flash UNIQUEMENT ; UN SEUL passage par société en mise au point ; **porter un réglage mot pour mot, jamais le réécrire** ; pas une ligne de plus au
 classeur à chaque cas ; exécuter la vision d'après la prise de recul. Direction : reconstruction module par module, l'ancien code est une carrière (`07-avant-comite.md`).

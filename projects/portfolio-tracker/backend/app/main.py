@@ -59,7 +59,7 @@ app.include_router(portfolio_v2.router)
 app.include_router(calendar_v2.router)
 
 # V2 routers (flow_version='v2', espace disjoint — chaîne d'analyse curator→research→bull/bear→synthèse)
-from app.api import analysis_v2, carte_v2, classeur_v2, comparables_v2, comptes_v2, emetteurs_v2, enquete_v2, etude_v2, filtres_v2, knowledge_v2, parcours_v2, seance_v2, valorisation_v2, nasdaq as nasdaq_api
+from app.api import analysis_v2, carte_v2, chronique_v2, classeur_v2, comparables_v2, comptes_v2, emetteurs_v2, enquete_v2, etude_v2, filtres_v2, knowledge_v2, parcours_v2, seance_v2, valorisation_v2, nasdaq as nasdaq_api
 app.include_router(analysis_v2.router)
 app.include_router(knowledge_v2.router)
 app.include_router(parcours_v2.router)
@@ -73,6 +73,7 @@ app.include_router(classeur_v2.router)
 app.include_router(enquete_v2.router)
 app.include_router(comparables_v2.router)
 app.include_router(seance_v2.router)
+app.include_router(chronique_v2.router)
 app.include_router(nasdaq_api.router)
 
 
@@ -137,6 +138,11 @@ async def startup():
         _releve_des_cours,
         CronTrigger(day_of_week="mon-fri", hour=22, minute=40, timezone="Europe/Paris"),
         id="releve_des_cours", replace_existing=True,
+    )
+    scheduler.add_job(
+        _releve_de_la_chronique,
+        CronTrigger(day_of_week="mon-fri", hour=22, minute=47, timezone="Europe/Paris"),
+        id="releve_de_la_chronique", replace_existing=True,
     )
     scheduler.add_job(
         _veille_des_decisions,
@@ -252,6 +258,23 @@ async def _releve_des_cours():
                     logger.info("cours %s : %s", e.etude.dossier, manque)
             except Exception:  # noqa: BLE001 — une société sans cours n'empêche pas les autres
                 logger.exception("cours %s : relevé en échec", e.etude.dossier)
+
+
+async def _releve_de_la_chronique():
+    """La chronique de chaque société à l'étude, une fois par jour de bourse, après le relevé des cours : cours, notre valeur, consensus des analystes. Gratuit. Ce qui manque se lit au journal du service."""
+    from datetime import datetime
+    from zoneinfo import ZoneInfo
+    from app.api.chronique_v2 import consigner_le_jour
+    from app.db.database import get_db_session
+    from app.modules.etude import contrat as T
+    le = datetime.now(ZoneInfo("Europe/Paris")).date().isoformat()
+    async with get_db_session() as conn:
+        for e in await T.lire_etudes(T.monde_en_base(conn)):
+            try:
+                r = await consigner_le_jour(conn, e.etude.dossier, le=le)
+                logger.info("chronique %s : %s%s", e.etude.dossier, ", ".join(r["neufs"]) or "rien de neuf", f" — manque {' ; '.join(r['manques'])}" if r["manques"] else "")
+            except Exception:  # noqa: BLE001 — une société en panne n'empêche pas les autres
+                logger.exception("chronique %s : relevé en échec", e.etude.dossier)
 
 
 async def _veille_des_decisions():

@@ -446,6 +446,23 @@ async def depots_depuis(*, emetteurs_depot: Any, outils: Any, emetteur: str, dep
     return {"registre": "", "depots": [], "panne": ""}
 
 
+async def consensus_du_jour(*, emetteurs_depot: Any, outils: Any, emetteur: str, le: str) -> tuple[dict[str, Any] | None, str]:
+    genre = "consensus_des_analystes"
+    fiche, manque = await E.lire_fiche(emetteurs_depot, emetteur), "aucun agrégateur branché"
+
+    async def rien(_: str) -> Mapping[str, str]:
+        return {}
+
+    for a in _adaptateurs(outils):
+        if a.famille != A.AGREGATEUR or not a.sait(genre):
+            continue
+        t = await a.chercher(A.Appel(demande=Demande(genre=genre, emetteur=emetteur), fiche=fiche, genre=referentiel()["genres"][genre], transport=outils.transport, moteur=None, deja=rien, le=le))
+        if t.trouves:
+            return {"fournisseur": t.trouves[0].provenance.adresse.split("/")[2], "lignes": json.loads(t.trouves[0].contenu)}, ""
+        manque = t.detail or t.raison
+    return None, manque
+
+
 async def rapport_precedent(*, emetteurs_depot: Any, outils: Any, emetteur: str, depot: Mapping[str, str]) -> tuple[dict[str, str] | None, str]:
     r = referentiel()["veille"]
     if depot.get("genre") not in r["periodiques"]:

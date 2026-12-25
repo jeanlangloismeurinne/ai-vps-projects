@@ -239,6 +239,13 @@ async def relever_le_cours(connexion: Any, dossier: str, *, le: str) -> str:
     return await M9.relever_le_cours(dossier, recueil=monde.recueil, emetteurs=monde.emetteurs, outils=gratuits, le=le)
 
 
+async def consensus_du_jour(connexion: Any, dossier: str, *, clef_agregateur: str, le: str) -> tuple[dict[str, Any] | None, str]:
+    """Le consensus des analystes tel que l'agrégateur gratuit le rend aujourd'hui, ou ce qui a manqué. Lu pour la chronique, rien n'entre au dossier."""
+    from app.modules.emetteurs import contrat as E
+    from app.modules.recueil import contrat as R
+    return await R.consensus_du_jour(emetteurs_depot=E.depot_base(connexion), outils=R.outils_reels(clef_moteur="", clef_agregateur=clef_agregateur), emetteur=dossier, le=le)
+
+
 async def relever_les_decoupages(monde: Monde, dossier: str, *, carte: str, modele: Any, le: str) -> None:
     """« Faut-il chiffrer cette ligne à part ? » (M6) : relever les découpages que la société publie, avec la fiche de l'émetteur (≈ 0,002 $). À votre demande seulement."""
     from app.modules.carte import contrat as CARTE
