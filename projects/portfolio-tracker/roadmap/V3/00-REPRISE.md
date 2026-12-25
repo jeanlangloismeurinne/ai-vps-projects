@@ -32,6 +32,8 @@ L'utilisateur a demandé le 2026-12-25 de **laisser de côté les questions de f
 **À faire, dans l'ordre** :
 0. **Chat, agent et écrans : conception en cours avec l'utilisateur (2026-12-25)**, maquette https://claude.ai/artifact/8EvuFZZDTF9bGDvRh3iKb3 : partir du résultat et descendre jusqu'à la phrase du document ; un bloc agent permanent à droite,
    qui se souvient par société ; un accueil fait d'une barre de demande et d'un tableau de bord ; la hausse du cours découpée en rattrapage, faits nouveaux, inexpliqué. Rien à construire avant son accord.
+   Deuxième retour (même jour) : plus dense, pas une page par ligne, lisible au téléphone. La maquette est devenue UNE feuille par société : les lignes s'ouvrent sur place, trois repères de crédibilité et la valeur « si faux » sur chacune ;
+   « j'y crois / j'en doute » refait la valeur (64 cas calculés par M10). Téléphone : on glisse d'une étape à l'autre, agent en bas à droite, menu à gauche. Le cas « ACIE limitée au budget connu de ses clients » (192 $) n'existe pas dans l'outil.
 1. **Le chat en langage naturel : S'ARRÊTER, l'utilisateur veut y réfléchir avec vous avant toute construction** (2026-12-25). Matière : une remarque traduite en corrections de `recherche.page_de_synthese` (aperçu, valeur et mémo
    compris) ; l'accord et la décision restent un clic.
 2. **TotalEnergies à la toute fin**, sans y toucher avant : la seule vraie preuve de stabilité. Schneider s'arrête à M8 (décision du 2026-12-24).
