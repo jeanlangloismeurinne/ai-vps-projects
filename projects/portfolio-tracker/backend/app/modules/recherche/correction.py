@@ -106,7 +106,26 @@ def corriger_ventes(e: EstimationRangee, cs: Sequence[Correction]) -> Estimation
             t = (an[x]["bas"], an[x]["central"], an[x]["haut"])
             an[y] = {**an[y], "calculs": [CA.recalculer(z, {"ventes_annee_avant": t}) if z["nom"] == "suite_de_l_annee" else z for z in an[y]["calculs"]]}
             an[y].update(zip(("bas", "central", "haut"), total(an[y])))
+        an[y] = _suivre(an[x], an[y], repris=any(c.jugement == ENTIER and y in c.annees for c in cs))
     return replace(e, contenu={**e.contenu, "annees": [an[a["colonne"]] for a in e.contenu["annees"]]})
+
+
+def _suivre(x: Mapping[str, Any], y: dict[str, Any], *, repris: bool) -> dict[str, Any]:
+    """Un facteur cumulé d'année en année (le budget des clients, le nombre d'abonnés) suit la correction de l'année d'avant."""
+    if repris:
+        return y
+    laisse = {z["nom"]: CA.cumul(z) for z in x["calculs"]}
+    neufs = []
+    for z in y["calculs"]:
+        t = next((t for t in z["termes"] if t["id"] == CA.DEJA), None)
+        v = laisse.get(z["nom"])
+        bouge = t is not None and v is not None and any(abs(a / t[k] - 1) > 1e-9 for a, k in zip(v, ("bas", "central", "haut")))
+        neufs.append(CA.recalculer(z, {CA.DEJA: v}) if bouge else z)
+    if neufs == y["calculs"]:
+        return y
+    y = {**y, "calculs": neufs}
+    y.update(zip(("bas", "central", "haut"), total(y)))
+    return y
 
 
 def corriger_hypotheses(h: HypothesesRangees, k: m7.Classeur, cs: Sequence[Correction]) -> HypothesesRangees:

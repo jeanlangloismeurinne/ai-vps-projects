@@ -113,6 +113,32 @@ PARTAGE={"part_du_parent":{"quand":"","cases":{"ventes_publiees_du_parent":("¤/
    "jugements":{"part_de_depart":("part","part de la ligne dans l'activité publiée, le dernier exercice"),"croissance_annuelle":("croissance","croissance de cette année sur la précédente")}},
  "solde_du_parent":{"quand":"","cases":{"ventes_du_parent":("¤/an","les ventes prévues de l'activité publiée",True),"autres_lignes":("¤/an","les ventes prévues de ses autres lignes",True)},"jugements":{}}}
 DEF={**GAB,**PIC,**SUITE,**PARTAGE}
+# Ce qui grandit d'année en année se juge sur UN AN, et le code cumule (constaté le 2026-12-25 : × 1,35 demandé « de 2027 à 2028 », puis gardé tel quel pour 2029 et 2030, soit un budget et des ventes à
+# l'arrêt). gabarit → (le facteur depuis le chiffre publié, le même sur un an, ce qui grandit, la case publiée dont il part).
+CUMULES={"depense_des_clients":("passage_depense_visee","evolution_du_budget_sur_un_an","le budget de ces clients","depense_visee"),
+         "abonnes_prix":("evolution_de_la_base","evolution_de_la_base_sur_un_an","le nombre moyen de clients","base_de_clients")}
+DEJA=C.DEJA
+def _cle_cumul(n,annee): return f"{n}.cumul_{annee}"
+def composer(ts):
+    """Des facteurs indépendants multipliés, leurs écarts composés comme dans `calculer`."""
+    m=math.prod(t[1] for t in ts)
+    return (m*math.exp(-math.sqrt(sum(math.log(t[1]/max(t[0],t[1]*1e-3))**2 for t in ts))),m,m*math.exp(math.sqrt(sum(math.log(t[2]/t[1])**2 for t in ts))))
+def cumul(n,J,o):
+    """Le facteur entre le chiffre publié et cette année, une fois l'année jugée ; None si rien ne s'est cumulé."""
+    if n not in CUMULES: return None
+    depuis,un_an,_,_=CUMULES[n]
+    if un_an in J and DEJA in o: return composer([o[DEJA][:3],J[un_an][:3]])
+    return tuple(J[depuis][:3]) if depuis in J else None
+def enchainer(n,o,F,precedent,annee):
+    """Si l'année d'avant a déjà un facteur, celle-ci ne juge que la suite. Rend le carnet du calcul (celui des autres ne change pas)."""
+    avant=(precedent or {}).get(_cle_cumul(n,annee-1)) if n in CUMULES else None
+    if avant is None or CUMULES[n][0] not in a_juger(n,o): return F
+    _,_,quoi,case=CUMULES[n]; base=o[case][1]
+    o[DEJA]=(*avant,{},["AVANT"],{"ecart":"identique","difference":""}); o["_annee"]=annee
+    ans=sorted((int(k.rpartition("_")[2]),v[1]) for k,v in precedent.items() if k.startswith(f"{n}.cumul_") and int(k.rpartition("_")[2])<annee)
+    o["_chemin"]=[f"{quoi} : publié {md(base)} ; retenu ensuite {', '.join(f'{md(base*v)} en {a}' for a,v in ans)}",
+                  "à long terme, aucun budget ni aucune clientèle ne croît plus vite que l'économie mondiale, environ 4 à 6 % par an : l'évolution de cette année est sur le chemin qui y mène"]
+    return {**F,"AVANT":_T("AVANT",f"{quoi} en {annee-1} ÷ le chiffre publié, déjà retenu",*avant,{},"calculé par le code sur les années d'avant","ingredient","","",False,False)}
 NATURES=("observe","maximum","seuil","suppose","provisoire")
 _NON_OBSERVE=re.compile(r"\bthreshold|\bseuil|\bassum(?:ed|ption)|\bsuppos|\bhypoth[eè]|\bmaxim(?:um|al)\w*|\bup to\b|\bcost-effective price",re.I)
 C_PIC="""
@@ -269,6 +295,8 @@ def par_les_comptes(n,o,F,annee):
     c=ventes_de_l_annee(F,annee)
     if c: o["ventes_recentes"]=(c[0],c[0],c[0],o["ventes_recentes"][3],c[1],{"ecart":"identique","difference":f"année {annee}, calculée sur les comptes"})
 def quoi_juger(n,x,o):
+    if n in CUMULES and x==CUMULES[n][1]:
+        a=o["_annee"]; return "ratio",f"{CUMULES[n][2]} en {a} ÷ en {a-1} (1 = inchangé) : l'évolution de cette SEULE année, le code la cumule avec les précédentes ; ce qui grandit vite ralentit d'année en année, et ne dépasse pas durablement ce que ces clients peuvent payer"
     if x.startswith("passage_"):
         c=x[8:]; return "ratio",f"facteur par lequel multiplier « {c} » pour le ramener au périmètre voulu ({DEF[n]['cases'][c][1]}) — différence relevée : {o[c][5].get('difference')}"
     u,q=DEF[n]["jugements"][x]; i=(o.get("_indices") or {}).get(x)
@@ -278,6 +306,9 @@ def quoi_juger(n,x,o):
         q+=f". La base, vos 100 %, est « {o['_population']} »"+(f", une fois passés les filtres {', '.join(avant)}" if avant else "")+" : ne remultipliez par AUCUNE restriction que cette base porte déjà"
     return u,q+(f" — indice d'un périmètre voisin : {', '.join(i[0])} ({i[1].get('ecart')} : {i[1].get('difference')})" if i else "")
 def a_juger(n,o):
+    j=_a_juger(n,o)
+    return [CUMULES[n][1] if n in CUMULES and x==CUMULES[n][0] else x for x in j] if DEJA in o else j
+def _a_juger(n,o):
     j=list(DEF[n]["jugements"])
     if n=="abonnes_prix" and o.get("_cale"): return j
     if n=="clients_prix_duree":
@@ -334,18 +365,21 @@ def reperes(n,o,F,milieu):
         pa=o["ventes_recentes"][1]/o["depense_recente"][1]; o["_part"]=pa
         r=[f"part actuelle du budget des clients qui revient à la ligne : {100*pa:.0f} %",f"budget de la fenêtre ÷ budget récent : × {o['depense_visee'][1]/o['depense_recente'][1]:.2f}",
            f"à part inchangée, la ligne ferait {md(o['depense_visee'][1]*pa)} ¤/an"]
-    return r
+        if DEJA in o: r[1:]=[f"à part inchangée et budget de l'année d'avant, la ligne ferait {md(o['depense_visee'][1]*o[DEJA][1]*pa)} ¤/an"]
+    if n=="abonnes_prix" and DEJA in o: r=[f"au nombre de clients de l'année d'avant et au prix actuel : {md(o['base_de_clients'][1]*o[DEJA][1]*o['prix'][1]*(1-(o['remise'][1] if 'remise' in o else 0)))} ¤/an"]
+    return r+list(o.get("_chemin") or ())
 def calculer(n,o,J):
     """Central, puis chaque terme bougé seul, écarts composés en racine des carrés."""
     t={k:v[:3] for k,v in o.items() if not k.startswith("_") and k not in("croissances_observees","clients_deja_servis")}; t.update({k:v[:3] for k,v in J.items()})
     def f(x):
         x={k:v*x.get(f"passage_{k}",1) for k,v in x.items()}
+        if DEJA in x: k=CUMULES[n][3]; x[k]=x[k]*x[DEJA]*x[CUMULES[n][1]]
         if n=="prolonger_les_ventes": return x["ventes_recentes"]*(1+x["croissance_par_trimestre"])**o["_trimestres"]
         if n=="part_du_parent": return x["ventes_publiees_du_parent"]*x["part_de_depart"]*(1+x["croissance_annuelle"])
         if n=="solde_du_parent": return x["ventes_du_parent"]-x["autres_lignes"]
         if n=="suite_de_l_annee": return x["ventes_annee_avant"]*(1+x["croissance_annuelle"])
         if n=="depense_des_clients": return x["depense_visee"]*x["ventes_recentes"]/x["depense_recente"]*x["evolution_de_la_part"]
-        if n=="abonnes_prix": return x["base_de_clients"]*x["evolution_de_la_base"]*x["prix"]*(1-x.get("remise",0))*x["evolution_du_prix"]
+        if n=="abonnes_prix": return x["base_de_clients"]*x.get("evolution_de_la_base",1)*x["prix"]*(1-x.get("remise",0))*x["evolution_du_prix"]
         if n in PIC: return x["population"]*math.prod(x.get(k,1) for k in FILTRES)*x["part_servie"]*x["prix"]*(1-x.get("remise",0))*x.get("duree",1)*(1+x.get("reste_du_monde",0))
         return x["population"]*x.get("part_concernee",1)*x["part_servie"]*x["prix"]*(1-x.get("remise",0))*(x["duree"] if "duree" in x else 1)
     c={k:v[1] for k,v in t.items()}; m=f(c); a=b=0; w={}
@@ -383,7 +417,7 @@ async def reviser(appel,q,faits,choix,derniere,N=3):
     el={f"E{i}":k for i,k in enumerate([*derniere.jugements,*(f"case:{n}.{c}" for n,c in cases)],1)}
     def dit(k):
         n,_,x=k.removeprefix("case:").partition("."); d=DEF.get(n,{"cases":{},"jugements":{}})
-        quoi=(d["cases"].get(x) or ("","",0))[1] if k.startswith("case:") else (d["jugements"].get(x) or ("",f"ajustement de « {x[8:]} » au périmètre voulu"))[1]
+        quoi=(d["cases"].get(x) or ("","",0))[1] if k.startswith("case:") else f"{CUMULES[n][2]}, évolution sur un an" if x==CUMULES.get(n,("",""))[1] else (d["jugements"].get(x) or ("",f"ajustement de « {x[8:]} » au périmètre voulu"))[1]
         v=derniere.jugements.get(k); return f"{'chiffre publié employé' if k.startswith('case:') else 'jugement'} : {quoi}"+(f" — vous aviez retenu {v[0]:.3g} / {v[1]:.3g} / {v[2]:.3g}" if v else "")
     t=await touches(appel,q.texte,{i:dit(k) for i,k in el.items()},{i:f"{_val(x)} {nom(x.dim)} — {x.quoi} — {x.origine}" for i,x in neufs.items()},N)
     touches_={el[i]:v for i,v in t.items()}
@@ -396,7 +430,7 @@ async def juger(appel,question,n,o,F,milieu,N=5,precedent=None,tenus=None,appuis
     if precedent:
         for x in noms:
             v=precedent.get(f"{n}.{x}")
-            if v and x!="croissance_par_trimestre":
+            if v and x!="croissance_par_trimestre" and x not in CUMULES.get(n,())[:2]:
                 rp.append(f"retenu pour l'année d'avant : {x} = {v[0]:.3g} / {v[1]:.3g} / {v[2]:.3g} ; dites ce qui change d'une année à l'autre, sinon gardez")
     def l(c,v): return f"- {c} : {md(v[0])} / {md(v[1])} / {md(v[2])} {nom(v[3])} — "+" ; ".join(F[f].quoi for f in v[4])+("" if v[5].get("ecart")=="identique" else f" [{v[5].get('ecart')} : {v[5].get('difference')}]")
     msg=(f"QUESTION\n{question}\n\nCALCUL ({n})\n"+"\n".join(l(c,v) for c,v in o.items() if not c.startswith("_"))+"\n\nREPÈRES CALCULÉS\n- "+"\n- ".join(rp)
@@ -514,7 +548,8 @@ async def par_calculs_types(appel, q, faits, choix=(), precedent=None, tenus=Non
         motifs.append(f"{ote} retiré : un parc de clients est publié, ses seules arrivées ne font pas le chiffre d'affaires")
     for n, x in poses.items():
         par_les_comptes(n, x, F, milieu.year - 1)
-    rendus = await asyncio.gather(*(juger(appel, q.texte, n, x, F, milieu, int(r["jugements"]), precedent, tenus, appuis) for n, x in poses.items()), return_exceptions=True)
+    carnets = {n: enchainer(n, x, F, precedent, milieu.year) for n, x in poses.items()}
+    rendus = await asyncio.gather(*(juger(appel, q.texte, n, x, carnets[n], milieu, int(r["jugements"]), precedent, tenus, appuis) for n, x in poses.items()), return_exceptions=True)
     calculs, juges = [], {}
     for (n, x), rendu in zip(poses.items(), rendus):
         if isinstance(rendu, Non):
@@ -524,6 +559,8 @@ async def par_calculs_types(appel, q, faits, choix=(), precedent=None, tenus=Non
             raise rendu
         J, rp = rendu
         juges |= {f"{n}.{c}": tuple(v[:3]) for c, v in J.items()}
+        if (z := cumul(n, J, x)) is not None:
+            juges[_cle_cumul(n, milieu.year)] = z
         lo, m, hi, w, t = calculer(n, x, J)
         mauvais = [z for ok, z in implique(n, x, J, F) if not ok]
         if mauvais:
@@ -535,8 +572,9 @@ async def par_calculs_types(appel, q, faits, choix=(), precedent=None, tenus=Non
             if c in J:
                 termes.append(C.Grandeur(c, quoi_juger(n, c, x)[1], b, v, h, (), unite=quoi_juger(n, c, x)[0], genre=C.JUGEMENT, origine=J[c][4][0] if J[c][4] else ""))
             else:
-                termes.append(C.Grandeur(c, " ; ".join(F[f].quoi for f in x[c][4]), b, v, h, tuple(sorted(x[c][3].items())), origine=", ".join(x[c][4]),
-                                          cles=tuple(dict.fromkeys(z for f in x[c][4] for z in F[f].cles))))
+                F_ = carnets[n]
+                termes.append(C.Grandeur(c, " ; ".join(F_[f].quoi for f in x[c][4]), b, v, h, tuple(sorted(x[c][3].items())), origine=", ".join(x[c][4]),
+                                          cles=tuple(dict.fromkeys(z for f in x[c][4] for z in F_[f].cles)), unite="ratio" if c == DEJA else ""))
         calculs.append(C.Calcul(n, FORMULES[n], "calcul type", lo, m, hi, tuple(termes), tuple(w), tuple(z for _, z in implique(n, x, J, F)) + tuple(rp)))
         manques += [C.Manque(f"{n}.{c}", quoi_juger(n, c, x)[1], quoi_juger(n, c, x)[0], p * (hi / lo - 1)) for c, p in w
                     if c in J and c not in PAR_LES_COMPTES and (p >= 0.25 or c in DEF[n]["cases"])]   # une case qu'un fait publié remplirait se cherche, même légère

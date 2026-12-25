@@ -29,6 +29,12 @@ def _borne(unite: str, t: Trio) -> str:
     return ""
 
 
+def cumul(calcul: Mapping[str, Any]) -> Trio | None:
+    """Le facteur que cette année d'un calcul rangé laisse à la suivante (`gabarits.CUMULES`) ; None s'il n'y en a pas."""
+    t = {x["id"]: (float(x["bas"]), float(x["central"]), float(x["haut"])) for x in calcul["termes"]}
+    return G.cumul(str(calcul["nom"]), t, t)
+
+
 def recalculer(calcul: Mapping[str, Any], jugements: Mapping[str, Trio]) -> dict[str, Any]:
     """Le même calcul rangé (nom, bas, central, haut, termes), les `jugements` donnés remplacés. Refusé si le calcul n'est pas un calcul type,
     si le terme n'est pas un jugement, ou si la formule ne redonne pas d'abord le chiffre rangé."""
@@ -48,7 +54,7 @@ def recalculer(calcul: Mapping[str, Any], jugements: Mapping[str, Trio]) -> dict
     if any(abs(a / float(calcul[k]) - 1) > 1e-6 for a, k in zip(temoin, ("bas", "central", "haut"))):
         raise C.FormuleRefusee(f"« {n} » ne redonne pas le chiffre rangé : rien ne se corrige dessus ; l'estimation est à refaire")
     for k, v in jugements.items():
-        if k == "ventes_annee_avant" and k in o:         # l'année d'avant a été corrigée : celle-ci en part
+        if k in ("ventes_annee_avant", G.DEJA) and k in o:         # l'année d'avant a été corrigée : celle-ci en part
             o[k] = v
             continue
         if k not in j:

@@ -264,6 +264,35 @@ chk(trop_loin, "[K2] la formule libre non plus ne prolonge pas au-delà de deux 
 l2 = loin(2031, [DEP], {**JD, "passage_depense_visee": tr(1.2, 1.5, 1.8)}, BUDS)
 l3 = loin(2028, [DEP], JD, BUDS)
 chk(lambda: abs(l2.trio[1] / l3.trio[1] - 1.5) < 1e-6 and any("celui de 2030" in x.quoi for x in l2.a_chercher), "[K5] un budget d'une autre année demande son évolution, et se cherche")
+# [K9] Ce qui grandit se juge sur un an, le code cumule (NVDA Hyperscale, 2026-12-25 : × 1,35 « de 2027 à 2028 » gardé pour 2029 et 2030, deux ans de ventes à l'arrêt).
+def annees(cas_, faits, jug, fins=(2029, 2030, 2031)):
+    prec, out, choix, recus = None, [], (), []
+    for fin in fins:
+        m = Joue([], [], [], {"gabarits": cas_}, {"jugements": jug})
+        async def ap(c, msg, t, m=m):
+            recus.append(msg)
+            return await m(c, msg, t)
+        e = asyncio.run(C.estimer(ap, C.Question("ligne", FLUX, f"{fin - 1}-01-26", f"{fin}-01-25"), faits, UNITES, choix=choix, precedent=prec))
+        choix, prec = e.choix or choix, {**(prec or {}), **e.juges}
+        out.append(e)
+    return out, recus
+JC = {**JD, "passage_depense_visee": tr(1.2, 1.35, 1.5), "evolution_du_budget_sur_un_an": tr(1.0, 1.1, 1.2)}
+c9, r9 = annees([DEP], BUDS, JC)
+chk(lambda: all(abs(b.trio[1] / a.trio[1] - 1.1) < 1e-6 for a, b in zip(c9, c9[1:])), "[K9] un budget en hausse de 10 % par an fait des ventes en hausse de 10 % par an, sans plateau")
+chk(lambda: abs(c9[0].trio[1] / l3.trio[1] - 1.35) < 1e-6 and "depense_des_clients.passage_depense_visee" in c9[0].juges, "[K9] la première année après le budget publié se juge comme avant")
+chk(lambda: c9[2].trio[2] / c9[2].trio[1] > 1.005 * c9[1].trio[2] / c9[1].trio[1], "[K9] l'incertitude s'accumule avec les années")
+chk(lambda: any("retenu ensuite" in x and "en 2028" in x and "en 2029" in x for x in r9) and not any("d'avant : passage_depense" in x or "d'avant : evolution_du_budget" in x for x in r9), "[K9] le chemin déjà retenu est montré ; un facteur de croissance n'est jamais à « garder »")
+ABC = [g("F1", 1e7, (("unite", 1),), "abonnés", debut="2026-10-01", fin="2026-12-01"), g("F2", 1000, (("$", 1), ("an", -1), ("unite", -1)), "prix par abonné et par an")]
+ABG = {"gabarit": "abonnes_prix", "utilisable": True, "cases": cas(base_de_clients=["F1"], prix=["F2"])}
+b9, _ = annees([ABG], ABC, {"evolution_de_la_base": tr(1.1, 1.3, 1.5), "evolution_de_la_base_sur_un_an": tr(1.05, 1.2, 1.3), "evolution_du_prix": tr(.9, 1, 1.1)}, (2028, 2029, 2030))
+chk(lambda: abs(b9[0].trio[1] - 1.3e10) < 1 and all(abs(b.trio[1] / a.trio[1] - 1.2) < 1e-6 for a, b in zip(b9, b9[1:])), "[K9] même cause, même remède : un parc d'abonnés se cumule aussi")
+def range_(e):
+    c = e.retenus[0]
+    return {"nom": c.nom, "formule": c.formule, "bas": c.bas, "central": c.central, "haut": c.haut, "termes": [{"id": x.id, "quoi": x.quoi, "bas": x.bas, "central": x.central, "haut": x.haut, "genre": x.genre, "unite": x.unite} for x in c.termes]}
+def entraine():
+    a, b = range_(c9[0]), range_(c9[1])
+    return C.cumul(a)[1] == 1.35 and abs(C.recalculer(b, {C.DEJA: C.cumul(C.recalculer(a, {"passage_depense_visee": (1.5, 2.7, 3.0)}))})["central"] / b["central"] - 2) < 1e-9
+chk(entraine, "[K9] corrigée, une année entraîne la suivante")
 l4 = loin(2028, [{**DEP, "cases": cas(depense_visee=["M1"], depense_recente=["M1"])}], JD, BUDS)
 SANS = loin(2028, [DEP], JD, [N1, N0, F["F3"], BUD[0], g("M2", 13e11, FLUX, "budget du dernier exercice")])
 chk(lambda: any("on ne sait pas de quelle année est le budget visé" in x for x in SANS.motifs) and l3.trio is not None, "[K5] un budget sans année ne sert pas : il rendrait le même chiffre chaque année")

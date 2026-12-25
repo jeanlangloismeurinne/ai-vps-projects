@@ -187,6 +187,24 @@ def suivie(facteur=1.0):
 
 
 chk(lambda: abs(suivie()[1] / suivie()[0] - 1.1) < 1e-9 and abs(suivie()[1] - 1.1e11) < 1, "[P4] une année prolongée suit la correction de celle d'avant")
+def cumulee():
+    """Trois années d'un budget qui se cumule : la première corrigée, les deux autres suivent ; rien de corrigé, rien ne bouge."""
+    from app.modules.recherche import correction as CO, rangement as R_
+    fait = {"depense_visee": (1.3e12,) * 3, "depense_recente": (8e11,) * 3, "ventes_recentes": (2e11,) * 3}
+    part, un_an, deja, ans = {"evolution_de_la_part": (.9, 1.0, 1.1)}, (1.05, 1.1, 1.2), None, []
+    for i in range(3):
+        j = part | ({"passage_depense_visee": (1.2, 1.35, 1.5)} if deja is None else {"evolution_du_budget_sur_un_an": un_an})
+        b, c, h, w, t = G.calculer("depense_des_clients", fait | ({} if deja is None else {CA.DEJA: deja}), j)
+        x = R_._calculs([CA.Calcul("depense_des_clients", "", "", b, c, h, tuple(CA.Grandeur(k, k, *t[k], (), genre=CA.JUGEMENT if k in j else CA.FAIT, unite="ratio") for k, _ in w), tuple(w), ())])
+        deja = CA.cumul(x[0])
+        ans.append({"colonne": f"A{i + 1}", "fin": "x", "bas": b, "central": c, "haut": h, "deja": None, "calculs": x, "signaux": []})
+    e = R_.EstimationRangee(1, E, J.HYPER, LE, {"annees": ans})
+    dit = lambda y, jug, t: CO.corriger_ventes(e, [CO.lire({**COR, "rang": 1, "ligne": list(J.HYPER), "jugement": f"depense_des_clients.{jug}", "annees": [y], "bas": t[0], "central": t[1], "haut": t[2]})]).contenu["annees"]  # noqa: E731
+    a, b = dit("A1", "passage_depense_visee", (2.4, 2.7, 3.0)), dit("A3", "evolution_du_budget_sur_un_an", (1.05, 1.1, 1.2))
+    return [y["central"] / x["central"] for x, y in zip(ans, a)], b[1] == ans[1]
+
+
+chk(lambda: all(abs(x - 2) < 1e-9 for x in cumulee()[0]) and cumulee()[1], "[P4] le budget d'une année corrigé entraîne toutes les suivantes, jamais les précédentes")
 chk(lambda: refus("rechargez", lambda: C.page_de_synthese(DS, V, le=LE, cle="autre", corrections=[COR])), "[P4] refusée : sur une page qui a changé")
 
 

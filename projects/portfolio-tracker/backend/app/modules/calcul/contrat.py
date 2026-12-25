@@ -20,8 +20,9 @@ from __future__ import annotations
 from dataclasses import dataclass, field, fields, is_dataclass, replace
 from typing import Any, Awaitable, Callable, Mapping, Sequence
 
-VERSION_CONTRAT = "1.6.0"   # 1.6.0 (2026-12-24) : `Question.monnaie`, une société qui compte en euros ; 1.5.0 (2026-12-24) : `derniere`, une estimation se révise ; 1.4.0 : `recalculer`, un jugement corrigé sans modèle ; `Question.jeu`, le calcul par filtres d'un produit pas encore vendu ; 1.3.0 : un terme garde la clé des faits du carnet dont il vient (`cles`) ; 1.2.0 (2026-12-23) : un seul modèle par ligne, déroulé d'année en année (`choix`, `precedent`) ; 1.1.0 (2026-12-23) : un manque porte un besoin stable, trié par ce qu'il changerait
+VERSION_CONTRAT = "1.7.0"   # 1.6.0 (2026-12-24) : `Question.monnaie`, une société qui compte en euros ; 1.5.0 (2026-12-24) : `derniere`, une estimation se révise ; 1.4.0 : `recalculer`, un jugement corrigé sans modèle ; `Question.jeu`, le calcul par filtres d'un produit pas encore vendu ; 1.3.0 : un terme garde la clé des faits du carnet dont il vient (`cles`) ; 1.2.0 (2026-12-23) : un seul modèle par ligne, déroulé d'année en année (`choix`, `precedent`) ; 1.1.0 (2026-12-23) : un manque porte un besoin stable, trié par ce qu'il changerait
 NOM_DU_MODULE = "calcul"
+DEJA = "deja_retenu"                                 # le terme d'un calcul rangé qui porte ce que les années d'avant ont cumulé
 
 FAIT, PREVISION, JUGEMENT = "fait", "prevision", "jugement"
 GENRES = (FAIT, PREVISION, JUGEMENT)
@@ -210,6 +211,12 @@ def recalculer(calcul: Mapping[str, Any], jugements: Mapping[str, tuple[float, f
     """Un calcul rangé (nom, bas, central, haut, termes) dont un gérant change des jugements : le même, recalculé, ou `FormuleRefusee`."""
     from . import recalcul
     return recalcul.recalculer(calcul, jugements)
+
+
+def cumul(calcul: Mapping[str, Any]) -> tuple[float, float, float] | None:
+    """Ce que cette année d'un calcul rangé laisse à la suivante (le budget des clients, le nombre d'abonnés, depuis le chiffre publié) ; None : rien. À poser sous `DEJA`."""
+    from . import recalcul
+    return recalcul.cumul(calcul)
 
 
 def concilier(trios: Sequence[tuple[float, float, float]]) -> tuple[float, float, float]:

@@ -4,6 +4,12 @@ set -u
 cd "$(dirname "$0")/.." || exit 1
 CHECK="checks/check_calcul.py"
 mutations=(
+"app/modules/calcul/gabarits.py¦    if avant is None or CUMULES[n][0] not in a_juger(n,o): return F¦    if True: return F¦[K9] un budget en hausse"
+"app/modules/calcul/gabarits.py¦    if un_an in J and DEJA in o: return composer([o[DEJA][:3],J[un_an][:3]])¦    if un_an in J and DEJA in o: return J[un_an][:3]¦[K9] un budget en hausse"
+"app/modules/calcul/gabarits.py¦ and x not in CUMULES.get(n,())[:2]:¦:¦[K9] le chemin déjà retenu"
+"app/modules/calcul/gabarits.py¦    o[DEJA]=(*avant,{},¦    o[DEJA]=(avant[1],avant[1],avant[1],{},¦[K9] l'incertitude s'accumule"
+"app/modules/calcul/recalcul.py¦        if k in (\"ventes_annee_avant\", G.DEJA) and k in o:¦        if k == \"ventes_annee_avant\" and k in o:¦[K9] corrigée, une année"
+"app/modules/calcul/gabarits.py¦         \"abonnes_prix\":(\"evolution_de_la_base\",¦         \"abonnes_prix_\":(\"evolution_de_la_base\",¦[K9] même cause"
 "app/modules/calcul/gabarits.py¦        if ans: ¦        if False: ¦[K5] une croissance publiée sans"
 "app/modules/calcul/gabarits.py¦            t=lambda g: (1+max(g,-.9))**.25-1¦            t=lambda g: g¦[K5] une croissance publiée sans"
 "app/modules/calcul/gabarits.py¦    return True if _SUR_UN_AN.search(g.quoi) else not¦    return not¦[K5] une croissance publiée sans"
