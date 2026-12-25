@@ -21,6 +21,8 @@ mutations=(
 "$U¦m7.TRIMESTRE if a <= _jours(debut, fin) <= b else m7.PERIODE¦m7.PERIODE¦[U5] il est le point de départ"
 "$U¦cases=(*k.cases, *cases)¦cases=k.cases¦[U5] l'année entamée"
 "$P¦ + (\" ; change et périmètre non compris\" if organique else \"\")¦¦[U6] « +12 %"
+"$P¦    if cons is None and direction: ¦    if False: ¦[U6] sans consensus"
+"$P¦    if verdict.startswith(\"au-\") and¦    if False and¦[U6] une prévision organique"
 "$P¦    x = max(xs, key=lambda z: (z.fait.preuve.publie_le, z.rang))¦    x = max(xs, key=lambda z: z.rang)¦[U6] la dernière annonce"
 "$P¦ and not _RESULTAT_DIT.search(f\"{f.quoi} {f.preuve.phrase}\")¦¦[U6] la croissance d'un résultat"
 "$P¦    if not base or not 330 <= (date.fromisoformat(col.fin) - date.fromisoformat(exercices[-1].fin)).days <= 400:¦    if not base:¦[U6] elle ne vaut"

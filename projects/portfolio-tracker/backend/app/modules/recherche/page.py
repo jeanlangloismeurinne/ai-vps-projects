@@ -202,6 +202,8 @@ def annee_qui_vient(d: Dossier, v: Mapping[str, Any]) -> dict[str, Any]:
     complet = not v["manquent"] or (v["couverture"] or 0) >= float(r["couverture_min"])
     verdict = ("aucune estimation" if t is None else "partiel : des lignes ne sont pas encore estimées" if not complet else "aucun repère publié" if cons is None else
                "dans la fourchette" if cons["bas"] <= t["central"] <= cons["haut"] else "au-dessus de toutes les prévisions" if t["central"] > cons["haut"] else "au-dessous de toutes les prévisions")
+    if verdict.startswith("au-") and "change et périmètre non compris" in cons["dit"]:      # on ne se dit pas hors d'une prévision qui ne compte pas la même chose
+        verdict = "hors de la prévision de la direction, qui laisse dehors le change et le périmètre : à rapprocher à la main"
     return {"colonne": col.id, "fin": col.fin, "estime": t, "couverture": v["couverture"], "consensus": cons, "direction": direction, "verdict": verdict, "hors": verdict.startswith("au-")}
 
 

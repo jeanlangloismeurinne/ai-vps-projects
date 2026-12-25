@@ -4,6 +4,10 @@ set -u
 cd "$(dirname "$0")/.." || exit 1
 CHECK="checks/check_calcul.py"
 mutations=(
+"app/modules/calcul/gabarits.py¦    if not (suite and min(suite)<0<max(suite)): return g¦    if True: return g¦[K10] des variations"
+"app/modules/calcul/gabarits.py¦    if not (suite and min(suite)<0<max(suite)): return g¦    if not suite: return g¦[K10] toujours en hausse"
+"app/modules/calcul/gabarits.py¦ and \"(PRÉVU)\" not in z.quoi and sur_un_an(z)¦ and sur_un_an(z)¦[K10] sans croissance"
+"app/modules/calcul/gabarits.py¦        raise Non(f\"{n} · croissances_observees : d'un¦        str(f\"{n} · croissances_observees : d'un¦[K10] non choisie"
 "app/modules/calcul/gabarits.py¦    if avant is None or CUMULES[n][0] not in a_juger(n,o): return F¦    if True: return F¦[K9] un budget en hausse"
 "app/modules/calcul/gabarits.py¦    if un_an in J and DEJA in o: return composer([o[DEJA][:3],J[un_an][:3]])¦    if un_an in J and DEJA in o: return J[un_an][:3]¦[K9] un budget en hausse"
 "app/modules/calcul/gabarits.py¦ and x not in CUMULES.get(n,())[:2]:¦:¦[K9] le chemin déjà retenu"

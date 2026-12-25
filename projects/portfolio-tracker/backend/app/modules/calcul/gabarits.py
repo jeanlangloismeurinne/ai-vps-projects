@@ -223,6 +223,7 @@ def poser(g,F,segment=""):
     d=dernieres_ventes(F)
     if d and "ventes_recentes" in DEF[n]["cases"]:
         g={**g,"cases":{**(g.get("cases") or {}),"ventes_recentes":{"faits":[d],"combinaison":"","ecart":"identique","difference":"fixé par le code"}}}
+    if n=="prolonger_les_ventes": g=sans_la_saison(n,g,F)
     for c,(u,quoi,obl) in DEF[n]["cases"].items():
         x=(g.get("cases") or {}).get(c) or {}; fs=[f for f in x.get("faits") or []]
         if not fs:
@@ -330,6 +331,16 @@ def sur_un_an(g):
     """Une croissance publiée se mesure sur la même période de l'an passé, sauf si elle dit « séquentielle » (constaté le 2026-12-25 : +8 % sur un an, prolongés comme +8 % PAR TRIMESTRE)."""
     if g.comptes: return False                       # calculée par le code, d'un trimestre sur l'autre
     return True if _SUR_UN_AN.search(g.quoi) else not (_SEQUENTIELLE.search(g.quoi) or _SEQUENTIELLE.search(g.origine))
+def sans_la_saison(n,g,F):
+    """Des variations d'un trimestre sur l'autre qui changent de signe disent la saison, pas la tendance : on lit alors celles SUR UN AN, si le carnet en a (constaté le 2026-12-25 sur Schneider : +18 % au
+    deuxième trimestre, -1 % au troisième, pour +17 % sur un an)."""
+    x=(g.get("cases") or {}).get("croissances_observees") or {}; fs=[f for f in x.get("faits") or () if f in F]
+    ans=[f for f in fs if sur_un_an(F[f])]; suite=[F[f].central for f in fs if f not in ans]
+    if not (suite and min(suite)<0<max(suite)): return g
+    if ans: return {**g,"cases":{**g["cases"],"croissances_observees":{**x,"faits":ans}}}
+    if any(z.g is not None and z.g.unite=="croissance" and z.role!="contexte" and "(PRÉVU)" not in z.quoi and sur_un_an(z) for z in F.values()):
+        raise Non(f"{n} · croissances_observees : d'un trimestre sur l'autre elles changent de signe, c'est la saison ; prenez les croissances publiées SUR UN AN de cette ligne")
+    return g
 def reperes(n,o,F,milieu):
     r=list(o.get("_reperes") or ())
     if n=="prolonger_les_ventes":

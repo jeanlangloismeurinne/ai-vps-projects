@@ -89,4 +89,16 @@ chk(lambda: [x["fait"] for x in direction(FEV, OCT, FEV)] == [3], "[U6] la derni
 chk(lambda: direction(EBITA) == [] and direction(prevoit(.18, .21, "Growth of +18% to +21% in revenue and Adjusted EBITA", "2026-10-16")) == [], "[U6] la croissance d'un résultat n'est pas celle des ventes")
 A2 = [c for c in KN.colonnes if c.genre == K.PROJECTION][1]
 chk(lambda: P.croissance_prevue(N(k=KN, carnet=N(faits=[OCT, prevoit(.1, .1, "Revenue growth of 10%", "2026-10-16", debut="2027-01-26", fin="2028-01-25")])), A2) == [], "[U6] elle ne vaut que pour son année, et part du dernier exercice publié")
+
+
+def verdict(central, phrase):
+    d = N(k=KN, carnet=N(faits=[prevoit(.12, .14, phrase, "2026-10-16")]), retenu=KN)
+    garde = K.Classeur.case
+    K.Classeur.case = lambda self, li, v, c: None if v == Q.referentiel()["repere"]["consensus"] else garde(self, li, v, c)      # NVIDIA a un consensus : on l'ôte
+    try:
+        return P.annee_qui_vient(d, {"total": {"A1": {"bas": central, "central": central, "haut": central}}, "lignes": [], "manquent": [], "couverture": 1.0})
+    finally:
+        K.Classeur.case = garde
+chk(lambda: verdict(244e9, "Revenue growth of 12% to 14%")["verdict"] == "dans la fourchette" and verdict(100e9, "Revenue growth of 12% to 14%")["hors"], "[U6] sans consensus, la direction est le repère de l'année")
+chk(lambda: not verdict(100e9, "Revenue growth of 12% to 14% organic")["hors"] and "le change et le périmètre" in verdict(100e9, "Revenue growth of 12% to 14% organic")["verdict"], "[U6] une prévision organique ne met pas « hors des prévisions »")
 sys.exit(B.summary())

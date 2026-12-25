@@ -264,6 +264,16 @@ chk(trop_loin, "[K2] la formule libre non plus ne prolonge pas au-delà de deux 
 l2 = loin(2031, [DEP], {**JD, "passage_depense_visee": tr(1.2, 1.5, 1.8)}, BUDS)
 l3 = loin(2028, [DEP], JD, BUDS)
 chk(lambda: abs(l2.trio[1] / l3.trio[1] - 1.5) < 1e-6 and any("celui de 2030" in x.quoi for x in l2.a_chercher), "[K5] un budget d'une autre année demande son évolution, et se cherche")
+# [K10] La saison n'est pas la tendance (Schneider, Energy Management, 2026-12-25).
+def saison(choisis, *autres, suites=(.179, -.009)):
+    fs = [N1, N0, *(g(f"S{i}", x, UN, "croissance d'un trimestre sur l'autre", unite="croissance", source=C.COMPTES) for i, x in enumerate(suites, 1)), *autres]
+    e, m = types([{**PROL, "cases": cas(ventes_recentes=["N1"], croissances_observees=choisis)}], {"croissance_par_trimestre": tr(.02, .04, .06)}, fs)
+    return e, " ".join(z for c in e.retenus for z in c.lectures)
+YOY = g("Y1", .188, UN, "croissance organique d'Energy Management au T3 2026", unite="croissance")
+chk(lambda: "SUR UN AN" in saison(["S1", "S2", "Y1"], YOY)[1] and "d'un trimestre sur l'autre : " not in saison(["S1", "S2", "Y1"], YOY)[1], "[K10] des variations trimestrielles de signes opposés cèdent à la croissance sur un an")
+chk(lambda: any("c'est la saison" in x for x in saison(["S1", "S2"], YOY)[0].motifs), "[K10] non choisie, elle est redemandée")
+chk(lambda: saison(["S1", "S2"])[0].trio is not None and saison(["S1", "S2"], g("Y2", .1, UN, "croissance du groupe (PRÉVU)", unite="croissance"))[0].trio is not None, "[K10] sans croissance publiée sur un an, on garde ce qu'on a")
+chk(lambda: "observées d'un trimestre sur l'autre" in saison(["S1", "S2", "Y1"], YOY, suites=(.13, .23))[1], "[K10] toujours en hausse : rien ne change")
 # [K9] Ce qui grandit se juge sur un an, le code cumule (NVDA Hyperscale, 2026-12-25 : × 1,35 « de 2027 à 2028 » gardé pour 2029 et 2030, deux ans de ventes à l'arrêt).
 def annees(cas_, faits, jug, fins=(2029, 2030, 2031)):
     prec, out, choix, recus = None, [], (), []

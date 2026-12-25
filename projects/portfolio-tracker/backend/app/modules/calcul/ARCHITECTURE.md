@@ -13,6 +13,7 @@ choisit les faits qui les remplissent, juge ce que personne ne publie, et confro
 - **Une part que la société sert** (« 22 % des éligibles prennent notre produit ») ne restreint jamais la population : elle compterait deux fois (`Grandeur.propre`).
 - **Réviser** (`derniere`, `reviser`) : ce qu'aucun fait neuf ne touche est gardé ; voir `recherche/ARCHITECTURE.md`.
 - **Une croissance publiée est sur un an**, sauf si elle se dit séquentielle : le code la ramène au trimestre avant de la montrer (2026-12-25 : +8 % sur un an prolongés comme +8 % par trimestre, sur la première société européenne).
+- **La saison n'est pas la tendance** (`sans_la_saison`) : des variations trimestrielles de signes opposés cèdent aux croissances publiées sur un an (Schneider, 2026-12-25).
 - **Un budget sans année ne sert pas** : il rendrait le même chiffre chaque année. Le budget visé doit suivre le budget récent.
 - **Ce qui grandit se juge sur un an, le code cumule** (`CUMULES`, 1.7.0) : le budget des clients, le nombre d'abonnés. Demandé « depuis le chiffre publié », le facteur d'une année était gardé pour la
   suivante, et les ventes s'arrêtaient (NVIDIA Hyperscale : 462 Md$ deux ans de suite). La première année se juge comme avant ; les suivantes portent `deja_retenu` et une évolution d'un an. Un NIVEAU (une
@@ -50,6 +51,7 @@ formule ; NVDA et SpaceX à un seul chemin). RVMD y avait aussi donné 1,30 Md$,
 | Une faute compte à la majorité, avec une preuve retrouvée ; le silence n'est pas un accord | [K3] |
 | Rien ne sort sans accord ; jugements à la médiane ; chemins indépendants | [K4] |
 | Ce qui grandit se cumule, l'incertitude aussi | [K9] |
+| Des variations trimestrielles de signes opposés cèdent à la mesure sur un an | [K10] |
 | Calculs types d'abord ; point de départ imposé ; pas moins de clients que déjà servis | [K5] |
 
 ## Limites

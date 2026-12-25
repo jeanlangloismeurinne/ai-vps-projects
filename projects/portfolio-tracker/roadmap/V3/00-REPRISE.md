@@ -2,7 +2,7 @@
 id: reprise-cartes-provenance
 status: prompt-de-reprise
 created: 2026-08-19
-updated: 2026-12-25 (M11 construit : les modules M0 à M11 existent ; Schneider chiffrée en euros) — historique des mises à jour : `git log` de ce fichier
+updated: 2026-12-25 (M11 lit les documents neufs et prévient sur Slack ; M8 : trois causes corrigées ; ARRÊT AVANT LE CHAT, à concevoir ensemble) — historique des mises à jour : `git log` de ce fichier
 project: portfolio-tracker
 role: >
   Prompt de reprise du chantier V3. Ne porte que l'ÉTAT, le PROCHAIN PAS et les pointeurs. Récit →
@@ -16,29 +16,30 @@ role: >
 > éclairée par la pratique d'un VRAI fonds ; un raffinement se débraye vers la règle simple ; **tout
 > développement vaut pour toutes les entreprises : on corrige la cause, jamais l'exemple**).
 
-## ➜ Prochain pas — la chaîne va du titre à la décision ; vos lectures, puis M8 à consolider, le chat, TotalEnergies
+## ➜ Prochain pas — la chaîne va du titre à la décision ; vos signatures, puis le chat À CONCEVOIR ENSEMBLE, puis TotalEnergies
 
 | Module | État au 2026-12-25 |
 |---|---|
 | M0 à M7 | acceptés ou en service (M7 : votre regard sur l'écran du classeur, H12) |
-| M8, l'enquête (`M8-recherche-ciblee.md`, § 12 pour Schneider) | construite ; E7 (votre accord à l'écran) et E9 (travail de fond, **coupé**) attendent un geste |
+| M8, l'enquête (`M8-recherche-ciblee.md`, § 12 pour Schneider) | construite ; E9 tenu le 2026-12-25 (Schneider menée seule, 0,06 $, déclarée) ; reste E7, votre accord à l'écran. `ENQUETE_DE_FOND=SU` dans `backend/.env` : allumé pour Schneider seule |
 | Comparables | en ligne ; listes de NVDA, RVMD et SU **à relire et signer par vous** |
 | M9, M10 (`M9-jugements.md`, `M10-valorisation.md`) | construits ; M10 essayé en euros sur Schneider (278 € pour un cours de 236) ; reste votre acceptation |
-| M11, mémo, décision, surveillance (`M11-memo-decision.md`) | construit le 2026-12-25, sans modèle ni coût ; écran `/v2/emetteurs/<société>/memo` ; **aucune décision signée : c'est votre geste** |
+| M11, mémo, décision, surveillance (`M11-memo-decision.md`) | construit le 2026-12-25 ; chaque soir de bourse à 22 h 55 : constats, lecture des documents neufs (§ 4 bis), message Slack ; écran `/v2/emetteurs/<société>/memo` ; **aucune décision signée : c'est votre geste** |
 
 L'utilisateur a demandé le 2026-12-25 de **laisser de côté les questions de fond sur les lignes** et de construire de bout en bout.
 
 **À faire, dans l'ordre** :
-1. **M8, trois causes connues, à corriger une par une** : (a) le facteur `passage_depense_visee` se garde d'une année sur l'autre au lieu de se cumuler (plateau d'Hyperscale, 462 Md$ deux ans de suite) — **changera NVIDIA**, à
-   mesurer seul ; (b) les ventes trimestrielles publiées en texte (Schneider) sont au carnet, pas au classeur : l'année en cours part de l'exercice clos ; (c) une prévision de croissance de la direction (Schneider : +12 à
-   +14 % organique) ne sert pas de repère à l'année en cours, seul un montant le fait.
-2. E9 : allumer `travail_de_fond` sur une société, vérifier la dépense déclarée au dossier. Le partage d'une activité publiée y est branché, jamais joué en réel par ce chemin.
-3. **Le chat en langage naturel** : une remarque traduite en corrections de `recherche.page_de_synthese` (aperçu, valeur et mémo compris) ; l'accord et la décision restent un clic.
-4. M11, lot suivant si l'usage le demande : un modèle lit les seuls documents nouveaux pour les signes non chiffrés ; une alerte hors de l'écran.
-5. **TotalEnergies à la toute fin**, sans y toucher avant : la seule vraie preuve de stabilité. Schneider s'arrête à M8 (décision du 2026-12-24) : ses passages payants de M9 n'ont pas été lancés.
+1. **Le chat en langage naturel : S'ARRÊTER, l'utilisateur veut y réfléchir avec vous avant toute construction** (2026-12-25). Matière : une remarque traduite en corrections de `recherche.page_de_synthese` (aperçu, valeur et mémo
+   compris) ; l'accord et la décision restent un clic.
+2. **TotalEnergies à la toute fin**, sans y toucher avant : la seule vraie preuve de stabilité. Schneider s'arrête à M8 (décision du 2026-12-24).
+3. Première décision signée : vérifier le lendemain le passage de 22 h 55 (constats, lecture, message). Rien n'a encore tourné sur une vraie décision ; la lecture et le message l'ont fait sur des décisions fictives.
+
+**Fait le 2026-12-25** : le facteur de budget se cumule (NVIDIA Hyperscale 2030-2031 : 546 et 616 Md$ au lieu de 462 ; valeur centrale de 252 à 290 $) ; les trimestres publiés en texte entrent, prouvés par l'addition ; la croissance
+annoncée par la direction sert de repère ; la saison n'est plus prise pour la tendance. « Ce qui décide » et « Et si la thèse est fausse » de NVIDIA portent sur les chiffres d'avant : à relancer d'un clic (≈ 0,02 $).
 
 **À vous, non bloquant** : confirmer la marge exigée de 30 % et le refus d'investir tant que vos chiffres n'ont pas votre accord (M11) ; retirer First Solar et Enphase des comparables de NVDA ; l'objection sur sa marge ;
-ACIE au-dessus du budget publié de ses clients ; la 2ᵉ ligne de RVMD et sa part de malades servie ; la recherche de RVMD après l'année 5 (68 ou 22 $) ; la part des centres de données chez Schneider (29 %, entre 24 et 34).
+ACIE au-dessus du budget publié de ses clients ; la 2ᵉ ligne de RVMD et sa part de malades servie ; la recherche de RVMD après l'année 5 (68 ou 22 $) ; la part des centres de données chez Schneider (28 %) et sa croissance : 15 % en 2027 contre 19 % pour le reste d'Energy Management, l'inverse de ce que disent les faits
+(elle bouge d'un passage à l'autre ; question de fond laissée de côté).
 
 Migrations appliquées jusqu'à **086** ; prochaine : **087**. En réserve : décomposer un coût en parties (option 4), à rouvrir si une société publie une partie de coût chiffrée, à règle propre et qui pèse.
 
@@ -78,6 +79,7 @@ classeur à chaque cas ; exécuter la vision d'après la prise de recul. Directi
   maturité ; probabilité de succès hors du découpage ; vocabulaire standard dans tous les prompts ; molécules
   précoces → plateforme sauf marché chiffrable.
 - Interrupteur `porte_admet_reponses_refusees` : devient sans objet avec l'ancien architecte (à retirer à son tri).
+- **Alertes de cours de la V1** (`main._check_price_alerts_v1`) : échouent toutes les 5 minutes, `get_db_session` n'y est pas importé ; ancien, vu le 2026-12-25, à réparer ou à retirer.
 - NASDAQ : sous-projet indépendant, hors chantier V3 — sa reprise : `backend/app/nasdaq/00-REPRISE-NASDAQ.md`.
 - 26 contrôles sans test négatif à leur nom ; deux modèles épinglés dans le code : soldés module par module.
 - **Clé de lecture des filtres trop large** (constaté au lot 3b de M6, 2026-12-12) : elle contient TOUS les documents
@@ -101,7 +103,7 @@ classeur à chaque cas ; exécuter la vision d'après la prise de recul. Directi
 
 - **Suite** : `JOBS=2 QUIET=1 bash backend/checks/run_all.sh` (≈ 4 min) ; un seul rouge connu, `check_signature_modele_persist` (données de l'ancien enchaînement) ; chiffre du dernier passage :
   `backend/checks/LIGNE_DE_BASE.md`. Les négatifs se lancent DEPUIS `backend/`. Un contrôle isolé demande `--env-file checks/env.checks` et `PYTHONPATH=/app`, sinon il rougit à tort.
-- **Arbitrages** : `CONVENTIONS.md` #129-#155 ; ceux de M8 dans sa spec. État mesuré en octobre : archive, même section.
+- **Arbitrages** : `CONVENTIONS.md` #129-#158 ; ceux de M8 dans sa spec. État mesuré en octobre : archive, même section.
 
 ## Outils (tous dans `backend/tools/`, gratuits sauf mention)
 
