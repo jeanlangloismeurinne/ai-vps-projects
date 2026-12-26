@@ -93,7 +93,7 @@ async def surveiller_le_releve(post=None) -> str:
     post = post or poster
     async with get_db_session() as conn:
         ps = [dict(r) for r in await conn.fetch(
-            "SELECT DISTINCT ON (run_date) run_date, status, warning FROM nasdaq_runs ORDER BY run_date DESC, id DESC LIMIT $1", PANNE_JOURS)]
+            "SELECT run_date, status, warning FROM (SELECT DISTINCT ON (run_date) id, run_date, status, warning FROM nasdaq_runs ORDER BY run_date DESC, id DESC) j ORDER BY id DESC LIMIT $1", PANNE_JOURS)]   # par passage : un échec se range au jour du calendrier, une réussite à celui de la séance
         frais = await conn.fetchval("SELECT max(run_date) FROM nasdaq_runs WHERE status = 'ok'")
         ouverte = await conn.fetchval("SELECT 1 FROM nasdaq_alerts WHERE ticker = $1 AND kind = $2 AND closed_at IS NULL", OUTIL, PANNE)
         if ouverte and ps and ps[0]["status"] == "ok" and not ps[0]["warning"]:

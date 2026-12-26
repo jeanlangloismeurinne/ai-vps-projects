@@ -38,9 +38,10 @@ class Conn:
         if "nasdaq_indicators" in sql:
             return self.db["titres"].get(a[0], [])
         vus = {}
-        for r in self.db["runs"]:
-            vus[r["run_date"]] = r
-        return [vus[d] for d in sorted(vus, reverse=True)][:a[0]]
+        for i, r in enumerate(self.db["runs"]):
+            vus[r["run_date"]] = (i, r)
+        rang = (lambda x: x[0]) if "j ORDER BY id DESC" in sql else (lambda x: x[1]["run_date"])
+        return [r for _, r in sorted(vus.values(), key=rang, reverse=True)][:a[0]]
 
     async def execute(self, sql, *a):
         self.db["ouverte"] = sql.lstrip().startswith("INSERT")
@@ -108,6 +109,8 @@ db["runs"].append(r(23))
 check("premier passage sain : panne close, sans message", prevenir(db) == ("fermé", []) and not db["ouverte"])
 db2 = {"runs": [r(21, "ok", "vieille liste"), r(22, "ok", "vieille liste")], "titres": {}, "ouverte": False}
 check("deux jours sur une vieille liste : prévenu aussi", prevenir(db2)[0] == "prévenu")
+db3 = {"runs": [r(24, "failed", "x"), r(25, "failed", "ReadTimeout"), r(24, "ok", "liste du 16")], "titres": {}, "ouverte": False}
+check("un jour férié : le message porte sur le dernier PASSAGE, pas sur l'échec daté du lendemain de la séance", "liste du 16" in prevenir(db3)[1][0])
 check("aucun passage : silence", prevenir({"runs": [], "titres": {}, "ouverte": False}) == ("", []))
 
 # Le passage entier appelle bien les deux : en échec, la surveillance tourne ; publié, l'avertissement est rangé.
