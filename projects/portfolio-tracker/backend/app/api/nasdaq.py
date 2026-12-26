@@ -51,7 +51,7 @@ _series_cache: dict = {}
 async def snapshot() -> dict:
     async with get_db_session() as conn:
         last_ok = await conn.fetchrow(
-            "SELECT id, run_date, finished_at FROM nasdaq_runs WHERE status='ok' ORDER BY run_date DESC, id DESC LIMIT 1")
+            "SELECT id, run_date, finished_at, warning FROM nasdaq_runs WHERE status='ok' ORDER BY run_date DESC, id DESC LIMIT 1")
         if not last_ok:
             return {"run_date": None, "rows": [], "categories": CATEGORIES, "warning": "Aucun calcul n'a encore été publié."}
         rows = await conn.fetch(
@@ -61,7 +61,7 @@ async def snapshot() -> dict:
         newer = await conn.fetchrow(
             "SELECT status, warning, finished_at FROM nasdaq_runs WHERE id > $1 AND status <> 'ok' ORDER BY id DESC LIMIT 1",
             last_ok["id"])
-    warning = newer["warning"] if newer else None
+    warning = newer["warning"] if newer else last_ok["warning"]
     if (date.today() - last_ok["run_date"]).days > STALE_DAYS and not warning:
         warning = f"Dernières données du {last_ok['run_date']:%d/%m/%Y} : le calcul n'a pas été rafraîchi récemment."
     return {

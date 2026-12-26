@@ -21,6 +21,8 @@ from app.notifications.envoi import poster
 logger = logging.getLogger(__name__)
 
 KIND = "recul"
+PANNE, OUTIL = "releve", "*"   # l'outil lui-même : une panne muette a laissé des chiffres vieux de neuf jours (décembre 2026)
+PANNE_JOURS = 2
 SITE = "https://portfolio.jlmvpscode.duckdns.org/nasdaq"
 
 
@@ -78,3 +80,31 @@ async def run(post=None) -> dict:
                                "AND ticker = ANY($2::text[])", KIND, close)
     logger.info(f"alertes nasdaq : {len(sent)} envoyées {sent}, {len(close)} fermées {close}")
     return {"sent": sent, "closed": close}
+
+
+def en_panne(passages: list[dict]) -> bool:
+    """`passages` : le dernier passage de chaque jour, du plus récent au plus ancien. Vrai si les deux derniers jours portent un avertissement."""
+    xs = passages[:PANNE_JOURS]
+    return len(xs) == PANNE_JOURS and all(p["status"] != "ok" or p["warning"] for p in xs)
+
+
+async def surveiller_le_releve(post=None) -> str:
+    """Prévenir quand le relevé va mal deux jours de suite, une fois par panne ; la referme au premier passage sain. Rend « prévenu », « fermé » ou « »."""
+    post = post or poster
+    async with get_db_session() as conn:
+        ps = [dict(r) for r in await conn.fetch(
+            "SELECT DISTINCT ON (run_date) run_date, status, warning FROM nasdaq_runs ORDER BY run_date DESC, id DESC LIMIT $1", PANNE_JOURS)]
+        frais = await conn.fetchval("SELECT max(run_date) FROM nasdaq_runs WHERE status = 'ok'")
+        ouverte = await conn.fetchval("SELECT 1 FROM nasdaq_alerts WHERE ticker = $1 AND kind = $2 AND closed_at IS NULL", OUTIL, PANNE)
+        if ouverte and ps and ps[0]["status"] == "ok" and not ps[0]["warning"]:
+            await conn.execute("UPDATE nasdaq_alerts SET closed_at = now() WHERE ticker = $1 AND kind = $2 AND closed_at IS NULL", OUTIL, PANNE)
+            return "fermé"
+    if ouverte or not en_panne(ps):
+        return ""
+    texte = (f"⚠️ *Relevé Nasdaq : problème depuis {PANNE_JOURS} jours*\n{ps[0]['warning'] or 'Le relevé du jour a échoué.'}\n"
+             f"Derniers cours publiés : {f'{frais:%d/%m/%Y}' if frais else 'aucun'}.\n<{SITE}/explorer|Ouvrir l'outil>")
+    if not await post(texte):
+        return ""
+    async with get_db_session() as conn:
+        await conn.execute("INSERT INTO nasdaq_alerts (ticker, kind, since) VALUES ($1, $2, $3) ON CONFLICT DO NOTHING", OUTIL, PANNE, str(ps[-1]["run_date"]))
+    return "prévenu"

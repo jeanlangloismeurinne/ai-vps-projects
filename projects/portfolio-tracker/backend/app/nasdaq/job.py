@@ -18,7 +18,7 @@ import numpy as np
 from app.db.database import get_db_session
 from app.nasdaq.calendrier import last_closed_session
 from app.nasdaq.indicators import ALERT_MONTHS, compute, from_daynum, to_daynum
-from app.nasdaq.universe import Listing, dedupe_by_company, fetch_universe
+from app.nasdaq.universe import Listing, dedupe_by_company, fetch_universe, yf_symbol
 
 logger = logging.getLogger(__name__)
 
@@ -145,10 +145,43 @@ async def run_daily() -> dict:
             return {"status": "failed", "error": str(e)}
         finally:
             state.update(running=False, step=None)
+            try:
+                from app.nasdaq import alertes
+                await alertes.surveiller_le_releve()  # en échec ou non : c'est justement en échec qu'il faut le dire
+            except Exception:  # noqa: BLE001 — un message manqué ne change pas le résultat du passage
+                logger.exception("alerte sur le relevé non envoyée")
+
+
+async def _derniere_liste(conn) -> tuple[date, list[Listing]] | None:
+    """La dernière liste venue du site du Nasdaq (passage publié sans avertissement) : noms et capitalisations de ce jour-là."""
+    le = await conn.fetchval("SELECT max(run_date) FROM nasdaq_runs WHERE status = 'ok' AND warning IS NULL")
+    if le is None:
+        return None
+    rows = await conn.fetch("SELECT ticker, name, price, market_cap FROM nasdaq_indicators WHERE run_date = $1", le)
+    return (le, [Listing(r["ticker"], yf_symbol(r["ticker"]), r["name"], r["market_cap"], r["price"]) for r in rows]) if rows else None
+
+
+async def _univers(log: _Log) -> tuple[list[Listing], str | None]:
+    """La liste des sociétés, et un avertissement si elle n'est pas du jour. Elle change peu : un site muet ne doit pas arrêter les cours,
+    les bénéfices et les alertes (constaté du 17 au 25/12/2026, sept passages perdus). Sans aucune liste connue, l'échec remonte."""
+    try:
+        listings = await fetch_universe()
+        if not any(l.market_cap for l in listings):
+            raise ValueError("aucune capitalisation reçue")
+        return listings, None
+    except Exception as e:  # noqa: BLE001 — quelle que soit la panne du site, la dernière liste vaut mieux que rien
+        async with get_db_session() as conn:
+            connue = await _derniere_liste(conn)
+        if connue is None:
+            raise
+        le, listings = connue
+        log(f"liste du Nasdaq indisponible ({type(e).__name__}) : reprise de celle du {le}")
+        return listings, (f"La liste des sociétés et leurs capitalisations datent du {le:%d/%m/%Y} : le site du Nasdaq ne répond pas. "
+                          "Les cours sont ceux du jour ; une société entrée depuis manque.")
 
 
 async def _run(log: _Log, today: date) -> dict:
-    listings = await fetch_universe()
+    listings, note = await _univers(log)
     log(f"univers : {len(listings)} actions ordinaires (hors ETF/warrants/droits)")
     listings = [l for l in listings if l.market_cap is not None and l.market_cap >= MIN_MARKET_CAP_USD]
     log(f"retenues : {len(listings)} avec capitalisation ≥ {MIN_MARKET_CAP_USD / 1e9:.0f} Md$")
@@ -219,7 +252,7 @@ async def _run(log: _Log, today: date) -> dict:
                    VALUES ($1,$2,$3,$4,$5,$6,$7,$8,$9,$10,$11,$12,$13)""", rows)
     n_alert = sum(1 for r in rows if r[11])
     log(f"{len(rows)} titres publiés, {n_alert} en alerte, {sum(1 for r in rows if r[12])} nouvelles")
-    await _finish_run(ref_date, "ok", log, n_universe=n_universe, n_priced=len(data), n_shown=len(rows))
+    await _finish_run(ref_date, "ok", log, n_universe=n_universe, n_priced=len(data), n_shown=len(rows), warning=note)
     try:
         from app.nasdaq import proba
         await proba.ensure_models()

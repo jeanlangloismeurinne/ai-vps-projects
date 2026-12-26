@@ -4,7 +4,10 @@
 ni n'écrit rien du reste du système. Ce qu'il fait et ce qui le garde : `ARCHITECTURE.md` (même dossier),
 `check_nasdaq_proba.py`, `check_nasdaq_valeur.py` (+ `negatif_nasdaq_valeur.sh`).
 
-## État (2026-12-19)
+## État (2026-12-26)
+
+- **Relevé réparé le 2026-12-26** : `api.nasdaq.com` ne répond plus au serveur depuis le 17/12 (délai dépassé ; `nasdaqtrader.com` répond). Le relevé tourne sur la
+  dernière liste connue, le dit et prévient (`ARCHITECTURE.md`). Reste ouvert : une autre source de capitalisations si le site ne revient pas ; on ne se déguise pas en navigateur.
 
 - Seuils du cycle (creux 0,6 / pic 3 / branche cyclique) et schéma du raisonnement dans la fiche : voir « Parcours de décision ».
 

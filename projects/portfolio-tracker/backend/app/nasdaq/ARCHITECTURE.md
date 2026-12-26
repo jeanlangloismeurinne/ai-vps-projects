@@ -19,6 +19,11 @@ Seuil d'analyse : `MIN_MARKET_CAP_USD` (job.py, 50 Md$) — seules les entrepris
 
 Suivi dans le temps : `/series` reconstitue, depuis les cours déjà stockés (rien de nouveau en base), l'ancienneté et le multiple de chaque titre à chaque séance récente ; il est mis en cache par instantané. Le front en tire le **saut** = ancienneté du jour − ancienneté d'il y a N séances − temps écoulé (mois ; 0 pour un titre stable), la traînée du graphique (position d'il y a 1 sem./1 mois/3 mois), le classement « plus fortes hausses » et la fiche par titre (`TickerSheet.js`). Les filtres de capitalisation de la page sont des filtres d'affichage ; l'analyse reste bornée par `MIN_MARKET_CAP_USD`.
 
+**Quand le site du Nasdaq ne répond pas** (constaté du 17 au 25/12/2026 : sept passages perdus en silence) : `job._univers` reprend la dernière liste venue
+du site (dernier passage publié SANS avertissement, lu dans `nasdaq_indicators`), le passage se publie avec un avertissement daté, montré par l'explorateur.
+`alertes.surveiller_le_releve` prévient sur Slack au deuxième jour de suite en échec ou sur une vieille liste, une fois par panne (`nasdaq_alerts`, titre `*`, sorte
+`releve`), et referme au premier passage sain. Garde : `check_nasdaq_releve.py`.
+
 ## Probabilité de nouveau plus haut à 12 mois (`proba.py`)
 
 Régression logistique unique (IRLS numpy, ridge 1) sur six variables connues à la date : distance au plus haut, temps depuis ce plus haut, momentum 6 et 12 mois, volatilité 12 mois, ancienneté de cotation. Une observation par mois et par titre, résultat = nouveau plus haut dans les 252 séances suivantes.

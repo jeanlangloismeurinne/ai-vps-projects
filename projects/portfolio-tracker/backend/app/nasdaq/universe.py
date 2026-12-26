@@ -49,7 +49,7 @@ def _money(s: str | None) -> float | None:
 
 
 async def fetch_universe() -> list[Listing]:
-    async with httpx.AsyncClient(timeout=60, headers=_UA, follow_redirects=True) as c:
+    async with httpx.AsyncClient(timeout=30, headers=_UA, follow_redirects=True) as c:
         r1 = await c.get(LISTED_URL)
         r1.raise_for_status()
         r2 = await c.get(SCREENER_URL, params={"tableonly": "true", "limit": "10000", "exchange": "NASDAQ"})

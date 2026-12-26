@@ -52,5 +52,7 @@ Quatre règles tiennent la séparation :
 ## 6. Règle d'entrée pour les lectures futures (graphiques, sentiment)
 Une lecture entre d'abord comme **éclairage** : elle décrit, ne conseille pas. Elle ne peut déclencher une relecture qu'après une mesure sur le passé seul, contre « conserver » et contre la médiane du même mois, avec son test négatif. Les résultats connus invitent à la modestie pour l'analyse graphique ; le sentiment n'a pas été mesuré, et son historique devra être acheté ou gardé dès maintenant.
 
-## 7. Constat de production : le relevé Nasdaq échoue depuis le 17 décembre
+## 7. Constat de production : le relevé Nasdaq a échoué du 17 au 25 décembre (réparé le 26)
 Sept passages de suite en échec (`nasdaq_runs` 43 à 49, `ReadTimeout` au bout d'une minute) : `universe.fetch_universe` attend le site du Nasdaq (`SCREENER_URL`), qui ne répond plus. Les cours, bénéfices, prévisions et alertes de l'outil sont restés au 16 décembre ; l'écran sert l'ancien instantané, aucun message n'a été envoyé. Cause à traiter : la liste des sociétés, qui change peu, bloque tout le reste. Repli proposé : garder la dernière liste connue, le dire, et prévenir après deux échecs.
+
+**Arbitrage du 2026-12-26** : une baisse propre à la société ne bloque PAS un achat ; elle se dit avant de signer.

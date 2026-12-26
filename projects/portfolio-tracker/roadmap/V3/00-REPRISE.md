@@ -90,7 +90,7 @@ classeur à chaque cas ; exécuter la vision d'après la prise de recul. Directi
 - Interrupteur `porte_admet_reponses_refusees` : devient sans objet avec l'ancien architecte (à retirer à son tri).
 - **Alertes de cours de la V1** (`main._check_price_alerts_v1`) : échouent toutes les 5 minutes, `get_db_session` n'y est pas importé ; ancien, vu le 2026-12-25, à réparer ou à retirer.
 - NASDAQ : sous-projet indépendant, hors chantier V3 — sa reprise : `backend/app/nasdaq/00-REPRISE-NASDAQ.md`.
-  **Réunion avec la V3 demandée le 2026-12-26, proposée, non arbitrée** : `FUSION-FONDAMENTAUX-MARCHE.md`. ⚠️ Son relevé échoue depuis le 2026-12-17 (site du Nasdaq muet), données figées au 16.
+  **Réunion avec la V3 demandée le 2026-12-26, proposée, non arbitrée** : `FUSION-FONDAMENTAUX-MARCHE.md`. Son relevé, en panne du 17 au 25/12, est réparé le 26 (dernière liste connue, alerte au 2ᵉ jour).
 - 26 contrôles sans test négatif à leur nom ; deux modèles épinglés dans le code : soldés module par module.
 - **Clé de lecture des filtres trop large** (constaté au lot 3b de M6, 2026-12-12) : elle contient TOUS les documents
   lus ; un document arrivé pour un autre module (présentation, PDF des programmes) fait relire les filtres (payant)
