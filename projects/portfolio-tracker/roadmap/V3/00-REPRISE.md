@@ -37,6 +37,9 @@ L'utilisateur a demandé le 2026-12-25 de **laisser de côté les questions de f
    Troisième retour (2026-12-26), forme A retenue. Une ligne ouverte montre ses chiffres (2027-2031, 2036, l'infini), son calcul (hypothèses en bleu), sa sensibilité et « Corriger » (choix argumentés ou valeur libre). L'accord est TACITE :
    ne pas corriger vaut accepter ; l'étape 6 est une synthèse. Pas de page « mission » : l'agent rend compte dans la conversation, avec des liens. La maquette recalcule en direct par une copie JavaScript de M10 (écart ≤ 1 $ sur 10 cas).
    Ensuite, sur son idée : une fois la v0 stabilisée, comparer avec des designs repartis de zéro (skill `frontend-design`, présent dans la place de marché locale, pas installé).
+   **2026-12-26, soir** : la maquette a six pages. V1 (v0 corrigée de 14 défauts), scénarios, FUSION (les six ajouts de la lecture du marché, parcours jouable), et trois designs indépendants du même parcours, éprouvés puis
+   corrigés : A « Le classeur » (recommandé), B « Le mémoire », C « La coupe ». Tout est dans l'artefact, calcul compris (copie JavaScript de M10, six cas de perte identiques au moteur à 0,1 $). Le choix du design revient à l'utilisateur ;
+   la fusion se greffe ensuite sur le design choisi. Arbitré : une baisse propre inexpliquée avertit avant la signature, ne bloque pas.
    **Ce que les parcours supposent et que le code n'a pas** (18 fonctions, 4 idées, 3 contradictions avec les règles en place) : `AMELIORATIONS-BACKEND.md`, à arbitrer, rien à construire sans son accord.
 1. **Le chat en langage naturel : S'ARRÊTER, l'utilisateur veut y réfléchir avec vous avant toute construction** (2026-12-25). Matière : une remarque traduite en corrections de `recherche.page_de_synthese` (aperçu, valeur et mémo
    compris) ; l'accord et la décision restent un clic.
