@@ -2,7 +2,7 @@
 id: reprise-cartes-provenance
 status: prompt-de-reprise
 created: 2026-08-19
-updated: 2026-12-25 (chronique du soir en service ; chat et écrans EN CONCEPTION, maquette à valider ; M11 lit les documents neufs et prévient sur Slack ; M8 : trois causes corrigées ; ARRÊT AVANT LE CHAT, à concevoir ensemble) — historique des mises à jour : `git log` de ce fichier
+updated: 2026-12-26 (chronique du soir en service ; chat et écrans EN CONCEPTION, maquette à valider ; M11 lit les documents neufs et prévient sur Slack ; M8 : trois causes corrigées ; ARRÊT AVANT LE CHAT, à concevoir ensemble) — historique des mises à jour : `git log` de ce fichier
 project: portfolio-tracker
 role: >
   Prompt de reprise du chantier V3. Ne porte que l'ÉTAT, le PROCHAIN PAS et les pointeurs. Récit →
@@ -34,6 +34,9 @@ L'utilisateur a demandé le 2026-12-25 de **laisser de côté les questions de f
    qui se souvient par société ; un accueil fait d'une barre de demande et d'un tableau de bord ; la hausse du cours découpée en rattrapage, faits nouveaux, inexpliqué. Rien à construire avant son accord.
    Deuxième retour (même jour) : plus dense, pas une page par ligne, lisible au téléphone. La maquette est devenue UNE feuille par société : les lignes s'ouvrent sur place, trois repères de crédibilité et la valeur « si faux » sur chacune ;
    « j'y crois / j'en doute » refait la valeur (64 cas calculés par M10). Téléphone : on glisse d'une étape à l'autre, agent en bas à droite, menu à gauche. Le cas « ACIE limitée au budget connu de ses clients » (192 $) n'existe pas dans l'outil.
+   Troisième retour (2026-12-26), forme A retenue. Une ligne ouverte montre ses chiffres (2027-2031, 2036, l'infini), son calcul (hypothèses en bleu), sa sensibilité et « Corriger » (choix argumentés ou valeur libre). L'accord est TACITE :
+   ne pas corriger vaut accepter ; l'étape 6 est une synthèse. Pas de page « mission » : l'agent rend compte dans la conversation, avec des liens. La maquette recalcule en direct par une copie JavaScript de M10 (écart ≤ 1 $ sur 10 cas).
+   Ensuite, sur son idée : une fois la v0 stabilisée, comparer avec des designs repartis de zéro (skill `frontend-design`, présent dans la place de marché locale, pas installé).
 1. **Le chat en langage naturel : S'ARRÊTER, l'utilisateur veut y réfléchir avec vous avant toute construction** (2026-12-25). Matière : une remarque traduite en corrections de `recherche.page_de_synthese` (aperçu, valeur et mémo
    compris) ; l'accord et la décision restent un clic.
 2. **TotalEnergies à la toute fin**, sans y toucher avant : la seule vraie preuve de stabilité. Schneider s'arrête à M8 (décision du 2026-12-24).
