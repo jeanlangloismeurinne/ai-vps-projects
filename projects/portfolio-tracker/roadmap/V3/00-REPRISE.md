@@ -37,6 +37,7 @@ L'utilisateur a demandé le 2026-12-25 de **laisser de côté les questions de f
    Troisième retour (2026-12-26), forme A retenue. Une ligne ouverte montre ses chiffres (2027-2031, 2036, l'infini), son calcul (hypothèses en bleu), sa sensibilité et « Corriger » (choix argumentés ou valeur libre). L'accord est TACITE :
    ne pas corriger vaut accepter ; l'étape 6 est une synthèse. Pas de page « mission » : l'agent rend compte dans la conversation, avec des liens. La maquette recalcule en direct par une copie JavaScript de M10 (écart ≤ 1 $ sur 10 cas).
    Ensuite, sur son idée : une fois la v0 stabilisée, comparer avec des designs repartis de zéro (skill `frontend-design`, présent dans la place de marché locale, pas installé).
+   **Ce que les parcours supposent et que le code n'a pas** (18 fonctions, 4 idées, 3 contradictions avec les règles en place) : `AMELIORATIONS-BACKEND.md`, à arbitrer, rien à construire sans son accord.
 1. **Le chat en langage naturel : S'ARRÊTER, l'utilisateur veut y réfléchir avec vous avant toute construction** (2026-12-25). Matière : une remarque traduite en corrections de `recherche.page_de_synthese` (aperçu, valeur et mémo
    compris) ; l'accord et la décision restent un clic.
 2. **TotalEnergies à la toute fin**, sans y toucher avant : la seule vraie preuve de stabilité. Schneider s'arrête à M8 (décision du 2026-12-24).
